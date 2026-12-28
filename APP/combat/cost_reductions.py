@@ -48,7 +48,8 @@ def capped(actor: Any, amount: int) -> bool:
 def _concerns(engine: Any, actor: Any, rule: dict[str, Any], source_id: str) -> bool:
     """Whether a ``cost_plus`` or ``no_cp_regain`` rule speaks of this ability: "voiced" only of what is spoken aloud, "of" only of
     one system of its cultivation (combat/chosen_system.py), "aspects" only of techniques of an Aspect, "aspect" of this one,
-    "named" only of abilities with one of these words in their name or tags, "from" only of what starts from an area of this name of its user."""
+    "named" only of abilities with one of these words in their name or tags, "from" only of what starts from an area of this name of its user,
+    "source" only of this one."""
     from .action_availability import named_with
     from .action_geometry import record_for
     from .chosen_system import closes
@@ -58,7 +59,7 @@ def _concerns(engine: Any, actor: Any, rule: dict[str, Any], source_id: str) -> 
     action = engine.action_catalog.get(source_id)
     typed = ((action.parameters or {}).get("typed") or {}) if action is not None else {}
     ability = str(typed.get("source") or source_id)
-    return (not rule.get("aspects") or bool(typed.get("aspect"))) and (not rule.get("aspect") or typed.get("aspect") == rule["aspect"]) and (not rule.get("voiced") or needs_voice(action)) and (not rule.get("of") or closes({rule["of"]}, ability)) \
+    return rule.get("source", source_id) == source_id and (not rule.get("aspects") or bool(typed.get("aspect"))) and (not rule.get("aspect") or typed.get("aspect") == rule["aspect"]) and (not rule.get("voiced") or needs_voice(action)) and (not rule.get("of") or closes({rule["of"]}, ability)) \
         and (not rule.get("named") or action is not None and named_with(action, rule["named"])) \
         and (not rule.get("from") or any(zone.zone_id == (record_for(engine, actor) or {}).get("id") for zone in owned(engine, actor, rule["from"])))
 

@@ -38,7 +38,7 @@ from .shot_geometry import sight, sight_action
 from .sight_lines import answers
 from .terrain_occlusion import segment_clear
 from types import SimpleNamespace
-from .stealth import masked
+from .stealth import masked, veil
 from .summons import owned_by
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "senses.json"
@@ -456,7 +456,7 @@ def _perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = 
         return False
     invisible = any(iid not in masked and c.condition_id == "condition:typed.invisible"
                     for iid, c in seen.conditions.items())
-    if invisible:
+    if invisible or veil(engine, viewer, seen):
         kinds = [sense for sense in available if (_kinds().get(sense) or {}).get("sees_hidden")]
         return any(_within(engine, viewer, seen, reach(engine, viewer, sense, seen)) for sense in kinds)
     return True

@@ -88,8 +88,26 @@ def can_hide(engine: Any, actor: ActorState, inside: str | None = None) -> bool:
     return concealment_permission(engine, actor, "obscured" if inside == "covered" else inside) or not any(sees(engine, foe, actor) for foe in foes(engine, actor))
 
 
+def veil(engine, viewer, target, *, search=False):
+    """The next veil this observer must pierce. Search tracks each observer separately from physical Stealth."""
+    from .zones import actor_inside_zone
+
+    for held in target.conditions.values():
+        data = held.data
+        if not (data.get("rule") or {}).get("veil") or not opposed(viewer, target):
+            continue
+        if any(c.condition_id.startswith("condition:typed.exposed.hidden_or_invisible.") and c.source_actor_id == viewer.entity_id
+               for c in target.conditions.values()):
+            continue
+        if data.get("zone_id") and actor_inside_zone(engine, viewer, engine.state.zones[data["zone_id"]]):
+            continue
+        level, last = data.get("detection", {}).get(viewer.entity_id, (0, None))
+        if level < 4 and not (search and last == engine.state.round_number):
+            return held
+
+
 def can_search(engine: Any, actor: ActorState) -> bool:
-    return actor.active and any(hidden(foe) for foe in foes(engine, actor))
+    return actor.active and any(hidden(foe) or veil(engine, actor, foe, search=True) for foe in foes(engine, actor))
 
 
 def reveal(engine: Any, actor: ActorState, source: str, why: str) -> None:
@@ -101,9 +119,48 @@ def reveal(engine: Any, actor: ActorState, source: str, why: str) -> None:
                          payload={"condition_id": condition.condition_id, "instance_id": iid, "reason": why})
 
 
+def _detect(engine, observer, target, layer, bonus, source, searched=None):
+    """One check against a veil: a step nearer, two by 5, bare by 10; from step 4 the observer can target the veiled one.
+    ``searched``: the round of its own Search, of which it has one."""
+    from .source_expressions import numbers_of
+
+    dc = numbers_of(engine, engine.state.actors[layer.source_actor_id])["save_dc"]
+    levels = layer.data.setdefault("detection", {})
+    old, last = levels.get(observer.entity_id, (0, None))
+    modes = search_modes(engine, observer, target)
+    roll = _check(engine, observer, bonus, next(iter(modes)) if len(modes) == 1 else "NORMAL", source, "Perception", dc, target)
+    margin = roll.total - dc
+    level = 5 if margin >= 10 else min(4, old + (margin >= 0) + (margin >= 5))
+    levels[observer.entity_id] = (level, searched or last)
+    stage = ("Unrevealed", "Presence", "Direction", "Location", "Targetable", "Exposed")[level]
+    engine._append_event("CHECK_ROLLED", source, actor_id=observer.entity_id, target_ids=(target.entity_id,),
+                         payload={"actor": roll.model_dump(mode="json"), "dc": dc, "success": margin >= 0, "check": "Perception", "detection": stage})
+    return level
+
+
+def break_veil(engine, actor, when):
+    """A veil can break on movement or a hostile act, either by its own rule or the caster's terms. Each enemy gets a check at once
+    against one that outlasts a hostile act."""
+    from .ability_checks import ordinary_check_bonus
+
+    for layer in list(actor.conditions.values()):
+        kind = (layer.data.get("rule") or {}).get("veil")
+        if not kind or kind == "area":
+            continue
+        caster = engine.state.actors[layer.source_actor_id]
+        if kind == when or any(c.source_definition_id == layer.source_definition_id and (c.data.get("rule") or {}).get("veil_ends") == when
+                               for c in caster.conditions.values()):
+            engine._remove_condition_instance(actor, layer.instance_id, layer.source_definition_id)
+        elif when == "hostile":
+            for foe in foes(engine, actor):
+                if veil(engine, foe, actor) is layer:
+                    _detect(engine, foe, actor, layer, ordinary_check_bonus(engine, foe, "WIS", "Perception") or 0, layer.source_definition_id)
+
+
 def after_move(engine: Any, mover: ActorState) -> None:
     """A hidden creature that ends a move where an enemy can see it is found (table ruling) -- not while it stays in the
     area it hid in with Hide in Darkness."""
+    break_veil(engine, mover, "move")
     iid = hidden(mover)
     if iid is None or concealment_permission(engine, mover, (mover.conditions[iid].data or {}).get("inside")):
         return
@@ -121,6 +178,7 @@ def after_attack(engine: Any, actor: ActorState, target: ActorState, hit: bool, 
     from .typed_executor import bears_mark
     from .typed_reactions import _typed
 
+    break_veil(engine, actor, "hostile")
     iid = hidden(actor)
     if iid is None:
         return
@@ -238,20 +296,15 @@ def search_modes(engine: Any, actor: ActorState, target: ActorState | None = Non
     return modes
 
 
-def pending_search_modes(engine: Any, actor: ActorState, target: ActorState, source: str) -> set[str]:
-    """The modes of a Search check that will actually roll (``source`` names the Search).
-
-    No engine rule adds a pre-roll target response, so this is search_modes; callers
-    that roll keep using this name.
-    """
-    return search_modes(engine, actor, target)
-
-
 def search(engine: Any, actor: ActorState, bonus: int, source: str) -> list[str]:
     """The Search action: a Wisdom (Perception) check against each hidden enemy's Stealth total; the ones it beats are
     found. Where sound is dimmed around either of them (Pure Darkness) the check has Disadvantage."""
     found = []
     for foe in foes(engine, actor):
+        if layer := veil(engine, actor, foe, search=True):
+            level = _detect(engine, actor, foe, layer, bonus, source, engine.state.round_number)
+            if level >= 4 and not hidden(foe):
+                found.append(foe.entity_id)
         iid = hidden(foe)
         if iid is None:
             continue
@@ -265,7 +318,7 @@ def search(engine: Any, actor: ActorState, bonus: int, source: str) -> list[str]
             reveal(engine, foe, source, "found")
             found.append(foe.entity_id)
             continue
-        modes = pending_search_modes(engine, actor, foe, source)
+        modes = search_modes(engine, actor, foe)
         roll = _check(engine, actor, bonus, next(iter(modes)) if len(modes) == 1 else "NORMAL", source, "Perception", dc, foe)
         success = roll.total >= dc
         engine._append_event("CHECK_ROLLED", source, actor_id=actor.entity_id, target_ids=(foe.entity_id,),

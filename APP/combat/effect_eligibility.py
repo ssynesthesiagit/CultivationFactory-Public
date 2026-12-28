@@ -160,6 +160,11 @@ def eligible(ctx, effect, *, include_deferred=False):
     # Printed "deals <type> damage" preconditions (Cutting Wind): the compiler stamps
     # requires_dealt_damage_type on the modifier's rows; they run only when this strike
     # actually dealt that type to its target.
+    if effect.get('requires_damage'):
+        from .gate2_engine import dealt_since
+        roll, roller = ('SAVE_ROLLED', ctx.target) if ctx.save_result else ('ATTACK_ROLLED', ctx.actor)
+        if not dealt_since(ctx.engine, ctx.actor, ctx.target, roll, roller, ctx.damage_source):
+            return False
     if effect.get('requires_dealt_damage_type'):
         if not _dealt_this_strike(ctx, effect['requires_dealt_damage_type']):
             return False

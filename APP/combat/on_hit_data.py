@@ -363,6 +363,9 @@ def roll_aspect(ctx: Any, name: str, dc: int, check: dict[str, Any] | None = Non
     bonus += pb if check.get("bonus") == "pb" else int(check.get("bonus") or 0)
     if check.get("double_pb_from_cl") and int(numbers.get("cl") or 0) >= int(check["double_pb_from_cl"]):
         bonus += 2 * pb
+    if against is not None:  # the same incoming roll records as an attack, on the subject of the check
+        from .roll_modifiers import roll_modifiers
+        bonus -= sum(row["amount"] for row in roll_modifiers(engine, against, "checked", ctx.source, target=actor.entity_id, check=name))
     if check.get("boost"):
         bonus += _check_boost(ctx, name, check["boost"])
     reason = f"CHECK:{ctx.source}:{name}"
@@ -377,6 +380,17 @@ def roll_aspect(ctx: Any, name: str, dc: int, check: dict[str, Any] | None = Non
     return roll
 
 
+def trigger_dc(ctx: Any, source: Any) -> int:
+    """A check against the incoming technique, or its user's DC for an ordinary blow or push."""
+    from .effect_endings import cultivation_dc
+    from .event_filters import in_flight
+
+    incoming = in_flight(ctx.engine)
+    if incoming and incoming.actor is source and incoming.numbers.get("save_dc"):
+        return incoming.numbers["save_dc"]
+    return cultivation_dc(ctx.engine, source)
+
+
 def aspect_check(ctx: Any, eff: dict[str, Any]) -> None:
     from . import typed_executor
 
@@ -384,6 +398,12 @@ def aspect_check(ctx: Any, eff: dict[str, Any]) -> None:
     numbers = ctx.numbers or {}
     if eff.get("dc_of") == "ac" and ctx.target is not None:
         dc = int(ctx.target.armor_class) + engine._ac_modifier(ctx.target)
+    elif eff.get("dc_of") == "hit":
+        dc = engine._typed_pending_attack["total"]
+    elif eff.get("dc_of") == "trigger":
+        dc = trigger_dc(ctx, ctx.target)
+        # A returned effect uses the DC it was checked against, not the responder's.
+        ctx = replace(ctx, typed={**ctx.typed, "numbers": {**numbers, "save_dc": dc}})
     elif eff.get("dc_of") == "save_dc":
         dc = int(numbers.get("save_dc") or 10)
     elif eff.get("dc_of") == "target_save_dc":
@@ -418,7 +438,11 @@ def aspect_check(ctx: Any, eff: dict[str, Any]) -> None:
     success = roll.total >= dc
     rows = list(eff.get("on_success" if success else "on_failure") or [])
     if success and roll.total - dc >= 5:
-        rows += list(eff.get("on_success_by_5") or [])
+        rows = [*(eff.get("before_by_5") or []), *rows, *(eff.get("on_success_by_5") or [])]
+    if roll.total - dc >= 10:
+        rows += list(eff.get("on_success_by_10") or [])
+    if dc - roll.total >= 5:
+        rows += list(eff.get("on_failure_by_5") or [])
     if rows:
         typed_executor.run_effects(ctx, [dict(row) for row in rows])
     if success and eff.get("success_choices"):

@@ -1572,12 +1572,20 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
     if "source_cl_at_most_mine" in eff or eff.get("source_cl_below_mine"):  # at_most false: only what a higher Cultivation Level put there
         eff = {**eff, "max_source_cl": int(ctx.numbers.get("cl") or 1) + int(eff.get("source_cl_over") or 0) - bool(eff.get("source_cl_below_mine"))}
     check = eff.get("check")
+    retry = (check or {}).get("retry_next_round_by")
     all_instances = eff.get("count") == "all"
     holders = list(ctx.engine.state.actors.values()) if eff.get("of_technique") else typed_executor.effect_subjects(ctx, eff, harmful=False)
     for holder in holders:
         if holder is None or not holder.active:
             continue
         eligible = [row for row in found(ctx.engine, holder, eff) if not eff.get("tried") or row[1] == ctx.typed["tried"]]
+        if eff.get("steps"):
+            eligible = [row for row in eligible if parse_round(row[2].expires_on) or "TURN" in str(row[2].expires_on)]
+        if retry:
+            blocked = f"effect_round_retry:{ctx.source}:"
+            eligible = [row for row in eligible if ctx.actor.turn_flags.get(blocked + row[1]) != ctx.engine.state.round_number]
+        if eff.get("on_success") == "reinforce":
+            eligible = [row for row in eligible if (row[2].data.get("action_escape") or {}).get("skill")]
         if eff.get("maker"):
             from .event_filters import _in_state
 
@@ -1648,7 +1656,9 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
             _unweave(ctx, holder, eff, check, eligible)
             continue
         ended, bearers = 0, {}
+        base = eff
         for kind, key, item in eligible:
+            eff = base
             beaten: list[Any] = []
             label = name(item, kind)
             graded = eff.get("by_cl_gap")  # [[lowest gap (null: any), "end" | rounds suppressed | 0 | fields], ...]: the user's CL over the source's
@@ -1665,6 +1675,12 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
             else:
                 margin = _check(ctx, holder, item, check) if check is not None else 0
                 success = margin >= 0
+                if retry and margin <= -retry:
+                    ctx.actor.turn_flags[blocked + key] = ctx.engine.state.round_number
+                for minimum, changes in eff.get("by_margin", ()):
+                    if margin >= minimum:
+                        eff = {**eff, **changes}
+                        break
                 if eff.get("success_by") and margin >= eff["success_by"][0]:
                     beaten = eff["success_by"][1]
             if success and eff.get("resource_id"):  # "when this ends or suppresses an effect, gain one ..."
@@ -1709,11 +1725,34 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
                 if eff.get("to_ally_ft") and item.source_definition_id not in bearers:
                     bearers[item.source_definition_id] = _new_bearer(ctx, eff["to_ally_ft"], label)
                 _bear(ctx.engine, bearers.get(item.source_definition_id, ctx.actor), kind, item, item.expires_on if eff.get("whole") else None)
-            if success and eff.get("on_success") == "shorten":
+            if success and eff.get("on_success") == "reinforce":
+                data = item.data.copy()
+                escape = data["action_escape"]
+                data["action_escape"] = {**escape, "dc": escape["dc"] + eff["amount"], "reinforced": True}
+                if repeat := data.get("repeat_save"):
+                    data["repeat_save"] = {**repeat, "dc": repeat["dc"] + eff["amount"]}
+                ctx.engine._update_condition_data(holder, item, data, ctx.source)
+            elif success and eff.get("on_success") == "reduce":
+                typed_executor._modifier(ctx, {**eff, "duration": "until_start_of_your_next_turn"}, item.target_field,
+                                         -min(item.value, eff["amount"]), harmful=True)
+            elif success and eff.get("on_success") == "shorten":
                 from .state_events import record_instance_update
-                item.expires_on = typed_executor.effect_expiry(ctx, {"expires_on": "END_OF_TARGET_NEXT_TURN"}, holder, condition=kind == "condition")
+                when = "END_OF_TARGET_NEXT_TURN"
+                wording = "now ends with its next turn"
+                if steps := eff.get("steps"):
+                    # Duration Steps (07/03): below one round, erosion ends it at the next start.
+                    deadline = parse_round(item.expires_on)
+                    left = deadline[0] - ctx.engine.state.round_number if deadline else 1
+                    ladder = [0, 1, 10, 100, 600, 4800, 14400]
+                    rounds = ladder[max(0, sum(left > n for n in ladder) - steps)]
+                    if rounds:
+                        when = round_token(ctx.engine, rounds)
+                        wording = "now lasts one round" if rounds == 1 else f"now lasts {rounds} rounds"
+                    else:
+                        when, wording = "START_OF_TARGET_NEXT_TURN", "now ends at the start of its next turn"
+                item.expires_on = typed_executor.effect_expiry(ctx, {"expires_on": when}, holder, condition=kind == "condition")
                 record_instance_update(ctx.engine, holder, kind, key, item)
-                note(ctx.engine, ctx.source, ctx.actor, f"{holder.display_name}'s {label} now ends with its next turn.", (holder,))
+                note(ctx.engine, ctx.source, ctx.actor, f"{holder.display_name}'s {label} {wording}.", (holder,))
             elif success and eff.get("on_success", "end") != "suppress":
                 _remove(ctx, holder, kind, key, item)
                 if companions := eff.get("companions"):

@@ -55,6 +55,7 @@ WORDS = {
     "sightline": "moving into close combat would put the next shot at risk",
     "shade": "the light will suit its Dao",
     "dash": "it needs more ground to reach the enemy",
+    "search": "it looks for the one behind the veil",
     "guess": "it can try the last place the enemy was seen",
     "scout": "it checks the approach to an earlier sighting",
     "patrol": "it returns to the crossing after an unsuccessful search",
@@ -267,6 +268,8 @@ class Turn:
                 parts["arm"] = weapons.draw(info["draw"], main)
             if lookout and info.get("defense"):
                 parts["watch"] = 12 * self.dao.guard
+            if info.get("searches") and not self.foes:
+                parts["search"] = 60
             if "dash" in parts and not lookout:
                 stride = info.get("stride") or self.me.speed_ft
                 left = self.me.movement_remaining_ft

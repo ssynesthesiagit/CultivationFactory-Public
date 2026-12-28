@@ -211,6 +211,8 @@ class Worth:
             if info.get("attack") and set(candidate.target_ids) & set(self.profile.get("guesses", ())):
                 parts["harm"] = GUESS * self._share(info["damage"], self.actor.maximum_hp, self.actor.maximum_hp)
             return parts
+        if info.get("searches"):  # an enemy behind a veil: nothing can be aimed at it until it is found
+            parts["way"] = 0 if self.offered else SEARCH + 1
         caught = facts.get("hostile_damage_by_id") or {}
         targets = {foe.entity_id: foe for foe in self.foes if foe.entity_id in candidate.target_ids or foe.entity_id in caught}
         around = not targets and {foe.entity_id: foe for foe in self.foes if foe.entity_id in info.get("finds", ())}

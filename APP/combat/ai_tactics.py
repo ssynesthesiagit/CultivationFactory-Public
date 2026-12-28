@@ -374,6 +374,7 @@ def _remembered_guesses(engine, actor, known_actors, own_frame):
 def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=None):
     """Own-sheet and current cover receipt, using only the projected known roster."""
     from .gate2_engine import ac_now
+    from .stealth import foes as enemies, veil
     from .target_knowledge import located
     foes = [a for a in known_actors if a.active and relation(engine, actor, a) == ENEMY
             and located(engine, actor, engine.state.actors[a.entity_id])]
@@ -453,6 +454,8 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                     e.get("type") in {"healing", "temp_hp"} and e.get("applies_to") in {None, "target", "ally", "allies"}
                     for e in effects) else {}),
                 "non_damage_zone": non_damage_zone,
+                **({"searches": True} if action.parameters.get("stealth") == "search" and any(
+                    veil(engine, actor, foe, search=True) for foe in enemies(engine, actor)) else {}),
                 **({"finds": _found(engine, actor, action, around, foes)} if around else {}),
                 **({"harms_friend": True} if aid in friendly and action.target_kind != "SELF" and not typed.get("area") and (
                     _works_against(typed["effects"]) if effects else strike) else {}),

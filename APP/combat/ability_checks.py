@@ -522,6 +522,16 @@ def resolve_escape_check(ctx: Any, effect: dict[str, Any], dc: int,
                              payload={"actor": roll.model_dump(mode="json"), "dc": dc, "success": success,
                                       **({"ability": ability, "skill": selected_skill} if ability else escape_skill_metadata(effect)),
                                       **({"check": check_name} if check_name else {})})
+    if escape := effect.get("break_attempt"):
+        from .effect_endings import suppress
+        layer = grips[0]
+        if roll.total <= dc - 5:
+            ctx.actor.reaction_available = False
+        if success and (escape.get("reinforced") or roll.total < dc + 5):
+            escape.pop("reinforced", None)
+            suppress(ctx.actor, "condition", layer.instance_id, layer, engine=ctx.engine,
+                     by=ctx.engine.state.actors[layer.source_actor_id], boundary="start")
+            return False  # held in abeyance, not broken
     if not success:
         from .posture import stayed_held
 

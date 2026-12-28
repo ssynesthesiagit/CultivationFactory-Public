@@ -2665,6 +2665,14 @@ def edge_save(engine: Any, mover: ActorState, start: Position, end: Position, *,
             if key in mover.turn_flags:
                 continue
             dc = rule.get("dc") or zone.trigger_profile["numbers"]["save_dc"]
+            if rule.get("aspect"):
+                from .source_expressions import cultivation_check_detail, numbers_of
+                roll, passed = cultivation_check_detail(engine, mover, numbers_of(engine, mover), dc, zone.source_definition_id, rule["aspect"])
+                if not passed:
+                    return _stop(zone, row["name"], mover, "cross the edge")
+                if roll.total >= dc + rule["free_by"]:
+                    mover.turn_flags[key] = True
+                continue
             ability = max(rule["ability"].upper().split("_OR_"), key=lambda one: mover.saving_throws.get(one, 0))
             if rule.get("check"):  # "must pass a Strength check to cross"
                 from .ability_checks import ability_modifier
