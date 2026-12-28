@@ -340,10 +340,10 @@ function choices() {
 
 /** Somebody is about to go at somebody, or already does: the player fights on the board, has the game play it out, looks on or steps in. */
 function blows() {
-  const { sides, names, mine, friend, beside, aside, joins, bout, sprung, bet, waits, laid, match, over } = view.fight, hall = view.halls.find(one => one.now), does = (text, how, looks) => button(text, () => send("fight", how), looks), rest = text => does(text, ""), enter = joins ? names.map((name, side) => does(`Step in for ${name}`, String(side), side === friend ? "primary" : "")) : [];
+  const { sides, names, mine, friend, beside, aside, joins, bout, sprung, bet, waits, laid, match, over } = view.fight, hall = view.halls.find(one => one.now), does = (text, how, looks) => button(text, () => send("fight", how), looks), rest = text => does(text, ""), enter = joins.map(side => does(waits ? `Stand with ${waits}` : `Step in for ${names[side]}`, String(side), side === friend ? "primary" : ""));
   if (friend) enter.reverse();
-  return el("section", { className: "blows" }, el("p", {}, el("strong", {}, mine === null ? `${sides[0]}, against ${sides[1]}. ` : `${beside && `With ${beside}, against `}${sides[1 - mine]}. `), sprung.trim(), " ", !over && !match && aside && `${aside} `, over ? "The fight is over." : bout ? "A bout: it ends when one side is down." : "In earnest: whoever goes down may die.", view.great?.strong ? ` Push ${view.great.number} of ${view.great.of}: ${view.great.left[0]} of ${view.great.strong[0]} stand with you, ${view.great.left[1]} of ${view.great.strong[1]} against you.` : view.great?.prize && view.great.of ? ` Round ${view.great.number} of ${view.great.of}, for the ${view.great.prize.name}.` : hall ? ` Bout ${hall.now} of 2, for the signboard.` : view.you.cave ? ` For the cave ${view.you.cave.event}.` : "", waits && ` It begins when ${waits} is ready.`, laid && bet && ` You have ${laid[1]} ${bet.unit} on ${names[laid[0]]}.`),
-    el("div", { className: "act-row" }, ...waits ? [] : over ? [rest("Go on")] : mine === null ? match ? [] : friend === null ? [does("Watch", "", "primary"), ...enter] : [...enter, rest("Let it play out")] : match ? [button("Go back to the board", board, "primary"), rest("Let the rest play out")] : [does("Fight on the board", "board", "primary"), rest("Let it play out")]), bet && wager(names, bet, waits));
+  return el("section", { className: "blows" }, el("p", {}, el("strong", {}, mine === null ? `${sides[0]}, against ${sides[1]}. ` : `${beside && `With ${beside}, against `}${sides[1 - mine]}. `), sprung.trim(), " ", !over && !match && aside && `${aside} `, over ? "The fight is over." : bout ? "A bout: it ends when one side is down." : "In earnest: whoever goes down may die.", view.great?.strong ? ` Push ${view.great.number} of ${view.great.of}: ${view.great.left[0]} of ${view.great.strong[0]} stand with ${mine === null ? waits : "you"}, ${view.great.left[1]} of ${view.great.strong[1]} against ${mine === null ? "them" : "you"}.` : view.great?.prize && view.great.of ? ` Round ${view.great.number} of ${view.great.of}, for the ${view.great.prize.name}.${(view.great.meets || []).filter(one => one.round > view.great.number).map(one => ` You and ${one.name} can meet in round ${one.round}.`).join("")}` : hall ? ` Bout ${hall.now} of 2, for the signboard.` : view.you.cave ? ` For the cave ${view.you.cave.event}.` : "", waits && ` It begins when ${waits} is ready.`, laid && bet && ` You have ${laid[1]} ${bet.unit} on ${names[laid[0]]}.`),
+    el("div", { className: "act-row" }, ...waits ? match && !over && mine !== null ? [button("Go to the board", board, "primary")] : enter : over ? [rest("Go on")] : mine === null ? match ? [] : friend === null ? [does("Watch", "", "primary"), ...enter] : [...enter, rest("Let it play out")] : match ? [button("Go back to the board", board, "primary"), rest("Let the rest play out")] : [does("Fight on the board", "board", "primary"), rest("Let it play out")], view.great?.enters && button("Put your name down too", () => send("bouts", ""))), bet && wager(names, bet, waits));
 }
 
 /** Money on one of two others, before they begin. */
@@ -356,10 +356,13 @@ function wager(names, { unit, has, pays }, waits) {
 
 /** What is being sold right now. Whoever names the most has it, for a little more than the next one was ready to pay. */
 function bidding() {
-  const { name, lot, asked, unit, has, number, of } = view.great;
+  const { name, lot, asked, unit, has, number, of, most: mine, named, waits } = view.great;
+  const shown = el("details", {}, el("summary", {}, el("strong", {}, lot.name), `, number ${number} of ${of} in ${name}`), ...lines(lot.text));
+  if (!unit) return el("section", { className: "blows" }, shown, el("p", { className: "muted" }, "This sale is held for others, and you can only look on."));
+  if (mine !== null) return el("section", { className: "blows" }, shown, el("p", {}, `You go up to ${mine} ${unit}. It waits until ${waits.join(" and ")} ${waits.length > 1 ? "have" : "has"} said how far they go.`), el("div", { className: "act-row" }, button("Don't wait for them", () => send("bid", String(mine)))));
   const most = el("input", { id: "most", type: "number", min: asked, max: has, required: true, inputMode: "numeric", placeholder: asked });
-  return el("form", { className: "blows", onsubmit: event => { event.preventDefault(); send("bid", most.value); } }, el("details", {}, el("summary", {}, el("strong", {}, lot.name), `, number ${number} of ${of} in ${name}`), ...lines(lot.text)),
-    el("label", { htmlFor: "most" }, `The most you would pay. It opens at ${asked} ${unit}, and you have ${has}.`),
+  return el("form", { className: "blows", onsubmit: event => { event.preventDefault(); send("bid", most.value); } }, shown,
+    el("label", { htmlFor: "most" }, `The most you would pay. It opens at ${asked} ${unit}, and you have ${has}.${named.length ? ` ${named.join(" and ")} ${named.length > 1 ? "have" : "has"} already said how far they go.` : ""}`),
     el("div", { className: "act-row" }, most, el("button", { className: "primary", disabled: has < asked }, "Bid"), button("Let it go", () => send("bid", "0"))));
 }
 
@@ -686,8 +689,9 @@ function composer() {
     el("p", { className: "tally" }, `Successes ${you.dying.good} of 3. Failures ${you.dying.bad} of 3.`), button("Hold on", () => send("cling", ""), "primary")];
   else if (you.trial === "weighing") inside = [el("p", {}, you.way ? "Something in you has opened, and it has the shape of everything you did." : "It is over. Someone has written down everything you did."), button("Hear what it says", () => send("weigh", ""), "primary")];
   else if (view.fight) inside = [blows()];
+  else if (you.beaten) inside = [el("section", { className: "blows" }, el("p", {}, "You lie there beaten and helpless. You can speak, and what becomes of you is for whoever still stands to say. If nobody does anything to you, you are back on your feet in an hour."), el("div", { className: "act-row" }, button("Lie still for an hour", () => send("rest", ""))))];
   else if (you.trial === "offered" || "open" in you) inside = [];
-  document.querySelector("#composer").hidden = Boolean(inside) && !(inside[0]?.className === "blows" && !view.fight.match);
+  document.querySelector("#composer").hidden = Boolean(inside) && !(inside[0]?.className === "blows" && !view.fight?.match);
   document.querySelector("#climb").hidden = !view.gate;
   instead.hidden = !inside?.length;
   const tried = document.querySelector("#trial"), { event, stumbles } = you.climb || {}, errand = view.standing?.errand, storm = you.storm;
@@ -753,7 +757,7 @@ const climbs = ({ name, level, attained, needed, fed }, several) => !fed ? [el("
   : [el("p", {}, el("strong", {}, `${attained} of ${needed}`), ` attainment to level ${level + 1}${several ? ` in ${name}` : ""}`), el("progress", { max: needed, value: attained, ariaLabel: `Attainment${several ? ` in ${name}` : ""}` })];
 function standing() {
   const { kind, merit, heat, paths, shares, works, ripe, home, city, errand, board, costs, shelf, wants, books, chamber } = view.standing, { dc, bonus, astray } = view.standing.wall || {}, { purse, light = [] } = view.you, dice = light.map(one => one.die), words = STANDING[kind], fed = paths.filter(one => one.fed && one.needed);
-  const still = !errand && !view.you.storm && !document.querySelector("#composer").hidden, free = home && still, door = view.door, given = city ? { ...STANDING.sectless, board: `Work in ${city.name.replace(/^The /, "the ")}, from ${city.clerk}` } : words;
+  const still = !errand && upright(), free = home && still, door = view.door, given = city ? { ...STANDING.sectless, board: `Work in ${city.name.replace(/^The /, "the ")}, from ${city.clerk}` } : words;
   const reach = ripe && still && !ripe.gate && same(`next ${view.you.id} ${JSON.stringify(ripe)}`, () => reaching(ripe)), goes = where => send("rise", `${where} | ${reach ? reach.text() : ""}`);
   const rooms = view.caves.rooms.toSorted((a, b) => b.mine - a.mine), mine = rooms.find(one => one.mine);
   const question = el("input", { id: "question", required: true, autocomplete: "off", placeholder: "Who shut the old gate, and why?" });
@@ -763,7 +767,8 @@ function standing() {
     view.scars.shuts && fed.some(one => one.attained >= one.needed) ? el("p", { className: "at-odds" }, `You have gathered enough, and nothing moves. ${view.scars.shuts} has to heal first, and that takes days of treatment. It stands under "You".`) : null,
     kind === "sectless" ? el("p", { className: "muted" }, HEAT.findLast(([from]) => heat >= from)[1]) : null),
   view.great?.what ? greatDay(free) : null,
-  errand ? el("section", { className: "group" }, el("h3", {}, `${errand.far ? "Far from home" : errand.own ? errand.own.head : given.on}: ${errand.title}`), el("p", {}, errand.about), errand.law ? el("p", {}, `What holds for everybody in here: ${errand.law}`) : null, el("p", { className: "muted" }, errand.lead ? `${errand.lead} has taken this on, and you and ${errand.mate} came along. Do what you like here. Whether it works out depends on how ${errand.lead} does, and you learn from it as well.` : errand.far ? `${errand.mate} went with you. Every move here is a roll. Fail two of the three, and you go home with nothing.` : errand.own ? `${errand.mate} went with you. Walk away from it or fail two rolls, and ${errand.own.else}.` : given.with(errand.mate))) : null,
+  errand ? el("section", { className: "group" }, el("h3", {}, `${errand.far ? "Far from home" : errand.own ? errand.own.head : given.on}: ${errand.title}`), el("p", {}, errand.about), errand.law ? el("p", {}, `What holds for everybody in here: ${errand.law}`) : null, el("p", { className: "muted" }, errand.lead ? `${errand.lead} has taken this on, and ${errand.mate} came along.` : errand.far ? `${errand.mate} went with you. Every move here is a roll. Fail two of the three, and you go home with nothing.` : errand.own ? `${errand.mate} went with you. Walk away from it or fail two rolls, and ${errand.own.else}.` : given.with(errand.mate)),
+    view.others.some(one => !one.state) && el("p", {}, `You are all in it together. Whatever any of you does takes it further, and every roll counts. ${errand.alone ? `What comes of it is ${errand.lead ? `${errand.lead}'s` : "yours"} alone.` : `You all learn from it, and what is paid goes to ${errand.lead || "you"}.`}`)) : null,
   ripe && still ? el("section", { className: "group" }, el("h3", {}, `You can try for ${ripe.gate ? `the ${ripe.gate}` : `level ${ripe.level}`}${paths.length > 1 ? ` in ${ripe.path}` : ""}`), reach ? reach.all : el("p", {}, "This is the wall where most people stop. If it gives way, Heaven sends a storm that knows what you have done. Three answers that hold bring you through it. After three that do not, the realm stands open in you and will not settle until you have healed. Sleep first, and make ready what you can: with nothing it is harder, with two things easier."),
     ripe.gate ? el("ul", { className: "plain" }, ripe.readies.map(one => el("li", { className: "entry" }, el("p", {}, one.text), one.act ? Object.assign(button(one.act, () => send("ready", one.how)), { disabled: !one.can }) : null))) : null,
     el("p", {}, `It takes ten hours and one roll: a d20 ${bonus < 0 ? "−" : "+"} ${Math.abs(bonus)}${dice.length ? `, and ${dice.join(" + ")} from what you have understood,` : ""} against `, el("strong", {}, dc), `.${20 + bonus + dice.reduce((sum, die) => sum + Number(die.slice(2)), 0) < dc ? " Even the best throw does not reach that today. Cultivate, and turn over what you have lived through." : ""}`),
@@ -793,7 +798,7 @@ function standing() {
 /** The house that has taken the character in: what it owes them and they owe it, who teaches them, and what they have to answer for. */
 const ENDS = { fine: "a fine", work: "days of work that nobody wants to do", pain: "a beating", shame: "shame before everybody, and a rank lost", out: "the gate, for good" };
 function sect() {
-  const { name, order, size, head, creed, law, home, rank, wears, rights, stipend, month, next, turns, faults, called, master, masters, petition, eased, reads } = view.sect, idle = !document.querySelector("#composer").hidden && !view.you.storm && !view.standing?.errand, free = home && idle;
+  const { name, order, size, head, creed, law, home, rank, wears, rights, stipend, month, next, turns, faults, called, master, masters, petition, eased, reads } = view.sect, idle = upright() && !view.standing?.errand, free = home && idle;
   const small = text => el("p", { className: "muted" }, text), days = many => many === 1 ? "a day" : `${many} days`, task = one => [el("strong", {}, one.title), el("p", {}, one.about), small(`${one.place}, ${one.hours} hours. ${["", "Quiet work.", "It may turn ugly.", "People have died of it."][one.danger]}`)];
   return [el("header", {}, el("h2", {}, rank), small(`${name}, a ${size} ${order}. At its head: ${head}. You wear ${wears}.`)), el("p", {}, rights),
     el("section", { className: "group" }, el("h3", {}, "What is believed here"), el("p", {}, creed), el("p", {}, el("strong", {}, "The one law. "), law)),
@@ -975,7 +980,8 @@ function sitting() {
 }
 
 /** Whether there is time for something that takes hours or days. */
-const calm = () => !document.querySelector("#composer").hidden && view.you.trial !== "climbing" && !view.standing?.errand && !view.you.storm;
+const upright = () => !document.querySelector("#composer").hidden && !view.you.storm && !view.you.beaten;
+const calm = () => upright() && view.you.trial !== "climbing" && !view.standing?.errand;
 
 function you() {
   const one = view.you, idle = calm();
@@ -1011,13 +1017,13 @@ function you() {
 }
 
 function here() {
-  const all = view.known.filter(one => one.here), idle = !document.querySelector("#composer").hidden && !view.you.storm, free = idle && !view.standing?.errand;
+  const all = view.known.filter(one => one.here), idle = upright(), free = idle && !view.standing?.errand;
   return [el("h2", {}, view.place.name), el("p", {}, view.place.about),
     group("People", all.filter(one => one.kind === "person").map(one => row(one, toward(one.bond) ? `${one.about.replace(/\.$/, "")}. ${toward(one.bond)}.` : one.about)), "Nobody you know by name."),
     free && view.stones?.at ? button(`Go to ${the(view.stones.at)}`, () => send("yard", "")) : null,
     group("Beside you", view.others.map(other => el("li", { className: "row" }, el("strong", {}, other.name), el("span", {}, other.state === "dead" ? "Dead" : `${other.hp} of ${other.max_hp} hit points`)))),
     free && view.free && view.others.some(other => other.state !== "dead") ? button("Go your own way", () => send("part", "")) : null,
-    group("Played by others", view.elsewhere.map(other => el("li", { className: "entry" }, el("strong", {}, other.name), el("p", {}, other.place), free && other.near && button("Go to them", () => send("join", String(other.id)))))),
+    group("Played by others", view.elsewhere.map(other => el("li", { className: "entry" }, el("strong", {}, other.name), el("p", {}, `${other.place}.${other.doing ? ` In the middle of ${other.doing}.` : ""}`), free && other.near && button("Go to them", () => send("join", String(other.id)))))),
     group("Hidden here", view.soul.hidden.filter(one => one.here).map(one => el("li", { className: "entry" }, el("strong", {}, one.things), el("p", {}, `It is ${one.about}. Nobody else knows of it.`), idle && button("Take it back", () => send("unearth", String(one.id)))))),
     group("Lying here", view.known.filter(one => one.kind === "item" && one.at === view.place.name && !one.state).map(one => row(one, one.about))),
     group("Nearby", view.known.filter(one => one.kind === "place" && one.id !== view.place.id && (one.at === view.place.in || one.at === view.place.name)).map(one => row(one)))];
@@ -1050,7 +1056,7 @@ const laid = (mark, [left, top]) => { mark.style.left = `${left}%`; mark.style.t
 let road = "", abroad = false;
 const REALMS = [1, 5, 10, 15, 20, 21, 26, 31, 36, 40];  // the level at which each begins
 function map() {
-  const { roads, halls, cities, crossings, stays, region, map: sheet, standing, you: { level, max_hp, storm, trial } } = view, on = standing?.errand || halls.find(one => one.now), realm = level => REALMS.filter(from => from <= level).length, busy = storm || trial === "climbing" || document.querySelector("#composer").hidden;
+  const { roads, halls, cities, crossings, stays, region, map: sheet, standing, you: { level, max_hp, trial } } = view, on = standing?.errand || halls.find(one => one.now), realm = level => REALMS.filter(from => from <= level).length, busy = trial === "climbing" || !upright();
   const which = el("div", { className: "lands" }, [region.name, "Tianxia"].map((text, number) => el("button", { type: "button", className: "quiet", ariaPressed: String(abroad === !!number), onclick: () => { abroad = !!number; side(); } }, text)));
   const days = many => many === 1 ? "a day" : `${many} days`, set = (kind, one, near = one.plant ? "Take it" : one.riddle ? "Find out what opens it" : "Go in") => !one.days ? button(near, () => send(kind, one.title), "primary") : el("div", { className: "ways" }, one.poor ? null : button(`Ride there, ${days(one.days)}`, () => send(kind, one.title), "primary"), button(`Walk there, ${days(one.walk)}`, () => send(kind, `${one.title}, on foot`), one.poor ? "primary" : "quiet"));
   if (abroad) {

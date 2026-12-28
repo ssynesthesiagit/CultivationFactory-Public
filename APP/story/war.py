@@ -34,9 +34,11 @@ COUNT = " Of the {ours[0]} on this side {ours[1]} are still standing, and of the
 QUIET = " Then the others draw back a little, and for an hour it is quiet: people drink, tie cloth around what bleeds and call names. Next {foes} will come at {name}.{leads} Tell in a few sentences what else {name} sees of all this from where they stand, and end the passage in that quiet. Nobody comes on yet."
 LEADS = " {who} leads them all, and carries this: {prize}"
 ENDS = " That was the last push, and this side has {how}. What people will say of it: {result}{behind} Tell how it ends all around {name}, and stop among those who are left."
-BEHIND = " What was behind it all comes out now, in one thing that {name} sees or hears: {why} {clerk} has {pay} written down for {name}."
+BEHIND = " What was behind it all comes out now, in one thing that {name} sees or hears: {why} {paid}."
+PAID = "{clerk} has {pay} written down for {name}"
 WITHOUT_THEM = " The rest of it goes over them and on, without {name}."
-NOW = "({event}, at {at}: {when}. {ours} are still standing on this side and {theirs} on the other. {foes} are over there, will come at {name} next, and wait for the sign; nobody comes on in this passage.{behind})"
+NOW = "({event}, at {at}: {when}. {ours} are still standing on this side and {theirs} on the other. {foes} are over there, will come at {name} next, and wait for the sign; nobody comes on in this passage.{beside}{behind})"
+BESIDE = " {names} will meet them at the side of {name}."
 YET = " What is behind it, known to you alone until it is over: {why}"
 CAME = ("At {place}, {ours} had to give way to {theirs}.", "At {place}, {theirs} had to give way to {ours}.")
 
@@ -183,10 +185,29 @@ def goes(scene, marks: list[dict]) -> str:
                        along="; ".join(f"{_names(world, ours)} of this side stand against {_names(world, theirs)}" for ours, theirs in war["knots"][1:]))
 
 
+def joins(scene, lead: dict) -> None:
+    """A friend takes their place in the knot of whoever has gone out, and keeps it until it is over or they go."""
+    lead["data"]["war"]["knots"][0][0].append(scene.actor["id"])
+    scene.party["data"]["fight"]["sides"][0].append(scene.actor["id"])
+
+
+def parts(scene) -> None:
+    """Whoever leaves the others has left their knot as well."""
+    one = scene.actor["id"]
+    for war in (each["data"]["war"] for each in scene.players if each is not scene.actor and "war" in each["data"]):
+        for side in (war["knots"][0][0], scene.party["data"]["fight"]["sides"][0]):
+            side[:] = [each for each in side if each != one]
+
+
+def _players(scene, war: dict) -> list:
+    """The same scene for each of the players who stand in it."""
+    return [scene.beside(one["id"]) for one in scene.players if one["id"] in war["knots"][0][0]]
+
+
 def fought(scene, marks: list[dict], fights: list[dict]) -> str:
     """One push is over, in each knot as the game has fought it, the character's own first. Returns what the game master is told of all but that one."""
-    world, one, war, kind, told = scene.world, scene.actor, scene.actor["data"]["war"], standing.of(scene), ""
-    name, downs = one["name"], [0, 0]
+    world, one, war, told = scene.world, scene.actor, scene.actor["data"]["war"], ""
+    name, downs, there = one["name"], [0, 0], _players(scene, war)
     foes = sum((foes for _, foes in war["knots"]), [])
     for each, home in war["homes"].items():
         if home is None and int(each) not in foes and (lies := world.thing(int(each)))["place"] == war["at"] and not lies["state"]:
@@ -208,18 +229,24 @@ def fought(scene, marks: list[dict], fights: list[dict]) -> str:
     told += COUNT.format(ours=(war["strong"][0], war["left"][0]), theirs=(war["strong"][1], war["left"][1]))
     if war["push"] == PUSHES or not war["left"][1]:
         held = _held(war)
-        for each in war["knots"][0][0][1:]:
-            if not world.thing(each)["state"]:
-                world.feels(each, one["id"], 2, f"stood beside them at {war['place']}")
+        for each in map(world.thing, war["knots"][0][0]):
+            for player in there if each["kind"] == "person" and not each["state"] else ():
+                world.feels(each["id"], player.actor["id"], 2, f"stood beside them at {war['place']}")
         behind = ""
         if "why" in war:
-            pay = kind["pay"][2 + held]
-            standing.pay(scene, marks, pay, war["event"])
-            behind = BEHIND.format(name=name, why=war["why"], clerk=kind["clerk"], pay=f"{pay} {kind['unit']}")
-        marks += [{"type": "got" if held else "gone", "text": war["ends"][held]}, *insight.keeps(one, f"war {mortal.realm(one['body']['level'])}", f"fought at {war['place']} until it was over", 1)]
+            paid = []
+            for player in there:
+                kind = standing.of(player)
+                standing.pay(player, marks, kind["pay"][2 + held], war["event"])
+                paid.append(PAID.format(clerk=kind["clerk"], pay=f"{kind['pay'][2 + held]} {kind['unit']}", name=player.actor["name"]))
+            behind = BEHIND.format(name=name, why=war["why"], paid=", and ".join(paid))
+        marks.append({"type": "got" if held else "gone", "text": war["ends"][held]})
+        for player in there:
+            marks += insight.keeps(player.actor, f"war {mortal.realm(player.actor['body']['level'])}", f"fought at {war['place']} until it was over", 1)
         ends(scene, scene.ids)
         return told + ENDS.format(how="held" if held else "lost", result=war["ends"][held], name=name, behind=behind)
-    mortal.rest(one, False)
+    for player in there:
+        mortal.rest(player.actor, False)
     world.set("clock", world.now + HOUR)
     new, (leader, *_) = _close(scene, war), war["knots"][0][1]
     leads = LEADS.format(who=world.thing(leader)["name"], prize=treasures.told(treasures.among(scene.items(leader)))) if leader == war.get("leader") else ""
@@ -313,10 +340,11 @@ def ends(scene, about=()) -> None:
 
 # Between two pushes
 
-def now(world, one: dict) -> str:
-    war = one["data"]["war"]
+def now(scene, one: dict) -> str:
+    world, war = scene.world, one["data"]["war"]
+    friends = [each.actor for each in _players(scene, war) if each.actor is not one]
     return NOW.format(event=war["event"], at=war["place"], when="it is quiet between two pushes" if war["push"] else "nobody has struck yet", ours=war["left"][0], theirs=war["left"][1],
-                      foes=_names(world, war["knots"][0][1]), name=one["name"], behind=YET.format(why=war["why"]) if "why" in war else "")
+                      foes=_names(world, war["knots"][0][1]), name=one["name"], beside=BESIDE.format(names=listed(friends), name=one["name"]) if friends else "", behind=YET.format(why=war["why"]) if "why" in war else "")
 
 
 def view(war: dict) -> dict:

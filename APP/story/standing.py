@@ -15,7 +15,7 @@ import re
 from combat import realm_bands
 
 from . import arts, atlas, beasts, book, caves, dao, days, forming, heights, herbs, insight, manuals, mind, mortal, realm, roads, scars, sect, signs, treasures, trial
-from .world import DAY, HOUR, clock_label
+from .world import DAY, HOUR, clock_label, listed
 
 PASSAGES, SPOILT = 4, 2  # how long an errand is, and the failed rolls that spoil it
 ATTAINED = {1: 0, 2: 50, 3: 100}  # attainment points for coming through it, by how dangerous it is, times the level
@@ -44,12 +44,12 @@ KINDS = {
                 "won": "the body opens. For the first time a heat in {name} moves when told; it hurts, and nobody could mistake it. If {name} left it undone, the body stays shut instead, and this way closes for good",
                 "lost": "the body stays shut, and this way closes for {name} for good"},
 }
-FRAME = "WHAT {name} IS DOING, together with {mate}: {title}. {about} What is wrong with it, known to you alone: {wrong} "
+FRAME = "WHAT {all} ARE DOING: {title}. {about} What is wrong with it, known to you alone: {wrong} "
 ROAD = {"took": "has set out for a far place", "along": "goes along, for reasons of their own", "won": "somebody at {at} sees at once that {name} has changed, and asks what it was like there",
         "lost": "somebody at {at} asks what it was like there, and sees the answer before anybody gives one"}
 DEEP = {"won": "the last thing before the way out is what somebody has left there for whoever comes this far. It is a thing, and it is {name}'s now. Show it up close and call it by its name: {what} And it is something that no master teaches, and {name} tries it until it comes right for the first time: {teaches}. Show how that feels in the body. Then they are outside, and where the mouth was there is nothing any more",
         "lost": "they are outside again, and the mouth is still there behind them and looks just as it did before"}
-FAR = "WHERE {name} IS, far from any help, together with {mate}: {title}. {about} Whatever lives there has come as far as {rung}{beneath}. {keeps} What is wrong there, known to you alone: {wrong} "
+FAR = "WHERE {all} ARE, far from any help: {title}. {about} Whatever lives there has come as far as {rung}{beneath}. {keeps} What is wrong there, known to you alone: {wrong} "
 OWN = {  # errands for one person only, for which nobody pays: what is told of them, and what the player reads above them and of giving them up
     "proof": {"took": "will find out whether what is forming in them holds", "along": "goes along, and has reasons of their own to want to see it",
               "won": "it has held, and {name} feels in the body what is different from now on. It has a name, {what}, and somebody there says it aloud",
@@ -73,9 +73,8 @@ PARTS = (
 RIVAL = " {rival} has come for it as well, by another way, and they {act}."
 FIND = " In the middle of it something comes to light that nobody has written down yet, and {mate} sees it too. Show it up close and call it by its name: {what}"
 AGAIN = """({name} tries a way to wake once more that has shut to them for good: {title}, at {place}. {about} Take up exactly what {name} does now, and tell how they do it with all they have left. The body stays shut, plainly and for good, and nobody is hurt by it.)"""
-ALONG = "It is {lead} who has taken this on, and {name} has come along. This passage tells what {name} does now and what comes of it, and it stays in the middle of the matter: how all of it ends lies with {lead}."
 THEN = "Now the end of it, 50 to 70 words: {end}."
-BACK = "Now the end of it, {room} words. It is {when}, and {name} and {mate} are {back} {place}. Say in two sentences how it came out there, and for whom; no more money changes hands there. Then {end}."
+BACK = "Now the end of it, {room} words. It is {when}, and {all} are {back} {place}. Say in two sentences how it came out there, and for whom; no more money changes hands there. Then {end}."
 SCHOOL = " From now on they belong to a school, {name}: {about} Show who or what brought them to it. {comes}"
 TAKES = """You read what a player says their character does and answer one question: which of these things does the character take on, buy or do by it? NOTHING if they only ask about it, look at it, think about it, steal it, or do something else.
 
@@ -364,10 +363,10 @@ def take(scene, marks: list[dict], title: str) -> str:
         if "teaches" in errand:
             roads.marked(scene, errand, left=one["data"]["errand"]["find"])
         if not far:
-            return (f"({one['name']} goes in: {title}. {errand.get('entry') or f'''The way in goes {errand['by']}.'''} {errand['about']} {mate['name']} {kind['along']}. It is {clock_label(world.now)}. Tell in two or three sentences how the two of them get in, and what becomes of the way behind them. "
+            return (f"({one['name']} goes in: {title}. {errand.get('entry') or f'''The way in goes {errand['by']}.'''} {errand['about']} {mate['name']} {kind['along']}. It is {clock_label(world.now)}. Tell in two or three sentences how {_all(scene, mate)} get in, and what becomes of the way behind them. "
                     f"Then what it is like in there, who or what is there, and at the end the first small sign that something is wrong. {_far(scene, errand, mate, wrong)})")
         return (f"({one['name']} {kind['took']}: {title}, {atlas.label(far)} away, {by}. {how} {errand['about']} {mate['name']} {kind['along']}. It is {clock_label(world.now)}. Tell the way there in two or three sentences: what it was like, and what "
-                f"people said when they heard where the two of them were going. Then how they come to it, what it looks like and who or what is there, and at the end the first small sign that something is wrong. {_far(scene, errand, mate, wrong)})")
+                f"people said when they heard where {_all(scene, mate)} were going. Then how they come to it, what it looks like and who or what is there, and at the end the first small sign that something is wrong. {_far(scene, errand, mate, wrong)})")
     one["data"]["errand"] |= {"town": hired} if hired else {}
     scene.on_go(marks, errand["place"])
     world.change(mate["id"], place=scene.place["id"])
@@ -387,15 +386,20 @@ def take(scene, marks: list[dict], title: str) -> str:
     pay = f" It pays {_worth(kind, errand)}." if "pay" in kind else ""
     if hired:
         pay += f" What it is like in {hired}: {mortal.chance.choice(scene.city['lines'])}"
-    return (f"({one['name']} {kind['took'].format(**kind)}: {title}. {errand['about']} {mate['name']} {kind['along']}.{pay} It is {clock_label(world.now)}. Write how the two of them come to "
+    return (f"({one['name']} {kind['took'].format(**kind)}: {title}. {errand['about']} {mate['name']} {kind['along']}.{pay} It is {clock_label(world.now)}. Write how {_all(scene, mate)} come to "
             f"{errand['place']} and begin, what it is like, and at the end the first small sign that something is wrong. What is wrong, known to you alone: {wrong})")
+
+
+def _all(scene, mate: dict) -> str:
+    """Everybody who is out on an errand: whoever plays here, and the one who goes along."""
+    return listed([*scene.living, mate])
 
 
 def _far(scene, road: dict, mate: dict, wrong: str) -> str:
     world, name = scene.world, scene.actor["name"]
     keeper = world.thing(roads.there(world, scene.land["key"], road)["data"]["keeper"])
     beneath = treasures.carried(road["level"]) > treasures.carried(scene.actor["body"]["level"])
-    return (roads.WITHIN.format(**road) if "entry" in road else "") + FAR.format(name=name, mate=mate["name"], title=road["title"], about=road["about"], rung=mortal.rung(road["level"]), beneath=BENEATH.format(name=name, mate=mate["name"]) * beneath,
+    return (roads.WITHIN.format(**road) if "entry" in road else "") + FAR.format(all=_all(scene, mate), title=road["title"], about=road["about"], rung=mortal.rung(road["level"]), beneath=BENEATH.format(name=name, mate=mate["name"]) * beneath,
                       keeps=beasts.keeps(scene, road, keeper) if "beast" in road else KEEPS[bool(keeper["state"])].format(keeper=f"{keeper['name']}, {keeper['about'][:1].lower()}{keeper['about'][1:].rstrip('.')}"), wrong=wrong)
 
 
@@ -408,7 +412,7 @@ def now(scene) -> str:
     mate = world.thing(on["mate"])
     how = mind.HOW[mind.toward(scene, mate, mortal.chance.choice(mind.PRESSED))]
     errand = on["is"]
-    find = FIND if lead is one and on["part"] == 2 and on.get("find") and "teaches" not in errand and treasures.unknown(scene, [there := world.thing(on["find"])]) else ""
+    find = FIND if on["part"] == 2 and on.get("find") and "teaches" not in errand and treasures.unknown(scene, [there := world.thing(on["find"])]) else ""
     if find:  # it is where they are by now
         with world.saving():
             world.change(there["id"], holder=scene.place["id"])
@@ -417,13 +421,12 @@ def now(scene) -> str:
                 find += RIVAL.format(rival=rival["name"], act=mind.HOW[mind.toward(scene, rival, "weaker")])
                 world.change(rival["id"], place=scene.place["id"])
     frame = _far(scene, errand, mate, on["wrong"]) if "at" in errand else FRAME
-    return "(" + (frame + (PARTS[on["part"] - 1] + find if lead is one else ALONG)).format(**on | {"name": one["name"], "lead": lead["name"], "mate": mate["name"], "about": errand["about"], "how": how, "turn": signs.turn(scene), "what": find and treasures.told([there])}) + ")"
+    return "(" + (frame + PARTS[on["part"] - 1] + find).format(**on | {"name": one["name"], "all": _all(scene, mate), "mate": mate["name"], "about": errand["about"], "how": how, "turn": signs.turn(scene), "what": find and treasures.told([there])}) + ")"
 
 
 def last(scene) -> bool:
     """Whether an errand ends with this passage. One that has come to blows never is the last: they are fought first."""
-    on = scene.actor["data"].get("errand")
-    return bool(on) and on["part"] == PASSAGES - 1 and "fight" not in scene.party["data"]
+    return bool(scene.leads) and scene.leads["data"]["errand"]["part"] == PASSAGES - 1 and "fight" not in scene.party["data"]
 
 
 def then(scene, rolls: list[dict]) -> tuple[str, str]:
@@ -431,11 +434,15 @@ def then(scene, rolls: list[dict]) -> tuple[str, str]:
     Asked for together, it was often left out."""
     if not last(scene):
         return "", ""
-    on, name = scene.actor["data"]["errand"], scene.actor["name"]
+    with scene.led() as one:
+        return _ends(scene, one["data"]["errand"], one["name"], trial.failed(rolls))
+
+
+def _ends(scene, on: dict, name: str, stumbles: int) -> tuple[str, str]:
     kind, errand = _terms(scene, on["is"], on.get("town", "")), on["is"]
     if far := "at" in errand:
         kind = kind | {"at": on["back"]} | (DEEP if "teaches" in errand else beasts.ends(errand) if "beast" in errand else {})
-    won, deep = _done(scene, on, trial.failed(rolls)), "teaches" in errand
+    won, deep = _done(scene, on, stumbles), "teaches" in errand
     if won and deep:  # it is where they are by now, and nobody has to write it down as something new
         with scene.world.saving():
             scene.world.change(on["find"], holder=scene.place["id"])
@@ -443,7 +450,7 @@ def then(scene, rolls: list[dict]) -> tuple[str, str]:
     if "pay" not in kind and not far and "back" not in errand:
         return THEN.format(end=end), ""
     when = clock_label(max(scene.world.now, on["until"]) + on.get("days", 0) * DAY)
-    return BACK.format(room="110 to 160" if won and (deep or errand.get("own") == "rank") else "70 to 100", when=when, name=name, mate=scene.world.thing(on["mate"])["name"], back="done at" if errand["place"] == kind["at"] else "back from", place=errand["place"], end=end), f"◇ {when}, {kind['at']}"
+    return BACK.format(room="110 to 160" if won and (deep or errand.get("own") == "rank") else "70 to 100", when=when, all=_all(scene, scene.world.thing(on["mate"])), back="done at" if errand["place"] == kind["at"] else "back from", place=errand["place"], end=end), f"◇ {when}, {kind['at']}"
 
 
 def _spoilt(on: dict, more: int = 0) -> bool:
@@ -484,12 +491,12 @@ def pays(on: dict) -> bool:
 
 
 def after(scene, called: list[list[str]], stumbles: int, fell: bool) -> list[dict]:
-    """Move the errand on by the passage just recorded, and settle it after the last. ``fell``: the passage left them dying."""
+    """Move the errand on by the passage just recorded, whoever of them it was, and settle it after the last. ``fell``: the passage left them dying."""
     one, world, marks = scene.actor, scene.world, []
     data, on = one["data"], one["data"]["errand"]
     on["failed"] += stumbles
     scene.sought = on["part"] >= 2 and on.get("find")
-    if fell or "dying" in data or "fight" in scene.party["data"]:
+    if fell or any("dying" in each["data"] for each in scene.living) or "fight" in scene.party["data"]:
         return marks  # this one is over when they have come to, and its end is still to be told, also if somebody saved them at once. After blows, too
     on["part"] += 1
     kind, errand = _terms(scene, on["is"], on.get("town", "")), on["is"]
@@ -993,7 +1000,7 @@ def view(scene) -> dict | None:
             "ripe": able and ({"gate": mortal.REALMS[mortal.realm(level + 1)], "readies": _readies(scene)} if _gate(one, able) and "open" not in data else (ahead := scene.world.bodies.ahead(one, able)) | {"foundations": forming.offered(one, ahead["foundations"]), "form": heights.form(one, able, level + 1) if _gate(one, able) and level >= forming.GATE else None}) | {"path": able, "level": one["body"]["paths"][able]["level"] + 1},
             "paths": [{"name": path, "level": row["level"], "attained": data.get("attained", {}).get(path, 0), "needed": need(one, path), "fed": path in fed} for path, row in one["body"]["paths"].items()],
             "shares": SHARES[(how := dao.method(one))["shares"]].format(**how) if len(fed) > 1 else "", "works": fed[0] if len(fed) > 1 and how["shares"] == "OWNER_DISTRIBUTED" else "",
-            "city": town and unit and {"name": town, "clerk": giver["clerk"]}, "errand": on and {"title": on["title"], "about": on["is"]["about"], "law": on["part"] > 1 and on["is"].get("law"), "mate": scene.world.thing(on["mate"])["name"], "lead": lead is not one and lead["name"], "far": "level" in on, "own": lead is one and "own" in on["is"] and {key: OWN[on["is"]["own"]][key].format(what=on["is"]["what"]) for key in ("head", "else")}},
+            "city": town and unit and {"name": town, "clerk": giver["clerk"]}, "errand": on and {"title": on["title"], "about": on["is"]["about"], "law": on["part"] > 1 and on["is"].get("law"), "mate": scene.world.thing(on["mate"])["name"], "lead": lead is not one and lead["name"], "far": "level" in on, "alone": "own" in on["is"], "own": lead is one and "own" in on["is"] and {key: OWN[on["is"]["own"]][key].format(what=on["is"]["what"]) for key in ("head", "else")}},
             "board": [] if on else [shown(errand) for errand in board(scene)], "books": kind.get("books"), "chamber": kind.get("chamber"),
             "costs": {what: {"text": f"{cost} {unit}" if cost else "for nothing", "can": mine >= cost} for what, cost in kind.get("costs", {}).items()},
             "shelf": [{"name": each["name"], "text": treasures.text(each), "cost": {"text": says(scene, each["cost"]), "can": mine >= each["cost"]}} for each in shelf(scene)] if here and unit else [],
