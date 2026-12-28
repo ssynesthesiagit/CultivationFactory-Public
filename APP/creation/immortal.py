@@ -123,8 +123,10 @@ class Workshop:
     def fitted(self, design: Design) -> Design:
         """The design after a change: every piece that still goes with it stays, the others go."""
         made = {**FIRST, **design, "factors": [], "burdens": []}
-        if made["source"] not in self.sources:
-            made["source"] = self.source_rows(made)[0]["id"]
+        for field in ("source", "second_source"):  # its ability may have learned a choice since: the first one is what it was made with
+            if made[field] not in self.sources:
+                made[field] = next((key for key in self.sources if key.partition("@")[0] == made[field]), "")
+        made["source"] = made["source"] or self.source_rows(made)[0]["id"]
         if made["second_source"] and not self.source(made):
             made["second_source"] = ""
         if made["second_dao"] not in immortal.partners(made["dao"], self.who["cl"]):

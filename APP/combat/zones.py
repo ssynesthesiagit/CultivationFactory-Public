@@ -342,7 +342,7 @@ def sync_walls(engine: Any) -> None:
                     for cell in grid.footprint_cells(actor.position, engine._footprint(actor.entity_id))}
         for zone in walls:
             rule = zone.trigger_profile["wall"]
-            cells = {(cell.x, cell.y) for cell in zone.affected_cells} - {tuple(row["cell"]) for row in zone.trigger_profile.get("openings") or []}
+            cells = {(cell.x, cell.y) for cell in zone.affected_cells} - opened - {tuple(row["cell"]) for row in zone.trigger_profile.get("openings") or []}
             overlapping = occupied
             if rule.get("height_ft") is not None:
                 bottom = int(rule.get("base_altitude_ft", 0))
@@ -471,6 +471,9 @@ def _leaves_with_its_creature(ctx: Any, spec: dict[str, Any]) -> bool:
 def create(ctx: Any, spec: dict[str, Any], *, at: Position | None = None) -> ZoneState | None:
     """Place the zone an ability leaves (once per activation, anchor and place mark) at its aim point, around its user, or ``at`` a chosen space."""
     engine, actor = ctx.engine, ctx.actor
+    if (obj := (spec.get("wall") or {}).get("object")) and obj.get("improve"):
+        from .object_layers import improved
+        spec = {**spec, "wall": {**spec["wall"], "object": improved(ctx, obj)}}
     key = ("zone_created", ctx.source, _anchor_id(ctx, spec), spec.get("mark"))
     if ctx.damage_cache.get(key):
         return None
@@ -572,7 +575,8 @@ def _create(ctx: Any, spec: dict[str, Any], center: Position) -> ZoneState | Non
     engine, actor = ctx.engine, ctx.actor
     if spec.get("mark_limit"):
         from .mark_limits import _mark_id, reserve_mark_slot
-        reserve_mark_slot(engine, {_mark_id(spec["mark"], actor.entity_id)}, ctx.formula(spec["mark_limit"]), ctx.source)
+        if not reserve_mark_slot(ctx, {_mark_id(spec["mark"], actor.entity_id)}, ctx.formula(spec["mark_limit"])):
+            return None
     zone_id = f"zone:typed:{actor.entity_id}:{engine.state.event_sequence + 1}"
     wall = spec.get("wall")
     if spec.get("menu_parts"):
@@ -728,6 +732,7 @@ def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_i
         concentration_link=bool(duration.get("concentration")) and not _leaves_with_its_creature(ctx, spec), duration_rounds=_duration_rounds(duration),
         created_round=engine.state.round_number,
         trigger_profile={"kind": KIND, "name": spec.get("name"), "terrain": list(spec.get("terrain") or []),
+                         **({"domain": dict(spec["domain"])} if "domain" in spec else {}),
                          **({"ability": spec["ability"]} if spec.get("ability") else {}),
                          **({"clock_actor": ctx.target.entity_id, "start_of_owner_turn": ctx.target.turns_started + 1}
                             if duration.get("kind") == "until_start_of_its_next_turn" else {}),
@@ -1273,6 +1278,10 @@ def remove(engine: Any, zone: ZoneState, reason: str) -> None:
 
         let_go(engine, zone, reason)
     engine._append_event("ZONE_REMOVED", zone.source_definition_id, actor_id=zone.owner_id, payload={"zone_id": zone.zone_id, "reason": reason})
+    if opened_cells(zone):
+        from .routes import close
+        sync_walls(engine)
+        close(engine, zone)
     # Native ending dispatch owns wall aftermath and inside reconciliation once.
     becomes = zone.trigger_profile.get("becomes")
     if becomes and reason not in ("REPLACED", "SPENT", "DISPELLED", "UNWOVEN"):  # its time or its Concentration ran out: what the area settles into
@@ -1678,6 +1687,10 @@ def _run_trigger(engine: Any, zone: ZoneState, creature: ActorState, trigger: di
         return
     if trigger.get("requires_mark") and not _marked_by_owner(zone, creature, str(trigger["requires_mark"])):
         return
+    from .stealth import sign_hidden
+    if (any(row.get("beside_center") for row in trigger["effects"]) and zone.owner_id in engine.state.actors
+            and sign_hidden(creature, engine.state.actors[zone.owner_id], "route")):
+        return
     base = trigger.get('id') or trigger.get('name')
     if overlap := zone.trigger_profile.get("overlap"):
         base = overlap["area"]
@@ -1753,6 +1766,8 @@ def _run_trigger(engine: Any, zone: ZoneState, creature: ActorState, trigger: di
             activate(engine, owner, ctx.source, {**_area_origin(zone, None), "fixed": 1} if strikes else None, action=action):
         from . import typed_executor
         typed_executor.run_effects(ctx, typed["effects"])
+    if trigger.get("spend_area"):
+        remove(engine, zone, "SPENT")
     if zone.trigger_profile.get("trap"):
         if extra := zone.trigger_profile.pop("then", None):
             from .state_events import record_zone_update
@@ -1874,6 +1889,8 @@ def fire_trigger(engine: Any, zone: ZoneState, creature: ActorState, moment: str
         if moment in (trigger.get("on") or []) and not (forced and trigger.get("voluntary")) and _applies(engine, zone, creature, trigger):
             if moment == "enter" and _enters_hazard(engine, zone, creature):
                 return
+            if trigger.get("conflict") and not _prevails(engine, zone, creature, trigger["conflict"], moment):
+                continue
             _run(engine, zone, creature, trigger, moment)
             if not creature.active or engine.state.terminal_result is not None:
                 return
@@ -2426,6 +2443,10 @@ def on_moved(engine: Any, mover: ActorState, start: Position, end: Position, *, 
             continue
         inside = _inside(engine, mover, zone)
         if now and not was and (inside or (entry_at is not None and mover.position == live_endpoint)):
+            if (zone.trigger_profile.get("profile") or {}).get("fallback"):
+                from .state_events import record_zone_update
+                zone.trigger_profile.setdefault("entries", {})[mover.entity_id] = start.model_dump()
+                record_zone_update(engine, zone)
             fire_trigger(engine, zone, mover, "enter", forced=forced)
             if forced and not reappeared:
                 fire_trigger(engine, zone, mover, "forced")
@@ -2667,9 +2688,11 @@ def edge_save(engine: Any, mover: ActorState, start: Position, end: Position, *,
             if key in mover.turn_flags:
                 continue
             dc = rule.get("dc") or zone.trigger_profile["numbers"]["save_dc"]
+            bonus = max(((z.trigger_profile.get("profile") or {}).get("traverse", 0) for z in typed_zones(engine)
+                         if start in z.affected_cells or end in z.affected_cells), default=0) if rule.get("aspect") or rule.get("check") else 0
             if rule.get("aspect"):
                 from .source_expressions import cultivation_check_detail, numbers_of
-                roll, passed = cultivation_check_detail(engine, mover, numbers_of(engine, mover), dc, zone.source_definition_id, rule["aspect"])
+                roll, passed = cultivation_check_detail(engine, mover, numbers_of(engine, mover), dc - bonus, zone.source_definition_id, rule["aspect"])
                 if not passed:
                     return _stop(zone, row["name"], mover, "cross the edge")
                 if roll.total >= dc + rule["free_by"]:
@@ -2679,7 +2702,7 @@ def edge_save(engine: Any, mover: ActorState, start: Position, end: Position, *,
             if rule.get("check"):  # "must pass a Strength check to cross"
                 from .ability_checks import ability_modifier
 
-                roll = engine.roll_check(modifier=ability_modifier(mover, ability, engine=engine), actor_id=mover.entity_id, reason=f"CHECK:{ability}", ability=ability)
+                roll = engine.roll_check(modifier=ability_modifier(mover, ability, engine=engine) + bonus, actor_id=mover.entity_id, reason=f"CHECK:{ability}", ability=ability)
             else:
                 roll = engine._roll_save(mover, ability, dc, zone.source_definition_id)
             mover.turn_flags[key] = bool(roll and roll.total >= dc)
@@ -2721,6 +2744,13 @@ def edges_refused(engine: Any, mover: ActorState, *, teleport: bool = False) -> 
         return None
     return lambda start, end: next((stop for zone, row, way, stop in bars if (row is None or continuous_rule_applies(engine, zone, mover, row))
                                     and _crosses(engine, mover, zone, way, start, end)), None)
+
+
+def hurts_at_start(engine, creature):
+    return any("start" in trigger.get("on", ()) and _applies(engine, zone, creature, trigger)
+               and _hurts(trigger.get("effects"), zone.trigger_profile.get("numbers") or {})
+               for zone in typed_zones(engine) if actor_inside_zone(engine, creature, zone)
+               for trigger in zone.trigger_profile.get("triggers", ()))
 
 
 def hazard_test(engine: Any, creature: ActorState, *,
@@ -3586,3 +3616,63 @@ def squares_passed_through(engine: Any, event_type: str, kwargs: dict[str, Any])
                 if mover.active:
                     fire_trigger(engine, zone, mover, "enter")
     return None
+
+
+def _prevails(engine, zone, creature, conflict, moment):
+    """Resolve only competing rules, once per pair per round. Independent triggers keep firing."""
+    from .object_interaction import standing_posts
+    from .objects import deal
+    from .state_events import record_zone_update
+    from .typed_executor import _roll
+
+    def muted(area):
+        until = area.trigger_profile['domain'].get('muted', {}).get(conflict)
+        return until and engine.state.actors[until[0]].turns_started < until[1]
+
+    def roll(area):
+        actor = engine.state.actors[area.owner_id]
+        domain, numbers = area.trigger_profile['domain'], area.trigger_profile['numbers']
+        bonus = numbers['pb'] + numbers['key_mod']
+        if domain.get('used') != current:
+            bonus += domain['bonus']
+            domain['used'] = current
+        check = engine.roll_check(modifier=bonus, actor_id=area.owner_id, reason='CHECK:Domain', skill='Domain Check')
+        engine._record_roll(check)
+        return check.total
+
+    if muted(zone):
+        return False
+    current = engine.state.round_number
+    for other in typed_zones(engine):
+        p = other.trigger_profile
+        if other.owner_id == zone.owner_id or not p.get('domain') or muted(other) or not _inside(engine, creature, other):
+            continue
+        if not any(t.get('conflict') == conflict and moment in t['on'] and _applies(engine, other, creature, t) for t in p['triggers']):
+            continue
+        first, second = sorted((zone, other), key=lambda z: z.zone_id)
+        results = first.trigger_profile['domain'].setdefault('contests', {})
+        key = conflict + ':' + second.zone_id
+        if results.get(key, [None])[0] != current:
+            a, b = roll(first), roll(second)
+            winner, loser = (first, second) if a >= b else (second, first)
+            results[key] = [current, winner.zone_id]
+            actor = engine.state.actors[winner.owner_id]
+            domain, numbers = loser.trigger_profile['domain'], loser.trigger_profile['numbers']
+            note(engine, winner.source_definition_id, actor, f'Domain Checks {a} against {b}: {actor.display_name} prevails.')
+            if abs(a - b) >= 5:
+                domain.setdefault('muted', {})[conflict] = [winner.owner_id, actor.turns_started + 1]
+            if abs(a - b) >= 10:
+                ctx = context(engine, actor, winner.source_definition_id, winner.trigger_profile['numbers'])
+                amount = _roll(ctx, ctx.dice(winner.trigger_profile['domain']['dice']), 'INTEGRITY')
+                if posts := standing_posts(engine, loser.zone_id):
+                    deal(engine, actor, posts[0], [(amount, 'UNTYPED')], ctx.source, ignore_threshold=True)
+                else:
+                    domain['integrity'] = domain.get('integrity', 5 * (numbers['pb'] + max(0, numbers['key_mod']))) - amount
+                    if domain['integrity'] <= 0:
+                        remove(engine, loser, 'DESTROYED')
+            for area in (first, second):
+                if area.active:
+                    record_zone_update(engine, area)
+        if results[key][1] != zone.zone_id:
+            return False
+    return True

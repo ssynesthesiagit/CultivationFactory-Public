@@ -287,6 +287,11 @@ def stats(zone: Any) -> dict[str, Any] | None:
     ac, hp = _formula(rule.get("ac"), numbers), _formula(rule.get("hp"), numbers)
     if ac is None or hp is None:
         return None
+    for layer in zone.trigger_profile.get("layers_on_object", ()):
+        hp += layer["hp"]
+        ac = max(1, ac + layer.get("ac", 0))
+        if "threshold" in layer:
+            rule = {**rule, "threshold": max(_formula(rule.get("threshold"), numbers) or 0, layer["threshold"])}
     if zone.trigger_profile.get("cracked"):  # any hit breaks it
         rule, hp = {**rule, "threshold": 0, "resist": [], "resist_below_cl": False}, 1
     if rule.get("half_hp"):  # halve the wall's printed HP after all improvements
@@ -606,6 +611,12 @@ def _damage(engine: Any, zone: Any, section: Any, amount: int, source: str, kind
         owner = engine.state.actors[zone.owner_id]
         engine._spend_resource(owner, pool, min(amount, owner.resources[pool]), source)
     kept = "wall" if row["scope"] == "wall" else key
+    if left <= 0 and zone.trigger_profile.get("layers_on_object"):
+        from .object_layers import defer
+        if delayed := defer(engine, zone.trigger_profile):
+            zone.trigger_profile = {**delayed, WALL_KEY: row["hp"]}
+            record_zone_update(engine, zone)
+            return
     if left <= 0 and (zone.trigger_profile.get("held") or []).count(kept) < row["layers"]:
         left = row["reset_hp"]
         zone.trigger_profile = {**zone.trigger_profile, "held": [*(zone.trigger_profile.get("held") or []), kept],

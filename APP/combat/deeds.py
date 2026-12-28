@@ -69,7 +69,7 @@ def return_stolen(ctx: Any, row: dict[str, Any]) -> None:
 
 def transfer_burden(ctx: Any, row: dict[str, Any]) -> None:
     """One wound or harmful condition leaves another creature the user picks and lands on the subject."""
-    from .effect_endings import found
+    from .effect_endings import found, may_change
     from .needle import CHOICE, ask, checkpoint_id
     from .typed_executor import run_effects
 
@@ -95,7 +95,7 @@ def transfer_burden(ctx: Any, row: dict[str, Any]) -> None:
     if picked.startswith("wound:"):
         engine._heal(bearer, burden.payload["hp_damage"], ctx.source, ctx.actor.entity_id)
         run_effects(ctx, [{"type": "damage", "applies_to": "target", "flat": burden.payload["hp_damage"], "damage_types": [burden.payload["damage_type"]]}])
-    else:
+    elif may_change(ctx, bearer, burden):
         engine._remove_condition_instance(bearer, picked, ctx.source, expected=burden, actor_id=ctx.actor.entity_id)
         engine._apply_condition(subject, burden.condition_id, ctx.source, ctx.actor.entity_id, expires_on=burden.expires_on, data=burden.data)
 
@@ -103,10 +103,13 @@ def transfer_burden(ctx: Any, row: dict[str, Any]) -> None:
 def move_condition(ctx: Any, row: dict[str, Any]) -> None:
     """The user's condition of this name leaves whoever bears it and lands, with the time it has left, on the target
     ("jump the Shroud to another enemy", Lightning Chooses the Rod)."""
+    from .effect_endings import may_change
     engine = ctx.engine
     for bearer in engine.state.actors.values():
         for key, held in list(bearer.conditions.items()):
             if bearer is not ctx.target and held.source_actor_id == ctx.actor.entity_id and held.condition_id.split(".")[-1] == row["condition"]:
+                if not may_change(ctx, bearer, held):
+                    continue
                 engine._apply_condition(ctx.target, held.condition_id, ctx.source, ctx.actor.entity_id, expires_on=held.expires_on, data=held.data)
                 engine._remove_condition_instance(bearer, key, ctx.source, expected=held, actor_id=ctx.actor.entity_id)
 
@@ -126,3 +129,24 @@ def karma(engine: Any, reader: Any, creature: Any) -> list[str]:
         other = engine.state.actors[ties.most_common(1)[0][0]]
         facts.append(f"its strongest thread runs {_direction(reader.position, other.position)[1]} of you")
     return facts
+
+
+def draw_linked(engine, participant):
+    """Either endpoint can trigger the same pull; spend the round before moving either one."""
+    from .effect_eligibility import once_gate
+    from .source_expressions import numbers_of
+    from .typed_executor import run_effects
+    from .zones import context
+
+    for other in list(engine.state.actors.values()):
+        for held in list(other.conditions.values()):
+            if other is not participant and held.source_actor_id != participant.entity_id:
+                continue
+            if not (row := (held.data.get('rule') or {}).get('linked_motion')) or held.condition_id.startswith('condition:typed.suppressed.'):
+                continue
+            maker = engine.state.actors[held.source_actor_id]
+            key = '_round_link:' + held.instance_id
+            if maker.active and other.active and not once_gate(engine, maker, key, 'round'):
+                once_gate(engine, maker, key, 'round', spend=True)
+                ctx = context(engine, maker, held.source_definition_id, numbers_of(engine, maker), [other])
+                run_effects(ctx, [row])

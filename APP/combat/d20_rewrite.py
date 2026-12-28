@@ -408,6 +408,8 @@ def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, contex
 def _matters(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dict[str, Any], roll: Any, open_rows: list) -> bool:
     """Whether a fixed change turns the outcome, alone or together with the others open as well: a paid one with those that cost
     nothing, a free one with every one its owner can pay for, so that the free one comes first and the paid one decides."""
+    if row.get("branches"):
+        return not row.get("within_die") or context["ac"] - roll.total <= _signed(engine, row, actor, roller, roll)
     if row["op"] not in ("bonus", "plain") and (not row.get("value") or row["when"] == "before"):
         return True
     changed, now = _changed(engine, actor, row, _signed(engine, row, actor, roller, roll), context, roll), succeeded(engine, context, roll)
@@ -589,13 +591,24 @@ def _rows(engine: Any) -> list[tuple[Any, dict[str, Any]]]:
             if actor_id in engine.state.actors for row in rows if row.get("block") == BLOCK]
 
 
+def _branch(engine, actor, row, roller, context, roll):
+    """The outcomes were fixed when the layer was made. Offer only ones still legal at the roll."""
+    from .save_context import pick
+    choices = {b["name"]: {**row, **b} for b in row["branches"] if _qualifies(engine, actor, {**row, **b}, roller, context, roll)}
+    if not choices:
+        return None
+    chosen = pick(engine, actor, "roll_branch", row["name"], list(choices), subject=roller,
+                  trigger=_roll_name(engine, context), optional=False, preferred=list(choices)[:1])
+    return choices.get(chosen[0]) if chosen else None
+
+
 def rewrite(engine: Any, roll: Any) -> Any:
     """The final roll, after every ability that may change it has been used or passed on."""
     rows = [pair for pair in _rows(engine) if not pair[1].get("held_back")]
     roller = engine.state.actors.get(roll.actor_id)
     if roller:
         rows.extend((roller if rule.get("chooser") == "target" else engine.state.actors[c.source_actor_id], {**rule, "held": c})
-                    for c in roller.conditions.values() if (rule := c.data.get("rewrite")))
+                    for c in roller.conditions.values() if (rule := c.data.get("rewrite")) and not c.condition_id.startswith("condition:typed.suppressed."))
     context = engine.d20_context(roll) if rows else None
     if context is None or roller is None or roll.natural_result is None or context["auto_fail"]:
         return roll
@@ -619,8 +632,16 @@ def rewrite(engine: Any, roll: Any) -> Any:
                     engine, actor, row, roller, context, roll, [pair for pair in rows if (pair[0].entity_id, pair[1]["key"]) not in done]):
                 continue
             done.add(option)
-            accepted = _accepts(engine, actor, row, roller, context, roll, price)
-            if (held := row.get("held")) and (accepted or row.get("consume") == "next"):
+            if row.get("branches"):
+                engine._remove_condition_instance(roller, row["held"].instance_id, row["feature_id"])
+                row = _branch(engine, actor, row, roller, context, roll)
+                if not row:
+                    continue
+                row.pop("held")
+                accepted = True
+            else:
+                accepted = _accepts(engine, actor, row, roller, context, roll, price)
+            if (held := row.get("held")) and not row.get("recurring") and (accepted or row.get("consume") == "next"):
                 if row.get("upkeep"):
                     engine._update_condition_data(roller, held, {**held.data, "rewrite": {**held.data["rewrite"], "ways": row["upkeep"]}}, row["feature_id"])
                 elif row.get("on"):  # a stored die on an independent mark or blessing

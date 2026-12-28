@@ -100,6 +100,11 @@ def settle(world, key: str) -> None:
     settle_city(world, land["key"], land["map"]["town"])
 
 
+def sights(land: dict, *towns: str) -> list[str]:
+    """What one passes on the way between these towns: a road in wild country has sights of its own in place of the land's."""
+    return next((own for town in towns if (own := cities.get(land["key"], town).get("road"))), land["wayside"])
+
+
 def settle_city(world, region: str, town: str) -> None:
     """The city's page adds to the places and people already there."""
     if city := cities.get(region, town):

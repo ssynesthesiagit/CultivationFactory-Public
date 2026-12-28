@@ -122,6 +122,9 @@ def _available_weapons(engine, actor, words=(), *, include_busy=False, include_n
     from .catalog_queries import catalog_fact
     from .condition_requirements import condition_present
     from .item_uses import retirement_record
+    from .typed_executor import condition_rules
+
+    gear_inactive = not include_busy and any(rule.get("gear_inactive") for rule in condition_rules(actor))
     disabled = {c.data.get("disables_action") for c in actor.conditions.values()
                 if retirement_record(c) or not include_busy or c.data.get("dropped_at") or c.data.get("held_by")
                 or c.condition_id == "condition:typed.disarmed"}
@@ -145,7 +148,7 @@ def _available_weapons(engine, actor, words=(), *, include_busy=False, include_n
             continue
         parameters = action.parameters or {}
         typed = parameters.get("typed") or {}
-        if source in disabled:
+        if source in disabled or gear_inactive and (item is not None or parameters.get("requires_held_weapon")):
             continue
         if not typed.get("weapon"):
             if include_native and (not words or any(word in action.display_name.lower() for word in words)):

@@ -103,7 +103,7 @@ def travels(scene, marks: list[dict], title: str) -> str:
         return met
     far, by, how = atlas.sets_out(scene, marks, town, foot)
     scene.passes((world.now // DAY + far) * DAY + mortal.chance.choice(walls.hours(scene, town)) * HOUR)
-    sight = mortal.chance.choice(land["wayside"]).rstrip(".")
+    sight = mortal.chance.choice(roads.sights(land, title, leaves.get("title") or land["map"]["town"])).rstrip(".")
     place, wall = world.named(standing.of(scene)["at"], "place") if back else roads.there(world, land["key"], town), walls.gate(town)
     world.happened(f"{who} left for {title}.", place=scene.place["id"], region=land["key"], reach="town", about=scene.ids, at=world.now - far * DAY)
     if late := walls.shut(wall, world.now):

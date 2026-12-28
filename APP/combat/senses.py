@@ -360,6 +360,8 @@ def perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = F
     one unchanged pair of projected creatures, keyed by their identities,
     squares, condition ids and the ability whose shot sees its own way (shot_geometry.sight_action). Outside a pass every call computes afresh.
     """
+    if any(c.data.get("suspended") for c in viewer.conditions.values()):
+        return False
     if enumeration_cache(engine) is None:
         # No candidate pass to share into: the key below would be built and thrown away
         # (invariant_query computes afresh without a cache), and building it json-dumps
@@ -562,7 +564,9 @@ def hears(engine: Any, viewer: Any, seen: Any) -> bool:
     from .typed_executor import cant_hear, condition_rules
     from .zones import muffled
 
-    return (is_creature(seen) and _within(engine, viewer, seen, EARSHOT_FT) and not concealed(seen) and not veil(engine, viewer, seen)
+    from .stealth import sign_hidden
+
+    return (is_creature(seen) and not sign_hidden(viewer, seen, "sound") and _within(engine, viewer, seen, EARSHOT_FT) and not concealed(seen) and not veil(engine, viewer, seen, sense="sound")
             and not cant_hear(viewer) and not muffled(engine, viewer) and not muffled(engine, seen)
             and not any(rule.get("undetectable") for rule in condition_rules(seen)) and physical_sight(engine, viewer, seen))
 

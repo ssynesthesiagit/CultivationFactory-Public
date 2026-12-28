@@ -1172,3 +1172,39 @@ The brothers judge the great bouts and sell a pack train safe passage sworn agai
 - The doors of the sealed armouries show as rusty lines in the black cliff. A little fresh rust falls with each blow in the wrestling yard.
 - A single stroke on the deep bell puts the legs back under a frightened spearman. The cook rings it himself when the men are slow to come on wall duty.
 Gate: 18 | 3 | The Man Under Iron, a hot footprint under the bell rope | Swear your safe conduct with a bare knee against the pillar so the bone hears it. | Up from the raiders' track comes the voice of the last man left behind asking his file to wheel about.
+
+## Brass Belly
+8 | 16.0 24.2 | by the west road from Ketu-Market of Red Dust, with the empty tubs
+Bell Tester Ulmari | A small woman of 68 who holds a tuft of raw cotton to each ear when she asks a visitor to strike the bell. | She rang the bell while her son went from court to court under the market. In six he could see the hammer fall through a grating and hear nothing. She is paying pot boys to break a jar in each of those courts at the first stroke of the alarm.
+The first fort on the trail got its name from a great brass bell cast out of weights that the captain found light. There are houses for three thousand inside the stakes now. The alarm still gives them as long to get out as it gave forty.
+- In the weighing market a man can put up his cart for auction at one end of the street and buy a seat on it at the other.
+- The cooks fry little rounds of dough and sell three for a copper. If the coin outweighs the cakes the buyer gets a fourth.
+- In the monthly flight to the east gate each lodger takes a sleeping mat rolled round a stone the weight of the neighbour they have promised to carry.
+Gate: 19 | 2 | The Brass Infant, a baby's face in the lip of the great bell | Walk the way out to the east gate before taking a room. | A little brass face opens its mouth in the grass and a whole team of oxen trots into it at the sound of the stable bell.
+
+## Saltstairs
+7 | 14.7 23.8 | up the shelves of white stone two days out from Brass Belly
+Brine Reader Neduvo | A long man of 52 with eight white eyelashes left, who dips an egg in each pan and marks how high it floats. | He found a spring of sweet water coming up through the bottom of the best salt pan. He plugged it with his shirt. Now he needs twelve loads of clay before the water eats through to the next pan down.
+The second fort has stood for thirty years on a flight of salt pans. The temple bought a formation just wide enough to take in the steps. When the salters turn over in bed they put a foot in the pickle.
+- Girls and boys earn a copper after lessons painting a black stripe on each white stair so that people can come down it at noon.
+- The potters make a tub with two lids. A white cloth between them turns yellow if the gall eats through the first, and the carter has time to change tubs.
+- At the shadow play one sees every cut the sawyer made in the hide, and somebody always calls out what he got for it.
+Gate: 18 | 1 | The Weeping Aunt, a salt face with two clean tracks down the cheeks | Rinse the dust off your feet in the lower trough before you climb. | Beyond the steps a woman wrings a wet cloth over the salt and the skin of anyone who comes to help comes away in her hands.
+
+## Cradle Ford
+8 | 13.6 23.3 | up the cut from Saltstairs to the rope baskets over the ford
+Bank Walker Sivendi | A woman of 43 with a shaved head and one very long arm, who walks beside the water with her fingertips in it. | Her mother was a spirit of this river. She can feel a flood coming as far up as the second bend. Yesterday the pull came from below the ford, so tonight she is moving the sick to the high bank.
+The third fort was ten years old last rain. The river is ankle deep until a beast in the hills takes its weight off the source. Loaded carts go through the water. The injured come across in great wicker cradles slung from ropes.
+- By the west landing a whole cart stands on end in the rock where the last flood drove it. The baskets must clear the tips of its shafts.
+- A demon at the toll bench pays for every minute a passenger hangs over the water past the time agreed. He keeps a small bowl of silver ready for head winds.
+- In the infirmary people learn to eat with either hand. The cook ties up his good arm to show how it is done.
+Gate: 18 | 1 | The Upturned Heel, a wet footprint on the underside of the landing | Give the cradle hands the name of somebody who will know you on the far bank. | Bare feet walk across the tops of the ropes and stop over each occupied basket to tip it out.
+
+## Post Forty-Seven
+5 | 13.2 22.8 | a day north from Cradle Ford, following the cuts in the high grass
+Floor Listener Arumban | A thickset man of 35 with a flat ear who puts a spoon to the ground and his ear to the handle before he pitches a tent. | He heard the same three knocks under the ground at the last post, the day before the hill opened. He has sent his wife ahead to lay ropes across the cracks on the road to the ford.
+The fourth fort has been here three months. Forty-seven is the number of the load of stakes on the carter's bill. If it stands ten years the people who put their houses in pawn to build it may give it a name.
+- The stakes still have their carrying loops. At the first tremor the cook puts a pair of strong backs to each of the two that hold his roof up.
+- Where a foot the size of a village pressed the grass into the salt, a little yellow root comes up. The diggers have sold the first crop for enough to redeem two houses.
+- There are forty bedrolls and forty pairs of boots at the door of the common shed. The boots point towards Cradle Ford.
+Gate: 17 | 0 | The Tenant, a pair of clay feet just inside the stakes | Show which bundle you will leave behind at the alarm. | A crack runs beside the path, keeping pace with the last walker until it is wide enough to take a cart.

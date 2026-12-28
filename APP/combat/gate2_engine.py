@@ -201,7 +201,9 @@ def turn_end_rules(engine, actor) -> None:
     from . import asset_anchor_runtime, penalty_instances, save_context, typed_executor, prefight as spirit_traditions, action_text as escape_options, condition_text, area_safety, on_hit_data, effect_endings
     from .typed_reactions import dispatch
 
+    from .object_interaction import autonomous
     dispatch(_turn_end_event, engine, actor)
+    dispatch(autonomous, engine, actor)
     dispatch(condition_text.repeat_one, engine, actor)
     dispatch(spirit_traditions.restore_suppressed, engine, actor)
     dispatch(area_safety._turn_ended, engine, actor)
@@ -4584,6 +4586,10 @@ class Gate2Engine:
         if not origin_valid(self, actor, action):
             return False
         typed = action.parameters.get("typed") or {}
+        if action.parameters.get("routes"):
+            from .targeting import through_mark
+            if through_mark(actor, target, action):
+                return True
         if sense := typed.get("within_sense"):
             from .senses import reach
             max_ft = reach(self, actor, sense, target)

@@ -122,7 +122,7 @@ Failed: The judges found a whole table missing from the bank's reckoning and the
 Since: Collectors of the White Chip Bank take the fence rents and the Bent Elbow Guild has to hire its own tables by the day.
 
 ## A Handle for Every Man
-small | head | House of Koura | Rush Coat Brotherhood
+small | head Muneoka Genpachi | House of Koura | Rush Coat Brotherhood
 The packers elect their head by dropping pot handles into the baskets of the candidates. Each working member gets one handle. The Koura want the foreman who lets them buy pots before sorting. They hire every idle sailor on the mole to pack a single bowl for the voyage home. The sailors earn a vote and get their passages paid when the foreman wins.
 - There is a queue for work at the troughs an hour after the last bale went in.
 - A ship is taking on a hundred bowls in a hundred separate parcels.

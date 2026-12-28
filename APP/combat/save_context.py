@@ -283,8 +283,14 @@ def ongoing_damage_save(engine: Any, event_type: str, kwargs: dict[str, Any]) ->
         target = engine.state.actors.get(target_id)
         if target is None or not target.active:
             continue
+        from .concentration import break_fragile
+        break_fragile(engine, target)
         for condition, rule in condition_rule_instances(target):
-            if rule.get("ends_on_damage"):
+            if rule.get("ends_on_damage") == "layer":
+                from .concentration import end_recipient
+                end_recipient(engine, engine.state.actors[condition.source_actor_id], condition.source_definition_id, target,
+                              "DAMAGED", applied_sequence=condition.applied_sequence)
+            elif rule.get("ends_on_damage"):
                 engine._remove_condition_instance(target, condition.instance_id, condition.source_definition_id)
         for condition in list(target.conditions.values()):
             if not is_active_typed_condition(condition):

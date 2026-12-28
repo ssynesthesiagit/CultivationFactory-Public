@@ -15,7 +15,7 @@ from pathlib import Path
 import random
 import re
 
-from . import afar, beasts, book, cores, houses, mind, mortal, mysteries, peoples, powers, roads, spirits, treasures, war
+from . import afar, beasts, book, cities, cores, houses, mind, mortal, mysteries, peoples, powers, roads, spirits, treasures, war
 from .world import DAY, HOUR, World, named, own, plain
 
 SEASON = 15  # days
@@ -132,7 +132,8 @@ def people(world: World, land: dict) -> list[dict]:
 def _comes(world: World, land: dict, at: int, town) -> None:
     """Whoever dies or goes away leaves a room empty, and after some days somebody moves in whom nobody there knows."""
     here = [one for one in people(world, land) if "spirit" not in one["data"]]
-    now, lived, rooms = Counter(world.town(one["place"]) for one in here), Counter(town(one["at"]) for one in land["people"]), {}
+    began = [*land["people"], *cities.get(land["key"], land["map"]["town"]).get("people", ())]
+    now, lived, rooms = Counter(world.town(one["place"]) for one in here), Counter(town(one["at"]) for one in began), {}
     for row in land["newcomers"]:
         rooms.setdefault(town(row.partition(" | ")[0]), []).append(row.split(" | "))
     for where, rows in rooms.items():  # nobody takes the place of a lone keeper on the road

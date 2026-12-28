@@ -107,3 +107,25 @@ def max_hp(ctx, row):
                                     expires_on=effect_expiry(ctx, row, subject, condition=True), data={"label": label})
         held = next(held for held in subject.conditions.values() if held.condition_id == name)
         bind(ctx.engine, subject, held, amount, label=label, current_delta=amount, expiry_current_delta=-amount, current_floor=1)
+
+
+def restore(ctx, row):
+    """Treat one identified loss. Reduce its own receipt so its expiry cannot refund the same points twice."""
+    from dataclasses import replace
+    from .effect_endings import may_change, treatment
+    from .typed_executor import block_healing, default_subjects
+
+    for subject in default_subjects(ctx, row):
+        for key, loss in subject.maximum_hp_adjustments.items():
+            if loss.amount >= 0:
+                continue
+            injury = subject.conditions[key]
+            if not may_change(ctx, subject, injury):
+                break
+            margin = treatment(ctx, subject, injury, row['check'])
+            if margin >= 0:
+                gain = change(ctx.engine, subject, key, min(0, loss.amount + row['amount']), ctx.source,
+                              ctx.actor.entity_id, label=loss.label)
+                if gain and margin >= 5 and row.get('heal'):
+                    block_healing(replace(ctx, target=subject, targets=[subject]), {'applies_to': 'target', 'flat': gain})
+            break

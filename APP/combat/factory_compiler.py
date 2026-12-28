@@ -2461,6 +2461,7 @@ def _generic_reaction(mechanic_id: str, mechanic: dict[str, Any], *, pb: int, nu
     # requires_shield. typed_reactions reads both before it offers the reaction.
     rows = [{
         "feature_id": mechanic_id, "block": "generic", "name": mechanic["name"], "kind": match.kind,
+        **{flag: activation[flag] for flag in ("family", "announcement") if activation.get(flag)},
         **({"range_scale": mechanic["range_scale"]} if mechanic.get("range_scale") else {}),
         **({"subject_relation": mechanic["subject_relation"]} if mechanic.get("subject_relation") else {}),
         **({"allow_self_source": True} if mechanic.get("allow_self_source") is True else {}),
@@ -3846,6 +3847,11 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             typed["source"] = part.get("form_of") or typed["source"]
         elif (part.get("activation") or {}).get("requires_state"):  # a printed "Requirement: Active X"
             row.parameters["requires_condition"] = "condition:typed.state." + part["activation"]["requires_state"]
+        for flag in ("family", "fragile"):
+            if value := (part.get("activation") or {}).get(flag):
+                row.parameters[flag] = value
+        if routes := (part.get("activation") or {}).get("routes"):
+            row.parameters["routes"] = routes
         if delay := (part.get("activation") or {}).get("delay"):
             row.parameters["delay"] = delay
         for needs in ("needs", "needs_target"):  # states of combat/event_filters.py
@@ -3876,6 +3882,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             row.parameters["inert"] = True  # it can only hurt whoever presses it: off the computer's menu, the player's to press
         if isinstance(typed, dict):  # its targets must hear the user (Deafened, 2024); its shots ignore Half Cover
             record = mechanics.get(str(typed.get("option_of") or typed.get("source") or "")) or {}
+            if words := (part.get("activation") or {}).get("announcement"):
+                typed["announcement"] = words
             typed.update({flag: record[flag] for flag in ("half_cover_materials", "requires_hearing", "voiceless", "ignores_half_cover", "ignores_cover", "through_solid") if record.get(flag)})
     # A command follows its own rule, not the timing of the rite that called the creature.
     for command in summon_rules.owner_actions(creatures, owner_id=actor_id, short=short, numbers=numbers):

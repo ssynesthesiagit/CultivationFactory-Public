@@ -536,6 +536,10 @@ def ac(engine: Any, target: Any) -> int:
 
     total = sum(row["amount"] for row in _rows(engine, target.entity_id, "defense")
                 if row["kind"] == "ac_in_state" and _in_state(engine, target, target, row["requires_self"]))
+    from .typed_executor import condition_rules
+    if any(rule.get("gear_inactive") for rule in condition_rules(target)):
+        from .armour import body_armor_ac
+        total -= body_armor_ac(engine, target)
     for condition in target.conditions.values():
         change, least = int((condition.data or {}).get("ac") or 0), (condition.data or {}).get("ac_least")
         total += change if least is None else max(change, min(0, least - target.armor_class))  # "ac_least": it lowers it no further than this

@@ -162,7 +162,7 @@ Failed: Mukta brought forty coats and a pan of salt to the count. Medha had to b
 Since: The grain family takes the hire money for every coat let in the Watch and pays the widows by the patch.
 
 ## Supper up to the ankles
-great | head | The Ledge Owners | The Red Silt Family
+great | head Dhondu Nadkar | The Ledge Owners | The Red Silt Family
 Nirjhar's high ditch keeps the seed farms green and the bottom course of the wall damp. His elders have promised to replace him if the water ever reaches a tenant's bed. Kesar moves a tenant into a disused lime pit below the lowest cave and lends him a very low bed. She invites the elders to eat there at the hour the seed plots take their turn. She wants a ditch master who will close the high cut for good.
 - A wall porter is carrying a bed down a ladder with all four legs tied in a separate bundle.
 - The masons have taken their lime trough out into the sun and a tenant has drawn a doorstep on the rim.

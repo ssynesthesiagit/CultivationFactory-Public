@@ -670,6 +670,10 @@ def suppress_area(ctx: Any, row: dict[str, Any]) -> None:
             ctx.rider(f"{ctx.action.display_name}: {_label(engine, zone)} holds.")
     elif check:
         dc = save_dc(engine, zone)
+        if bonus := (zone.trigger_profile.get("profile") or {}).pop("resist_first", 0):
+            from .state_events import record_zone_update
+            record_zone_update(engine, zone)
+            dc += bonus
         on_hit_data.aspect_check(ctx, {"name": check.get("name") or "Check", "dc": dc, "check": {**check, "area": sorted(ground_names(zone))},
                                          "on_success": [*hurt, {**apply, "until": row.get("until")}, *copy.deepcopy(row.get("on_success") or [])],
                                          "on_success_by_5": [*([{**apply, "until": row["until_by_5"], "extend": True}] if row.get("until_by_5") else []),

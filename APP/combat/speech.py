@@ -35,6 +35,8 @@ def _record(action: Any) -> tuple[str, str]:
 
 def needs_voice(action: Any) -> bool:
     """Whether using this action needs its user's voice. A ``voiceless`` upgrade makes it silent instead."""
+    if action is not None and (action.parameters.get("typed") or {}).get("announcement"):
+        return True
     if action is not None and (action.parameters.get("typed") or {}).get("voiceless"):
         return False
     record, option = _record(action)
@@ -58,7 +60,22 @@ def record_needs_voice(record: str, option: str = "") -> bool:
 
 def row_needs_voice(row: dict[str, Any]) -> bool:
     """A Reaction or passive row (combat/typed_reactions.py) whose ability needs its user's voice."""
-    return bool((rules().get("needs_voice") or {}).get(str(row.get("feature_id") or "")))
+    return bool(row.get("announcement") or (rules().get("needs_voice") or {}).get(str(row.get("feature_id") or "")))
+
+
+def announce(engine, actor, source, words):
+    """The words carry even if the creature that spoke them is invisible."""
+    from .senses import EARSHOT_FT
+    from .stealth import reveal
+    from .zones import muffled
+
+    reveal(engine, actor, source, "spoke")
+    listeners = [other.entity_id for other in engine.state.actors.values() if other.active and other is not actor
+                 and engine._distance_actor_to_actor(actor, other) <= EARSHOT_FT
+                 and not muffled(engine, other) and can_hear_from(engine, actor, other, source)]
+    if listeners and not muffled(engine, actor):
+        engine._append_event("PASSIVE_TRIGGERED", source, actor_id=actor.entity_id,
+                             payload={"audience_actor_ids": listeners, "log": f"Heard: {words}"})
 
 
 def voiceless(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
@@ -129,4 +146,6 @@ def can_hear_from(engine: Any, speaker: Any, listener: Any, source: str = '') ->
         action = engine.action_catalog.get(source)
         if action is not None and action.parameters["typed"]["source"] in seen and can_see(engine, listener, speaker):
             return True
-    return not cant_hear(listener)
+    from .stealth import sign_hidden
+
+    return not cant_hear(listener) and not sign_hidden(listener, speaker, "sound")

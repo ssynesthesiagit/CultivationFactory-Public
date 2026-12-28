@@ -483,6 +483,10 @@ def named_with(action: Any, words: Any) -> bool:
     return any(re.search(rf"\b{word}\b", named) for word in words)
 
 
+def family_barred(actor, params):
+    return bool(params.get("family")) and any(rule.get("bars_family") == params["family"] for rule in condition_rules(actor))
+
+
 def _technique_barred(actor: Any, action: Any) -> bool:
     """Condition or area rules: ``bars_techniques`` is true for every Aspect technique, or names the effect kinds it keeps from being
     used ("weapon": delivered with one; "somatic": worked with the hands, so neither a weapon's attack nor a spoken one); ``bars_system``: whole systems (combat/chosen_system.py); ``bars_named``: abilities of any kind
@@ -492,7 +496,7 @@ def _technique_barred(actor: Any, action: Any) -> bool:
     if ((action.parameters or {}).get("blessing") or {}).get("giver", actor.entity_id) != actor.entity_id:
         return False  # a button somebody else's ability hands it ("Break the Seal") is no cultivation of its own
     typed = (action.parameters or {}).get("typed") or {}
-    if is_sealed(actor, key_of(action), typed.get("aspect")):
+    if family_barred(actor, action.parameters) or is_sealed(actor, key_of(action), typed.get("aspect")):
         return True
     if (closed := chosen_system.barred(actor)) and typed.get("source") and chosen_system.closes(closed, typed["source"]):
         return True

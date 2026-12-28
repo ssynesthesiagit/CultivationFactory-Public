@@ -122,7 +122,7 @@ Failed: The pit masters found one of the seven before supper and paid him out of
 Since: The Bolster Fleet sets the price for opening a trunk and the Pit Brothers take their old places at the saw for wages.
 
 ## The wool in the listening jars
-great | head | The Terrace Heirs | The Long Drop Company
+great | head Bhiku Londhe | The Terrace Heirs | The Long Drop Company
 A climbing master who stays up after a double alarm loses command. Keshav still inspects the roof of the crew hall. Sagar hires a singer from Ghantapura to give the double call inside a vacant upper room opposite. Sagar stuffs wool into the jars that carry sound up to the roof. The crews below will swear their master stayed up and elect somebody willing to finish the tower.
 - A singer is trying a single note in all the upper rooms that look down on the climbers' hall.
 - The wool dealer has sold a flock's winter clip to a man with a house in the warmest part of town.

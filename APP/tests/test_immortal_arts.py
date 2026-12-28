@@ -40,6 +40,16 @@ def test_every_piece_offered_can_be_built():
 
     lost = [(dao["id"], part["id"]) for dao in immortal.divinities().values() for part in dao["factors"].values() if part.get("does") and not built(dao, part)]
     assert lost == []
+
+    def goes(dao, part, burden):
+        under = [key for key in (part["does"].get("after") or [])[:1] if key != part["id"]]
+        taken = [burden["id"], *["witness_required"] * ("on_broken" in burden["does"])]  # what a broken witness costs asks for the witness
+        return any(immortal.mechanic_for(art(key, dao["id"], [*under, part["id"]], taken), have, rich, "art")
+                   for key in (IGNITE, "tianxia.talent.water.living_current_water_pressure#water_whip", "tianxia.talent.blood.blood_mending"))
+
+    lonely = [(dao["id"], burden["id"]) for dao in immortal.divinities().values() for burden in dao["burdens"].values() if burden.get("does")
+              and not any(goes(dao, part, burden) for part in dao["factors"].values() if part.get("does"))]
+    assert lonely == []  # every drawback that says it does something goes with one of its Divinity's own pieces
     wall = immortal.mechanic_for(art("tianxia.talent.blood.blood_mending", "CREATION", ["barrier_creation"]), have, rich, "art")
     assert not any(row.get("applies_to") == "target" for row in wall["effects"])  # its healing goes to a friend, not to whoever stands where the wall rises
 
@@ -132,6 +142,18 @@ def test_restricted_mandate_falls_only_for_a_leading_or_major_source_from_26():
         return immortal.price(design, workshop.source(design), workshop.who)["complexity"]
 
     assert (mandate(25, 2), mandate(26, 1), mandate(26, 2), mandate(26, 7)) == (9, 9, 8, 8)
+
+
+def test_an_art_older_than_its_abilitys_choices_opens_on_that_ability():
+    """Otherwise a look at it on the bench raised another ability instead."""
+    from creation.immortal import Workshop
+    from tests.h1_support import sheet
+    from tests.test_mythic_realms import _talents
+
+    workshop = Workshop(sheet([*_talents("water", 6), "FIRE_BASE_IGNITE"], cl=20))
+    old = art("FIRE_BASE_IGNITE", "BINDING", ["restrained"])
+    kept = workshop.fitted(old)
+    assert kept["factors"] == ["restrained"] and workshop.source(kept)["name"] == workshop.source(old)["name"]
 
 
 def test_a_group_counts_the_first_target_and_keeps_the_source_roll():

@@ -147,6 +147,14 @@ def reason(engine, actor, target, action):
     return None
 
 
+def through_mark(actor, target, action):
+    """An owned signature can supply distance, but never sight or line of effect."""
+    if routes := action.parameters.get("routes"):
+        from .typed_executor import condition_rule_instances
+        return next((held for held, rule in condition_rule_instances(target) if held.source_actor_id == actor.entity_id
+                     and rule.get("reach_once") in routes), None)
+
+
 @pure
 def in_range(engine, actor, target, action, known=None):
     """Recipient and portable range queries measure a remembered aim, never hidden movement."""

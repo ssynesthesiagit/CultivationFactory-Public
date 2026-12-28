@@ -416,10 +416,8 @@ def end_recipient(engine: Any, caster: Any, source: str, bearer: Any, reason: st
 
     for iid, row in list(bearer.conditions.items()):
         if owned(iid, row):
-            del bearer.conditions[iid]
-            engine._append_event("CONDITION_REMOVED", source, actor_id=row.source_actor_id,
-                                 target_ids=(bearer.entity_id,), payload={"condition_id": row.condition_id,
-                                 "instance_id": iid, "reason": reason})
+            engine._remove_condition_instance(bearer, iid, source, actor_id=row.source_actor_id, expected=row,
+                                              payload={"condition_id": row.condition_id, "instance_id": iid, "reason": reason})
     for mid, row in list(bearer.modifiers.items()):
         if owned(mid, row):
             del bearer.modifiers[mid]
@@ -534,6 +532,17 @@ def steady(actor: Any, kinds: list[Any]) -> bool:
 def end_all_held(engine: Any, actor: Any, reason: str) -> None:
     for instance_id, _state in held(actor):
         end_held(engine, actor, instance_id, reason)
+
+
+def break_fragile(engine, actor):
+    """Any damage ends each fragile copy, including those maintained behind the latest one."""
+    copies = [state for _, state in held(actor)]
+    if actor.concentration:
+        copies.append(actor.concentration)
+    for state in copies:
+        action = engine.action_catalog.get(state.source_definition_id)
+        if action and action.parameters.get("fragile"):
+            end_copy(engine, actor, state.started_sequence, "DAMAGED")
 
 
 def end_all_copies(engine: Any, actor: Any, reason: str) -> None:

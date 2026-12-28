@@ -533,6 +533,10 @@ def _landing_cells(engine: Any, actor: Any, action: Any, where: str) -> frozense
     from .gate2_runtime_models import Position
     levels = standing_levels(engine)
 
+    if where == "visited":
+        return frozenset((cell["x"], cell["y"], cell.get("z", 0)) for event in engine.events
+                         if event.event_type == "MOVEMENT_COMMITTED" and event.actor_id == actor.entity_id
+                         for cell in event.payload["path"])
     if where.startswith("next_to:"):  # "a space adjacent to any Bloodied creature": next to one in any of these states
         from .event_filters import _in_state
         from .target_knowledge import can_see
@@ -691,7 +695,7 @@ def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: Any
         return motion.obscured_at(engine, cell)
     if where == "across a threshold":
         return zones.crosses_threshold(engine, actor, actor.position, cell)
-    if where and (where in ("remains", "origin", "water", "behind_barrier") or where.startswith(("beside:", "next_to:", "marked:"))):
+    if where and (where in ("visited", "remains", "origin", "water", "behind_barrier") or where.startswith(("beside:", "next_to:", "marked:"))):
         return True  # the anchor cells above are the whole rule
     if where:
         return any(zones._inside(engine, actor, zone, position=cell) for zone in _areas_named(engine, actor, where))
@@ -833,7 +837,7 @@ def payment_text(ctx: Any) -> str:
     slot = {"ACTION": "the Action", "BONUS_ACTION": "the Bonus Action", "REACTION": "the Reaction"}.get(economy)
     paid = [slot] if slot else []
     for resource, amount in action.costs:
-        if amount > 0:
+        if amount > 0 and not resource.startswith("resource:uses."):  # how often it may be used is no payment
             name = resource.rsplit(".", 1)[-1].replace("_", " ").title()
             paid.append(f"{amount} {name} from its resource pool")
     return (" and ".join(paid) + (" remains" if len(paid) == 1 else " remain") + " spent either way") if paid else "no action or resource is spent"

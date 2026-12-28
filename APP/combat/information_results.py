@@ -39,7 +39,11 @@ def read_creature(ctx, row):
     from .unmaking import cultivation_level
 
     engine, own = ctx.engine, cultivation_level(ctx.engine, ctx.actor)
-    if row.get("facts"):
+    if row.get("inspect"):
+        return _inspect(ctx, row)
+    if "facts" in row:
+        if not row["facts"]:
+            return
         for creature in ctx.targets:
             _tell(ctx, creature, [_FACTS[fact](engine, ctx.actor, creature) for fact in row["facts"]])
         return
@@ -361,3 +365,100 @@ def describe(engine, observer, facts):
         if line:
             lines.append(f"{fact.get('ability') or 'Observation'}: {line}")
     return lines
+
+
+def waiting(engine, creature):
+    for held in creature.conditions.values():
+        watch = (held.data.get('rule') or {}).get('on_act')
+        if watch:
+            yield held, 'use an attacking technique' if watch.get('attack_only') else {'technique': 'use a technique', 'hp': 'recover HP', 'temp_hp': 'gain temporary HP'}[watch['act']]
+        elif held.data.get('on_expire') or held.data.get('technique'):
+            yield held, 'let the timer expire' if held.data.get('on_expire') else 'release the stored technique'
+    for zone in engine.state.zones.values():
+        if zone.active and zone.owner_id == creature.entity_id:
+            for trigger in zone.trigger_profile.get('triggers', ()):
+                yield zone, ' or '.join(trigger['on']) + ' in the field'
+
+
+def _inspect(ctx, row):
+    """A private instant result, not permission to aim at an unseen creature."""
+    from . import stealth, target_knowledge
+    from .effect_endings import cultivation_dc
+    from .on_hit_data import roll_aspect
+    from .object_interaction import KEY
+
+    engine, reader, target = ctx.engine, ctx.actor, ctx.target
+    reach, kind = ctx.action.range_ft or 5, row['inspect']
+    distance = engine._distance_actor_to_actor
+    def tell(text, who=reader):
+        engine._append_event('PASSIVE_TRIGGERED', ctx.source, actor_id=who.entity_id,
+                             payload={'audience_actor_ids': [who.entity_id], 'log': text})
+
+    if kind == 'presence':
+        foes = [f for f in stealth.foes(engine, reader) if distance(reader, f) <= reach and
+                (target_knowledge.concealed(f) or stealth.veil(engine, reader, f))]
+        if not foes:
+            return tell('No hidden foes in reach.')
+        dc = max(max(cultivation_dc(engine, f), f.conditions[i].data.get('stealth_total', 0) if (i := stealth.hidden(f)) else 0) for f in foes)
+        margin = roll_aspect(ctx, row['check'], dc).total - dc
+        if margin >= 0:
+            text = f'Hidden foes: {len(foes)}' if margin >= 5 else 'Hidden presence'
+            if margin >= 10:
+                text += ': ' + ', '.join(_direction(reader.position, f.position)[1] for f in foes)
+            tell(text + '.')
+        return
+    if kind == 'scanned':
+        for who in ctx.targets:
+            tell('You were scanned.', who)
+        return
+    if kind == 'broadcast':
+        readers = {a.owner_id for a in engine.action_catalog.values() if a.parameters.get('family') in row['families']}
+        for who in stealth.foes(engine, reader):
+            if who.entity_id in readers:
+                tell(f"Detected: {row['text']}", who)
+        return
+    if kind == 'notice':
+        return tell('Someone tried to read your intent.', target)
+    if kind == 'intent':
+        if not target_knowledge.located(engine, reader, target):
+            return
+        enemies = [f for f in stealth.foes(engine, target) if target_knowledge.located(engine, target, f)]
+        victim = min(enemies, key=lambda f: distance(target, f), default=None)
+        intent = 'defend' if victim is None else 'attack' if distance(target, victim) <= 5 else 'pursue'
+        if victim and ctx.save_result and ctx.save_dc - ctx.save_result.total >= 5:
+            intent += ' ' + (victim.display_name if target_knowledge.located(engine, reader, victim) else 'an unseen target')
+        return tell(f'{target.display_name}: likely to {intent}.')
+    if kind == 'trigger':
+        pending = next(waiting(engine, target), None)
+        if not pending or stealth.sign_hidden(reader, target, 'prepared'):
+            return tell('No readable trigger.')
+        held, trigger = pending
+        maker = engine.state.actors[getattr(held, 'source_actor_id', None) or target.entity_id]
+    else:
+        anchor = next((obj for obj in engine.state.objects.values() if not obj.destroyed and
+                       (link := (obj.component or {}).get(KEY)) and target.entity_id in (link['holder'], link['owner'])), None)
+        maker = engine.state.actors[anchor.component[KEY]['owner']] if anchor else target
+    dc = cultivation_dc(engine, maker)
+    margin = roll_aspect(ctx, row['check'], dc).total - dc
+    if margin < 0:
+        return
+    if kind == 'trigger':
+        tell(f'Trigger: {trigger}.' + (' Remove the effect before it fires.' if margin >= 5 else ''))
+        if margin >= 10:
+            for ally in engine.state.actors.values():
+                if ally.team_id == reader.team_id and distance(reader, ally) <= reach:
+                    engine._apply_condition(ally, 'condition:typed.trigger_warning', ctx.source, reader.entity_id,
+                                            expires_on='END_OF_SCENE', unavoidable=True, data={'label': 'Trigger warning',
+                                            'rule': {'warned': held.source_definition_id, 'bonus': ctx.numbers['pb']}})
+    elif not anchor:
+        tell('No anchor found.')
+    else:
+        at = anchor.position
+        text = 'An anchor exists'
+        if margin >= 5:
+            text += ': ' + _direction(reader.position, at)[1]
+        if margin >= 10 and engine._distance_actor_to_cell(reader, at) <= reach:
+            text += f' ({at.x}, {at.y}, {at.z})'
+        tell(text + '.')
+        component = {**anchor.component, 'opening': [reader.team_id, row['sides']]}
+        engine._update_object(anchor.model_copy(update={'component': component}), ctx.source, reader.entity_id)
