@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from .relation_models import opposed
 from .relations import relation, ALLY, ENEMY, enabled
-from .read_queries import candidate_pass, memo, read_frame
+from .read_queries import candidate_pass, memo, read_frame, invariant_memo
 
 import copy
 import json
@@ -1114,10 +1114,9 @@ class Gate2Engine:
     ) -> bool:
         from .action_geometry import point
         elevated = point(self, actor).z or cell.z or self.grid.finite_heights
-        return self.grid.line_of_sight_between_cell_sets(
-            self._effect_volume(actor) if elevated else self._effect_cells(actor),
-            (cell,),
-        )
+        origin = self._effect_volume(actor) if elevated else self._effect_cells(actor)
+        return invariant_memo(self, ('sight_to_cell', tuple(origin), cell.x, cell.y, cell.z),
+                              lambda: self.grid.line_of_sight_between_cell_sets(origin, (cell,)))
 
     def _cover_bonus_actor_to_actor(self, actor: ActorState, target: ActorState) -> int:
         from .shot_geometry import reduce_cover
@@ -3272,6 +3271,8 @@ class Gate2Engine:
                 spec.pop('critical_threshold', None)
             turned = spec.get("turned") or {}  # a missed attack turned on this creature keeps the roll it was made with
             before_roll = target.position
+            from . import event_filters
+            perception = event_filters.perception(self, actor, target)
             if "roll" in turned:
                 attack_roll = turned["roll"]
             else:
@@ -3297,13 +3298,13 @@ class Gate2Engine:
             natural = attack_roll.natural_result or 0
             automatic_hit = natural >= min(critical_threshold, 20)
             provisional_hit = critical_attacks.hits(natural, total, effective_ac, critical_threshold)
-            from . import event_filters
             self._append_event("ATTACK_ROLLED", source_definition_id, actor_id=actor.entity_id, target_ids=(target.entity_id,), payload={
                 **attack_roll.model_dump(mode="json"),
                 "modified_total": total,
                 "target_ac": effective_ac,
                 "cover_bonus": cover,
                 "provisional_hit": provisional_hit,
+                **perception,
                 **event_filters.made_with(self, actor, source_definition_id),
                 **({"chosen_attack_modes": sorted(chosen_modes)} if chosen_modes else {}),
                 **({"attack_mode_removed": sorted(removed_modes)} if removed_modes else {}),

@@ -108,8 +108,8 @@ def actor_in_area(engine, actor, vertex, aim, area):
     """
     geometry = memo(engine, ('area_signature', id(area)), lambda: (area, geometry_key(area)))[1]
     key = ('area_member', id(actor), point(actor.position), geometry, point(vertex), point(aim))
-    return memo(engine, key, lambda: any(reaches(engine, vertex, aim, cell, area)
-                                        for cell in actor_positions(engine, actor)))
+    return shared_query(engine, key, lambda: any(reaches(engine, vertex, aim, cell, area)
+                                                for cell in actor_positions(engine, actor)), refs=(actor,))
 
 
 def actor_positions(engine, actor):

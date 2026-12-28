@@ -180,18 +180,17 @@ def test_backlash_only_when_damage_breaks_the_named_concentration():
 
 def test_half_damage_tracks_the_actual_recipient_of_an_attack():
     from combat import typed_executor
-    from tests.foundation_fight import ALLY, FOE
     from tests.h1_support import script
 
     f = Fight(['version.yang.gentle_sun', 'YANG_BASE_RISING_THREAD#rising_thread'], cl=12)
     action = next(a for a in f.e.action_catalog.values() if a.display_name == 'Rising Thread')
     typed = action.parameters['typed']
-    for who, amount in [(FOE, 14), (ALLY, 7)]:
-        target = f.e.state.actors[who]
+    for target, team, amount in [(f.foe, f.foe.team_id, 14), (f.ally, f.ally.team_id, 7), (f.ally, 'team:neutral', 7)]:
+        target.team_id = team
         target.armor_class = 1
         before = target.current_hp
         script(f.e, [19, 19, 4, 4, 4, 4])
-        ctx = typed_executor.Context(f.e, f.me, action, f._intent(ME, who), typed, [target], target, {})
+        ctx = typed_executor.Context(f.e, f.me, action, f._intent(ME, target.entity_id), typed, [target], target, {})
         typed_executor.run_effects(ctx, typed['effects'])
         assert before - target.current_hp == amount
 
@@ -340,12 +339,13 @@ def test_holder_state_tracks_friendly_areas_on_saves_and_item_dcs():
     from tests.foundation_fight import ALLY, FOE
     from tests.test_attunement import ARMOR
 
-    kit = _treasures('150.heaven_sound_warning_bell')
+    kit = _treasures('150.heaven_sound_warning_bell', '173.sect_guardian_heaven_bell', '438.gong_from_the_bottom_of_the_lake')
     part = dict(name='Circuit', enhancement_id='tianxia.treasure.armor_enhancement.formation_circuit_armor')
     kit['starting_kit']['resolved_treasure_armor'] = {**ARMOR, 'enhancements': [part, part]}
     f = Fight(['FORMATIONS_BASE_PREPARED_ARRAY'], kit=kit)
-    array, bell = [next(a for a in f.e.action_catalog.values() if name in a.display_name)
-                   for name in ('Prepared Array', 'Defensive Peal')]
+    assert not any('heaven_sound_warning_bell' in key or 'sect_guardian_heaven_bell' in key for key in f.me.action_ids)
+    array, gong = [next(a for a in f.e.action_catalog.values() if name in a.display_name)
+                   for name in ('Prepared Array', 'Gong From the Bottom')]
     typed = array.parameters['typed']
     ctx = typed_executor.Context(f.e, f.me, array, f._intent(ME, ME), typed, [f.me], f.me, {})
     typed_executor.run_effects(ctx, typed['effects'][:1])
@@ -353,7 +353,7 @@ def test_holder_state_tracks_friendly_areas_on_saves_and_item_dcs():
     for owner, bonus in [(FOE, 0), (ALLY, 1)]:
         zone.owner_id = owner
         assert f.e._roll_save(f.me, 'CON', 18, 'test').modifier == f.me.saving_throws['CON'] + bonus
-        for action, amount in [(bell, bonus), (array, 0)]:
+        for action, amount in [(gong, bonus), (array, 0)]:
             records = roll_modifiers.roll_modifiers(f.e, f.me, 'save_dc', action.source_definition_id)
             assert sum(row['amount'] for row in records) == amount
 
