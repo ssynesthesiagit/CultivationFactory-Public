@@ -662,4 +662,8 @@ def end_modifiers_on_ended(engine: Any, event_type: str, kwargs: dict[str, Any])
     started = payload.get("started_sequence")
     end_modifiers(engine, actor, str(source), str(payload.get("reason") or "CONCENTRATION_ENDED"),
                                 int(started) if started is not None else None)
+    if payload.get("reason") == "FAILED_DAMAGE_CHECK":
+        from .typed_reactions import on_event
+
+        on_event(engine, {"kind": "concentration_failed", "actor": actor, "subject": actor, "source_id": source})
 

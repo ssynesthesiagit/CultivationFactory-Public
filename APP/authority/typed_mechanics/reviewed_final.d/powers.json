@@ -96181,6 +96181,14 @@
          "while": "bell_tower_formation",
          "actor": "inside bell-tower formation"
         }
+       },
+       {
+        "kind": "teleported",
+        "where": {
+         "by": "enemy",
+         "while": "bell_tower_formation",
+         "actor": "inside bell-tower formation"
+        }
        }
       ]
      },
@@ -149088,7 +149096,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "upgrades": [
     {
      "of": [
@@ -149106,6 +149114,21 @@
         "mark": "Grove Node",
         "reach_ft": 60,
         "aspect": "tianxia.aspect.verdant_growth"
+       }
+      },
+      {
+       "type": "zone",
+       "zone_spec": {
+        "name": "Grove Node",
+        "shape": "cube",
+        "size_ft": 5,
+        "count": 3,
+        "ask_place": 30,
+        "at_once": 3,
+        "mark": "Grove Node",
+        "duration": {
+         "kind": "one_minute"
+        }
        }
       }
      ]
@@ -151923,14 +151946,22 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
       "SOURCE_BASE_SOURCE_PULSE"
      ],
      "set": {
-      "ignores_half_cover": true
+      "half_cover_materials": [
+       "stone",
+       "earth",
+       "soil",
+       "loose earth",
+       "brick",
+       "crystal",
+       "ore"
+      ]
      }
     }
    ]
@@ -185443,24 +185474,33 @@
   },
   "tianxia.treasure.wondrous.432.sworn_siblings_cups": {
    "text_sha256": "1f03eb955aa3f35ddabb410db8e30abc6dda3f9f0944b3fd6432d519296cf407",
-   "effects": [],
+   "effects": [
+    {
+     "type": "tie",
+     "name": "Sworn Siblings",
+     "who": "ally",
+     "applies_to": "self",
+     "split_damage": true,
+     "duration": "until_long_rest"
+    }
+   ],
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "manual_review_required"
+    "economy": "ritual",
+    "source": "printed"
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "until_long_rest"
    },
-   "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "target": {
+    "kind": "self"
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.treasure.wondrous.301.spectacles_of_the_late_magistrate": {
    "text_sha256": "24e504b7c2fe1b9976f5823105757499617d9572b4af9f6d06c0f25e70ce816c",
@@ -195163,12 +195203,180 @@
   },
   "tianxia.treasure.wondrous.107.spirit_beast_evolution_cauldron": {
    "text_sha256": "67270d3b93cb275216801c7cb1337f863aae53e837577a537243af3a31634c38",
-   "effects": [],
+   "effects": [
+    {
+     "type": "extra_targets",
+     "who": "ally",
+     "range_ft": 0,
+     "sight": false,
+     "requires_state": [
+      [
+       "kind beast|my beast_ally|my spirit",
+       "not adaptation"
+      ]
+     ],
+     "count": 1,
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Adaptation",
+       "count": 1,
+       "options": [
+        {
+         "label": "Acid resistance",
+         "effects": [
+          {
+           "type": "state",
+           "name": "adaptation",
+           "applies_to": "target",
+           "label": "Acid resistance",
+           "duration": "until_long_rest",
+           "rule": {
+            "damage_resistances": [
+             "ACID"
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "label": "Cold resistance",
+         "effects": [
+          {
+           "type": "state",
+           "name": "adaptation",
+           "applies_to": "target",
+           "label": "Cold resistance",
+           "duration": "until_long_rest",
+           "rule": {
+            "damage_resistances": [
+             "COLD"
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "label": "Fire resistance",
+         "effects": [
+          {
+           "type": "state",
+           "name": "adaptation",
+           "applies_to": "target",
+           "label": "Fire resistance",
+           "duration": "until_long_rest",
+           "rule": {
+            "damage_resistances": [
+             "FIRE"
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "label": "Lightning resistance",
+         "effects": [
+          {
+           "type": "state",
+           "name": "adaptation",
+           "applies_to": "target",
+           "label": "Lightning resistance",
+           "duration": "until_long_rest",
+           "rule": {
+            "damage_resistances": [
+             "LIGHTNING"
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "label": "Poison resistance",
+         "effects": [
+          {
+           "type": "state",
+           "name": "adaptation",
+           "applies_to": "target",
+           "label": "Poison resistance",
+           "duration": "until_long_rest",
+           "rule": {
+            "damage_resistances": [
+             "POISON"
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "label": "Faster walking",
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": 20,
+           "duration": "until_long_rest",
+           "movement_mode": "walk"
+          },
+          {
+           "type": "state",
+           "name": "adaptation",
+           "applies_to": "target",
+           "label": "Faster walking",
+           "duration": "until_long_rest"
+          }
+         ]
+        },
+        {
+         "label": "Temporary HP",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "target",
+           "formula": "5*pb"
+          },
+          {
+           "type": "state",
+           "name": "adaptation",
+           "applies_to": "target",
+           "label": "Temporary HP",
+           "duration": "until_long_rest"
+          }
+         ]
+        },
+        {
+         "label": "Climb Speed",
+         "effects": [
+          {
+           "type": "state",
+           "name": "adaptation",
+           "applies_to": "target",
+           "label": "Climb Speed",
+           "duration": "until_long_rest",
+           "climb_speed_ft": "walk"
+          }
+         ]
+        },
+        {
+         "label": "Swim Speed",
+         "effects": [
+          {
+           "type": "state",
+           "name": "adaptation",
+           "applies_to": "target",
+           "label": "Swim Speed",
+           "duration": "until_long_rest",
+           "swim_speed_ft": "walk"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "manual_review_required"
+    "economy": "ritual",
+    "source": "printed"
    },
    "range": {
     "kind": "self"
@@ -195177,12 +195385,13 @@
    "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "until_long_rest"
    },
-   "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "target": {
+    "kind": "self"
+   },
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "options": []
   },
   "tianxia.treasure.wondrous.119.ghost_warding_gate_lions": {
    "text_sha256": "3ad148af4d7f78076affe1a151478c23e1e66b08ee5e49001b529d8391f931c0",
@@ -195276,26 +195485,63 @@
   },
   "tianxia.treasure.wondrous.160.ninefold_tribulation_shelter": {
    "text_sha256": "0637671d45d19e54777694b9896187c435977feba60a6e34da783266d864abb5",
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "name": "Tribulation Shelter",
+     "applies_to": "self",
+     "inside": [
+      {
+       "id": "shelter",
+       "who": "any",
+       "name": "Tribulation Shelter",
+       "rule": {
+        "cover_from_outside": 99
+       }
+      }
+     ],
+     "centre_object": {
+      "ac": 21,
+      "hp": 500,
+      "resist": [
+       "ALL"
+      ],
+      "scope": "wall",
+      "adapts": [
+       "ACID",
+       "COLD",
+       "FIRE",
+       "FORCE",
+       "LIGHTNING",
+       "RADIANT",
+       "NECROTIC",
+       "THUNDER"
+      ]
+     }
+    }
+   ],
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "manual_review_required"
+    "economy": "ritual",
+    "source": "printed"
    },
    "range": {
     "kind": "self"
    },
-   "area": null,
+   "area": {
+    "shape": "sphere",
+    "size_ft": 60,
+    "centered_on_self": true
+   },
    "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "hours",
+    "amount": 24
    },
-   "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "target": {
+    "kind": "self"
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.treasure.wondrous.186.celestial_formation_command_board": {
    "text_sha256": "e0dae4eeef110725a2f04c510d8aebe443224d54b13177702ce0de92d168d181",
@@ -195322,26 +195568,55 @@
   },
   "tianxia.treasure.wondrous.187.nine_sun_calamity_shelter": {
    "text_sha256": "2f00950ffe1f216cfc24c40e9fadcdfd4122761c9fb77518d99d49d1935679b8",
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "name": "Calamity Shelter",
+     "applies_to": "self",
+     "inside": [
+      {
+       "id": "shelter",
+       "who": "any",
+       "name": "Calamity Shelter",
+       "rule": {
+        "cover_from_outside": 99
+       }
+      }
+     ],
+     "centre_object": {
+      "ac": 23,
+      "hp": 2000,
+      "resist": [
+       "ALL"
+      ],
+      "scope": "wall",
+      "layers": 9,
+      "reset_hp": 500
+     }
+    }
+   ],
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "manual_review_required"
+    "economy": "ritual",
+    "source": "printed"
    },
    "range": {
     "kind": "self"
    },
-   "area": null,
+   "area": {
+    "shape": "sphere",
+    "size_ft": 300,
+    "centered_on_self": true
+   },
    "cost": [],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "hours",
+    "amount": 24
    },
-   "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "target": {
+    "kind": "self"
+   },
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.treasure.wondrous.212.pulse_reading_jade_dial": {
    "text_sha256": "b27544ce25efcb98dd7761450545bcb2bc2746667c4b1fa58e9514b492952eef",
@@ -198348,12 +198623,12 @@
    "text_sha256": "0b6ea969c5f9db1dc363dfba37bda39034323a15be66d3b03fee04c357c4a71a",
    "effects": [],
    "activation": {
-    "economy": "ritual",
-    "trigger": null,
-    "requirement": null,
-    "source": "manual_review_required"
+    "economy": "action",
+    "source": "printed"
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
@@ -198362,8 +198637,60 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "target": {
+    "kind": "self"
+   },
+   "automation_coverage": "RIDERS_ONLY",
+   "options": [
+    {
+     "label": "Defensive Peal",
+     "economy": "action",
+     "use_limit": "once_per_long_rest",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "range_ft": 300,
+       "count": "any",
+       "sight": false,
+       "prefer": "all_hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "con",
+         "dc": 19,
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 10,
+            "sides": 8
+           },
+           "damage_types": [
+            "thunder"
+           ]
+          },
+          {
+           "type": "condition",
+           "condition": "stunned",
+           "applies_to": "target",
+           "duration": "until_end_of_next_turn"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.treasure.wondrous.152.storm_gathering_banner": {
    "text_sha256": "2456a479956340c3b714c5bf2acdeaaed7222d78e5b0c12a2476124d94477984",
@@ -198747,12 +199074,12 @@
    "text_sha256": "0a92f1486c765b40bb0f7b025c48585bfaeae4b65c5ea8a2b10d4b6340d67227",
    "effects": [],
    "activation": {
-    "economy": "ritual",
-    "trigger": null,
-    "requirement": null,
-    "source": "manual_review_required"
+    "economy": "action",
+    "source": "printed"
    },
-   "range": null,
+   "range": {
+    "kind": "self"
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
@@ -198761,7 +199088,9 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
+   "target": {
+    "kind": "self"
+   },
    "automation_coverage": "RIDERS_ONLY",
    "options": [
     {
@@ -198793,6 +199122,58 @@
       "size_ft": 52800,
       "centered_on_self": true
      }
+    },
+    {
+     "label": "Heaven Peal",
+     "economy": "action",
+     "use_limit": "once_per_scene",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "range_ft": 5280,
+       "count": "any",
+       "sight": false,
+       "prefer": "all_hostile",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "con",
+         "dc": 19,
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 20,
+            "sides": 8
+           },
+           "damage_types": [
+            "thunder"
+           ]
+          },
+          {
+           "type": "condition",
+           "condition": "stunned",
+           "applies_to": "target",
+           "duration": "one_minute",
+           "repeat_save": {
+            "ability": "CON",
+            "when": "end"
+           }
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -198810,7 +199191,12 @@
        "label": "Sovereign Pearl: swims 120 feet, breathes water",
        "applies_to": "self",
        "duration": "until_removed",
-       "swim_speed_ft": 120
+       "swim_speed_ft": 120,
+       "rule": {
+        "ignore_forced_from": [
+         "tianxia.aspect.water"
+        ]
+       }
       }
      ]
     }

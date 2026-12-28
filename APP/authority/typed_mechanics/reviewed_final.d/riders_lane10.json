@@ -2855,7 +2855,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#cloud_skipping_step": {
    "text_sha256": "df65a026e0ed8fb570f83181297961c77ec4f169c5b955eef67755d537537769",
@@ -3232,7 +3232,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL"
+   "automation_coverage": "CORE_WITH_RIDERS"
   },
   "tianxia.talent.monkey_style.mischievous_feint_bonus_action": {
    "text_sha256": "756c18440c18e2f3f78889b1b7ee5e8a79f747719e0866fea0badd5226e5bcc3",

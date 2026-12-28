@@ -165,6 +165,7 @@ def save_bonus_rolls(ctx: Any, subject: Any, ability: str, named: Any) -> dict[s
 
 
 def _bonus(engine: Any, subject: Any, ability: str, named: Any) -> int:
+    """A save_bonus with ``holder`` tests that state on each save, including repeats."""
     code = str(ability or "").upper()[:3]
     wanted = {str(value).lower() for value in named or ()}
     from .save_proficiencies import base
@@ -176,6 +177,10 @@ def _bonus(engine: Any, subject: Any, ability: str, named: Any) -> int:
         if not is_active_typed_condition(condition):
             continue
         rule = ((condition.data or {}).get("rule") or {}).get("save_bonus") or {}
+        if rule.get("holder"):
+            from .event_filters import _in_state
+            if not _in_state(engine, subject, subject, rule["holder"]):
+                continue
         if rule.get("proficiency"):
             if code in rule["proficiency"]:
                 proficiency_bonus = max(proficiency_bonus, int(rule.get("already_proficient") or 0)

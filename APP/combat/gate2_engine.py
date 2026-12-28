@@ -3395,6 +3395,8 @@ class Gate2Engine:
             damage_total = damage_amount(self, actor.entity_id, source_definition_id, damage_roll.roll_id, damage_total)
             if spec.get("reroll_damage") is not None:  # low dice rolled again
                 damage_total = max(0, damage_total + spec["reroll_damage"](damage_roll, damage_spec.sides))
+            if spec.get("for_kind"):
+                damage_total = spec["for_kind"](target, damage_total)
             self._append_event("DAMAGE_ROLLED", source_definition_id, actor_id=actor.entity_id, target_ids=(target.entity_id,), payload={
                 **damage_roll.model_dump(mode="json"), "critical":critical, "combined_total":damage_total,
             })
@@ -3550,6 +3552,13 @@ class Gate2Engine:
         from .deferred_damage import absorb, store
         if not unreducible:
             pending = absorb(self, target, pending)
+            for bond in target.conditions.values() if pending > 1 else ():
+                if bond.data.get("split_damage") and (partner := self.state.actors[bond.data["other_end"]]).active:
+                    share = pending // 2
+                    pending -= share
+                    self._commit_damage(partner, share, damage_type, bond.source_definition_id, source_actor_id, None,
+                                        reaction_depth=reaction_depth + 1, source_flags=("unreducible",))
+                    break
         pending = store(self, target, pending, source_definition_id, source_actor_id)
         # Typed substitutions see only what is left to lose now, after rescues, reductions and the bearer's own store.
         substituted = typed_reactions.on_damage_final(self, target, pending, damage_type,

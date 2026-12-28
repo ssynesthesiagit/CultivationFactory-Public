@@ -469,9 +469,9 @@ def _leaves_with_its_creature(ctx: Any, spec: dict[str, Any]) -> bool:
 
 
 def create(ctx: Any, spec: dict[str, Any], *, at: Position | None = None) -> ZoneState | None:
-    """Place the zone an ability leaves (once per activation and anchor) at its aim point, around its user, or ``at`` a chosen space."""
+    """Place the zone an ability leaves (once per activation, anchor and place mark) at its aim point, around its user, or ``at`` a chosen space."""
     engine, actor = ctx.engine, ctx.actor
-    key = ("zone_created", ctx.source, _anchor_id(ctx, spec))
+    key = ("zone_created", ctx.source, _anchor_id(ctx, spec), spec.get("mark"))
     if ctx.damage_cache.get(key):
         return None
     ctx.damage_cache[key] = True

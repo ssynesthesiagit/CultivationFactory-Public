@@ -34,7 +34,9 @@ def _record(action: Any) -> tuple[str, str]:
 
 
 def needs_voice(action: Any) -> bool:
-    """Whether using this action needs its user's voice."""
+    """Whether using this action needs its user's voice. A ``voiceless`` upgrade makes it silent instead."""
+    if action is not None and (action.parameters.get("typed") or {}).get("voiceless"):
+        return False
     record, option = _record(action)
     return record_needs_voice(record, option)
 

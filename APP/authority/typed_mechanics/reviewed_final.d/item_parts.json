@@ -2346,12 +2346,47 @@
   },
   "tianxia.treasure.armor_enhancement.formation_circuit_armor": {
    "text_sha256": "421d9b78990a12cc379708e8b757a90fbf6e06001e226604bb98ab985a1e2916",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "name": "formation_circuit",
+       "label": "Formation Circuit",
+       "rule": {
+        "rolls": [
+         {
+          "roll": "save_dc",
+          "scope": {
+           "source": "tianxia.treasure"
+          },
+          "amount": 1,
+          "holder": [
+           "borne $item tianxia.treasure.armor_enhancement.formation_circuit_armor",
+           "inside friendly array|inside friendly formation"
+          ]
+         }
+        ],
+        "save_bonus": {
+         "bonus": 1,
+         "holder": [
+          "borne $item tianxia.treasure.armor_enhancement.formation_circuit_armor",
+          "inside friendly array|inside friendly formation"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "manual_review_required"
+    "source": "printed"
    },
    "range": null,
    "area": null,
@@ -2359,7 +2394,7 @@
    "use_limit": null,
    "duration": null,
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.armor_enhancement.anti_corrosion_temper": {
    "text_sha256": "76088efda7ce7d48821691fbd28f5a701f36d8fd2016ce49b54e786a48a71040",
@@ -2696,20 +2731,43 @@
   },
   "tianxia.treasure.armor_enhancement.ninefold_dragon_guard": {
    "text_sha256": "37e94d8cde13a94e1d6238791e5ed9a479ad449623b3987687289669f65c1492",
-   "effects": [],
+   "effects": [
+    {
+     "type": "zone",
+     "name": "Raised Shield",
+     "inside": [
+      {
+       "id": "shelter",
+       "who": "ally",
+       "name": "Raised Shield",
+       "rule": {
+        "cover_from_outside": 5
+       }
+      }
+     ],
+     "duration": "until_start_of_your_next_turn"
+    }
+   ],
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "manual_review_required"
+    "economy": "action",
+    "source": "printed"
    },
-   "range": null,
-   "area": null,
+   "range": {
+    "kind": "self"
+   },
+   "area": {
+    "shape": "cone",
+    "size_ft": 15,
+    "include_origin": true,
+    "centered_on_self": false
+   },
    "cost": [],
    "use_limit": null,
-   "duration": null,
+   "duration": {
+    "kind": "until_start_of_your_next_turn"
+   },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.armor_enhancement.cold_iron_spirit_cage": {
    "text_sha256": "3d6668c04c3a280c3d973433e777e2a2d9397174ac3547022a4d286b6b0f0d8c",

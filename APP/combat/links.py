@@ -4,7 +4,7 @@
         The user picks the other end by target_selection's words. Without ``tether_ft`` only the first creature carries the link;
         with it both ends do, neither moves farther apart than that, and an end that goes takes the other with it. ``save``: each
         enemy among the ends rolls, and one success leaves nothing tied; ``condition``: what an enemy end suffers for it;
-        ``ground``: a fixed point may be the other end.
+        ``ground``: a fixed point may be the other end. ``split_damage``: both ends share damage without limiting movement.
   tied  {"name": "tether", "effects": [...], "reel_ft": 5, "instead": true, "ends": true}
         ``effects`` reach the other end. ``reel_ft`` pulls the first end that close and keeps the link that short (``instead``: a
         willing other end may be pulled, and nothing is shortened); ``ends`` cuts the link.
@@ -50,7 +50,9 @@ def tie(ctx: Any, row: dict[str, Any]) -> None:
     shared = {"link": name, **({"tether_ft": row["tether_ft"]} if row.get("tether_ft") else {})}
     if other is None:
         shared["tether_at"] = _burst_center(ctx, {"name": name, "within_ft": row["range_ft"]}).model_dump(mode="json")
-    ends = [first, other] if other and row.get("tether_ft") else [first]
+    if row.get("split_damage"):
+        shared["split_damage"] = True
+    ends = [first, other] if other and (row.get("tether_ft") or row.get("split_damage")) else [first]
     if row.get("save"):
         dc = int(ctx.numbers["save_dc"])
         if any(opposed(end, actor) and engine._roll_save(end, row["save"].upper(), dc, ctx.source).total >= dc for end in ends):

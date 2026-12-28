@@ -1,4 +1,4 @@
-"""Shared rules for Path bonuses and Aspect versions."""
+"""Shared rules for Path bonuses, Aspect versions, talents and treasures."""
 from combat import cost_reductions, factory_compiler
 from tests.foundation_fight import Fight, ME
 
@@ -89,3 +89,325 @@ def test_follow_up_obeys_the_weapon_and_movement_requirements():
         f = Fight(['version.barrage.' + version], kit={'starting_kit': {'items': [
             {'item_id': 'tianxia.mortal.weapon.' + kit, 'name': kit, 'quantity': 1}]}})
         assert [a.parameters.get('needs') for a in f.e.action_catalog.values() if a.display_name.endswith(': Barrage')] == expected
+
+
+def test_a_farther_button_takes_the_turns_discount():
+    seed = 'tianxia.talent.spear.spear_light_seed_spear_qi_action_60_ft_line_5_ft_wide_2_resource'
+    f = Fight(['synergy.qi.spear', seed], cl=17)
+    square, qi = f'at {f.foe.position.x},{f.foe.position.y}', lambda: f.me.resources['resource:core.qi']
+    paid = []
+    for name in ('Usual', 'Usual', None, '30 feet farther, full price', 'Usual'):  # printed: 2 Qi
+        if not name:
+            f.next_round()
+            continue
+        had = qi()
+        f.me_uses(f'Spear-Light Seed: {name} {square}')
+        paid.append(had - qi())
+    assert paid == [1, 2, 2, 2]
+    assert [f.e.action_catalog[key].parameters['typed']['area']['size_ft'] for key in f.me.action_ids if 'spear_light_seed' in key] == [60, 90]
+
+
+def test_the_farther_button_is_the_bonus_already():
+    from tests.foundation_fight import needle
+    f = Fight(['synergy.qi.air', 'tianxia.talent.air.downburst_seal_storm'], cl=17)
+    asked, usual = [], needle.ask
+    needle.ask = lambda *args, **more: asked.append(more['prompt']) or usual(*args, **more)
+    try:
+        for name in ('30 feet farther', 'Usual'):
+            f.me_uses(f'Downburst Seal: {name} at 0,2')
+            asked.append(name)
+    finally:
+        needle.ask = usual
+    assert [line.split(':')[0] for line in asked] == ['30 feet farther', 'Outer Wind Circulation', 'Usual']
+
+
+def test_drop_one_named_choice_without_losing_its_menu():
+    menu = {'type': 'choose_effects', 'options': [{'label': 'Step'}, {'label': 'Grab'}]}
+    rows = {'move': {'effects': [menu]}, 'gift': {'upgrades': [{'of': ['move'], 'drop': ['option:Grab']}]}}
+    assert factory_compiler.upgraded(list(rows), rows, 5)['move']['effects'][0]['options'] == [{'label': 'Step'}]
+
+
+def test_replace_only_the_matching_condition_inside_a_save():
+    conditions = [{'type': 'condition', 'condition': name} for name in ('blind', 'prone')]
+    change = {'match': conditions[0], 'replace': [{'type': 'reaction_denied'}, {'type': 'disadvantage'}]}
+    rows = {'base': {'effects': [{'type': 'save', 'on_fail': conditions}]},
+            'gift': {'upgrades': [{'of': ['base'], 'change': change}]}}
+    result = factory_compiler.upgraded(list(rows), rows, 10)['base']['effects'][0]['on_fail']
+    assert result == [*change['replace'], conditions[1]]
+
+
+def test_discount_on_every_use_keeps_its_floor():
+    f = Fight(['version.music.soloist', 'MUSIC_BASE_RESONANT_NOTE'])
+    source = next(a.source_definition_id for a in f.e.action_catalog.values() if a.display_name.startswith('Resonant Note'))
+    for price in (3, 3, 1):
+        paid, used = cost_reductions.quote(f.e, f.me, source, [('resource:core.qi', price)])
+        assert not used and paid[0][1] == max(1, price - 1)
+
+
+def test_a_modifier_can_ignore_only_half_cover():
+    from combat.effect_cover import passes
+
+    typed = {}
+    factory_compiler._reach_fields({'ignores_half_cover': True}, typed, 30, 5)
+    assert passes(typed) == 2
+
+
+def test_silent_casting_works_under_silence_and_does_not_trigger_voice_reactions():
+    from combat import speech, typed_reactions
+
+    voice = 'tianxia.talent.sound.thundering_voice_action_15_ft_cone_1_cp'
+    for ids, spoken in [([voice], True), ([voice, 'version.sound.voiceless_sound_scripture'], False)]:
+        f = Fight(ids)
+        action = next(a for a in f.e.action_catalog.values() if a.display_name.startswith('Thundering Voice'))
+        f._give(ME, {'type': 'condition', 'condition': 'silenced', 'applies_to': 'self', 'duration': 'until_end_of_turn'})
+        assert (speech.voiceless(f.e, f.me, None, action) is False) == spoken
+        assert typed_reactions._spoken(action.parameters['typed']) == spoken
+
+
+def test_backlash_only_when_damage_breaks_the_named_concentration():
+    from tests.h1_support import script
+
+    seal = 'tianxia.talent.space.dimensional_seal_action_60_ft_conc_1_min_2_cp'
+    f = Fight(['version.space.exile_seal_scripture', seal])
+    source = next(a.source_definition_id for a in f.e.action_catalog.values() if a.display_name.startswith('Dimensional Seal'))
+    for name, die, lost in [('other', 1, False), (source, 20, False), (source, 1, True)]:
+        before = f.me.current_hp
+        f.e._start_concentration(f.me, name)
+        script(f.e, [die, 3, 3])
+        f.e._concentration_check(f.me, 10)
+        assert (f.me.current_hp < before) == lost
+
+
+def test_half_damage_tracks_the_actual_recipient_of_an_attack():
+    from combat import typed_executor
+    from tests.foundation_fight import ALLY, FOE
+    from tests.h1_support import script
+
+    f = Fight(['version.yang.gentle_sun', 'YANG_BASE_RISING_THREAD#rising_thread'], cl=12)
+    action = next(a for a in f.e.action_catalog.values() if a.display_name == 'Rising Thread')
+    typed = action.parameters['typed']
+    for who, amount in [(FOE, 14), (ALLY, 7)]:
+        target = f.e.state.actors[who]
+        target.armor_class = 1
+        before = target.current_hp
+        script(f.e, [19, 19, 4, 4, 4, 4])
+        ctx = typed_executor.Context(f.e, f.me, action, f._intent(ME, who), typed, [target], target, {})
+        typed_executor.run_effects(ctx, typed['effects'])
+        assert before - target.current_hp == amount
+
+
+def test_half_hp_uses_the_improved_wall():
+    from types import SimpleNamespace
+    from combat.effect_cover import stats
+
+    wall = {'object': {'ac': 16, 'hp': '10+3*cl+2*cl', 'half_hp': True}}
+    assert stats(SimpleNamespace(trigger_profile={'wall': wall, 'numbers': {'cl': 10}}))['hp'] == 30
+
+
+def test_upgrade_can_choose_the_source_of_an_event():
+    events = [{'type': 'on_event', 'of': [kind], 'effects': [{'type': 'crack'}]} for kind in ('weapon', 'unarmed')]
+    upgrade = {'of': ['base'], 'for_event_of': 'weapon', 'rows': {'crack': {'on_break': [{'type': 'negate_attack'}]}}}
+    rows = {'base': {'effects': events}, 'gift': {'upgrades': [upgrade]}}
+    result = factory_compiler.upgraded(list(rows), rows, 10)['base']['effects']
+    assert ['on_break' in event['effects'][0] for event in result] == [True, False]
+
+
+def test_crack_on_the_striking_weapon_only():
+    from combat.event_filters import _in_state
+    f = Fight([], kit={'starting_kit': {'items': [{'item_id': 'tianxia.mortal.weapon.jian', 'name': 'jian', 'quantity': 1}]}})
+    f.me_hits('Jian (Straight Sword) attack')
+    f._give(ME, {'type': 'crack', 'applies_to': 'self'})
+    assert _in_state(f.e, f.me, f.me, 'struck_with_cracked')
+    f.me_hits()
+    assert not _in_state(f.e, f.me, f.me, 'struck_with_cracked')
+
+
+def test_unheard_and_unseen_are_from_the_owners_side():
+    from combat.event_filters import _in_state
+    f = Fight([])
+    for condition, state in [('deafened', 'unheard'), ('blinded', 'unseen')]:
+        f._give(ME, {'type': 'condition', 'condition': condition, 'applies_to': 'self', 'duration': 'one_minute'})
+        assert _in_state(f.e, f.me, f.foe, state)
+        assert not _in_state(f.e, f.foe, f.me, state)
+
+
+def test_half_cover_uses_all_the_materials_on_the_ray():
+    from combat.shot_geometry import scope
+    f = Fight(['tianxia.talent.source.stone_cover_pulse', 'SOURCE_BASE_SOURCE_PULSE'])
+    pulse = next(a for a in f.e.action_catalog.values() if a.display_name == 'Source Pulse')
+    f.foe.position = f.me.position.model_copy(update={'x': f.me.position.x + 4})
+    cell = f.me.position.x + 2, f.me.position.y
+    f.e.grid.cover.add(cell)
+    with scope(f.e, f.me, pulse):
+        for material, bonus in [('stone', 0), ('wood', 2)]:
+            f.e.grid.material_regions[cell] = [dict(material=material, terrain_type='SIMPLE_COVER', bottom=0, top=None)]
+            assert f.e._raw_cover_bonus_actor_to_actor(f.me, f.foe) == bonus
+
+
+def test_shared_space_rechecks_a_third_partys_miss_without_granting_advantage():
+    from combat import creature_attachment, typed_executor
+    from tests.h1_support import script
+    from tests.foundation_fight import ALLY, FOE
+    f = Fight(['tianxia.talent.athletics.scale_foe_close_quarters_technique#close_quarters_training'])
+    f.me.armor_class, f.foe.armor_class = 35, 2
+    script(f.e, [1, 20])
+    f.me_uses('Close Quarters Training', FOE)
+    assert f.me.position == f.foe.position and not creature_attachment.attack_mode(f.e, f.me, f.foe)
+    before = f.foe.current_hp
+    action = next(a for a in f.e.action_catalog.values() if a.owner_id == ALLY and a.display_name == 'Unarmed Strike')
+    typed = action.parameters['typed']
+    script(f.e, [12, 12])
+    ctx = typed_executor.Context(f.e, f.ally, action, f._intent(ALLY, ME), typed, [f.me], f.me, {})
+    typed_executor.run_effects(ctx, typed['effects'])
+    assert f.foe.current_hp < before
+
+
+def test_marked_nodes_and_their_domain_share_one_activation():
+    from combat.action_geometry import mark_cells
+    f = Fight(['tianxia.talent.verdant_growth.sovereign_grove_arts#forest_without_center',
+               'tianxia.talent.verdant_growth.grove_domain_court_of_root_and_branch_domain'], cl=18, qi=14)
+    f.me_uses('Grove Domain: Court of Root and Branch')
+    assert len(mark_cells(f.e, f.me, 'Grove Node')) == 3 and len(f.e.state.zones) == 4
+
+
+def _treasures(*names):
+    items = [dict(treasure_id='tianxia.treasure.wondrous.' + name, name=name, attunement_slots=0,
+                  item_type='Wondrous Item', text='') for name in names]
+    return dict(starting_kit=dict(items=[], resolved_treasure_purchases=dict(wondrous=items)))
+
+
+def _ritual(name):
+    from combat import prefight
+    f = Fight([], kit=_treasures(name))
+    options = prefight.options(f.e.action_catalog.values(), ME)
+    prefight.cast(f.e, f.me, {'prefight': {'picks': [options[0]['action_id']], 'options': options}})
+    return f
+
+
+def test_zone_cover_uses_actual_origin_and_expires_with_the_cone():
+    from combat import armour, effect_cover, zones
+    from tests.foundation_fight import FOE
+    from tests.h1_support import ready
+
+    part = dict(name='Guard', enhancement_id='tianxia.treasure.armor_enhancement.ninefold_dragon_guard')
+    armor = dict(chassis=dict(armour.catalog()['tianxia.mortal.armor.shield']), name='Shield',
+                 refinement_bonus=1, enchantments=[], enhancements=[part])
+    f = Fight([], kit={'starting_kit': dict(items=[], resolved_treasure_armor=armor)})
+    ready(f.e)
+    f.me_uses('Ninefold Dragon Guard at 1,4')
+    zone, = f.e.state.zones.values()
+    assert f.me.position in zone.affected_cells and len(zone.affected_cells) == 8
+    for point, bonus in [(f.me.position, 0), ((10, 6), 5)]:
+        assert effect_cover.granted(f.e, FOE, f.me, origins=[point]) == bonus
+    f.next_round()
+    zones.on_turn_start(f.e, f.me)
+    assert not effect_cover.granted(f.e, FOE, f.me, origins=[(10, 6)])
+
+
+def test_resist_all_and_adapt_only_after_taking_that_type():
+    from combat import effect_cover
+    f = _ritual('160.ninefold_tribulation_shelter')
+    z, = f.e.state.zones.values()
+    for i, (kind, hp) in enumerate([('FIRE', 485), ('FIRE', 485), ('COLD', 470), ('FIRE', 470), ('FIRE', 455)]):
+        if i >= 3:
+            f.next_round()
+        effect_cover.damage_section(f.e, z, z.center, 30, 'test', kind)
+        assert effect_cover.hit_points_left(z, z.center) == hp
+
+
+def test_layers_reset_hp_only_while_they_last():
+    from combat import effect_cover
+    f = _ritual('187.nine_sun_calamity_shelter')
+    z, = f.e.state.zones.values()
+    for _ in range(9):
+        effect_cover.damage_section(f.e, z, z.center, 4500, 'test', 'FIRE')
+        assert effect_cover.hit_points_left(z, z.center) == 500 and z.active
+    effect_cover.damage_section(f.e, z, z.center, 4500, 'test', 'FIRE')
+    assert not z.active
+
+
+def test_damage_shares_once_in_both_directions():
+    from tests.foundation_fight import FOE
+    f = _ritual('432.sworn_siblings_cups')
+    for target in (f.me, f.ally):
+        before = [actor.current_hp for actor in (f.me, f.ally)]
+        f.e._commit_damage(target, 12, 'FIRE', 'test', FOE, None, reaction_depth=0)
+        assert [actor.current_hp for actor in (f.me, f.ally)] == [hp - 6 for hp in before]
+
+
+def test_holder_state_tracks_friendly_areas_on_saves_and_item_dcs():
+    from combat import typed_executor, roll_modifiers
+    from tests.foundation_fight import ALLY, FOE
+    from tests.test_attunement import ARMOR
+
+    kit = _treasures('150.heaven_sound_warning_bell')
+    part = dict(name='Circuit', enhancement_id='tianxia.treasure.armor_enhancement.formation_circuit_armor')
+    kit['starting_kit']['resolved_treasure_armor'] = {**ARMOR, 'enhancements': [part, part]}
+    f = Fight(['FORMATIONS_BASE_PREPARED_ARRAY'], kit=kit)
+    array, bell = [next(a for a in f.e.action_catalog.values() if name in a.display_name)
+                   for name in ('Prepared Array', 'Defensive Peal')]
+    typed = array.parameters['typed']
+    ctx = typed_executor.Context(f.e, f.me, array, f._intent(ME, ME), typed, [f.me], f.me, {})
+    typed_executor.run_effects(ctx, typed['effects'][:1])
+    zone, = f.e.state.zones.values()
+    for owner, bonus in [(FOE, 0), (ALLY, 1)]:
+        zone.owner_id = owner
+        assert f.e._roll_save(f.me, 'CON', 18, 'test').modifier == f.me.saving_throws['CON'] + bonus
+        for action, amount in [(bell, bonus), (array, 0)]:
+            records = roll_modifiers.roll_modifiers(f.e, f.me, 'save_dc', action.source_definition_id)
+            assert sum(row['amount'] for row in records) == amount
+
+
+def test_forced_movement_immunity_only_against_listed_aspects():
+    from combat import typed_executor
+    from tests.foundation_fight import FOE
+    f = Fight([], kit=_treasures('178.ocean_subduing_sovereign_pearl'))
+    a = next(a for a in f.e.action_catalog.values() if a.owner_id == FOE and a.display_name == 'Unarmed Strike')
+    for aspect, x in [('water', 3), ('earth', 2)]:
+        typed = {**a.parameters['typed'], 'aspect': 'tianxia.aspect.' + aspect}
+        ctx = typed_executor.Context(f.e, f.foe, a, f._intent(FOE, ME), typed, [f.me], f.me, {})
+        typed_executor.block_forced_movement(ctx, dict(direction='away', distance_ft=5, applies_to='target', type='forced_movement'))
+        assert f.me.position.x == x
+
+
+def test_pb_bonus_to_a_cultivation_check():
+    from combat import on_hit_data, typed_executor
+    from tests.foundation_fight import FOE
+    from tests.h1_support import script
+    f = Fight(['synergy.qi.wrestling', 'tianxia.talent.wrestling.core_clinch_supremacy#cultivation_suppressing_grip'], cl=10)
+    a = next(a for a in f.e.action_catalog.values() if 'Cultivation-Suppressing Grip' in a.display_name)
+    ctx = typed_executor.Context(f.e, f.me, a, f._intent(ME, FOE), a.parameters['typed'], [f.foe], f.foe, {})
+    script(f.e, [9, 9])
+    check = ctx.typed['effects'][1]['check']
+    plain = on_hit_data.roll_aspect(ctx, check['name'], 18)
+    assert on_hit_data.roll_aspect(ctx, check['name'], 18, check).total == plain.total + f.me.proficiency_bonus
+
+
+def test_strict_approach_disallows_a_sideways_step():
+    from types import SimpleNamespace
+    from combat.granted_movement import ends_no_farther
+    from tests.foundation_fight import FOE
+    f = Fight([])
+    f.foe.position = f.me.position.model_copy(update={'x': 7})
+    side = SimpleNamespace(destination=f.me.position.model_copy(update={'y': 5}))
+    assert ends_no_farther(f.e, f.me, side, FOE)
+    assert not ends_no_farther(f.e, f.me, side, FOE, closer=True)
+
+
+def test_mounted_speed_and_reach_are_limited_to_named_actions():
+    from combat import attack_reach, motion, mounts, typed_reactions
+    charge = 'tianxia.talent.spear.charges_nets_spear_light#dragon_spear_charge'
+    kit = {'starting_kit': {'items': [{'item_id': 'tianxia.mortal.weapon.qiang', 'name': 'qiang', 'quantity': 1}]}}
+    f = Fight(['version.spear.cavalry_spear_scripture', charge], kit=kit)
+    step = next(a for a in f.e.action_catalog.values() if a.display_name == 'Dragon-Spear Charge').parameters['typed']['effects'][0]
+    source = 'tianxia.talent.spear.intercepting_thrust_reaction_when_a_foe_enters_your_spear_line_or_moves_10_ft_toward_you_adjacent_ally_1_resource_or_focus'
+    effect = {'type': 'attack', 'attack_kind': 'cultivation_melee', 'strike_with': 'spear'}
+    f.ally.speed_ft = 55
+    for riding, speed in [(False, 30), (True, 55)]:
+        if riding:
+            mounts.bind(f.e, f.me, f.ally)
+        assert motion.allowance(f.e, f.me, step) == speed
+        for name in (source, 'other'):
+            row = {'feature_id': name, 'effects': [effect]}
+            action = typed_reactions.generic_reaction_context(f.e, f.me, f.foe, row).action
+            assert attack_reach.maximum(f.e, f.me, action, reaction=True) == (15 if riding and name == source else 10)

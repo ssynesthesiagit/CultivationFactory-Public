@@ -85,14 +85,23 @@ def face_cover(engine, attacker, target):
                for a in engine._actor_volume(attacker) for b in engine._actor_volume(target)) if raised else 0
 
 
-def granted(engine, attacker_id, target, ranged=False):
+def granted(engine, attacker_id, target, ranged=False, origins=()):
     """Cover a condition gives against everything, wherever it comes from (rule "cover": 2 for Half, 5 for Three-Quarters, 99
     for Total: no attack hits and no harmful effect from outside takes hold), or against ranged attacks only
-    ("cover_vs_ranged"). "body_shield": as much, from a creature it is grappling, against anyone else."""
-    from .typed_executor import condition_rules
+    ("cover_vs_ranged"). "body_shield": as much, from a creature it is grappling, against anyone else. ``cover_from_outside`` protects against sources outside the granting zone."""
+    from .typed_executor import condition_rule_instances
     shielded = any(held.entity_id != attacker_id for held in grappled_by(engine, target))
-    return max((max(row.get('cover') or 0, ranged and row.get('cover_vs_ranged') or 0, shielded and row.get('body_shield') or 0)
-                for row in condition_rules(target)), default=0)
+    cover = 0
+    for held, row in condition_rule_instances(target):
+        cover = max(cover, row.get('cover') or 0, ranged and row.get('cover_vs_ranged') or 0, shielded and row.get('body_shield') or 0)
+        if row.get('cover_from_outside'):
+            zone = engine.state.zones[held.data['zone_id']]
+            if not origins and attacker_id in engine.state.actors:
+                from .shot_geometry import source_cells
+                origins = source_cells(engine, engine.state.actors[attacker_id], target)
+            if origins and not any(position(cell) in zone.affected_cells for cell in origins):
+                cover = max(cover, row['cover_from_outside'])
+    return cover
 
 
 def reduction(engine, attacker, target, cover, mode=None):
@@ -163,20 +172,28 @@ def rays(engine, origins, targets, *, purpose='attack'):
                 yield start, end, ray
 
 
-def ray_bonus(engine, ray, *, deep=False):
+def ray_bonus(engine, ray, *, deep=False, ignore=()):
+    """An attack with ``half_cover_materials`` passes only map Half Cover made entirely of the listed materials."""
+    from .terrain_materials import at
     grid = engine.grid
     deep_cells = engine.__dict__.get('_cover_three_quarters', set()) if deep else set()
     terrain = max((5 if projection(cell) in deep_cells else 2
-                   for cell in ray[1:-1] if grid.terrain_at(cell, 'SIMPLE_COVER')), default=0)
+                   for cell in ray[1:-1] if grid.terrain_at(cell, 'SIMPLE_COVER')
+                   if not ignore or projection(cell) in engine.__dict__.get('_cover_three_quarters', ())
+                   or not (materials := [r['material'] for r in at(grid, cell) if r['terrain_type'] == 'SIMPLE_COVER'])
+                   or not set(materials).issubset(ignore)), default=0)
     roof = grid.roof_cover_bonus(position(ray[0]), position(ray[-1])) if ray else 0
     return max(terrain, roof)
 
 
 def terrain_bonus(engine, origins, targets, *, deep=False):
     """The least Cover any clear ray between the two bodies meets; one ray that meets none settles it."""
+    frame = getattr(engine, '_shot_geometry', None)
+    action = frame and frame['action']
+    ignore = action and (action.parameters.get('typed') or {}).get('half_cover_materials')
     raised, least = faces(engine), None
     for a, b, ray in rays(engine, origins, targets):
-        bonus = max(ray_bonus(engine, ray, deep=deep), behind_face(raised, a, b) if raised else 0)
+        bonus = max(ray_bonus(engine, ray, deep=deep, ignore=ignore), behind_face(raised, a, b) if raised else 0)
         if not bonus:
             return 0
         least = bonus if least is None else min(least, bonus)
@@ -201,7 +218,7 @@ def query(engine, origin_cells, source_actor_id, target, *, purpose='effect', ta
     for a, b, ray in selected:
         body = 2 if any(point(cell) in bodies for cell in ray[1:-1]) else 0
         values.append(max(ray_bonus(engine, ray, deep=True), body, behind_face(raised, a, b) if raised else 0))
-    bonus = max(min(values, default=0), granted(engine, source_actor_id, target, purpose == 'attack'))
+    bonus = max(min(values, default=0), granted(engine, source_actor_id, target, purpose == 'attack', origins))
     if source is not None and purpose == 'effect' and point(source.position) in origins:  # an effect that comes from its user over an area's edge
         from .attack_modes import crossing_cover
         bonus = max(bonus, crossing_cover(engine, source, target)[0])
@@ -262,8 +279,9 @@ def _formula(text: Any, numbers: dict[str, Any]) -> int | None:
 
 
 def stats(zone: Any) -> dict[str, Any] | None:
-    """The wall's AC and hit points (None when the text prints neither, or the wall is not solid), or those
-    of each square of a field that can be cut open (zone field "sections")."""
+    """The wall's AC and hit points (``half_hp`` halves its improved HP; None when the text prints neither, or the wall is not solid), or those
+    of each square of a field that can be cut open (zone field "sections"). ``layers`` many times a fatal hit
+    restores ``reset_hp``. A centre object with ``adapts`` gains immunity to those types it takes through next round."""
     rule = (zone.trigger_profile.get("wall") or {}).get("object") or zone.trigger_profile.get("centre_object") or zone.trigger_profile.get("sections") or {}
     numbers = zone.trigger_profile.get("numbers") or {}
     ac, hp = _formula(rule.get("ac"), numbers), _formula(rule.get("hp"), numbers)
@@ -271,13 +289,15 @@ def stats(zone: Any) -> dict[str, Any] | None:
         return None
     if zone.trigger_profile.get("cracked"):  # any hit breaks it
         rule, hp = {**rule, "threshold": 0, "resist": [], "resist_below_cl": False}, 1
+    if rule.get("half_hp"):  # halve the wall's printed HP after all improvements
+        hp //= 2
     hp = max(1, hp - int(zone.trigger_profile.get("weakened_by") or 0))
     ac += int(zone.trigger_profile.get("reinforced") or 0)
     return {"ac": ac, "hp": hp, "posts": int(rule.get("posts") or 0), "falls_at": int(rule.get("falls_at") or 1), "scope": rule.get("scope") or "section", "threshold": (_formula(rule.get("threshold"), numbers) or 0) + int(zone.trigger_profile.get("reinforced_threshold") or 0), "immune": [str(kind).upper() for kind in rule.get("immune") or []],
             "panel_ft": rule.get("panel_ft"),
             "resist_below_cl": bool(rule.get("resist_below_cl")),  # Resistance to everything a creature of a lower Cultivation Level deals to it
             "spared_while": rule.get("spared_while"),  # while its owner is in this state such a creature does not damage it at all
-            "holds_once": bool(rule.get("holds_once")),  # the first time it would be destroyed it stands at 1 instead
+            "layers": rule.get("layers", int(bool(rule.get("holds_once")))), "reset_hp": rule.get("reset_hp", 1),
             "vulnerable": [str(kind).upper() for kind in rule.get("vulnerable") or []],
             "resist_mundane": [str(kind).upper() for kind in rule.get("resist_mundane") or []],
             **({"resist": [str(kind).upper() for kind in rule["resist"]]} if rule.get("resist") else {})}  # plain Resistance (Force Wall)
@@ -586,10 +606,10 @@ def _damage(engine: Any, zone: Any, section: Any, amount: int, source: str, kind
         owner = engine.state.actors[zone.owner_id]
         engine._spend_resource(owner, pool, min(amount, owner.resources[pool]), source)
     kept = "wall" if row["scope"] == "wall" else key
-    if left <= 0 and row["holds_once"] and kept not in (zone.trigger_profile.get("held") or []):
-        left = 1
+    if left <= 0 and (zone.trigger_profile.get("held") or []).count(kept) < row["layers"]:
+        left = row["reset_hp"]
         zone.trigger_profile = {**zone.trigger_profile, "held": [*(zone.trigger_profile.get("held") or []), kept],
-                                **({WALL_KEY: row["hp"] - 1} if row["scope"] == "wall" else {SECTION_KEY: {**sections, key: row["hp"] - 1}})}
+                                **({WALL_KEY: row["hp"] - left} if row["scope"] == "wall" else {SECTION_KEY: {**sections, key: row["hp"] - left}})}
     record_zone_update(engine, zone)
     engine._append_event("GM_RIDER", source, actor_id=engine.state.current_actor_id,
                          payload={"rider": f"{zone.trigger_profile.get('name') or 'Wall'}: {amount} {kind.lower()} damage to the "

@@ -3270,6 +3270,10 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
                     dice = resolved_spec["damage"] = before_damage(damage_ctx, defender, _damage_dice(damage_ctx, resolved_spec["damage"]))
                     resolved_spec["reroll_damage"] = lambda roll, sides: (die_twice(damage_ctx, dice)
                         + _reroll_ones(ctx, roll, sides) + _reroll_low(ctx, roll, sides))
+                if damage and damage.get("for_kind"):
+                    from .creature_types import for_kind
+
+                    spec["for_kind"] = lambda who, amount: for_kind(ctx, damage, who, amount)
                 spec["prepare_damage_roll"] = prepare_damage_roll
                 if weapon.get("fixed_damage") is not None and (damage is None or damage.get("weapon_damage")):
                     spec["fixed_damage"] = int(weapon["fixed_damage"]) + (first_hit_damage if spec.get("damage") is None else 0)
@@ -3494,6 +3498,11 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
                     from . import typed_reactions
                     typed_reactions.on_attack_missed(ctx.engine, ctx.actor, target, spec, ctx.intent)
                     turned = spec.get("turned_on") or effect.get("turned") or {}
+                    if not turned and not ranged_attack and target.conditions:
+                        from .creature_attachment import receipt, carrier
+                        sharing = receipt(target)
+                        if sharing and sharing.data.get("share_space") and (host := carrier(ctx.engine, target)) and host is not ctx.actor:
+                            turned = {"foes": [host.entity_id]}
                     if turned.get("foes"):  # an answer turned it on another creature, or it bounces on
                         _strike_again(attack_context, effect, turned, spec["settled_roll"])
                 if not hit and on_miss and target.active:
@@ -4490,6 +4499,7 @@ def block_forced_movement(ctx: Context, effect: dict[str, Any]) -> None:
     words): "toward" / "away" the caster, "toward_mark" / "away_mark" the nearest of the caster's own ``mark`` (within ``mark_within_ft`` of the creature), "toward_start" where its turn began, "toward_area" the middle of the caster's own ``area`` ("here": the active origin),
     "toward_center" / "away_center" the centre of the area the effect fills, "onward" / "away_ally" (_set_step), "aside" to the nearest free space out of its user's way, "outside" to the nearest one outside the user's own ``area``, "up" and "down" straight up and down
     ``follow``: the user rises or dives with it; ``before_fall``: effects after a lift, before either lands.
+    A condition rule ``ignore_forced_from`` prevents displacement by the listed Aspects.
     "trail_end": choose either end of a trail instead of the push; "unless_state": "marked Debt" spares that subject.
     (Collapsing Gap, Cyclone Prison and Gate of the Inner Sea pull toward the centre of their area), none = away from the caster."""
     scaled_distance = by_cl(effect.get("distance_by_cl"), ctx.numbers, None)
@@ -4510,6 +4520,8 @@ def block_forced_movement(ctx: Context, effect: dict[str, Any]) -> None:
             distance = int(walk(ctx.engine, subject).get("remaining_ft") or 0)
             subject.movement_remaining_ft = max(0, subject.movement_remaining_ft - distance)
         if subject is not ctx.actor and condition_immune(ctx.engine, subject, "forced_movement", int(ctx.numbers.get("cl") or 0) or None, ctx.actor):
+            continue
+        if subject is not ctx.actor and any(ctx.typed.get("aspect") in rule.get("ignore_forced_from", ()) for rule in condition_rules(subject)):
             continue
         if direction == "aside":
             _step_aside(ctx, subject, effect["heading"])

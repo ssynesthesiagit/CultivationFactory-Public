@@ -5690,6 +5690,8 @@ def _spoken(typed: dict[str, Any]) -> bool:
     ability id appears here."""
     from . import speech
 
+    if typed.get("voiceless"):
+        return False
     if typed.get("requires_hearing"):
         return True
     return speech.record_needs_voice(str(typed.get("option_of") or typed.get("source") or ""),
