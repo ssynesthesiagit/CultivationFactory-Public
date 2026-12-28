@@ -3323,7 +3323,11 @@ def test_the_great_cities_fit_together(play, monkeypatch):
     late = world.named("Three Hops Late", "person")
     wants = late["data"].pop("wants")
     assert late["hidden"] == "" and f"On their mind: {wants}" in scene.page([])
-    assert any(f"On their mind: {one['wants']}" in scene.page([]).partition("NEARBY")[2].partition("RECORDS")[0] for one in city["people"])
+    assert "On their mind" not in scene.page([]).partition("NEARBY")[2].partition("RECORDS")[0]
+    far = next(one for one in city["people"] if one["at"] != scene.place["name"])
+    for asks in (far["wants"], f"I look for {far['name']}."):
+        scene.page([])
+        assert f"On their mind: {far['wants']}" in scene.brought(asks, [])
     world.change(late["id"], data=late["data"], hidden=f"{wants} Killed Ro.")  # as those came into a world who were there before
     roads.settle_city(world, "jambudvipa", "Kshetrapala Watch")
     late = world.thing(late["id"])

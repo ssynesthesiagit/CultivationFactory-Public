@@ -532,14 +532,8 @@ class Scene:
         pages = self.pages([*sure, *world.recall(self.last, meaning, self.books)], PAGES)
         out = ["FROM THE WORLD BOOK: what is true in this land. The RECORDS outrank it. Use what the moment calls for, in your own words. "
                "Rumours are no facts: someone may say one aloud, and you never state one yourself. Whatever follows Secret: is yours alone; nobody says it, and at most a sign of it shows. "
-               "What follows On their mind: is this person's own business of these days. They talk about it, and about the work they have and what they pay for it, to whoever asks or could help, and hold back only what would get them into trouble. Somebody who looks for work, news or a quarrel here finds these people and their business first. Once it is dealt with, it is over.\n" + "\n".join(pages.values())]
-        near = []
-        for spot in self.nearby():
-            found = world.things("kind='person' AND place=? AND state='' LIMIT 4", spot["id"])
-            busy = [one for one in found if "wants" in one["data"]]
-            names = ", ".join(one["name"] for one in found if one not in busy)
-            near.append("\n  ".join([f"- {spot['name']}" + (f" ({names})" if names else ""), *map(self._there, busy)]))
-        out.append("NEARBY\n" + "\n".join(near))
+               "What follows On their mind: is this person's own business of these days. They talk about it, and about the work they have and what they pay for it, to whoever asks or could help, and hold back only what would get them into trouble. Somebody who looks for work, news or a quarrel finds the people in the RECORDS and their business first. Once it is dealt with, it is over.\n" + "\n".join(pages.values())]
+        out.append("NEARBY\n" + "\n".join(f"- {spot['name']}" + (f" ({', '.join(one['name'] for one in there)})" if (there := world.things("kind='person' AND place=? AND state='' LIMIT 4", spot["id"])) else "") for spot in self.nearby()))
         if not self.far:
             out.append("IF THE STORY GOES SOMEWHERE NEW, take one of these\n" + "\n".join(f"- {seed}" for seed in self.corners()))
         out.append("IF YOU NEED SOMEONE NEW, take one of these\n" + "\n".join(f"- {seed}" for seed in self.strangers()))
@@ -596,17 +590,24 @@ class Scene:
         out = [self.person(one, True, meaning) for one in self.apart if named(one["name"], action)] + self._ways(action, meaning, shown) + [f"- {text}" for text in self._older(action, meaning, shown)] + list(self.pages([ref for ref in self.asked(action, meaning) if ref not in pages], MORE).values())
         return "MORE RECORDS AND PAGES THAT MAY MATTER NOW\n" + "\n".join(out) + "\n\n" if out else ""
 
-    def _there(self, one: dict) -> str:
-        return self.person(one, False).replace("-", "There:", 1)
-
     def _ways(self, action: str, meaning, shown: set[int]) -> list[str]:
-        """The two places of this town that the player's words are closest to, with whoever is found there."""
+        """What the player's words are closest to in this town: its places, with whoever is found there, and what its people have on their mind."""
         world, out = self.world, []
-        spots = {f"t{spot['id']}": spot for spot in world.things("kind='place' AND state='' AND place IN (?,?)", *cities.roots(self, cities.here(self))) if spot["id"] not in shown}
-        for spot in (spots[ref] for ref in world.recall(action, meaning, limit=2, among=spots)):
-            there = [one for one in world.things("kind='person' AND place=? AND state='' LIMIT 4", spot["id"]) if one["id"] not in shown]
-            shown |= {spot["id"], *(one["id"] for one in there)}
-            out.append("\n  ".join([f"- {spot['name']}, nearby: {spot['about']}", *map(self._there, there)]))
+        roots = cities.roots(self, cities.here(self))
+        spots = {f"t{spot['id']}": spot for spot in world.things("kind='place' AND state='' AND place IN (?,?)", *roots) if spot["id"] not in shown}
+        busy = {f"w{one['id']}": one for one in world.things("kind='person' AND state='' AND json_type(data,'$.wants')='text' AND place IN (SELECT id FROM thing WHERE ? IN (id,place) OR ? IN (id,place))", *roots) if one["id"] not in shown}
+        told = [ref for ref, one in busy.items() if named(one["name"], f"{self.last} {action}")]
+        for ref in list(dict.fromkeys([*told, *world.recall(action, meaning, limit=3, among=[*spots, *busy])]))[:3]:
+            if ref in spots:
+                spot = spots[ref]
+                about, there = f"- {spot['name']}, nearby: {spot['about']}", world.things("kind='person' AND place=? AND state='' LIMIT 4", spot["id"])
+                shown.add(spot["id"])
+            else:
+                about, there = f"- Nearby, at {world.thing(busy[ref]['place'])['name']}", [busy[ref]]
+            there = [one for one in there if one["id"] not in shown]
+            shown.update(one["id"] for one in there)
+            if ref in spots or there:
+                out.append("\n  ".join([about, *(self.person(one, False).replace("-", "There:", 1) for one in there)]))
         return out
 
     def _older(self, action: str, meaning, shown: set[int]) -> list[str]:

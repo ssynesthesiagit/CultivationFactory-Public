@@ -194,11 +194,15 @@ class World:
             "INSERT INTO thing(kind,name,about,hidden,state,place,holder,region,at,data) VALUES(?,?,?,?,?,?,?,?,?,?)",
             (kind, name, about, hidden, state, place, holder, region, self.now, json.dumps(data or {})))
         self._index(f"t{cursor.lastrowid}", f"{name}. {about}")
+        if "wants" in (data or {}):
+            self._index(f"w{cursor.lastrowid}", f"{name}. {data['wants']}")
         return cursor.lastrowid
 
     def change(self, thing_id: int, why: str = "", **fields) -> None:
         """Change a record and keep what changed in its history."""
         if "data" in fields:
+            if "wants" in fields["data"]:
+                self._index(f"w{thing_id}", f"{self.thing(thing_id)['name']}. {fields['data']['wants']}")
             fields["data"] = json.dumps(fields["data"])
         self.db.execute(f"UPDATE thing SET {','.join(f'{key}=?' for key in fields)} WHERE id=?", (*fields.values(), thing_id))
         if why:
@@ -225,7 +229,7 @@ class World:
         """Take somebody out of the world with everything they had, as if they had never been there."""
         for item in self.things("holder=?", thing_id):
             self.strike(item["id"])
-        for ref in (f"t{thing_id}", *(f"n{row['id']}" for row in self.rows("SELECT id FROM note WHERE thing=?", thing_id))):
+        for ref in (f"t{thing_id}", f"w{thing_id}", *(f"n{row['id']}" for row in self.rows("SELECT id FROM note WHERE thing=?", thing_id))):
             self._drop(ref)
         for table, column in (("thing", "id"), ("note", "thing"), ("part", "thing"), ("knows", "thing"), ("bond", "person")):
             self.db.execute(f"DELETE FROM {table} WHERE {column}=?", (thing_id,))
@@ -320,8 +324,10 @@ class World:
         self.db.execute("DELETE FROM vector WHERE ref=?", (ref,))
 
     def _index(self, ref: str, text: str) -> None:
-        self._drop(ref)
-        self.db.execute("INSERT INTO words(text,ref) VALUES(?,?)", (text, ref))
+        """A thing (t), somebody's business (w), a note (n), an event (e), a recap (s) or a page of the book (p). What reads as it did keeps its meaning."""
+        if not self.one("SELECT 1 FROM words WHERE ref=? AND text=?", ref, text):
+            self._drop(ref)
+            self.db.execute("INSERT INTO words(text,ref) VALUES(?,?)", (text, ref))
 
     def shelve(self, pages: dict[str, str]) -> None:
         """Make the world book's pages findable beside the world's own records, as they read today."""
@@ -351,7 +357,7 @@ class World:
     def recall(self, text: str, meaning: list[float] | None, books: tuple[str, ...] = (), limit: int = 24, among: Iterable[str] | None = None) -> list[str]:
         """Refs of the records, or of the pages in these books, closest to ``text`` by shared words and by meaning, best first. ``among`` leaves only these refs."""
         score: dict[str, float] = {}
-        shelf = " OR ".join(f"ref GLOB 'p:{book}:*'" for book in books) or "ref NOT GLOB 'p:*'"
+        shelf = " OR ".join(f"ref GLOB 'p:{book}:*'" for book in books) or "ref NOT GLOB '[pw]*'"
         if among is not None:
             shelf = f"ref IN ({','.join(f"'{ref}'" for ref in among)})"
         words = re.findall(r"[^\W\d_]{3,}", text.lower())
