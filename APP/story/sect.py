@@ -13,7 +13,7 @@ import random
 import re
 
 from . import book, dao, houses, mortal, scars
-from .world import DAY, clock_label, counted
+from .world import DAY, clock_label, counted, named
 
 MONTH, OWED = 30, 3  # days, and how many services a disciple owes in them
 COSTS = {"pill": 25, "reading": 5, "chamber": 25}  # in merit, where a house asks nothing else
@@ -494,6 +494,16 @@ def quits(scene, marks: list[dict], what: str) -> str:
 
 # What is told and shown
 
+def _circles(scene) -> str:
+    """The circles among the pupils by name, and all there is to know of one that meets here or has somebody in this scene."""
+    if not (circles := scene.land.get("circles")) or not home(scene):
+        return ""
+    there = {one["data"].get("circle") for one in scene.people() if named(one["name"], scene.last)}
+    near = [one for one in circles if one["at"] == scene.place["name"] or one["name"] in there or one["name"] in scene.last]
+    return "\n".join(["Many of the pupils keep together in circles, which quarrel, trade and need one another. Whoever is new is looked over by all of them: " + "; ".join(f"{one['name']}, at {one['at']}" for one in circles) + ".",
+                      *(f"{one['name']}: {one['about']} Among them: {', '.join(who['name'] for who in one['people'])}." for one in near[:2])])
+
+
 def page(scene) -> str:
     """What the game master has to know of the character's place in the house."""
     if scene.rank != "disciple":
@@ -506,7 +516,7 @@ def page(scene) -> str:
         out.append(f"{'Whenever they like, they may be tried for the next rank' if this['own'] == 'rank' else this['what'] + ' has asked something of them'}: {this['title']}, at {this['place']}.")
     if has["called"]:
         out.append(f"{name} has been called before {_judge(scene, one)}, at {_here(scene)}, and has {max(1, has['called'] - scene.world.now // DAY)} days left to come. It is about this: {_what(has)}.")
-    return " ".join(out)
+    return "\n".join(filter(None, (" ".join(out), _circles(scene))))
 
 
 def record(scene) -> str:

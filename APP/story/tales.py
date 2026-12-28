@@ -7,7 +7,8 @@ for the front page, the house (``land``) that takes the heroes in, and beside th
                its own (``things``)
 ``opening``    the first morning, and what lies behind it
 ``page``       what the game master always knows, and ``truth``, which it gets piece by piece: each has the number of finds it takes
-``people``     whoever lives there because of this tale, and ``lessons``, one for each of the first days
+``people``     whoever lives there because of this tale, or lives there anyway and has something else on their mind in it (``wants``), and ``lessons``, one for each
+               of the first days
 ``dreamer``    the hero who dreams: of ``companion`` in the first night, a spirit who is there in the morning and stays, and after that of the ``finds``
 ``finds``      things that lie hidden in the towns of the world, each with the dream that leads to it
 ``cards``      a deck that one of them carries: the game draws, and the game master reads
@@ -94,7 +95,11 @@ def life(hero: dict, drawn: dict) -> dict:
 def settles(world, tale: dict, heroes: dict[str, int], region: str) -> None:
     """Whoever is there because of this tale, and the things of the heroes under the names they have for them."""
     for one in tale["people"]:
-        world.add("person", one["name"], one["about"], hidden=one["hidden"], place=world.named(one["at"], "place")["id"], region=region, data={key: one[key] for key in ("dao", "level", "path") if key in one})
+        own = {key: one[key] for key in ("dao", "level", "path", "wants") if key in one}
+        if there := next(iter(world.things("kind='person' AND region=? AND name=?", region, one["name"])), None):
+            world.change(there["id"], data=there["data"] | own)
+        else:
+            world.add("person", one["name"], one["about"], place=world.named(one["at"], "place")["id"], region=region, data=own)
     for hero in tale["heroes"]:
         who = heroes[hero["name"]]
         for thing in hero["things"]:

@@ -697,7 +697,7 @@ def test_a_prepared_beginning_brings_friends_a_dream_and_things_that_lie_hidden(
             "heroes": [{**hero, "name": "Shen Yue", "lean": "f", "things": [{"name": "the Reed Deck", "about": "Cards of split reed."}]},
                        {**hero, "name": "Old Knock", "lean": "puppet", "born": {"people": "Walking Spirit", "sign": "a face of cork"}, "things": [{"of": "Rope", "name": "the Bell Rope", "about": "Frayed."}]}],
             "opening": {"text": "The bell keeper asks which of you rang.", "behind": "Nobody rang."}, "truth": [[0, "The bell is cracked."], [1, "It was cracked on purpose."]],
-            "people": [{"name": "Bell Keeper Ruo", "about": "deaf in one ear", "hidden": "heard it all the same", "at": "Registry Hall", "dao": "Way of Water", "path": "Body Refining", "level": 4}], "lessons": [{"name": "Listening", "who": "Bell Keeper Ruo", "where": "under the bell", "lesson": "Hands on the bronze."}],
+            "people": [{"name": "Bell Keeper Ruo", "about": "deaf in one ear", "wants": "a new rope", "at": "Registry Hall", "dao": "Way of Water", "path": "Body Refining", "level": 4}, {"name": (clerk := mortal.region("empire")["people"][0]["name"]), "wants": "the old rope"}], "lessons": [{"name": "Listening", "who": "Bell Keeper Ruo", "where": "under the bell", "lesson": "Hands on the bronze."}],
             "companion": {"name": "Damp Ember", "about": "a fox of smoke", "hidden": "a spirit of banked fires", "why": "she kept still", "dream": "A stove breathes.", "wakes": "The fox is there."},
             "finds": [{"town": "Baizha", "land": "empire", "name": "A clapper of cork", "spot": "in the hollow post of the ferry bell", "look": "Light as bread.", "clue": "A name is cut into it.", "feeling": "Wet hands.", "dream": "A bell with no tongue."}],
             "cards": {"name": "the Reed Deck", "cards": [{"name": name, "picture": "Reeds.", "says": "Wait."} for name in ("The Weir", "The Eel", "The Ford")]}}
@@ -715,7 +715,7 @@ def test_a_prepared_beginning_brings_friends_a_dream_and_things_that_lie_hidden(
     left = world.thing(who["party"])["data"]["scene"]
     play.act(who, "Bronze.", "TIME | 1 hour", text="I go to the lesson.")
     assert "nothing else comes into it: Listening, with Bell Keeper Ruo, under the bell. Hands on the bronze." in play.asked[-2] and world.thing(who["party"])["data"]["scene"] == left
-    assert world.named("Bell Keeper Ruo", "person")["data"]["path"] == "Body Refining"
+    assert world.named("Bell Keeper Ruo", "person")["data"]["path"] == "Body Refining" and [one["data"]["wants"] for one in world.things("kind='person' AND name=?", clerk)] == ["the old rope"]
     seen = play.act(who, "Morning.", "TIME | 1 minute", kind="sleep")
     fox = world.named("Damp Ember", "person")
     assert "◇ Shen Yue dreams\n\nA stove breathes." in [line["text"] for line in seen["lines"]] and "The fox is there." in play.asked[-2] and "Shen Yue gets all of it" in play.asked[-1] + play.asked[-2] and fox["place"] == seen["place"]["id"]
@@ -1746,6 +1746,7 @@ def test_a_foundation_shows_itself_and_is_proved_before_it_takes_its_form(play, 
     assert all(forming._sign({"name": "Lin"}, body._foundation(key)) for key in body.foundation_mechanics.verified_foundation_records())  # every one in the book has its page
     monkeypatch.setattr(forming, "SHOWS", 1)  # whatever can show itself does
     monkeypatch.setattr(danger, "hunts", lambda *_: None)
+    monkeypatch.setattr(danger, "presses", lambda *_: None)
     who, world = disciple(play, coin=900)
     mine, told, falls = next(iter(world.bodies.kept.values())), ("Done.", "TIME | 1 minute"), lambda die: monkeypatch.setattr(mortal.chance, "randint", lambda low, high: die if (low, high) == (1, 20) else low)
     does = lambda kind, text="": play.act(who, *told, kind=kind, text=text)
@@ -3290,7 +3291,14 @@ def test_the_great_cities_fit_together(play, monkeypatch):
 
     who, world = disciple(play, land="jambudvipa/coats")
     scene = gm.Scene(world, who["party"], who["player"])
-    town, city = "Kshetrapala Watch", cities.here(scene)
+    town, city, circles = "Kshetrapala Watch", cities.here(scene), scene.land["circles"]
+    pupils = {one["name"]: world.named(one["name"], "person") for circle in circles for one in circle["people"]}
+    assert len(circles) == 6 and len(pupils) == 28 and all(one["data"]["wants"] and one["data"]["path"] in dao.PATHS and one["data"]["dao"] in dao.every() for one in pupils.values())
+    assert all(world.thing(world.named(circle["name"], "faction")["place"])["name"] == circle["at"] and f"{circle['name']}, at {circle['at']}" in sect.page(scene) for circle in circles)
+    play.act(who, "Kunjan Pathare picks a straw out of his ear.", "TIME | 1 minute\nGO | The Stubble Square")
+    scene = gm.Scene(world, who["party"], who["player"])
+    told = scene.page([])
+    assert f"Both Feet: {circles[2]['about']} Among them: Kazama Suzu, Kunjan" in told and circles[0]["about"] not in told and "on the path of Body Refining. One of Both Feet." in told
     assert roads.sights(scene.land, "Saltstairs", town) == cities.get("jambudvipa", "Saltstairs")["road"] != roads.sights(scene.land, town, "Sutradhara") == scene.land["wayside"]
     assert not scene.city and city["name"] == town and world.thing(world.town(scene.place["id"]))["name"] == "Borrowed Coats"
     assert "THE RICH OF Kshetrapala Watch" in powers.page(scene) and len(cities.page(scene, town, []).split()) <= 300
