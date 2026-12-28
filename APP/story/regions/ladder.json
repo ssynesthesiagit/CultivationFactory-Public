@@ -15,6 +15,9 @@
     "none": "String-Bag Hou on the Rung Market sells painted ones, dear, and the Spade Rack keeps one in a drawer. A pit surveyor went down the Paid-Out Shaft with a good one rolled up in his boot, and the rope came up without him.",
     "by": "by mule, with a rope and a stick, over the shoulders of the mountains", "works": "they carried other people's salt on their backs, and slept leaning on it"
   },
+  "walks": {"Body Refining": 20, "Qi Cultivation": 77, "Spirit Awakening": 3},
+  "beasts": 6,
+  "paths": {},
   "sect": "Hundred Mouths",
   "size": "middling",
   "known": "Disciples in caves, landlords made of breath, and a spade in the ground for a doorbell. The empire has not decided yet whether they exist.",

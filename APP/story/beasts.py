@@ -2,7 +2,7 @@
 
 A beast is the keeper of its own ground, a far place (roads.py) a day or more outside some town. What it is, is thrown when it comes: an
 ordinary animal, one that has eaten something it should not have and carries a Core, one that has come to a practice of its own, or a Spirit
-Beast. Beside them every land has room for one great one, a dragon or an animal in which an Aspect has become flesh. What each of those can do stands in ``creatures/``, and what the Story adds to it in ``beasts.md``. How strong it is has nothing to do with any
+Beast. How many live in a land at a time stands on its page (``beasts``), and a new world begins with two thirds of them. Beside them every land has room for one great one, a dragon or an animal in which an Aspect has become flesh. What each of those can do stands in ``creatures/``, and what the Story adds to it in ``beasts.md``. How strong it is has nothing to do with any
 character. While it lives there it does things that people talk about; whoever has heard of it finds its ground on their map, can read
 its trail (``track``) to learn what it is, what it does and what breaks it, and can go in after it (standing.py). Nobody tells them any of that unasked.
 """
@@ -19,8 +19,6 @@ from creatures import beast
 from . import afar, atlas, mind, mortal, roads, spirits, treasures
 from .world import DAY, HOUR, clock_label
 
-ROOM = 6  # how many live in one land at a time
-FIRST = 4  # and how many a new world begins with
 STAYS, STIRS, NEXT = (30, 80), (5, 14), (3, 9)  # days: how long one stays, how often it does something that people talk about, and how soon the next one comes
 OUTSIDE = (60, 200)  # kilometres from the town to its ground
 PLAIN, SPIRIT, PRACTISES, MADE = .45, .12, .6, .3  # how often one is an ordinary animal, or a Spirit Beast; how often one with a Core practises; how often one is more than its kind
@@ -315,7 +313,7 @@ def goes_on(world, land: dict, day: int, able) -> None:
     key = f"beasts {land['key']}"
     due, old = world.setting(key), [great(one) for one in every(world, land["key"]).values()]
     if due is None or day >= due:
-        for _ in range(FIRST if due is None else old.count(False) < ROOM):
+        for _ in range(2 * land["beasts"] // 3 if due is None else old.count(False) < land["beasts"]):
             _comes(world, land, day)
         world.set(key, day + mortal.chance.randint(*NEXT))
     if not any(old) and day >= world.setting(f"great {land['key']}", 0):

@@ -94,7 +94,7 @@ def life(hero: dict, drawn: dict) -> dict:
 def settles(world, tale: dict, heroes: dict[str, int], region: str) -> None:
     """Whoever is there because of this tale, and the things of the heroes under the names they have for them."""
     for one in tale["people"]:
-        world.add("person", one["name"], one["about"], hidden=one["hidden"], place=world.named(one["at"], "place")["id"], region=region, data={"dao": one["dao"], "level": one["level"]})
+        world.add("person", one["name"], one["about"], hidden=one["hidden"], place=world.named(one["at"], "place")["id"], region=region, data={key: one[key] for key in ("dao", "level", "path") if key in one})
     for hero in tale["heroes"]:
         who = heroes[hero["name"]]
         for thing in hero["things"]:

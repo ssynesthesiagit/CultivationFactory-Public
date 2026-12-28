@@ -207,7 +207,7 @@ Wind-Warden Shyena | A straight-backed woman of 44 with a white scarf and a star
 A city on cliffs. Whoever lives higher is worth more. The city's pattern sees to it that people get used to it: down below one is tired, and on top one feels that one is right.
 - Punishments are given in storeys. Being thrown down is the last, and is meant legally, and also the other way.
 - Before the highest court a lie throws a small shadow on the speaker's face. People there speak very little, with great care.
-- An upper quarter once broke off and fell into the jungle, with the people in it. One does not look down on that side.
+- An upper quarter once broke off and fell into the gorge, with the people in it. One does not look down on that side.
 Gate: 18 | 3 | High Pinion, a red feather standing upright in a gale | Give way on the cliff stair to anyone carrying a sealed message uphill. | Great talons rake the ledges below the wall for climbers flattened against the rock.
 
 ## Kushasthala
@@ -267,11 +267,11 @@ Gate: 20 | 3 | The Blue Crown, a ring of calm water round a standing wave | Dip 
 ## Taihwa
 13 | 34.4 29.8 | by river boat to the great ford, where all roads end up
 Gate-Priest Anjali of Three Thresholds | A woman of 48 with three rings of keys, who never stops on a doorstep. | One gate in the city has been open since the night when all of them opened. She sits before it. She has let them believe for nineteen years that it is a cupboard.
-The Threshold Market, where caravans, rivers, jungle paths and beast trails meet. Anybody may come in, for three moons, and gets a stamp on the hand. Then one has to leave, marry, find a trade or pay.
+The Threshold Market, where caravans, rivers, hill paths and beast trails meet. Anybody may come in, for three moons, and gets a stamp on the hand. Then one has to leave, marry, find a trade or pay.
 - The last days of the third moon are full of weddings.
 - The city's pattern notices crossings: rivers, borders, vows, a last breath. When somebody has made up his mind a gate rattles somewhere.
 - In one night, long ago, every door, gate and mirror in the city opened at the same time. Gatekeepers have been feared like executioners since then.
-Gate: 20 | 2 | Guest of Three Moons, three pale nails on a dark hand | Offer the same hand for the three moons' stamp every time you come in. | On the jungle track a tiger holds out a stamped paw and asks a carter for his seat.
+Gate: 20 | 2 | Guest of Three Moons, three pale nails on a dark hand | Offer the same hand for the three moons' stamp every time you come in. | On the caravan track a tiger holds out a stamped paw and asks a carter for his seat.
 
 ## Sudarshana
 9 | 18.5 27.9 | west to where the maps get vague
@@ -568,7 +568,7 @@ In Seven Wells Court the water rises to meet a bather. Each well answers a littl
 - At the Initiate Hostels a hunter shares a mat with a feverish student. Wash in the order given by the Water Witness Houses.
 - A physician wishes to charge for the order itself. From the Naga Gallery comes word that one whole well belongs to Nagapora.
 - A man trained only in qi stepped in yesterday and was greeted by the water like a child come home from the forest.
-Gate: 18 | 1 | Seven Sisters in Stone, a single wet braid passing through seven well mouths | Have a water witness number your washing cloths in the order you must bathe. | In the jungle pools the water rises to greet a bather and keeps rising when he stands up.
+Gate: 18 | 1 | Seven Sisters in Stone, a single wet braid passing through seven well mouths | Have a water witness number your washing cloths in the order you must bathe. | In the pools outside the wall the water rises to greet a bather and keeps rising when he stands up.
 
 ## Vanara-Kosha
 9 | 48.5 64.9 | up a living bridge from the fruit stalls

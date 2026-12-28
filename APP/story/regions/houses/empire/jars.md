@@ -20,7 +20,7 @@ wants: beasts plants
 ## Lid Market
 4 | 34.5 84 | west from Qianjie with the salt porters, over the saddle and down by the fig roots
 Silversmith Mo Wanzi | A smooth young man with green fingernails who can draw a wire down to the weight of a cobweb. | One of the five founding families lost its last stud centipede. He made the silver copy they show to buyers and now wants help getting his money before the eggs fail to hatch.
-The road from Qianjie ends on the high roofs of Lid Market. Below, in the wet red cut between two jungle mountains, the potters stand on one another's roofs to put the handles on their work.
+The road from Qianjie ends on the high roofs of Lid Market. Below, in the wet red cut between two forest mountains, the potters stand on one another's roofs to put the handles on their work.
 - At an engagement the couple try mild poisons on each other, so the price of a cure for blue tongue goes up.
 - A stranger getting off the road is offered a little brush to sweep the leeches off the backs of the knees.
 - A packet of antidote buys a night's lodging here, and the innkeeper opens it and tastes a pinch before handing over the key.

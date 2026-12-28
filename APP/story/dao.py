@@ -18,6 +18,13 @@ BIBLE = mortal.APP / "authority" / "bible"
 ASPECTS = BIBLE / "02_aspects_of_the_dao"
 PATHS = {"Body Refining": "Stamina", "Qi Cultivation": "Qi", "Spirit Awakening": "Resonance"}  # and what fills a body on each of them
 
+
+def walks(person: dict) -> str:
+    """A path for somebody new, by how many of a hundred cultivators in their land walk it."""
+    share = mortal.region(person["region"])["walks"]
+    return mortal.chance.choices(list(share), share.values())[0]
+
+
 WAYS = {  # how somebody answers when it counts, by the trigram that this is the nature of
     "LEAD": ((1, 1, 1), "takes it in hand, decides it for everybody there and answers for it"),
     "GIVE": ((1, 1, 0), "opens up to the others, with something shared, a joke, the truth about themselves or a bargain that leaves both glad"),
@@ -332,7 +339,7 @@ def view(one: dict) -> dict:
 def opens(scene) -> list[dict]:
     """The Aspects that answer somebody who wakes, by what they did when it counted: the one closest to it, one that is close in another way, and the one that nothing they did leads to."""
     one, data = scene.actor, scene.actor["data"]
-    walks = {*methods()[data["book"]]["paths"]} if "book" in data else {*PATHS} - (set() if "way" in data else scene.land["paths"].keys())  # a school takes only those who can walk a path it knows
+    walks = {*methods()[data["book"]]["paths"]} if "book" in data else {*PATHS} - (set() if "way" in data else {*scene.land.get("untaught", ())})  # a school takes only those who can walk a path it knows
     names = [name for name, row in scene.world.bodies.offer(data["background"], list(aspects()))["ways"].items() if row.keys() & walks]
     mortal.chance.shuffle(names)
     first, *rest = sorted(names, key=lambda name: -sum(data.get("lived", {}).get(way, 0) for way in halves(name)))

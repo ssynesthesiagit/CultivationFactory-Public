@@ -295,8 +295,11 @@ def ago(minutes_past: int) -> str:
 RULER = "WHO RULES THE {sect}: {name}, {title}. What everybody in the land knows of them: {fame} They come into a passage only if the game brings them, or if somebody has gone to where they are. People talk of them at any time."
 
 
+WALKS = "Of a hundred cultivators here {} refine the body, {} cultivate qi and {} have awakened their spirit."
+
+
 def system(land: dict) -> str:
-    return "\n\n".join([RULES, f"THE LAND: {land['name']}, {land['native']}", *land["primer"], RULER.format(**land["head"], sect=land["sect"]), "Money: " + land["money"]])
+    return "\n\n".join([RULES, f"THE LAND: {land['name']}, {land['native']}", *land["primer"], WALKS.format(*map(land["walks"].get, dao.PATHS)), RULER.format(**land["head"], sect=land["sect"]), "Money: " + land["money"]])
 
 
 class Scene:

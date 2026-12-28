@@ -697,7 +697,7 @@ def test_a_prepared_beginning_brings_friends_a_dream_and_things_that_lie_hidden(
             "heroes": [{**hero, "name": "Shen Yue", "lean": "f", "things": [{"name": "the Reed Deck", "about": "Cards of split reed."}]},
                        {**hero, "name": "Old Knock", "lean": "puppet", "born": {"people": "Walking Spirit", "sign": "a face of cork"}, "things": [{"of": "Rope", "name": "the Bell Rope", "about": "Frayed."}]}],
             "opening": {"text": "The bell keeper asks which of you rang.", "behind": "Nobody rang."}, "truth": [[0, "The bell is cracked."], [1, "It was cracked on purpose."]],
-            "people": [{"name": "Bell Keeper Ruo", "about": "deaf in one ear", "hidden": "heard it all the same", "at": "Registry Hall", "dao": "Way of Water", "level": 4}], "lessons": [{"name": "Listening", "who": "Bell Keeper Ruo", "where": "under the bell", "lesson": "Hands on the bronze."}],
+            "people": [{"name": "Bell Keeper Ruo", "about": "deaf in one ear", "hidden": "heard it all the same", "at": "Registry Hall", "dao": "Way of Water", "path": "Body Refining", "level": 4}], "lessons": [{"name": "Listening", "who": "Bell Keeper Ruo", "where": "under the bell", "lesson": "Hands on the bronze."}],
             "companion": {"name": "Damp Ember", "about": "a fox of smoke", "hidden": "a spirit of banked fires", "why": "she kept still", "dream": "A stove breathes.", "wakes": "The fox is there."},
             "finds": [{"town": "Baizha", "land": "empire", "name": "A clapper of cork", "spot": "in the hollow post of the ferry bell", "look": "Light as bread.", "clue": "A name is cut into it.", "feeling": "Wet hands.", "dream": "A bell with no tongue."}],
             "cards": {"name": "the Reed Deck", "cards": [{"name": name, "picture": "Reeds.", "says": "Wait."} for name in ("The Weir", "The Eel", "The Ford")]}}
@@ -715,6 +715,7 @@ def test_a_prepared_beginning_brings_friends_a_dream_and_things_that_lie_hidden(
     left = world.thing(who["party"])["data"]["scene"]
     play.act(who, "Bronze.", "TIME | 1 hour", text="I go to the lesson.")
     assert "nothing else comes into it: Listening, with Bell Keeper Ruo, under the bell. Hands on the bronze." in play.asked[-2] and world.thing(who["party"])["data"]["scene"] == left
+    assert world.named("Bell Keeper Ruo", "person")["data"]["path"] == "Body Refining"
     seen = play.act(who, "Morning.", "TIME | 1 minute", kind="sleep")
     fox = world.named("Damp Ember", "person")
     assert "◇ Shen Yue dreams\n\nA stove breathes." in [line["text"] for line in seen["lines"]] and "The fox is there." in play.asked[-2] and "Shen Yue gets all of it" in play.asked[-1] + play.asked[-2] and fox["place"] == seen["place"]["id"]
@@ -1393,7 +1394,7 @@ def test_a_beast_is_heard_of_read_from_its_trail_and_hunted_for_what_the_town_pa
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
     monkeypatch.setattr(roads, "harm", lambda *_: "")
     who, world = disciple(play)
-    assert len(beasts.every(world, "empire")) >= beasts.FIRST and not any("beast" in one for one in play.game.view(who["party"], who["player"])["roads"])  # nobody has told them of any
+    assert len(beasts.every(world, "empire")) >= 2 and not any("beast" in one for one in play.game.view(who["party"], who["player"])["roads"])  # nobody has told them of any
     with world.saving():
         world.set("great empire", 0)
         beasts.goes_on(world, mortal.region("empire"), world.now // 1440, list)
@@ -2973,7 +2974,7 @@ def test_a_house_of_its_own_has_duties_bouts_rooms_and_enemies_of_its_own(play, 
     assert play.act(who, "They come.", "TIME | 1 minute", kind="war", text="")["place"]["name"] == this["place"]
     play.act(who, "Rain.", "TIME | 13 hours")
     with world.saving():  # and once more, with nobody there
-        world.set("clock", world.now + 30 * 1440)
+        world.set("clock", world.now + 31 * 1440)
     play.act(who, "Rain.", "TIME | 1 minute")
     news = [row["text"] for row in world.rows("SELECT text FROM event")]
     assert sum(end in news for one in world.setting("war empire/bells").values() for end in one["ends"]) == 2
