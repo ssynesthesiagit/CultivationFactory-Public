@@ -1591,7 +1591,13 @@ def _spend_reductions(engine: Any, target: Any, found: dict[str, Any]) -> None:
     for feature in found["per_round"]:  # "once per round, when you take bludgeoning damage" (Padded Layers)
         target.turn_flags[f"defense_round_used:{feature}"] = engine.state.round_number
     for instance_id in found["spends"]:
-        remove_instance(engine, target, instance_id, "system:damage_reduction.spent")
+        held = target.conditions[instance_id]
+        data = held.data
+        if data.get("ablative") and data["amount"] > data["ablative"]:
+            amount = data["amount"] - data["ablative"]
+            engine._update_condition_data(target, held, {**data, "amount": amount, "label": f"Damage reduced by {amount}"}, held.source_definition_id)
+        else:
+            remove_instance(engine, target, instance_id, "system:damage_reduction.spent")
 
 
 def defend(engine: Any, target: Any, amount: int, damage_type: str, source_definition_id: str | None, source_actor_id: str | None, *, native=False, defer_flat=False, whole_hit=None, incoming_reduction_applied=False):
@@ -1857,7 +1863,9 @@ def _row_refused(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
     from .relations import silenced
     from .typed_executor import reactions as absent_reactions
 
-    return silenced(engine, actor, row.get("feature_id") or "") or any(reply is False for reply in (
+    from .action_availability import family_barred
+
+    return family_barred(actor, row) or silenced(engine, actor, row.get("feature_id") or "") or any(reply is False for reply in (
         generic_row_below_printed_gate(engine, actor, row),
         use_limit_allowed(engine, actor, row),
         absent_reactions(engine, actor, row)))
@@ -2230,6 +2238,9 @@ def _spend_generic(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
             return False
     else:
         engine._spend_costs(actor, [(pool, amount) for pool, amount in listed if pool != "movement" and amount], row["feature_id"])
+    if words := row.get("announcement"):
+        from .speech import announce
+        announce(engine, actor, row["feature_id"], words)
     if row.get("pay_effects"):
         _run_generic_effects(engine, actor, actor, row, row["pay_effects"])
     if not row.get("free"):
@@ -4535,6 +4546,8 @@ def on_attacked(engine: Any, attacker: Any, target: Any, spec: dict[str, Any], i
     _expire_marks(engine)
     ranged = _spec_ranged(spec)
     if not after_roll:
+        from .deeds import draw_linked
+        draw_linked(engine, attacker)
         on_event(engine, {"kind": "attacked", "actor": attacker, "subject": target, "ranged": ranged, "source_id": spec.get("source_definition_id"),
                           "attack_spec": spec})
     for row in _ordered_generic_rows(engine, target.entity_id, "attacked"):
@@ -5346,7 +5359,7 @@ def reduce_pending_healing(engine: Any, watcher: Any, source_id: str, name: str,
             "log": f"{name} reduces the {label} {subject.display_name} would gain from {before} to {pending['amount']}."})
 
 
-def _watched_act(engine, subject, act):
+def _watched_act(engine, subject, act, technique=None):
     """A condition that watches one act of its bearer (rule ``on_act``: a recovery of "hp" or "temp_hp", or a "technique") answers
     the first attempt each round, before the act happens."""
     from .condition_requirements import remove_instance
@@ -5356,7 +5369,7 @@ def _watched_act(engine, subject, act):
 
     for held, rule in condition_rule_instances(subject, engine=engine):
         trigger = rule.get("on_act")
-        if not trigger or trigger["act"] != act:
+        if not trigger or trigger["act"] != act or trigger.get("attack_only") and not _source_attack_kinds(technique):
             continue
         key = f"once_per_round:act:{held.instance_id}"
         if subject.turn_flags.get(key) == engine.state.round_number:
@@ -5696,6 +5709,8 @@ def on_passed(engine: Any, mover: Any, cell: Any) -> None:
 def on_moved_geometry(engine: Any, mover: Any, start: Any, end: Any, *, zones_handled: bool = False) -> None:
     """After a willing move (R5): "a hostile creature enters a space within 30 feet of you or an ally" (enters_range; with
     ``toward`` it must close at least min_move_ft on the reactor) and "leaves your reach" (leaves_reach)."""
+    from .deeds import draw_linked
+    draw_linked(engine, mover)
     square = engine.grid.square_size_ft
 
     def feet(a: Any, b: Any) -> int:
@@ -5759,6 +5774,8 @@ def _spoken(typed: dict[str, Any]) -> bool:
     ability id appears here."""
     from . import speech
 
+    if typed.get("announcement"):
+        return True
     if typed.get("voiceless"):
         return False
     if typed.get("requires_hearing"):
@@ -5788,10 +5805,12 @@ def on_technique_start(engine: Any, actor: Any, targets: list[Any], typed: dict[
         if target is not None and help_barred(engine, actor, target):
             on_event(engine, {"kind": "aid_barred", "actor": actor, "subject": target, "source_id": typed.get("option_of") or typed.get("source")})
     zones.on_moment(engine, actor, "technique")
-    _watched_act(engine, actor, "technique")
+    _watched_act(engine, actor, "technique", typed)
     suppression.technique_starts(engine, actor, targets, typed)
     if speech.stifled(engine, actor, typed):
         engine._typed_countered = True
+    elif words := typed.get("announcement"):
+        speech.announce(engine, actor, pending.source, words)
     numbers = typed.setdefault("numbers", {})
     seen: set[str] = set()
     for target in targets:
@@ -5813,6 +5832,9 @@ def on_technique_start(engine: Any, actor: Any, targets: list[Any], typed: dict[
         # a spoken one only if its targets must hear or if the ability itself needs its
         # user's own voice (a shouted command, a chant, a verbal component: combat/rules/speech.json), which is what
         # "speaks a command word, uses a Voice talent, casts a spell with a verbal component" names.
+        from .stealth import sign_hidden
+        if sign_hidden(other, actor, "sound"):
+            continue
         _offer_technique_reaction(engine, other, actor, "technique_used", numbers, intent, spoken=_spoken(typed))
 
 

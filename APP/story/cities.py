@@ -30,7 +30,7 @@ def read(file: Path) -> dict:
                       "bets": [(what, float(pay), float(chance)) for what, pay, chance in (bet.split(" | ") for bet in bets)]})
     return houses.said(parts["City"]) | {"places": dict(houses._rows(parts["Places"])), "people": people, "powers": rich, "tables": games,
             "goings": [line for line, in houses._rows(parts["Goings"])], "schemes": [houses.scheme(*block) for block in houses.blocks(parts["Schemes"])],
-            "matters": {text: ways for text, _, ways in houses.blocks(parts["Matters"])}}
+            "matters": {text: ways for text, _, ways in houses.blocks(parts["Matters"])}, "road": [line for line, in houses._rows(parts.get("Road", ""))]}
 
 
 @lru_cache(maxsize=1024)
@@ -96,7 +96,8 @@ def people(world, region: str, town: str) -> list[dict]:
         old, head = city["powers"][name]["head"], one["head"]
         people[old] = people[old] | {"level": one["level"]}
         if old != head:
-            people[head] = {"name": head, "at": people[old]["at"], "about": f"Now at the head of the {name.removeprefix('The ')}.", "level": one["level"]}
+            known, now = people.get(head, {"name": head, "about": ""}), f"Now at the head of the {name.removeprefix('The ')}."
+            people[head] = known | {"at": people[old]["at"], "about": f"{known['about']} {now}".strip(), "level": one["level"]}
     return list(people.values())
 
 

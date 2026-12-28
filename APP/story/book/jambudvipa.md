@@ -959,3 +959,131 @@ On the little maps sold in the north the traveller can cover the forest with a t
 
 ## Names on the sea charts
 A skipper going west past the coast of Jambudvipa takes the bell off the lead before he gets to the Chasm of Echoes. A boat can be heard coming in behind him all night, at the same distance however he trims the sail. Beyond the cape the charts say Southern Ocean, and in small writing under it, Leviathan Depths. The island pilots say it is a long way yet to the true drop beyond the islands. Take care buying a chart inland. One gives the name Patalakesha to Patalakosha. A clerk of the treasury refused a man his own deposit on the strength of a single vowel and has had to keep the chart as evidence.
+
+## Eleven miles of paving
+West of the last cities and away to the north a man on a high hill can watch another hill come along, stop to drink and put its mouth over the river. Three cities once paid for a road north through the country of the great beasts. The masons laid eleven miles of paving. A beast took up the whole length against its belly in a morning and carried it off. At Ketu-Market of Red Dust the road builders still draw their pensions. A woman with a Nascent Soul who went out to find a better line came back from the last fort with a new estimate for the eleven miles. It came to more than the three cities could raise between them.
+
+## Taking the company's copper
+At the iron post in Brass Belly the clerk reads the paper aloud before three named witnesses. It says where the work ends, who pays for the guards, how much goes home each night and who gets the balance if the worker dies. A thumb in chalk signs the paper. Saying yes before the three binds both sides. A tub counter gets 4 CC a day and a leaf of rice. For 5 CC a new hand can stand a watch beside a man who knows the smoke. The company gives the first copper on the spot. It comes off the last day's pay.
+
+## A share in a cart
+For 2 GT, forty days' keep for a family, a householder can take one of twenty shares in a root cart of the Roof Pledgers. The company buys food, hires guards and pays the diggers out of the forty gold. After the sale it pays the road tax and the cost of the auction. If sixty gold remain, each share brings home three. The householder has made one. If the cart comes home empty the paper will still light a lamp. Two porters together can buy a tenth of a share for a silver tael apiece. They bring three witnesses of their own.
+
+## A day with the tubs
+At first light the guard walks round the ring looking for a place where the grass leans towards it. He sends the lead cart out on the other side. At each halt a new hand goes down the line putting a chalk stroke on every lid. A lid with fewer strokes than its neighbours has been changed on the road. At noon they eat inside the ring of a drum post. In the afternoon the shadows of the great beasts come over the carts long before the beasts come level. The drivers keep their places. The last guard earns double for looking back.
+
+## The colours over a fort
+White smoke from wet grass calls the parties in to the nearest ring. Yellow from the gall cakes means the road ahead has gone under water or fallen in. Stop the carts and wait for a guide. Blue from a handful of the temple's salt means wounded coming east. Clear the track and bring out the beds. Black from a pot of pitch means the fort is being left. Drop the goods and take the road back. Each post repeats the colour on its own tower. In rain or darkness a drummer beats one, two, three or four strokes in the same order, waits a breath and begins again.
+
+## The little ring
+The formation in a fort fits on the faces of stones that four oxen can bring out from a city in a cart. Set them end to end round the well, copy the last stroke of each on the next and give a cultivator a seat at the join. While the strokes meet and the keeper has breath, a charging beast the size of a house will fetch up short with its teeth in the air. A greater one can walk off with the ground the stones stand on. The keeper has a bowl brimful of water at each elbow. When both run over together somebody goes up to the smoke pan.
+
+## The run home
+At black smoke a driver cuts the tubs loose. The walkers tie themselves to one rope so nobody gets lost in the grass. Every third one carries a knife to cut a fallen man loose. From Post Forty-Seven they run to Cradle Ford, then down the cut to Saltstairs and on to Brass Belly, sleeping inside the little rings between if there is time. If the great bell sounds behind them they have two days more to Ketu-Market. Under the dome a masked clerk collects 3 CC at the gate. Anyone who reaches him without shoes may pay tomorrow. The dome that turned the armies of the Empire has never yet let a beast take a debtor.
+
+## Eighty hands for a furrow mouth
+A furrow mouth is long enough to lie across a ford and take a cart between its lips. It comes out to eat the white grubs left in the track of a great beast. Eight scouts find a track old enough for the grubs to be out. Twenty cutters dig a second trench across it. Twenty drive in stakes, sixteen draw a hide over the opening and eight beat the ground to make the grubs rise. When the mouth drops through, six body refiners pin the lips apart and two spearmen go in under the tongue. If warm water wells up in the print all eighty leave. The great beast is putting its weight on the ground again.
+
+## Cutting up the prize
+Before the first cut the clerk calls out who paid for the hunt. On a temple hunt the hide and horn go to the company that lent the carts. The healers take the gall for their eye wards and the cutters take the clean bones in place of wages for the cutting. The temple sells the core under the dome, pays the guards and divides what is left in two. Half keeps the next hunt in rice. The other half goes in eighty equal lots to the people who took the beast. A dead hunter's lot travels home in a clean purse tied to the first cart.
+
+## From the knife to the seal
+In a furrow mouth the core lies in a bag of clear fat just behind the hinge of the jaw. A cutter works round it with a bone spoon after the first cut. A blade mark can knock a hundred gold off a fine specimen. Two washers roll it in running water on a strip of new cotton until the cloth comes away clean. At the balance a clerk calls its weight, draws every pit on the skin and reads the marks back to the cutters. They lay it in wool in a clay jar. The cutter seals one handle to the lid and the weigher seals the other.
+
+## The price under the dome
+On the fifth and twentieth days of each month at Ketu-Market the judges try the title to the western lots in the morning. After dinner the seals come off. A sound little core the size of a plum brings 12 GT. A clear one as big as a fist brought 90 last sale. For a core as big as a melon from a beast that had lived three hundred years the pill houses of the Empire went to 1,600 GT. A whole street of twenty tiled houses inside the gate had just gone for twelve hundred. The city took one gold in twenty on the melon and paved the street.
+
+## The three smells of Saltstairs
+One comes first to the salters, who rub the water out of a hide with salt and turn it once in the night for 1 ST. Then comes the smell of a tooth under a hot saw. Sawyers work in pairs, one to pull and one to drip water into the cut. A smith in Yamato pays 4 GT for a strip of jaw long enough to back a bow. Last come the gall boilers. They skim the bitter yellow froth into shells for the pill makers and sell the black dregs to the men who colour the smoke. A cook knows a former boiler by the way he blows on cold rice.
+
+## The plum with two stones
+A good false core has a coat of ground horn set in gum over a little true one. It weighs right and gives the right note against a tooth. Ask the washer to roll it back and forth in a shallow dish of salt water. The water draws away from a true core on every side, leaving a dry track as wide as the thing itself. On a coated one the track is only as wide as the little core inside. The best dish at Brass Belly is black so that a buyer with poor sight can see the salt on it.
+Secret: A dealer at the rail oils a strip across his dish to throw the water back. The washer who cleans it keeps a second dish in her apron and asks 2 CC to change them.
+
+## The man with the ladder
+On the wall by each western city gate a man writes the names of the missing in lampblack within reach of a hand. When a cart brings back word of a death he takes his ladder and cuts the name in stone above. The first company home from a lost post must pay him to read the low names aloud. People in the crowd call out who got as far as the next ring and in whose cart. A family can wait years for a name to go up. At Ketu-Market the foot of the wall has been washed so often that one can put a shoulder into the hollow.
+
+## The people who hear a foot come down
+Six carriers came home from a night in the grass with a second set of little bones behind the ear. A doctor can feel them through the skin. When a great beast puts down a foot, all six put a hand to the same ear, even in different streets. The watch pays each a silver a day to sit in a quiet room above the gate. One has given it up to go back to her pots. She says she can bear the feet well enough. She cannot bear to hear a whole city chewing its dinner through the legs of the chairs.
+
+## Households beyond the stakes
+Where a salt shelf overhangs a pool there are houses made of felt on poles, light enough for two people to take down while the rice boils. The households follow the pools as the great beasts shift the course of the water. They draw their own rings at dusk. Some came out for a season and stayed because a day's picking in an old footprint pays a season's rent inside a city. Some were born here. A company wanting a guide sends a pot of milk to the nearest camp. An empty pot comes back for yes. A full one means the family wants the cart to take somebody to a doctor first.
+
+## What goes into an imperial pill shop
+Under the dome at Ketu-Market the buyers from the Empire pay 8 GT a jar for the first yellow skimming of gall, 3 GT for an ounce of clean root hairs and twice that for marrow still cold in its own sheath of bone. They send a man to watch the seals go on at Saltstairs. He can tell his master the very pan a jar came from. In the city the western merchants lay out the coins of five lands on the dinner cloth and let their guests choose which money to take home in change.
+Secret: The first skimming brings on a lasting shake in the boiler's hands. The temple changes the whole shift before the buyer comes. The old hands want the price of one jar in ten for their keep. One of them has written to the buyer with a brush held between his toes.
+
+## Who owns the first spoonful
+The companies say they paid for the carts and the guards and can sell every drop of gall. The temples brought out the rings. In return they were promised the first spoonful from each beast for the sick. At Saltstairs a prior had a spoon made that took two men to lift. The cart owners sent him a beast small enough to lie in it. Now the eye wards have run short and the companies have a yard full of loaded carts that nobody will bless for the road. A deputation of patients has gone up the steps with the spoon they use at dinner and a list of the people who need it.
+
+## The Brood Floor
+One of the great beasts beyond the western forts, as the people there know it. From the next hill one sees the whole face of a bare slope swell and sink at each breath. Its young knock three times against the hard skin from below, then split the hill from end to end as they stand up. The watch lays a cheek to the ground at dawn and leaves at the first patch of hot stone. Potters buy chips of the cast skin to keep a kiln hot overnight.
+
+## The Paving Thief
+One of the great beasts beyond the western forts, as the people there know it. At two days' distance one can see a road climb up the folds of its belly and go on over its back. A thousand wet mouths underneath lift the flat stones out of a road and leave the mile posts standing. Carters take a track of loose grit with a rut deep enough to hide a wheel. Masons buy the dry rings of gum left on the stones it sheds to set bridge piers under water.
+
+## Old Stopper
+One of the great beasts beyond the western forts, as the people there know it. From Cradle Ford, six miles down the cut, the watch can see a crown of white throats close round the head of the river. It sits drinking at the source until the river backs up into the hills and lets the whole lake go when it rises. At the first sight of the white throats the rope hands haul every bed above the old cart in the cliff. The little cups it coughs up wash down to the ford and bring a silver each from the makers of ear trumpets.
+
+## The Salt Wedding
+One of the great beasts beyond the western forts, as the people there know it. Two days away a pair of tall wet flanks move side by side with a strip of sky between them tied across with cords of flesh. Each cord draws the salt up through the soil beneath it and leaves a long white ridge between two fields of dead grass. The salters move their drinking jars uphill and wait a season before cutting a ridge. A cord dries from either end when it drops and the soft middle fetches its weight in silver from the eye wards.
+
+## The Woman Grinding Grain
+One of the great beasts beyond the western forts, as the people there know it. From ten miles off the watch sees a great round shoulder turning in a socket deep enough to hold a village. It leans into the hills and grinds them down to a fine white meal that blows into the wells. Fort cooks tie wet cloths across every well mouth and keep a pot of clear water for washing eyes. Millers pay in gold for the little round teeth sifted out of the meal because the ridges on them grow back after use.
+
+## The Late Shadow
+One of the great beasts beyond the western forts, as the people there know it. At noon on a clear day a mile of grass goes dark. From a hill four miles off one sees the thin black body still coming up behind its shade. Whatever the shadow covers lies flat until the body passes. A man can breathe if he falls face up. Drivers cut the traces at the first dark strip and get clear of the wheels. Weavers buy lengths of the gauze it drags over the grass to press silk flat without wetting it.
+
+## The Inverted Well
+One of the great beasts beyond the western forts, as the people there know it. From either end of a day's march one can see a column of water going up to a ring of lips above the clouds. Its tongue runs under the ground from pool to pool and empties a whole valley before the column breaks into rain. The people at the posts lay out every cup they own and turn the cart covers into ponds. Carters buy the hollow grains it sheds in the mud. Each swells to hold a jar of water and shrinks to the size of a pea when empty.
+
+## The Stair That Eats
+One of the great beasts beyond the western forts, as the people there know it. A day away, yellow steps rise out of the grass one after another and fold shut in pairs across the sky. Each pair bites a terrace out of a hill. The stairs it leaves behind fit the next set of teeth exactly. The guides take the carts down the rough side even when the cut steps would save a day. Smiths pay a gold tael for a thumb of the enamel that breaks off at the corners, enough to face a chisel.
+
+## Mother of Ferries
+One of the great beasts beyond the western forts, as the people there know it. Seven miles upriver a raft of green islands lifts high enough to show the pale joints underneath. Its feet cross a river dry by rolling the bed over on top of the water and the stream comes out through the banks. Ferrymen carry their boats over the ridge and launch them on the first field that fills. Boat builders buy the hollow pegs that fall from its joints to keep a laden hull afloat after a breach.
+
+## The Red Laundry
+One of the great beasts beyond the western forts, as the people there know it. On the far side of three hills long red sacks hang out to dry from a row of ribs that walks on its tips. The sacks fill with air and empty together. A roof caught in the breath can come down a valley away. At the first red strip the fort lets down its tents and runs a rope through the handles of the pots. A sail maker pays for the frayed ends of the sacks by the inch because a patch of them draws wind in a calm.
+
+## Grandfather at Supper
+One of the great beasts beyond the western forts, as the people there know it. From twelve miles off one sees a ring of bent elbows go down round a hill and a long white throat come down in the middle. It takes the whole crop of grass inside the ring in one pull and rolls the turf back against the elbows. Root pickers wait for rain to settle the rolls before they look in the bare earth for anything left. The stiff hairs it wipes off its elbows on the turf make brushes that will take rust off a blade in one stroke.
+
+## The Loose Mile
+One of the great beasts beyond the western forts, as the people there know it. A straight black line between two hills a morning's walk apart rises at the middle and begins to crawl on a fringe of knees. Wherever it turns, all the cracks in the rock open a hand wider and the wells drain into them. Masons pile loose stones across each crack so the clatter will warn the well crews to come up. The soft black plugs it leaves in the deepest cracks go to makers of seals for jars that travel over stone.
+
+## The Dinner Gong
+One of the great beasts beyond the western forts, as the people there know it. From two ridges off one sees a bronze hollow in its side with a long bone swinging free inside it. When the bone strikes home the banks of the pools slide into the water and every standing stone for miles falls towards the sound. The lookouts watch the swing through a slit and beat the alarm while the bone is still on the way out. Bell founders buy flakes of the hollow that turn up in the mud to give a bell a second note a breath after the first.
+
+## The Herd in One Coat
+One of the great beasts beyond the western forts, as the people there know it. At a day's distance a brown hide covers the valley from rim to rim and a hundred heads stretch up beneath it to look over the edge. When the heads pull in different directions the hide twists and wrings the water out of the valley floor in two muddy rivers. The trail goes up the spine of the hill between the streams and the post keeps a boat on each side. Slipped stitches as thick as a wrist come down in the mud and surgeons unravel them for thread that draws a wound shut.
+
+## The Glass Baker
+One of the great beasts beyond the western forts, as the people there know it. From five miles off one sees a flat round belly reflected in a sheet of fresh glass, all pink and full of little fires. The heat seals the salt flats under a skin that breaks under a cart and closes over the wheels. The lead guard rolls a stone ahead and waits to see if the crack stays open before he crosses on foot. A smith buys the pink crumbs caught in old glass to bring two pieces of cold iron together without a seam.
+
+## The Tenant of the Sky
+One of the great beasts beyond the western forts, as the people there know it. In clear weather three forts can see the same pair of long grey soles at rest on the tops of separate hills. It shifts its weight once in a season. The hill it leaves springs up by the height of a watchtower and throws off everything on it. Lookouts mark the height of each heel with a notch on a post and clear the high pastures when a heel lifts. The deep prints fill with yellow roots whose fine hairs fetch twice the price of an ox by the ounce from the pill makers.
+
+## The Brass Yoke Company
+One of the companies of the western trail: three old cart families of Ashvaloka. It holds the heavy ox trains between Brass Belly and Ketu-Market. At its head: Captain Vellatti Khor. Each family has a seat in Saddle Row and a stable big enough to take a street of lodgers at Brass Belly. The cousins own three quarters of the fort yards. They rivet their brass nameplates to the yokes. A thief has to find a smith before he can sell a team.
+Secret: Vellatti borrowed the price of eight wagons from the Bank of the Ox Window. A hill rolled over them. She is charging the Roof Pledgers full hire while she sends a smith out to find the eight brass plates the bank will accept as proof of loss.
+
+## The Temple of the Salt Tear
+One of the companies of the western trail: a company of healers and former patients. It holds the curing salt of Saltstairs. At its head: Prior Karuttu Vel. One seat goes to each of the three eye wards in Jalasreni and one to the patients who paid for the fort. Their carts take white salt to the hunters and come home with the little bags of gall the healers use to clear a film off an eye.
+Secret: The prior needs the lower steps back to cut a drain through them before the next flood. He has asked patients who can see again to read out the small sums on their old bills in court. The Bank of the Ox Window charged twice for each bed and owes the wards the price of both steps.
+
+## The House of the Long Fare
+One of the companies of the western trail: a demon family and the kin of its first passengers. It holds the crossing at Cradle Ford. At its head: Captain Oruvelli Sen. At Rakshasa Bazaar the passengers' descendants still vote for the same captain their grandmothers chose. She owns the ford and six carts fitted with beds. For a crossing she will take a seat at every birthday dinner in a passenger's family for a year. She comes to all of them.
+Secret: Oruvelli promised to carry the living and now people bring her their dying kin for a bed. To keep her word she needs the other half of the infirmary. She has started buying the debts of the city councillors who can make the Dust Road Purse sell.
+
+## The Roof Pledgers
+One of the companies of the western trail: twenty households of the Sweeper Wards of Renuvasin. It holds the yellow root beds at Post Forty-Seven. At its head: Captain Teluvan Rai. Each door key hung on the captain's belt stands for a house in pawn. Widows hold eleven of the twenty votes. The families own three parts of the post in four and two handcarts apiece. At the vent market they sell a share for 2 GT.
+Secret: The bank will release the houses in the order in which they were pledged. Teluvan's mother comes third. The last six families on the list mean to leave tonight. To keep them digging he has offered to put their houses ahead of hers and sent for her consent.
+
+## The Dust Road Purse
+One of the companies of the western trail: a company of the city of Ketu-Market of Red Dust. It holds paid seats on the relief carts. At its head: Treasurer Imbare Keth. Two judges, a guard chosen by the barracks and a woman elected in the caravan yards spend the city's share of the auction fees. They own a quarter of Brass Belly's yards, half the beds at Cradle Ford and twelve covered carts. A sick guard rides free.
+Secret: The beds earn less than the judges were promised. Imbare wants the House of the Long Fare to bid more for them. She is taking a party of undertakers out to measure the rooms for a burning ground and has told them to take their time.
+
+## The Bank of the Ox Window
+One of the companies of the western trail: a bank owned by five grain dealers of Renuvasin. It holds advances against the next root crop. At its head: Banker Kulaven Dei. At the low window on the millet road a farmer can show the banker his ox without bringing it upstairs. The five partners own the bottom two steps of Saltstairs, a quarter of Post Forty-Seven and its four ox carts. Interest falls due on the day the carts come in.
+Secret: Kulaven lent the grain money to the Roof Pledgers and now the partners cannot pay for the harvest. He wants the right to take the whole crop to auction and collect his debt before the diggers draw pay. He offers six families their keys for their votes.

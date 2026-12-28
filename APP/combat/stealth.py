@@ -88,7 +88,7 @@ def can_hide(engine: Any, actor: ActorState, inside: str | None = None) -> bool:
     return concealment_permission(engine, actor, "obscured" if inside == "covered" else inside) or not any(sees(engine, foe, actor) for foe in foes(engine, actor))
 
 
-def veil(engine, viewer, target, *, search=False):
+def veil(engine, viewer, target, *, search=False, sense="sight"):
     """The next veil this observer must pierce. Search tracks each observer separately from physical Stealth."""
     from .zones import actor_inside_zone
 
@@ -99,6 +99,8 @@ def veil(engine, viewer, target, *, search=False):
         if any(c.condition_id.startswith("condition:typed.exposed.hidden_or_invisible.") and c.source_actor_id == viewer.entity_id
                for c in target.conditions.values()):
             continue
+        if data["rule"].get("veil_sense", sense) != sense:
+            continue
         if data.get("zone_id") and actor_inside_zone(engine, viewer, engine.state.zones[data["zone_id"]]):
             continue
         level, last = data.get("detection", {}).get(viewer.entity_id, (0, None))
@@ -106,8 +108,25 @@ def veil(engine, viewer, target, *, search=False):
             return held
 
 
+def sign_hidden(viewer, target, kind, *, round_number=None):
+    """A hidden sign is not a hidden body. Track Search separately for each observer and sign."""
+    if target.conditions and opposed(viewer, target):
+        for held in target.conditions.values():
+            if (held.data.get("rule") or {}).get("mask") != kind:
+                continue
+            level, last = held.data.get("detection", {}).get(viewer.entity_id, (0, None))
+            if level < {"route": 4, "origin": 3, "prepared": 6, "sound": 5}[kind] and (round_number is None or last != round_number):
+                return held
+
+
+def _signs(engine, actor, foe):
+    for kind in ("route", "origin", "prepared", "sound"):
+        if layer := sign_hidden(actor, foe, kind, round_number=engine.state.round_number):
+            yield layer
+
+
 def can_search(engine: Any, actor: ActorState) -> bool:
-    return actor.active and any(hidden(foe) or veil(engine, actor, foe, search=True) for foe in foes(engine, actor))
+    return actor.active and any(hidden(foe) or veil(engine, actor, foe, search=True) or any(_signs(engine, actor, foe)) for foe in foes(engine, actor))
 
 
 def reveal(engine: Any, actor: ActorState, source: str, why: str) -> None:
@@ -130,9 +149,17 @@ def _detect(engine, observer, target, layer, bonus, source, searched=None):
     modes = search_modes(engine, observer, target)
     roll = _check(engine, observer, bonus, next(iter(modes)) if len(modes) == 1 else "NORMAL", source, "Perception", dc, target)
     margin = roll.total - dc
-    level = 5 if margin >= 10 else min(4, old + (margin >= 0) + (margin >= 5))
+    mask = layer.data["rule"].get("mask")
+    step = old + (margin >= 0) + (margin >= 5)
+    level = min(6, max(step, 5 if margin >= 10 else 0)) if mask else 5 if margin >= 10 else min(4, step)
+    if mask == "origin" and margin >= 0:
+        from .information_results import _direction
+        level = max(level, 3 if margin >= 5 else 2)
+        fact = target.display_name if level >= 3 else _direction(observer.position, target.position)[1]
+        engine._append_event("PASSIVE_TRIGGERED", source, actor_id=observer.entity_id,
+                             payload={"log": f"Origin: {fact}.", "audience_actor_ids": [observer.entity_id]})
     levels[observer.entity_id] = (level, searched or last)
-    stage = ("Unrevealed", "Presence", "Direction", "Location", "Targetable", "Exposed")[level]
+    stage = ("Unrevealed", "Presence", "Direction", "Location", "Targetable", "Exposed", "Analyzed")[level]
     engine._append_event("CHECK_ROLLED", source, actor_id=observer.entity_id, target_ids=(target.entity_id,),
                          payload={"actor": roll.model_dump(mode="json"), "dc": dc, "success": margin >= 0, "check": "Perception", "detection": stage})
     return level
@@ -195,6 +222,8 @@ def after_attack(engine: Any, actor: ActorState, target: ActorState, hit: bool, 
         if row["on"] == "miss" and not hit and not actor.turn_flags.get("typed_once_turn:hide_kept"):
             actor.turn_flags["typed_once_turn:hide_kept"] = True
             return
+    if any((c.data.get("rule") or {}).get("mask") == "origin" and c.source_definition_id == source for c in actor.conditions.values()):
+        return
     reveal(engine, actor, source, "attacked")
     if blind := [foe for foe in foes(engine, actor) if not located(engine, foe, actor) and not veil(engine, foe, actor)]:
         learn(engine, blind, actor)
@@ -301,8 +330,12 @@ def search_modes(engine: Any, actor: ActorState, target: ActorState | None = Non
 def search(engine: Any, actor: ActorState, bonus: int, source: str) -> list[str]:
     """The Search action: a Wisdom (Perception) check against each hidden enemy's Stealth total; the ones it beats are
     found. Where sound is dimmed around either of them (Pure Darkness) the check has Disadvantage."""
+    from .deeds import draw_linked
+    draw_linked(engine, actor)
     found = []
     for foe in foes(engine, actor):
+        for sign in _signs(engine, actor, foe):
+            _detect(engine, actor, foe, sign, bonus, source, engine.state.round_number)
         if layer := veil(engine, actor, foe, search=True):
             level = _detect(engine, actor, foe, layer, bonus, source, engine.state.round_number)
             if level >= 4 and not hidden(foe):

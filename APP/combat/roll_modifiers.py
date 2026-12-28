@@ -661,7 +661,7 @@ def hold_defense(ctx: Any, row: dict[str, Any]) -> None:
     types = [str(kind).upper() for kind in row.get("damage_types") or []]
     label = (f"Incoming {', '.join(kind.title() for kind in types)} damage reduced by {amount}"
              if types else f"Incoming damage reduced by {amount}")
-    data = {"amount": amount, "once_per_round": bool(row.get("once_per_round")), "next": bool(row.get("next")),
+    data = {**({"ablative": row["ablative"]} if "ablative" in row else {}), "amount": amount, "once_per_round": bool(row.get("once_per_round")), "next": bool(row.get("next")),
             "damage_types": types, "before_resistance": bool(row.get("before_resistance")),
             "label": label}
     for subject in effect_subjects(ctx, row, harmful=False):
@@ -678,7 +678,7 @@ def held_defenses(engine: Any, target: Any, kind: str) -> list[dict[str, Any]]:
     return [{"kind": ("reduction_before_resistance" if data.get("before_resistance") else "reduction"),
              "amount": int(data.get("amount") or 0), "damage_types": [kind],
              "once_per_round": bool(data.get("once_per_round")), "feature_id": held.source_definition_id, "grantor": held.source_actor_id,
-             **({"spends": held.instance_id} if data.get("next") else {})}
+             **({"spends": held.instance_id} if data.get("next") or data.get("ablative") else {})}
             for held in target.conditions.values() if held.condition_id == DEFENSE_RECORD
             for data in [held.data or {}] if not data.get("damage_types") or kind in data["damage_types"]]
 

@@ -100,11 +100,11 @@ def lays(scene, words: str, ask) -> str:
     if not (LAYS.search(words) or NUMBER.search(words) or COIN.search(words)) or not (games := tables(scene)):
         return ""
     bets = {f"{game['title']}: {what}": (game, what, pay, chance) for game in games for what, pay, chance in game["bets"]}
-    bet, _, much = ask(PLAYS, f"On the table: {'; '.join(bets)}\nWhat they do: {words}\nAnswer:", LAID.format(" | ".join(map(json.dumps, bets)))).partition(" | ")
-    if not much:
+    laid = re.fullmatch(r"(.+) \| (ALL|\d+ (?:CC|ST|GT))", ask(PLAYS, f"On the table: {'; '.join(bets)}\nWhat they do: {words}\nAnswer:", LAID.format(" | ".join(map(json.dumps, bets)))))
+    if not laid or laid[1] not in bets:  # no bet, or a game master who does not keep to the form
         return ""
-    one = scene.actor
-    game, what, pay, chance = bets[bet]
+    one, much = scene.actor, laid[2]
+    game, what, pay, chance = bets[laid[1]]
     if much == "ALL":
         much = f"{one['data']['coin']} CC"
     count, unit = much.split()

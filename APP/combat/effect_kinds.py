@@ -1389,6 +1389,55 @@ def movable(engine: Any, actor: Any, name: str = "Darkness") -> list[Any]:
             and not zone.trigger_profile.get("anchor_id") and (zone.duration_rounds is not None or zone.concentration_link)]
 
 
+from . import routes
+
+
+def alter_zone(ctx, row):
+    """Contest a live placement; keep its owner, anchor, timers and trigger receipts."""
+    from . import zones
+    from .needle import ask, cell_id, checkpoint_id
+    from .source_expressions import cultivation_check_detail
+
+    engine, actor = ctx.engine, ctx.actor
+    eligible = {z.zone_id: z for z in zones.typed_zones(engine) if z.duration_rounds and z.owner_id in engine.state.actors
+                and z.trigger_profile.get("shape") in ("sphere", "square") and not any(z.trigger_profile.get(k)
+                    for k in ("wall", "domain", "anchor_id", "follows_owner", "path", "seal", "map"))
+                and engine._distance_actor_to_cell(actor, z.center) <= 60}
+    if not eligible:
+        ctx.rider("No movable area in reach.")
+        return
+    chosen = ask(engine, ctx.intent, checkpoint_id(engine, "area", ctx.source), actor, "choice:needle.area", list(eligible),
+                 labels={key: f"{z.trigger_profile['name']} ({z.center.x},{z.center.y})" for key, z in eligible.items()},
+                 prompt="Which area?", name=ctx.action.display_name)
+    if not chosen:
+        return
+    zone = eligible[chosen[0]]
+    center, profile = zone.center, zone.trigger_profile
+    if feet := row.get("move_ft"):
+        cells = {cell_id(p): p for p in engine.grid.cells_in_radius(center, feet // engine.grid.square_size_ft)
+                 if p != center and (p.x, p.y) not in engine.grid.blocked and engine.grid.in_bounds((p.x, p.y))}
+        picked = ask(engine, ctx.intent, checkpoint_id(engine, "move_area", zone.zone_id), actor, "choice:needle.move_area", list(cells),
+                     labels={key: f"{p.x},{p.y}" for key, p in cells.items()}, prompt="Where does it move?", name=ctx.action.display_name)
+        if not picked:
+            return
+        center = cells[picked[0]]
+    from .area_safety import save_dc
+    dc = save_dc(engine, zone)
+    roll, success = cultivation_check_detail(engine, actor, ctx.numbers, dc, ctx.source, row["check"])
+    if roll.total <= dc - 5:
+        zones.remove(engine, zone, "DESTABILIZED")
+    elif success:
+        if roll.total < dc + 5:
+            if zone.duration_rounds <= engine.state.round_number - zone.created_round + 1:
+                zones.remove(engine, zone, "DURATION_ENDED")
+                return
+            zone.duration_rounds -= 1
+        if row.get("reshape"):
+            zone.trigger_profile = {**profile, "shape": "sphere" if profile["shape"] == "square" else "square"}
+        _recenter(engine, zone, center)
+        republish(engine, zone, ctx.source)
+
+
 def move_zone(ctx: Any, eff: dict[str, Any]) -> None:
     engine = ctx.engine
     aim = getattr(ctx.intent, "destination", None)
@@ -1673,6 +1722,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "rolled_burn": rolled_burn,
     "if_condition": effect_eligibility.if_condition,
     "bound_object": object_interaction.bound_object,
+    "alter_object": object_interaction.alter_object,
     "seal_object": object_interaction.seal_object,
     "creature_bar": relations.creature_bar,
     "if_perceives": relations.if_perceives,
@@ -1724,6 +1774,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "unstable": life_state.unstable,
     "soul_seal": life_state.soul_seal,
     "death_save_now": life_state.death_save_now,
+    "restore_maximum": maximum_hp.restore,
     "max_hp": maximum_hp.max_hp,
     "reduce_to_zero": life_state.reduce_to_zero,
     "fall_at_zero": lambda ctx, eff: life_state.fall_unconscious(ctx.engine, ctx.actor if eff["applies_to"] == "self" else ctx.target, ctx.source),
@@ -1757,6 +1808,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "inspect_object": object_interaction.inspect,
     "read_creature": information_results.read_creature,
     "remove_object_affliction": object_interaction.cleanse,
+    "place_object": objects.place_object,
     "object_mark": objects.object_mark,
     "creations_vulnerable": objects.creations_vulnerable,
     "object_beside": objects.object_beside,
@@ -1797,6 +1849,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "leaves_fight": leaves_fight,
     "free_interaction": free_interaction,
     "delay_push": held_moments.delay_push,
+    "private_window": held_moments.private_window,
     "release_delayed": held_moments.release,  # what this ability, or "of", holds back arrives now
     "round_image": held_moments.round_image,
     "round_return": held_moments.round_return,
@@ -1915,6 +1968,10 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "loop_back": movement_steps.loop_back,
     "surface_translation": spatial_areas.move_surface,
     "move_zone": move_zone,
+    "alter_zone": alter_zone,
+    "open_route": routes.open_route,
+    "mishap": routes.mishap,
+    "checked_jump": granted_movement.reposition,
     "suffer_entry": zones.suffer_entry,
     "from_each_area": zones.from_each_area,
     "change_facets": joined_areas.change_facets,

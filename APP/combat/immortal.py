@@ -220,6 +220,26 @@ def _merged(factors: list[dict[str, Any]], dao: dict[str, Any], word: str) -> li
     return [row["does"][word] for row in [{"id": None, "does": dao.get("chassis") or {}}, *factors] if row["id"] not in replaced and word in row["does"]]
 
 
+def _nested(node, *kinds):
+    """Effect rows even inside choices, ongoing effects and margin branches."""
+    if isinstance(node, list):
+        for child in node:
+            yield from _nested(child, *kinds)
+    elif isinstance(node, dict):
+        if node.get("type") in kinds:
+            yield node
+        for child in node.values():
+            yield from _nested(child, *kinds)
+
+
+def _omit(node, kinds):
+    if isinstance(node, list):
+        return [_omit(row, kinds) for row in node if not (isinstance(row, dict) and row.get("type") in kinds)]
+    if isinstance(node, dict):
+        return {key: _omit(value, kinds) for key, value in node.items()}
+    return node
+
+
 def why_not(design: dict[str, Any], source: dict[str, Any] | None, who: dict[str, Any]) -> list[str]:
     """Why these pieces do not make an Art for this character, in plain words; empty when they do."""
     if who["cl"] < 15:
@@ -286,10 +306,16 @@ def why_not(design: dict[str, Any], source: dict[str, Any] | None, who: dict[str
         why.append(f"{source['name']} is a Reaction already.")
     if sum("economy" in row["does"] or "on" in row["does"].get("answer", {}) for row in factors) > 1:
         why.append("It is used in one way only.")
-    lasting = laid or "one_minute" in str(factors) or "'minutes'" in str(factors)
+    lasting = laid or "one_minute" in str(factors) or "'minutes'" in str(factors) or "'rounds'" in str(factors)
     near = (source.get("range") or {}).get("feet") or 0
     for row in burdens:
         does = row.get("does") or {}
+        if "requires" in does and not chosen.intersection(does["requires"]):
+            why.append(f"{row['name']}: choose {' or '.join(dao['factors'][key]['name'] for key in does['requires'])}.")
+        if barred := [other["name"] for other in (*factors, *burdens) if other["id"] in does.get("excludes", ())]:
+            why.append(f"{row['name']}: incompatible with {', '.join(barred)}.")
+        if "react_when" in does and (answers or reacts or laid or not helps or lead or zones or source.get("area")):
+            why.append(f"{row['name']}: choose help for yourself, not an attack, field or existing Reaction.")
         if ("concentration" in does or "short" in does) and not lasting:
             why.append(f"{row['name']}: nothing in it lasts.")
         if "concentration" in does and "short" in {key for other in burdens for key in other.get("does") or {}}:
@@ -301,20 +327,43 @@ def why_not(design: dict[str, Any], source: dict[str, Any] | None, who: dict[str
         if ("anchor" in does or "knot" in does) and not ("anchor" in does and laid or any(
                 effect["type"] == "condition" for part in factors for effect in _all(part["does"].get("foe")))):
             why.append(f"{row['name']}: choose a binding that can be broken.")
+        if "one_fact" in does and len({fact for e in _nested(factors, "read_creature") for fact in e.get("facts", ())}) < 2:
+            why.append(f"{row['name']}: choose a reading with more than one fact.")
+        if "notify_target" in does and not _merged(factors, dao, "foe"):
+            why.append(f"{row['name']}: choose a reading aimed at a creature.")
+        if "omit" in does and not any(e["type"] in does["omit"] for e in _all(rows)):
+            why.append(f"{row['name']}: the source must give this up.")
+        if "suppress_only" in does and not any(e.get("on_success") != "suppress" or e.get("by_margin")
+                                              for p in factors for e in _nested(p["does"].get("friend"), "remove_condition", "end_effect")):
+            why.append(f"{row['name']}: choose a removable harm.")
         if "delay_collapse" in does and not any(effect.get("clock_only") for part in factors for effect in _all(part["does"].get("foe"))):
             why.append(f"{row['name']}: choose a collapse clock.")
         if need := does.get("needs_target"):
             if reacts or answers or laid or zones or not (lead or any(r.get("applies_to") in ("target", "ally", "allies_in_area") for r in helps)):
                 why.append(f"{row['name']}: choose a creature or a group, not a field, Reaction or self-only ability.")
+            if need == "self" and (lead or any({"foe", "ally", "allies", "friends", "again"} & p["does"].keys() or
+                                               any(e["type"] == "extra_targets" for e in p["does"].get("self", ())) for p in factors)):
+                why.append(f"{row['name']}: choose a benefit for one creature.")
             if need == "team" and (lead or any("foe" in other["does"] for other in factors)):
                 why.append(f"{row['name']}: it cannot strike foes.")
             if need == "not self" and (lead and gives or any("self" in other["does"] for other in factors)):
                 why.append(f"{row['name']}: it cannot grant you a benefit.")
+        if "on_broken" in does and not any("anchor" in p.get("does", {}) for p in burdens):
+            why.append(f"{row['name']}: choose a breakable witness.")
+        if "attack_only" in does and not any((e.get("condition_data", {}).get("rule", {}).get("on_act") or {}).get("act") == "technique"
+                                              for e in _nested(factors, "condition")):
+            why.append(f"{row['name']}: choose a rule triggered by using a technique.")
+        if "event_only" in does:
+            kinds = {e["kind"] for p in answers for e in p["does"]["answer"].get("on", ())}
+            if does["event_only"] not in kinds or len(kinds) == 1:
+                why.append(f"{row['name']}: choose a Reaction to this event that also protects an ally.")
         if "where" in does or "window" in does:
             events = [event for part in answers for event in part["does"]["answer"].get("on", ())]
             if not events or any("window" in does and e["kind"] not in does["window"] or
                                  (e.get("where") or {}).keys() & does.get("where", {}).keys() for e in events):
                 why.append(f"{row['name']}: choose a compatible Reaction.")
+        if "bar_family" in does and not _merged(factors, dao, "window"):
+            why.append(f"{row['name']}: choose a speed surge or extra turn.")
         if "only_kind" in does and not lead:
             why.append(f"{row['name']}: choose an ability aimed at creatures.")
         if "backlash" in does and not lead and not any("foe" in other["does"] for other in factors):
@@ -349,11 +398,11 @@ def _filled(node: Any, who: dict[str, Any], die: int, types: list[str]) -> Any:
         return node
     out = {}
     for key, value in node.items():
-        if key == "dice" and value == "package":
+        if key in ("dice", "ruin") and value == "package":
             value = {"count": who["pb"], "sides": die}
         elif key == "damage_types" and value == "source":
             value = list(types)
-        elif key in ("flat", "amount", "distance_ft", "bonus", "reduce", "reduce_threshold", "retry_cp"):
+        elif key in ("flat", "amount", "distance_ft", "bonus", "reduce", "reduce_threshold", "retry_cp", "ac", "dc", "traverse", "resist_first", "contest_bonus"):
             value = _amounts(who, die).get(value, value)
         out[key] = _filled(value, who, die, types)
     return out
@@ -403,6 +452,9 @@ def mechanic_for(design: dict[str, Any], mechanics: dict[str, Any], who: dict[st
     factors = [{**part, "does": _filled(part["does"], who, _die(part, factors, source, who["cl"]), types)} for part in factors]
     # Amend the earlier piece before it is attached to an attack, a save or a Reaction.
     for part in factors:
+        for effect in part["does"].get("foe", ()):
+            if clock := effect.get("clock"):
+                effect["clock"] = say(dao["factors"][clock]["does"]["foe"][0])
         if changes := part["does"].get("change"):
             for base in factors:
                 if base["id"] in part["does"]["after"]:
@@ -411,6 +463,33 @@ def mechanic_for(design: dict[str, Any], mechanics: dict[str, Any], who: dict[st
                         effect.update(changes.get(effect["type"], {}))
     take = lambda word: [row for rows in _merged(factors, dao, word) for row in rows]
     of_burdens = {word: value for row in burdens for word, value in (row.get("does") or {}).items()}
+
+    if broken := of_burdens.get("on_broken"):
+        of_burdens["anchor"] = {**of_burdens["anchor"], "on_destroyed": say(broken)}
+    if of_burdens.get("attack_only") or of_burdens.get("within_die"):
+        for row in _nested(factors, "condition"):
+            data = row.get("condition_data", {})
+            if of_burdens.get("within_die") and data.get("on_roll", {}).get("branches"):
+                data["on_roll"]["within_die"] = True
+            watch = data.get("rule", {}).get("on_act", {})
+            if of_burdens.get("attack_only") and watch.get("act") == "technique":
+                watch["attack_only"] = True
+    if sense := of_burdens.get("veil_sense"):
+        for row in _nested(factors, "state"):
+            if row.get("rule", {}).get("veil"):
+                row["rule"]["veil_sense"] = sense
+    if of_burdens.get("one_fact"):
+        reads = [row for row in _nested(factors, "read_creature") if row.get("facts")]
+        first = reads[0]["facts"][0]
+        for row in reads:
+            row["facts"] = [first] if first in row["facts"] else []
+    if family := of_burdens.get("bar_family"):
+        for part in factors:
+            if window := part["does"].get("window"):
+                rows = part["does"][window]
+                rows.append({"type": "condition", "condition": "limited_window", "applies_to": "self" if window == "self" else "target",
+                             "duration": rows[0].get("duration", "until_end_of_turn"),
+                             "condition_data": {"label": f"No {family.title()} Arts", "rule": {"bars_family": family}}})
 
     # A PB group includes the original recipient; a numeric increase is additional.
     def extra(word: str) -> int:
@@ -452,7 +531,7 @@ def mechanic_for(design: dict[str, Any], mechanics: dict[str, Any], who: dict[st
         direct = bind(direct)
         if resisted:
             saving = next(part["dao"] for part in factors if any(row in resisted for row in part["does"].get("foe", ())))
-            save = _struck(bind(resisted), divinities()[saving]["save"])
+            save = _struck(bind(resisted), next(iter(_merged(factors, dao, "save")), divinities()[saving]["save"]))
             save["on_success"].extend(success)
             if "backlash" in of_burdens:
                 save["on_success_by_5"] = of_burdens["backlash"]
@@ -463,9 +542,12 @@ def mechanic_for(design: dict[str, Any], mechanics: dict[str, Any], who: dict[st
         if success:
             lead["on_success"] = [*(lead.get("on_success") or []), *success]
     elif foe:
-        lead = _struck(bind(foe), dao["save"])
+        lead = _struck(bind(foe), next(iter(_merged(factors, dao, "save")), dao["save"]))
         lead["on_success"].extend(success)
         effects.append({"type": "extra_targets", "who": "hostile", "count": 1 + more_targets, "range_ft": 60, "effects": [lead]})
+    if noticed := take("resisted_by_5"):
+        contest = save if lead["type"] == "attack" else lead
+        contest.setdefault("on_success_by_5", []).extend(noticed)
     if breaches := _merged(factors, dao, "breach"):  # damage reads it from the ability's own rows
         effects[0]["breach"] = breaches
     if "only_kind" in of_burdens:
@@ -484,7 +566,11 @@ def mechanic_for(design: dict[str, Any], mechanics: dict[str, Any], who: dict[st
         activation = {"economy": "reaction", "trigger": None, "source": "immortal", "trigger_reading": copy.deepcopy(next(row["on"] for row in answers if "on" in row))}
         activation["trigger_reading"] += [{"kind": f"ally_{row['kind']}", "range_ft": wide["allies"]} for wide in answers if "allies" in wide
                                           for row in activation["trigger_reading"] if not row["kind"].startswith("ally_") and row["kind"] in ("attacked", "hit", "damaged", "condition_gained")]
+        if event := of_burdens.get("event_only"):
+            activation["trigger_reading"] = [row for row in activation["trigger_reading"] if row["kind"] == event]
         if where := of_burdens.get("where"):
+            if where.get("types") == "source":
+                where = {**where, "types": types}
             for event in activation["trigger_reading"]:
                 event.setdefault("where", {}).update(where)
         effects = [*(row for answer in answers for row in answer["effects"]), *([{**lead, "applies_to": "attacker"}] if lead else []), *_aimed(helps, "self")]
@@ -493,6 +579,10 @@ def mechanic_for(design: dict[str, Any], mechanics: dict[str, Any], who: dict[st
         area, reach = {"shape": "sphere", "size_ft": max(sizes), "centered_on_self": False}, {"kind": "feet", "feet": max(60, int((reach or {}).get("feet") or 0))}
         lead["applies_to"], target = "enemies_in_area", None
 
+    if event := of_burdens.get("react_when"):
+        activation = {"economy": "reaction", "trigger": None, "source": "immortal", "trigger_reading": [{"kind": event}]}
+        effects = _aimed(effects, "self")
+        target = "self"
     if _merged(factors, dao, "all_creatures"):
         area.pop("printed_recipient_seal", None)
         lead.update(applies_to="creatures_in_area", all_creatures=True)
@@ -502,15 +592,26 @@ def mechanic_for(design: dict[str, Any], mechanics: dict[str, Any], who: dict[st
             lead["object_target"] = "any"
 
     # what its user and friends get
-    reaches = bool(helps) and any(row.get("applies_to") in ("target", "ally") for row in helps) and not aimed
+    reaches = "react_when" not in of_burdens and bool(helps) and any(row.get("applies_to") in ("target", "ally") for row in helps) and not aimed
     if reaches and not (target or answers or area or _merged(factors, dao, "wall")):
         target = {"kind": "ally_or_self"}  # hostile extras and marks do not retarget the healing
     friend = [{**row, "applies_to": "target" if reaches else "self"} for row in take("friend")]
+    for gift in friend:
+        if gift["type"] == "damage_reduction":
+            if "narrow" in of_burdens:
+                gift["damage_types"] = types[:1]
+            if "ablative" in of_burdens:
+                gift["ablative"] = of_burdens["ablative"]
+    if guard := of_burdens.get("guard_gift"):
+        friend.append({**guard, "applies_to": "target" if reaches else "self"})
     effects += friend
     for row in take("self"):
         if isinstance(row.get("effects"), str):  # what the named factor does to a foe
-            row["effects"] = say(dao["factors"][row["effects"]]["does"]["foe"])
-        effects.append(row)
+            row["effects"] = say(dao["factors"][row["effects"]]["does"]["friend" if row.pop("benefit", False) else "foe"])
+        if row.pop("before_source", False):
+            effects.insert(0, row)
+        else:
+            effects.append(row)
     given = [{**row, "applies_to": "target"} for row in [*copy.deepcopy(helps), *friend]]
     if given and (wide := extra("friends")):
         effects.append({"type": "extra_targets", "who": "ally", "count": wide, "range_ft": 60, "exclude_self": not reaches, "exclude_first": reaches, "effects": given})
@@ -518,6 +619,10 @@ def mechanic_for(design: dict[str, Any], mechanics: dict[str, Any], who: dict[st
         effects.append({"type": "extra_targets", "who": "ally", "count": "pb", "range_ft": 60, "exclude_self": True, "effects": rows})
     if rows := take("ally"):
         effects.append({"type": "extra_targets", "who": "ally", "count": 1, "range_ft": 60, "exclude_self": True, "effects": rows})
+
+    for order in _merged(factors, dao, "unit"):
+        effects.append({"type": "extra_targets", "who": "ally", "count": "any", "range_ft": 60, "choose": False,
+                        "exclude_self": True, "willing": True, "effects": say(dao["factors"][order]["does"]["ally"])})
 
     # how far it goes
     if aimed and more_targets:
@@ -545,12 +650,67 @@ def mechanic_for(design: dict[str, Any], mechanics: dict[str, Any], who: dict[st
             else:
                 effects.append({"type": "extra_targets", "who": "ally", "count": 1, "range_ft": int((reach or {}).get("feet") or 5), "prefer": "all", "effects": gifts})
         effects.append({"type": "zone", "applies_to": "self", "duration": MINUTE, "wall": {**copy.deepcopy(walls[0]), "length_ft": max([walls[0]["length_ft"], *longer])}})
-    effects = [*take("first"), *effects]
-    activation = {**activation, "economy": "bonus_action"} if _merged(factors, dao, "economy") else activation
+    if routes := _merged(factors, dao, "route"):
+        for row in effects:
+            if row["type"] == "open_route":
+                for route in routes:
+                    row["profile"].update(route)
+    if omit := of_burdens.get("omit"):
+        effects = _omit(effects, omit)
+    if "suppress_only" in of_burdens:
+        for row in _nested(effects, "remove_condition", "end_effect"):
+            if row["type"] == "remove_condition":
+                row.update(type="end_effect", conditions=[row.pop("condition")], select="any")
+            row.pop("by_margin", None)
+            row.update(on_success="suppress", until="actor_start")
+    if any(row["type"] == "healing" for row in helps) and "healing" not in of_burdens.get("omit", ()):
+        for row in _all(effects):
+            if row["type"] == "restore_maximum":
+                row["heal"] = True
 
     # what it costs its user
     effects += [row for burden in burdens for row in say((burden.get("does") or {}).get("self") or [])]
+    if minutes := _merged(factors, dao, "minutes"):
+        for row in _all(effects):
+            spec = row.get("zone_spec", row)
+            if spec.get("duration") in ("one_minute", MINUTE, {"kind": "minutes", "amount": 1}):
+                spec["duration"] = {**MINUTE, "amount": max(minutes)}
+    if upgrades := _merged(factors, dao, "improve"):
+        for row in _all(effects):
+            if row["type"] == "bound_object":
+                row["improve"] = upgrades
+            if row.get("wall", {}).get("object"):
+                row["wall"]["object"]["improve"] = upgrades
+    effects = [*take("first"), *effects]
+    activation = {**activation, "economy": "bonus_action"} if _merged(factors, dao, "economy") else activation
+
+    if asked := [row["does"]["needs"] for row in burdens if "needs" in row.get("does", {})]:
+        prior = activation.get("needs") or []
+        activation = {**activation, "needs": [*([prior] if isinstance(prior, str) else prior), *asked]}
+    for row in effects:
+        if row.get("arrival"):
+            for burden in burdens:
+                row.update(burden.get("does", {}).get("landing", {}))
+        if "one_way" in of_burdens and row.get("zone_spec", {}).get("ask_place"):
+            row["zone_spec"]["triggers"] = [trigger for trigger in row["zone_spec"]["triggers"]
+                                             if not any(effect.get("through") for effect in trigger["effects"])]
+        if row["type"] == "size_change" and "fixed_size" in of_burdens:
+            row["size"] = of_burdens["fixed_size"]
+        if row.get("material") and "materials" in of_burdens:
+            row["materials"] = of_burdens["materials"]
+    if of_burdens.keys() & {"check_failure", "single_trigger", "known_only"}:
+        for row in _all(effects):
+            if row["type"] == "aspect_check" and "check_failure" in of_burdens:
+                row.setdefault("on_failure_by_5", []).extend(say(of_burdens["check_failure"]))
+            if row["type"] == "zone" and "single_trigger" in of_burdens:
+                for trigger in row.get("zone_spec", row).get("triggers", []):
+                    trigger["spend_area"] = True
+            if row.get("copy_to") and "known_only" in of_burdens:
+                row["known_only"] = True
     if needs := [row["does"]["needs_target"] for row in burdens if "needs_target" in row.get("does", {})]:
+        if "treatable" in needs:
+            injury = next(row for row in foe if row.get("on_success") == "aggravate")
+            needs[needs.index("treatable")] = "effect " + " ".join(injury["conditions"])
         if not (area or {}).get("size_ft"):
             activation = {**activation, "needs_target": [*needs, activation.get("needs_target", [])]}
         for row in effects:
@@ -558,10 +718,13 @@ def mechanic_for(design: dict[str, Any], mechanics: dict[str, Any], who: dict[st
                 row["needs_target"] = needs
             elif area and row.get("applies_to") != "self":
                 row.setdefault("target_select", {})["needs_target"] = needs
-    if _merged(factors, dao, "delay"):
-        activation = {**activation, "delay": "stored_" + key.rsplit(".", 1)[-1]}
+    if delays := _merged(factors, dao, "delay"):
+        state = "stored_" + key.rsplit(".", 1)[-1]
+        activation = {**activation, "delay": {**delays[0], "state": state} if isinstance(delays[0], dict) else state}
     elif "delay" in of_burdens:
         activation = {**activation, "delay": of_burdens["delay"]}
+    if lead and aimed and not area and not answers and "range" not in of_burdens:
+        activation = {**activation, "routes": list(dict.fromkeys(row["dao"] for row in factors if "foe" in row["does"]))}
     if "charge" in of_burdens:
         state = "charge_" + key.rsplit(".", 1)[-1]
         asked = activation.get("needs") or []
@@ -575,7 +738,9 @@ def mechanic_for(design: dict[str, Any], mechanics: dict[str, Any], who: dict[st
                 row["range_ft"] = reach["feet"]
     held = any(row.get("duration") == "concentration" for row in _walk(effects)) and not (duration or {}).get("concentration")
     if "concentration" in of_burdens or held:  # what holds while you concentrate asks it of you here too
-        duration = {**MINUTE, "concentration": True}
+        duration = {**MINUTE, "amount": max(_merged(factors, dao, "minutes") or [1]), "concentration": True}
+        if of_burdens.get("fragile"):
+            activation = {**activation, "fragile": True}
         for row in effects:
             if row["type"] == "zone":
                 spec = row.get("zone_spec", row)
@@ -584,6 +749,18 @@ def mechanic_for(design: dict[str, Any], mechanics: dict[str, Any], who: dict[st
                     for effect in _all(trigger.get("effects")):
                         if effect.get("duration") in ("one_minute", MINUTE):
                             effect["duration"] = "concentration"
+    if of_burdens.get("notify_target"):
+        notice = {"type": "read_creature", "applies_to": "target", "inspect": "scanned"}
+        if aimed:
+            effects.insert(0, notice)
+        else:
+            next(e for e in effects if e["type"] == "extra_targets" and e["who"] == "hostile")["effects"].insert(0, notice)
+    if families := of_burdens.get("disclose"):
+        effects.insert(0, {"type": "read_creature", "applies_to": "self", "inspect": "broadcast", "families": families,
+                           "text": " ".join(spoken(row, design, source, who) for row in factors)})
+    if of_burdens.get("announce"):
+        activation = {**activation, "announcement": " ".join(spoken(row, design, source, who) for row in factors)}
+    activation = {**activation, "family": dao["id"]}
     sums = price(design, source, who)
     other_costs = [{"resource": "martial_focus", "amount": points}] if (points := focus(source)) else []
     once = next((row["does"]["once"] for row in [*factors, *burdens] if "once" in (row.get("does") or {})), None)
@@ -633,9 +810,9 @@ def arts(sheet: dict[str, Any], mechanics: dict[str, Any], who: dict[str, Any], 
         made[key] = art
         dao, factors, burdens = pieces(design)
         releases = _merged(factors, dao, "release")
-        if _merged(factors, dao, "delay"):
+        if _merged(factors, dao, "delay") and isinstance(art["activation"]["delay"], str):
             state = art["activation"]["delay"]
-            releases.append({"name": "Release", "activation": {"economy": art["activation"]["economy"], "requires_state": state},
+            releases.append({"name": "Release", "activation": {"economy": art["activation"]["economy"], "family": dao["id"], "requires_state": state},
                              "range": {"kind": "self"}, "target": "self", "effects": [{"type": "release_delayed", "state": state}]})
         for release in releases:
             name = f"{release['name']}: {art['name']}"
@@ -673,6 +850,8 @@ def _field(design: dict[str, Any], fields: list[dict[str, Any]], lead: dict[str,
     spec = {"name": design["name"], "mark": design["name"], "shape": "sphere", "size_ft": rule.get("feet", 20) + rule.get("wider", 0), "duration": dict(MINUTE), "triggers": triggers, "inside": copy.deepcopy(inside),
             **({"centered_on_self": True} if own else {"center": "impact"}), **{word: rule[word] for word in ("difficult", "obscured", "becomes") if word in rule},
             **({"follows_owner": True} if rule.get("follows") else {})}
+    if "domain" in rule:
+        spec["domain"] = {**say(rule["domain"]), "bonus": rule.get("contest_bonus", 0)}
     return {"type": "zone", "applies_to": "self" if own else "target", "zone_spec": spec}
 
 
@@ -688,8 +867,9 @@ def spoken(part: dict[str, Any], design: dict[str, Any], source: dict[str, Any],
     dealt = _typed_damage(source)
     helped = any(row.get("applies_to") in ("target", "ally") for row in _help(source["effects"])) and not _lead(source["effects"])
     words = {"package": f"{pb}d{die}", "pb": pb, "double_pb": 2 * pb, "five_pb": 5 * pb, "ten_pb": 10 * pb, "thirty_pb": 30 * pb, "pb_mod": pb + who["mod"],
-             "anchor_ac": 10 + pb + who["mod"], "anchor_hp": 5 * (pb + who["mod"]), "domain_hp": 6 * pb + 5 * who["mod"],
+             "threshold": 5 + pb, "anchor_ac": 10 + pb + who["mod"], "anchor_hp": 5 * (pb + who["mod"]), "domain_hp": 6 * pb + 5 * who["mod"],
              "block_hp": 10 * pb + 5 * who["mod"], "frame_hp": 15 * pb + 5 * who["mod"],
+             "first_type": ((dealt or {}).get("damage_types") or dao["damage"])[0],
              "types": " or ".join((dealt or {}).get("damage_types") or dao["damage"]), "friend": "the one it helps" if helped else "you", "Friend": "The one it helps" if helped else "You"}
     text = part["says"].format(**words)
     return text if helped else text.replace("You gains", "You gain").replace("You adds", "You add").replace("You has", "You have").replace("You saves", "You save").replace(

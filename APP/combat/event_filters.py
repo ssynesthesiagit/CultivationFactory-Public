@@ -797,6 +797,20 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .typed_executor import held_away
 
         return any(held_away(other, who.entity_id) for other in engine.state.actors.values())
+    if state == "known personally":
+        from .target_knowledge import personal_target
+        return personal_target(engine, owner, who) is not None
+    if state == "seen by companion":
+        from .target_knowledge import can_see
+        return any(friend.active and friend is not owner and friend.team_id == owner.team_id and can_see(engine, friend, who)
+                   for friend in engine.state.actors.values())
+    if state.startswith(("effect ", "your effect ")):
+        from .effect_endings import found
+        return any(not state.startswith("your ") or item.source_actor_id == owner.entity_id
+                   for _, _, item in found(engine, who, {"select": "any", "conditions": state.split("effect ")[1].split()}))
+    if state == "standing in danger":
+        from .zones import hurts_at_start
+        return hurts_at_start(engine, who)
     if state == "hears":
         from .speech import can_hear_from
         return can_hear_from(engine, owner, who)
@@ -913,6 +927,16 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
 
         gap = effective_level(engine, owner) - effective_level(engine, who)
         return (gap if state.startswith("cl below ") else -gap) >= int(state.split()[2])
+    if state == "light_worn_only":
+        from .carry import overloaded_now, possessions
+        return not overloaded_now(engine, who) and all(item.get("worn") and item.get("category") not in ("medium", "heavy")
+                                                       for item in possessions(engine, who))
+    if state == "medium_size":
+        from .dynamic_size import base_category
+        return base_category(engine, who) == "Medium"
+    if state == "reflective_medium":
+        from .carry import occupancy
+        return any(item.startswith(("weapon:", "shield:")) for hand in occupancy(engine, who).values() for item in hand) or _in_state(engine, owner, who, "in_water")
     if state == "no_cp":  # it has no Cultivation Points left
         from .typed_executor import CP_POOLS
 
@@ -1149,6 +1173,9 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .typed_executor import bears_mark
 
         return bears_mark(who, owner.entity_id)
+    if state == "linked by harm":
+        from .deeds import harm_done
+        return bool(harm_done(engine, owner, who) or harm_done(engine, who, owner))
     if state.startswith("marked places "):
         from .action_geometry import marked_places
         least, reach, mark = state[14:].split(" ", 2)
@@ -1670,6 +1697,10 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
     actor, subject = event.get("actor"), event.get("subject") or event.get("actor")
     if not ready(engine, owner, line, subject):
         return False
+    if line.get("see_source"):
+        from .target_knowledge import can_see
+        if not actor or not can_see(engine, owner, actor):
+            return False
     if check := line.get("reaction_check"):
         row = engine._typed_answered_reaction["row"]
         if not any(check in (effect.get("name"), effect.get("reduction_check")) for effect in row["effects"]):

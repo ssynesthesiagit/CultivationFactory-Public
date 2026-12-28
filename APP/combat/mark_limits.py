@@ -9,7 +9,7 @@ import re
 from typing import Any
 
 
-def reserve_mark_slot(engine, condition_ids, capacity, source):
+def reserve_mark_slot(ctx, condition_ids, capacity):
     """End the oldest excess instances before adding one mark; no cap is inert.
 
     ``condition_ids`` is the caller's source-owned mark family. Exact-instance
@@ -17,20 +17,26 @@ def reserve_mark_slot(engine, condition_ids, capacity, source):
     the ordinary removal event for lifecycle subscribers and replay. An area marked
     by the same source also takes one slot, in order of creation.
     """
+    from .effect_endings import may_change
     if not capacity:
-        return
+        return True
+    engine, source = ctx.engine, ctx.source
     placed = [(c.applied_sequence, bearer, c)
               for bearer in engine.state.actors.values()
               for c in bearer.conditions.values() if c.condition_id in condition_ids]
     placed.extend((int(zone.zone_id.rsplit(":", 1)[1]), None, zone) for zone in engine.state.zones.values()
                   if zone.active and (name := zone.trigger_profile.get("mark")) and _mark_id(name, zone.owner_id) in condition_ids)
     placed.sort(key=lambda row: row[0])
-    for _, bearer, oldest in placed[:max(0, len(placed) - int(capacity) + 1)]:
+    excess = placed[:max(0, len(placed) - int(capacity) + 1)]
+    if any(bearer is not None and not may_change(ctx, bearer, oldest) for _, bearer, oldest in excess):
+        return False
+    for _, bearer, oldest in excess:
         if bearer is None:
             from .zones import remove
             remove(engine, oldest, "REPLACED")
         else:
             engine._remove_condition_instance(bearer, oldest.instance_id, source)
+    return True
 
 # Generic mark-count caps: "a number of Faultline Marks equal to your Proficiency
 # Bonus". block_mark reads the cap from the mark_caps block; this compile hook
@@ -100,6 +106,9 @@ def choose_replacement(ctx, effect, subject, expires, data):
                    f'but your limit is {cap}. Choose {needed} existing mark(s) to end. No extra action or resource cost.')
         if len(set(selected)) != needed or any(key not in options for key in selected):
             raise CheckpointError('Choose exactly the required number of existing marks to end')
+        from .effect_endings import may_change
+        if any(not may_change(ctx, holder, held) for holder, held in existing if held.instance_id in selected):
+            return False
         for holder, held in existing:
             if held.instance_id in selected:
                 remove_instance(ctx.engine, holder, held.instance_id, ctx.source)

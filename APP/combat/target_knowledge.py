@@ -340,8 +340,13 @@ def recent_events(engine: Any, viewer: Any, events: Any) -> tuple[dict, ...]:
     opponent_ids = {target.entity_id for target in engine.state.actors.values() if target.team_id != viewer.team_id}
     unknown_ids = {target.entity_id for target in engine.state.actors.values()
                    if target.entity_id in opponent_ids and knowledge(engine, viewer, target) is None} if restricted else set()
+    from .stealth import sign_hidden
+    origins = {(target.entity_id, layer.source_definition_id) for target in engine.state.actors.values()
+               if (layer := sign_hidden(viewer, target, "origin"))}
     result = []
     for event in events:
+        if (event.actor_id, event.source_definition_id) in origins:
+            continue
         # Owner-only learned observations use observer_information. Even their
         # owner receives that permitted projection, never internal source/toxin
         # identity through a model's recent-events context.

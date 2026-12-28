@@ -31,8 +31,15 @@ def claim(engine, actor, source):
 
 
 
+USE = 'system:object.consume'
+
+
 def install_doors(engine):
     from .gate2_runtime_models import ActionDefinition
+    if any(isinstance(action.parameters.get('delay'), dict) for action in engine.action_catalog.values()):
+        engine.action_catalog[USE] = ActionDefinition(source_definition_id=USE, display_name='Use a stored charge', owner_id='*',
+            economy='ACTION', resolution_kind='TYPED', target_kind='OBJECT', range_ft=5,
+            parameters={'description': 'Release one nearby friendly charge at its original targets.'})
     rows = (getattr(engine, 'battlefield_document', None) or {}).get('map_objects') or []
     if not any(simple_door_state(row) is not None for row in rows):
         return
@@ -305,6 +312,9 @@ def inspection_target(action, info):
 
 
 def targets(engine, actor, action):
+    if action.source_definition_id == USE:
+        return [obj.object_id for obj in engine.state.objects.values() if not obj.destroyed and not obj.suppressed
+                and (held := bound(obj)) and held.get('consumable') and engine.state.actors[held['owner']].team_id == actor.team_id]
     if action.owner_id != actor.entity_id:
         return []
     rows = [row for row in _rows(action) if row.get("type") in {"inspect_object", "remove_object_affliction"}]
@@ -369,6 +379,14 @@ def cleanse(ctx, row):
 
 
 def resolve(engine, actor, action, obj, candidate, intent):
+    if action.source_definition_id == USE:
+        from .typed_executor import expired
+        record = bound(obj)
+        maker = engine.state.actors[record['owner']]
+        held = maker.conditions[record['conditions'][0]]
+        engine._remove_condition_instance(maker, held.instance_id, USE)
+        expired(engine, maker, held)
+        return True
     rows = [row for row in _rows(action) if row.get("type") in {"inspect_object", "remove_object_affliction"}]
     if not rows:
         return None
@@ -524,6 +542,9 @@ def place(ctx: Any, spec: dict[str, Any], *, holder: Any = None, instance_ids: l
     from . import borrowed_abilities, object_rules, zones
     from .gate2_runtime_models import RuntimeObjectState
 
+    if spec.get("improve"):
+        from .object_layers import improved
+        spec = improved(ctx, spec)
     numbers = dict(ctx.numbers)
     ac, hp = formula(spec.get("ac"), numbers), formula(spec.get("hp"), numbers)
     if ac is None or hp is None or hp <= 0 or not (instance_ids or zone_ids) or position is None:
@@ -558,6 +579,10 @@ def place(ctx: Any, spec: dict[str, Any], *, holder: Any = None, instance_ids: l
         nearby = engine.grid.cells_in_radius(position, area["within_ft"] // engine.grid.square_size_ft)
         if spot := next((cell for cell in nearby if cell != position and zones.free_square(engine, cell)), None):
             record["area"] = zones.create(replace(ctx, action=action, typed=typed, damage_cache={}), {**typed["zone_spec"], "duration": {}}, at=spot).zone_id
+    if spec.get("turn_end"):
+        record["turn_end"] = spec["turn_end"]
+    if spec.get("consumable"):
+        record["consumable"] = 1
     if spec.get("native_lifecycle"):
         record["native_lifecycle"] = 1
     if zone_ids and holder is None:
@@ -575,6 +600,7 @@ def place(ctx: Any, spec: dict[str, Any], *, holder: Any = None, instance_ids: l
                              position=position, unattended=True, flammable=bool(spec.get("flammable")), ac=ac, current_hp=hp,
                              maximum_hp=hp, damage_immunities=tuple(immune), damage_threshold=formula(spec.get("threshold"), numbers), destroyed=False,
                              component={"name": name, "material": str(spec.get("material") or "magical"), "size": "medium",
+                                        **({"cover": spec["cover"]} if "cover" in spec else {}),
                                         "blocks": bool(spec.get("blocks")), "structure": False, "resilient": False, "artifact": False,
                                         "kind": "bound", "formation_anchor": "anchor" in f"{spec.get('kind')} {name}".lower().split(), "resist": sorted({str(k).upper() for k in spec.get("resist") or []}),
                                         "vulnerable": sorted({str(k).upper() for k in spec.get("vulnerable") or []}), KEY: record})
@@ -803,6 +829,9 @@ def _event(engine: Any, event_type: str, kwargs: Any) -> None:
 
 def native_lifecycle(engine: Any, event: Any) -> None:
     """Newly sealed objects also expire at native lifecycle checkpoints."""
+    if event.event_type in ("TURN_STARTED", "TURN_ENDED"):
+        from .object_layers import expire
+        expire(engine, event)
     if event.event_type not in ("OBJECT_UPDATED", "CONDITION_REMOVED", "ZONE_REMOVED",
                                "CONCENTRATION_ENDED", "TURN_STARTED", "TURN_ENDED", "ENTITY_DEFEATED"):
         return
@@ -813,3 +842,29 @@ def native_lifecycle(engine: Any, event: Any) -> None:
         _sweep(engine, native_only=True)
     finally:
         engine.__dict__["_bound_sweeping"] = False
+
+
+def alter_object(ctx, row):
+    from .object_layers import alter
+    alter(ctx, row)
+
+
+def autonomous(engine, actor):
+    """Each active frame acts from its own square, not from the creator's."""
+    from .action_geometry import activate
+    from .relations import relation, ENEMY
+    from .typed_executor import Context, run_effects
+
+    for obj in list(engine.state.objects.values()):
+        record = bound(obj)
+        if obj.destroyed or obj.suppressed or not record or record['owner'] != actor.entity_id or not record.get('turn_end'):
+            continue
+        source = record['source']
+        origin = {'id': obj.object_id, 'position': obj.position.model_dump(), 'fixed': 1}
+        with activate(engine, actor, source, origin):
+            target = next((t for t in engine.state.actors.values() if t.active and relation(engine, actor, t) == ENEMY
+                           and engine._distance_actor_to_cell(t, obj.position) <= 5), None)
+            if target:
+                ctx = Context(engine, actor, engine.action_catalog[source], engine._active_intent,
+                              {'numbers': record['numbers'], 'source': source}, [target], target)
+                run_effects(ctx, record['turn_end'])

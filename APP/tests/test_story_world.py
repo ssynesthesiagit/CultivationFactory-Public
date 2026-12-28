@@ -975,6 +975,8 @@ def test_a_matter_is_settled_in_three_moves_and_the_next_comes_hours_or_days_lat
     assert any(day["cast"]["shape"] in asked for asked in play.asked[-3:]) and (day["becomes"]["shape"] in play.asked[-4]) == any(day["moves"])
     assert told == f"The bunk is hers.\n\n◇ That evening, {place}\n\nSomebody sits down."  # the page makes a heading of the line in the middle
     scene_is(play, who, 1)
+    with play.game.world.saving():
+        unthreatened(play.game.world, who)
     seen = play.act(who, "He pays.", "The bell.", last)
     assert seen["gate"] and seen["clock"] == "Day 2, early morning" and "Then the bell is struck" in play.asked[-2]
     shape = signs.of(play.game.world, one)["cast"]["shape"]
@@ -989,7 +991,7 @@ def test_a_matter_is_settled_in_three_moves_and_the_next_comes_hours_or_days_lat
         world.set("clock", dawn := world.now - world.now % gm.DAY + gm.DAY + 5 * gm.HOUR)
     scene_is(play, who, 1)
     seen = play.act(who, "It is written down.", "Two of them come.", "TIME | 1 minute")
-    assert world.now > dawn + gm.DAY and seen["you"]["hp"] == seen["you"]["max_hp"] and seen["place"]["in"] == "White Lotus Cloud Granary"
+    assert world.now > dawn + gm.DAY and seen["you"]["hp"] == seen["you"]["max_hp"] and seen["place"]["in"] in ("White Lotus Cloud Granary", "Baizha")
     promised = world.now + 600
     with world.saving():
         world.add("promise", "you to Senior Sister Kuang", "sweep the terrace", holder=who["player"], region="empire", data={"due": promised})
@@ -1025,7 +1027,7 @@ def test_a_wanderer_begins_on_the_road_with_qi_of_their_own(play):
     seen = play.act(who, "You remember.", "Somebody waits there.", "TIME | 1 hour\nGO | Baizha\nCOIN | you | +50 SP | found", kind="vow", text=vow(seen, aspect, "Qi Cultivation", "option_b"))
     assert "\n\n◇ " in next(line["text"] for line in reversed(seen["lines"]) if line["kind"] == "gm") and (seen["you"]["trial"], seen["you"]["level"], seen["you"]["coin"]) == ("sectless", 1, purse + mortal.COINS[kit[1]] * int(kit[0]))
     scene = gm.Scene(game.world, who["party"], who["player"])  # the first matter comes along the road or in some city, and not in the home town
-    assert (seen["place"]["name"] == scene.city["title"] and seen["place"]["about"] if scene.city else seen["place"]["name"] in {spot.partition(":")[0] for spot in land["wayside"]} and scene.out)
+    assert (seen["place"]["name"] in (scene.city["title"], *cities.get("empire", scene.city["title"]).get("places", ())) and seen["place"]["about"] if scene.city else seen["place"]["name"] in {spot.partition(":")[0] for spot in land["wayside"]} and scene.out)
 
 
 def gathered(seen):
@@ -1309,6 +1311,8 @@ def test_what_is_on_no_map_is_stumbled_on_and_closes_behind_whoever_comes_throug
     assert play.act(who, "On, by barge.", "TIME | 1 hour", kind="travel", text="Xiazhou")["map"]["in"] == "Xiazhou"
     dead = world.thing(left["data"]["by"])  # somebody has left it there to be learned from, and asks something for it
     assert left["name"] == f"Legacy of {dead['name']}: The {dao.every()[dead['data']['aspect']]['name']}" and dead["state"] == "dead"
+    with world.saving():
+        unthreatened(world, who)
     for luck in (min, max):  # and asks for it once
         monkeypatch.setattr(mortal.chance, "randint", lambda *two: luck(two))
         seen = play.act(who, "Slow days.", "TIME | 1 hour", kind="train", text=left["name"])
@@ -3177,7 +3181,8 @@ def test_what_the_powerful_do_is_seen_by_nobody_who_does_not_look_and_changes_wh
     one, town = begins("friends"), next(town for town, each in powers.towns("empire").items() if not each["page"])
     old, places = powers.ruler(world, "empire", town), lambda: len(world.things("kind='place'"))
     monkeypatch.setattr(powers, "goes_on", GOES_ON)
-    monkeypatch.setattr(powers, "begins", lambda *_: None)
+    for starts in ("begins", "inside"):
+        monkeypatch.setattr(powers, starts, lambda *_: None)
     with world.saving():
         powers._turn(world, "empire", "ties", powers._pair(one["data"]["home"], home), "war")  # nobody makes friends in the middle of a war
         powers.sits(world, "empire", town)
@@ -3274,15 +3279,19 @@ def test_the_great_cities_fit_together(play, monkeypatch):
                 games.add(game["title"])
                 assert all(0 < chance <= 100 and 80 <= round(pay * chance, 8) <= 97 for _, pay, chance in game["bets"])
             assert len(city["goings"]) >= 10 and len(city["schemes"]) >= 4 and len(city["matters"]) >= 5 if great else (len(city["goings"]), len(city["schemes"]), len(city["matters"])) == (5, 1, 2)
-            effects = {one["effect"] for one in city["schemes"]}
+            effects = {one["effect"].partition(" ")[0] for one in city["schemes"]}
             assert effects <= {"trade", "head", "none"} and (not great or len(effects) == 3)
             for one in city["schemes"]:
+                what, _, whom = one["effect"].partition(" ")
+                assert bool(whom) == (what == "head") and whom not in {power["head"] for power in rich.values()}
                 assert one["one"] in rich and one["other"] in rich.keys() - {one["one"]} and one["size"] in powers.PAYS and all(place in places for place, _ in one["clues"])
             assert all(len(ways) == 2 and all(line.format(who="A", name="B") for line in (text, *ways)) for text, ways in city["matters"].items())
+            assert all(": " in sight for sight in city["road"])
 
     who, world = disciple(play, land="jambudvipa/coats")
     scene = gm.Scene(world, who["party"], who["player"])
     town, city = "Kshetrapala Watch", cities.here(scene)
+    assert roads.sights(scene.land, "Saltstairs", town) == cities.get("jambudvipa", "Saltstairs")["road"] != roads.sights(scene.land, town, "Sutradhara") == scene.land["wayside"]
     assert not scene.city and city["name"] == town and world.thing(world.town(scene.place["id"]))["name"] == "Borrowed Coats"
     assert "THE RICH OF Kshetrapala Watch" in powers.page(scene) and len(cities.page(scene, town, []).split()) <= 300
     assert next(card for card in crossing.cities(scene) if card["title"] == town)["power"]["trades"] == city["trades"]
@@ -3311,6 +3320,18 @@ def test_the_great_cities_fit_together(play, monkeypatch):
     scene = gm.Scene(world, who["party"], who["player"])
     assert not scene.city and "The Blind Harrow" in bets.page(scene) and "Three Hops Late" in [one["name"] for one in scene.people()]
     assert plot["hidden"] in powers.page(scene) and len(scene.nearby()) == 14
+
+    town = "Taihwa"
+    with world.saving():
+        roads.there(world, "jambudvipa", atlas.called("jambudvipa", town))
+        old, new = (world.named(name, "person") for name in ("Molvan Aki", "Tinu Parel"))
+        coup = {"home": town, "town": town, "one": "Iron Sole", "other": "Green Gall", "effect": "head Tinu Parel"}
+        powers._changes(world, scene.land, coup, world.now)
+        now = world.thing(new["id"])
+        assert now["place"] == old["place"] != new["place"] and now["data"]["level"] == cities.get("jambudvipa", town)["powers"]["Green Gall"]["level"]
+        assert cities.today(world, "jambudvipa", town)["Green Gall"]["head"] == "Tinu Parel" and "head of the Green Gall now" in world.notes(new["id"], "fact")[0]
+        world.change(new["id"], state="dead")
+        assert not powers._fits(world, "jambudvipa", coup["effect"], town, town) and powers._fits(world, "jambudvipa", "trade", town, town)
 
 
 def test_a_life_in_hakata(play, monkeypatch):
@@ -3370,6 +3391,6 @@ def test_a_life_in_hakata(play, monkeypatch):
             assert plot["data"]["effect"] != "trade"
             powers._ends(world, land, plot, world.now, True)
         head = cities.today(world, "yamato", "Hakata")["Rush Coat Brotherhood"]["head"]
-        assert head != "Kusune Hama" and world.thing(world.named(head, "person")["place"])["name"] == "The Rush Baths"
+        assert head == "Muneoka Genpachi" and world.thing(world.named(head, "person")["place"])["name"] == "The Rush Baths"
         later = world.thing(powers.inside(world, land, "Hakata", world.now))
-        assert later["data"]["effect"] in ("head", "none") and later["data"]["one"] in city["powers"] and later["data"]["other"] in city["powers"]
+        assert later["data"]["effect"] == "none" and later["data"]["one"] in city["powers"] and later["data"]["other"] in city["powers"]

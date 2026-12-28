@@ -182,7 +182,7 @@ def lessen(ctx: Any, row: dict) -> None:
 DELAYED = 'condition:typed.delayed_technique'
 
 
-def defer(flight: Any, delay: str) -> None:
+def defer(flight: Any, delay: str | dict) -> None:
     from .effect_endings import round_token
 
     engine, user, typed = flight.engine, flight.actor, flight.typed
@@ -190,13 +190,19 @@ def defer(flight: Any, delay: str) -> None:
     data = {'technique': typed, 'targets': [t.entity_id for t in flight.targets if t is not None],
             'intent': flight.intent.model_dump(mode='json'), 'aim': aim and aim.model_dump()}
     condition = DELAYED
-    if delay in ('turn', 'next'):
+    if isinstance(delay, dict):
+        condition, when = 'condition:typed.state.' + delay['state'], round_token(engine, 600)
+        data['label'] = f"{delay['name']}: {flight.action.display_name}"
+    elif delay in ('turn', 'next'):
         when, words = ('END_OF_CURRENT_TURN', 'when this turn ends') if delay == 'turn' else ('START_OF_SOURCE_NEXT_TURN', 'at the start of its next turn')
         data.update(label=f'{flight.action.display_name} takes effect {words}', on_expire=typed['effects'])
     else:
         condition, when = 'condition:typed.state.' + delay, round_token(engine, 10)
         data['label'] = f'Temporal Mark: {flight.action.display_name}'
     engine._apply_condition(user, condition, flight.source, user.entity_id, expires_on=when, unavoidable=True, data=data)
+    if isinstance(delay, dict):
+        from .object_interaction import bound_object
+        bound_object(flight, {**delay, 'consumable': True, 'guards': ['state.' + delay['state']], 'applies_to': 'self'})
 
 
 def _reshape(engine: Any, flight: Any, row: dict) -> None:

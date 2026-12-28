@@ -148,6 +148,20 @@ def seed(engine: Any) -> None:
     fresh = [row for row in rows if isinstance(row, dict) and object_id(row) not in engine.state.objects]
     if not fresh:
         return
+    _place(engine, fresh)
+
+
+def place_object(ctx, row):
+    """Place one ordinary map object on a visible, vacant square."""
+    from .object_placement import destinations
+    engine, user = ctx.engine, ctx.actor
+    cells = destinations(engine, user, row["within_ft"])
+    if cells:
+        at = max(cells, key=lambda cell: engine._distance_actor_to_cell(user, cell))
+        _place(engine, [{**row["object"], "id": -engine.state.event_sequence, **at.model_dump()}])
+
+
+def _place(engine, fresh):
     from . import object_rules, zones
     from .gate2_runtime_models import Position, RuntimeObjectState
 
@@ -622,9 +636,13 @@ def deal(engine: Any, actor: Any, obj: Any, packets: list[tuple[int, str]], sour
         taken = int(obj.current_hp) - left
         result = {**result, 'total':taken, 'notes':[*result['notes'], 'Destruction protection preserves the object']}
     destroyed = taken > 0 and left == 0
+    component = _unmarked(obj.component, spent) if spent and taken > 0 else obj.component
+    if destroyed:
+        from .object_layers import defer
+        if delayed := defer(engine, component or {}):
+            component, destroyed = delayed, False
     opens = destroyed and bool((obj.component or {}).get("blocks"))
     shelters = destroyed and bool((obj.component or {}).get("cover"))
-    component = _unmarked(obj.component, spent) if spent and taken > 0 else obj.component
     after = RuntimeObjectState.model_validate(obj.model_copy(update={
         "current_hp": left, "destroyed": destroyed or bool(obj.destroyed), "component": component}).model_dump(mode="json"))
     engine._update_object(after, source, actor.entity_id, payload={
@@ -1207,6 +1225,12 @@ def attack_object_roll(ctx: Any, obj: Any, index: int = 0, *, modes: Any = ()) -
     Recorded as ATTACK_ROLLED, which the fight feed reads as "... vs Wooden door (AC 15): ... Hit/Miss."""
     engine, actor = ctx.engine, ctx.actor
     bonus = attack_roll_bonus(ctx)
+    if (opening := (getattr(obj, "component", None) or {}).get("opening")) and actor.team_id == opening[0]:
+        from .gate2_runtime_models import DiceSpec
+        bonus += engine.roller.roll(DiceSpec(count=1, sides=opening[1], modifier=0), actor_id=actor.entity_id,
+                                    reason=f"ATTACK:{ctx.source}:opening", critical=False).total
+        component = {k: v for k, v in obj.component.items() if k != "opening"}
+        engine._update_object(obj.model_copy(update={"component": component}), ctx.source, actor.entity_id)
     from .area_safety import seam_mode
     from .effect_cover import WallSection
 

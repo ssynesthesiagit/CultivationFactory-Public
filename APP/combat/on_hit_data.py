@@ -361,6 +361,10 @@ def roll_aspect(ctx: Any, name: str, dc: int, check: dict[str, Any] | None = Non
     bonus = int(check["fixed"]) if check.get("fixed") is not None else pb + int(numbers.get("key_mod") or 0)  # a printed "+7"
     bonus += sum(int(x) for x in (_exhaustion_check_penalty(ctx, actor),) if isinstance(x, int))
     bonus += pb if check.get("bonus") == "pb" else int(check.get("bonus") or 0)
+    if subject := against or ctx.target:
+        from .typed_executor import condition_rule_instances
+        bonus += max((rule["bonus"] for held, rule in condition_rule_instances(subject)
+                      if rule.get("aids_check") == name and held.source_actor_id == actor.entity_id), default=0)
     if check.get("double_pb_from_cl") and int(numbers.get("cl") or 0) >= int(check["double_pb_from_cl"]):
         bonus += 2 * pb
     if against is not None:  # the same incoming roll records as an attack, on the subject of the check
@@ -438,7 +442,7 @@ def aspect_check(ctx: Any, eff: dict[str, Any]) -> None:
     success = roll.total >= dc
     rows = list(eff.get("on_success" if success else "on_failure") or [])
     if success and roll.total - dc >= 5:
-        rows = [*(eff.get("before_by_5") or []), *rows, *(eff.get("on_success_by_5") or [])]
+        rows = [*(eff.get("before_by_5") or []), *(eff.get("instead_by_5") or rows), *(eff.get("on_success_by_5") or [])]
     if roll.total - dc >= 10:
         rows += list(eff.get("on_success_by_10") or [])
     if dc - roll.total >= 5:

@@ -62,4 +62,4 @@ def crosses(scene, marks: list[dict], town: dict, leaves: str, foot: bool) -> st
     world.happened(f"{who} left for {town['title']}.", place=scene.place["id"], region=scene.land["key"], reach="town", about=scene.ids, at=world.now - far * DAY)
     scene.on_go(marks, one["title"])
     return CROSSES.format(who=who, goes="travel" if len(scene.living) > 1 else "travels", leaves=leaves, to=town["title"], by=by, how=how, days=atlas.label(far), when=clock_label(world.now),
-                          sight=mortal.chance.choice(scene.land["wayside"]).rstrip("."), mouth=_mouth(scene, one))
+                          sight=mortal.chance.choice(roads.sights(scene.land, town["title"], leaves)).rstrip("."), mouth=_mouth(scene, one))

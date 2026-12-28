@@ -86,3 +86,23 @@ def round_return(ctx: Any, row: dict[str, Any]) -> None:
         engine._remove_condition_instance(target, held.instance_id, ctx.source)
     if image["hp"] > target.current_hp:
         run_effects(ctx, [{"type": "healing", "applies_to": "target", "flat": image["hp"] - target.current_hp}])
+
+
+def private_window(ctx, row):
+    """Resolve only the listed action in the window. The paid technique stays on the outer delivery queue."""
+    from .typed_executor import run_effects
+
+    engine, user = ctx.engine, ctx.actor
+    paused = []
+    for other in engine.state.actors.values():
+        if other is user or not other.active or engine._distance_actor_to_actor(user, other) > row['radius_ft']:
+            continue
+        data = {'label': 'Suspended', 'suspended': True, 'rule': {'no_actions': True, 'no_bonus_actions': True,
+                'no_reactions': True, 'speed_zero': True, 'condition_immunities': ['forced_movement'], 'cant_hear': True}}
+        engine._apply_condition(other, CONDITION_PREFIX + 'suspended', ctx.source, user.entity_id,
+                                expires_on=None, unavoidable=True, data=data)
+        paused.append((other, next(c for c in reversed(other.conditions.values()) if c.data.get('suspended'))))
+    run_effects(ctx, row['effects'])
+    for other, held in paused:
+        engine._remove_condition_instance(other, held.instance_id, ctx.source)
+    run_effects(ctx, row['after'])

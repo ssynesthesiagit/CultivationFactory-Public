@@ -927,7 +927,26 @@
      "name": "Structure-Scale Ruin",
      "mandate": 5,
      "cp": 5,
-     "roleplay": "Buildings and bridges: the GM or the Story decides what falls."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "Beat a nearby structure’s Break DC with a Destruction Check to deal {package} {types} damage doubled after defenses, ignore {five_pb} threshold and lower Break DC by {pb}. At zero it falls.",
+     "does": {
+      "self": [
+       {
+        "type": "alter_object",
+        "applies_to": "self",
+        "duration": "one_minute",
+        "structure": true,
+        "check": "Destruction Check",
+        "dc": "-pb",
+        "damage_types": "source",
+        "ruin": "package"
+       }
+      ]
+     }
     }
    ],
    "burdens": [
@@ -1085,6 +1104,38 @@
      "says": "Spend an Action charging this Art first. Use it by the end of your next turn.",
      "does": {
       "charge": true
+     }
+    },
+    {
+     "id": "ruined_ground",
+     "name": "Ruined Ground",
+     "stability": 1,
+     "cp": 1,
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "Rubble makes the ground within 5 feet of you difficult for everyone for 1 minute.",
+     "does": {
+      "self": [
+       {
+        "type": "zone",
+        "applies_to": "self",
+        "zone_spec": {
+         "name": "Rubble",
+         "shape": "sphere",
+         "size_ft": 5,
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         },
+         "centered_on_self": true,
+         "difficult": "all"
+        }
+       }
+      ]
      }
     }
    ],
@@ -1406,7 +1457,24 @@
      "name": "Signature Binding",
      "mandate": 4,
      "cp": 4,
-     "roleplay": "A binding by name or signature: for the Story."
+     "says": "On a failed save, mark the foe for 1 minute. One later single-target Binding can reach that foe beyond normal range.",
+     "does": {
+      "save": "WIS",
+      "foe": [
+       {
+        "type": "mark",
+        "mark": "Signature",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "rule": {
+         "reach_once": "BINDING"
+        }
+       }
+      ]
+     },
+     "jobs": [
+      "answer"
+     ]
     },
     {
      "id": "group_binding",
@@ -1672,7 +1740,22 @@
      "name": "Detect Presence",
      "mandate": 1,
      "cp": 1,
-     "roleplay": "It tells you what is there: for the Story."
+     "says": "Check against the highest hiding or save DC in reach. Sense hidden foes, count them at +5 and learn directions at +10.",
+     "does": {
+      "self": [
+       {
+        "type": "read_creature",
+        "inspect": "presence",
+        "applies_to": "self",
+        "check": "Revelation Check",
+        "with_hit": true,
+        "before_source": true
+       }
+      ]
+     },
+     "jobs": [
+      "answer"
+     ]
     },
     {
      "id": "locate_hidden",
@@ -1911,14 +1994,43 @@
      "name": "Reveal Trigger",
      "mandate": 2,
      "cp": 2,
-     "roleplay": "It works at the table, not in a fight."
+     "says": "Check the first waiting effect on a foe or their field. Learn its trigger, at +5 how to avoid it and at +10 give nearby allies +{pb} on saves against that technique this scene.",
+     "does": {
+      "foe": [
+       {
+        "type": "read_creature",
+        "inspect": "trigger",
+        "applies_to": "target",
+        "check": "Revelation Check",
+        "with_hit": true
+       }
+      ]
+     },
+     "jobs": [
+      "answer"
+     ]
     },
     {
      "id": "reveal_anchor",
      "name": "Reveal Anchor",
      "mandate": 3,
      "cp": 3,
-     "roleplay": "It works at the table, not in a fight."
+     "says": "Check for an anchor on or owned by a foe. Learn its direction at +5 and square at +10 within reach. Your side adds one Revelation die to its next attack against it.",
+     "does": {
+      "foe": [
+       {
+        "type": "read_creature",
+        "inspect": "anchor",
+        "applies_to": "target",
+        "check": "Revelation Check",
+        "with_hit": true,
+        "sides": 6
+       }
+      ]
+     },
+     "jobs": [
+      "answer"
+     ]
     },
     {
      "id": "diagnose_condition",
@@ -2241,7 +2353,26 @@
      "name": "Reveal Intent",
      "mandate": 2,
      "cp": 2,
-     "roleplay": "It reads what somebody is about to do: for the Story."
+     "says": "On a failed save, sense whether a perceived foe is likely to attack, pursue or defend. By 5, predict their target too. If they save by 5, they notice.",
+     "does": {
+      "foe": [
+       {
+        "type": "read_creature",
+        "inspect": "intent",
+        "applies_to": "target"
+       }
+      ],
+      "resisted_by_5": [
+       {
+        "type": "read_creature",
+        "inspect": "notice",
+        "applies_to": "target"
+       }
+      ]
+     },
+     "jobs": [
+      "answer"
+     ]
     },
     {
      "id": "revelation_field",
@@ -2651,6 +2782,117 @@
      "does": {
       "once": "long_rest"
      }
+    },
+    {
+     "id": "question_must_be_spoken",
+     "name": "Question Must Be Spoken",
+     "stability": 1,
+     "cp": 1,
+     "says": "Ask the Truth Pressure question aloud, ending Hidden. Those who hear within 60 feet learn the rule.",
+     "does": {
+      "announce": true,
+      "requires": [
+       "truth_pressure"
+      ]
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
+    },
+    {
+     "id": "known_target_required",
+     "name": "Known Target Required",
+     "stability": 1,
+     "cp": 1,
+     "says": "Affect only creatures you personally perceive or remember.",
+     "does": {
+      "needs_target": "known personally"
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
+    },
+    {
+     "id": "line_of_sight_required",
+     "name": "Line of Sight Required",
+     "stability": 1,
+     "cp": 1,
+     "says": "Affect only creatures you see.",
+     "does": {
+      "needs_target": "not unseen"
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
+    },
+    {
+     "id": "shared_sense",
+     "name": "Shared Sense",
+     "stability": 1,
+     "cp": 1,
+     "says": "An active companion must see the target.",
+     "does": {
+      "needs_target": "seen by companion"
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
+    },
+    {
+     "id": "narrow_fact_category",
+     "name": "Narrow Fact Category",
+     "stability": 1,
+     "cp": 1,
+     "says": "Learn only the first listed fact, even on a strong success.",
+     "does": {
+      "one_fact": true
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
+    },
+    {
+     "id": "revealed_to_target",
+     "name": "Revealed to Target",
+     "stability": 1,
+     "cp": 1,
+     "says": "Each creature you scan learns that you scanned it.",
+     "does": {
+      "notify_target": true
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
     }
    ],
    "seen": "a clear light falls and every shadow lies on the wrong side"
@@ -2728,14 +2970,50 @@
      "name": "Hidden Origin",
      "mandate": 3,
      "cp": 3,
-     "roleplay": "It works at the table, not in a fight."
+     "says": "This attack does not give away your hiding. Search reveals its direction, or at +5 the source. The origin stays masked for 1 minute.",
+     "does": {
+      "self": [
+       {
+        "type": "state",
+        "applies_to": "self",
+        "name": "mask_origin",
+        "label": "Hidden Origin",
+        "duration": "one_minute",
+        "rule": {
+         "mask": "origin"
+        },
+        "before_source": true
+       }
+      ]
+     },
+     "jobs": [
+      "answer"
+     ]
     },
     {
      "id": "suppress_signs",
      "name": "Suppress Signs",
      "mandate": 2,
      "cp": 2,
-     "roleplay": "It works at the table, not in a fight."
+     "says": "For 1 minute foes cannot hear you or answer the signs of later techniques until Search exposes them. Your body stays visible.",
+     "does": {
+      "self": [
+       {
+        "type": "state",
+        "applies_to": "self",
+        "name": "mask_sound",
+        "label": "Suppress Signs",
+        "duration": "one_minute",
+        "rule": {
+         "mask": "sound"
+        },
+        "before_source": true
+       }
+      ]
+     },
+     "jobs": [
+      "answer"
+     ]
     },
     {
      "id": "false_signature",
@@ -2756,14 +3034,50 @@
      "name": "Conceal Prepared Effect",
      "mandate": 4,
      "cp": 4,
-     "roleplay": "It works at the table, not in a fight."
+     "says": "For 1 minute hide your waiting techniques and field triggers from inspection until Search analyzes them.",
+     "does": {
+      "self": [
+       {
+        "type": "state",
+        "applies_to": "self",
+        "name": "mask_prepared",
+        "label": "Conceal Prepared Effect",
+        "duration": "one_minute",
+        "rule": {
+         "mask": "prepared"
+        },
+        "before_source": true
+       }
+      ]
+     },
+     "jobs": [
+      "answer"
+     ]
     },
     {
      "id": "hidden_route",
      "name": "Hidden Route",
      "mandate": 4,
      "cp": 4,
-     "roleplay": "It works at the table, not in a fight."
+     "says": "For 1 minute foes must Search to reach Targetable before using your linked gates.",
+     "does": {
+      "self": [
+       {
+        "type": "state",
+        "applies_to": "self",
+        "name": "mask_route",
+        "label": "Hidden Route",
+        "duration": "one_minute",
+        "rule": {
+         "mask": "route"
+        },
+        "before_source": true
+       }
+      ]
+     },
+     "jobs": [
+      "answer"
+     ]
     },
     {
      "id": "untargetable_technique",
@@ -2967,6 +3281,80 @@
        }
       ]
      }
+    },
+    {
+     "id": "visible_distortion",
+     "name": "Visible Distortion",
+     "stability": 1,
+     "cp": 1,
+     "says": "You lose the benefit of hiding until the start of your next turn.",
+     "does": {
+      "self": [
+       {
+        "type": "exposed",
+        "applies_to": "self",
+        "benefits": "hidden",
+        "against": "anyone",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
+    },
+    {
+     "id": "concealment_backlash",
+     "name": "Concealment Backlash",
+     "stability": 2,
+     "cp": 1,
+     "says": "Miss by 5 or have a foe save by 5: a false trace gives away your hiding until the start of your next turn.",
+     "does": {
+      "backlash": [
+       {
+        "type": "exposed",
+        "applies_to": "self",
+        "benefits": "hidden",
+        "against": "anyone",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
+    },
+    {
+     "id": "narrow_sense_block",
+     "name": "Narrow Sense Block",
+     "stability": 1,
+     "cp": 1,
+     "says": "The veil blocks sight only. Nearby foes can hear through it.",
+     "does": {
+      "requires": [
+       "veil_target",
+       "untargetable_technique"
+      ],
+      "veil_sense": "sight"
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
     }
    ],
    "seen": "the air folds over like cloth and nobody is behind it"
@@ -3113,7 +3501,25 @@
      "name": "Object / Structure Reinforcement",
      "mandate": 3,
      "cp": 3,
-     "roleplay": "It works at the table, not in a fight."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "For 1 minute a nearby object gains {package} + {pb} Hit Points, +{pb} Break DC and a damage threshold of {threshold}.",
+     "does": {
+      "self": [
+       {
+        "type": "alter_object",
+        "applies_to": "self",
+        "duration": "one_minute",
+        "dice": "package",
+        "flat": "pb",
+        "dc": "pb",
+        "threshold": "5+pb"
+       }
+      ]
+     }
     },
     {
      "id": "ward_seal_reinforcement",
@@ -3174,7 +3580,22 @@
      "name": "Collapse Delay",
      "mandate": 3,
      "cp": 3,
-     "roleplay": "It holds up a breaking wall or ward a moment longer: for the Story."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "For 1 minute guard one nearby object. Once at 0 Hit Points it stands until your next turn. Repair saves it.",
+     "does": {
+      "self": [
+       {
+        "type": "alter_object",
+        "applies_to": "self",
+        "duration": "one_minute",
+        "delay_break": true
+       }
+      ]
+     }
     },
     {
      "id": "group_fortification",
@@ -3362,6 +3783,72 @@
      "does": {
       "once": "long_rest"
      }
+    },
+    {
+     "id": "anchor_required",
+     "name": "Anchor Required",
+     "stability": 2,
+     "cp": 1,
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "Your reduction lasts only while its anchor stands (AC {anchor_ac}, {anchor_hp} Hit Points).",
+     "does": {
+      "requires": [
+       "damage_reduction_layer"
+      ],
+      "guard_gift": {
+       "type": "bound_object",
+       "name": "Ward Anchor",
+       "ac": "10+pb+key_mod",
+       "hp": "5*pb+5*key_mod",
+       "guards": [
+        "held_defense"
+       ],
+       "native_lifecycle": true
+      }
+     }
+    },
+    {
+     "id": "narrow_damage_type",
+     "name": "Narrow Damage Type",
+     "stability": 1,
+     "cp": 1,
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "Your reduction stops only {first_type} damage.",
+     "does": {
+      "requires": [
+       "damage_reduction_layer"
+      ],
+      "narrow": true
+     }
+    },
+    {
+     "id": "ablative",
+     "name": "Ablative",
+     "stability": 1,
+     "cp": 1,
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "Your reduction falls by 1 each time it protects you or a friend.",
+     "does": {
+      "requires": [
+       "damage_reduction_layer"
+      ],
+      "ablative": 1
+     }
     }
    ],
    "seen": "plates of light settle one over the other like roof tiles"
@@ -3421,7 +3908,23 @@
      "name": "Max HP Restoration",
      "mandate": 3,
      "cp": 3,
-     "roleplay": "Lost maximum Hit Points come back in the rest after a fight."
+     "says": "Restoration Check against the first reduction of maximum HP on {friend}. Restore up to {pb_mod} lost maximum HP. With a healing source, beating the DC by 5 heals that much too.",
+     "does": {
+      "friend": [
+       {
+        "type": "restore_maximum",
+        "applies_to": "target",
+        "amount": "pb+mod",
+        "check": {
+         "name": "Restoration Check"
+        }
+       }
+      ]
+     },
+     "jobs": [
+      "shelter",
+      "close"
+     ]
     },
     {
      "id": "condition_cleansing",
@@ -3957,6 +4460,58 @@
      "does": {
       "once": "long_rest"
      }
+    },
+    {
+     "id": "no_current_hp",
+     "name": "No Current HP",
+     "stability": 1,
+     "cp": 1,
+     "says": "Forfeit current HP healing, including the source’s.",
+     "does": {
+      "omit": [
+       "healing"
+      ]
+     },
+     "jobs": [
+      "shelter",
+      "answer"
+     ]
+    },
+    {
+     "id": "suppression_only",
+     "name": "Suppression Only",
+     "stability": 2,
+     "cp": 1,
+     "says": "Cleansing only suppresses the harm until the start of your next turn.",
+     "does": {
+      "suppress_only": true
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
+    },
+    {
+     "id": "delayed_recovery",
+     "name": "Delayed Recovery",
+     "stability": 1,
+     "cp": 1,
+     "says": "The Art resolves at the start of your next turn instead.",
+     "does": {
+      "delay": "next"
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
     }
    ],
    "seen": "warm mist rises and wounds close as if sewn from inside"
@@ -3982,14 +4537,53 @@
      "name": "Material Transformation",
      "mandate": 2,
      "cp": 2,
-     "roleplay": "It works at the table, not in a fight."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "For 1 minute turn a loose object to spiritual iron (AC 19). Against Break DC, a Transformation Check ahead by 5 adds {pb} Hit Points; behind by 5 it reverts at the end of your next turn.",
+     "does": {
+      "self": [
+       {
+        "type": "alter_object",
+        "applies_to": "self",
+        "duration": "one_minute",
+        "check": "Transformation Check",
+        "material": "iron",
+        "by_five": {
+         "flat": "pb"
+        },
+        "unstable": true
+       }
+      ]
+     }
     },
     {
      "id": "deep_material_transformation",
      "name": "Deep Material Transformation",
      "mandate": 4,
      "cp": 4,
-     "roleplay": "It works at the table, not in a fight."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "Beat a loose object’s Break DC with a Transformation Check to turn it to adamantine (AC 23) for 1 minute. By 5 it also resists {types}.",
+     "does": {
+      "self": [
+       {
+        "type": "alter_object",
+        "applies_to": "self",
+        "duration": "one_minute",
+        "check": "Transformation Check",
+        "material": "adamantine",
+        "by_five": {
+         "damage_types": "source"
+        }
+       }
+      ]
+     }
     },
     {
      "id": "terrain_transformation",
@@ -4300,21 +4894,76 @@
      "name": "Object Reshaping",
      "mandate": 2,
      "cp": 2,
-     "roleplay": "It works at the table, not in a fight."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "Reshape a loose object as a low barricade that gives half cover for 1 minute.",
+     "does": {
+      "self": [
+       {
+        "type": "alter_object",
+        "applies_to": "self",
+        "duration": "one_minute",
+        "cover": "half"
+       }
+      ]
+     }
     },
     {
      "id": "deep_object_reshaping",
      "name": "Deep Object Reshaping",
      "mandate": 4,
      "cp": 4,
-     "roleplay": "It works at the table, not in a fight."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "Beat a loose object’s Break DC with a Transformation Check to give it three-quarters cover for 1 minute, or 1 hour by 5. Miss by 5 and it cracks (AC −{pb} for 1 minute).",
+     "does": {
+      "self": [
+       {
+        "type": "alter_object",
+        "applies_to": "self",
+        "duration": "one_minute",
+        "check": "Transformation Check",
+        "cover": "three_quarters",
+        "by_five": {
+         "duration": {
+          "kind": "minutes",
+          "amount": 60
+         }
+        },
+        "failed": {
+         "ac": "-pb"
+        }
+       }
+      ]
+     }
     },
     {
      "id": "effect_reshaping",
      "name": "Effect Reshaping",
      "mandate": 4,
      "cp": 4,
-     "roleplay": "It works at the table, not in a fight."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "Make a Transformation Check against a timed square or sphere within 60 feet to switch its shape between square and sphere. It loses 1 round unless you succeed by 5. Miss by 5 and it ends.",
+     "does": {
+      "self": [
+       {
+        "type": "alter_zone",
+        "applies_to": "self",
+        "check": "Transformation Check",
+        "reshape": true
+       }
+      ]
+     }
     },
     {
      "id": "condition_transformation",
@@ -4393,7 +5042,30 @@
      "name": "Created Manifestation Upgrade",
      "mandate": 3,
      "cp": 3,
-     "roleplay": "It works at the table, not in a fight."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "Beat a creation’s Break DC with a Transformation Check for +{pb} AC for 1 minute, or its remaining life by 5. Miss by 5 and it cracks (AC −{pb} for 1 minute).",
+     "does": {
+      "self": [
+       {
+        "type": "alter_object",
+        "applies_to": "self",
+        "duration": "one_minute",
+        "creation": true,
+        "check": "Transformation Check",
+        "ac": "pb",
+        "by_five": {
+         "duration": null
+        },
+        "failed": {
+         "ac": "-pb"
+        }
+       }
+      ]
+     }
     },
     {
      "id": "durable_form",
@@ -4491,7 +5163,34 @@
      "name": "Stable Transformation",
      "mandate": 2,
      "cp": 2,
-     "roleplay": "It keeps a form from being undone: for the Story."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "Hold your form for 10 minutes. The first successful check to end one of its benefits only suppresses it until your next turn.",
+     "does": {
+      "after": [
+       "body_transformation",
+       "greater_body_transformation",
+       "size_transformation",
+       "movement_transformation",
+       "flight_transformation"
+      ],
+      "minutes": 10,
+      "self": [
+       {
+        "type": "state",
+        "name": "stable_form",
+        "label": "Stable form",
+        "duration": "one_minute",
+        "applies_to": "self",
+        "rule": {
+         "soften_ending": true
+        }
+       }
+      ]
+     }
     }
    ],
    "burdens": [
@@ -4645,6 +5344,133 @@
      "says": "Each creature you choose must be within reach of your hand.",
      "does": {
       "range": 5
+     }
+    },
+    {
+     "id": "fixed_form",
+     "name": "Fixed Form",
+     "stability": 1,
+     "cp": 1,
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "You must start Medium and can only become Large.",
+     "does": {
+      "requires": [
+       "size_transformation"
+      ],
+      "needs": "medium_size",
+      "fixed_size": "Large"
+     }
+    },
+    {
+     "id": "related_material_only",
+     "name": "Related Material Only",
+     "stability": 1,
+     "cp": 1,
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "Only iron or steel can become spiritual iron.",
+     "does": {
+      "requires": [
+       "material_transformation"
+      ],
+      "materials": [
+       "iron",
+       "steel"
+      ]
+     }
+    },
+    {
+     "id": "willing_target_only",
+     "name": "Willing Target Only",
+     "stability": 2,
+     "cp": 1,
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "Choose only yourself or an ally.",
+     "does": {
+      "needs_target": "team"
+     }
+    },
+    {
+     "id": "unstable_transformation",
+     "name": "Unstable Transformation",
+     "stability": 2,
+     "cp": 1,
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "Taking damage ends your form and its benefits.",
+     "does": {
+      "requires": [
+       "body_transformation",
+       "greater_body_transformation",
+       "size_transformation",
+       "movement_transformation",
+       "flight_transformation"
+      ],
+      "self": [
+       {
+        "type": "state",
+        "applies_to": "self",
+        "duration": "one_minute",
+        "name": "unstable_form",
+        "label": "Unstable form",
+        "rule": {
+         "ends_on_damage": "layer"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "no_equipment_merge",
+     "name": "No Equipment Merge",
+     "stability": 1,
+     "cp": 1,
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "While transformed, you cannot use weapons or gain AC from armor or shields.",
+     "does": {
+      "requires": [
+       "body_transformation",
+       "greater_body_transformation",
+       "movement_transformation",
+       "size_transformation",
+       "flight_transformation"
+      ],
+      "self": [
+       {
+        "type": "state",
+        "applies_to": "self",
+        "duration": "one_minute",
+        "name": "gear_inactive",
+        "label": "Equipment inactive",
+        "rule": {
+         "gear_inactive": true,
+         "shield_useless": true
+        }
+       }
+      ]
      }
     }
    ],
@@ -5056,7 +5882,31 @@
      "name": "Hierarchy Mark",
      "mandate": 2,
      "cp": 2,
-     "roleplay": "It works at the table, not in a fight."
+     "says": "Mark one ally in sight within 60 feet as subordinate for 1 minute. Add {pb} on Command Checks involving them. They can dispute this with an Action and a Command Check.",
+     "does": {
+      "ally": [
+       {
+        "type": "condition",
+        "condition": "ranked",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "condition_data": {
+         "label": "Subordinate",
+         "rule": {
+          "aids_check": "Command Check",
+          "bonus": "pb"
+         }
+        },
+        "action_escape": {
+         "name": "Dispute rank",
+         "check": "Command Check"
+        }
+       }
+      ]
+     },
+     "jobs": [
+      "shelter"
+     ]
     },
     {
      "id": "command_voice",
@@ -5288,14 +6138,45 @@
      "name": "Persistent Command Mark",
      "mandate": 3,
      "cp": 3,
-     "roleplay": "It works at the table, not in a fight."
+     "says": "Mark one ally as a subordinate for the scene rather than 1 minute. They can still contest it.",
+     "does": {
+      "instead": "hierarchy_mark",
+      "ally": [
+       {
+        "type": "condition",
+        "condition": "ranked",
+        "applies_to": "target",
+        "duration": "until_end_of_scene",
+        "condition_data": {
+         "label": "Subordinate",
+         "rule": {
+          "aids_check": "Command Check",
+          "bonus": "pb"
+         }
+        },
+        "action_escape": {
+         "name": "Dispute rank",
+         "check": "Command Check"
+        }
+       }
+      ]
+     },
+     "jobs": [
+      "shelter"
+     ]
     },
     {
      "id": "sect_scale_command",
      "name": "Sect-Scale Command",
      "mandate": 5,
      "cp": 5,
-     "roleplay": "A whole warband: for the Story."
+     "says": "Direct the unit of willing allies who see you within 60 feet. Each adds {pb} to their next attack before your next turn.",
+     "does": {
+      "unit": "tactical_coordination"
+     },
+     "jobs": [
+      "shelter"
+     ]
     }
    ],
    "burdens": [
@@ -5449,6 +6330,133 @@
      "does": {
       "once": "long_rest"
      }
+    },
+    {
+     "id": "public_mandate",
+     "name": "Public Mandate",
+     "stability": 1,
+     "cp": 1,
+     "says": "You lose the benefit of hiding until the start of your next turn.",
+     "does": {
+      "self": [
+       {
+        "type": "exposed",
+        "applies_to": "self",
+        "benefits": "hidden",
+        "against": "anyone",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
+    },
+    {
+     "id": "visible_banner",
+     "name": "Visible Banner",
+     "stability": 1,
+     "cp": 1,
+     "says": "You lose the benefit of hiding until the start of your next turn.",
+     "does": {
+      "self": [
+       {
+        "type": "exposed",
+        "applies_to": "self",
+        "benefits": "hidden",
+        "against": "anyone",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
+    },
+    {
+     "id": "known_target",
+     "name": "Known Target",
+     "stability": 1,
+     "cp": 1,
+     "says": "Affect only creatures you personally perceive or remember.",
+     "does": {
+      "needs_target": "known personally"
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
+    },
+    {
+     "id": "rank_condition",
+     "name": "Rank Condition",
+     "stability": 1,
+     "cp": 1,
+     "says": "Affect only subordinates and creatures bearing your mark.",
+     "does": {
+      "needs_target": "ranked|marked"
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
+    },
+    {
+     "id": "oath_bound",
+     "name": "Oath-Bound",
+     "stability": 2,
+     "cp": 1,
+     "says": "Affect only creatures under your oath.",
+     "does": {
+      "needs_target": "your effect oath*"
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
+    },
+    {
+     "id": "no_self_destructive_order",
+     "name": "No Self-Destructive Order",
+     "stability": 1,
+     "cp": 1,
+     "says": "Cannot order a creature to stay in a zone that will hurt it at turn start.",
+     "does": {
+      "requires": [
+       "compel_simple_order"
+      ],
+      "needs_target": "not standing in danger"
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
     }
    ],
    "seen": "a voice from everywhere, and hands obey before their owners do"
@@ -5539,7 +6547,26 @@
      "name": "True Teleport",
      "mandate": 6,
      "cp": 6,
-     "roleplay": "Across a land: for the Story."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "Choose any open square on the board. If unseen, roll a Transport Check against your save DC. Success lands within {five_pb} feet, by 5 exactly. Failure blocks you; miss by 5 for a mishap.",
+     "does": {
+      "self": [
+       {
+        "type": "checked_jump",
+        "mode": "teleport",
+        "applies_to": "self",
+        "distance_ft": "any",
+        "arrival": {
+         "check": "Transport Check",
+         "dice": "package"
+        }
+       }
+      ]
+     }
     },
     {
      "id": "distance_increase_i_ii",
@@ -5797,14 +6824,50 @@
      "name": "Path Opening",
      "mandate": 3,
      "cp": 3,
-     "roleplay": "It works at the table, not in a fight."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "Open one blocked square within 60 feet to normal movement for 1 minute. Anyone still there at closing moves to the nearest free square.",
+     "does": {
+      "self": [
+       {
+        "type": "open_route",
+        "applies_to": "self",
+        "name": "Passage",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "profile": {
+         "opens_walls": true
+        }
+       }
+      ]
+     }
     },
     {
      "id": "stable_path",
      "name": "Stable Path",
      "mandate": 2,
      "cp": 2,
-     "roleplay": "It works at the table, not in a fight."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "Your passage lasts 10 minutes. Add {pb} to checks to cross there and to its DC against the first suppression check.",
+     "does": {
+      "after": [
+       "path_opening"
+      ],
+      "minutes": 10,
+      "route": {
+       "traverse": "pb",
+       "resist_first": "pb"
+      }
+     }
     },
     {
      "id": "open_gate",
@@ -5914,7 +6977,22 @@
      "name": "Effect Transport",
      "mandate": 4,
      "cp": 4,
-     "roleplay": "It works at the table, not in a fight."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "Make a Transport Check against a timed square or sphere within 60 feet to move its center up to 30 feet. It loses 1 round unless you succeed by 5. Miss by 5 and it ends.",
+     "does": {
+      "self": [
+       {
+        "type": "alter_zone",
+        "applies_to": "self",
+        "check": "Transport Check",
+        "move_ft": 30
+       }
+      ]
+     }
     },
     {
      "id": "group_transport",
@@ -6064,7 +7142,23 @@
      "name": "Safe Return Clause",
      "mandate": 3,
      "cp": 3,
-     "roleplay": "It works at the table, not in a fight."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "When your passage closes on a traveler, make a Transport Check against your save DC to return them to their entry square. Failure sends them to the nearest free square. Miss by 5 for a mishap.",
+     "does": {
+      "after": [
+       "path_opening"
+      ],
+      "route": {
+       "fallback": {
+        "check": "Transport Check",
+        "dice": "package"
+       }
+      }
+     }
     }
    ],
    "burdens": [
@@ -6176,7 +7270,19 @@
       "shelter",
       "answer"
      ],
-     "says": "Only you and light gear go along."
+     "says": "Only you and light worn gear travel. Leave other items behind before using this Art.",
+     "does": {
+      "requires": [
+       "short_teleport",
+       "long_teleport",
+       "true_teleport"
+      ],
+      "excludes": [
+       "group_transport",
+       "mass_transport"
+      ],
+      "needs": "light_worn_only"
+     }
     },
     {
      "id": "once_per_long_rest",
@@ -6194,6 +7300,140 @@
      "says": "It comes once, then not again until you have finished a Long Rest.",
      "does": {
       "once": "long_rest"
+     }
+    },
+    {
+     "id": "viewed_destination_only",
+     "name": "Viewed Destination Only",
+     "stability": 1,
+     "cp": 1,
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "You must see your destination.",
+     "does": {
+      "requires": [
+       "true_teleport"
+      ],
+      "landing": {
+       "visible_only": true
+      }
+     }
+    },
+    {
+     "id": "known_destination_only",
+     "name": "Known Destination Only",
+     "stability": 1,
+     "cp": 1,
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "Choose a square you have visited in this fight.",
+     "does": {
+      "requires": [
+       "true_teleport"
+      ],
+      "landing": {
+       "where": "visited"
+      }
+     }
+    },
+    {
+     "id": "anchor_required",
+     "name": "Anchor Required",
+     "stability": 2,
+     "cp": 1,
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "Land within 5 feet of your active Recall Point.",
+     "does": {
+      "requires": [
+       "true_teleport"
+      ],
+      "needs": "standing Recall Point",
+      "landing": {
+       "beside_center": "Recall Point"
+      },
+      "excludes": [
+       "paired_anchor_required"
+      ]
+     }
+    },
+    {
+     "id": "paired_anchor_required",
+     "name": "Paired Anchor Required",
+     "stability": 3,
+     "cp": 2,
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "Start within 5 feet of your gate and land within 5 feet of its other end.",
+     "does": {
+      "requires": [
+       "true_teleport"
+      ],
+      "needs": "inside Open Gate",
+      "landing": {
+       "beside_center": "5 60 Open Gate",
+       "through": "keep"
+      }
+     }
+    },
+    {
+     "id": "one_way_crossing",
+     "name": "One Way Crossing",
+     "stability": 1,
+     "cp": 1,
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "Your gate permits travel only from the opening to the exit.",
+     "does": {
+      "requires": [
+       "open_gate"
+      ],
+      "one_way": true
+     }
+    },
+    {
+     "id": "mishap_risk",
+     "name": "Mishap Risk",
+     "stability": 2,
+     "cp": 1,
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "Miss the group Transport Check by 5 and roll a mishap on yourself.",
+     "does": {
+      "requires": [
+       "mass_transport"
+      ],
+      "check_failure": [
+       {
+        "type": "mishap",
+        "applies_to": "self",
+        "dice": "package"
+       }
+      ]
      }
     }
    ],
@@ -6677,7 +7917,29 @@
      "name": "Source Return",
      "mandate": 2,
      "cp": 2,
-     "roleplay": "A rebound already returns to its source on the board."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "On a successful reflection the technique targets its maker instead, using its original attack or save DC. If immune to its damage or condition, the maker takes {package} force damage instead.",
+     "does": {
+      "after": [
+       "effect_reflection"
+      ],
+      "change": {
+       "counter_technique": {
+        "return_only": {
+         "type": "damage",
+         "applies_to": "attacker",
+         "dice": "package",
+         "damage_types": [
+          "force"
+         ]
+        }
+       }
+      }
+     }
     },
     {
      "id": "area_edge_reflection",
@@ -6902,7 +8164,12 @@
       "shelter",
       "answer"
      ],
-     "says": "You need a mirror, a blade, a shield or water to turn it with."
+     "says": "React only with a weapon or shield in hand, or while in water.",
+     "does": {
+      "where": {
+       "self": "reflective_medium"
+      }
+     }
     },
     {
      "id": "shattering_medium",
@@ -6980,6 +8247,149 @@
        "forced_moved"
       ]
      }
+    },
+    {
+     "id": "must_perceive_source",
+     "name": "Must Perceive Source",
+     "stability": 1,
+     "cp": 1,
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "React only to a source you see.",
+     "does": {
+      "where": {
+       "see_source": true
+      }
+     }
+    },
+    {
+     "id": "same_damage_type_only",
+     "name": "Same Damage Type Only",
+     "stability": 1,
+     "cp": 1,
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "Rebound only against {types} damage.",
+     "does": {
+      "where": {
+       "types": "source"
+      },
+      "requires": [
+       "damage_rebound"
+      ]
+     }
+    },
+    {
+     "id": "reaction_only",
+     "name": "Reaction Only",
+     "stability": 1,
+     "cp": 1,
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "Use this Art only as a Reaction when hit.",
+     "does": {
+      "react_when": "hit"
+     }
+    },
+    {
+     "id": "single_trigger",
+     "name": "Single Trigger",
+     "stability": 1,
+     "cp": 1,
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "The field ends on its first trigger.",
+     "does": {
+      "single_trigger": true,
+      "requires": [
+       "sustained_mirror_field"
+      ]
+     }
+    },
+    {
+     "id": "known_effect_only",
+     "name": "Known Effect Only",
+     "stability": 1,
+     "cp": 1,
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "Copy only a benefit from a technique you know.",
+     "does": {
+      "known_only": true,
+      "requires": [
+       "effect_echo"
+      ]
+     }
+    },
+    {
+     "id": "backlash_risk",
+     "name": "Backlash Risk",
+     "stability": 2,
+     "cp": 1,
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "Miss your Reflection Check by 5 and take {package} force damage.",
+     "does": {
+      "check_failure": [
+       {
+        "type": "damage",
+        "applies_to": "self",
+        "dice": "package",
+        "damage_types": [
+         "force"
+        ]
+       }
+      ],
+      "requires": [
+       "attack_reflection",
+       "effect_reflection",
+       "condition_reflection",
+       "counter_reflection"
+      ]
+     }
+    },
+    {
+     "id": "concentration_required",
+     "name": "Concentration Required",
+     "stability": 1,
+     "cp": 1,
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter",
+      "answer"
+     ],
+     "says": "Maintain the field with Concentration.",
+     "does": {
+      "concentration": true,
+      "requires": [
+       "sustained_mirror_field"
+      ]
+     }
     }
    ],
    "seen": "the air turns to still water and shows the attacker their own face"
@@ -7003,7 +8413,10 @@
     "field": {
      "feet": 20,
      "self": true,
-     "who": "any"
+     "who": "any",
+     "domain": {
+      "dice": "package"
+     }
     }
    },
    "factors": [
@@ -7193,7 +8606,8 @@
            ],
            "on_success": []
           }
-         ]
+         ],
+         "conflict": "attack_aura"
         }
        ]
       }
@@ -7248,7 +8662,8 @@
            ],
            "on_success": []
           }
-         ]
+         ],
+         "conflict": "attack_aura"
         }
        ]
       },
@@ -7599,14 +9014,52 @@
      "name": "Domain Duration 10 Minutes",
      "mandate": 2,
      "cp": 2,
-     "roleplay": "A fight is over before the longer time matters."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "Your domain lasts 10 minutes.",
+     "does": {
+      "after": [
+       "domain_terrain",
+       "aspect_installation",
+       "hazardous_domain_terrain",
+       "domain_aura",
+       "strong_domain_aura",
+       "domain_lock",
+       "domain_reinforcement",
+       "domain_suppression",
+       "anchored_domain"
+      ],
+      "minutes": 10
+     }
     },
     {
      "id": "domain_duration_1_hour",
      "name": "Domain Duration 1 Hour",
      "mandate": 4,
      "cp": 4,
-     "roleplay": "A fight is over before the longer time matters."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "Your domain lasts 60 minutes.",
+     "does": {
+      "after": [
+       "domain_terrain",
+       "aspect_installation",
+       "hazardous_domain_terrain",
+       "domain_aura",
+       "strong_domain_aura",
+       "domain_lock",
+       "domain_reinforcement",
+       "domain_suppression",
+       "anchored_domain"
+      ],
+      "minutes": 60
+     }
     },
     {
      "id": "persistent_domain",
@@ -7620,7 +9073,21 @@
      "name": "Domain Overlap Authority",
      "mandate": 4,
      "cp": 4,
-     "roleplay": "It works at the table, not in a fight."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "Add {pb} to your first opposed Domain Check each round when attack auras clash. Win by 5 to suppress theirs until your next turn; by 10 also deal {package} Integrity damage.",
+     "does": {
+      "after": [
+       "domain_aura",
+       "strong_domain_aura"
+      ],
+      "field": {
+       "contest_bonus": "pb"
+      }
+     }
     },
     {
      "id": "domain_collapse_trigger",
@@ -8012,7 +9479,21 @@
      "name": "Consumable Creation",
      "mandate": 3,
      "cp": 3,
-     "roleplay": "It works at the table, not in a fight."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "Leave this paid Art in a bead at your feet for 1 hour. You or an ally within 5 feet can spend an Action to release it once at the original targets.",
+     "does": {
+      "delay": {
+       "name": "Charge Bead",
+       "ac": "10+pb",
+       "hp": "5*pb",
+       "kind": "creation",
+       "native_lifecycle": true
+      }
+     }
     },
     {
      "id": "construct_puppet_body_creation",
@@ -8118,7 +9599,24 @@
      "name": "Durable Creation",
      "mandate": 2,
      "cp": 2,
-     "why": "Harder walls: their strength follows your Cultivation Level already."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "Your creation gains {package} more Hit Points.",
+     "does": {
+      "after": [
+       "object_creation",
+       "construct_puppet_body_creation",
+       "equipment_creation",
+       "barrier_creation",
+       "ongoing_effect_creation"
+      ],
+      "improve": {
+       "dice": "package"
+      }
+     }
     },
     {
      "id": "larger_creation_i",
@@ -8174,28 +9672,107 @@
      "name": "Complex Function",
      "mandate": 3,
      "cp": 3,
-     "roleplay": "It works at the table, not in a fight."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "Your creation also gives half cover.",
+     "does": {
+      "after": [
+       "object_creation",
+       "construct_puppet_body_creation",
+       "equipment_creation",
+       "barrier_creation",
+       "ongoing_effect_creation"
+      ],
+      "improve": {
+       "cover": "half"
+      }
+     }
     },
     {
      "id": "magical_function",
      "name": "Magical Function",
      "mandate": 4,
      "cp": 4,
-     "roleplay": "It works at the table, not in a fight."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "Your creation resists {types} damage.",
+     "does": {
+      "after": [
+       "object_creation",
+       "construct_puppet_body_creation",
+       "equipment_creation",
+       "barrier_creation",
+       "ongoing_effect_creation"
+      ],
+      "improve": {
+       "damage_types": "source"
+      }
+     }
     },
     {
      "id": "autonomous_creation",
      "name": "Autonomous Creation",
      "mandate": 5,
      "cp": 5,
-     "why": "A made thing that acts by itself needs a creature sheet for each source."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "At the end of each of your turns the frame strikes one foe within 5 feet of it. Dexterity save or {package} {types} damage.",
+     "does": {
+      "after": [
+       "construct_puppet_body_creation"
+      ],
+      "improve": {
+       "turn_end": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": "package",
+           "damage_types": "source"
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     }
     },
     {
      "id": "stable_sustained_creation",
      "name": "Stable/Sustained Creation",
      "mandate": 2,
      "cp": 2,
-     "roleplay": "A fight is over before the longer time matters."
+     "jobs": [
+      "finish",
+      "hold",
+      "shelter"
+     ],
+     "says": "Your creation lasts 10 minutes.",
+     "does": {
+      "after": [
+       "object_creation",
+       "equipment_creation",
+       "terrain_creation",
+       "hazardous_terrain_creation",
+       "barrier_creation",
+       "ongoing_effect_creation"
+      ],
+      "minutes": 10
+     }
     },
     {
      "id": "day_creation",
@@ -8834,7 +10411,38 @@
      "name": "Condition Worsening",
      "mandate": 3,
      "cp": 3,
-     "why": "Which stage each condition has is not written in the engine."
+     "says": "On a failed save, add {pb} to the next treatment DC of one existing ailment. By 5, start a linked Collapse Clock one failed recovery away from collapse.",
+     "does": {
+      "foe": [
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "count": 1,
+        "choose_instance": true,
+        "select": "any",
+        "on_success": "aggravate",
+        "amount": "pb",
+        "conditions": [
+         "poisoned",
+         "diseased",
+         "cursed",
+         "fatigued",
+         "exhaustion",
+         "burning",
+         "frozen",
+         "corroded",
+         "state.soul_wound",
+         "state.cut_soul",
+         "deviation*",
+         "hidden_injury*"
+        ],
+        "clock": "collapse_clock"
+       }
+      ]
+     },
+     "jobs": [
+      "answer"
+     ]
     },
     {
      "id": "stability_decay",
@@ -9262,6 +10870,49 @@
      "does": {
       "delay_collapse": true
      }
+    },
+    {
+     "id": "no_direct_damage",
+     "name": "No Direct Damage",
+     "stability": 1,
+     "cp": 1,
+     "says": "Forfeit all direct HP damage, including the source’s. Ongoing conditions still work.",
+     "does": {
+      "omit": [
+       "damage",
+       "extra_damage",
+       "half_damage"
+      ]
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
+    },
+    {
+     "id": "existing_condition_required",
+     "name": "Existing Condition Required",
+     "stability": 1,
+     "cp": 1,
+     "says": "The target must already bear an ailment you can worsen.",
+     "does": {
+      "requires": [
+       "condition_worsening"
+      ],
+      "needs_target": "treatable"
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
     }
    ],
    "seen": "color goes out of things, and metal flakes like old leaves"
@@ -9417,7 +11068,41 @@
      "name": "Chosen Branch",
      "mandate": 2,
      "cp": 2,
-     "why": "Choosing between two outcomes before a roll is open."
+     "says": "For 1 minute, on the next missed attack by {friend}, choose to add one Fate die or reroll it. The new result stands.",
+     "does": {
+      "friend": [
+       {
+        "type": "condition",
+        "condition": "branch",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "condition_data": {
+         "label": "Forked fortune",
+         "on_roll": {
+          "op": "bonus",
+          "rolls": [
+           "attack"
+          ],
+          "amount": "+1die",
+          "who": "team",
+          "branches": [
+           {
+            "name": "Add one Fate die"
+           },
+           {
+            "name": "Roll again",
+            "op": "reroll",
+            "dice": null
+           }
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "jobs": [
+      "answer"
+     ]
     },
     {
      "id": "reroll_fate",
@@ -9459,21 +11144,152 @@
      "name": "Fate Lock",
      "mandate": 3,
      "cp": 3,
-     "roleplay": "It works at the table, not in a fight."
+     "says": "Lock a mark, thread or oath on {friend} for 1 minute. Changing it requires a Fate Check: success suppresses the lock until your next turn, +5 breaks it.",
+     "does": {
+      "friend": [
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "count": 1,
+        "choose_instance": true,
+        "select": "any",
+        "on_success": "protect",
+        "duration": "one_minute",
+        "contest": "Fate Check",
+        "conditions": [
+         "mark.*",
+         "fortune_thread",
+         "doom_thread",
+         "reroll_fate",
+         "prophecy_seed",
+         "oath*",
+         "convergence",
+         "branch"
+        ]
+       }
+      ]
+     },
+     "jobs": [
+      "answer"
+     ]
     },
     {
      "id": "karmic_convergence",
      "name": "Karmic Convergence",
      "mandate": 3,
      "cp": 3,
-     "roleplay": "It works at the table, not in a fight."
+     "says": "Link a foe who has harmed you or whom you have harmed. For 1 minute, once per round when either moves, attacks or searches, make a Fate Check to pull the foe up to {five_pb} feet toward you. At +5 mark them for 1 minute.",
+     "does": {
+      "foe": [
+       {
+        "type": "if_target_state",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "convergence",
+          "applies_to": "target",
+          "duration": "one_minute",
+          "condition_data": {
+           "label": "Linked by harm",
+           "rule": {
+            "linked_motion": {
+             "type": "aspect_check",
+             "name": "Fate Check",
+             "dc_of": "target_save_dc",
+             "on_success": [
+              {
+               "type": "forced_movement",
+               "applies_to": "target",
+               "direction": "toward",
+               "distance_ft": "5*pb"
+              }
+             ],
+             "on_success_by_5": [
+              {
+               "type": "mark",
+               "applies_to": "target",
+               "mark": "Fate's Thread",
+               "duration": "one_minute"
+              }
+             ]
+            }
+           }
+          }
+         }
+        ],
+        "with_hit": true,
+        "states": [
+         "linked by harm"
+        ]
+       }
+      ]
+     },
+     "jobs": [
+      "answer"
+     ]
     },
     {
      "id": "coincidence",
      "name": "Coincidence",
      "mandate": 2,
      "cp": 2,
-     "roleplay": "A small coincidence: for the Story."
+     "says": "Make a Fate Check against your save DC. Find a wooden crate within 10 feet, within 5 at +5. Fail by 5 and take one Fate die of psychic damage.",
+     "does": {
+      "self": [
+       {
+        "type": "aspect_check",
+        "applies_to": "self",
+        "dc_of": "save_dc",
+        "name": "Fate Check",
+        "on_success": [
+         {
+          "type": "place_object",
+          "applies_to": "self",
+          "object": {
+           "kind": "custom",
+           "name": "Crate",
+           "material": "wood",
+           "size": "medium",
+           "blocks": true,
+           "unattended": true
+          },
+          "within_ft": 10
+         }
+        ],
+        "on_failure_by_5": [
+         {
+          "type": "damage",
+          "applies_to": "self",
+          "dice": {
+           "count": 1,
+           "sides": 6
+          },
+          "damage_types": [
+           "psychic"
+          ]
+         }
+        ],
+        "instead_by_5": [
+         {
+          "type": "place_object",
+          "applies_to": "self",
+          "object": {
+           "kind": "custom",
+           "name": "Crate",
+           "material": "wood",
+           "size": "medium",
+           "blocks": true,
+           "unattended": true
+          },
+          "within_ft": 5
+         }
+        ]
+       }
+      ]
+     },
+     "jobs": [
+      "answer"
+     ]
     },
     {
      "id": "foretold_survival",
@@ -9735,7 +11551,49 @@
      "name": "Scene Fate",
      "mandate": 5,
      "cp": 5,
-     "roleplay": "The GM allows it or not."
+     "says": "For the scene, add one Fate die to a missed attack by you or any ally. Once per round across the side. Each bearer may dispute it with an Action and a Fate Check.",
+     "does": {
+      "self": [
+       {
+        "type": "extra_targets",
+        "who": "ally",
+        "count": "any",
+        "choose": false,
+        "own_roster": true,
+        "range_ft": 0,
+        "sight": false,
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "fortune_thread",
+          "applies_to": "target",
+          "duration": "until_end_of_scene",
+          "condition_data": {
+           "label": "Fortune across the field",
+           "on_roll": {
+            "op": "bonus",
+            "rolls": [
+             "attack"
+            ],
+            "amount": "+1die",
+            "who": "team",
+            "shared": true,
+            "limit": "round",
+            "recurring": true
+           }
+          },
+          "action_escape": {
+           "name": "Cut thread",
+           "check": "Fate Check"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "jobs": [
+      "answer"
+     ]
     },
     {
      "id": "area_fate",
@@ -9768,7 +11626,10 @@
       "shelter",
       "answer"
      ],
-     "says": "Speak the omen aloud."
+     "says": "Speak aloud, ending Hidden. Those who hear within 60 feet learn the rule.",
+     "does": {
+      "announce": true
+     }
     },
     {
      "id": "short_duration",
@@ -9917,6 +11778,83 @@
      "does": {
       "needs_target": "not self"
      }
+    },
+    {
+     "id": "open_counter_omen",
+     "name": "Open Counter-Omen",
+     "stability": 1,
+     "cp": 1,
+     "says": "Foes with Revelation, Fate or Heaven Arts learn your Fate effect when cast.",
+     "does": {
+      "disclose": [
+       "REVELATION",
+       "FATE",
+       "HEAVEN"
+      ]
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
+    },
+    {
+     "id": "foretold_trigger_only",
+     "name": "Foretold Trigger Only",
+     "stability": 2,
+     "cp": 1,
+     "says": "React only when you yourself would fall to 0 HP, never for an ally.",
+     "does": {
+      "event_only": "drop_to_zero"
+     },
+     "jobs": [
+      "answer"
+     ]
+    },
+    {
+     "id": "narrow_branch_set",
+     "name": "Narrow Branch Set",
+     "stability": 1,
+     "cp": 1,
+     "says": "Offer the two branches only on a missed attack within reach of the Fate die.",
+     "does": {
+      "requires": [
+       "chosen_branch"
+      ],
+      "within_die": true
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
+    },
+    {
+     "id": "breakable_thread",
+     "name": "Breakable Thread",
+     "stability": 1,
+     "cp": 1,
+     "says": "A bearer can cut a hostile thread with an Action and a Fate Check against your save DC.",
+     "does": {
+      "knot": {
+       "name": "Cut thread",
+       "check": "Fate Check"
+      }
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
     }
    ],
    "seen": "red threads show for a moment, and one is pulled"
@@ -9958,7 +11896,8 @@
         "doubled": true,
         "duration": "until_end_of_your_next_turn"
        }
-      ]
+      ],
+      "window": "friend"
      },
      "turn": "Before You Can Blink"
     },
@@ -10462,7 +12401,8 @@
         "applies_to": "self",
         "duration": "until_start_of_your_next_turn"
        }
-      ]
+      ],
+      "window": "self"
      },
      "turn": "Twice in One Heartbeat"
     },
@@ -10471,7 +12411,67 @@
      "name": "Time Stop Field",
      "mandate": 10,
      "cp": 10,
-     "why": "No refinement before Void Realm can reach its price."
+     "says": "Freeze everyone else within 10 feet while you Dodge, Disengage or Dash. Then lose your Reaction until your next turn and resolve the source.",
+     "does": {
+      "self": [
+       {
+        "type": "private_window",
+        "applies_to": "self",
+        "before_source": true,
+        "radius_ft": 10,
+        "effects": [
+         {
+          "type": "choose_effects",
+          "applies_to": "self",
+          "name": "Stopped Moment",
+          "count": 1,
+          "options": [
+           {
+            "label": "Dodge",
+            "effects": [
+             {
+              "type": "basic_action",
+              "action": "dodge",
+              "applies_to": "self"
+             }
+            ]
+           },
+           {
+            "label": "Disengage",
+            "effects": [
+             {
+              "type": "basic_action",
+              "action": "disengage",
+              "applies_to": "self"
+             }
+            ]
+           },
+           {
+            "label": "Dash",
+            "effects": [
+             {
+              "type": "basic_action",
+              "action": "dash",
+              "applies_to": "self"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "after": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "self",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       }
+      ]
+     },
+     "jobs": [
+      "answer"
+     ]
     },
     {
      "id": "temporal_anchor",
@@ -10590,7 +12590,26 @@
      "name": "Scene Time",
      "mandate": 7,
      "cp": 7,
-     "roleplay": "The GM allows it or not."
+     "says": "Once per round, double your Speed and that of all allies in the encounter until the end of your next turn.",
+     "does": {
+      "once": "round",
+      "self": [
+       {
+        "type": "extra_targets",
+        "who": "ally",
+        "count": "any",
+        "choose": false,
+        "own_roster": true,
+        "range_ft": 0,
+        "sight": false,
+        "effects": "hasten",
+        "benefit": true
+       }
+      ]
+     },
+     "jobs": [
+      "answer"
+     ]
     },
     {
      "id": "area_time",
@@ -10724,7 +12743,10 @@
       "shelter",
       "answer"
      ],
-     "says": "No second Time Art in the same moment."
+     "says": "The beneficiary cannot use Time Arts during the surge or extra turn.",
+     "does": {
+      "bar_family": "TIME"
+     }
     },
     {
      "id": "once_per_long_rest",
@@ -10803,6 +12825,52 @@
      "does": {
       "delay": "next"
      }
+    },
+    {
+     "id": "self_only",
+     "name": "Self Only",
+     "stability": 1,
+     "cp": 1,
+     "says": "The Art can affect only you.",
+     "does": {
+      "needs_target": "self"
+     },
+     "jobs": [
+      "shelter",
+      "answer"
+     ]
+    },
+    {
+     "id": "exact_moment",
+     "name": "Exact Moment",
+     "stability": 1,
+     "cp": 1,
+     "says": "React only to damage to yourself, never to an ally’s injury.",
+     "does": {
+      "event_only": "damaged"
+     },
+     "jobs": [
+      "answer"
+     ]
+    },
+    {
+     "id": "fragile_timeline",
+     "name": "Fragile Timeline",
+     "stability": 2,
+     "cp": 1,
+     "says": "Concentrate on the Art. Any damage to you breaks it without a save.",
+     "does": {
+      "concentration": true,
+      "fragile": true
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
     }
    ],
    "seen": "drops of rain stand still, then all fall at once"
@@ -11636,6 +13704,94 @@
      "does": {
       "needs_target": "team"
      }
+    },
+    {
+     "id": "no_body_repair",
+     "name": "No Body Repair",
+     "stability": 1,
+     "cp": 1,
+     "says": "Forfeit current HP healing, including the source’s.",
+     "does": {
+      "omit": [
+       "healing"
+      ]
+     },
+     "jobs": [
+      "shelter",
+      "answer"
+     ]
+    },
+    {
+     "id": "spoken_name",
+     "name": "Spoken Name",
+     "stability": 1,
+     "cp": 1,
+     "says": "Speak the name aloud, ending Hidden. Those who hear within 60 feet learn the rule.",
+     "does": {
+      "announce": true
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
+    },
+    {
+     "id": "mooring_required",
+     "name": "Mooring Required",
+     "stability": 1,
+     "cp": 1,
+     "says": "Affect only creatures with a Soul Mooring.",
+     "does": {
+      "needs_target": "soul_mooring"
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
+    },
+    {
+     "id": "corpse_required",
+     "name": "Corpse Required",
+     "stability": 1,
+     "cp": 1,
+     "says": "You must be within 5 feet of a corpse.",
+     "does": {
+      "needs": "corpse 5"
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
+    },
+    {
+     "id": "prepared_vessel_required",
+     "name": "Prepared Vessel Required",
+     "stability": 2,
+     "cp": 1,
+     "says": "Your Soul Vessel must already stand within 5 feet.",
+     "does": {
+      "needs": "object 5 soul vessel"
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
     }
    ],
    "seen": "a second, paler figure steps half out of the body"
@@ -12677,7 +14833,10 @@
       "shelter",
       "answer"
      ],
-     "says": "Speak the Edict aloud. Those who hear it learn the rule."
+     "says": "Speak aloud, ending Hidden. Those who hear within 60 feet learn the rule.",
+     "does": {
+      "announce": true
+     }
     },
     {
      "id": "oath_bound_caster",
@@ -12867,6 +15026,75 @@
        "native_lifecycle": true
       }
      }
+    },
+    {
+     "id": "public_mandate",
+     "name": "Public Mandate",
+     "stability": 1,
+     "cp": 1,
+     "says": "You lose the benefit of hiding until the start of your next turn.",
+     "does": {
+      "self": [
+       {
+        "type": "exposed",
+        "applies_to": "self",
+        "benefits": "hidden",
+        "against": "anyone",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
+    },
+    {
+     "id": "narrow_violation",
+     "name": "Narrow Violation",
+     "stability": 1,
+     "cp": 1,
+     "says": "Only techniques that make attacks trigger the prohibition or sanction.",
+     "does": {
+      "attack_only": true
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
+    },
+    {
+     "id": "false_mandate_risk",
+     "name": "False Mandate Risk",
+     "stability": 2,
+     "cp": 1,
+     "says": "If your Heaven Witness is broken the decree ends and you bear a Heaven Mark for the fight.",
+     "does": {
+      "on_broken": [
+       {
+        "type": "mark",
+        "applies_to": "self",
+        "mark": "Heaven Mark",
+        "duration": "until_removed"
+       }
+      ]
+     },
+     "jobs": [
+      "close",
+      "finish",
+      "sweep",
+      "hold",
+      "shelter",
+      "answer"
+     ]
     }
    ],
    "seen": "the clouds open like an eye and thunder speaks one sentence"

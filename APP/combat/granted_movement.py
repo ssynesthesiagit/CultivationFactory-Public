@@ -747,7 +747,7 @@ def reposition(ctx, row):
     "nearest_center": true lands at the nearest open space to the aim; "beside_center" within 5 feet of a named center.
     ``saved_cell``: land beside the first target ("first") or a spent mark ("destination"), at the user's previous position ("left"), or at the position kept in a named condition.
     ``chooser: "target"`` lets the moving creature pick its destination; ``on_arrival`` runs there on reaching it."""
-    if row.get("applies_to") in (None, "self") or not enabled(ctx.engine):
+    if row.get("applies_to") in (None, "self") and not row.get("arrival") or not enabled(ctx.engine):
         return None
     teleport = row.get("type") == "teleport" or row.get("mode") == "teleport"
     from .event_filters import _in_state
@@ -756,6 +756,7 @@ def reposition(ctx, row):
     from .movement_steps import measured_from
     from .choice_checkpoints import InvalidChoiceOptions
     from . import zones
+    from .destination_labels import destination_label, same_square_heights
     from .paid_relocation import destinations, payment_text
     from . import needle
 
@@ -778,7 +779,7 @@ def reposition(ctx, row):
         # altitude landings and physical-square routes. Every other subject row keeps
         # its ground-plane enumeration and terrain-cost routes.
         altitude = row.get("destination_requires_sight", True) is False
-        requires_sight = not altitude
+        requires_sight = not altitude and (not row.get("arrival") or row.get("visible_only"))
         cells = destinations(engine, subject, feet, where=row.get("where"), viewer=controller, requires_sight=requires_sight,
                              include_altitude=altitude)
         if saved := row.get("saved_cell"):
@@ -888,12 +889,13 @@ def reposition(ctx, row):
         near = (lambda cell: min(engine.grid.distance_ft(cell, other.position) for other in prey)) if prey else (lambda cell: -score(cell))
         order = sorted(cells, key=lambda cell: (near(cell), cell.y, cell.x, cell.z))
         verb = "teleport" if teleport else "move"
+        heights = same_square_heights(order)
         try:
             chosen = needle.ask(engine, ctx.intent,
                 needle.checkpoint_id(engine, "subject_destination", hop),
                 subject if row.get("chooser") == "target" else controller, "choice:needle.subject_destination", [needle.cell_id(cell) for cell in order],
-                labels={needle.cell_id(cell): f"{verb.title()} {subject.display_name} to {cell.x},{cell.y}"
-                    + (f", {cell.z * engine.grid.square_size_ft} feet high" if altitude else "") for cell in order},
+                labels={needle.cell_id(cell): destination_label(f"{verb.title()} {subject.display_name} to {cell.x},{cell.y}", cell,
+                                                                levels=heights[(cell.x, cell.y)]) for cell in order},
                 preferred=[needle.cell_id(order[0])], allow_decline=True,
                 name=str(ctx.action.display_name), target_id=subject.entity_id,
                 prompt_context={"affected_id": subject.entity_id, "action_name": str(ctx.action.display_name)},
@@ -916,6 +918,12 @@ def reposition(ctx, row):
         if destination not in cells:
             continue
         if teleport:
+            if travel := row.get("arrival"):
+                from .routes import arrive
+                destination = arrive(ctx, subject, destination, cells, travel)
+                if destination is None:
+                    ctx.hop_completed.add(hop)
+                    continue
             forced = row.get("forced") if isinstance(row.get("forced"), bool) else None
             teleport_subject(ctx, subject, destination,
                              unwilling=unwilling, forced=forced)

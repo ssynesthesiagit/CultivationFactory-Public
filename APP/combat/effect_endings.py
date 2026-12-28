@@ -239,7 +239,8 @@ def apply_suppression(ctx, eff):
     for holder in effect_subjects(ctx, eff, harmful=False):
         for iid, item in list(holder.conditions.items()):
             if item.source_definition_id == ctx.source and item.condition_id.rsplit('.', 1)[-1] in eff['conditions']:
-                suppress(holder, 'condition', iid, item, engine=ctx.engine, boundary='start')
+                if may_change(ctx, holder, item):
+                    suppress(holder, 'condition', iid, item, engine=ctx.engine, boundary='start')
 
 
 # --- Effect durations ---
@@ -1045,6 +1046,8 @@ def found(engine: Any, holder: Any, eff: dict[str, Any]) -> list[tuple[str, str,
     every = not categories and not conditions and not fields and not of_kinds and not words  # "all effects" of whoever ``select`` allows
     out = []
     for key, condition in holder.conditions.items():
+        if condition.condition_id == CONDITION_PREFIX + "effect_guard":
+            continue  # challenge it through the guarded effect
         ongoing_match = (ongoing_harm and is_active_typed_condition(condition)
                          and _has_ongoing_harm((condition.data or {}).get("ongoing_effects")))
         if (every and not (condition.data or {}).get("zone_id") or condition.condition_id in conditions or marks and condition.condition_id.startswith(marks)
@@ -1422,6 +1425,9 @@ def _effect_description(item: Any, kind: str, source: Any = None) -> str:
 
 
 def _choice_outcome(ctx: Any, holder: Any, eff: dict[str, Any]) -> str:
+    if eff.get("on_success") in ("protect", "aggravate"):
+        return "guarded" if eff["on_success"] == "protect" else "harder to treat"
+
     def suppression_duration(rounds_value: Any) -> str:
         rounds, by, _ = _when(eff, ctx, holder, rounds_value)
         if not rounds:
@@ -1445,8 +1451,37 @@ def _choice_outcome(ctx: Any, holder: Any, eff: dict[str, Any]) -> str:
     return outcome
 
 
+def may_change(ctx, holder, item):
+    """Contest a live guard before any attempt, not at natural expiry or when the guarded benefit fires."""
+    key = getattr(item, "instance_id", None)
+    if key is None:
+        return True
+    for lock in list(holder.conditions.values()):
+        if lock.condition_id != CONDITION_PREFIX + "effect_guard" or lock.data["ends_with_instance"] != key:
+            continue
+        margin = _margin(ctx, {"name": lock.data["contest"]}, lock.data["dc"], holder)
+        if margin < 0:
+            return False
+        if margin >= 5:
+            _remove(ctx, holder, "condition", lock.instance_id, lock)
+        else:
+            suppress(holder, "condition", lock.instance_id, lock, engine=ctx.engine, boundary="start",
+                     by=ctx.engine.state.actors[lock.source_actor_id])
+    return True
+
+
+def treatment(ctx, holder, item, check):
+    """Only the next treatment of this particular injury faces the raised DC."""
+    penalty = item.data.get("treatment_dc", 0)
+    if penalty:
+        ctx.engine._update_condition_data(holder, item, {k: v for k, v in item.data.items() if k != "treatment_dc"}, ctx.source)
+    return _margin(ctx, check, _dc(ctx, item, check) + penalty, holder)
+
+
 def _check(ctx: Any, holder: Any, item: Any, check: dict[str, Any]) -> int:
     """How far the check beats the effect's DC: below 0 it fails, 0 when it needs no roll."""
+    if getattr(item, "data", None) and item.data.get("treatment_dc") and check.get("name") in ("Restoration Check", "Soul Check", "Life Check"):
+        return treatment(ctx, holder, item, check)
     if check.get("ordinary_below_cl") and source_cl(ctx, item) < int(ctx.numbers.get("cl") or 0) and not (
             check["ordinary_below_cl"] == "not_secret" and is_secret_inheritance(catalog_action(ctx.engine, item.source_definition_id))):
         return 0  # an ordinary effect of a lower source needs no roll
@@ -1489,7 +1524,7 @@ def end_pattern(ctx: Any, holder: Any, eff: dict[str, Any], item: Any, ended: bo
 
 def _unweave(ctx: Any, holder: Any, eff: dict[str, Any], check: dict[str, Any], eligible: list[tuple[str, str, Any]]) -> None:
     for item in {(row[2].source_definition_id, row[2].source_actor_id): row[2] for row in eligible}.values():
-        if _check(ctx, holder, item, check) >= 0:
+        if may_change(ctx, holder, item) and _check(ctx, holder, item, check) >= 0:
             maker = ctx.engine.state.actors.get(str(item.source_actor_id))
             end_pattern(ctx, holder, eff, item)
             unwoven(ctx, holder, maker, _dc(ctx, item, {"pattern": True}) - 10)
@@ -1579,6 +1614,10 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
         if holder is None or not holder.active:
             continue
         eligible = [row for row in found(ctx.engine, holder, eff) if not eff.get("tried") or row[1] == ctx.typed["tried"]]
+        if eff.get("known_only"):
+            from .source_expressions import mechanic_of
+            known = {mechanic_of(action) for action in ctx.engine.action_catalog.values() if action.owner_id == ctx.actor.entity_id}
+            eligible = [r for r in eligible if (action := ctx.engine.action_catalog.get(r[2].source_definition_id)) and mechanic_of(action) in known]
         if eff.get("copy_to"):
             eligible = [row for row in eligible if parse_round(row[2].expires_on)]
         if eff.get("steps"):
@@ -1660,6 +1699,8 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
         ended, bearers = 0, {}
         base = eff
         for kind, key, item in eligible:
+            if not may_change(ctx, holder, item):
+                continue
             eff = base
             beaten: list[Any] = []
             label = name(item, kind)
@@ -1718,6 +1759,12 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
                         suppress(holder, kind, key, item, engine=ctx.engine, rounds=outcome, by=None, at="end", repeat=repeat)
                         note(ctx.engine, ctx.source, ctx.actor, f"{ctx.actor.display_name} suppresses {holder.display_name}'s {label}.", (holder,))
                     continue
+            if success and eff.get("check") and eff.get("on_success", "end") in ("end", "suppress"):
+                guard = next((c for c in holder.conditions.values() if (c.data.get("rule") or {}).get("soften_ending")
+                              and c is not item and c.source_definition_id == item.source_definition_id), None)
+                if guard:
+                    ctx.engine._remove_condition_instance(holder, guard.instance_id, ctx.source)
+                    eff = {**eff, "on_success": "suppress", "success_rounds": 1, "until": "holder_start"}
             if success and kind == "condition" and eff.get("on_success") == "take" and typed_executor.condition_immune(
                     ctx.engine, ctx.actor, item.condition_id.removeprefix(CONDITION_PREFIX)):
                 eff = {**eff, "on_success": "suppress", "success_rounds": 1, "until": "actor"}  # nothing to bear: held down for now
@@ -1738,7 +1785,16 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
                 if eff.get("to_ally_ft") and item.source_definition_id not in bearers:
                     bearers[item.source_definition_id] = _new_bearer(ctx, eff["to_ally_ft"], label)
                 _bear(ctx.engine, bearers.get(item.source_definition_id, ctx.actor), kind, item, item.expires_on if eff.get("whole") else None)
-            if success and eff.get("on_success") == "reinforce":
+            if success and eff.get("on_success") == "protect":
+                ctx.engine._apply_condition(holder, CONDITION_PREFIX + "effect_guard", ctx.source, ctx.actor.entity_id,
+                    expires_on=typed_executor.effect_expiry(ctx, eff, holder, condition=True),
+                    data={"ends_with_instance": key, "contest": eff["contest"], "dc": ctx.numbers["save_dc"], "label": f"Guarded: {label}"})
+            elif success and eff.get("on_success") == "aggravate":
+                ctx.engine._update_condition_data(holder, item, {**item.data, "treatment_dc": eff["amount"]}, ctx.source)
+                if ctx.save_result and ctx.save_dc - ctx.save_result.total >= 5:
+                    typed_executor.run_effects(replace(ctx, target=holder, targets=[holder]),
+                                               [{**eff["clock"], "failures": 1, "ends_with_instance": key}])
+            elif success and eff.get("on_success") == "reinforce":
                 data = item.data.copy()
                 escape = data["action_escape"]
                 data["action_escape"] = {**escape, "dc": escape["dc"] + eff["amount"], "reinforced": True}

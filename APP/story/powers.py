@@ -161,8 +161,8 @@ def _of(world, land: dict, one: dict) -> str:
 
 def _fits(world, region: str, effect: str, by: str, town: str) -> bool:
     """Whether that house could do this to that town, as things stand."""
-    if by == town:  # between two powers within the city
-        return True
+    if by == town:  # between two powers within the city: whoever is to take over has to be alive
+        return not (one := roads._same(world, "person", region, effect.partition(" ")[2])) or not one["state"]
     (what, _, job), house = effect.partition(" "), towns(region)[by]
     if what == "war" and len(open_(world, region, "strife")) >= WARS or what == "serves" and town in _turned(world, region)["lords"] or what == "head" and towns(region)[town]["page"]:
         return False
@@ -195,12 +195,12 @@ def inside(world, land: dict, town: str, at: int) -> int:
     key = land["key"]
     city = cities.get(key, town)
     used = {row["name"] for row in world.rows("SELECT name FROM thing WHERE kind='plot' AND region=? AND place=?", key, _place(world, key, town))}
-    if left := [one for one in city["schemes"] if one["title"] not in used]:
+    if left := [one for one in city["schemes"] if one["title"] not in used and _fits(world, key, one["effect"], town, town)]:
         one = mortal.chance.choice(left)
         first, other = one["one"], one["other"]
     else:
         local = plots(key, land["tribe"])
-        one = world.fresh.take(key, "plot", lambda one: one["effect"] in ("head", "none") and one in local)
+        one = world.fresh.take(key, "plot", lambda one: one["effect"] == "none" and one in local)
         first = mortal.chance.choice(list(city["powers"]))
         other = city["powers"][first]["against"][0]
     return _start(world, land, at, one, {"one": first, "other": other, "town": town, "home": town, "under": towns(key)[town]["under"]})
@@ -246,13 +246,13 @@ def _ends(world, land: dict, plot: dict, at: int, worked: bool | None = None, ab
 
 def _changes(world, land: dict, data: dict, at: int) -> str:
     """What is different from now on between the two houses. Returns what everybody hears of it."""
-    key, by, town, (what, _, job) = land["key"], data["home"], data["town"], data["effect"].partition(" ")
+    key, by, town, (what, _, whom) = land["key"], data["home"], data["town"], data["effect"].partition(" ")  # the office, or who takes over
     if what == "trade":
         cities.changes(world, key, data)
     elif what in ("friends", "foes"):
         _turn(world, key, "ties", _pair(by, town), what[:-1])
     elif what == "office":
-        _turn(world, key, "offices", town, [job, data["one"]])
+        _turn(world, key, "offices", town, [whom, data["one"]])
     elif what == "war":
         _declares(world, land, by, town, at)
     elif what == "serves":
@@ -260,11 +260,16 @@ def _changes(world, land: dict, data: dict, at: int) -> str:
     elif what == "head" and by == town:
         other = data["other"].removeprefix("The ")
         old = cities.today(world, key, town)[data["other"]]["head"]
-        head = _successor(world, land)
+        head = whom or _successor(world, land)  # a scheme that began before its page had the name
         cities.changes(world, key, data, head)
         if gone := roads._same(world, "person", key, old):
             world.note(gone["id"], f"No longer at the head of the {other}. {head} has taken their place.")
-            roads.settle_city(world, key, town)
+            if known := roads._same(world, "person", key, head):
+                now = next(one for one in cities.people(world, key, town) if one["name"] == head)
+                world.note(known["id"], f"At the head of the {other} now.")
+                world.change(known["id"], place=roads._same(world, "place", key, now["at"])["id"], data=known["data"] | {"level": now["level"]})
+            else:
+                roads.settle_city(world, key, town)
         return f" {head} is at the head of the {other} now."
     elif what == "head":
         return _follows(world, land, town, at, f"when {ruler(world, key, town)['head']} was gone from one day to the next", by)
