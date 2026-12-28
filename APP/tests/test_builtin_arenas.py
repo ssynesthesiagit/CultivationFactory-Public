@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from combat import zones
+from combat import lighting, zones
 from combat.canonical import canonical_sha256
 from combat.gate5_service import CombatService, DEFAULT_FACTORY_ARENA, FACTORY_ACTOR_PREFIX
 from combat.tabletop import TabletopError, TabletopMapStore, map_warnings, normalize_map, rasterize, to_battlefield
@@ -17,7 +17,7 @@ SHIPPED = sorted(path.stem for path in (ROOT / "combat/maps").glob("*.json"))
 CLASSIC = ["battlefield:factory_pillar_arena", "battlefield:factory_mist_courtyard"]
 
 
-def _fight(tmp_path, arena_id, size=2, rounds=3):
+def _fight(tmp_path, arena_id, size=2, rounds=3, **chosen):
     left = [f"west-{i}" for i in range(size)]
     right = [f"east-{i}" for i in range(size)]
     for pid in left + right:
@@ -25,7 +25,7 @@ def _fight(tmp_path, arena_id, size=2, rounds=3):
     service = (HistoricalArenaWriter if arena_id in CLASSIC else CombatService)(ROOT, tmp_path)
     view = service.create_factory_match(
         project_ids=left, opponent_actor_ids=[FACTORY_ACTOR_PREFIX + pid for pid in right],
-        arena_id=arena_id, maximum_rounds=rounds, match_seed=f"ARENA1-{arena_id}-{size}",
+        arena_id=arena_id, maximum_rounds=rounds, match_seed=f"ARENA1-{arena_id}-{size}", **chosen,
     )
     return service, view["match_id"]
 
@@ -71,6 +71,13 @@ def test_painted_fire_burns_by_the_printed_rule(tmp_path):
     assert trigger["effects"] == [{"type": "save", "ability": rule["ability"],
                                    "on_fail": rule["on_fail"], "on_success": rule["on_success"]}]
     assert replays(service._load_session(mid))
+
+
+def test_a_fight_can_be_set_at_another_hour(tmp_path):
+    service, mid = _fight(tmp_path, "battlefield:map.builtin-mountain-pass", light="moonlight")  # a misty dawn, as the map is
+    engine = service._load_session(mid).engine
+    assert lighting.ambient(engine) == {"time_of_day": "night", "level": lighting.DIM, "indoor_level": lighting.DARK}
+    assert engine.battlefield_document["tabletop"]["ambient"]["weather"] == "mist"
 
 
 def test_builtins_are_read_only_and_owner_maps_still_work(tmp_path):

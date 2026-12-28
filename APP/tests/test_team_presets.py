@@ -6,7 +6,7 @@ import pytest
 
 from combat.tabletop import TabletopError, TeamPresetStore, SingleTeamPresetStore
 
-SETUP = {"name": "  Tabik  vs Corpse Sect ", "arena_id": "battlefield:map.bamboo-road", "fight_name": "Bamboo ambush",
+SETUP = {"name": "  Tabik  vs Corpse Sect ", "arena_id": "battlefield:map.bamboo-road", "fight_name": "Bamboo ambush", "light": "dusk",
          "teams": [[{"pid": "fec9fac0-efb5-4dbb-9819-fe5a1d185cbf", "mode": "MANUAL", "prefight": ["action:typed.x.a", "action:typed.x.b"]}],
                    [{"pid": "14d8bdcd-ddf8-49ec-9937-b015be8eef4b", "mode": "LOCAL_AUTO", "prefight": None},
                     {"pid": "29218ee0-ee23-44b2-8390-3653ec8aa7da", "mode": "SUGGESTED", "prefight": []}],
@@ -22,6 +22,7 @@ def test_a_setup_saves_lists_and_deletes(tmp_path):
     assert saved["teams"][1][0]["prefight"] is None  # "the AI's picks" is kept apart from "none"
     assert saved["teams"][1][1]["mode"] == "SUGGESTED"  # "You, with suggestions" comes back as chosen
     assert saved["teams"][2][0]["pid"] == "5c4f3097-4923-4cde-b515-6d4925c67b6c"
+    assert saved["light"] == "dusk"
     assert store.list() == [saved]
     assert json.loads((tmp_path / "team_presets" / "presets.json").read_text(encoding="utf-8"))["Tabik vs Corpse Sect"] == saved
     store.delete("Tabik vs Corpse Sect")

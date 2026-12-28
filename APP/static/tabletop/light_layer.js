@@ -28,3 +28,17 @@ export function decodeLightCells(encoded, count) {
   if (bytes.length !== Math.ceil(count / 4)) throw new Error("Invalid light field size.");
   return Uint8Array.from({length: count}, (_, i) => (bytes[Math.floor(i / 4)] >> (2 * (i % 4))) & 3);
 }
+
+// The dark squares a viewer cannot see into, one rectangle for each row's stretch of them: what its sight line
+// reaches is not yet what it sees.
+export function darkStretches(payload, perceived, width, height) {
+  const out = [];
+  if (!payload?.cells) return out;
+  const levels = decodeLightCells(payload.cells, width * height);
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    const from = x;
+    while (x < width && !levels[y * width + x] && !perceived[y * width + x]) x++;
+    if (x > from) out.push(Object.assign([[from, y], [x, y], [x, y + 1], [from, y + 1]], {roof: false}));
+  }
+  return out;
+}

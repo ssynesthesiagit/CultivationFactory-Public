@@ -74,6 +74,9 @@ TIME_OF_DAY = {"day": BRIGHT, "dawn": DIM, "dusk": DIM, "night": DARK, "undergro
 #: Under a roof when the map and the fight declare no indoor level (spec §3.2): the day's light
 #: still reaches a roofed hall as Dim; at dawn, dusk, night and underground a roof leaves it Dark.
 INDOOR_TIME_OF_DAY = {"day": DIM, "dawn": DARK, "dusk": DARK, "night": DARK, "underground": DARK}
+#: What a fight can be given as it is set up, in place of its map's own hour. The moon leaves a night Dim.
+CHOICES = {**{time: {"time_of_day": time} for time in ("day", "dawn", "dusk", "night")},
+           "moonlight": {"time_of_day": "night", "level": DIM}}
 #: Where a carried or worn light lives (spec §3.4): a condition already saves, expires, and shows on the sheet.
 LIGHT = "condition:typed.light"
 SCHEMA = "TianxiaTabletopLight.v1"
@@ -177,6 +180,13 @@ def _cells(values: Any) -> list[tuple[int, int]]:
         except (TypeError, ValueError, IndexError, KeyError):
             continue
     return out
+
+
+def under(arena: dict[str, Any], light: str) -> dict[str, Any]:
+    """The same battlefield at another hour (CHOICES); its weather and its lamps stay."""
+    tabletop = arena.get("tabletop") or {}
+    weather = {key: value for key, value in (tabletop.get("ambient") or {}).items() if key == "weather"}
+    return {**arena, "tabletop": {**tabletop, "ambient": {**weather, **CHOICES[light]}}}
 
 
 @pure

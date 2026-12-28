@@ -15,6 +15,7 @@ import {blockerSegments, fogPointVisible, fogTokenCells, paintFogMask, visibilit
 import {cellSegments, viewerSegments, rayVisible} from '../static/tabletop/sight-lines.js';
 import {wallSightCells} from '../static/tabletop/zones.js';
 import {altitudeVisibilityPolygons, viewerEye} from '../static/tabletop/fog-altitude.js';
+import {darkStretches} from '../static/tabletop/light_layer.js';
 import {lineOfSight, opacityGrid, perceivedCells, rasterizeWalls, tokenHiddenByFog, placedWallCells, wallCells}
   from '../static/tabletop/vision.js';
 import {fogOn, fogViewers} from '../static/tabletop/fog_view.js';
@@ -69,7 +70,7 @@ test(`LOSLINES3F5: production fog and board retain obscures-only walls with ${[]
   const bindings = {app, board, presentation:()=>p,
     fogAudience:()=>viewers,
     treeCells:()=>[], placedWallCells, wallCells, wallSightCells, viewerEye,
-    blockerSegments, visibilityPolygons, altitudeVisibilityPolygons, squareFogDebug:()=>false};
+    blockerSegments, visibilityPolygons, altitudeVisibilityPolygons, perceivedCells, darkStretches, squareFogDebug:()=>false};
   const geometry = new Function(...Object.keys(bindings),
     source.slice(start,end)+'\nreturn fogGeometry;')(...Object.values(bindings));
   const fog = geometry([]), mask = renderBoard(10,10,[],fog);
@@ -364,7 +365,7 @@ test('tabletop geometry excludes rasterized walls, keeps ?fogSquares=1, and pres
   const location = {search: ''};
   const bindings = {app, board: {map}, location, URLSearchParams, placedWallCells, wallCells, blockerSegments, visibilityPolygons,
     altitudeVisibilityPolygons, viewerEye,
-    perceivedCells, fogViewers, fogOn, treeCells: () => [], wallSightCells: () => [], presentation: () => ({}),
+    perceivedCells, darkStretches, fogViewers, fogOn, treeCells: () => [], wallSightCells: () => [], presentation: () => ({}),
     teamIndex: () => 0, enc: encodeURIComponent, currentViewer: h.currentViewer, isGMView: h.isGMView, isOwnedActor: h.isOwnedActor,
     viewerStore: h.viewerStore, actors: () => app.state.presentation.actors};
   const built = new Function(...Object.keys(bindings),
