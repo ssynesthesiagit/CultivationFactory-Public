@@ -178,7 +178,7 @@ def work_out(packets: list[tuple[int, str]], obj: Any, *, ignore_threshold: bool
     """What one instance of damage (its packets, ``(amount, TYPE)``) does to the object, in the order above. Returns
     {"total": hit points lost, "notes": plain-word reasons, "packets": [(amount taken, TYPE)]}.
 
-    ``extra_resist_types`` is the general seam for a Resistance that is not the object's own material
+    ``resist`` may include "ALL". ``extra_resist_types`` is the general seam for a Resistance that is not the object's own material
     (combat/objects.deal collects it from the ``object_damage_defenses`` plug-in hook, e.g. Stand Against the
     Calamity's "structures inside gain Resistance to all damage"). Those types share this function's ordinary
     resistance: the same halving, the same rounding down, the same plain-word note, and the same suppression by
@@ -208,7 +208,7 @@ def work_out(packets: list[tuple[int, str]], obj: Any, *, ignore_threshold: bool
             if amount:
                 notes.append(f"immune to {kind.lower()} damage")
             continue
-        if kind in resist and not ignore_resistance and kind not in ignore_resistance_types:
+        if (kind in resist or "ALL" in resist) and not ignore_resistance and kind not in ignore_resistance_types:
             amount //= 2
             notes.append(f"resists {kind.lower()} damage")
         if kind in vulnerable:

@@ -3362,7 +3362,8 @@
         }
        ]
       }
-     ]
+     ],
+     "plain": true
     }
    ],
    "modifier": null,
@@ -3386,7 +3387,34 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "3f263767736b2dd6f166a01f537e6660edd7f6d598bcbe60605199a41fbdfb4f",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.air.empty_lung_edict_ten_thousand_arrow_reversal",
+      "tianxia.talent.air.cyclone_prison_storm",
+      "tianxia.talent.air.downburst_seal_storm",
+      "tianxia.talent.air.heaven_splitting_gale_cutting_storm",
+      "tianxia.talent.air.breathless_chamber_breath",
+      "tianxia.talent.air.wind_wall_guard_current",
+      "tianxia.talent.air.updraft_gate_current_sky_step",
+      "tianxia.talent.air.sky_road_wind_gate_geometry_current_sky_step#sky_road"
+     ],
+     "grown": {
+      "label": "30 feet farther",
+      "farther": 30
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.air.updraft_gate_current_sky_step"
+     ],
+     "grown": {
+      "label": "5 feet wider",
+      "wider": 5
+     }
+    }
+   ]
   },
   "synergy.qi.ash": {
    "effects": [
@@ -5951,12 +5979,10 @@
      ],
      "change": {
       "match": {
-       "type": "forced_movement",
-       "distance_ft": 10
+       "precondition": "as part of your movement or attack"
       },
       "set": {
-       "distance_ft": 25,
-       "flat": 25
+       "add_range_ft": 15
       }
      }
     },
@@ -6511,18 +6537,43 @@
      "limit": "once_per_turn",
      "effects": [
       {
-       "type": "state",
-       "name": "harmonic_law",
-       "label": "Your next Sound talent costs 1 less",
-       "applies_to": "self",
-       "duration": "one_minute",
-       "rule": {
-        "cost_cut": {
-         "amount": 1,
-         "minimum": 1,
-         "aspect": "tianxia.aspect.sound"
+       "type": "choose_effects",
+       "name": "Harmonic Meridian Law",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Your next Sound talent costs 1 less",
+         "effects": [
+          {
+           "type": "state",
+           "name": "harmonic_law",
+           "label": "Your next Sound talent costs 1 less",
+           "applies_to": "self",
+           "duration": "one_minute",
+           "rule": {
+            "cost_cut": {
+             "amount": 1,
+             "minimum": 1,
+             "aspect": "tianxia.aspect.sound"
+            }
+           }
+          }
+         ]
+        },
+        {
+         "label": "Your next Sound talent may reach 30 feet farther",
+         "effects": [
+          {
+           "type": "state",
+           "name": "harmonic_reach",
+           "label": "Your next Sound talent may reach 30 feet farther",
+           "applies_to": "self",
+           "duration": "one_minute"
+          }
+         ]
         }
-       }
+       ]
       }
      ]
     }
@@ -6548,7 +6599,43 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "3692efb3e041b2165cee94cf662c50f029b664dcdabde63a83b8f5b67d9e1f27",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_SOUND_DAMPEN_SOUND",
+      "TAL_SOUND_RESONANT_NOTE",
+      "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#resonant_shatter",
+      "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#true_silence",
+      "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#steal_voice",
+      "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#bell_of_clarity",
+      "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#harmonic_healing_tone",
+      "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#forbidden_silence_field",
+      "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#name_striking_tone",
+      "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#bell_that_breaks_the_formation",
+      "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#sonic_cage",
+      "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#world_ringing_note",
+      "tianxia.talent.sound.sovereign_sound_cataclysms#silence_that_swallows_thunder",
+      "tianxia.talent.sound.sovereign_sound_cataclysms#mountain_cracking_bell",
+      "tianxia.talent.sound.sovereign_sound_cataclysms#world_splitting_scream",
+      "tianxia.talent.sound.shatter_vessel_action_60_ft_1_cp",
+      "tianxia.talent.sound.thundering_voice_action_15_ft_cone_1_cp",
+      "tianxia.talent.sound.the_first_sound_before_heaven"
+     ],
+     "grown": {
+      "label": "30 feet farther",
+      "farther": 30,
+      "needs": "harmonic_reach",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.harmonic_reach"
+       }
+      ]
+     }
+    }
+   ]
   },
   "synergy.qi.source": {
    "effects": [],
@@ -6653,7 +6740,21 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "fd0cfe0f16facd31fffbacdbfaa7bd3d21ad58fb5c3e6b1748fa68f4d944319b",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.spear.spear_light_seed_spear_qi_action_60_ft_line_5_ft_wide_2_resource",
+      "tianxia.talent.spear.charges_nets_spear_light#penetrating_rainbow",
+      "tianxia.talent.spear.core_piercing_supremacy#heaven_piercing_spear_light"
+     ],
+     "grown": {
+      "label": "30 feet farther, full price",
+      "farther": 30,
+      "one_a_turn": "synergy.qi.spear"
+     }
+    }
+   ]
   },
   "synergy.qi.stars": {
    "effects": [],
@@ -6711,7 +6812,23 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b73662017646fc02f7f24eaa8e251ed9c71e77cc57653e0aa7156e3025ba46cb",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "CORE_WITH_RIDERS",
+   "upgrades": [
+    {
+     "of": [
+      "SWORD_BASE_SWORD_BEYOND_HAND",
+      "tianxia.talent.sword.severing_flying_formations_sword_step#sword_rain_descent",
+      "tianxia.talent.sword.core_sword_souls_crescents#sword_prison",
+      "tianxia.talent.sword.core_sword_souls_crescents#heaven_cutting_crescent",
+      "tianxia.talent.sword.sovereign_sword_arts#myriad_sword_procession"
+     ],
+     "grown": {
+      "label": "30 feet farther",
+      "farther": 30,
+      "one_a_turn": "synergy.qi.sword"
+     }
+    }
+   ]
   },
   "synergy.qi.thread": {
    "effects": [],
@@ -6785,6 +6902,42 @@
        ]
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "would_crack",
+     "by": "self",
+     "effects": [
+      {
+       "type": "paid_option",
+       "name": "Spend 1 CP: Controlled Release: no Crack",
+       "ways": [
+        [
+         {
+          "resource_id": "resource:core.qi",
+          "amount": 1
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.stamina",
+          "amount": 1
+         }
+        ],
+        [
+         {
+          "resource_id": "resource:core.resonance",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "prevent_crack"
+        }
+       ]
+      }
+     ]
     }
    ],
    "modifier": null,
@@ -6808,7 +6961,26 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "edf0341e420f32068e427e89f83de58323edc258094d80b1d1b09d5c757df98c",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "TAL_UNMAKING_BLACK_TRACE",
+      "tianxia.talent.unmaking.core_unraveling_execution#hollowing_field",
+      "tianxia.talent.unmaking.core_unraveling_execution#lattice_unraveling",
+      "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#ruin_wave",
+      "tianxia.talent.unmaking.third_fourth_ruin_forms#third_ruin_form_severing_wave",
+      "tianxia.talent.unmaking.fifth_sixth_ruin_forms#sixth_ruin_form_star_sundering_cut",
+      "tianxia.talent.unmaking.sovereign_ruin_arts#unbody_the_false_vessel",
+      "tianxia.talent.unmaking.the_moment_nothing_answers"
+     ],
+     "grown": {
+      "label": "30 feet farther (1 CP more)",
+      "farther": 30,
+      "cp": 1
+     }
+    }
+   ]
   },
   "synergy.qi.verdant_growth": {
    "effects": [
@@ -7149,7 +7321,25 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "985eae0bbd1a8789431b23b1e9ce18a739579033b3f235fb6c2345fef26d4542",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.wrestling.core_clinch_supremacy#cultivation_suppressing_grip"
+     ],
+     "change": {
+      "match": {
+       "type": "end_effect"
+      },
+      "set": {
+       "check": {
+        "name": "Cultivation Check",
+        "bonus": "pb"
+       }
+      }
+     }
+    }
+   ]
   },
   "synergy.qi.yin": {
    "effects": [],
@@ -7451,7 +7641,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "f18cfd0469796e0581814854cb8f8007f346d505846a41576c7f49cf8b2e2961",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "synergy.spirit.beauty": {
    "effects": [

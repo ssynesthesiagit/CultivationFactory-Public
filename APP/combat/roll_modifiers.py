@@ -557,7 +557,7 @@ def roll_modifiers(engine: Any, creature: Any, roll: str, source: str | None = N
     untouched. ``against`` are the save categories already named for the roll and
     ``damage_type`` its damage type, for records that scope on them. A record holding
     "rolls" (several kinds) answers the next roll of any listed kind. A "held" record
-    stays while its condition is held and ends with it; "until_expiry" is never spent by
+    stays while its condition is held and ends with it; ``holder`` tests a state at roll time; "until_expiry" is never spent by
     a roll; "next" is removed here, exactly once.
     """
     from .creature_types import matches
@@ -587,6 +587,10 @@ def roll_modifiers(engine: Any, creature: Any, roll: str, source: str | None = N
             continue  # only an attack with a weapon its user is not proficient with
         if data.get("kinds") and not matches(engine.state.actors[target], data["kinds"]):
             continue
+        if data.get("holder"):
+            from .event_filters import _in_state
+            if not _in_state(engine, creature, creature, data["holder"]):
+                continue
         if data.get("facing"):  # only against a creature in this state ("hemmed"), as whoever granted this sees it
             from .event_filters import _in_state
             if not _in_state(engine, engine.state.actors[held.source_actor_id], engine.state.actors[target], data["facing"]):

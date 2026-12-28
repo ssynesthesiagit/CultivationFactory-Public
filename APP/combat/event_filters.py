@@ -6,6 +6,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   by, on          who did it, and to whom, seen from the owner: self, ally, team (self or ally), servant (a creature the owner
                   summoned), retinue (self or servant), master (whoever summoned the owner), enemy, other, any, or a
                   group of its own creatures (summons.of_group: "beast_ally", "mount", "spirit", "pack")
+  "concentration_failed": a damage check ended the owner’s concentration; "of" names the ended technique.
   "aimed" is an attack about to be rolled: what it gives the attacker counts for that roll ("attacked": it is declared).
 
   "mark_removed" (an escape action; conditions names the mark), "wall_opened" and "bound_object_broken" name the owner
@@ -40,6 +41,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   technique       true: only an ability its user activates, not a plain weapon attack
   slows           whether the technique itself reduces Speed by a number of feet
   modified_by     the technique was used with one of these modifiers (a Modulation)
+  plain           true: not the farther or wider button of a technique (factory_compiler._grown)
   tagged          only techniques whose record bears a tag with one of these words in it ("Domain", "Realm Evolution")
   voice           true: only an ability that needs its user's voice
   again           true: only a mark the creature already bore, placed anew
@@ -103,7 +105,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                    elsewhere (its attack or technique in flight starts from another place than its own space), "origin flying" (from a creature in that state), "at most 50 hp" (it has that many Hit Points or fewer),
                    "full of fate_tension" (that pool of its is at its maximum), acted (its Action is spent),
                    unmoved (this turn), still (since its last turn ended), unacted (no turn yet in the first round), surprised (until its first turn ends), began_surprised, dashed (this turn), flying, sheltered (behind cover from an enemy, or Prone when its turn began), shielded, shieldless,
-                   empty_handed (no weapon and no Shield), cracked_weapon (holds one with a Crack), free_hand (at least one), paired (holds a pair of weapons), focused (holds Martial Focus), down (at 0 HP), bloodied, below_half, wounded (below its maximum HP), spent_half (below half of its Cultivation Points), cannot_heal, concentrating, pressed_us (it harmed,
+                   empty_handed (no weapon and no Shield), cracked_weapon (holds one with a Crack), struck_with_cracked (last attack used one), free_hand (at least one), paired (holds a pair of weapons), focused (holds Martial Focus), down (at 0 HP), bloodied, below_half, wounded (below its maximum HP), spent_half (below half of its Cultivation Points), cannot_heal, concentrating, pressed_us (it harmed,
                   moved or hampered the owner since the start of the owner's previous turn), hurt_team (it damaged the
                   owner or an ally since the owner's last turn ended), hurt_us (the owner), "hit this round" / "hit in two rounds" / "hit this fight" (an attack of the owner hit it since then), hit_before (an earlier attack of the
                   owner damaged it, since the start of the owner's previous turn), bled (anybody did, in that time), beside_ally (an ally of the owner is within 30 feet),
@@ -129,7 +131,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   "kind undead" (that kind of creature), "absent <group>" (one of its summons is spatially absent), "my <group>" (one of the owner's creatures: beast_ally, mount, spirit, pack),
                   "beset 2 <group>" (that many of them threaten it), "with 30 <group>" (one of them is within
                   that many feet of it), unmounted, under_mount (smaller than the owner's mount),
-                  unsighted (it cannot see the owner), "feet 5" (it has that much of its movement left this turn),
+                  unsighted (it cannot see the owner), unseen and unheard (the owner cannot see or hear it, respectively), "feet 5" (it has that much of its movement left this turn),
                   unacted (its first turn has not come), "moved 10" (at least that many feet since its latest turn began), hurried (more than half its Speed),
                   "charged 20" (its latest walk this turn had a straight stretch that long), "moved 10 in <state>" (... since it entered that state of its own), "side north" (it stands on that side of the owner),
                   "descended 10" (that many feet down since then, falling or not),
@@ -767,7 +769,7 @@ def in_flight(engine: Any) -> Any:
 
 
 def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool:
-    """A named area in e.g. "severity 2 rain weather" restricts the check to that weather.
+    """``inside friendly <ground>`` includes allied areas. A named area in e.g. "severity 2 rain weather" restricts the check to that weather.
     "marked places 2 60 beacon": at least two distinct marked positions within 60 feet."""
     from .effect_eligibility import STATES, holds
 
@@ -810,10 +812,13 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .senses import sees_true_body
 
         return not sees_true_body(engine, who, owner)
-    if state == "unsighted":
+    if state == "unheard":
+        from .speech import can_hear_from
+        return not can_hear_from(engine, who, owner)
+    if state in ("unsighted", "unseen"):
         from .target_knowledge import can_see
 
-        return not can_see(engine, who, owner)
+        return not (can_see(engine, who, owner) if state == "unsighted" else can_see(engine, owner, who))
     if state.startswith("feet "):
         return who.movement_remaining_ft >= int(state[5:])
     if state == "stalking":
@@ -1052,11 +1057,12 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return bool(free_hands(engine, who))
     if state == "empty_handed":
         return _in_state(engine, owner, who, "shieldless") and not weapons_in_hand(engine, who)
-    if state == "cracked_weapon":
+    if state in ("cracked_weapon", "struck_with_cracked"):
         from .carry import weapon_grips
-        from .item_uses import CRACK
+        from .item_uses import CRACK, last_weapon
 
-        held = {CRACK + weapon.replace("action:typed.", "") for weapon in weapon_grips(engine, who)}
+        weapons = [last_weapon(engine, who)] if state == "struck_with_cracked" else weapon_grips(engine, who)
+        held = {CRACK + weapon.replace("action:typed.", "") for weapon in weapons}
         return any(row.condition_id in held for row in who.conditions.values())
     if state == "concentrating":
         return who.concentration is not None
@@ -1167,6 +1173,10 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         families = tuple(state[12:].split(","))
         return any(c.source_actor_id == owner.entity_id and c.source_definition_id.partition("#")[0].endswith(families) for c in (*who.conditions.values(), *who.modifiers.values())) or any(
             z.source_definition_id.partition("#")[0].endswith(families) and zones._inside(engine, who, z) for z in zones.owned(engine, owner, "any"))
+    if state.startswith("inside friendly "):
+        from . import zones
+        return any(zones.allied_to(engine, zone, who) and state[16:] in zones.ground_names(zone) and zones._inside(engine, who, zone)
+                   for zone in zones.typed_zones(engine))
     if state.startswith("inside "):
         from . import zones
 
@@ -1712,7 +1722,7 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         return False
     if line.get("support") and event.get("support") != line["support"]:
         return False
-    if any(line.get(limit) for limit in ("weapon", "scoped", "powered", "of", "prepared_by_me", "aspects", "with", "without", "paid", "technique", "modified_by", "tagged", "opened")) or line.get("powered") is False:
+    if any(line.get(limit) for limit in ("weapon", "scoped", "powered", "of", "prepared_by_me", "aspects", "with", "without", "paid", "technique", "modified_by", "tagged", "opened", "plain")) or line.get("powered") is False:
         from .action_availability import is_opened
         from .chosen_system import system_of
         from .factory_compiler import with_aspect_weapon
@@ -1736,6 +1746,7 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
                 or line.get("without") and (weapon_words(event.get("strike") or arm) | attack) & set(line["without"]) \
                 or line.get("of") and not (_names(typed) | _names(arm) | {ability}
                                             | {"path_feature" if is_path_or_subpath_feature(event.get("source_id")) else None}) & set(line["of"]) \
+                or line.get("plain") and typed.get("grown") \
                 or line.get("modified_by") and not {(typed.get("modifier") or {}).get(key) for key in ("id", "name")} & set(line["modified_by"]) \
                 or line.get("powered") is not None and line["powered"] != bool(typed.get("qi_powered") or _costs_cp(engine, event)) \
                 or line.get("tagged") and not any(word in tag for tag in typed.get("tags") or () for word in line["tagged"]) \
@@ -1808,9 +1819,11 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
     if line.get("item") and ".treasure.consumable." not in str(event.get("source_id")):
         return False
     if line.get("voice"):
-        from .speech import record_needs_voice
+        from .speech import record_needs_voice, needs_voice
 
-        if not record_needs_voice(event.get("source_id")):
+        source = event.get("source_id")
+        action = engine.action_catalog.get(source)
+        if not (needs_voice(action) if action else record_needs_voice(source)):
             return False
     if line.get("moves"):
         from .typed_reactions import _typed

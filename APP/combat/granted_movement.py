@@ -943,15 +943,17 @@ def consumed(ctx: Any, name: str, subject: Any) -> None:
         ctx.damage_cache['_rider_bite_consumed'] = subject.entity_id
 
 
-def ends_no_farther(engine: Any, actor: Any, candidate: Any, toward_id: str) -> bool:
+def ends_no_farther(engine: Any, actor: Any, candidate: Any, toward_id: str, *, closer: bool = False) -> bool:
     """Shared "toward it" test for granted steps: whether a destination keeps this creature no farther from ``toward_id``
-    than its own square is, so "toward it" may not be spent walking away. Consumers: this module's ``toward_id`` rows
+    than its own square is (``closer`` requires a strict decrease), so "toward it" may not be spent walking away. Consumers: this module's ``toward_id`` rows
     (Unyielding Advance) and daemonic_riders' Consume Fear approach.  A creature that is already adjacent can be followed (there is no closer square than its own),
     which is the ordinary reading of "move 5 feet toward the creature that entered your reach"."""
     toward = engine.state.actors.get(str(toward_id))
     if toward is None:
         return True  # the creature it stepped toward is gone: ordinary movement
-    return engine.grid.distance_ft(candidate.destination, toward.position) <= engine.grid.distance_ft(actor.position, toward.position)
+    before = engine.grid.distance_ft(actor.position, toward.position)
+    after = engine.grid.distance_ft(candidate.destination, toward.position)
+    return after < before if closer else after <= before
 
 
 def _rider_step(ctx: Any, row: dict[str, Any]) -> None:
@@ -1040,7 +1042,7 @@ def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str 
                    if min(engine.grid.distance_ft(c.destination, cell) for cell in cells) == engine.grid.square_size_ft}
     toward_id = str(row.get('toward_id') or (ctx.target.entity_id if row.get('toward') == 'target' and ctx.target else ''))
     if toward_id and options:
-        options = {key: candidate for key, candidate in options.items() if ends_no_farther(engine, actor, candidate, toward_id)}
+        options = {key: candidate for key, candidate in options.items() if ends_no_farther(engine, actor, candidate, toward_id, closer=row.get("closer"))}
     if row.get('toward_mark'):  # nearer to a creature or place that bears the user's mark
         from .action_geometry import mark_cells
 

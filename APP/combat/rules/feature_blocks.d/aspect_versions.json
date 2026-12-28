@@ -25,14 +25,15 @@
    ],
    "also": [
     {
-     "block": "defense",
+     "block": "d20_rewrite",
      "keeps_compiling": true,
-     "defenses": [
+     "rules": [
       {
-       "kind": "save_advantage",
-       "against": [
-        "concentration"
-       ]
+       "name": "Protected Soul",
+       "op": "advantage",
+       "who": "self",
+       "when": "before",
+       "concentration": "protection"
       }
      ]
     }
@@ -724,7 +725,8 @@
       "tianxia.aspect.music"
      ],
      "amount": 1,
-     "minimum": 1
+     "minimum": 1,
+     "once": "always"
     }
    ]
   },
@@ -779,7 +781,8 @@
       "version.radiance.gentle_dawn_variant"
      ],
      "amount": 1,
-     "minimum": 1
+     "minimum": 1,
+     "once": "always"
     }
    ]
   },
@@ -860,7 +863,8 @@
       "tianxia.talent.sound.sovereign_sound_cataclysms#ten_thousand_echoes_field"
      ],
      "amount": 1,
-     "minimum": 1
+     "minimum": 1,
+     "once": "always"
     }
    ]
   },
@@ -903,7 +907,10 @@
      "kind": "opportunity_reach",
      "ft": 5,
      "group": "spear",
-     "self": "mounted"
+     "self": "mounted",
+     "answers": [
+      "tianxia.talent.spear.intercepting_thrust_reaction_when_a_foe_enters_your_spear_line_or_moves_10_ft_toward_you_adjacent_ally_1_resource_or_focus"
+     ]
     }
    ]
   },
@@ -917,7 +924,8 @@
       "tianxia.talent.sword.severing_flying_formations_sword_step#thousand_sword_formation"
      ],
      "amount": 1,
-     "minimum": 1
+     "minimum": 1,
+     "once": "always"
     }
    ]
   },
@@ -952,7 +960,8 @@
       "tianxia.talent.water.living_current_water_pressure#restorative_waters"
      ],
      "amount": 1,
-     "minimum": 1
+     "minimum": 1,
+     "once": "always"
     }
    ]
   },

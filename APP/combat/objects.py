@@ -562,7 +562,15 @@ def deal(engine: Any, actor: Any, obj: Any, packets: list[tuple[int, str]], sour
                 packets = [(0, kind) for _amount, kind in packets]
             if obj.component["resist_below_cl"]:
                 modifiers["extra_resist_types"] = tuple(kind for _amount, kind in packets)
-        result = obj.damaged(engine, object_rules.work_out(packets, obj, ignore_resistance_types=(*soft, *(modifiers.pop("ignore_resistance_types", ()) or ())), **modifiers), source)
+        profile = obj.zone.trigger_profile
+        adapts = (profile.get("centre_object") or {}).get("adapts")
+        if adapts:
+            until = profile.setdefault("immune_through", {})
+            obj.damage_immunities = effect_cover.stats(obj.zone)["immune"] + [kind for kind, end in until.items() if end >= engine.state.round_number]
+        taken = object_rules.work_out(packets, obj, ignore_resistance_types=(*soft, *(modifiers.pop("ignore_resistance_types", ()) or ())), **modifiers)
+        if adapts and taken["total"]:
+            until.update({kind: engine.state.round_number + 1 for amount, kind in taken["packets"] if amount and kind in adapts})
+        result = obj.damaged(engine, taken, source)
         if result["total"] and not result["destroyed"]:
             if spent:
                 _set_marks(engine, obj, _unmarked(obj.component, spent).get(MARK_KEY) or {}, source, obj.zone.owner_id)

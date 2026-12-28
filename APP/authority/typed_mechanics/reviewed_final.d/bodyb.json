@@ -89,13 +89,40 @@
   },
   "tianxia.talent.athletics.scale_foe_close_quarters_technique#close_quarters_training": {
    "text_sha256": "b5f6e61e4a824837df5e8f441cab5088f74df944a2a55fe8e43fa861e6920603",
-   "effects": [],
+   "effects": [
+    {
+     "type": "contest_against",
+     "harmful": true,
+     "applies_to": "target",
+     "actor_check": {
+      "kind": "check",
+      "ability": "DEX",
+      "skill": "Acrobatics"
+     },
+     "target_check": {
+      "kind": "check",
+      "ability": "DEX",
+      "skill": "Acrobatics"
+     },
+     "on_success": [
+      {
+       "type": "mark",
+       "mark": "Tumbled",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_turn"
+       }
+      },
+      {
+       "type": "cling",
+       "applies_to": "target",
+       "share_space": true
+      }
+     ]
+    }
+   ],
    "activation": {
-    "economy": "passive",
-    "modifies": null,
-    "requirement": null,
-    "source": "model_v2",
-    "trigger": null
+    "economy": "bonus_action"
    },
    "cost": [],
    "duration": {
@@ -103,7 +130,14 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "range": {
+    "kind": "reach",
+    "feet": 5
+   },
+   "target": {
+    "kind": "one_creature"
+   }
   },
   "tianxia.talent.athletics.multiple_motions_whirlwind_flip_focus#multiple_motions": {
    "text_sha256": "7097e428fe6b9baec4e311ee73653ec01fe1890b86f2d8e15d8e49163644f44e",
@@ -139,10 +173,8 @@
     "concentration": false,
     "kind": "instant"
    },
-   "notes": [
-    "Not typed in this row: Close Quarters Training (authority/bible/02_aspects_of_the_dao/04_athletics.md:66)."
-   ],
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "notes": [],
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.athletics.wall_stunt_sure_grip_technique": {
    "text_sha256": "bb146659f1757a3eddf81425c4c8bf7bb83c859700164f1272e4b605f13dcab8",

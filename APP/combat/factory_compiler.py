@@ -1455,9 +1455,9 @@ def _rolled(damage: dict[str, Any], step: int = 0, dice: int = 0, each: int = 0)
 
 
 def _without(rows: list[Any], kinds: list[str]) -> list[Any]:
-    """These effects without those of these types, however deep they lie."""
+    """Drop these types, or named choices (``option:label``), however deep they lie."""
     return [{key: _without(value, kinds) if isinstance(value, list) else value for key, value in row.items()} if isinstance(row, dict) else row
-            for row in rows if not (isinstance(row, dict) and row.get("type") in kinds)]
+            for row in rows if not (isinstance(row, dict) and (row.get("type") in kinds or "option:" + str(row.get("label")) in kinds))]
 
 
 def _listed(states: str | list[str] | None) -> list[str]:
@@ -1477,19 +1477,38 @@ def at_least(effects: list[dict[str, Any]], least: dict[str, Any]) -> None:
         most["dice"] = dict(least)
 
 
+def _grown(record: dict[str, Any], way: dict[str, Any], more: dict[str, Any]) -> dict[str, Any]:
+    """A button of the ability once more: "farther" feet of range (or of its line or cone), "wider" feet of area, for "cp" more, with
+    "effects" besides. "needs" (a state) and "one_a_turn" (whose use of the turn it takes, a Path's discount too) say when it is offered."""
+    reach, area, cost = ((way if way.get(part) else record).get(part) for part in ("range", "area", "cost"))
+    feet = (reach or {}).get("feet") or 0
+    longer = more.get("farther", 0) if area and area.get("shape") in ("line", "cone") and area["size_ft"] >= feet else 0
+    if feet and more.get("farther"):
+        reach = {**reach, "feet": feet + more["farther"], "feet_by_cl": [[low, high, own + more["farther"]] for low, high, own in reach.get("feet_by_cl") or []] or None}
+    if plus := longer + more.get("wider", 0):
+        area = {**area, "size_ft": area["size_ft"] + plus, "size_ft_by_cl": [[low, high, own + plus] for low, high, own in area.get("size_ft_by_cl") or []] or None}
+    if more.get("cp"):
+        cost = [[{**price, "amount": price["amount"] + more["cp"]} for price in prices] for prices in cost or [[{"resource": "cp", "amount": 0}]]]
+    return {**way, "grown": True, "range": reach, "area": area, "cost": cost,
+            **{key: more[key] for key in ("needs", "one_a_turn") if key in more}, "label": more["label"] if way["label"] == "Usual" else f"{way['label']}: {more['label']}",
+            "effects": [*copy.deepcopy(way["effects"]), *copy.deepcopy(more.get("effects") or [])]}
+
+
 def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, Any]:
     """The records with every owned upgrade built in. An ability's ``upgrades`` rows each name the abilities they change
     ("of") and how: "plus" adds to the ability's own amount (its first one, or what it adds to a d20), "plus_ft" to the
     distance it moves, the Speed it gives or its Shield Face's width ("plus_ft_to": only of effects of these types), "plus_range_ft" to its range (also to a modifier’s range by level), "zone", "attack" and "shield_face" what its area, its attack or its Shield Face has besides ("rows": the same for its effects of any other type, by type), "effects" adds effects ("first": before its own), "options" adds buttons that do the ability with one more
-    thing each, "numbers" adds to its own attack roll or save DC ({"save_dc": 1}), "modifier" adds effects to what it adds to the attack it hangs on, "modifier_options" adds choices to it, "answers" adds answers, "to_answers" adds effects to those it has (by name; "*": to all), "to_events" to what its own triggers do ("before_events" before that; "for_event" only for this event), "prepare" changes the attack it prepares (combat/prepared_attack.py), "checks" adds skills its check may use, "plus_uses" how many rolls its "next" mode covers, "two_at_once" a button (its "label" and "cost") for two different ones of its free buttons that harm nobody, "damage_types" adds types its damage may be, "plus_picks" how many talents its menu gives, "rewrite" changes the d20 it rewrites (combat/d20_rewrite.py), "wall" changes the walls it raises (their fields; "object": of its AC and hit points, "plus": {"hp": "2*cl"} adds to those), "by_label" adds to every button, answer or choice of a menu in it with that word in its label ("": to every button; "before" and after its "effects", and what a failed or a
-    passed save does), "or_pays" lets another pool pay what costs Cultivation Points ("stamina"), "needs" states of combat/event_filters.py its user must be in (on follow-up attacks, "wielding" tests the weapon used), "at_most_ft" the farthest it reaches, "aim" whom it may choose (words of its target), "drop" the types of effects it
+    thing each, "numbers" adds to its own attack roll or save DC ({"save_dc": 1}), "modifier" adds effects to what it adds to the attack it hangs on, "modifier_options" adds choices to it, "answers" adds answers, "to_answers" adds effects to those it has (by name; "*": to all), "to_events" to what its own triggers do ("before_events" before that; "for_event" only for this event, "for_event_of" limits those and "rows" to triggers naming this source), "prepare" changes the attack it prepares (combat/prepared_attack.py), "checks" adds skills its check may use, "plus_uses" how many rolls its "next" mode covers, "two_at_once" a button (its "label" and "cost") for two different ones of its free buttons that harm nobody, "damage_types" adds types its damage may be, "plus_picks" how many talents its menu gives, "rewrite" changes the d20 it rewrites (combat/d20_rewrite.py), "wall" changes the walls it raises (their fields; "object": of its AC and hit points, "plus": {"hp": "2*cl"} adds to those), "by_label" adds to every button, answer or choice of a menu in it with that word in its label ("": to every button; "before" and after its "effects", and what a failed or a
+    passed save does), "or_pays" lets another pool pay what costs Cultivation Points ("stamina"), "needs" states of combat/event_filters.py its user must be in (on follow-up attacks, "wielding" tests the weapon used), "at_most_ft" the farthest it reaches, "aim" whom it may choose (words of its target), "drop" the types of effects or "option:<label>" choices it
     no longer has, "damage" its dice ("step" sizes bigger or smaller, "dice" more of them, "each" so much more for every die, "at_least" what the greatest damage of every use has at least) and types ("types" in place of its own), and "set" replaces parts of the record (its range, cost, use limit ...). "from_cl" is the level it
     starts at, "before_cl" the level it ends at. "lend" gives a group of answers or events a borrower (e.g. {"guard": {"lent_to": "ward"}}).
     Set "lent_to" to {"requires": states, "price": {"resource_id": ..., "amount": 2}} to lend that price's buttons and the answers once per round at the owner's expense.
     A named answer passes its "by_label" effects to each option and its d20 rewrite of the same name; "options" adds choices to a named menu.
     "attack_targets" ({"count": 1, "range_ft": "reach"}): pick the attack’s targets after the preliminary effects.
-    "change" replaces fields ("set") in every row matching "match", including inside modifiers and choices.
+    "change" replaces fields ("set") or one effect with a list of effects ("replace") wherever "match" fits, including inside modifiers and choices.
     "instead" offers an "option" in place of an effect whose fields match "match"; "set" appends that effect with the given changes.
+    A modifier with "ignores_half_cover" grants that property to the modified button.
+    "grown" offers every button a second time, farther or wider (_grown).
     ``set.per_arrival`` adds a step and reduction per arriving ally when a Reaction commits.
     A Reaction’s ``set.cost_credit`` maps a resource id to a held amount credited before payment.
     An added {"type": "same_effects", "of": "itself"} stands for the button's own effects ("one more ally")."""
@@ -1607,7 +1626,8 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
         for answer in record.get("answers") or [] if upgrade.get("to_answers") else ():
             answer["effects"] = [*answer["effects"], *upgrade["to_answers"].get(answer.get("name"), []), *upgrade["to_answers"].get("*", [])]
         for row in record["effects"]:  # "when <that ability> grants ...": it rides its trigger, before or after what that does
-            if row["type"] == "on_event" and (not upgrade.get("for_event") or row["event"] == upgrade["for_event"]):
+            if row["type"] == "on_event" and (not upgrade.get("for_event") or row["event"] == upgrade["for_event"]) \
+                    and (not upgrade.get("for_event_of") or upgrade["for_event_of"] in row.get("of", ())):
                 row["effects"] = [*upgrade.get("before_events", ()), *row["effects"], *upgrade.get("to_events", ())]
         for row in [*record["effects"], *(record.get("answers") or [])] if upgrade.get("lend") else ():
             row.update(upgrade["lend"].get(row.get("group") or row.get("once_group"), {}))
@@ -1627,6 +1647,13 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
         again = [option for option in options if option["label"] == "Usual"][1:]  # nor is the plain act, whoever keeps it beside its own ways
         record["options"] = [*(record.get("options") or []), *({**option, "effects": _joined(act, option["effects"])} for option in options if option["label"] not in has and option not in again)]
         record["effects"] = standing  # every button does all of the act; what answers an event stays the record's own
+    for target, record in changed.items():
+        grown = [upgrade["grown"] for upgrade in owned if upgrade.get("grown") and target in upgrade["of"]]
+        if not grown:
+            continue
+        ways = record.get("options") or [{"label": "Usual", "effects": [row for row in record["effects"] if row["type"] != "on_event"]}]
+        record["options"] = [*ways, *(_grown(record, way, more) for more in grown for way in ways)]
+        record["effects"] = [row for row in record["effects"] if row["type"] == "on_event"]
     for target, two in ((target, upgrade["two_at_once"]) for upgrade in owned if upgrade.get("two_at_once") for target in upgrade["of"] if target in ids):
         ways = [option for option in changed[target]["options"] if not option.get("cost") and not any(row.get("type") == "save" for row in _walk(option["effects"]))]
         if len(ways) > 1:
@@ -1636,13 +1663,26 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
         for part, words in {**{part: upgrade.get(part) or {} for part in ("zone", "attack", "shield_face")}, **(upgrade.get("rows") or {})}.items():
             # last: every button the others added makes the changed area, attack or Face too, as does each choice of a menu and what a zone
             # does. A list gets longer; a table by level is replaced; of two numbers "at_once" the greater counts.
-            for effect in list(_every_row([changed[target]["effects"], changed[target].get("options"), changed[target].get("while_active"), changed[target].get("answers")])) if words else ():
+            if not words:
+                continue
+            parts = [changed[target].get(key) for key in ("effects", "options", "while_active", "answers")]
+            if source := upgrade.get("for_event_of"):
+                parts = [r for r in changed[target]["effects"] if r["type"] == "on_event" and source in r.get("of", ())]
+            for effect in list(_every_row(parts)):
                 if effect.get("type") == part:
                     effect.update({key: [*(effect.get(key) or []), *copy.deepcopy(more)] if isinstance(more, list) and not isinstance(more[0], list) else copy.deepcopy(more)
                                    for key, more in words.items() if not (key == "at_once" and isinstance(more, int) and effect.get(key, 0) > more)})
         if change := upgrade.get("change"):
+            match = change["match"].items()
             for row in _every_row(changed[target]):
-                if all(row.get(key) == value for key, value in change["match"].items()):
+                if "replace" in change:
+                    for effects in row.values():
+                        if isinstance(effects, list):
+                            for index in reversed(range(len(effects))):
+                                effect = effects[index]
+                                if isinstance(effect, dict) and match <= effect.items():
+                                    effects[index:index+1] = copy.deepcopy(change["replace"])
+                elif match <= row.items():
                     row.update(copy.deepcopy(change["set"]))
         if swap := upgrade.get("instead"):
             parts = [changed[target].get(part) for part in ("effects", "options", "answers", "while_active")]
@@ -3330,8 +3370,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                     typed["unless_state"] = option["unless_state"]
                 if option.get("needs"):  # a state its user must be in for this option
                     typed["needs"] = option["needs"]
-                if option.get("once_group"):  # options that share one use a turn
-                    typed["once_group"] = option["once_group"]
+                typed.update({key: option[key] for key in ("once_group", "one_a_turn", "grown") if option.get(key)})  # options that share one use a turn
                 _printed_attack_ranges(typed, {**mechanic, 'range': option_range})
                 option_key = f"{mechanic_id}#opt{index}"
                 own = option.get("economy") or (option.get("activation") or {}).get("economy")  # an option's own action, beside a rite's too
@@ -3830,7 +3869,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             row.parameters["inert"] = True  # it can only hurt whoever presses it: off the computer's menu, the player's to press
         if isinstance(typed, dict):  # its targets must hear the user (Deafened, 2024); its shots ignore Half Cover
             record = mechanics.get(str(typed.get("option_of") or typed.get("source") or "")) or {}
-            typed.update({flag: True for flag in ("requires_hearing", "ignores_half_cover", "ignores_cover", "through_solid") if record.get(flag)})
+            typed.update({flag: record[flag] for flag in ("half_cover_materials", "requires_hearing", "voiceless", "ignores_half_cover", "ignores_cover", "through_solid") if record.get(flag)})
     # A command follows its own rule, not the timing of the rite that called the creature.
     for command in summon_rules.owner_actions(creatures, owner_id=actor_id, short=short, numbers=numbers):
         actions.append(command if command.parameters["expected_damage"] else
@@ -5022,7 +5061,7 @@ def _zone_spec(row: ActionDefinition, mechanic: dict[str, Any], aspect_names: di
     spec = {"name": mechanic.get("name"), "shape": area.get("shape") or "sphere", "size_ft": size,
             "source_profile": zone_sources.compile_profile(typed, mechanic, duration),
             **({"blocks": int(blocks)} if int(blocks or 1) > 1 else {}),
-            **{key: area[key] for key in ("squares", "within") if key in area},
+            **{key: area[key] for key in ("squares", "within", "include_origin") if key in area},
             **({"width_ft": area["width_ft"]} if area.get("width_ft") else {}),
             **({"reach_plus_ft": area["reach_plus_ft"]} if area.get("reach_plus_ft") else {}),
             **({"height_ft": area["height_ft"]} if area.get("height_ft") is not None else {}),
@@ -7587,7 +7626,7 @@ def _reach_fields(modifier: dict[str, Any], typed: dict[str, Any], range_ft: Any
         typed["target_requires_state"] = modifier["target_requires_state"]
     if modifier.get("user_requires_state"):  # "while wielding a shield"
         typed["user_requires_state"] = modifier["user_requires_state"]
-    typed.update({flag: True for flag in ("ignores_cover", "through_solid") if modifier.get(flag)})
+    typed.update({flag: True for flag in ("ignores_half_cover", "ignores_cover", "through_solid") if modifier.get(flag)})
     return range_ft
 
 

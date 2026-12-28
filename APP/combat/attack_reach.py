@@ -28,7 +28,7 @@ def maximum(engine, actor, action, *, base=None, opportunity=False, reaction=Fal
         base = action.range_ft if action.range_ft is not None else action.reach_ft
     if base is not None:
         # A held condition or a passive trait may lengthen Opportunity Attacks alone with one weapon group ("opportunity_reach";
-        # with ``reactions`` every attack made as a Reaction),
+        # with ``reactions`` every attack made as a Reaction; ``answers`` lists the reactions a trait extends),
         # or stretch ranged weapon attacks out to a printed distance ("ranged_range_ft").
         from .source_compilation import _traits
         from .typed_executor import condition_rules
@@ -38,7 +38,8 @@ def maximum(engine, actor, action, *, base=None, opportunity=False, reaction=Fal
         if opportunity:
             longer = [*(row['opportunity_reach'] for row in rows if row.get('opportunity_reach')), *_traits(engine, actor, 'opportunity_reach')]
             base = int(base) + sum(int(row['ft']) for row in longer if suits(typed, {row['group']}))
-        elif reaction and (longer := [row['opportunity_reach'] for row in rows if (row.get('opportunity_reach') or {}).get('reactions')]):
+        elif reaction and (longer := [*(row['opportunity_reach'] for row in rows if (row.get('opportunity_reach') or {}).get('reactions')),
+                                     *(row for row in _traits(engine, actor, 'opportunity_reach') if action.source_definition_id in row.get('answers', ()))]):
             base = int(base) + sum(int(row['ft']) for row in longer if suits(typed, {row['group']}))
         elif typed.get('weapon') and int(typed.get('range_ft') or 0) > 5:
             base = max([int(base)] + [int(row['ranged_range_ft']) for row in rows if row.get('ranged_range_ft')])

@@ -1,7 +1,8 @@
 """One creature climbs onto a much bigger one and rides on its body ({"type": "cling", "guarded": true}).
 
 The climber has Advantage on attack rolls against what it clings to; "guarded" also gives that creature Disadvantage on its
-attack rolls against the climber.
+attack rolls against the climber. With ``share_space`` instead, neither has an attack advantage, they move independently,
+and another creature’s missed melee attack tests its roll against the host.
 
 Only an explicit receipt waives the carrier/attached creature's mutual collision.
 Native collision against all other creatures remains unchanged. Carried position
@@ -34,7 +35,7 @@ def cling(ctx, row):
     if held := receipt(climber):
         engine._remove_condition(climber, CONDITION, held.source_definition_id)  # it lets go of the last one
     before = climber.position
-    bind(engine, climber, host, ctx.source, bool(row.get('guarded')))
+    bind(engine, climber, host, ctx.source, bool(row.get('guarded')), row.get('share_space', False))
     x, y, z = min(engine._actor_volume(host), key=lambda cell: max(abs(cell[0] - before.x), abs(cell[1] - before.y), abs(cell[2] - before.z)))
     climber.position = before.model_copy(update={'x': x, 'y': y, 'z': z})
     engine._append_event('MOVEMENT_COMMITTED', ctx.source, actor_id=climber.entity_id, payload={
@@ -43,16 +44,16 @@ def cling(ctx, row):
 
 
 def attack_mode(engine, actor, target):
-    if carrier(engine, actor) is target:
+    if carrier(engine, actor) is target and not receipt(actor).data.get('share_space'):
         return 'ADVANTAGE'
     if carrier(engine, target) is actor and receipt(target).data['guarded']:
         return 'DISADVANTAGE'
 
 
-def bind(engine, actor, other, source, guarded=False):
+def bind(engine, actor, other, source, guarded=False, share_space=False):
     engine._apply_condition(actor, CONDITION, source, actor.entity_id, expires_on='UNTIL_REMOVED',
-        data={'carrier_id': other.entity_id, 'guarded': guarded, 'offset_x': 0, 'offset_y': 0, 'offset_z': 0,
-              'label': f'Clinging to {other.display_name}; move outside its space or be dislodged to let go.'})
+        data={'carrier_id': other.entity_id, 'guarded': guarded, 'share_space': share_space, 'offset_x': 0, 'offset_y': 0, 'offset_z': 0,
+              'label': f'Sharing space with {other.display_name}' if share_space else f'Clinging to {other.display_name}; move outside its space or be dislodged to let go.'})
 
 
 def shared(engine, left, right):
@@ -76,6 +77,10 @@ def reconcile(engine, moved):
         if actor is moved or carrier(engine, actor) is not moved:
             continue
         c = receipt(actor)
+        if c.data.get('share_space'):
+            if not contained(engine, actor, moved):
+                engine._remove_condition(actor, CONDITION, c.source_definition_id)
+            continue
         at = moved.position.model_copy(update={axis: getattr(moved.position, axis) + c.data[f'offset_{axis}']
                                               for axis in ('x', 'y', 'z')})
         if at != actor.position:

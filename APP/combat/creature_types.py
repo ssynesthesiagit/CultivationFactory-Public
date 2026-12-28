@@ -215,13 +215,13 @@ def kind_damage_bonus(ctx: Any, effect: Any, kinds: Any) -> int | None:
 def for_kind(ctx: Any, effect: dict[str, Any], subject: Any, amount: int) -> int:
     """One damage roll against one of those it falls on: ``for_kind`` {"kinds", "times", "dice"} is what these kinds take of it
     ("double damage to Constructs", "+1 die against Constructs"; the extra dice are rolled once for all of them).
-    ``subject`` can narrow it, e.g. "not cl above 1"."""
+    ``subject`` can narrow it, e.g. "not cl above 1"; ``half`` halves damage (including an attack) after any bonus."""
     from .damage_cache import effect_cache_key
     from .event_filters import _in_state
     from .typed_executor import _roll
 
     row = effect.get("for_kind")
-    if not row or not matches(subject, row["kinds"], ctx.actor):
+    if not row or row.get("kinds") and not matches(subject, row["kinds"], ctx.actor):
         return amount
     if row.get("subject") and not _in_state(ctx.engine, ctx.actor, subject, row["subject"]):
         return amount
@@ -230,7 +230,7 @@ def for_kind(ctx: Any, effect: dict[str, Any], subject: Any, amount: int) -> int
         if key not in ctx.damage_cache:
             ctx.damage_cache[key] = _roll(ctx, ctx.dice(row["dice"]), "DAMAGE")
         amount += ctx.damage_cache[key]
-    return amount * row.get("times", 1)
+    return amount // 2 if row.get("half") else amount * row.get("times", 1)
 
 
 def _fits(engine: Any, actor: Any, subject: Any, wanted: Any) -> bool:

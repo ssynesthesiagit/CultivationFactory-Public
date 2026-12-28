@@ -1293,7 +1293,7 @@
   "tianxia.talent.verdant_growth.sovereign_grove_arts#wood_dragon_climbs_the_sky": {
    "text_sha256": "4524a1586f89315ac2f0df1141bbf43b22d888095921e243125276f0251e957e",
    "effects": [],
-   "automation_coverage": "FULL",
+   "automation_coverage": "CORE_WITH_RIDERS",
    "area": {
     "shape": "line",
     "size_ft": 120,

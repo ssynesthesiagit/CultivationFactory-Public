@@ -561,6 +561,10 @@ def terrain(engine, actor):
 
 
 def allowance(engine, actor, row):
+    """A charge with ``mount_speed`` uses the mount's Speed when riding."""
+    if row.get("mount_speed"):
+        from .mounts import mount_of
+        actor = mount_of(engine, actor) or actor
     distance = row.get("distance_ft", "speed")
     return (int(engine._effective_speed(actor)) * int(row.get("speed_numerator", 1))
             // int(row.get("speed_denominator", 1))) if distance == "speed" else int(distance)
