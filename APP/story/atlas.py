@@ -5,7 +5,8 @@ The far places stand in ``regions/*_roads.md`` (roads.py), the cities in ``*_cit
 clan stands on the page of that house (houses.py), and is a city to everybody who does not belong there. How many days away one is follows
 from that, from where the character is, and from how they go: on foot, or with fresh horses and boats for whoever pays for them. The painted map has to be earned: it is a treasure that somebody sells, or that still lies
 where its owner has died. Whoever has none knows of what they have heard, and of what lies around the corner. What is in ``*_hidden.md``
-(hidden.py) is on no map, and has its spot from where somebody stumbled on it.
+(hidden.py) is on no map, and has its spot from where somebody stumbled on it. On the Steppe the towns are camps: such a one has two spots,
+its winter grounds and its summer grounds, and goes round between them once a year.
 """
 from __future__ import annotations
 
@@ -15,16 +16,19 @@ from random import Random
 import re
 
 from . import houses, mortal
-from .world import listed, tale
+from .world import DAY, listed, tale
 
 KM, ROAD = 8.05, 1.3  # so many kilometres is a pixel of the painting of all Tianxia, by the bar of miles on it, and so much longer than the line is the road
 FOOT, RIDE = 27, 97  # kilometres in a day: fifty li on foot, or six posts of thirty li with fresh horses, and as much by barge and ship
 FARE = 20  # copper cash for a day of riding
 TIANXIA = [1444, 1076]  # the size of that painting
 WILD = (130, 230)  # kilometres from a town to where a plant grows that people go out for
+SEASON, YEAR, COLDEST = 15, 24, 21  # days in a season, seasons in a year, and the one in which the camps lie on their winter grounds
+WIDE = .18  # so far beside the straight line a camp goes out in spring, and on the other side of it home in autumn, as a share of that line
 NEAR = 4  # days of riding: that far around everybody knows the names
 OUTSIDE = "Before the Gate of "  # and then the name of the city: a place of its own, outside the wall
 WALKS = ", on foot"  # stands behind the name of a place that somebody walks to
+CAMP = "{town} is a camp, with everything that is in it. Every fifteen days it strikes its tents at dawn, and by evening it stands on fresh ground with everybody beside the same neighbour as before; {last}. It has come to its {quarter} grounds now. {text}"
 RULES = "It is ruled by the {house}, {kind}, and at their head stands {head}, {rung}. {how}"
 
 
@@ -35,8 +39,18 @@ def read(region: str, kind: str) -> dict[str, dict]:
 
 
 def _read(text: str) -> dict[str, dict]:
-    return {title: {"title": title, "level": int(level), "by": by, "keeper": keeper, "about": about, "lines": re.findall(r"^- (.+)$", lines, re.M), "gate": gate} | ({"at": [float(left), float(top)]} if left else {"teaches": teaches})
-            for title, level, left, top, by, keeper, about, lines, teaches, gate in re.findall(r"^## (.+)\n(\d+) \| (?:([\d.]+) ([\d.]+) \| )?(.+)\n(.+)\n(.+)\n((?:- .+\n?)+)(?:Left there: (.+))?(?:Gate: (.+))?", text, re.M)}
+    return {title: {"title": title, "level": int(level), "by": by, "keeper": keeper, "about": about, "lines": re.findall(r"^- (.+)$", lines, re.M), "gate": gate, "grounds": grounds} | ({"at": [*map(float, spot.split())]} if spot else {"teaches": teaches})
+            for title, level, spot, by, keeper, about, lines, teaches, gate, grounds in re.findall(r"^## (.+)\n(\d+) \| (?:([\d. ]+) \| )?(.+)\n(.+)\n(.+)\n((?:- .+\n?)+)(?:Left there: (.+))?(?:Gate: (.+))?(?:Grounds: (.+))?", text, re.M)}
+
+
+def stands(at: list, now: int) -> list:
+    """Where on the map a place is on this day: a camp goes out to its summer grounds by one way, and back to its winter grounds by another."""
+    if len(at) == 2:
+        return at
+    left, top, across, down = *at[:2], at[2] - at[0], at[3] - at[1]
+    turn = 2 * pi * (now // DAY // SEASON - COLDEST) / YEAR
+    out, side = (1 - cos(turn)) / 2, WIDE * sin(turn)
+    return [round(left + out * across + side * down, 1), round(top + out * down - side * across, 1)]
 
 
 @lru_cache(maxsize=None)
@@ -45,7 +59,7 @@ def seats(key: str) -> dict[str, dict]:
     land = mortal.region(key)
     sheet, out = land["map"], {}
     about, clerk = (next(row for row in land[kind] if row["name"] == name) for kind, name in (("places", sheet["town"]), ("people", land["standing"]["sectless"]["clerk"])))
-    home = {"title": sheet["town"], "level": 1, "by": sheet["by"], "keeper": f"{clerk['name']} | {clerk['about']} | {clerk['hidden']}", "about": about["about"], "lines": land["corners"][:3], "gate": "", "at": sheet["home"]}
+    home = {"title": sheet["town"], "level": 1, "by": sheet["by"], "keeper": f"{clerk['name']} | {clerk['about']} | {clerk['hidden']}", "about": about["about"], "lines": land["corners"][:3], "gate": "", "grounds": sheet.get("grounds", ""), "at": sheet["home"]}
     for house, town in ((land, home),
                         *((mortal.region(each), *_read(houses.seat(each)).values()) for each in houses.every(key))):
         out[town["title"]] = town | {key: house[key] for key in ("house", "sect", "order", "size", "known")}
@@ -90,7 +104,7 @@ def beside(region: str, at: list, dice, span: tuple[int, int], out: bool = False
     """A spot so many kilometres outside a town, on the way to one of the next towns, where there is sure to be land, or ``out`` along the coast."""
     size, scale = (mortal.region(region)["map"][key] for key in ("size", "scale"))
     far = lambda other: way(region, other, at)
-    other = dice.choice(sorted((one["at"] for one in read(region, "cities").values() if one["at"] != at), key=far)[:3])
+    other = dice.choice(sorted((one["at"] for one in read(region, "cities").values() if far(one["at"])), key=far)[:3])
     part = min(1 / 2, dice.uniform(*span) / far(other)) * (-1 / 2 if out else 1)
     turn = dice.uniform(-pi / 8, pi / 8)
     across, down = ((other[side] - at[side]) * size[side] * part for side in (0, 1))
@@ -163,11 +177,20 @@ def where(scene) -> dict:
 
 def spot(scene) -> list:
     """Where on the map they are."""
-    return where(scene).get("at") or scene.land["map"]["home"]
+    return stands(where(scene).get("at") or scene.land["map"]["home"], scene.world.now)
 
+
+def camp(scene) -> str:
+    """What the game master is told in a town that goes from place to place: since when it stands here, and what these grounds are."""
+    town, day = where(scene) or seats(scene.land["key"]).get(scene.land["map"]["town"], {}), scene.world.now // DAY
+    if not town.get("grounds"):
+        return ""
+    quarter = day // SEASON % YEAR // (YEAR // 4)
+    return CAMP.format(town=town["title"], last=f"the last time was {label(day % SEASON)} ago" if day % SEASON else "today is such a day",
+                       quarter=("spring", "summer", "autumn", "winter")[quarter], text=dict(zip((3, 0, 1, 2), town["grounds"].split(" | ")))[quarter])
 
 def away(scene, one: dict) -> float:
-    return way(scene.land["key"], one["at"], spot(scene))
+    return way(scene.land["key"], stands(one["at"], scene.world.now), spot(scene))
 
 
 def walks(words: str) -> str:
@@ -226,8 +249,9 @@ def known(scene, every: dict[str, dict], ways: int = 1) -> list[dict]:
 
 def pages(region: str) -> list[tuple[str, str]]:
     """The places as pages of the world book, for whoever asks about one."""
-    home = mortal.region(region)["map"]["town"]
-    far = lambda one: f"From {home} it is {long(way(region, one['at']))}, {one['by']}."
+    sheet = mortal.region(region)["map"]
+    home = "the winter grounds of " * (len(sheet["home"]) > 2) + sheet["town"]
+    far = lambda one: f"From {home} {'to its own ' * (len(one['at']) > 2)}it is {long(way(region, one['at']))}, {one['by']}."
 
     def seat(town: dict) -> str:
         """What everybody knows of the house that a town lives by."""
@@ -242,11 +266,15 @@ def pages(region: str) -> list[tuple[str, str]]:
         who = "" if one["page"] else f" {RULES.format(**one, rung=mortal.rung(one['level']))}"
         return f"{who} It lives by this: {one['lives']} On bad terms with {one['foe'][0]}: {one['foe'][1]} On good terms with {one['friend'][0]}: {one['friend'][1]}"
 
+    def goes(town: dict) -> str:
+        """What a camp does in the course of the year."""
+        return "".join(f" In {quarter}: {text}" for quarter, text in zip(("winter", "spring", "summer", "autumn"), town["grounds"].split(" | "))) if town["grounds"] else ""
+
     return [(title, f"{one['about']} {far(one)}") for title, one in read(region, "roads").items()] + [
-        (title, f"{one['about']}{seat(one)} {far(one)} There: {' '.join(one['lines'])} Whom everybody there knows: {', '.join(one['keeper'].split(' | ')[:2])}{rule(title)} Secret: {one['keeper'].split(' | ')[2]}") for title, one in cities(region).items()]
+        (title, f"{one['about']}{seat(one)} {far(one)} There: {' '.join(one['lines'])}{goes(one)} Whom everybody there knows: {', '.join(one['keeper'].split(' | ')[:2])}{rule(title)} Secret: {one['keeper'].split(' | ')[2]}") for title, one in cities(region).items()]
 
 
 def view(scene) -> dict:
     """For the map."""
     sheet, has = scene.land["map"], maps(scene)
-    return {**{key: sheet[key] for key in ("size", "home", "world", "town", "none", "painted")}, "spot": spot(scene), "charted": scene.land["key"] in has, "world_charted": "world" in has, "in": here(scene).get("title", "")}
+    return {**{key: sheet[key] for key in ("size", "world", "town", "none", "painted")}, "spot": spot(scene), "charted": scene.land["key"] in has, "world_charted": "world" in has, "in": here(scene).get("title", "")}

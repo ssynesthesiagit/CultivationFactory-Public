@@ -8,13 +8,13 @@ wrong there. One of those is drawn for each journey, and the next journey finds 
 Granny Two-Notes | A tiny old woman of 77 in a coat of rib bones, who plays the skeletons like flutes by walking between them. | She is tuning them. When all of them are in tune the herd will get up again, and she is short of one bone, a human one, from the left forearm.
 A whole herd of something very large lies here, so long dead that only the ribs still stand, in rows, higher than tents. In an east wind it whistles a tune, and whoever has heard it through goes on whistling it.
 - The tune has changed. It has words since the last moon, and it is somebody's travel plan.
-- Children from the Tail live in the smallest skull and do not want to be found by the one who lives in the largest.
+- Children from the Tail are camping in the smallest skull and do not want to be found by the one who lives in the largest.
 - One of the skeletons grows meat, at the back, where people seldom go.
 
 ## Kettle Hill
 2 | 35.6 73.2 | with a cart, along the black track
 Smith-Mother Togsuren | A smith of 58 with burnt-off lashes and a hammer with a face on it. | The ore talks to her while it is melting, and what it says is mostly a list of names. She has forged them all into one blade, and keeps it under water.
-The Black Kettles smelt iron here, in forty clay ovens on the only hill far and wide, and they sing to the fire in the evening so that it should not be bored. They make the best stirrups in the world and one sword in ten years.
+Each winter smiths of the Black Kettles bring forty clay ovens on carts to smelt iron on the only hill far and wide, and they sing to the fire in the evening so that it should not be bored. They make the best stirrups in the world and one sword in ten years.
 - The hill is not a hill. It has been warm for so long now that it has turned over in its sleep.
 - The bellows are being trodden by people whom nobody has hired and who leave no footprints in the ash.
 - The sword of this ten years has been stolen. It was not finished, and it has a hunger that one would have hammered out of it on the last day.
@@ -30,17 +30,17 @@ In the Empire's wall there is a gap as wide as nine horses, and nobody knows sin
 ## The Salt Mirror
 3 | 29.5 66.0 | with the Salt Riders, on camels with leather shoes
 Salt-Cutter Lkham | A woman of 36, white to the eyebrows, with smoked glass tied before her eyes. | She has not seen her own reflection for four years. It is out there somewhere, cutting salt on its own account, and it is ahead of her.
-A lake bed of white salt, a day's ride across and as flat as water. One cannot see where it stops and the sky begins. The Salt Riders cut it into blocks at night, since by day everybody walks there twice, once on top and once below.
+A lake bed of white salt, a day's ride across and as flat as water. One cannot see where it stops and the sky begins. On their way to the pass each spring the Salt Riders cut it into blocks at night, since by day everybody walks there twice, once on top and once below.
 - Some of those who come back in the evening are the ones from below, and they are left-handed.
 - Under the crust there is an army standing upright in the brine, in good order, and one of the front row has lost his boots to somebody lately.
 - It has rained, and for one day it is a real sky, and a man has fallen in.
 
 ## The Camp of the Late Ones
-4 | 47.0 54.0 | on horseback, and one should not hurry
+4 | 47.0 54.0 | on horseback, following the last wheel tracks out of the hollow, and one should not hurry
 Late-Khan Udaa | A courteous man of 50 with a sleepy face, whose coat is always half on. | They are not late. They live nine days behind everybody else, and he already knows how the guest's journey ends, since it is an old story here.
-The twelfth of the Twelve Tents always comes last: to each war, each wedding, each peace. People laugh about them. Their camp stands in a hollow where it is still last week, and one can meet acquaintances there who have died in the meantime.
+The twelfth of the Twelve Tents always comes last: to each war, each wedding, each peace. People laugh about them. They camp in this hollow for fifteen days each summer. It is still last week between their tents, wherever they pitch, and one can meet acquaintances there who have died in the meantime.
 - Somebody has found out, and wants to put something right in there that happened last week, and has brought an axe.
-- They have caught up. Nobody in the hollow knows any more what is going to happen, and they are beside themselves with fear.
+- They have caught up. Nobody in the camp knows any more what is going to happen, and they are beside themselves with fear.
 - One of the travellers meets themself there, and that one is in a great hurry to get away.
 
 ## The Wood That Is Out Walking
@@ -61,8 +61,8 @@ The wind on the Steppe has a house: a pass between two black rocks in the north-
 
 ## The Lake of the Reed Tents
 7 | 58.8 45.3 | on horseback, then on a raft of bundled reeds
-Raft-Mother Nuurmaa | A brown old woman of 69 who has never stood on land and holds her nose when somebody mentions it. | Her village has been resting on somebody's back since her childhood, and she scratches it with a pole every evening, at the right spot.
-The Reed Lake tent live on floating islands of reed, with their cows, and move by hoisting the houses' felt walls as sails. They fish by night with fire. They say that the lake is a guest here, and that its three days are not over yet.
+Raft-Mother Nuurmaa | A brown old woman of 69 who has never stood on land and holds her nose when somebody mentions it. | Her floating camp has been resting on somebody's back since her childhood, and she scratches it with a pole every evening, at the right spot.
+The Reed Lake tent live on floating islands of reed, with their cows, and move by hoisting the felt of their tents as sails. They fish by night with fire. They say that the lake is a guest here, and that its three days are not over yet.
 - It is the third day. The water is packing.
 - One of the islands came back after nine years, with everybody on it in good health, and all of them speak as one.
 - Something down there is copying the fires, one by one, and gets better at it.
@@ -70,7 +70,7 @@ The Reed Lake tent live on floating islands of reed, with their cows, and move b
 ## The South Mine
 7 | 52.7 67.7 | on horseback to where the grass stops, and then down
 Overseer Nobody's Son | A grey man of 48 with a pick on his shoulder and a very soft voice, whose braid has been cut off. | The souls in the stone are those of his own herd. He digs them out so that nobody else will, and has no idea where to put them.
-A hole in the steppe as wide as a lake, with ladders. They dig a blue stone there that is warm, hums, and is somebody. Good people do not speak of it, and good felt is paid for with it.
+A hole in the steppe as wide as a lake, with ladders. The diggers come in shifts of fifteen days and live in tents at the rim. They dig a blue stone there that is warm, hums, and is somebody. Good people do not speak of it, and good felt is paid for with it.
 - The night shift has come up with more people than went down.
 - They have struck a vein that sings. All who dig there know the words, and it is a lullaby from their own mothers.
 - The stone buyers from the Empire want no stones any more. They have asked for the miners.
@@ -100,9 +100,9 @@ Far in the north the sky comes down so low that one has to stoop. Where it touch
 - The tent is empty, and the hair lies on the table, and it is getting darker.
 
 ## The Bone Drinkers
-12 | 67.6 68.3 | on horseback, eastward, with somebody who is ready to stay there
+12 | 67.6 68.3 | on horseback, eastward along the tracks of the bone carts, with somebody who is ready to stay there
 Cup-Mother Sain | A big merry woman of 58 with a drinking bowl of yellow bone on a silver chain. | It is her first husband. He is the one who decides, and she only translates, and lately she has been translating wrongly.
-A camp of black tents on the eastern border whose people drink the marrow of great dead animals and of great dead enemies, and get from it what those could do. They are the best of hosts, and they look at one the way a cook does.
+The Bone Drinkers drive their carts of bones and black tents along the eastern border. They drink the marrow of great dead animals and of great dead enemies, and get from it what those could do. They are the best of hosts, and they look at one the way a cook does.
 - They have found somebody in the ground who was very great and is not completely dead, and have been drinking for nine days.
 - A feast is on, and the guest of honour has not been told what the feast is.
 - They have drunk something that was cursed. All of them have the same dream, and in the evening they all get up at the same time.
@@ -126,9 +126,9 @@ At the northern end of everything the land stops and the ice goes on, over a bla
 ## The Posthouse Between
 10 | 56.0 79.5 | on horseback, southward, by any road at all, as soon as one has lost it
 Stationmaster Dashka | A neat man of 48 with a lamp and a ledger, who says that the horses will be ready at once. | He enters every guest and every departure. Nobody whom he has sent off has ever got to where they were going, and for some years he has been writing to them in the names of their families.
-An old post station with good stables, hot soup and nine roads. People get away from it without any trouble. It has not been heard yet that one of them arrived.
+An old post station on nine carts, with good horses and hot soup. At each halt the drivers make a ring with nine gaps in it. A road runs out of each gap by morning. People get away from it without any trouble. It has not been heard yet that one of them arrived.
 - An heir went in to water his horse, three hours ago, as he says. At home his great-grandchildren are at war over the inheritance.
-- All nine roads lead back into the yard. At each gate the same tired people are standing, and they are asking for a bed.
+- All nine roads lead back into the ring. At each gap the same tired people are standing, and they are asking for a bed.
 - Somebody has arrived. The stationmaster is under the table with the lamp.
 
 ## The Garden of Short Nights

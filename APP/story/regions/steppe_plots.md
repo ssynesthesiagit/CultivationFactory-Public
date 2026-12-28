@@ -1,6 +1,6 @@
 ## A Bucket With Two Ears
 small | none
-The well keepers of the {other} must give water to everyone, though the sheep of the {one} often wait at {town} until dark. The {one} send a saddler to fit a second handle to each bucket. She offers the keepers a team to pull on the spare handles in return for a turn at the trough after every herd. By bringing their sheep in little flocks the {one} get them all watered before noon.
+At each halt the well keepers of the {other} must give water to everyone, though the sheep of the {one} often wait at {town} until dark. The {one} send a saddler to fit a second handle to each bucket. She offers the keepers a team to pull on the spare handles in return for a turn at the trough after every herd. By bringing their sheep in little flocks the {one} get them all watered before noon.
 - The saddler is taking the handles off sound buckets. Anyone wanting a bridle mended will have to wait till tomorrow.
 - Two people at a time are carrying water to the trough. The one walking backwards gets a little more of it.
 - A man keeps bringing up a handful of sheep with a black ewe in front. Each time it is a different ewe.
@@ -78,7 +78,7 @@ Since: Traders from {home} find nobody willing to sit down to a bargain in {town
 
 ## The Price of Dry Dung
 small | none
-The {other} charge the {one} a sheep a cart for dry dung when the winter camps fill at {town}. The {one} pay a widow to stake out narrow night pens on the way in and lend them free to passing herds. She takes down each pen in the morning and turns the dung to dry. By the time the sellers arrive the winter fuel is stacked beside the tents.
+The {other} charge the {one} a sheep a cart for dry dung when the herds come together for the first winter halt at {town}. The {one} pay a widow to stake out narrow night pens on the way in and lend them free to passing herds. She takes down each pen in the morning and turns the dung to dry. By the time the sellers arrive the winter fuel is stacked beside the tents.
 - A widow is mending a great deal of sheep netting for a woman whose last ewe died in the spring.
 - There are neat brown squares in the grass where the passing herds slept. A woman goes over them with a short rake.
 - The first carts of winter fuel have been sent round to the far side of camp where there is still room to turn.
@@ -104,7 +104,7 @@ Since: The {one} and the {other} bring their remounts to {town} together wheneve
 
 ## The Cart That Went Ahead
 great | war
-The {one} lost their winter shelter when the river moved. They want the hollow the {other} use beyond {town}. They hire a grave minder to draw one of their wandering burial mounds there by carrying its owner's favourite cart ahead of it. Once it settles, the {one} pitch their winter tents round their dead and send a red arrow through their camps to defend the grazing against the returning herds.
+The {one} lost their winter shelter when the river moved. They want the hollow the {other} use just beyond the winter tents of {town}. They hire a grave minder to draw one of their wandering burial mounds there by carrying its owner's favourite cart ahead of it. Once it settles, the {one} pitch their winter tents round their dead and send a red arrow through their camps to defend the grazing against the returning herds.
 - A very old cart has been greased for a journey. The man with the grease had to dig down to find the wheels.
 - Each morning the cart stands a little further off and there is a strip of wonderfully green grass where it stood.
 - People going out to look at the grass have come back complaining that the best places out of the wind are taken.
@@ -121,7 +121,7 @@ The {one} need milk for their riders before they leave {town} at dawn. The {othe
 - A fiddler has taken a roll of felt in payment for a tune and hung it round a pen against the wind.
 - In the hour before dawn there is music among the horses. Several people have moved their bedding nearer to it.
 - The brewer has taken a stool out to the milking yard and sent back to his tent for something to read.
-> The foal pen | Each foal has a short rope long enough to reach its mother through the fence. On the other side there is a clean milking pail for every two ropes.
+> The foal pen | Each foal has a short rope long enough to reach its mother through the netting. On the other side there is a clean milking pail for every two ropes.
 > The fiddler's bedding | The fiddler has a pail of his own. He plays the low part of the tune until the foals lie down and the high part when the mares are close enough to catch.
 > The riders' fire | The pails carry the mark of the {one}. Their captain gives the fiddler a silver piece for each dawn he gets the milk to the riders before the brewer comes for it.
 Done: The riders got their breakfast. The brewer says the second milking makes a better drink and would like another day to prove it.

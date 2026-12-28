@@ -4,14 +4,14 @@ A background without homes, reasons or kin of its own takes those of Anybody. Wh
 ## Anybody
 home | a winter camp of the White Ewes in the lee of a cliff, forty tents and one good dog
 home | a tent of the Slow Camels, always the last in the caravan, where one eats everybody's dust
-home | a house on wheels in Sixty Wheels, third row, whose left front wheel serves as the kitchen wall
+home | a house on wheels in Sixty Wheels, third row, whose left front wheel turns the spit on moving day
 home | a summer pasture of the Cranes beside a lake that is only there in summer
-home | the fuel yard behind the Milk Tents, warm, and one gets used to it
+home | the fuel carts in a ring behind the Milk Tents, warm, and one gets used to it
 home | a camp of the Flint on a stony plain, where they strike sparks from everything, from one another too
 home | a cart that belongs to nobody in particular, between two clans who each say that it is the other's
-home | the black track to Kettle Hill, a tent beside it with soup for the ore drivers
+home | a soup cart that goes along the black track to Kettle Hill with the ore drivers
 home | a reed island on the lake, with two cows and a mast
-home | a hollow in which the Late Ones camp, where the news of last week is fresh
+home | a hollow in which the Late Ones spend fifteen days each summer, where the news of last week is fresh
 reason | The iron snow took the whole herd in one night, and without a herd a family is only a number of people standing about.
 reason | A small brother was left behind the City with a blanket, and has been seen since, walking along with it in the dust, not a day older. || The brother is {boy}, six for the third year. Mother, {woman}, alive, rides out to the Rut every autumn with a coat in the right size. Father, {man}, alive, has told her to stop and sews the coats. || The brother is {boy}, seven, and he waves. Father, {man}, alive, was the one who tucked the blanket in. Mother, {woman}, dead, had said that they should wait one more night.
 reason | Bought a horse, and it turned round after three days and walked home, and the shame of it has got as far as the Flint.
@@ -89,7 +89,7 @@ kin | A twin brother, {boy}, died at birth and has grown up all the same, on the
 
 ## Forest Hermit
 home | a hollow larch in the wood that walks, which one had to climb down from in the morning to see where one was
-home | a cave in the only cliff for five days round, with paintings of animals that nobody knows
+home | a winter cave in the only cliff for five days round, with paintings of animals that nobody knows
 reason | The wood has gone off without its hermit. There was only a hole in the ground in the morning, and a pair of shoes.
 reason | One of the painted animals was missing from the wall, and outside in the snow was its track.
 reason | Has not heard another human voice for so long that the first one was taken for a bird, and answered accordingly.
@@ -100,7 +100,7 @@ kin | Mother, {woman}, alive, a drummer, sent the child to the wood for one wint
 kin | Father, {man}, alive, deserted from the third fort and has been afraid of voices ever since. Mother, {woman}, dead, was a voice that he was not afraid of.
 
 ## Imperial Scholar
-home | the upper floor of the Stone House in Sixty Wheels, among boxes of forms
+home | the upper floor of the Stone House, the Empire's great grey cart in Sixty Wheels, among boxes of forms
 home | a county school south of the wall that was closed for lack of a county
 reason | Failed the examination for the second time and was offered a post in the north, which is the same thing.
 reason | Wanted to write the first correct description of the Steppe and has burned it nine times, each time because it had moved.
@@ -125,7 +125,7 @@ kin | Father, {man}, alive, a Salt Rider, bought a wife's debt in the south, and
 
 ## Merchant Clan Scion
 home | the Slow Camels' big tent with nine carpets, one on top of the other, for each one a bankruptcy of somebody else
-home | a trading house in Sixty Wheels with a safe on wheels and a dog on the safe
+home | a trading cart in Sixty Wheels with a safe on wheels and a dog on the safe
 reason | The clan buys grey horses of the City at a very good price, and has asked somebody to find out why they are so cheap.
 reason | Put the family's best caravan on one throw of the bones, and the caravan is walking past the window with another bell on it.
 reason | An alliance with the City costs forty camels, or one child with a blue sash.
@@ -185,7 +185,7 @@ kin | A brother, {boy}, went into the same tent from the other side, and only on
 
 ## Temple Initiate
 home | a tent for drums, at a place where nobody camps, for good reason
-home | a cairn on the pass with one hermit, one lamp and an unreasonable number of flags
+home | a summer watch at the cairn on the pass with one hermit, one lamp and an unreasonable number of flags
 reason | Was given to the drummers at seven because of an odd birthmark, and has washed it off since, and nobody is to know.
 reason | The drum chose somebody else. It had been carried behind them for nine years and then it chose somebody else.
 reason | Has learned nine hundred prayers and noticed that the Eye blinks at only one of them.
@@ -220,7 +220,7 @@ kin | Mother, {woman}, alive, is khan, since she shot the other candidates' hats
 kin | Father, {man}, poisoned with something that can only have come from the family's kitchen. Mother, {woman}, alive, eats nothing any more that she has not milked herself. An uncle is wearing the coat.
 
 ## Exiled Noble
-home | a felt hut given by the Cranes, with a view towards the south that nobody had asked for
+home | a felt tent given by the Cranes, with a view towards the south that nobody had asked for
 home | an old hunting lodge of the Empire beyond the wall, with a bed too long for the house
 reason | The family was on the losing side at court and was allowed to choose between the axe and the north. The north has no walls to lean on.
 reason | The Throne has pardoned the family. It would now like to know where they are, and has sent somebody.
@@ -232,7 +232,7 @@ kin | Mother, {woman}, alive, is called Highness by an old maid who counts as an
 kin | An old servant, {man}, alive, carried the child over the pass in a hat box, and has never told them what was in the second hat box. The family was a large one.
 
 ## Furnace Laborer
-home | Kettle Hill, the ovens' lee side, where snow has never stayed
+home | the lee of the oven carts on the winter road to Kettle Hill, where snow melts as it falls
 home | a coal burners' camp in a land without trees, which is why they buy tables
 reason | The ore called out a name while it was being poured. Everybody heard it, and took a step away from the person.
 reason | The hill coughed, and of nine at the bellows one was left standing.
@@ -257,19 +257,19 @@ kin | A grandmother, {woman}, dead since the spring. On her grave there is growi
 
 ## Monastery Novice
 home | a school of the Cranes in seven carts, where one learns to write with a crane's quill and to be silent in two languages
-home | a cloister of felt on the high pass, with butter lamps and a rule against looking down
+home | a cloister of felt that goes up to the high pass each summer, with butter lamps and a rule against looking down
 reason | Laughed during the great silence, at the Khan's memorial, and somebody inside the mound laughed too.
 reason | Was sent out with a begging bowl for one day, nine months ago, and each time has been given a little too much to return.
 reason | Was to copy the Law of the Grass, and noticed that somebody had been leaving out the same line for three hundred years, very carefully.
-reason | The abbot has said: go and stand somewhere where it moves. One had been counting the stones of the courtyard again, aloud.
+reason | The abbot has said: go and stand somewhere where it moves. One had been counting the stones round the prayer tent again, aloud.
 reason | Lost faith on the pass one evening, and found it the next morning, in the middle of the grey herd.
 kin | An abbess, {woman}, alive, did the raising by means of proverbs and a stick, and the proverbs hurt more. Father and mother gave the child away in a famine, for its own good, and theirs.
-kin | Father, {man}, alive, has come to the gate each year with a cheese and has asked whether it was finished yet. Mother, {woman}, dead, would have liked a rider.
-kin | An older brother, {boy}, is a novice in the same house and has reported everything for years, out of love. Mother, {woman}, alive, gets the reports as well.
+kin | Father, {man}, alive, has come to the prayer tent each year with a cheese and has asked whether it was finished yet. Mother, {woman}, dead, would have liked a rider.
+kin | An older brother, {boy}, is a novice in the same tent and has reported everything for years, out of love. Mother, {woman}, alive, gets the reports as well.
 
 ## River Child
 home | a boat on the only river that has stayed where it was, so far
-home | the ford of the camel road, with a rope, a raft and four words of every language
+home | the summer crossing at the ford of the camel road, with a rope, a raft and four words of every language
 reason | The river got up in the spring and went, and left a family of ferrymen standing on a very good raft.
 reason | Pulled somebody out at the ford who had been dead for a long time and had something to deliver to the City.
 reason | Can hear water under the grass, in the dry bed, and it is saying the same thing backwards.
@@ -319,7 +319,7 @@ kin | Mother, {woman}, alive, sews signs into children's caps, for other people'
 home | the back of a camel, between the bandages and the soup
 home | the Marrow Tents of the City, on the threshold, until it was noticed that it was one
 reason | Was called to a birth, in the open, at night, and what was born got up at once and thanked them by name.
-reason | There is an illness in the winter camps in which people sit down, smile, and do not wish to get up. It has come from a village with a fence.
+reason | There is an illness in the winter camps in which people sit down, smile, and do not wish to get up. It has come from the bakers who follow Sixty Wheels.
 reason | Sewed up a man who was wanted by both sides, and since then both have been sending presents.
 reason | Has a list of all those who could not be helped, and the City is in the habit of asking for lists.
 reason | An old healer in the Marrow Tents recognised the seam on somebody's back and has sent for the one who had sewn it.
@@ -331,7 +331,7 @@ kin | A teacher, {man}, alive, has left the camel, the soup and all of his debts
 home | a camp of nine clans' leftovers, between two hills, where everybody rides away when anybody arrives
 home | the side of the wall that was the right one the year before last
 reason | The Red Threshold came to breakfast. They had a list, and there was a mistake in it, and they apologised to the only one who was left.
-reason | The village has been wiped off the map by the Stone House, by an oversight, and since then things have been happening to it accordingly.
+reason | The camp's whole grazing road has been wiped off the map by the Stone House, by an oversight, and since then things have been happening to it accordingly.
 reason | Has counted how many were behind when they fled, and how many when they arrived, and there were more.
 reason | The horse that carried three of them out has died of it, and is owed something.
 reason | Has only two pictures of home, and in one of them a rider of the City is holding the torch, or is putting it out.
@@ -342,30 +342,30 @@ kin | A neighbour, {woman}, alive, took somebody's hand in the dark, and only wh
 ## Workshop Apprentice
 home | the Grease Yard, on a shelf above the vat
 home | a bow maker's tent full of horn, sinew and glue, where nobody may laugh while it dries
-reason | Has built a spoke into the ninth wheel that does not belong there, and since then the house next door has been trembling.
+reason | Has built a spoke into the ninth wheel that does not belong there, and since then the next cart has been trembling.
 reason | The master's last bow is for a rider of the City, and it is too good. He has asked them to deliver it, and to miss somebody with it on the way.
 reason | Has found a drawing behind the vat, and the master slapped them, and then wept, and gave them money for the journey.
 reason | Can tell by ear what is about to break. It is the whole town.
 reason | There is one wheel in the yard that nobody has ordered. It is finished each spring, and it is always a little larger.
-kin | Father, {man}, alive, wheelwright, has never been farther than the third row, and has built axles for the end of the world. Mother, {woman}, alive, dreams of departing, and he greases for it.
+kin | Father, {man}, alive, wheelwright, has never ridden farther forward than the third row, and has built axles for the end of the world. Mother, {woman}, alive, dreams of driving the first cart, and practises calling the teams in her sleep.
 kin | Mother, {woman}, alive, glues bows, and is in a bad temper in damp weather, like them. Father, {man}, alive, stays out in the rain.
 kin | A master, {man}, alive, has beaten the trade into them and has carved them a small horse for each blow. There are a great many small horses.
 
 ## Village Child
-home | Barley Stop, behind the fence, second house from the well
-home | a huddle of thirteen clay huts by the wall that pays its taxes to both sides
+home | Barley Stop, the travelling village of bakers, on the second oven cart with the bread cooling under the bed
+home | a village of thirteen carts that follows the wall and pays its taxes to both sides
 reason | Got away from Barley Stop. It was done by running and by not saying goodbye, as one does not get beyond that.
-reason | At home they have all been sitting in the same position since the harvest, and Mother has turned her face away from the sun once, towards the road.
+reason | At home they have all been sitting in the same places on the carts since the harvest, and Mother has turned her face away from the sun once, towards the road.
 reason | The Dun Horses took the sheep, the fort took the barley and the drummer took a good look around and refused his fee.
 reason | Was laughed at in the town because of the way they said "home".
-reason | Somebody must go and ask up there whether one may plough. They had drawn straws, and straw is what they have.
-kin | Father, {man}, alive, has not got up since the barley was brought in. He is well. Mother, {woman}, alive, sits beside him, and it was she who opened the gate.
+reason | Somebody must go and ask up there whether one may eat the bread of the third harvest and still ride away. They had drawn straws, and straw is what they have.
+kin | Father, {man}, alive, has not got up since the barley was brought in. He is well. Mother, {woman}, alive, sits beside him, and it was she who harnessed the team.
 kin | Mother, {woman}, alive, pays the fort in barley and the riders in beer, and lies to both in their own language. Father, {man}, alive, is hidden from both of them. A sister, {girl}, brings him his food.
-kin | A grandfather, {man}, alive, planted the first field, as a bet. Father and mother are lying in it. He has never been paid.
+kin | A grandfather, {man}, alive, followed the wild barley all the way to the snow line, as a bet. Father and mother lie up there. He has never been paid.
 
 ## Criminal Runner
-home | Downwind, in a hole with a lid, with a view of the fire
-home | the loft above the second Milk Tent, where the winnings are counted
+home | Downwind, in a tea chest with a lid, with a view of the fire
+home | a sling under the roof of the second Milk Tent, where the winnings are counted
 reason | Carried letters between two people who were going to kill each other, read them, and put in a kind word now and then, and now both of them want to know who that was.
 reason | Has stolen something from the Rut that somebody up there is missing very much, and it is warm.
 reason | Nergui gave them a day. She has said: there is one place where they will not look for you, and pointed at the dust.
@@ -388,7 +388,7 @@ kin | Mother, {woman}, alive, sews saddles, and by the seat she recognises every
 kin | A grandfather, {man}, alive, is blind and paints. Nobody has told him so. Father and mother take turns to praise it.
 
 ## Border Scout
-home | a hole in the ground with a view of the wall, dug by a grandfather and improved since
+home | a winter lookout with a view of the wall, dug by a grandfather and improved since
 home | a relay post with nine horses, one day from anywhere
 reason | Has drawn the only true map of the Rut, and it is different each time that one unrolls it.
 reason | Saw something on the horizon that was counting them, too.
@@ -401,7 +401,7 @@ kin | A relay rider, {man}, alive, found the child at the post one morning, toge
 
 ## Ancestral Shrine Keeper
 home | a tent at the foot of a mound that has moved nine times, with the tent behind it
-home | a cairn with a wooden box in it, and one does not ask about the box
+home | a watch tent beside a cairn with a wooden box in it, and one does not ask about the box
 reason | The ancestor has moved without leaving word. For the first time there was only flat grass in the morning.
 reason | Offerings have been laid down for a hundred years, and since the spring there have been some in return.
 reason | Has to report to the City that there is one Khan too many.
@@ -425,7 +425,7 @@ kin | A troupe of nine did the raising, and the chief, {woman}, alive, has kept 
 
 ## Canal Hauler
 home | a rope gang from the Empire that was marched north to pull stones and was left standing at the last one
-home | a barge on wheels that a governor had sent to the Steppe, and it lies there still
+home | a barge on wheels that a governor had sent to the Steppe, now drawn by twenty oxen in search of a river
 reason | Hauled the first milestone of a road that does not exist, and was paid with the title to it.
 reason | Has drawn barges past the same drowned village for years, and up here somebody has greeted them from there.
 reason | A rope has two ends. Theirs has been under tension ever since they came past the wall, and nobody is standing there.
@@ -436,8 +436,8 @@ kin | A gang of ten, all on one rope, the first is {man}, alive, did the raising
 kin | Mother, {woman}, alive, cooks for the gangs on the towpath and does not know in what country the child is. Father, {man}, drowned, holding on to the rope, as he had been told to.
 
 ## Registry Debtor
-home | a room in the Stone House's lower floor, until the window was under the ground
-home | a hut by the wall with a number on it, and the number is a sum
+home | a room on the lower floor of the Stone House, with a fine view of the oxen's backs
+home | a cart that goes from fort to fort with a number on it, and the number is a sum
 reason | Has fled from a debt into a land where nobody can write, and the debt has learned to ride.
 reason | The Bureau pays off the debts of anybody who settles. One has to sign that one will never go away again, and for one's children as well.
 reason | Father's tax was reckoned in the wrong column. It would come to nine horses, or one child, says the envoy, and he has turned the page very quickly.
@@ -485,7 +485,7 @@ kin | A trainer, {man}, alive, bought them by weight. He has made a good profit,
 
 ## Ronin's Child
 home | the tent of a swordsman without a lord, who has moved from khan to khan and has outlived them all
-home | a hut Downwind with one very good sword on the wall and nothing beneath it to eat
+home | a cart Downwind with one very good sword hung from the roof and nothing beneath it to eat
 reason | Father swore to follow his khan into death, and has been about to set off for twelve years.
 reason | The sword from Yamato has notches in it, and one of them is for somebody up in the City who does not know it.
 reason | A lord who has been dead for years sends his men an order each autumn, sealed, and this time it concerned the child.
@@ -512,7 +512,7 @@ home | behind the oxen of the City, in the feed cart, under a tarpaulin
 home | the pen of the only elephant north of the mountains, a present for a khan, in felt trousers
 reason | Came over the pass with an elephant who had been given away, and she died of homesickness, on the third day of spring, leaning on somebody.
 reason | Old Blue took hay out of their hand. He has not done that for forty years, not from anybody, and people have begun to whisper.
-reason | Can talk with big animals. One of them, under the town, has a toothache.
+reason | Can talk with big animals. One of them follows the town under the grass and has a toothache.
 reason | The oxen of the third ring lay down in the yoke, all at one time, looked at the feed boy, and said a word.
 reason | Has promised the elephant to bring her bell home, and the road there leads through somebody with more influence.
 kin | Father, {man}, alive, leads forty oxen by means of sighs. Mother, {woman}, alive, has been on the point of leaving him since the second ox. A sister, {girl}, sighs better already.

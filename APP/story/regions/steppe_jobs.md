@@ -4,7 +4,7 @@ time, and only the game master is told.
 
 ## Steal a horse back
 Rope Street | 5 | 2
-Bay, white foot, second rope. It belongs to a widow. Bring it to her and forget the house.
+Bay, white foot, second rope. It belongs to a widow. Bring it to her and forget which cart was hers.
 - The widow has a husband. He is the one who sold it, and he is sleeping between its legs.
 - The horse does not want to go. It was she whom it had run away from.
 - There are two bays with a white foot. One of them has a rider in it, says the boy, and he does not mean on it.
@@ -23,11 +23,11 @@ Put on his coat. Sit with your back to the door till midnight. Drink what he dri
 - The coat has a hole in the back, neatly mended, and one before it, and one before that.
 - He is having himself seen in three places tonight, and in one of them he will be killed, and he has let the bones decide which.
 
-## Bring somebody across the wall
+## Bring somebody in from the wall
 The Rut | 8 | 3
-Eleven people from the forts, on foot, with a child. They have to be past the Dun Horses by morning. No fire.
+Eleven people from the forts, on foot, with a child. They followed the wheel tracks north and reached the Rut this evening. They have to be past the Dun Horses by morning. No fire.
 - One of the eleven is a clerk and is writing everything down in small letters inside his sleeve.
-- They were twelve. No one says it. They look at the child, and the child is looking back at the wall.
+- They were twelve. No one says it. They look at the child, and the child is looking back down the road.
 - The Dun Horses let them pass, all of them, and salute, and that is much worse.
 
 ## Dig where the grass is green
@@ -42,11 +42,11 @@ The White Line | 4 | 2
 Ninth pole, third row, blue bead. She wants it back. Go when the wind is low.
 - It is not hers. She wants to know who it is that has kept faith with him all this time.
 - When it is off the rope the others all swing round.
-- Somebody is sitting under the ninth pole and has been waiting for years for a person who would come to steal precisely this one.
+- The driver of the cart that carries the ninth pole has been waiting for years for a person who would come to steal precisely this one.
 
 ## Lie down in a tent and be ill
 The Drum House | 7 | 2
-Udval has to be out of her house for one night. Be ill. Be so ill that she rides out for you.
+Udval has to be off her cart for one night. Be ill. Be so ill that she rides out for you.
 - She rides out, and comes back, and what she has got by the hand is not {name}'s.
 - She knows. She has been ill of waiting for a night on which somebody would rob her, and has left the thing on the table, with instructions.
 - While she is away the other drum begins, and it is coming up the ladder.
@@ -61,7 +61,7 @@ Buri's black stallion. Everybody is to say by tomorrow that he bites. He does no
 ## Take the envoy's boots
 The Stone House | 5 | 2
 The left one. In the heel there is a paper. Put the boot back. He sleeps badly, so go through the lower floor.
-- The lower floor has been under the ground for years. Somebody has furnished it.
+- At a ford the clerks put the lower floor on a cart of its own to lighten the load. That cart is still on the far bank.
 - There are eleven letters in it, all the same: he begs to be called home. Not one was sent on.
 - He is awake and is sitting on the bed. He holds out the boot, and asks only that it should look like robbery.
 
@@ -82,7 +82,7 @@ The man with the sack needs six by weight. He pays by the pound. You are only to
 ## Keep the wolves company
 The Shoulder-Blade Heap | 6 | 1
 They come at midnight for the marrow. Sit there. Do not run. She wants to know what they talk about.
-- They are talking about the town, house by house, and which of them is the heaviest.
+- They are talking about the town, cart by cart, and which of them is the heaviest.
 - One of them sits down too close, and it has a braid behind its ear, with a white bead.
 - They fall silent, and the one in front puts a bone down at the listener's feet, with a fresh crack in it.
 

@@ -543,6 +543,7 @@ class Scene:
         today = days.season(self.land, world.now)
         here = [f"{today['name']}. {today['about']} The sky today: {today['sky']}.",
                 f"{clock_label(world.now)}, in the reign called {world.reign}. {place['name']}{', in ' + inside['name'] if inside else ''}: {place['about']}", signs.shape(self)]
+        here += filter(None, [atlas.camp(self)])
         here += [f"- {fact}" for fact in world.notes(place["id"], "fact", 6)]
         if self.away:
             here.append(f"{self.away} days have passed since this character was last seen. Say in a sentence how they got by, then go on.")

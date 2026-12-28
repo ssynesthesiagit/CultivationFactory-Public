@@ -24,9 +24,9 @@
 - The one who is coming in was told that she would be sitting here. He has left his coat open.
 - She has got the wrong tent. It is the one with the blue patch, and somebody is standing in there, waiting for a grown man.
 
-## One can hear something under the ground if one puts one's ear to the floor mat. An old man in the row has shown it to {name}. It goes tock, a long pause, tock. The whole row is lying with one ear to the ground by now, and somebody counts between the beats. There are eighty. Last night, says the old man, there were ninety. He is cheerful about it. When it gets to be none, one will probably know what it was. Oyuna has come along the row and has struck them all over the head with the ladle, and she was very pale.
+## One can hear something under the cart if one puts one's ear to the floor mat. An old man in the row has shown it to {name}. It goes tock, a long pause, tock. The whole row is lying with one ear to the boards by now, and somebody counts between the beats. There are eighty. Last night, says the old man, there were ninety. He is cheerful about it. When it gets to be none, one will probably know what it was. Oyuna has come along the row and has struck them all over the head with the ladle, and she was very pale.
 - It is the City. It has a loose wheel, and the ground carries it a long way, and nobody up there knows about it.
-- She has lain with her ear on that spot for thirty years. She knows what it is. It is not getting faster, it is coming nearer.
+- She has put her ear to that same board at every halt for thirty years. She knows what it is. It is not getting faster, it is coming nearer.
 
 ## The knot reader has tied a strand of white wool into each candidate's hair, so that somebody can say in the evening whom they belong to. {name}'s was the last from the ball. Now a boy has come running: there had been a mistake. The white wool was from a shroud. All forty have it in their hair. One may not cut it before the trial is over. The older ones have gone quite silent, and a few have begun to lay bets, and somebody has asked for whom the shroud was. The boy does not know. It was a big one.
 - It is the same each time. Checheg sends the boy along behind, and next morning there are fewer people at the Last Hitching Post.
@@ -64,7 +64,7 @@
 
 ## {who} has got off the horse because the horse has stopped. It has stopped in front of {name}, and it will not go on. It has looked at them and breathes in time with them. {who} has pulled, begged and offered a carrot. They are getting red in the face, since people have stopped to watch and everybody knows what it means. By custom the horse belongs from now on to whoever it has chosen, or at least the question has been put. {who} has raised it by hand. They have not said anything yet. They have put one hand on its neck.
 - It did not choose anybody. {name} smells of something that it was promised as a foal.
-- It has done this before, in three other towns. {who} shares with it, and is very good at the part with the hand.
+- It has done this before, in three other camps. {who} shares with it, and is very good at the part with the hand.
 
 ## Two fingers, a pinch of tobacco, a sheep's bone: {who} is laying a wager with the world. They have sworn to take nothing that is not given to them, and not to ask for anything, for a year. There are nine days left to go. Now they have fallen into a hole, up to the chest, and it is full of water, and it is freezing. They are greeting {name} very heartily and are talking about the weather. They may not ask. They are looking at the rope in {name}'s hand, and have begun to describe, in general terms, what a splendid thing a rope is.
 - In the year they have been given eleven coats, a camel and a wife, and it is she who dug the hole.
@@ -128,9 +128,9 @@
 
 # A town
 
-## A house has moved. It is no more than a hand's breadth, but the wheels are out of their hollows, and the whole street has come together and is not saying anything. {who} lives in it. They were asleep. If it is known that the first house has set out, says somebody, all of them must go, tonight; that has always been the agreement. Nobody wants to. There is a cradle, and an oven, and Granny. {who} would like to have it that they had been drunk and had leaned against it. They need a second person who was leaning too. They look at {name}.
+## The first cart of Sixty Wheels has rolled forward a hand's breadth in the night. The drivers have gathered round the tracks in silence. {who} lives in it. They were asleep. If the first cart set out on its own, the whole town must follow it today. If somebody pushed it, the town gets five more days on good grass. {who} will give a sheep to {name} to say they got drunk together last night and leaned against it.
 - It was pushed. The neighbour has wanted that hand's breadth for thirty years.
-- They are all out of their hollows. {who}'s is only the one with the squeaking wheel.
+- All sixty carts went forward in the night with the oxen out at grass. {who}'s is only the one with the squeaking wheel.
 
 ## A horse has given evidence. The Grey Mare was led up to {who} before all the people, breathed on them, and lay down at their feet. No one has ever seen that. It is neither guilty nor innocent. The boy who holds her has looked up the custom, and there is none. {who} stands there and is accused of having sold a neighbour's child to the forts, and the neighbour has a rope in her hand. {who} says quietly to {name}, who happens to be standing nearest, that they did not do it. The mare has shut her eyes.
 - She knew {who} forty years ago, or somebody who smelled like that, and she has lain down as one does before a rider.
@@ -140,11 +140,11 @@
 - Somebody was cheated at this table, and his bones were made use of. He is making up for it with interest, and the circle knows him.
 - {who} has asked for it. "Let me win till I have had enough", they said, and spat, and gave the bones a kiss.
 
-## A bride is to be abducted in this street tonight, by arrangement, with ribbons on, and everyone has been drinking since noon. {who} is the bridegroom's brother and holds the horses. Now they have come up to {name}, sober, in a sweat. Two parties are here. The other one has ribbons on too. They have the same song, but they have knives under their coats, and nobody has arranged it with them. The bride's father is laughing and has just opened to those who knocked first. {who} asks {name} to go in through the back and to carry somebody out, no matter whom.
+## A bride is to be abducted from this row of carts tonight, by arrangement, with ribbons on, and everyone has been drinking since noon. {who} is the bridegroom's brother and holds the horses. Now they have come up to {name}, sober, in a sweat. Two parties are here. The other one has ribbons on too. They have the same song, but they have knives under their coats, and nobody has arranged it with them. The bride's father is laughing and has just opened to those who knocked first. {who} asks {name} to go in through the back and to carry somebody out, no matter whom.
 - The second party are her own brothers. They have found out what the bridegroom did with the last one.
 - The bride arranged both. She wants to see who fights better, and then to ride off with the horses.
 
-## {who} is standing in front of the White Line and is holding a braid that has just come off the rope in the wind. It must not touch the ground. That it has not done. They caught it. Now it belongs to them, by custom, and whoever has it has to put right what was broken by it. It is a white one with a white bead: a marriage. It has two names on it. One of them is here in the town; that person sells milk three streets away and has five children by somebody else. {who} asks {name} to come along when they knock. They do not know what one says.
+## {who} is standing in front of the White Line and is holding a braid that has just come off the rope in the wind. It must not touch the ground. That it has not done. They caught it. Now it belongs to them, by custom, and whoever has it has to put right what was broken by it. It is a white one with a white bead: a marriage. It has two names on it. One of them is here in the town; that person sells milk three carts away and has five children by somebody else. {who} asks {name} to come along when they knock. They do not know what one says.
 - The milk seller has been waiting for it for twenty years, and has a bag behind the door.
 - The braid has not fallen off. Somebody up there on the pole cut it down, and is watching who caught it.
 
@@ -156,19 +156,19 @@
 - {who} died last night, of a fall, and has not noticed. The dogs have, and they are only being kind.
 - Something has ridden back in {who}'s coat. The real one is on foot and will be here in an hour.
 
-## The Stone House has sunk by a whole floor at one go. It was at noon, with a sigh, and there are officials in there. One can see hands at a window that is only a slit by now. All of the people have come to look, and nobody is helping, since one does not touch a house that has been ill for so long. {who} is one of the cooks in there and had just gone out for water. They have a bucket in their hand. They are running from one to the other. Something is pulling at the bucket's shadow. {who} asks {name} to hold their feet.
-- There was a cavity under it. It has a floor, and on the floor there is a carpet, and it has been swept.
-- The envoy has cut through the last beam himself. He has sent everybody out, and then the cook came back for the bucket.
+## At noon the oxen pulled the Stone House away from its shadow. Six clerks went with the cart, and six pairs of hands are still knocking at the windows of the shadow. By evening it will be too dark to see them. {who} cooks for the clerks and knows each hand by the way it holds a bowl. They have lowered a bucket into one of the windows. Something is pulling on the rope. {who} asks {name} to hold their feet while they lean in to look. They offer the whole kitchen's share of the tea if the clerks come out.
+- The clerks on the cart are shadows. The real clerks can climb out if somebody backs the cart up until the two doors meet.
+- The hands belong to the shadows. They have done the clerks' work every night for nine years and mean to stay behind until they get their pay.
 
-## A great cauldron of mutton fat has been tipped over in the Grease Yard, and it is running down the street, hot, golden, ankle-deep, and cooling. Everything that stands on it slides. The houses have begun to move, quite gently. {who} has stuck a beam under the first one and is leaning on it with all their strength. Behind that house there are nine others, and at the bottom there stands the ring of tents with the hostages. People are laughing because so many are falling. {who} is not laughing. The beam is bending, and there is another one lying over there, by {name}.
+## A great cauldron of mutton fat has been tipped over in the Grease Yard, and it is running downhill between the carts, hot, golden, ankle-deep, and cooling. Everything that stands on it slides. The carts have begun to move, quite gently, wedges and all. {who} has stuck a beam under the first one and is leaning on it with all their strength. Behind that cart there are nine others, and at the bottom there stands the ring of tents with the hostages. People are laughing because so many are falling. {who} is not laughing. The beam is bending, and there is another one lying over there, by {name}.
 - It has not been tipped over. It has pushed the cauldron off from below. It wanted to come up.
 - It is a very good opportunity. Forty people have noticed it already, and twelve of them are carrying one hostage each.
 
-## In front of the Drum House {who} is standing in for someone else. Their brother lies inside, his soul has got lost, and the drummer has ridden out to fetch it. A relative must sit by the door and call his name, once with each breath, until he is back. {who} has been calling since midnight. Now they have no voice any longer. It only takes someone who can say it, they croak. They write the name in the dust with a finger, for {name}. Before {name} has opened their mouth somebody calls it from the other side of the house, very clearly and rather impatiently.
+## In front of the Drum House {who} is standing in for someone else. Their brother lies inside, his soul has got lost, and the drummer has ridden out to fetch it. A relative must sit by the door and call his name, once with each breath, until he is back. {who} has been calling since midnight. Now they have no voice any longer. It only takes someone who can say it, they croak. They write the name in the dust with a finger, for {name}. Before {name} has opened their mouth somebody calls it from the other side of the cart, very clearly and rather impatiently.
 - It is he himself. He came back long ago and could not get in, for somebody else is lying in there.
 - It is what he owes something to. It has a better voice than all of them, and it has almost got him.
 
-## {who} has bought a coat second-hand from the camel drivers, a good one, with wolf fur. In the lining there is a braid sewn in, a black one, with a bead, and it has a knot that is still warm. They have shown it to the knot reader. She has read it, given it back to them, and closed her stall for today. {who} has it lying in the open hand. They would like to know whether {name} can read knots. The coat fits so well. And they have begun, they say, to think of a certain street with great dislike, and they have never been there.
+## {who} has bought a coat second-hand from the camel drivers, a good one, with wolf fur. In the lining there is a braid sewn in, a black one, with a bead, and it has a knot that is still warm. They have shown it to the knot reader. She has read it, given it back to them, and closed her stall for today. {who} has it lying in the open hand. They would like to know whether {name} can read knots. The coat fits so well. And they have begun, they say, to think of a certain row of carts with great dislike, and they have never been there.
 - The oath goes with the coat. It has been worn by five people so far, and four of them have nearly done it.
 - It is a murder that was promised to nobody in particular. Checheg has once worn the coat herself.
 
@@ -180,7 +180,7 @@
 - He has a third one, and she is standing in front of the curtain and is the only one who is not crying.
 - He really was dead. {who} had tried something out on him. It would be important that he did not get up now.
 
-## A salt carrier has sold {who} a wind. It is in a leather sack, tied up well, and it cost nine silver. {who} has a mill in mind, the first one on the Steppe. Now the sack jerks, and it is pulling northwards, and it has already pulled {who} down three streets on their stomach. It is a child, somebody has called out, there is a child in there! It does sound like that. {who} is holding on with both hands, for it cost nine silver. They call to {name} that they should sit down on it.
+## A salt carrier has sold {who} a wind. It is in a leather sack, tied up well, and it cost nine silver. {who} has a mill in mind, the first one on the Steppe. Now the sack jerks, and it is pulling northwards, and it has already pulled {who} past three rows of carts on their stomach. It is a child, somebody has called out, there is a child in there! It does sound like that. {who} is holding on with both hands, for it cost nine silver. They call to {name} that they should sit down on it.
 - It is a young one. Its mother has noticed it by now, and on the horizon there is a black edge.
 - It is a child. It says so with a great many voices, and it has practised that.
 
@@ -188,17 +188,17 @@
 - The song only sings what somebody has whispered to it at noon. She sits behind the tent and has a list.
 - One can sing along. If one finds a rhyme before it does it has to go on with that.
 
-## {who} has built a house, a real one, of clay, with a chimney, and without wheels, on the edge of the town. They have simply had enough. It has been standing since yesterday. This morning forty people are around it with torches, very quiet, and each of them says that they are only worried. {who} is standing in the door with their arms folded. They are not armed. They have asked {name} in, for a bowl of tea, in front of everybody. It would be a house then in which there is a guest. The threshold is fresh, and has a hand printed in the clay, a small one.
+## {who} has built a clay oven on the back of their cart and means to leave Sixty Wheels at dawn to join the bakers of Barley Stop. Everybody here has heard that whoever tastes the bakers' third harvest has to follow their ovens for life. Forty neighbours have come with hammers to break up the oven before it can take anybody else with it. {who} is standing in the door with their arms folded. They are not armed. They have asked {name} in, for a bowl of tea, in front of everybody. Nobody may break anything on a cart that carries a guest. On the fresh clay of the oven somebody has made the three marks the bakers use for that harvest.
 - There are seven more who have the bricks ready. They want to see first what happens to this one.
 - The clay is from Barley Stop. {who} was given it, and they have been sleeping so beautifully.
 
-## Every ninth person who comes past the well today does not have a reflection in it. {who} noticed it when they were drawing water, and since then they have been counting, with a stick in the sand. They have not told anybody. They only told {name}, for {name} was the eighth. Now they are both standing there. A woman with two buckets is coming down the street, laughing, with a child by the hand, and one cannot say which of the two will be first at the edge. {who} has their foot against the well cover. It is a heavy one.
+## Every ninth person who comes past the well at this halt does not have a reflection in it. {who} noticed it when they were drawing water, and since then they have been counting, with a stick in the sand. They have not told anybody. They only told {name}, for {name} was the eighth. Now they are both standing there. A woman with two buckets is coming between the carts, laughing, with a child by the hand, and one cannot say which of the two will be first at the edge. {who} has their foot against the well cover. It is a heavy one.
 - The well has been counting too. It takes every ninth, and this has been agreed upon since the year in which there was no water.
-- They are all from below. There is a second town, upside down, and nine in ten are on both sides.
+- They are all from below. A second town rolls beneath the first, upside down, and nine in ten are on both sides.
 
-## Someone from the City has gone through the streets before sunrise and has tied a blue thread to nine doors. It has not happened since the old days, and nobody knows any more what it means. There were three opinions by breakfast: honour, tax, or death. {who} has one of them. So has an old potter, who has cut his off and tied it to {who}'s door as well. Now {who} has two. They have one of them in their hand and look along the street, at the door behind which {name} is staying. They have not hidden their hand quickly enough.
+## Someone from the City has gone round the carts before sunrise and has tied a blue thread to nine doors. It has not happened since the old days, and nobody knows any more what it means. There were three opinions by breakfast: honour, tax, or death. {who} has one of them. So has an old potter, who has cut his off and tied it to {who}'s door as well. Now {who} has two. They have one of them in their hand and look along the row, at the door behind which {name} is staying. They have not hidden their hand quickly enough.
 - It is about who is to move into the City, for nothing, for good, and this was to be a surprise.
-- They are the houses under which it can be heard. There will soon be more of them.
+- They are the carts under which the second drum can be heard. There will soon be more of them.
 
 ## {who} has to weep and cannot. Their father died yesterday, and the clan is sitting in a ring, and the eldest child begins, that is the rule, and nobody may eat, drink or go until there has been weeping. They have been sitting since noon. {who} has tried it with an onion. They have come out for a moment and have asked {name}, a complete stranger, to tell them something sad, something real, please. He was not a good man, they say. That is just it. In the tent somebody has started to clear their throat.
 - They all feel the same way. Forty people are sitting in there, and each is hoping that another will say so.
@@ -212,7 +212,7 @@
 - The champion spat out his son's milk tooth. He collects a cow at every fair and pockets the tooth after supper.
 - The little wrestler wrapped a strip of iron round his knuckles to win the calf. The tooth has a sliver of it stuck in the root.
 
-## The Bureau has sent out a schoolmaster to teach the families it settled last spring. He sits on his stove in the market with a map across his knees. A dozen children crouch behind the stove putting on each other's hats. At the end of each lesson {who} walks them round to the front again. They have a hat for {name} and a place at the adults' lesson. The clerk counting heads has nearly reached the number that earns the town its winter grain.
+## The Bureau has sent out a schoolmaster to teach the families it reported settled last spring. He sits on his stove in the market with a map across his knees. A dozen children crouch behind the stove putting on each other's hats. At the end of each lesson {who} walks them round to the front again. They have a hat for {name} and a place at the adults' lesson. The clerk counting heads has nearly reached the number that earns the town its winter grain.
 - The clerk knows each child by name. He put up the grain himself after the frost and needs a full roll to keep his place at the Bureau.
 - The clerk has already sold the grain. He needs the marks of grown pupils on the roll to prove the families have taken up land and owe the Empire rent.
 
@@ -242,7 +242,7 @@
 - One of them remembers one single thing that the other does not, and is ashamed of it.
 - There have always been two. Zaya cuts the hide herself otherwise, and {who} knows by now what is boiled in the third pot.
 
-## {who} was up in a kite basket for a night, to practise, and has come down and is not speaking. They have eaten. They have hung their sash up neatly. Then they sat down beside {name} and drew a picture on the floor with a wet finger: a circle, the Rut, and the town in the middle, and round about it another circle, much bigger, and somebody walking on that one too. They have wiped it away. They ask {name} with their eyes whether they have understood. Tonight, says the list at the ropes, it is {name}'s turn.
+## {who} was up in a kite basket for a night, to practise, and has come down and is not speaking. They have eaten. They have hung their sash up neatly. Then they sat down beside {name} and drew a picture on the floor with a wet finger: the loop the Rut makes round the town's present camp, and round about it another circle, much bigger, and somebody walking on that one too. They have wiped it away. They ask {name} with their eyes whether they have understood. Tonight, says the list at the ropes, it is {name}'s turn.
 - One can see it only from up there, at one hour. It is another city, and it is going round this one, and has got nearer.
 - {who} has not lost their voice. It was the price up there for not being pulled any higher.
 
@@ -360,7 +360,7 @@
 - The knot in it is quite fresh. It says for whom it was cut: so that someone could pay for {name}.
 - It is {name}'s own. Somebody at home has kept it since the first haircut, and has now had to sell it.
 
-## In the evening a man was singing at the fire, a wandering fiddler, and the third verse was about {name}'s village. He had the well in it, the crooked tree, everybody by name. The people laughed. Then came a verse about a night, and a door that was open, and who had gone out by it. No one else at the fire has understood it. {who} saw {name}'s face, and has put a hand on the strings. The fiddler has asked whether it was wrong. He got it from a passer-by, he says, and he would gladly correct it. How should it go, then?
+## In the evening a man was singing at the fire, a wandering fiddler, and the third verse was about {name}'s winter camp. He had the well in it, the crooked tree, everybody by name. The people laughed. Then came a verse about a night, and a door that was open, and who had gone out by it. No one else at the fire has understood it. {who} saw {name}'s face, and has put a hand on the strings. The fiddler has asked whether it was wrong. He got it from a passer-by, he says, and he would gladly correct it. How should it go, then?
 - He has sung it at forty fires. He was paid for it. Somebody wants to see at which one a person's face changes.
 - It was told to him by somebody who was standing outside the door. Up to now {name} had thought that nobody was.
 
@@ -402,7 +402,7 @@
 - Whoever wears it has to kill a man at the Flint. {who} has worn it for three years and has shown it to a great many foreigners.
 - It was his father's. {who} is hoping with all his heart that the foreigner will say that it is much too big.
 
-## A horse has been given to {name}, as one does with guests; for a guest cannot very well go on foot. It does not want to. It has thrown {name} off into the dung, quite gently, for the third time. Forty people are sitting on the fence. It is much better than the fiddler. {who} owns it, and is wiping tears of laughter away. They have made a bet. It is a big one, nine sheep, and it says that by sunset {name} will be up there. They have gone up to {name} now and have stopped laughing. They have not got nine sheep. It has a word, they whisper, but one has to say it without being afraid of it.
+## A horse has been given to {name}, as one does with guests; for a guest cannot very well go on foot. It does not want to. It has thrown {name} off into the dung, quite gently, for the third time. Forty people are sitting on the shafts of the carts. It is much better than the fiddler. {who} owns it, and is wiping tears of laughter away. They have made a bet. It is a big one, nine sheep, and it says that by sunset {name} will be up there. They have gone up to {name} now and have stopped laughing. They have not got nine sheep. It has a word, they whisper, but one has to say it without being afraid of it.
 - The word is an insult, and is about its mother. It loves it when somebody dares.
 - It throws off everybody whom it wants to save something. In the saddle there is a needle from somebody who has bet against them.
 
