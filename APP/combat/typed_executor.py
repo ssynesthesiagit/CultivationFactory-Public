@@ -5951,6 +5951,13 @@ def _speed_becomes(ctx: Context, effect: dict[str, Any], goal: int) -> None:
 
 
 def block_speed(ctx: Context, effect: dict[str, Any]) -> None:
+    if effect.get("after_attack"):
+        current_strike(ctx.engine)["scratch"].setdefault("after_attack", []).append(lambda: _apply_speed(ctx, effect))
+    else:
+        _apply_speed(ctx, effect)
+
+
+def _apply_speed(ctx: Context, effect: dict[str, Any]) -> None:
     from .movement_speeds import MODES
     mode = effect.get("movement_mode")
     if mode == "choose":
@@ -10009,12 +10016,14 @@ def strike_scope(engine: Any, actor: Any, target: Any):
 
     Nested attacks get fresh scratch data and restore their parent even on exceptions.
     Consumers: Kindled Responses arbitration and Complete Aim recipient selection.
-    No events, RNG or persistent state change; non-consumers remain inert.
+    Effects committed for after the attack run only on a completed attempt.
     """
     parent = current_strike(engine)
     engine._trigger_strike = {'actor': actor, 'target': target, 'scratch': {}}
     try:
         yield engine._trigger_strike
+        for apply in engine._trigger_strike["scratch"].get("after_attack", ()):
+            apply()
     finally:
         engine._trigger_strike = parent
 

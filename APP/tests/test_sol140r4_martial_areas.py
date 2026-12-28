@@ -65,7 +65,7 @@ def test_army_field_owner_default_and_flip_commit_reload_replay(tmp_path, monkey
         starts={'team1': [[3, 4], [5, 4]], 'team2': [[4, 4]]})
     caster_hp = combat._load_session(mid).engine.state.actors[LEFT].current_hp
     result, option = _commit_area_action(table, mid, 'Army-Line Chopping Field', {'x': 5, 'y': 4})
-    assert ('Hits allies too:' in option['label']) is (call == 'everyone')
+    assert ('Also hits:' in option['label']) is (call == 'everyone')
     answers = []
     for _ in range(16):
         if result['status'] == 'COMMITTED':
@@ -134,7 +134,7 @@ def test_chain_web_delayed_harm_default_and_owner_flip_after_reload(tmp_path, mo
     monkeypatch.setattr(area_recipient_rules, 'OVERRIDES', path)
     combat, table, mid = table_fight(tmp_path / 'fight', [ability], ally_talents=[])
     result, option = _commit_area_action(table, mid, 'Chain Web', {'x': 4, 'y': 4})
-    assert ('Hits allies too:' in option['label']) is (call == 'everyone')
+    assert ('Also hits:' in option['label']) is (call == 'everyone')
     answers = []
     for _ in range(16):
         if result['status'] == 'COMMITTED': break

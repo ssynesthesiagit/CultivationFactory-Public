@@ -3450,7 +3450,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         mechanics = {**mechanics, technique_id: mechanic}
         action_id = f"action:typed.{short}.forged.{hashlib.sha256(technique_id.encode('utf-8')).hexdigest()[:12]}"
         target_kind, range_ft = _target_kind(mechanic, numbers.get("cl"))
-        cp = int((technique.get("cp_cost") or {}).get("final") or 0)
+        cp = mechanic["cost"][0][0]["amount"]
         pool, choice = _choose_pool(mechanics[mechanic["forged_from"]], action_id, primary, pools, powering) if cp > 0 else (primary, None)
         resource_id = RESOURCE_IDS[pool]
         costs = [(resource_id, cp)] if cp > 0 else []

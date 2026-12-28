@@ -17180,6 +17180,8 @@
    "effects": [
     {
      "type": "move_then_attack",
+     "leap_ft": 60,
+     "safe_landing": true,
      "distance_ft": 120,
      "no_oa": true,
      "ignore_nonmagical_difficult": true,

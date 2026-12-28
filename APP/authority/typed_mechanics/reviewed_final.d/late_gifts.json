@@ -18842,14 +18842,14 @@
        "part_of": "tianxia.subpath.qi.mountain_cleaving_greatblade_cultivator.feature.mountain_weight_stroke",
        "part": [
         "effects",
-        0
+        2
        ]
       },
       {
        "part_of": "tianxia.subpath.qi.mountain_cleaving_greatblade_cultivator.feature.mountain_weight_stroke",
        "part": [
         "effects",
-        1
+        0
        ]
       },
       {
@@ -18862,7 +18862,7 @@
         "part_of": "tianxia.subpath.qi.mountain_cleaving_greatblade_cultivator.feature.mountain_weight_stroke",
         "part": [
          "effects",
-         2,
+         1,
          "on_hit"
         ]
        }

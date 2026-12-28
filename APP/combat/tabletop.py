@@ -3041,9 +3041,9 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
     forged_rows = [] if isinstance(techniques, dict) else [
         {**entry({"record_id": technique["technique_id"], "display_name": technique["name"], "acquisition_cl": technique.get("cl_created")}, "Forged Technique"),
          "economy": ECONOMY_LABELS.get(technique["action_type"].replace(" ", "_")),
-         "text": "\n".join(filter(None, (technique.get("picture"), technique.get("idea"), f"Cost: {'; '.join((str(technique['cp_cost']['final']) + ' CP', *technique['limits']))}.",
-                                        *forged_told(technique, delivered_design(technique), numbers), made_from(technique))))}
-        for technique in techniques or []]
+         "text": "\n".join(filter(None, (technique.get("picture"), technique.get("idea"), f"Cost: {'; '.join((str(mechanic['cost'][0][0]['amount']) + ' CP', *technique['limits']))}.",
+                                        *forged_told(technique, mechanic, numbers), made_from(technique))))}
+        for technique in techniques or [] for mechanic in (delivered_design(technique),)]
     being = sheet.get("being") or {}
     groups = [
         {"key": "aspects", "title": "Aspects", "aspects": aspects},

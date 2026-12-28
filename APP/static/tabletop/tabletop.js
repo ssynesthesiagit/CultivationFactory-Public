@@ -1938,7 +1938,7 @@ function answerMapPick(cell, targetId = null) {
     if (!answer || typeof answer === 'string' || pick.prompt.choice.maximum <= 1) return pick.close(answer);
     pick.choose(answer.option_ids[0]);
   };
-  if (heights.length > 1 || heights.some(row => /Hits allies too:|Allies you can choose:/.test(row.label || ""))) {
+  if (heights.length > 1 || heights.some(row => /Also hits:|You can include:/.test(row.label || ""))) {
     if (pick.choosingHeight) return false;
     pick.choosingHeight = true;
     showChoiceDialog({...pick.prompt, title: heights.length > 1 ? 'Choose the height for this square' : 'Confirm this square',

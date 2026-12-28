@@ -131,7 +131,7 @@ def test_a_forged_zone_is_laid_on_the_map_in_a_fight():
 
     owner = "actor:factory.forger"
     technique = {"technique_id": "tianxia.constructed.forged_technique.test-zone", "name": "Magma Court", "action_type": "action",
-                 "base_form": {"form_id": "zone", "display_name": "Zone"}, "cp_cost": {"final": 3}, "limits": [],
+                 "base_form": {"form_id": "zone", "display_name": "Zone"}, "limits": [],
                  "primary_aspect_effect": {"talent_id": "tianxia.talent.magma.lava_spit_action_15_ft_cone_1_cp", "talent_name": "Lava Spit"}, "augments": [], "drawbacks": []}
     bundle = compile_character({**BASE, "forged_techniques": [technique]}, actor_id=owner)
     engine = Gate2Engine(ROOT, match_seed="FORGED", typed_bundles=(bundle, foe_bundle()),

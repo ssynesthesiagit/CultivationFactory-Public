@@ -108,7 +108,7 @@ def _use(engine, name, target=FOE):
     ready_weapon(engine, requested, ME)
     matches = [c for c in engine.legal_candidates() if c.display_name == name
                or (c.display_name.partition(" — ")[0] == name
-                   and c.display_name.partition(" — ")[2].startswith(("Hits allies too", "Allies you can choose")))]
+                   and c.display_name.partition(" — ")[2].startswith(("Also hits", "You can include")))]
     assert matches, f"{name!r} is not a legal action; legal: {sorted(_legal(engine))}"
     candidate = matches[0]
     before = len(engine.events)

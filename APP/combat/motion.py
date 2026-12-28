@@ -602,7 +602,8 @@ def search_routes(engine, actor, row, feet, used=(), *, flight_end_z=None):
             # keys across terrain/passage scopes in the same menu.
             projected = actor.model_copy()
             with traits(engine, projected, row, through), motion.terrain_for(engine, projected):
-                found = granted_movement.routes(engine, projected, feet, flight_end_z=flight_end_z)
+                mode = "impulse" if row.get("leap_ft") else None
+                found = granted_movement.routes(engine, projected, feet, mode=mode, flight_end_z=flight_end_z)
             for cell, (path, cost, mode) in found.items():
                 if cell not in out or cost < out[cell][1]:
                     out[cell] = (granted_movement.Route(tuple(path), mode), cost, through)
@@ -664,6 +665,12 @@ def striking_routes(engine, actor, target, action, row, weapon=None, destination
         else:
             legal = (engine._target_in_range(at, target, strike)
                      and line_of_effect(engine, at, target=target))
+        if legal and (leap := row.get("leap_ft")):
+            # A visible point on the way divides the launch from the descent.
+            from .senses import perceives_cell
+            path = route[0]
+            legal = any(p.z >= cell.z and (len(path) - 1 - i) * square <= feet - leap and perceives_cell(engine, actor, p)
+                        for i, p in enumerate(path[:leap // square + 1]))
         if legal:
             yield cell, route
 
@@ -823,6 +830,11 @@ def move(ctx, row):
     if route is None:
         return
     start = actor.position
+    if row.get("safe_landing"):
+        # The leap supports its user through the strike, even if the strike costs all their Speed.
+        engine._apply_condition(actor, "condition:typed.leaping", ctx.source, actor.entity_id, expires_on=None,
+                                data={"flight_suspended": 1, "safe_landing": True})
+        ctx.damage_cache["leaping"] = True
     spent, crossed = traverse(ctx, row, route, feet, target)
     if row.get("strike_passed"):
         strike_passed(ctx, row, [start, *route[0]], target)
@@ -856,6 +868,8 @@ def strike_passed(ctx, row, squares, first):
 
 
 def finish(ctx):
+    if ctx.damage_cache.pop("leaping", False):
+        ctx.engine._remove_condition(ctx.actor, "condition:typed.leaping", ctx.source)
     pending = ctx.damage_cache.pop("move_attack_remainder", None)
     if pending is None or not ctx.actor.active or ctx.engine.state.terminal_result is not None:
         return
