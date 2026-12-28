@@ -204,7 +204,7 @@ class Wishes(Dice):
     """Takes what the model wrote down, in its order, wherever a choice is open and the rules allow it. The rest is rolled."""
 
     def __init__(self, wishes: list[str]) -> None:
-        super().__init__()
+        super().__init__(random.random())
         self.wishes = list(dict.fromkeys(wishes))
 
     def pick(self, walk: Walk, name: str, options: list[dict], needs: int, optional: bool) -> list[str]:

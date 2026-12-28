@@ -81,3 +81,54 @@ def test_an_art_goes_with_the_ability_it_is_built_on():
     have = mechanics()
     assert immortal.arts({"immortal_arts": [mine]}, have, who, ["FIRE_BASE_IGNITE"])
     assert not immortal.arts({"immortal_arts": [mine]}, have, who, [])
+
+
+def test_two_common_daos_keep_their_own_dice_in_one_blow():
+    design = {**art(IGNITE, "DESTRUCTION", ["destructive_damage", "durable_form"]), "second_dao": "TRANSFORMATION"}
+    source = immortal.source_of(IGNITE, mechanics())
+    assert immortal.why_not(design, source, {**WHO, "cl": 20})
+    assert immortal.why_not({**design, "second_dao": "TIME"}, source, {**WHO, "cl": 40})
+    fight = Fight(["FIRE_BASE_IGNITE"], cl=21, score=26, qi=30, arts=[design])
+    start = len(fight.e.events)
+    script(fight.e, [19, 19, *[1] * 50])
+    fight.me_uses("The Art", FOE)
+    assert types(fight, start).count("ATTACK_ROLLED") == 1
+    assert fight.pool("qi") == 22 and fight.me.temporary_hp == 4
+    assert [e.payload["hp_damage"] for e in fight.e.events[start:] if e.event_type == "DAMAGE_COMMITTED"] == [34, 4]
+    text = next(a.parameters["typed"]["text"] for a in fight.e.action_catalog.values() if a.display_name == "The Art")
+    assert "4d8" in text and "4d6" in text
+
+
+def test_two_daos_and_two_abilities_pay_the_printed_sums():
+    have = mechanics()
+    design = {**art(IGNITE, "DESTRUCTION", ["destructive_damage", "durable_form"]), "second_dao": "TRANSFORMATION"}
+    price = immortal.price(design, immortal.source_for(design, have), {**WHO, "cl": 21})
+    assert (price["complexity"], price["cp"], price["dc"]) == (2 + 2 - 1 + 4, 2 + 2 + 4, 10 + 7 + 1 + 2 + 3)
+    design = {**art(IGNITE, "RESTORATION", ["hp_restoration"]), "second_source": "tianxia.talent.water.living_current_water_pressure#water_whip"}
+    price = immortal.price(design, immortal.source_for(design, have), WHO)
+    assert (price["complexity"], price["cp"], price["bridges"], price["dc"]) == (2 + 2 + 1, 1 + 2 + 2, 0, 10 + 5 + 2 + 1 + 1 + 4)
+    assert immortal.source_for({**design, "second_source": "FIRE_BASE_IGNITE@Bonus vs Kindled"}, have) is None
+    paired = {**design, "source": design["second_source"], "second_source": "TAL_BRUTE_MOUNTAIN_MOVING_PALM"}
+    cp, focus = immortal.mechanic_for(paired, have, WHO, "art")["cost"][0]
+    assert cp["amount"] == 5 and (focus["resource"], focus["amount"]) == ("martial_focus", 1)
+    guarded = immortal.source_for({**design, "second_source": "tianxia.talent.retribution.stand_in_my_guard"}, have)["effects"]
+    assert [row["type"] for row in guarded] == ["attack", "remove_condition", "extra_targets"]  # what is for friends is not done to the foe
+    # what the second ability asks, the Art asks: Concentration, a rest, a state
+    made = lambda key: immortal.mechanic_for({**art(IGNITE, "DESTRUCTION", ["destructive_damage"]), "second_source": key}, have, {**WHO, "cl": 21}, "art")
+    assert made("tianxia.subpath.qi.cultivator_of_seals.feature.chains_of_qi")["duration"]["concentration"]
+    assert made("TAL_BRUTE_MOUNTAIN_MOVING_PALM")["use_limit"] == "once_per_long_rest"
+    assert made("FORMATIONS_BASE_KILLING_LINE")["activation"]["requires_state"] == "killing_line"
+
+
+def test_restricted_mandate_falls_only_for_a_leading_or_major_source_from_26():
+    from creation.immortal import Workshop
+    from tests.h1_support import sheet
+    from tests.test_mythic_realms import _talents
+
+    design = art(IGNITE, "HEAVEN", ["sanction"])
+
+    def mandate(cl, fire):
+        workshop = Workshop(sheet([*_talents("water", 6), "FIRE_BASE_IGNITE", *_talents("fire", 6)[:fire - 1]], cl=cl))
+        return immortal.price(design, workshop.source(design), workshop.who)["complexity"]
+
+    assert (mandate(25, 2), mandate(26, 1), mandate(26, 2), mandate(26, 7)) == (9, 9, 8, 8)

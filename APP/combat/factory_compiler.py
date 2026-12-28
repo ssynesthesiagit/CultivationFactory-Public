@@ -2803,7 +2803,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     from . import immortal
 
     # An Immortal Art is one more ability, written from its design and from the ability it is built on.
-    who = {"cl": int(numbers["cl"]), "pb": pb, "mod": int(numbers["key_mod"]), "pool": max(pools.values())}
+    who = {"cl": int(numbers["cl"]), "pb": pb, "mod": int(numbers["key_mod"]), "pool": max(pools.values()),
+           "major": [aspect for aspect, gifts in dao.daos.items() if "Dao Body" in gifts]}
     if only_owned:
         return {"mechanics": {**{key: mechanics[key] for key in ids if key in mechanics}, **immortal.held(owner_sheet, mechanics)}, "who": who, "numbers": numbers, "aspect_names": authority["aspect_names"]}
     arts = immortal.arts(owner_sheet, mechanics, who, ids)
@@ -4181,6 +4182,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     from . import concentration
 
     bundle["texts"] = {key: art["text"] for key, art in arts.items()}  # what the abilities its owner made say of themselves
+    bundle["texts"].update(dao.texts)
     bundle["realm_gifts"] = dao.shown(realm_gifts.values())
     bundle["core_powers"] = [{"record_id": key, "display_name": row["name"], "full_description": row["text"]} for key, row in creature.items()] if core else []
     bundle["concentration_rules"] = {"capacity": str(concentration.rules().get("capacity") or "cultivation_level"),

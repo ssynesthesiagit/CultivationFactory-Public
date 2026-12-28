@@ -151,13 +151,20 @@ class Sheets:
         return went
 
     def match(self, sides, ground, how, by_hand=True):
-        self.how = how
+        self.how, self.hands = how, {self.actor(one) for one in sum(sides, []) if one["kind"] == "player" and by_hand}
         assert all(self.of(one) for side in sides for one in side)
         self.fights.append((*([one["name"] for one in side] for side in sides[:2]), ground["plan"]["name"], by_hand))
         return f"MATCH-{len(self.fights)}"
 
     def over(self, match):
         return False
+
+    def by_hand(self, match):
+        return self.hands
+
+    def plays(self, match, hands):
+        self.hands -= {*map(self.actor, hands)}
+        return not self.hands
 
     def fought(self, sides, match):
         """``goes``: the side that wins and, by name, what somebody has left. Of the others, those who lost are down, and whoever stands by has changed nothing."""
@@ -1796,8 +1803,9 @@ def test_a_foundation_shows_itself_and_is_proved_before_it_takes_its_form(play, 
     scene, sheets = gm.Scene(world, who["party"], who["player"]), []
     assert "Rusted Oath" in str(scars.leave(scene.actor, "gate", 3)) and [mark["treats"] for mark in scene.actor["data"]["marks"][1:]] == ["Oil. Rub it in."]  # what is grave goes through to it
     for _ in range(2):
-        body.Bodies.bears(SimpleNamespace(table=SimpleNamespace(strain_foundation=lambda *told: sheets.append(told))), scene.actor, [])
-    assert sheets == [(scene.actor["data"]["project"], True)]  # and its powers are silent in a fight, too
+        scene.actor["data"]["lived"] = {"HOLD": 3}
+        body.Bodies.bears(SimpleNamespace(table=SimpleNamespace(strain_foundation=lambda *told: sheets.append(told), live_by=lambda *told, **by: sheets.append(told + (by,)))), scene.actor, [])
+    assert sheets == [(scene.actor["data"]["project"], True), (scene.actor["data"]["project"], {"nature": "gen", "lead": dao.every()[dao.leads(scene.actor)]["record"]})]  # and its powers are silent in a fight, too, where the computer plays them as they have lived
     with world.saving():
         scene.keep()
     assert play.game.view(who["party"], who["player"])["arts"]["foundation"]["silent"] == "Rusted Oath"
@@ -2344,6 +2352,7 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     seen = play.act(who, "Three of them have Kuang Ren and Lu Shan against the wall.", "TIME | 1 minute\nPERSON | Lu Shan | an outer disciple, twenty | | here\nFIGHT | three outer disciples | Kuang Ren and Lu Shan | blood")
     assert seen["fight"]["mine"] is None and seen["fight"]["joins"] and seen["fight"]["names"][1] == "Kuang Ren and Lu Shan"
     three = seen["fight"]["sides"][0].split(", ")[::2]
+    assert all(world.named(name, "person")["data"].get("crowd") for name in three) and "crowd" not in world.named("Kuang Ren", "person")["data"]
     seen = play.act(who, "YES", "The three go down.", "TIME | 1 minute", text="I stand back and watch.")  # it has been fought while the story was read
     assert sheets.fights[-1] == (three, ["Kuang Ren", "Lu Shan"], yard, False) and not seen["fight"] and seen["you"]["hp"] == 3
     assert "while" in play.asked[-2] and "takes no part in it" in play.asked[-2] and all(world.named(name, "person")["data"]["fought"] for name in three)
@@ -2764,7 +2773,10 @@ def test_players_characters_meet_in_blood_in_a_bout_and_in_a_tournament(play, mo
 
     assert goes_at("bout")["fight"]["names"] == [my, name] and look(friend)["fight"]["mine"] == 1
     had = attained(who)
-    play.act(who, "Down.", "TIME | 1 minute", kind="fight", text="")
+    play.act(who, kind="fight", text="board")
+    play.act(who, kind="fight", text="")  # they let the game play for them, and their friend goes on by hand
+    assert [(look(one)["fight"]["given"], look(one)["fight"]["hands"]) for one in (who, friend)] == [(True, name), (False, "")]
+    play.act(who, "Down.", "TIME | 1 minute", kind="fight", text="")  # and for the friend as well, who has left
     assert look(friend)["you"]["hp"] == 1 and not look(friend)["you"]["beaten"] and attained(who) > had
     goes_at("blood")
     had = attained(who)
@@ -2992,6 +3004,7 @@ def test_a_war_is_fought_all_around_the_player_and_goes_on_without_them(play, mo
         seen = push()
         assert seen["great"]["number"] == number and seen["great"]["left"][1] < this["strong"][1] and not any(foe in seen["fight"]["names"][1] for foe in foes)
         assert ("leads them all" in play.asked[-2]) == (number == 3) and "Further along, " in play.asked[-2]
+        assert [world.named(foe, "person")["data"].get("crowd") for foe in seen["fight"]["names"][1].replace(" and ", ", ").split(", ")] == [None if number == 3 else True, True, True]  # whoever leads them fights like a person
     seen = push()
     fights = sheets.fights[before:]
     assert len(fights) == 9 and seen["standing"]["merit"] == 60 + 45 and not seen["fight"] and this["ends"][1] in said()

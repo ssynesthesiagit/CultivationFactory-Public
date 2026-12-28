@@ -62,7 +62,7 @@ def make(one: Any) -> None:
 
 def asked(smith: Any, count: int, kept: list[dict[str, Any]], got: Any, image: Any = lambda said: None, motif: str = "") -> tuple[str, str, dict[str, Any]]:
     """The question for ``count`` techniques, the shape of its answer, and what to do with each line of that. ``got`` is given each technique."""
-    tasks = smith.choices(count, random.Random(), kept)
+    tasks = smith.choices(count, random, kept)
     told, shape, take, now = [], ['"IMAGE | " image'], {"IMAGE": image}, {}
     taken = {str(word).replace("_", " ") for design in kept for word in design["choices"].values()}
 
@@ -71,7 +71,7 @@ def asked(smith: Any, count: int, kept: list[dict[str, Any]], got: Any, image: A
 
     for number, sketches in enumerate(tasks, 1):
         named = dict(zip(ascii_uppercase, sketches))
-        turns = {letter: {"nothing": design, **smith.turns(design, random.Random(), [*kept, *(other for row in tasks for other in row if row is not sketches)], taken)} for letter, design in named.items()}
+        turns = {letter: {"nothing": design, **smith.turns(design, random, [*kept, *(other for row in tasks for other in row if row is not sketches)], taken)} for letter, design in named.items()}
         taken |= {said.split(" instead of ")[0] for ways in turns.values() for said in ways} - {"nothing"}
         told.append(f"TECHNIQUE {number}\n" + "\n".join(
             f"- {letter}, {smith.table['jobs'][design['job']]['aim']}: {", ".join(smith.made_of(design))}. {' '.join(smith.text(design))}" + (f"\n  Changes: {'; '.join(smith.change(design, *turn) for turn in list(turns[letter].items())[1:])}." if len(turns[letter]) > 1 else "") for letter, design in named.items()))

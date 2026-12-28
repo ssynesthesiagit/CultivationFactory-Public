@@ -116,7 +116,8 @@ def _beside(scene, war: dict, levels: list[int], but: list[int]) -> list[dict]:
 
 
 def _come(scene, what: str, level: int) -> dict:
-    return scene.stranger(what, *_like(level))
+    """One of many, and they fight like it (``crowd``)."""
+    return scene.stranger(what, *_like(level), crowd=True)
 
 
 def _like(level: int) -> tuple[int, int]:
@@ -127,7 +128,7 @@ def _like(level: int) -> tuple[int, int]:
 def _leader(scene, war: dict) -> dict:
     """The one who leads the others, as far as anybody comes in this realm, and carries something."""
     world, level = scene.world, standing.rungs(scene)[-1]
-    each = world.thing(war["leader"]) if "leader" in war else _come(scene, war["leads"], level)
+    each = world.thing(war["leader"]) if "leader" in war else scene.stranger(war["leads"], *_like(level))
     war["leader"] = each["id"]
     if not treasures.among(scene.items(each["id"])):
         treasures.lay(world, treasures.draw(mortal.chance, treasures.carried(level), taken=treasures.there(world)), each["id"], scene.land["key"])

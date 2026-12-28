@@ -256,12 +256,12 @@ def side(scene, parts: list[str], able=(), attacked: bool = False) -> list[dict]
 
 
 def called_up(scene, count: int, what: str, able: bool) -> list[dict]:
-    """So many new people of one kind, each with a name and a face. Mortals are nobody's match on the board, and stay a crowd."""
+    """So many new people of one kind, each with a name and a face. Several at once fight like one of many (``crowd``). Mortals are nobody's match on the board, and stay a crowd."""
     what, out = one_of(what) + ", cultivator" * able, []
     for _ in range(count):
         age = mortal.chance.randrange(16, 30)
         if level := mind.level({"name": "", "about": f"{what}, aged {age}", "data": {}}):
-            out.append(scene.stranger(what, level, age))
+            out.append(scene.stranger(what, level, age, **{"crowd": True} if count > 1 else {}))
     return out
 
 
@@ -584,6 +584,18 @@ def spared(scene, beaten: list[int]) -> list[dict]:
     return marks
 
 
+def _hands(scene, now: dict) -> list[dict]:
+    """Which players' characters in a fight on the board are still played by hand."""
+    actor, hands = scene.world.bodies.actor, scene.world.bodies.by_hand(now["match"])
+    return [one for one in scene.players if one["id"] in sum(now["sides"], []) and actor(one) in hands]
+
+
+def lets(scene) -> list[dict]:
+    """Whom the game is to play from now on: the character themselves, or, if it does that already, whoever is left."""
+    hands = _hands(scene, scene.party["data"]["fight"])
+    return [scene.actor] if scene.actor in hands else hands
+
+
 def view(scene) -> dict | None:
     """What the page shows while a fight is open."""
     now = scene.party["data"].get("fight")
@@ -594,6 +606,9 @@ def view(scene) -> dict | None:
     mine, others = next((number for number, side in enumerate(sides) if scene.actor in side), None), [one for one in scene.players if one is not scene.actor]
     beside = [one for one in sides[mine] if one is not scene.actor] if mine is not None else []
     shown = [", ".join(f"{one['name']}, level {level(one)}" for one in side) for side in sides]
+    over = bool(match) and scene.world.bodies.over(match)
+    hands = _hands(scene, now) if match and not over else []
     return {"sides": shown, "names": [listed(side) for side in sides], "mine": mine, "friend": next((number for number, side in enumerate(sides) if any(one in side for one in others)), None),
             "beside": listed(beside) if beside else "", "aside": f"{listed(aside)} {'stand' if aside[1:] else 'stands'} by." if (aside := fighters(scene, now.get("aside", ()))) else "", "bout": now["bout"], "sprung": now.get("sprung", ""),
-            "bet": bets.view(scene, now, [[level(one) for one in side] for side in sides]) if waits or watched(scene) else None, "waits": waits, "laid": now.get("bets", {}).get(str(scene.actor["id"])), "joins": [] if mine is not None or now["bout"] or match or not may(scene, True) else [0, 1] if not waits else [0] * ("war" in whose["data"]), "match": match, "actor": match and scene.world.bodies.actor(scene.actor), "over": bool(match) and scene.world.bodies.over(match)}
+            "bet": bets.view(scene, now, [[level(one) for one in side] for side in sides]) if waits or watched(scene) else None, "waits": waits, "laid": now.get("bets", {}).get(str(scene.actor["id"])), "joins": [] if mine is not None or now["bout"] or match or not may(scene, True) else [0, 1] if not waits else [0] * ("war" in whose["data"]), "match": match, "actor": match and scene.world.bodies.actor(scene.actor), "over": over,
+            "given": bool(match) and not over and mine is not None and scene.actor not in hands, "hands": listed(friends) if (friends := [one for one in hands if one is not scene.actor]) else ""}

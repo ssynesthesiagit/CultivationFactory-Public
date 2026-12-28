@@ -31,8 +31,8 @@ def actor(one: dict) -> str:
 
 
 def skill(one: dict) -> int:
-    """How well the computer plays them: a player's character as well as it can, everybody else by their own effort, which is theirs for good."""
-    return HIGHEST if one["kind"] == "player" else effort(actor(one))
+    """How well the computer plays them: a player's character and whoever rules as well as it can, everybody else by their own effort, which is theirs for good, and no worse than their realm has taught them."""
+    return HIGHEST if one["kind"] == "player" or "rules" in one["data"] else max(effort(actor(one)), min(HIGHEST, 1 + mortal.realm(fight.level(one))))
 
 
 def over(combat: CombatService, match: str) -> bool:
@@ -60,15 +60,14 @@ def begin(combat: CombatService, sides: list[list[dict]], ground: dict, how: dic
     return match
 
 
-def play(combat: CombatService, table: TabletopService, sides: list[list[dict]], match: str) -> dict:
-    """Have the game play what is left of a fight, and say how it went. Nobody watches, so nothing is drawn."""
+def by_hand(combat: CombatService, match: str) -> set[str]:
+    """Whom of those on the board a player plays."""
+    return {one for one, mode in json.loads(combat._metadata_path(match).read_text(encoding="utf-8"))["participant_control_modes"].items() if mode == "MANUAL"}
+
+
+def went(combat: CombatService, table: TabletopService, sides: list[list[dict]], match: str) -> dict:
+    """How a fight that is over went."""
     everybody = sum(sides, [])
-    if not over(combat, match):
-        for one in everybody:
-            if one["kind"] == "player":
-                combat.set_controller_mode(match, actor_id=actor(one), controller_mode="LOCAL_AUTO")
-    while not over(combat, match):
-        combat.local_step(match, include_match=False)
     end, pages = combat.final_summary(match), combat.controller.remember(combat._load_session(match).engine)
     rows, winner = {row["entity_id"]: row for row in end["actors"]}, end["terminal_result"].get("winning_team_id")
     up = {rows[actor(one)]["team_id"] for one in everybody if rows[actor(one)]["final_hp"]["current"] > 0} & {*TEAMS}
@@ -91,7 +90,10 @@ def _alone(root: Path, data: Path, sides: list[list[dict]], ground: dict, how: d
             (Path(folder) / name).symlink_to(data / name)
         combat = CombatService(root, Path(folder))
         try:
-            return play(combat, TabletopService(combat, Path(folder)), sides, begin(combat, sides, ground, how))
+            match = begin(combat, sides, ground, how)
+            while not over(combat, match):
+                combat.local_step(match, include_match=False)
+            return went(combat, TabletopService(combat, Path(folder)), sides, match)
         except CombatServiceError as error:  # this class cannot be sent from one process to another, and the attempt would end the whole pool
             raise RuntimeError(str(error)) from error
 

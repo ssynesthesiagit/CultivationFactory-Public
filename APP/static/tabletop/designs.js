@@ -14,7 +14,8 @@ const changed = (shown, typed, part) => ({...bare(shown), ...Object.fromEntries(
 /** An Immortal Art raised from a Forged Technique follows its new name: `designs` with `now` as its techniques. */
 export function reforged(designs, now) {
   const before = designs.forged || [], same = designs.immortal && before.length === now.length;
-  return {...designs, forged: now, ...same && {immortal: designs.immortal.map(art => ({...art, source: before.reduce((source, old, i) => source.replace(`forged:${old.name}@`, `forged:${now[i].name}@`), art.source)}))}};
+  const renamed = key => before.reduce((source, old, i) => source.split("@")[0] === `forged:${old.name}` ? source.replace(`forged:${old.name}`, `forged:${now[i].name}`) : source, key);
+  return {...designs, forged: now, ...same && {immortal: designs.immortal.map(art => ({...art, source: renamed(art.source), second_source: renamed(art.second_source || "")}))}};
 }
 
 /** `ask(design, job)` answers what the builder shows; `save(designs, note, name)` takes the new list; `extra(design)` adds buttons to one that is made. */

@@ -432,7 +432,7 @@ def waited(scene) -> None:
     gone = now - max(data["last"], data.get("waited", 0))
     for this in filter(None, (_shared(scene), *(one["data"].get(what) for one in scene.players for what in (*STEPS, "field")))):
         this["until"] += gone
-        data["waited"] = now  # a turn that has to be asked again counts it once
+        data["waited"], scene.away = now, 0  # a turn that has to be asked again counts it once
 
 
 def after(scene) -> list[dict]:

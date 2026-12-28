@@ -28,8 +28,8 @@ def told(shop: Workshop, design: dict[str, Any]) -> tuple[str, str]:
     """One Art that could be, as the model reads it: what it is raised from, and what that adds and asks."""
     source = shop.source(design)
     dao, factors, burdens = immortal.pieces(design)
-    said = lambda parts: " ".join(immortal.spoken(part["says"], design, source, shop.who) for part in parts)
-    does = shop.gives(design["source"])
+    said = lambda parts: " ".join(immortal.spoken(part, design, source, shop.who) for part in parts)
+    does = shop.gives(source)
     return (f"{source['name']} ({does if len(does) < 170 else does[:170].rpartition(';')[0] or does[:170].rpartition(' ')[0]}), raised by the Dao of {dao['name']}",
             f"It adds: {said(factors)}" + (f" It asks: {said(burdens)}" if burdens else ""))
 

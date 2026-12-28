@@ -115,6 +115,7 @@ class SeatRunner:
         self._status = {}
         self._plans = {}
         self._dao = {}
+        self._to_end = set()  # fights that somebody other than a page waits for
         # Timed-out transports cannot create an unbounded queue of live threads.
         self._calls = threading.BoundedSemaphore(4)
         table.decision_driver = self
@@ -177,6 +178,14 @@ class SeatRunner:
             raise TabletopError("SEAT_INVALID", "Only a model seat needs a provider.", 422)
         with _match_lock(mid), _existing_fight_table_lock(self.table._match_dir(mid), mid):
             rows = self.seats(mid)
+            if control == "AI" and self.table._pending_action_path(mid).exists():
+                session = self.table.fights.session(mid)
+                context = self.table.combat.decision(mid, session=session, table_header=True)["context"]
+                pending = self.table._pending_action(mid, context)
+                active = session.engine.state.actors[context["active_actor_id"]]
+                if pending and pending["method"] == "act" and (active.owner_id or active.entity_id) == actor_id:
+                    self.table._save_pending_action(mid, None)  # the computer chooses its own move
+                    fight_stream.publish_changed(mid)
             self.table.combat.set_controller_mode(mid, actor_id=actor_id,
                 controller_mode="LOCAL_AUTO" if control == "AI" else "MANUAL")
             rows[actor_id] = {"control": control, **({"provider_id": provider_id} if control == "MODEL" else {}),
@@ -331,8 +340,9 @@ class SeatRunner:
         owner = (actor.owner_id if actor is not None and not actor.primary_combatant else None) or actor_id
         return rows.get(owner, {}).get("control") == "MODEL"
 
-    def start(self, mid):
+    def start(self, mid, to_end=False):
         """One authorized start per automatic run; reads never drive built-in AI.
+        With ``to_end`` it also goes on when nobody watches any more.
 
         Slice A uses one executor process. A second configured ASGI worker is
         outside this rollout (the per-match OS reservation also prevents two
@@ -347,6 +357,8 @@ class SeatRunner:
             was_paused = self.playback(mid)["paused"]
             if was_paused:
                 self._write_playback(mid, False)
+            if to_end:
+                self._to_end.add(mid)
         if was_paused:
             self._publish_status(mid)
         if self.background:
@@ -1006,16 +1018,22 @@ class SeatRunner:
             return
 
     def _prepare_reaction(self, mid, state, pending, session, rows):
-        """Under the match lock: everything a model reaction needs from the engine. Returns (decide, commit) or None."""
+        """Resume the saved move for an automatic seat, or wait for its player."""
         prompt = pending["reaction"]
         actor_id = prompt["context"]["reactor_id"]
         owner = self._model_owner(rows, state, actor_id)
-        if not owner:
+        automatic = ai_controlled(session.engine, session.engine.state.actors[actor_id])
+        if not (owner or automatic or rows.get(self._owner(state, actor_id), {}).get("control") == "AI"):
             return None
-        view, known = self.own_view(mid, state, actor_id, session)
+
+        def resume(answers):
+            if self.seats(mid) != rows:
+                return False
+            getattr(self.table, pending["method"])(mid, **pending["request"], reactions=answers, defer_menu=True, _receipt=True)
+            return True
+
         raw = pending.get("reaction_context")
         if not raw:
-            automatic = pending["method"] == "auto_step"
             if pending["method"] == "act":
                 # Existing manual pauses can acquire a full context through the
                 # public noncommitting preview; never guess a reaction packet.
@@ -1028,7 +1046,7 @@ class SeatRunner:
                 policy, _ = self.table.combat.policies.for_actor(session.engine.state.current_actor_id)
                 primary = build_decision_context(session.engine, policy, for_ai=True)
                 payload = self.table.combat.controller.choose_primary_action(primary).intent.model_dump(mode="json")
-            preview = self.table.combat.preview(mid, payload, pending.get("reactions", []), controller_preview=automatic)
+            preview = self.table.combat.preview(mid, payload, pending.get("reactions", []), controller_preview=pending["method"] == "auto_step")
             raw = preview.get("reaction_context")
             if raw and any(raw.get(k) != v for k, v in prompt["context"].items()):
                 raise TabletopError("TABLETOP_STALE", "The fight moved on; the table has refreshed.", 409)
@@ -1037,6 +1055,17 @@ class SeatRunner:
         # reaction_choices lists alternative menu contexts for the table's prompt; the
         # primary context is the only one the answer contract validates against.
         context = ReactionContext.model_validate({k: v for k, v in raw.items() if k != "reaction_choices"})
+        if not owner:
+            if (context.choice_trigger or {}).get("gm_adjudication"):
+                return None
+
+            # Replay the move with its earlier answers. Only a still-manual move needs an explicit answer.
+            answers = pending["reactions"]
+            if not automatic:
+                choice = self.table.combat.controller.choose_reaction(context)
+                answers = [*answers, choice.decision.model_dump(mode="json")]
+            return None, lambda _: resume(answers)
+        view, known = self.own_view(mid, state, actor_id, session)
         context = context.model_copy(update={"recent_events": (), "choice_trigger": None,
             **{k: getattr(context, k) if getattr(context, k) in known else None
                for k in ("attacking_actor_id", "protected_target_id", "damaged_target_id")}})
@@ -1104,11 +1133,7 @@ class SeatRunner:
         def commit(answer):
             row = {**prompt["context"], "selection": answer["selection"],
                    "option_ids": [ids[i] for i in answer.get("option_ids", [])], "spend": answer.get("spend", 0)}
-            if self.seats(mid) != rows:
-                return False
-            getattr(self.table, pending["method"])(mid, **pending["request"],
-                reactions=[*pending.get("reactions", []), row], defer_menu=True, _receipt=True)
-            return True
+            return resume([*pending["reactions"], row])
         return decide, commit
 
     def drive(self, mid, *, max_steps=64, _continue=False):
@@ -1205,7 +1230,7 @@ class SeatRunner:
         session = self.table.fights.session(mid)
         if session.engine.state.terminal_result is not None:
             return None
-        if fight_stream.abandoned(mid) and all(ai_controlled(session.engine, actor) for actor in session.engine.state.actors.values() if actor.active):
+        if mid not in self._to_end and fight_stream.abandoned(mid) and all(ai_controlled(session.engine, actor) for actor in session.engine.state.actors.values() if actor.active):
             return None  # nobody watches and nobody plays; the page starts it again when it is opened
         decision = self.table.combat.decision(mid, session=session, table_header=True)
         context = decision["context"]
