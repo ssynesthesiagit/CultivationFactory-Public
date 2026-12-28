@@ -281,8 +281,10 @@ def test_quantum_resumes_server_side_until_terminal_without_browser_wakeup(tmp_p
     combat.set_controller_mode(mid, actor_id=waiting, controller_mode="MANUAL")
     assert runner.drive(mid, max_steps=1) == 1  # a fight someone plays goes on to their turn while their phone sleeps
     combat.set_controller_mode(mid, actor_id=waiting, controller_mode="LOCAL_AUTO")
-    del fight_stream._stream.left[mid]
+    assert runner.drive(mid) == 0
+    runner.start(mid, to_end=True)  # somebody waits for how it ends, page or no page
     assert runner.drive(mid, max_steps=1, _continue=True) > 1
+    del fight_stream._stream.left[mid]
     assert verified(combat, mid)["terminal_result"] is not None
     before = (combat._match_dir(mid) / "Journal.ndjson").read_bytes()
     assert runner.drive(mid) == 0

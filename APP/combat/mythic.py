@@ -29,8 +29,11 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterator
 
+from .immortal import designs
+
 ROOT = Path(__file__).resolve().parents[1]
 KEY = "mythic."
+TELEPORT = "tianxia.talent.space.immortal_technique_true_teleport_post_20_immortal_realm_only"
 GIFTS = ("Mark", "Dao Body", "Dao Territory", "Decree", "Origin", "Dao World")
 PART = dict(zip(GIFTS, ("mark", "body", "territory", "decree", "origin", "world")))  # their names in rules/mythic_realms.json
 LEVELS = (21, 26, 31, 36, 40)
@@ -112,6 +115,10 @@ class Dao:
     def __init__(self, sheet: dict[str, Any], ids: list[str], mechanics: dict[str, Any], cl: int, names: dict[str, str]):
         self.ids, self.mechanics, self.cl, self.names, self.daos = ids, mechanics, cl, names, daos(sheet, mechanics, cl)
         self.paths = set((sheet.get("identity") or {}).get("path_ids") or [])
+        ways = (sheet.get("aspects_and_talents") or {}).get("aspect_record_ids", [])
+        self.travel = cl >= 21 and (bool({"tianxia.aspect.space", "tianxia.aspect.stars"}.intersection(ways))
+                                    or any("TRANSPORT" in (art["dao"], art["second_dao"]) for art in designs(sheet)))
+        self.texts = {}
         self.types = list(dict.fromkeys(kind for aspect in self.daos for kind in damage_types(aspect)))
         self.leading = next(iter(self.daos), None)
         self.aura = 40 if BODY in self.paths else 30
@@ -143,6 +150,12 @@ class Dao:
                 for act in rows.get("acts", ()) if isinstance(rows, dict) else ():
                     yield _ability(f"{key}.{act['name'].lower().replace(' ', '_')}", **{"text": printed(aspect)[gift], "aspect_id": aspect, **act})
         book = (ROOT / "authority/bible/07_immortal_arts_and_mythic/04_mythic_realms_cl21_40.md").read_text(encoding="utf-8")
+        if self.travel:
+            text = re.search(r"\*\*True Teleport .+(?:\n  - .+)+", book)[0]
+            if TELEPORT in self.ids:
+                self.texts[TELEPORT] = _plain(text)
+            else:
+                yield _ability(KEY + "true_teleport", "True Teleport", text)
         for name, row in rules()["realm"].items():
             if self.daos and self.cl >= row["from_cl"]:
                 yield _ability(KEY + name.lower().replace(" ", "_"), name, re.search(rf"\*\*{name}:\*\* (.+)", book)[1],

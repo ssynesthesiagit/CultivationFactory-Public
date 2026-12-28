@@ -39,7 +39,7 @@ HOLDS = {kind: PICK.format(answer=answer) + "\n".join(f"{key} | {row}" for key, 
 
 BREAKS = """it went as wrong as it can. The whole passage is this one moment. What {name} had gathered turns round inside them and should kill them: write it in the image of {tested}, up close, until the heart stands still. Then the one thing that their body will not let go of: {held}. The current closes around that and sets as hard as a stone, below the breastbone, and the heart beats again. They live, hardly, and the level is as far away as before. Last comes the first sign that something hard and strange sits in them now and will stay. Nobody there has a name for it or knows what it is"""
 TURNS = """it went as wrong as it can. The whole passage is this one moment. What {name} had gathered begins to tear them open and should kill them: write it in the image of {tested}, up close. But once before {gave} That was never paid back, and nobody was asked for it, and now it answers: the current, on its way out, finds that one moment, opens outward like a hand, and hurts no more. {heart}, and below the breastbone something is hard, pale and warm that was not there before. The level is as far away as before. Last comes the first small thing about somebody else there that {name} notices now and never did before. Nobody there has a name for it or knows what it is"""
-SAVED = """It should have been the end of {name}. {gave} Now that nothing can take it back, what they gave does not run out of them: it turns outward, and sets as a hard, pale, warm knot below the breastbone. {heart}. Whoever {name} did it for is out of danger, and whoever did this to them stands there and does not strike again. {name} lives, with 1 HP, and the knot will stay."""
+SAVED = """It should have been the end of {name}. {gave} Now that nothing can take it back, what they gave does not run out of them: it turns outward, and sets as a hard, pale, warm knot below the breastbone. {heart}. Whoever {name} did it for is out of danger, and what brought {name} down does not strike a second time. {name} lives, with 1 HP, and the knot will stay."""
 TELLS = " The last paragraph belongs to {name} alone and is the most important one: what should have been the end, how what they gave turns into something warm and hard below the breastbone, from what {name} feels and what the others see, and how whoever {name} did it for feels its warmth. Nobody there has a name for it or knows what it is."
 HEARTS = {"": "The heart beats on", DEMONIC: "The stone that they carried until now turns inside out with it and is gone, with its hunger and all that it could do. The heart beats on"}
 
@@ -77,7 +77,7 @@ def _forms(scene, one: dict, kind: str, what: str, ask) -> dict:
 def _told(one: dict, core: dict) -> dict:
     """What the player reads at the moment that it forms."""
     kind = nature(one)
-    return {"type": "done" if kind == TENNIN else "odds", "text": f"You should have died. There is a {NAMES[kind]} in you now, and it stays: {_does(core['id'])}", "who": one["id"]}
+    return {"type": "done" if kind == TENNIN else "odds", "text": f"You live by a {NAMES[kind]} now, and it stays: {_does(core['id'])}", "who": one["id"]}
 
 
 def saved(scene, marks: list[dict], how: str, ask) -> str:

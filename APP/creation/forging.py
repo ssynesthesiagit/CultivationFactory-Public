@@ -55,22 +55,21 @@ def crowd(area: dict[str, Any] | None) -> float:
 WRAPS = {"attack", "save", "zone", "extra_targets", "on_event", "half_damage", "if_missed_by", "ignore_resistance", "move_to_aim"}
 
 
+def deed(row: dict[str, Any]) -> str:
+    """What this effect does, without the other effects it carries."""
+    kind, mine = row.get("type"), row.get("applies_to") in ("self", "ally", "allies_in_area")
+    if kind == "condition":
+        return row.get("condition")
+    if kind in ("movement", "forced_movement"):
+        return "move_self" if mine else "move_foe"
+    if kind == "speed" and not mine:
+        return "slowed"
+    return "self_damage" if kind == "damage" and row.get("applies_to") == "self" else kind
+
+
 def done(rows: Iterable[dict[str, Any]]) -> set[str]:
     """What these effects do to people, one word for each kind of thing: restrained, slowed, move_foe, move_self, heal, damage."""
-    found = set()
-    for row in forged._walk(rows):
-        kind, mine = row.get("type"), row.get("applies_to") in ("self", "ally", "allies_in_area")
-        if kind == "condition":
-            found.add(row.get("condition"))
-        elif kind in ("movement", "forced_movement"):
-            found.add("move_self" if mine else "move_foe")
-        elif kind == "speed" and not mine:
-            found.add("slowed")
-        elif kind == "damage" and row.get("applies_to") == "self":
-            found.add("self_damage")
-        elif kind not in WRAPS:
-            found.add(kind)
-    return found
+    return {deed(row) for row in forged._walk(rows) if row.get("type") not in WRAPS}
 
 
 def kinds(rows: Iterable[dict[str, Any]]) -> set[str]:
@@ -204,7 +203,10 @@ class Forge:
         if {"once_per_short_rest", "once_per_long_rest"} <= set(design["drawbacks"]):
             return "Once per Long Rest already includes the Short Rest."
         for key in design["secondaries"]:
-            fits, why = forged.secondary_fit(design["form"], design["primary"], key, self.mechanics, self.table)
+            pair = design["form"], design["primary"], key
+            if pair not in self._done:
+                self._done[pair] = forged.secondary_fit(*pair, self.mechanics, self.table)
+            fits, why = self._done[pair]
             if not fits:
                 return why
         mechanic = self.compiled(design)
@@ -220,16 +222,20 @@ class Forge:
             return "Part of that effect only works in its own art."
         return "This form cannot carry that effect with one roll." if design_issues(mechanic) else ""
 
-    def idle(self, design: Design, kind: str, key: str) -> bool:
-        """Whether this piece changes nothing that can be told about this technique."""
-        if key in WHEN:
-            return False
-        without = {**design, kind: [each for each in design[kind] if each != key]}
-        return self.compiled(without) is not None and self.text(without) == self.text({**without, kind: [*without[kind], key]})
+    def idle(self, design: Design) -> bool:
+        """A new piece can make an earlier one redundant. Each must change what the technique does."""
+        said = self.text(design)
+        for kind in LISTS:
+            for key in design[kind]:
+                if key not in WHEN:
+                    without = {**design, kind: [each for each in design[kind] if each != key]}
+                    if self.compiled(without) is not None and self.text(without) == said:
+                        return True
+        return False
 
     def refuses(self, design: Design) -> str:
         """Like ``problem``, and every piece has to do something."""
-        return self.problem(design) or next(("Adds nothing to this technique." for kind in LISTS for key in design[kind] if self.idle(design, kind, key)), "")
+        return self.problem(design) or ("Adds nothing to this technique." if self.idle(design) else "")
 
     def why_not(self, design: Design) -> list[str]:
         """Why this character cannot have this finished design, in sentences."""
@@ -303,8 +309,9 @@ class Forge:
             else:
                 points = rider_value.estimate_rider_utility({"effects": [row], "numbers": self.numbers}, target_kind="HOSTILE_ENTITY")
                 points *= odds * foes * point * row.get("turns", 1) ** 0.7 * (1.4 if row.get("repeat_save") else 1)
-                deed = next(iter(kinds([row])), kind)
-                control[deed] = max(control[deed], points)
+                name = deed(row)
+                key = self.table["same_deed"].get(name, name)
+                control[key] = max(control[key], points)
 
     def amount(self, row: dict[str, Any]) -> float:
         """The average of a printed amount with this character's numbers; 0 when only the fight can tell."""
@@ -423,7 +430,7 @@ class Forge:
                 made = self.with_piece(design, kind, key)
                 if made and not self.problem(made[0]):
                     gain = (self.serves(made[0], job) - now) * min(2.0, 0.5 + made[1]) / (self.cost(made[0])["complexity"] - self.cost(design)["complexity"])
-                    if gain > 0.03 * now and not self.idle(made[0], kind, key):
+                    if gain > 0.03 * now and not self.idle(made[0]):
                         better.append((gain, made[0]))
             if not better:
                 break
@@ -443,10 +450,9 @@ class Forge:
         return design
 
     def starts(self, job: str, random: chance.Random, apart: Iterable[Design] = (), look: int = 4) -> list[Design]:
-        """``look`` arts that have it in them to do this job, each in the bare form it does it best in; none ``apart`` is built on, nor their forms."""
+        """``look`` arts that have it in them to do this job, each on a fresh art, preferring a form not already used."""
         arts, taken = arts_of(apart), {each["form"] for each in apart}
         forms = [key for key in self.forms if job in self.table["forms"][key]["serves"]]
-        forms = [key for key in forms if key not in taken] or forms
         worth = {key: self.asks(key, job) for key, brings in self.brings.items() if brings and key not in arts}
         order = sorted((key for key in worth if worth[key]), key=lambda key: random.random() ** (1 / worth[key]), reverse=True)  # the better, the sooner
         found = []
@@ -459,7 +465,7 @@ class Forge:
                 if not self.problem(design) and self.keeps(design) and (points := self.serves(design, job)):
                     made.append((points * random.uniform(0.6, 1.4), design))
             if made:
-                found.append(max(made, key=lambda row: row[0])[1])
+                found.append(max(made, key=lambda row: (row[1]["form"] not in taken, row[0]))[1])
             if len(found) == look:
                 break
         return found
@@ -478,7 +484,7 @@ class Forge:
         return [self.named(design, apart) for design in sorted(made, key=lambda design: -self.serves(design, job) * full[id(design)])[:count]]
 
     def compose(self, count: int, random: chance.Random, have: Iterable[Design] = ()) -> list[Design]:
-        """``count`` techniques in all, each with a job, an art and a form of its own."""
+        """``count`` techniques in all, each with a job and an art of its own."""
         have = list(have)
         return [*have, *self.sketches(count - len(have), random, have)]
 
@@ -565,9 +571,9 @@ class Forge:
         if design is not None:
             design = self.fitted(design)
             return {**head, "design": self.shown(design, have), "groups": self.groups(design)}
-        used, found, random = {each["job"] for each in have}, [], chance.Random()
-        for each in [job] if job else sorted(set(self.leaning) - used or self.leaning, key=self.leaning.get, reverse=True):
-            found += self.best(each, random, apart=[*have, *found], count=4 if job else 1, least=0 if job else 0.25)
+        used, found = {each["job"] for each in have}, []
+        for each in [job] if job else sorted([key for key in self.leaning if key not in used] or self.leaning, key=self.leaning.get, reverse=True):
+            found += self.best(each, chance, apart=[*have, *found], count=4 if job else 1, least=0 if job else 0.25)
         offers: list[dict[str, Any]] = []
         for each in found:  # no two named alike
             offers.append(self.shown({**each, "name": "", "idea": "", "picture": ""}, [*have, *offers]))

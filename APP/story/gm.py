@@ -896,9 +896,9 @@ class Scene:
         if kind:
             fight.comes(self, who, whom, kind)
 
-    def stranger(self, what: str, level: int, age: int, home: int | None = None) -> dict:
+    def stranger(self, what: str, level: int, age: int, home: int | None = None, **more) -> dict:
         """Somebody new, who stays in the world from now on."""
-        return days.stranger(self.world, self.land, what, level, age, home or self.place["id"])
+        return days.stranger(self.world, self.land, what, level, age, home or self.place["id"], **more)
 
     def _about(self, name: str) -> dict | None:
         return self._who(name) or self.world.named(name, near=self.place["id"], land=self.land["key"])

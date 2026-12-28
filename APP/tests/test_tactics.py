@@ -859,10 +859,13 @@ def test_a_fighter_keeps_its_player_and_its_effort_whatever_becomes_of_it():
 
     for pid, player, level in (("left", "daoheart", 4), ("one", "daoheart", 2), ("right", "daoheart", 3),
                                ("four", "tactics", 1), ("hero", "tactics", 5), ("npc-1", "tactics", 3)):
-        one = {"data": {"project": pid, "level": 1, "age": 18}, "kind": "person"}
+        one = {"data": {"project": pid, "age": 18}, "kind": "person", "body": {"level": 1}}
         assert (assignment(arena.actor(one)), arena.skill(one)) == (player, level)
-        one["data"].update(level=12, age=99)
-        assert arena.skill(one) == level
+        one["data"].update(age=99)
+        one["body"]["level"] = 12
+        assert arena.skill(one) == max(level, 3)  # nobody comes so far and still fights like a beginner
+        one["data"]["rules"] = True
+        assert arena.skill(one) == 5
     drawn = [(assignment(str(i)), effort(str(i))) for i in range(1024)]
     assert len(set(drawn)) == 10 and 440 < sum(player == "tactics" for player, _ in drawn) < 584
 

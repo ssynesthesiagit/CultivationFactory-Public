@@ -76,9 +76,8 @@ def test_what_the_ai_designs_is_legal_whole_and_leaves_alone_what_the_player_kee
         assert told == made["choices"]  # the page has heard of every choice
         own = sheet.made(made, "forged")  # its techniques are made of the arts it chose
         smith = core.smith(rules, made)
-        assert not any(map(smith.why_not, own)) and len(own) <= Dice.forged(level)
-        jobs = {design["job"] for design in own}  # one for each job, as long as an art is left for it
-        assert len(jobs) == len(own) and (len(own) == Dice.forged(level) or not any(smith.best(job, random.Random(0), apart=own) for job in smith.leaning if job not in jobs))
+        assert not any(map(smith.why_not, own))
+        assert len({design["job"] for design in own}) == len(own) == min(Dice.forged(level), len(smith.leaning))
 
         made["kept"] = ["aspect", "background", "name", "concept"]
         other = mind.imagine(rules, made, heard.append, model, wish="older, and sly")

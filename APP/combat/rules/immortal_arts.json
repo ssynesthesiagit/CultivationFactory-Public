@@ -8322,7 +8322,7 @@
     {
      "id": "heavens_objection",
      "name": "Heaven's Objection",
-     "stability": 2,
+     "stability": 3,
      "cp": 1,
      "jobs": [
       "close",

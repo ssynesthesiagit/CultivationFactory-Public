@@ -28,7 +28,7 @@ WIDE = .18  # so far beside the straight line a camp goes out in spring, and on 
 NEAR = 4  # days of riding: that far around everybody knows the names
 OUTSIDE = "Before the Gate of "  # and then the name of the city: a place of its own, outside the wall
 WALKS = ", on foot"  # stands behind the name of a place that somebody walks to
-CAMP = "{town} is a camp, with everything that is in it. Every fifteen days it strikes its tents at dawn, and by evening it stands on fresh ground with everybody beside the same neighbour as before; {last}. It has come to its {quarter} grounds now. {text}"
+CAMP = "{town} is a camp, with everything that is in it. Every fifteen days it strikes its tents at dawn, and within a few days it stands on fresh ground with everybody beside the same neighbour as before; {last}. It has come to its {quarter} grounds now. {text}"
 RULES = "It is ruled by the {house}, {kind}, and at their head stands {head}, {rung}. {how}"
 
 

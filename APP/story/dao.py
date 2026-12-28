@@ -237,6 +237,12 @@ def leads(one: dict) -> str:
     return chosen if chosen in ways else ways[0]
 
 
+def fights(one: dict) -> dict:
+    """What the computer needs to know of it to fight as they would: the trigram of their nature, once that is plain, and the Way that leads them."""
+    lines = WAYS[nature(one)][0] if nature(one) else ()
+    return {"nature": next((name for name, each in aspect_dao.authority()["trigrams"].items() if (*each["lines"],) == lines), ""), "lead": every()[leads(one)]["record"]}
+
+
 def tried(scene) -> str:
     """The very opposite of their nature, if their day has it in it: that is a day that puts them to the test."""
     way, lines = ACROSS.get(nature(scene.actor)), signs.of(scene.world, scene.actor)["now"]["lines"]

@@ -287,7 +287,9 @@ async function play(player) {
         el("div", { className: "act-row" }, el("button", { type: "button", id: "fold", ariaLabel: "Open the box to write in", onclick: () => document.querySelector(".folded") ? box.focus() : fold(true) }, icon("back")), button("Ask the game master", () => send("ask"), "quiet"), el("button", { type: "button", id: "climb", onclick: () => send("climb", "") }, icon("bell"), "Take the trial at dawn"), el("button", { className: "primary" }, "Act"))))),
     el("aside", { className: "side", id: "side", ariaLabel: "Character, place and journal" }));
   const scroll = document.querySelector("#scroll"), keep = new ResizeObserver(() => { if (follows && mine === playing) follow(); });
-  scroll.addEventListener("scroll", () => { follows = Math.abs(scroll.scrollTop - held) < 8; });
+  scroll.addEventListener("scroll", () => {  // where the text got shorter the browser itself goes up to its end, and that is nobody reading
+    follows = Math.abs(scroll.scrollTop - held) < 8 || scroll.scrollTop < held && scroll.scrollTop > scroll.scrollHeight - scroll.clientHeight - 2;
+  });
   for (const each of [scroll, ...scroll.children]) keep.observe(each);
   show(); follow();
   if (wide.matches) box.focus();
@@ -368,12 +370,15 @@ function choices() {
   document.querySelector("#say").placeholder = offered.length ? "Or do something else" : "What do you do?";
 }
 
+/** What the button says that hands a fight on the board over to the game: everybody gives only their own character, and then those whose players have left. */
+const lets = ({ over, given, hands }) => over ? "Go on" : hands ? given ? `Let the game play ${hands} too` : "Let the game play for me" : "Let the rest play out";
+
 /** Somebody is about to go at somebody, or already does: the player fights on the board, has the game play it out, looks on or steps in. */
 function blows() {
-  const { sides, names, mine, friend, beside, aside, joins, bout, sprung, bet, waits, laid, match, over } = view.fight, hall = view.halls.find(one => one.now), does = (text, how, looks) => button(text, () => send("fight", how), looks), rest = text => does(text, ""), enter = joins.map(side => does(waits ? `Stand with ${waits}` : `Step in for ${names[side]}`, String(side), side === friend ? "primary" : ""));
+  const { sides, names, mine, friend, beside, aside, joins, bout, sprung, bet, waits, laid, match, over, given, hands } = view.fight, hall = view.halls.find(one => one.now), does = (text, how, looks) => button(text, () => send("fight", how), looks), rest = text => does(text, ""), enter = joins.map(side => does(waits ? `Stand with ${waits}` : `Step in for ${names[side]}`, String(side), side === friend ? "primary" : ""));
   if (friend) enter.reverse();
-  return el("section", { className: "blows" }, el("p", {}, el("strong", {}, mine === null ? `${sides[0]}, against ${sides[1]}. ` : `${beside && `With ${beside}, against `}${sides[1 - mine]}. `), sprung.trim(), " ", !over && !match && aside && `${aside} `, over ? "The fight is over." : bout ? "A bout: it ends when one side is down." : "In earnest: whoever goes down may die.", view.great?.strong ? ` Push ${view.great.number} of ${view.great.of}: ${view.great.left[0]} of ${view.great.strong[0]} stand with ${mine === null ? waits : "you"}, ${view.great.left[1]} of ${view.great.strong[1]} against ${mine === null ? "them" : "you"}.` : view.great?.prize && view.great.of ? ` Round ${view.great.number} of ${view.great.of}, for the ${view.great.prize.name}.${(view.great.meets || []).filter(one => one.round > view.great.number).map(one => ` You and ${one.name} can meet in round ${one.round}.`).join("")}` : hall ? ` Bout ${hall.now} of 2, for the signboard.` : view.you.cave ? ` For the cave ${view.you.cave.event}.` : "", waits && ` It begins when ${waits} is ready.`, laid && bet && ` You have ${laid[1]} ${bet.unit} on ${names[laid[0]]}.`),
-    el("div", { className: "act-row" }, ...waits ? match && !over && mine !== null ? [button("Go to the board", board, "primary")] : enter : over ? [rest("Go on")] : mine === null ? match ? [] : friend === null ? [does("Watch", "", "primary"), ...enter] : [...enter, rest("Let it play out")] : match ? [button("Go back to the board", board, "primary"), rest("Let the rest play out")] : [does("Fight on the board", "board", "primary"), rest("Quick battle")], view.great?.enters && button("Put your name down too", () => send("bouts", ""))),
+  return el("section", { className: "blows" }, el("p", {}, el("strong", {}, mine === null ? `${sides[0]}, against ${sides[1]}. ` : `${beside && `With ${beside}, against `}${sides[1 - mine]}. `), sprung.trim(), " ", !over && !match && aside && `${aside} `, over ? "The fight is over." : bout ? "A bout: it ends when one side is down." : "In earnest: whoever goes down may die.", view.great?.strong ? ` Push ${view.great.number} of ${view.great.of}: ${view.great.left[0]} of ${view.great.strong[0]} stand with ${mine === null ? waits : "you"}, ${view.great.left[1]} of ${view.great.strong[1]} against ${mine === null ? "them" : "you"}.` : view.great?.prize && view.great.of ? ` Round ${view.great.number} of ${view.great.of}, for the ${view.great.prize.name}.${(view.great.meets || []).filter(one => one.round > view.great.number).map(one => ` You and ${one.name} can meet in round ${one.round}.`).join("")}` : hall ? ` Bout ${hall.now} of 2, for the signboard.` : view.you.cave ? ` For the cave ${view.you.cave.event}.` : "", given && hands && ` The game plays for you now, and it goes on when ${hands} is done on the board.`, waits && ` It begins when ${waits} is ready.`, laid && bet && ` You have ${laid[1]} ${bet.unit} on ${names[laid[0]]}.`),
+    el("div", { className: "act-row" }, ...waits ? match && !over && mine !== null ? [button("Go to the board", board, "primary")] : enter : over ? [rest(lets(view.fight))] : mine === null ? match ? [] : friend === null ? [does("Watch", "", "primary"), ...enter] : [...enter, rest("Let it play out")] : match ? [button("Go back to the board", board, "primary"), rest(lets(view.fight))] : [does("Fight on the board", "board", "primary"), rest("Quick battle")], view.great?.enters && button("Put your name down too", () => send("bouts", ""))),
     mine !== null && !waits && !over && !match && el("p", { className: "muted" }, "In a quick battle you stay here: the game fights it out for you by the same rules, and you read how it went."), bet && wager(names, bet, waits));
 }
 
@@ -420,7 +425,7 @@ function sights() {
 function board() {
   const { names, mine: side, match, actor } = view.fight, mine = playing, title = el("strong", {}, `Against ${names[1 - side]}`), seat = `story-${view.you.id}`;
   createViewerStore({ viewId: seat, storage: sessionStorage }).bindPlayer(match, [actor]); // the board need not ask who plays whom
-  const on = button("Let the rest play out", () => { shut(); send("fight", ""); });
+  const on = button(lets(view.fight), () => { shut(); send("fight", ""); });
   const cover = el("section", { id: "board", ariaLabel: "The board" }, el("header", {}, title, on, button("Leave the board", shut)),
     el("iframe", { title: "The board", src: `/tabletop?match=${match}&view=${seat}` }));
   history.pushState("board", "");
@@ -429,7 +434,8 @@ function board() {
     const { fight } = await call(`/lives/${view.you.id}`);
     if (mine !== playing || !cover.isConnected) return cover.remove();
     if (!fight) return shut();  // a friend has gone on with the story
-    if (fight.over) { title.textContent = "The fight is over"; on.textContent = "Back to the story"; on.className = "primary"; on.nextSibling.remove(); }
+    on.textContent = lets(fight);
+    if (fight.over) { title.textContent = "The fight is over"; on.className = "primary"; on.nextSibling.remove(); }
     else setTimeout(look, 2000);
   };
   setTimeout(look, 2000);

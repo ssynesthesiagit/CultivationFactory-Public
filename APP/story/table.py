@@ -704,6 +704,8 @@ class Table:
             with world.saving():
                 scene.keep()
             return self._prepare(scene)
+        if "match" in now and not world.bodies.plays(now["match"], fight.lets(scene)):
+            return None  # a friend goes on by hand
         fought = world.bodies.fought(self._people(scene), now["match"]) if "match" in now else self._fought(scene, now["sides"])[0]
         great.falls(scene, self._people(scene)[:2], fought)
         beside = [each for sides in great.meanwhile(scene)[0] for each in self._fought(scene, sides)]

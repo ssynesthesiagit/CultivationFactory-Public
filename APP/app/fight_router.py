@@ -313,6 +313,15 @@ class FightRouter:
             return json.loads(result.body)
         return result
 
+    def ask(self, mid, name, local, body=None):
+        """What the server itself wants of a fight that may be open in a worker: a command if there is a ``body``, and else a look."""
+        if not self.enabled:
+            return local()
+        response = self._request(mid, *('GET', '/' + name, '', b'', None) if body is None else ('POST', '/' + name, '', json.dumps(body).encode(), 'application/json'))
+        if response.status_code >= 400:
+            raise FoundryError('FIGHT_REFUSED', json.loads(response.body)['error']['message'], status_code=response.status_code)
+        return json.loads(response.body)
+
     def close(self):
         with self._changed:
             self._closed = True

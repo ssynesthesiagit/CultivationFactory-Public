@@ -54,21 +54,43 @@ def raw_state(runner, mid):
         runner._local.active = False
 
 
-def test_switching_current_fighter_to_local_auto_takes_turn_immediately(tmp_path):
-    combat, table, mid, _cid, _send = fixture(tmp_path, "AIR_BASE_GATHER_CURRENT")
+@pytest.mark.parametrize("first", ["automatic", "reactor", "attacker", "both"])
+def test_switching_current_fighter_to_local_auto_takes_turn_immediately(tmp_path, first):
+    combat, table, mid, cid, act = fixture(tmp_path, "TAL_FLOWING_RIVER_FLOWING_RESPONSE", melee_attack=True)
+    runner = SeatRunner(table, background=False)
     before = table.state(mid)
     actor_id = before["menu"]["actor_id"]
 
-    combat.set_controller_mode(mid, actor_id=actor_id, controller_mode="LOCAL_AUTO")
-    handed_off = table.state(mid)
-    assert handed_off["menu"]["control_mode"] == "LOCAL_AUTO"
-    actor = next(row for row in handed_off["presentation"]["actors"] if row["entity_id"] == actor_id)
-    assert actor["controller"] == "LOCAL_AUTO"
-
-    result = table.auto_step(mid, before["last_sequence"])
-    assert result["status"] == "COMMITTED"
-    after = result["state"]
+    if first == "automatic":
+        runner.set_seat(mid, actor_id, "AI")
+        handed_off = table.state(mid)
+        assert handed_off["menu"]["control_mode"] == "LOCAL_AUTO"
+        actor = next(row for row in handed_off["presentation"]["actors"] if row["entity_id"] == actor_id)
+        assert actor["controller"] == "LOCAL_AUTO"
+        result = table.auto_step(mid, before["last_sequence"])
+    else:
+        result = act(cid)
+    assert result["status"] == "REACTION_REQUIRED"
+    assert result["reaction"]["context"]["reactor_id"] == PLAYER
+    if first in ("attacker", "both"):
+        runner.set_seat(mid, actor_id, "AI")
+        assert table.state(mid)["pending_action"] is None
+    else:
+        assert runner.drive(mid, max_steps=1) == 0
+        assert table.state(mid)["pending_action"] == result["state"]["pending_action"]
+    if first != "attacker":
+        runner.set_seat(mid, PLAYER, "AI")
+    assert runner.drive(mid, max_steps=1) == 1
+    if first == "attacker":  # the computer chose the same attack, so the friend gets a new question
+        pending = table.state(mid)["pending_action"]
+        assert pending["method"] == "auto_step"
+        answer = {**pending["reaction"]["context"], "selection": "DECLINE"}
+        assert table.auto_step(mid, **pending["request"], reactions=[answer])["status"] == "COMMITTED"
+    after = table.state(mid)
+    assert after["pending_action"] is None
     assert after["last_sequence"] > before["last_sequence"]
+    assert after["menu"]["manual"] == (first == "reactor")
+    assert replays(combat._load_session(mid))
 
 
 def test_one_call_plans_and_plays_a_whole_turn(tmp_path):

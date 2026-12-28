@@ -1,7 +1,7 @@
 """Immortal Arts as designs: one idea, the job it does in a fight, and the pieces that serve it.
 
 The creation page, the dice, the local AI and the Grow tab all make an Art here. A design holds ids:
-{"name", "idea", "job", "picture", "source", "dao", "factors", "burdens"}. The printed sums, what fits and what it does are
+{"name", "idea", "job", "picture", "source", "second_source", "dao", "second_dao", "factors", "burdens"}. The printed sums, what fits and what it does are
 combat/immortal.py's; here it is asked which of a character's own abilities is worth raising, by which Divinity, and to what end.
 """
 from __future__ import annotations
@@ -17,7 +17,7 @@ from combat.factory_compiler import _expected_damage, compile_character
 
 
 Design = dict[str, Any]
-FIRST = {"name": "", "idea": "", "job": "", "picture": "", "source": "", "dao": "", "factors": [], "burdens": []}
+FIRST = {**immortal.OPTIONAL, "name": "", "idea": "", "job": "", "picture": "", "source": "", "dao": "", "factors": [], "burdens": []}
 JOBS = {  # what an Art is for, and how much of harm, hindrance and help that asks
     "close": ("Closing in", "to stand among them before they can answer", {"damage": 1, "control": 1, "help": 1}),
     "finish": ("Ending one foe", "to end one foe", {"damage": 1, "control": 0.5, "help": 0.3}),
@@ -41,8 +41,11 @@ def crowd(area: dict[str, Any] | None) -> float:
 
 def renamed(design: Design, names: dict[str, str]) -> Design:
     """The design with its source called by another name."""
-    key, way, option = design["source"].partition("@")
-    return {**design, "source": names.get(key, key) + way + option}
+    made = {**immortal.OPTIONAL, **design}
+    for field in ("source", "second_source"):
+        key, way, option = made[field].partition("@")
+        made[field] = names.get(key, key) + way + option
+    return made
 
 
 class Workshop:
@@ -69,7 +72,7 @@ class Workshop:
     # ------------------------------------------------------------------ one design
 
     def source(self, design: Design) -> dict[str, Any] | None:
-        source = immortal.source_of(design["source"], self.mechanics)
+        source = immortal.source_for(design, self.mechanics)
         return source if source and immortal.carries(source) else None
 
     def why_not(self, design: Design) -> list[str]:
@@ -83,15 +86,18 @@ class Workshop:
 
     def shown(self, design: Design, have: Iterable[Design] = ()) -> dict[str, Any]:
         """The design as a player reads it: what it does, what it costs, what it is made of, and why it does not work where it does not."""
+        design = {**immortal.OPTIONAL, **design}
         if not self.source(design):  # it was raised from an ability this character let go
             return {**design, "own": {word: design[word] for word in WORDS}, "why_not": self.why_not(design), "lines": [], "use": "", "cost": "", "made_of": []}
         own = self.named({**design, "name": "", "idea": "", "picture": ""}, [each["name"] for each in have if each["name"] != design["name"]])
         source, (dao, factors, burdens) = self.source(design), immortal.pieces(design)
         price = immortal.price(design, source, self.who)
+        does, focus = self.gives(source), immortal.focus(source)
         return {**design, **{word: design[word].strip() or own[word] for word in WORDS}, "own": {word: own[word] for word in WORDS}, "why_not": self.why_not(design),
-                "lines": [f"{source['name']}, raised by the Dao of {dao['name']}{': ' * bool(does := self.gives(design['source']))}{does}.", *immortal.lines(design, source, self.who)[1:]], "use": self.use(design),
-                "cost": f"{price['cp']} CP, Mandate {price['complexity']} (threshold {price['threshold']}), refinement check {price['dc']} (you reach {20 + price['bonus']}), {price['days']} days and {price['gold']} gold",
-                "made_of": [source["name"], f"Dao of {dao['name']}", *(part["name"] for part in [*factors, *burdens])]}
+                "lines": [f"{source['name']}, raised by the Dao of {dao['name']}{': ' * bool(does)}{does}.", *immortal.lines(design, source, self.who)[1:]], "use": self.use(design),
+                "cost": f"{price['cp']} CP{f' and {focus} Focus' if focus else ''}, Mandate {price['complexity']} (threshold {price['threshold']}), refinement check {price['dc']} (you reach {20 + price['bonus']}), {price['days']} days and {price['gold']} gold",
+                "made_of": [*(immortal.source_of(key, self.mechanics)["name"] for key in (design["source"], design["second_source"]) if key),
+                            *(f"Dao of {immortal.divinities()[key]['name']}" for key in (design["dao"], design["second_dao"]) if key), *(part["name"] for part in [*factors, *burdens])]}
 
     def use(self, design: Design) -> str:
         """Action, range and how often, in one line."""
@@ -119,7 +125,11 @@ class Workshop:
         made = {**FIRST, **design, "factors": [], "burdens": []}
         if made["source"] not in self.sources:
             made["source"] = self.source_rows(made)[0]["id"]
-        dao, source = immortal.divinities()[made["dao"]], self.source(made)
+        if made["second_source"] and not self.source(made):
+            made["second_source"] = ""
+        if made["second_dao"] not in immortal.partners(made["dao"], self.who["cl"]):
+            made["second_dao"] = ""
+        dao, source = immortal.pieces(made)[0], self.source(made)
         for kind in ("factors", "burdens"):
             for key in design[kind]:
                 grown = {**made, kind: [*made[kind], key]}
@@ -133,9 +143,9 @@ class Workshop:
 
     def groups(self, design: Design) -> list[dict[str, Any]]:
         """Everything the Art could be made of, what it costs, and why it does not fit where it does not."""
-        source, dao = self.source(design), immortal.divinities()[design["dao"]]
+        source, dao = self.source(design), immortal.pieces(design)[0]
         fitting, now = self.daos(source), self.why_not(design)
-        spoken = lambda part, made: immortal.spoken(part["says"], made, source, self.who)
+        spoken = lambda part, made: immortal.spoken(part, made, source, self.who)
 
         def piece(kind: str, part: dict[str, Any]) -> dict[str, Any]:
             chosen = part["id"] in design[kind]
@@ -146,18 +156,28 @@ class Workshop:
             return {"id": part["id"], "name": part["name"], "line": spoken(part, made), "price": price, "chosen": chosen, "why_not": " ".join(why), "group": group}
 
         factors = [piece("factors", part) for part in dao["factors"].values() if "does" in part]
-        return [
+        groups = [
             {"key": "source", "title": "The art it is raised from", "hint": "", "one": True, "rows": self.source_rows(design)},
             {"key": "dao", "title": "The Dao that raises it", "hint": "", "one": True, "rows": sorted(
-                ({"id": key, "name": each["name"], "line": each["about"], "price": f"{each['cp']} CP, {each['mandate']} Mandate", "chosen": key == design["dao"], "why_not": "",
+                ({"id": key, "name": each["name"], "line": each["about"], "price": f"{each['cp']} CP, {immortal.mandate(each, source, self.who)} Mandate", "chosen": key == design["dao"], "why_not": "",
                   "group": f"Close to {source['name'].partition(':')[0]}" if key in fitting else "Further away: more pieces are needed to join them"} for key, each in immortal.divinities().items()),
                 key=lambda row: (row["group"].startswith("Further"), row["name"]))},
             {"key": "factors", "title": "What the Dao adds", "hint": "Each one makes it harder to refine than the last.", "one": False, "rows": sorted(factors, key=lambda row: ("", "What any Dao can add", "For role play only").index(row["group"]))},
             {"key": "burdens", "title": "What it asks in return", "hint": "", "one": False, "rows": [piece("burdens", part) for part in dao["burdens"].values() if "says" in part]}]
 
+        def optional(key, title, rows):
+            return {"key": key, "title": title, "hint": "", "one": True, "rows": [{"id": "", "name": "None", "chosen": not design[key]},
+                    *({**row, "chosen": row["id"] == design[key]} for row in rows)]}
+
+        if self.who["cl"] >= 21:
+            partners = immortal.partners(design["dao"], self.who["cl"])
+            groups.insert(2, optional("second_dao", "A second Dao", (row for row in groups[1]["rows"] if row["id"] in partners)))
+        groups.insert(1, optional("second_source", "A second ability", (row for row in groups[0]["rows"] if self.source({**design, "second_source": row["id"]}))))
+        return groups
+
     def source_rows(self, design: Design) -> list[dict[str, Any]]:
         """The abilities an Art can be raised from, the character's own first."""
-        rows = [{"id": key, "name": source["name"], "line": self.gives(key), "chosen": key == design["source"], "why_not": "", "group": self.kin(source), "near": self.near(source)}
+        rows = [{"id": key, "name": source["name"], "line": self.gives(source), "chosen": key == design["source"], "why_not": "", "group": self.kin(source), "near": self.near(source)}
                 for key, source in self.sources.items()]
         near = {row["group"]: max(each["near"] for each in rows if each["group"] == row["group"]) for row in rows}
         return sorted(rows, key=lambda row: (-near[row["group"]], row["group"], row["name"]))
@@ -166,9 +186,8 @@ class Workshop:
         """Where an ability comes from, in a word or two."""
         return {"forged_technique": "Your Forged Techniques", "path_feature": "Your Path", "subpath_feature": "Your Path"}.get(source["kind"]) or self.names.get(source.get("aspect_id"), "Other abilities")
 
-    def gives(self, key: str) -> str:
+    def gives(self, source: dict[str, Any]) -> str:
         """What a source does, in a few words."""
-        source = immortal.source_of(key, self.mechanics)
         effects, area = source["effects"], source.get("area") or {}
         size = f"{area['size_ft']}-foot {action_text._SHAPES.get(area.get('shape'), area.get('shape'))}" if area.get("size_ft") else ""
         whom = {"allies_in_area": "each ally", "enemies_in_area": "each foe"}.get(effects[0].get("applies_to") if effects else None, "each creature")
@@ -295,7 +314,7 @@ class Workshop:
     def grown(self, design: Design, random: chance.Random, spent: Iterable[str] = ()) -> Design | None:
         """The design with the pieces that make it better at its job, and a price its owner can pay; None when it comes to nothing.
         What the owner's other Arts do already (``spent``) is not done again."""
-        dao, best = immortal.divinities()[design["dao"]], 0.0
+        dao, best = immortal.pieces(design)[0], 0.0
         bare = self._bare(design)
         serving = [part for part in dao["factors"].values() if part.get("does") and design["job"] in part["jobs"] and (part.get("general") or part["id"] not in spent)]
         while len(design["factors"]) < 3:
@@ -346,7 +365,7 @@ class Workshop:
         if part["does"].get("after"):
             return False
         have = {deed for each in immortal.pieces(design)[1] for deed in self._deeds(each)}
-        return bool(self._deeds(part) & have - ({"field"} if design["dao"] == "DOMAIN" else set()))
+        return bool(self._deeds(part) & have - ({"field"} if "DOMAIN" in (design["dao"], design.get("second_dao")) else set()))
 
     def payable(self, design: Design, random: chance.Random) -> Design | None:
         """The design, with the burdens it takes to refine it at all; None when it cannot be."""
@@ -361,7 +380,7 @@ class Workshop:
     def burdened(self, design: Design, random: chance.Random) -> Design | None:
         """One more burden, out of the same idea: the Divinity's own before those every Divinity could ask for."""
         offered = {}
-        for part in immortal.divinities()[design["dao"]]["burdens"].values():
+        for part in immortal.pieces(design)[0]["burdens"].values():
             made = {**design, "burdens": [*design["burdens"], part["id"]]}
             if "does" in part and part["id"] not in design["burdens"] and design["job"] in part["jobs"] and all(
                     reason.startswith(DEAR) for reason in self.why_not(made)):
@@ -380,7 +399,7 @@ class Workshop:
 
     def jobs(self, key: str) -> list[str]:
         """What an Art on this ability can be for: more of what the ability is good at."""
-        if not self.gives(key) or "mount" in self.needs(self.sources[key]):
+        if not self.gives(self.sources[key]) or "mount" in self.needs(self.sources[key]):
             return []  # nobody could say what is raised here, or it waits for an animal to ride; the player may still choose it
         source, parts = self.sources[key], self.plain(key)
         reacts = source["activation"]["economy"] == "reaction"
@@ -435,11 +454,26 @@ class Workshop:
         for at, (_, design) in enumerate(found):  # each by another Divinity first
             found[at] = (daos[design["dao"]], design)
             daos[design["dao"]] += 1
-        return [self.named(design, [each["name"] for each in apart]) for _, design in sorted(found, key=lambda row: row[0])[:count]]
+        return [self.named(self.fused(design, spent), [each["name"] for each in apart]) for _, design in sorted(found, key=lambda row: row[0])[:count]]
+
+    def fused(self, design: Design, spent: set[str]) -> Design:
+        """Try one piece of another fitting Dao only on the finished suggestions."""
+        partners = immortal.partners(design["dao"], self.who["cl"])
+        if not partners:
+            return design
+        best, score = design, self.serves(design) * 1.08
+        for key in partners & self.daos(self.sources[design["source"]]).keys():
+            for part in immortal.divinities()[key]["factors"].values():
+                if not part.get("does") or part.get("general") or part["id"] in spent or design["job"] not in part["jobs"] or self._again(part, design):
+                    continue
+                made = {**design, "second_dao": key, "factors": [*design["factors"], part["id"]]}
+                if (points := self.serves(made)) > score:
+                    best, score = made, points
+        return best
 
     def swapped(self, design: Design, random: chance.Random, most: int = 2, spent: Iterable[str] = ()) -> list[Design]:
         """The same Art with one piece changed for another that serves it nearly as well."""
-        dao, good, found = immortal.divinities()[design["dao"]], self.serves(design), []
+        dao, good, found = immortal.pieces(design)[0], self.serves(design), []
         for part in dao["factors"].values():
             if not part.get("does") or part["id"] in design["factors"] or design["job"] not in part["jobs"] or part["id"] in spent and not part.get("general"):
                 continue
@@ -488,7 +522,7 @@ class Workshop:
 
     def named(self, design: Design, apart: Iterable[str] = ()) -> Design:
         """Name, idea and picture said from the pieces, where nobody wrote better ones; ``apart``: the names of the others."""
-        art, dao = self.source(design)["name"].partition(":")[0].partition(",")[0], immortal.divinities()[design["dao"]]
+        art, dao = self.source(design)["name"].partition(":")[0].partition(",")[0], immortal.pieces(design)[0]
         turns = [part["turn"] for part in sorted(immortal.pieces(design)[1], key=lambda part: part is not self.lead(design)) if "turn" in part]
         turn = next((turn for turn in turns if not any(turn in name for name in apart)), turns[0] if turns else "Not Yet Raised")
         return {**design, "name": design["name"] or f"{art}, {turn}", "idea": design["idea"] or f"{art}, {turn.lower()}, {JOBS[design['job']][1]}.",

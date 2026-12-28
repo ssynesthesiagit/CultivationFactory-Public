@@ -2748,7 +2748,7 @@ function appendReactionAnswer(reactions, prompt, answer) {
     [{...prompt.context, ...(typeof answer === "string" ? {selection: answer} : answer)}]));
 }
 
-async function askReaction(prompt, reserved = false) {
+async function askReaction(prompt, reserved = false, method) {
   const waiting = {prompt, matchId: app.matchId, reserved};
   // Preparation has no saved pending_action. Keep it while the decision it
   // previews is current; saved/submitted prompts instead follow the server's answer keys.
@@ -2756,7 +2756,7 @@ async function askReaction(prompt, reserved = false) {
   waiting.changed = state => binding
     ? app.matchId !== waiting.matchId || Boolean(state?.pending_action) || Boolean(state?.presentation?.terminal)
       || !state?.menu || Object.keys(binding).some(key => state.menu[key] !== binding[key])
-    : decisionChanged(prompt, state?.pending_action);
+    : (method && method !== state?.pending_action?.method) || decisionChanged(prompt, state?.pending_action);
   const superseded = new Promise(resolve => {
     waiting.stop = state => resolve({superseded: true, state, preparation: Boolean(binding)});
   });
@@ -2803,7 +2803,7 @@ async function withReactions(send, choice = app.abilityChoice, {reserved = false
       if (result.status !== "REACTION_REQUIRED") return result;
       await playEvents(result.events);
       if (cancelled()) return {status: "CANCELLED"};
-      const answer = await askReaction(result.reaction, reserved || Boolean(choice?.submitted));
+      const answer = await askReaction(result.reaction, reserved || Boolean(choice?.submitted), result.state?.pending_action?.method);
       if (answer?.cancelled) return {status: "CANCELLED"};
       if (answer?.superseded) {
         // A remote change can invalidate a preview, but cannot commit this unsent action.
@@ -2830,7 +2830,7 @@ async function resumePendingAction(pending, reserved = false, present = true) {
     const reactions = [...(pending.reactions || [])];
     let prompt = pending.reaction;
     for (let asked = 0; asked < 40; asked += 1) {
-      const answer = await askReaction(prompt, true);
+      const answer = await askReaction(prompt, true, pending.method);
       if (answer?.cancelled) return {status: "CANCELLED"};
       if (answer?.superseded) {
         return await reconcileRemoteDecision(answer.state, present);
@@ -2858,6 +2858,7 @@ async function resumePendingAction(pending, reserved = false, present = true) {
   } catch (error) {
     if (!await handleUnavailableFight(error)) {
       toast(error.message, true);
+      if (error.status === 409) return await reconcileRemoteDecision(await readTableState(app.matchId), present);
       await refresh();
     }
   } finally {

@@ -10,7 +10,7 @@ from typing import Any
 from urllib.parse import quote, urlsplit
 
 from fastapi.concurrency import run_in_threadpool
-from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Request
+from fastapi import APIRouter, Body, Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
@@ -255,8 +255,8 @@ def match_routes(seats, *, route_class=APIRoute):
         return {"deleted": match_id}
 
     @app.post("/api/tabletop/matches/{match_id}/automatic-run")
-    def tabletop_automatic_run(match_id: str) -> dict[str, Any]:
-        return _tabletop(lambda: seats.start(match_id))
+    def tabletop_automatic_run(match_id: str, to_end: bool = Body(False, embed=True)) -> dict[str, Any]:
+        return _tabletop(lambda: seats.start(match_id, to_end))
 
     @app.post("/api/tabletop/matches/{match_id}/auto-step")
     def tabletop_auto_step(match_id: str, body: TabletopStepRequest) -> dict[str, Any]:

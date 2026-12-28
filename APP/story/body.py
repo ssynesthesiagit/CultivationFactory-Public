@@ -10,6 +10,7 @@ from functools import lru_cache
 from pathlib import Path
 import random
 import re
+import time
 
 from character_creation import feature_choices
 from combat import aspect_versions, creatures, immortal, portraits, table_advance, table_foundation, table_method
@@ -190,7 +191,7 @@ class Bodies:
             self.state.project_deletion_queue.request(project, requested_by="story", confirmation=project)
 
     def bears(self, one: dict, treasures: list[dict]) -> None:
-        """The Bible's treasures that they carry are on their sheet, with as much of a pill or a charm as there is, and those they no longer have are off it. So is what a strained Foundation does. A Core that has formed in them is on it."""
+        """The Bible's treasures that they carry are on their sheet, with as much of a pill or a charm as there is, and those they no longer have are off it. So is what a strained Foundation does, a Core that has formed in them, and what a player's life has shown of them, by which the computer fights for them."""
         project, on = one["data"]["project"], one["data"].setdefault("bears", {})
         if one["data"].get("silent", "") != (silent := scars.strain(one)):
             self.table.strain_foundation(project, bool(silent))
@@ -198,6 +199,9 @@ class Bodies:
         if one["data"].get("cored", "") != (core := one["data"].get("core", {}).get("id", "")):
             self.table.change_core(project, core)
             one["data"]["cored"] = core
+        if one["kind"] == "player" and "aspect" in one["data"] and one["data"].get("fights") != (by := dao.fights(one)):
+            self.table.live_by(project, **by)
+            one["data"]["fights"] = by
         has = {f"{item['id']} {item['data'].get('uses', '')}".strip(): item["data"] for item in treasures if item["data"]["treasure"]["kind"] not in ("strange", "map", "manual", "lot")}
         for item in on.keys() - has.keys():
             self.owned.remove(project, on.pop(item))
@@ -385,9 +389,28 @@ class Bodies:
     def over(self, match: str) -> bool:
         return arena.over(self.state.combat, match)
 
+    def by_hand(self, match: str) -> set[str]:
+        """Whom of those on the board (``actor``) a player still plays."""
+        return arena.by_hand(self.state.combat, match)
+
+    def plays(self, match: str, hands: list[dict]) -> bool:
+        """The game plays these characters on the board from now on. Whether the fight is over then: it stops wherever another player is to move.
+        What the board itself runs its turns with does it, since only one at a time can move a fight on."""
+        table, seats = self.state.fight_router, self.state.agent_seats
+        if not self.over(match):
+            for each in map(self.actor, hands):
+                table.ask(match, "seat", lambda: seats.set_seat(match, each, "AI"), {"actor_id": each, "control": "AI"})
+            runs = table.ask(match, "automatic-run", lambda: seats.start(match, to_end=True), {"to_end": True})
+            while runs["running"]:
+                time.sleep(0.2)
+                runs = table.ask(match, "seat-status", lambda: seats.status(match))
+            if runs["status"] == "ERROR":
+                raise ValueError("the fight stopped in the middle. Send it again.")
+        return self.over(match)
+
     def fought(self, sides: list[list[dict]], match: str) -> dict:
-        """What is left of a fight on the board is played out."""
-        return arena.play(self.state.combat, self.table, sides, match)
+        """How a fight on the board went."""
+        return arena.went(self.state.combat, self.table, sides, match)
 
     def fight(self, sides: list[list[dict]], ground: dict, how: dict) -> Future:
         """A fight that nobody plays by hand."""
