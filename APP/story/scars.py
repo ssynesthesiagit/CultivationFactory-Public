@@ -66,7 +66,7 @@ def _shakes(one: dict, mark: dict) -> list[dict]:
 def owes(world, one: dict) -> list[dict]:
     """A promise that somebody with qi has broken lies down beside them in the first night after it. The dead (manuals.py) have said what comes of theirs."""
     marks = []
-    for promise in world.things("kind='promise' AND state='broken' AND holder=? AND json_extract(data,'$.weighed') IS NULL", one["id"]) if one["body"]["level"] else []:
+    for promise in [each for each in world.broke(one) if "weighed" not in each["data"]] if one["body"]["level"] else []:
         world.change(promise["id"], data={**promise["data"], "weighed": True})
         marks += leave(one, f"promise {promise['id']}", 2, name=f"Debt to {promise['name']}", kind="burden", path="any", touches=["Cultivation", "Breakthrough"], flares="-", feels=promise["data"]["else"],
                        treats="Sit up with what was promised, and say aloud each evening what has kept you from it.", worse="It comes by day as well.") if "else" in promise["data"] else leave(one, "burden")

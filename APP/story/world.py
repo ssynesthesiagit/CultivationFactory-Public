@@ -86,6 +86,13 @@ def named(name: str, text: str) -> bool:
     return bool(({part for part in name.split() if part[0].isupper()} - TITLES - WORDS) & set(re.findall(r"\w+", text))) or plain(name) in plain(text)
 
 
+def own(one: dict, promise: dict) -> bool:
+    """Whether they have given this promise themselves. Many are given to them by somebody else. What the dead ask for (manuals.py) is always theirs to keep."""
+    names, (giver, _, taker) = {"you", *plain(one["name"]).split()}, promise["name"].partition(" to ")
+    gave, takes = (len(names & set(plain(part).split())) for part in (giver, taker))
+    return "else" in promise["data"] or gave > 0 and gave >= takes
+
+
 def tale(one: dict, first: str = "id", last: str = "id") -> str:
     """Which lines tell the story of this character or party, as a condition for SQL.
     Whoever has come over from another party brings along what was told there (``before``), and has read nothing here from before they came (``since``)."""
@@ -242,6 +249,10 @@ class World:
         here = [row for row in partly if near is not None and row["place"] == near]
         found = min(here or (partly if len(partly) == 1 else []), key=order, default=None)
         return found and self.thing(found["id"])
+
+    def broke(self, one: dict) -> list[dict]:
+        """The promises that they have broken themselves, the last one first."""
+        return [each for each in self.things("kind='promise' AND state='broken' AND holder=? ORDER BY id DESC", one["id"]) if own(one, each)]
 
     def town(self, place_id: int | None) -> int | None:
         """The outermost place this one lies in."""

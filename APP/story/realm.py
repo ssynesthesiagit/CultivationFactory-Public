@@ -75,7 +75,7 @@ def holds(scene) -> list[tuple[str, dict, str]]:
     data, felt = one["data"], "SELECT t.name, b.why FROM bond b JOIN thing t ON t.id=b.person WHERE b.toward=? AND t.state='' AND "
     dead = world.one("SELECT t.name, b.why, (SELECT text FROM note WHERE thing=t.id AND kind='change' ORDER BY id DESC LIMIT 1) ending FROM thing t LEFT JOIN bond b ON b.person=t.id AND b.toward=? "
                      "WHERE t.kind='person' AND t.state='dead' AND (b.score IS NOT NULL OR instr(ending,?)) ORDER BY instr(ending,?) DESC, abs(b.score) DESC LIMIT 1", one["id"], name, name)
-    broken = world.things("kind='promise' AND state='broken' AND holder=? ORDER BY id DESC LIMIT 1", one["id"])
+    broken = world.broke(one)
     hates, trusts = world.one(felt + "b.score<=-2 ORDER BY b.score LIMIT 1", one["id"]), world.one(felt + "b.score>=2 ORDER BY b.score DESC LIMIT 1", one["id"])
     past, home, owes = data.get("past"), scene.land["key"] == "empire", lambda about, held: ("Karmic", {"debt": about}, held)
     return [each for each in (
@@ -98,9 +98,8 @@ def _force(one: dict) -> str:
 def weighs(scene) -> int:
     """How heavy a tribulation somebody has made for themselves: by broken promises, people they have killed, a life before this one, unrest, pills, and what their body carries."""
     one, world, data = scene.actor, scene.world, scene.actor["data"]
-    broken = world.one("SELECT count(*) n FROM thing WHERE kind='promise' AND state='broken' AND holder=?", one["id"])["n"]
     killed = world.one("SELECT count(DISTINCT t.id) n FROM thing t JOIN note n ON n.thing=t.id AND n.kind='change' WHERE t.kind='person' AND t.state='dead' AND instr(n.text,?)", one["name"])["n"]
-    return 3 + 2 * min(3, broken) + min(4, killed) + 3 * ("past" in data) + len(data.get("unrest", [])) + data.get("pills", 0) + sum(mark["weight"] for mark in data.get("marks", []))
+    return 3 + 2 * min(3, len(world.broke(one))) + min(4, killed) + 3 * ("past" in data) + len(data.get("unrest", [])) + data.get("pills", 0) + sum(mark["weight"] for mark in data.get("marks", []))
 
 
 def foreseen(scene) -> dict:
