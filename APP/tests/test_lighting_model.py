@@ -6,7 +6,7 @@ document, the table's own start path and the model's per-pass cache -- not from 
 import pytest
 
 from combat import lighting, stealth
-from combat.target_knowledge import knowledge, personal_target
+from combat.target_knowledge import can_see, knowledge, observe, personal_target
 from tests.lighting_support import ALLY, FOE, OWNER, ambient_light, fight, light, map_document, payload
 from tests.worker2_support import reload
 
@@ -123,7 +123,8 @@ def test_worked_example_e16_an_ambient_region_paints_its_squares(tmp_path):
 
 
 def test_an_unseen_enemy_is_known_by_its_shot_and_by_its_steps(tmp_path):
-    """In a dark night fighters without Darkvision shot at and walked past each other without ever learning where the other was."""
+    """In a dark night fighters without Darkvision shot at and walked past each other without ever learning where the other was,
+    and the computer walked off to search although it had just heard its enemy beside it."""
     _, _, mid = fight(tmp_path, map_document(24, 12, ambient=NIGHT), senses=[], ally_senses=[],
                       positions={OWNER: {"x": 2, "y": 6}, ALLY: {"x": 2, "y": 8}, FOE: {"x": 17, "y": 6}})
     engine = reload(tmp_path, mid)
@@ -134,7 +135,7 @@ def test_an_unseen_enemy_is_known_by_its_shot_and_by_its_steps(tmp_path):
 
     def walks(x):
         foe.position = foe.position.model_copy(update={"x": x})
-        stealth.after_move(engine, foe)
+        observe(engine)
 
     walks(16)
     assert known() == [None, None]  # 70 feet off
@@ -144,6 +145,8 @@ def test_an_unseen_enemy_is_known_by_its_shot_and_by_its_steps(tmp_path):
     assert known() == [16, 16]
     walks(9)
     assert known() == [9, 9]
+    assert personal_target(engine, owner, foe).mode == "DIRECT"  # heard, so nothing is left to search for
+    assert not can_see(engine, owner, foe)
     engine._apply_condition(foe, stealth.HIDDEN, "test:hide", FOE, expires_on=None, data={"stealth_total": 30})
     walks(7)
     assert known() == [9, 9]

@@ -13,6 +13,7 @@ in this module). What each sense does here:
   Spiritual Sense   works as Blindsight against living creatures (Spirit Awakening).
   Tremorsense, Spiritual Truesight   pinpoint (not sight): a Search finds a hidden creature in range with no roll
                     (proposed ruling, combat/rules/senses.json).
+  Hearing           everybody's: tells the place of whoever is within 60 feet, neither hidden nor invisible, with nothing in between (``hears``).
   Bloodsense        observer-only authored blood facts; never grants targeting sight.
   Scent, Qi Sensing, Wicksight   kept and shown; no fight rule of their own.
 Pure Darkness halves every sense but Darkvision for a creature inside it or looking at one inside it. No sense sees
@@ -42,6 +43,7 @@ from .stealth import masked, veil
 from .summons import owned_by
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "senses.json"
+EARSHOT_FT = 60  # as far as an ordinary noise carries (Dungeon Master's Guide 2024, audible distance)
 SENSE = "condition:typed.sense"      # a sense for a while (data: sense, range_ft, until_round, source, concentration)
 MARTIAL_FOCUS = "resource:core.martial_focus"
 
@@ -534,7 +536,7 @@ def pinpoints(engine: Any, viewer: Any, seen: Any) -> bool:
     """Whether a sense that pinpoints (Tremorsense, Spiritual Truesight) reaches ``seen``, or it bears an effect of the viewer's
     whose rule says ``traced`` (its place is known to them within that many feet), or it stands in an area of the viewer's own
     that a rule of its conditions listens to (``pinpoints_in``: the area's name), or an ally that bears the
-    viewer's state ``spotter`` (named by a rule of the viewer's own conditions) sees it."""
+    viewer's state ``spotter`` (named by a rule of the viewer's own conditions) sees it, or the viewer hears it."""
     from .event_filters import _in_state
     from .typed_executor import condition_rule_instances, condition_rules
 
@@ -550,7 +552,19 @@ def pinpoints(engine: Any, viewer: Any, seen: Any) -> bool:
                         for spotter in engine.state.actors.values() if spotter is not seen for held in spotter.conditions.values()):
         return True
     kinds = [sense for sense in of(engine, viewer) if (_kinds().get(sense) or {}).get("pinpoints")]
-    return any(_within(engine, viewer, seen, reach(engine, viewer, sense, seen)) for sense in kinds)
+    return any(_within(engine, viewer, seen, reach(engine, viewer, sense, seen)) for sense in kinds) or hears(engine, viewer, seen)
+
+
+def hears(engine: Any, viewer: Any, seen: Any) -> bool:
+    """Whoever is near by, neither hidden nor invisible and with nothing in between, is heard: in the dark its place is known too."""
+    from .stealth import veil
+    from .target_knowledge import concealed
+    from .typed_executor import cant_hear, condition_rules
+    from .zones import muffled
+
+    return (is_creature(seen) and _within(engine, viewer, seen, EARSHOT_FT) and not concealed(seen) and not veil(engine, viewer, seen)
+            and not cant_hear(viewer) and not muffled(engine, viewer) and not muffled(engine, seen)
+            and not any(rule.get("undetectable") for rule in condition_rules(seen)) and physical_sight(engine, viewer, seen))
 
 
 def cell_probe(position: Any) -> Any:
@@ -724,7 +738,7 @@ def perception(engine: Any, viewer: Any) -> dict[str, Any]:
                            if (_kinds().get(sense) or {}).get("pinpoints")
                            and _within(engine, viewer, target, reach(engine, viewer, sense, target)))
             if not reasons:
-                reasons.append("pinpointed")
+                reasons.append("heard" if hears(engine, viewer, target) else "pinpointed")
         sensed[target.entity_id] = reasons or ["allied_location" if target.team_id == viewer.team_id
                                               else "known_location"]
     result = {

@@ -23,6 +23,7 @@ CONTROL = 15         # one point of combat/rider_value.py: a lost turn is 8 of t
 NEXT_TURN = 0.5      # a strike that must wait until the next turn
 CALLED_HIT = 0.65    # how often a called creature hits
 SEARCH = 200         # finding the enemy, before any preparation for a fight nobody is in yet
+BEFORE_SEARCH = 10001  # taking up its own weapon at its feet, just before the walk that looks for an enemy
 STEP = 2             # what any walk costs, so a move that changes nothing is not made
 OUT_OF_REACH = 60    # one enemy that can no longer strike at a flier
 FOE_TURN = 0.2       # the share of a whole life one enemy usually takes in its turn
@@ -89,8 +90,11 @@ class Worth:
         self.offered = {c.kind for c in context.legal_candidates if self.actions.get(c.source_definition_id, {}).get("attack")
                         and any(i in self.life for i in (*c.target_ids, *(c.metadata.get("hostile_damage_by_id") or ())))}
         self._reached = {}
-        self.strongest = {economy: max((self.harm(info["damage"], foe) * self.chance(info, foe) for info in rows for foe in self.foes),
-                                       default=0) for economy, rows in self.strikes.items()}
+        self.strongest = {economy: max((self.harm(info["damage"], foe) * self.chance(info, foe) for info in rows for foe in self.foes
+                                        if self.aims(info, foe)), default=0) for economy, rows in self.strikes.items()}
+        # What each weapon of its own on the ground would add to its strikes.
+        self.lying = {aid: max(0, max((self.harm(info["damage"], foe) * self.chance(info, foe) for foe in self.foes), default=0)
+                               - self.strongest["ACTION"]) for aid, info in self.actions.items() if info.get("lies_at")}
         # Better ground matters as much as the strikes made from it: a weak fighter must still close in.
         self.footing = min(1, self.strongest["ACTION"] / 100)
         self.here, self.here_parts = self.place(self.actor.position, self.profile.get("current_cover"))
@@ -108,6 +112,9 @@ class Worth:
         left, maximum, _armor = self.life[foe.entity_id]
         worth = self._share(damage, left, maximum) * self.dao["finish" if damage >= left else "harm"]
         return worth if foe.primary_combatant else worth * SUMMON
+
+    def aims(self, info, foe):
+        return not (info.get("needs_sight") and foe.entity_id in self.profile.get("unseen", ()))
 
     def chance(self, info, foe):
         armor = self.life[foe.entity_id][2]
@@ -141,6 +148,8 @@ class Worth:
             for economy, ready in (("ACTION", action), ("BONUS_ACTION", self.actor.bonus_action_available)):
                 best = 0
                 for info in self.strikes[economy]:
+                    if not self.aims(info, foe):
+                        continue
                     gap = feet - info["range"]
                     if not ready and 0 < gap <= self.actor.speed_ft:
                         near = 0.9  # next turn it can walk first, but so can the enemy
@@ -152,6 +161,12 @@ class Worth:
                 total += best * (1 if ready else NEXT_TURN)
             self._reached[key] = total
         return self._reached[key]
+
+    @staticmethod
+    def _near(position, spot):
+        """A weapon within reach can be picked up; from farther off every step nearer counts."""
+        feet = _feet(position, spot)
+        return 1 if feet <= 5 else 0.5 * max(0, 1 - feet / 150)
 
     def _exposed(self, foe, feet):
         """How much one foe that far away threatens to end it."""
@@ -165,7 +180,8 @@ class Worth:
         if not self.foes:
             return 0, {}
         distances = [(_feet(position, foe.position), foe) for foe in self.foes]
-        reach = max(self._reach_worth(foe, feet) for feet, foe in distances)
+        reach = max(self._reach_worth(foe, feet) for feet, foe in distances) + max(
+            (gain * self._near(position, self.actions[aid]["lies_at"]) for aid, gain in self.lying.items()), default=0)
         beside = sum(1 for feet, foe in distances if feet <= 5)
         danger = 15 * max(0, beside - 1) * (1 + 2 * self.missing) + sum(self._exposed(foe, feet) for feet, foe in distances)
         nearest = min(feet for feet, _foe in distances)
@@ -211,6 +227,8 @@ class Worth:
             if info.get("attack") and set(candidate.target_ids) & set(self.profile.get("guesses", ())):
                 parts["harm"] = GUESS * self._share(info["damage"], self.actor.maximum_hp, self.actor.maximum_hp)
             return parts
+        if info.get("lies_at"):  # with nobody in view it takes its weapon first, then looks for them
+            return {**parts, "setup": self.lying[candidate.source_definition_id] if self.foes else BEFORE_SEARCH}
         if info.get("searches"):  # an enemy behind a veil: nothing can be aimed at it until it is found
             parts["way"] = 0 if self.offered else SEARCH + 1
         caught = facts.get("hostile_damage_by_id") or {}

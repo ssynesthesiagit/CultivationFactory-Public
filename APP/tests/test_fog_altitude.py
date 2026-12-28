@@ -333,7 +333,7 @@ def test_darkness_fog_matches_engine_endpoint_policy(tmp_path, darkness_rules, c
     from tests.r1i_service_support import FOE, OWNER, SECOND, fixture
     combat, table, mid, send, _commit = fixture(
         tmp_path, ["DARK_BASE_DARKNESS"], allies=(SECOND,), wide=True,
-        positions={OWNER: {"x": 3, "y": 6}, FOE: {"x": 8, "y": 6}, SECOND: {"x": 12, "y": 6}},
+        positions={OWNER: {"x": 3, "y": 6}, FOE: {"x": 8, "y": 6}, SECOND: {"x": 21, "y": 6}},
     )
     state = table.state(mid)
     menu = state["menu"]
