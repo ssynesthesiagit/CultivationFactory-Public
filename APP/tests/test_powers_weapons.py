@@ -130,13 +130,17 @@ def carrying(*weapons):
 
 
 def test_the_opportunity_attack_is_made_with_the_weapon_in_hand():
-    """A stowed weapon is never what an Opportunity Attack strikes with, and an astral body makes none at all."""
+    """A stowed weapon is never what an Opportunity Attack strikes with; a blinded fighter and an astral body make none."""
     from combat import carry, typed_reactions
 
     f = Fight([], kit=carrying("gong_jian", "bi_shou"))
     assert not any("bi_shou" in key for key in carry.weapon_grips(f.e, f.me))
     _row, action, _reach = typed_reactions.opportunity_profile(f.e, f.me)
     assert "bi_shou" not in action.parameters["typed"]["opportunity_of"]
+    assert typed_reactions.opportunity_permitted_against(f.e, f.me, f.foe)
+    f.e._apply_condition(f.me, "condition:typed.blinded", "test:blinded", FOE, expires_on="UNTIL_REMOVED", data={})
+    assert not typed_reactions.opportunity_permitted_against(f.e, f.me, f.foe)
+    f.e.state.actors[ME].conditions.clear()
     assert typed_reactions.opportunity_permitted_against(f.e, f.me, f.foe)
     f.e._apply_condition(f.me, "condition:typed.state.astral_projection", "test:projection", ME, expires_on="UNTIL_REMOVED", data={})
     assert not typed_reactions.opportunity_permitted_against(f.e, f.me, f.foe)

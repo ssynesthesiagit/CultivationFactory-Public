@@ -5918,15 +5918,6 @@
     }
    ]
   },
-  "tianxia.subpath.body.kukishin.feature.hollow_step": {
-   "block": "motion",
-   "rules": [
-    {
-     "kind": "no_oa_unseen",
-     "while": "condition:typed.state.hollow_step"
-    }
-   ]
-  },
   "tianxia.subpath.body.returning_heaven_momentum_body.feature.gather_and_return": {
    "block": "generate",
    "resource": "resource:named.momentum",

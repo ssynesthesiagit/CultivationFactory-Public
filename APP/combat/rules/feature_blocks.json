@@ -1173,9 +1173,6 @@
     {
      "kind": "hide_advantage",
      "while": "obscured"
-    },
-    {
-     "kind": "no_oa_unseen"
     }
    ],
    "also": [
