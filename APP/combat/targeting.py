@@ -126,6 +126,9 @@ def reason(engine, actor, target, action):
     from .target_knowledge import perceives_target, is_attack, knowledge, sight_bypassed
     if target is actor or action.target_kind in {'SELF', 'CELL'}:
         return None
+    from .stealth import veil
+    if veil(engine, actor, target) and not perceives_target(engine, actor, target, action):
+        return "Can't target: Search to pierce the veil first."
     bypassed = sight_bypassed(engine, actor, target, action, include_hooks=False)
     if not is_attack(action) and not bypassed and not perceives_target(engine, actor, target, action):
         return "Can't target: no line of sight."

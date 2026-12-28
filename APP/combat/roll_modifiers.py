@@ -405,7 +405,7 @@ def suppress_folded_sibling(ctx: Any, row: dict[str, Any]) -> bool | None:
 # ends when its state ends and a saved fight reloads it unchanged (plain strings, numbers, lists).
 ROLL_RECORD = "condition:typed.roll_modifier"
 # "attacked": an attack made against the creature; its amount counts for the creature, like Armor Class.
-ROLLS = frozenset({"attack", "attacked", "damage", "healing", "save", "check", "critical", "save_dc"})
+ROLLS = frozenset({"attack", "attacked", "checked", "damage", "healing", "save", "check", "critical", "save_dc"})
 
 
 def _names(value: Any) -> list[str]:
@@ -572,16 +572,24 @@ def roll_modifiers(engine: Any, creature: Any, roll: str, source: str | None = N
     # An area gives those inside it its rule's "rolls" records for as long as they stay ("+2 to attack rolls").
     records += [(held, {**row, "consume": "held"}) for held in creature.conditions.values()
                 for row in ((held.data or {}).get("rule") or {}).get("rolls") or []]
+    # A mark can grant successive rolls a die, not all its dice to the first roll.
+    used = set()
     for held, data in records:
         kinds = [str(name).lower() for name in _names(data.get("rolls"))] or [str(data.get("roll") or "").lower()]
         if roll not in kinds or not _record_matches(data, sources, target, against, damage_type, weapon):
             continue
         scope = data.get("scope") or {}
+        if by := scope.get("by"):  # the grantor's side, or another member of that side
+            user = engine.state.actors[held.source_actor_id]
+            if engine.state.actors[target].team_id != user.team_id or by == "ally" and target == user.entity_id:
+                continue
+        if scope.get("queue") in used:
+            continue
         if scope.get("aspect") and _typed(engine, source).get("aspect") != scope["aspect"]:
             continue
         if roll == "save_dc" and (target is None) == bool(data.get("kinds") or data.get("against") or scope.get("target")):
             continue  # the DC is raised for everyone at once, or for each creature of these "kinds" and each save "against" this
-        if roll == "check" and data.get("checks") and check not in data["checks"]:  # only these checks ("Cultivation Check")
+        if roll in ("check", "checked") and data.get("checks") and check not in data["checks"]:  # only these checks ("Cultivation Check")
             continue
         if data.get("untrained") and _typed(engine, weapon).get("proficient") is not False:
             continue  # only an attack with a weapon its user is not proficient with
@@ -606,6 +614,8 @@ def roll_modifiers(engine: Any, creature: Any, roll: str, source: str | None = N
         mode = data.get("mode")
         if not amount and not mode:
             continue
+        if queue := scope.get("queue"):
+            used.add(queue)
         answers.append({"amount": amount, "mode": mode, "source_id": held.source_definition_id})
         if once:
             creature.turn_flags[f"typed_once_turn:{once}"] = True

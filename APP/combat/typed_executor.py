@@ -2413,6 +2413,7 @@ def typed_save_modifiers(ctx: Context, subject: ActorState, choice: str,
         | ({"technique", "aspect:" + ctx.typed["aspect"].rsplit(".", 1)[-1]} if ctx.typed.get("aspect") else set()) \
         | {f"damage:{str(row['damage_types'][0]).lower()}" for row in _walk_rows(fail_effects)
            if row.get("type") == "damage" and len({str(kind).lower() for kind in row.get("damage_types") or []}) == 1}
+    plug_in_named.update(row["save_category"] for row in pending_rows if row.get("save_category"))
     # Explicit printed save provenance; absent metadata retains legacy semantics.
     if categories is not None:
         if not isinstance(categories, list) or any(not isinstance(tag, str) or not tag for tag in categories):
@@ -2548,6 +2549,9 @@ def block_save(ctx: Context, effect: dict[str, Any]) -> None:
     """``also_linked`` offers this save to the remembered second participant in the same link;
     ``swap_instead`` names a failed-save effect the user may replace with a swap if both fail."""
     subjects = save_subjects(ctx, effect)
+    if ctx.actor.conditions and any(subject.team_id != ctx.actor.team_id for subject in subjects):
+        from .stealth import break_veil
+        break_veil(ctx.engine, ctx.actor, "hostile")
     if effect.get("also_linked") and subjects:
         from .event_filters import linked
         from .save_context import pick
@@ -2603,6 +2607,8 @@ def _save_each(ctx: Context, effect: dict[str, Any], subjects: list[ActorState],
     fail_effects = fail_branch
     success_effects = success_branch
     halves = any(row.get("type") == "half_damage" for row in success_effects)
+    # A rider can owe half on a save even when the ability carrying it owes none.
+    half_riders = [row for row in fail_branch if row.get("save_half")]
     ctx.damage_cache.setdefault("_area_targets", list(subjects))
     for subject in subjects:
         fail_effects = fail_branch
@@ -2751,7 +2757,9 @@ def _save_each(ctx: Context, effect: dict[str, Any], subjects: list[ActorState],
         # Some save consequences must resolve before a successful save's
         # half-damage packet. This data marker is generic and leaves ordinary
         # save branch ordering untouched.
-        if failed and roll.total <= dc - int(shaped["bonus"]) - 5:  # "if it fails by 5 or more, it is also ..."
+        if not failed and roll.total >= inner.save_dc + 5:
+            success_effects = [*success_effects, *(effect.get("on_success_by_5") or [])]
+        if failed and roll.total <= inner.save_dc - 5:  # "if it fails by 5 or more, it is also ..."
             fail_effects = [*fail_effects, *(effect.get("on_fail_by_5") or [])]
         # A save_damage_scale reaction the defender paid for at
         # SAVE_RESULT_BEFORE_DECLARED scales only this effect's damage; the
@@ -2783,6 +2791,8 @@ def _save_each(ctx: Context, effect: dict[str, Any], subjects: list[ActorState],
             typed_reactions._run_generic_effects(ctx.engine, subject, ctx.actor, scale["row"], scale["then"])
         if subject_halves:
             _half_save_damage(inner, fail_effects, success_effects=success_effects)
+        elif half_riders and not halves and not scale:
+            _half_save_damage(inner, half_riders, success_effects=success_effects)
         run_effects(inner, [row for row in success_effects if row.get("type") != "half_damage" or row.get("effects")])
 
 
@@ -3889,6 +3899,9 @@ def condition_save_data(ctx: Context, effect: dict[str, Any]) -> dict[str, Any]:
     from .cost_reductions import seal_cap
 
     data = copy.deepcopy(effect.get("condition_data") or {})
+    if choice := data.pop("on_roll", None):
+        from .d20_rewrite import held_offer
+        data["rewrite"] = held_offer(ctx, data["label"], choice)
     seal_cap(data.get("rule"), ctx.numbers)
     if (plus := (data.get("rule") or {}).get("cost_plus")) and isinstance(plus["amount"], str):  # "-pb", "-double_pb": it costs less
         plus["amount"] = -int(ctx.numbers["pb"]) * (2 if "double" in plus["amount"] else 1)
@@ -3899,6 +3912,8 @@ def condition_save_data(ctx: Context, effect: dict[str, Any]) -> dict[str, Any]:
     if effect.get("repeat_save"):
         data["repeat_save"] = {"dc": (ctx.origin_save or {}).get("dc") or published_total(ctx.numbers.get("save_dc"), default=10),  # the save being repeated
                                **copy.deepcopy(effect["repeat_save"])}
+        if data["repeat_save"].get("ability") == "original":
+            data["repeat_save"]["ability"] = ctx.origin_save["ability"]
         inherited = (ctx.origin_save or {}).get("named") or []
         if inherited:
             data["repeat_save"]["named"] = list(dict.fromkeys([
@@ -5128,6 +5143,11 @@ def teleport_save_held(engine: Any, actor: ActorState, source: str, destination:
             continue
         if rule.get("beyond_ft") and engine.grid.distance_ft(owner.position, destination) <= rule["beyond_ft"]:
             continue
+        if rule.get("per_round"):
+            key = f"transport_round_save:{owner_id}:{by}"
+            if actor.turn_flags.get(key) == engine.state.round_number:
+                continue
+            actor.turn_flags[key] = engine.state.round_number
         numbers = numbers_of(engine, owner)
         if rule.get("check"):
             from .source_expressions import cultivation_check
@@ -5135,8 +5155,14 @@ def teleport_save_held(engine: Any, actor: ActorState, source: str, destination:
             passed = cultivation_check(engine, actor, numbers_of(engine, actor), numbers["save_dc"], by)
         else:
             dc = rule.get("dc") or numbers["save_dc"]  # a printed DC, else its holder's own
-            roll = engine._roll_save(actor, rule["ability"], dc, by)
+            ability = max(rule["ability"].upper().split("_OR_"), key=lambda one: actor.saving_throws.get(one, 0))
+            roll = engine._roll_save(actor, ability, dc, by)
             passed = bool(roll and roll.total >= dc)
+            if rule.get("retry_cp") and roll and roll.total <= dc - 5:
+                plus = {"amount": rule["retry_cp"], "only": "next", "source": source}
+                engine._apply_condition(actor, CONDITION_PREFIX + "transport_retry", by, owner_id,
+                                        expires_on=clock_expiry(engine, "minutes", 1, numbers),
+                                        data={"label": f"Retry costs {plus['amount']} more CP", "rule": {"cost_plus": plus}})
         if rows := rule.get("on_success" if passed else "on_fail"):  # an area of a worn part has no action to run them as
             run_effects(zones.context(engine, owner, by, numbers, [actor]), rows)
         if not passed:
@@ -8598,12 +8624,14 @@ _ABILITY_NAME = {"STR": "Strength", "DEX": "Dexterity", "CON": "Constitution",
 
 def _held(actor):
     return [(key, condition) for key, condition in actor.conditions.items()
-            if condition.condition_id == RESTRAINED and (condition.data or {}).get("action_escape")]
+            if (condition.data or {}).get("action_escape") and is_active_typed_condition(condition)]
 
 
 def action_escape_state(ctx, subject, row):
     """Opt-in escape metadata, preserving ordinary defenses and repeat saves."""
     escape = row.get("action_escape")
+    if escape and escape.get("skill"):
+        return {"data": {"action_escape": {**escape, "dc": ctx.numbers["save_dc"]}}}
     if row.get("condition") != "restrained" or not isinstance(escape, dict):
         return None
     ability = str(escape.get("ability") or "str").lower()
@@ -8638,7 +8666,7 @@ def escape_action(engine):
         resolution_kind="TYPED", target_kind="SELF", parameters={"typed": {
             "effects": [{"type": "escape_source_restraint"}], "numbers": {},
             "duration": {"kind": "instant"}, "riders": []}, "expected_damage": 0,
-            "requires_condition": RESTRAINED, "source_restraint_escape": True})
+            "source_restraint_escape": True})
 
 
 def affected_actions(engine, actor):
@@ -8686,9 +8714,13 @@ def resolve_action_escape(ctx, key, condition):
     ability, dc = max(ways, key=lambda way: ability_modifier(ctx.actor, way[0], numbers=ctx.numbers) - way[1])  # its better way out
     bonus = ability_modifier(ctx.actor, ability, numbers=ctx.numbers)
     name = str(rule.get("name") or "Source restraint")
-    success = resolve_escape_check(ctx, {"bonus": bonus}, dc, [condition],
-        (condition.condition_id.rsplit(".", 1)[-1],), check_ability=ability,
-        check_name=f"{name}: {ability}")
+    skill = rule.get("skill")
+    if skill:
+        from .ability_checks import skill_bonus
+        bonus = skill_bonus(ctx.engine, ctx.actor, skill, bonus)
+    success = resolve_escape_check(ctx, {"bonus": bonus, "break_attempt": rule if skill else None}, dc, [condition],
+        (condition.condition_id.rsplit(".", 1)[-1],), check_ability=ability, check_skill=skill,
+        check_name=f"{name}: {skill or ability}")
     if success:
         remove_instance(ctx.engine, ctx.actor, key, ctx.source)
         escaped(ctx.engine, ctx.actor, [condition], how_for(ability, ctx.actor),
@@ -9142,7 +9174,9 @@ def place(ctx: Any, subject: Any, row: dict[str, Any]) -> None:
     """Put one interception record (the ``intercept_healing`` row's shape) on ``subject``, from ``ctx.actor``."""
 
     reduce = int(ctx.numbers.get("pb") or 2) if row.get("reduce") == "pb" else int(row.get("reduce") or 0)
-    if reduce <= 0:
+    if dice := row.get("dice"):
+        reduce = f"{dice['count']}d{dice['sides']}"
+    elif reduce <= 0:
         return
     each = int(ctx.numbers.get("cl") or 1) >= int(row.get("each_from_cl") or 99)
     kinds = [str(kind) for kind in row.get("kinds") or ["hp"]]
@@ -9150,9 +9184,14 @@ def place(ctx: Any, subject: Any, row: dict[str, Any]) -> None:
     what = " or ".join(WORDS.get(kind, kind) for kind in kinds)
     label = (f"{name}: {'each' if each else 'the first'} {what} it receives is {reduce} less "
              f"(until the start of {ctx.actor.display_name}'s next turn).")
+    if row.get("per_round"):
+        label = f"{name}: the first {what} each round is {reduce} less."
+    if row.get("save") or row.get("check"):
+        label = name
+    terms = {key: row[key] for key in ("per_round", "contest", "dice", "check", "save", "collapse", "clock_only", "on_zero") if key in row}
     ctx.engine._apply_condition(subject, HEALING_RECORD, ctx.source, ctx.actor.entity_id,
                                 expires_on=effect_expiry(ctx, row, subject, condition=True) or "START_OF_SOURCE_NEXT_TURN",
-                                data={"reduce": reduce, "kinds": kinds, "each": 1 if each else 0, "name": name, "label": label})
+                                data={**terms, "reduce": reduce, "kinds": kinds, "each": int(each), "name": name, "label": label})
 
 
 def records(engine: Any, target: Any, amount: int, healer: Any, source: str, kind: str) -> int | None:
@@ -9161,17 +9200,57 @@ def records(engine: Any, target: Any, amount: int, healer: Any, source: str, kin
     if not held or amount <= 0:
         return None
     from .condition_requirements import remove_instance
+    from .effect_endings import cultivation_dc
+    from .source_expressions import numbers_of
+    from .on_hit_data import roll_aspect
+    from .zones import context
 
     total = 0
     for record in held:
-        data = record.data or {}
-        cut = min(int(data.get("reduce") or 0), amount - total)
-        if cut <= 0:
+        data = record.data
+        if total == amount:
             break
+        if data.get("collapse") and data.get("failures", 0) >= data["collapse"]:
+            return amount
+        if data.get("per_round"):
+            stamp = f"once_per_round:healing:{record.instance_id}"
+            if target.turn_flags.get(stamp) == engine.state.round_number:
+                continue
+            target.turn_flags[stamp] = engine.state.round_number
+        owner = engine.state.actors[record.source_actor_id]
+        if data.get("contest") and healer and source in engine.action_catalog:
+            dc = numbers_of(engine, owner)["save_dc"]
+            check = context(engine, healer, source, numbers_of(engine, healer), [target])
+            if roll_aspect(check, data["contest"], dc).total >= dc:
+                continue
+        cut = data["reduce"]
+        if dice := data.get("dice"):
+            ctx = context(engine, owner, record.source_definition_id, numbers_of(engine, owner), [target])
+            if data.get("check"):
+                action = engine.action_catalog.get(source)
+                numbers = (action.parameters.get("typed") or {}).get("numbers", {}) if action else {}
+                dc = numbers.get("save_dc") or cultivation_dc(engine, healer or target)
+                if roll_aspect(ctx, data["check"], dc).total < dc:
+                    continue
+            if data.get("save"):
+                dc = ctx.numbers["save_dc"]
+                roll = engine._roll_save(target, data["save"], dc, ctx.source)
+                if roll and roll.total >= dc:
+                    continue
+                failures = data.get("failures", 0) + 1 + int(bool(data.get("clock_only") and roll and roll.total <= dc - 5))
+                engine._update_condition_data(target, record, {**data, "failures": failures}, ctx.source)
+                if failures >= data["collapse"]:
+                    return amount
+                if data.get("clock_only"):
+                    continue
+            cut = _roll(ctx, ctx.dice(dice), "REDUCTION")
+            if cut >= amount - total and data.get("on_zero"):
+                run_effects(ctx, data["on_zero"])
+        cut = min(cut, amount - total)
         total += cut
         note(engine, record.source_definition_id, target, f"{data.get('name') or 'A wound'}: {target.display_name}'s "
              f"{WORDS.get(kind, kind)} is {cut} less.", targets=[target])
-        if not data.get("each"):
+        if not data.get("per_round") and not data.get("each"):
             remove_instance(engine, target, record.instance_id, record.source_definition_id)
     return total or None
 

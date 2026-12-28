@@ -1,6 +1,5 @@
 """Immortal Arts (Bible 07 "Immortal Arts and the Great Path"): what a design costs, and what it does once it is an ability of its owner."""
-from combat import condition_text, immortal
-from combat.typed_executor import condition_rules
+from combat import immortal
 from tests.foundation_fight import FOE, ME, Fight
 from tests.h1_support import mechanics, script
 
@@ -58,7 +57,8 @@ def test_an_art_is_an_ability_of_its_own_in_a_fight():
     seen = Fight([IGNITE.partition("@")[0]], cl=20, score=30, qi=30, arts=[art(IGNITE, "REVELATION", ["exposure_mark"])])
     script(seen.e, [19, 19, *[1] * 12])
     seen.me_uses("The Art", FOE)
-    assert "It can't Hide" in [line for rule in condition_rules(seen.foe) for line in condition_text.mechanics(rule)]
+    mark = next(c for c in seen.foe.conditions.values() if c.data.get("label") == "Exposure Mark")
+    assert (mark.data["roll"], mark.data["amount"], mark.data["scope"]["by"]) == ("attacked", "-1d6", "ally")
 
 
 def test_a_wounded_soul_saves_worse():
@@ -96,7 +96,7 @@ def test_two_common_daos_keep_their_own_dice_in_one_blow():
     assert fight.pool("qi") == 22 and fight.me.temporary_hp == 4
     assert [e.payload["hp_damage"] for e in fight.e.events[start:] if e.event_type == "DAMAGE_COMMITTED"] == [34, 4]
     text = next(a.parameters["typed"]["text"] for a in fight.e.action_catalog.values() if a.display_name == "The Art")
-    assert "4d8" in text and "4d6" in text
+    assert "4d8" in text and "4d10" in text  # Destruction's own die, and the d10 of Ignite that Transformation borrows
 
 
 def test_two_daos_and_two_abilities_pay_the_printed_sums():
@@ -132,3 +132,14 @@ def test_restricted_mandate_falls_only_for_a_leading_or_major_source_from_26():
         return immortal.price(design, workshop.source(design), workshop.who)["complexity"]
 
     assert (mandate(25, 2), mandate(26, 1), mandate(26, 2), mandate(26, 7)) == (9, 9, 8, 8)
+
+
+def test_a_group_counts_the_first_target_and_keeps_the_source_roll():
+    design = art(IGNITE, "BINDING", ["group_binding", "one_more_target"], ["touch_required"])
+    made = immortal.mechanic_for(design, mechanics(), {**WHO, "cl": 21}, "art")
+    attack, others = made["effects"]
+    assert others["count"] == WHO["pb"] and others["range_ft"] == 5
+    assert others["exclude_first"] and others["effects"] == [attack]
+    design = art(IGNITE, "BINDING", ["restrained", "speed_reduction"])
+    hit = immortal.mechanic_for(design, mechanics(), {**WHO, "cl": 21, "mod": 20}, "art")["effects"][0]["on_hit"]
+    assert [row["ability"] for row in hit if row["type"] == "save"] == ["str_or_dex"]

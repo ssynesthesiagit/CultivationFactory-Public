@@ -120,11 +120,16 @@ def if_failed_by(ctx: Any, row: dict[str, Any]) -> None:
     subject = ctx.target or (ctx.targets[0] if ctx.targets else None)
     if subject is None:
         return
-    event = _last(ctx.engine, "SAVE_ROLLED", subject.entity_id)
-    if event is None:
-        return
-    payload = event.payload or {}
-    short = int(payload.get("dc") or 0) - int(payload.get("total") or 0)
+    if ctx.save_result is not None:
+        short = ctx.save_dc - ctx.save_result.total
+    else:
+        event = _last(ctx.engine, "SAVE_ROLLED", subject.entity_id)
+        if event is None:
+            return
+        payload = event.payload or {}
+        short = int(payload.get("dc") or 0) - int(payload.get("total") or 0)
+    if row["type"] == "if_saved_by":
+        short = -short
     if int(row.get("min") if row.get("min") is not None else 5) <= short <= int(row.get("max") or short):
         _run(ctx, subject, row.get("effects"))
 
@@ -1761,6 +1766,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "ongoing": save_context.apply_ongoing,
     "if_missed_by": if_missed_by,
     "if_failed_by": if_failed_by,
+    "if_saved_by": if_failed_by,
     "if_size_at_most": if_size_at_most,
     "if_lower_cl": if_lower_cl,
     "lasts": lasts,

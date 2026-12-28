@@ -473,7 +473,7 @@ def _direct_row(engine: Any, actor: Any, action: Any) -> dict[str, Any] | None:
             and attack.get('object_target') in ('unattended', 'any')):
         target = str(attack.get('object_target'))
         return {**{key: value for key, value in (row or {}).items() if key in ("double", "double_for", "add_pb_for_groups")},
-                'typed_activation': True, 'object_target': target,
+                **attack.get('object_damage', {}), 'typed_activation': True, 'object_target': target,
                 'needs': ['unattended'] if target == 'unattended' else [],
                 'before_effects': list(attack.get('object_before_effects') or []),
                 'on_hit_effects': list(attack.get('object_on_hit_effects') or []),
@@ -1358,7 +1358,7 @@ def _direct(ctx: Any, obj: Any, row: dict[str, Any]) -> None:
         if row.get("add_pb"):
             amount += int(ctx.numbers.get("pb") or 0)  # Black Trace's Crack: "If the target is an object ... additional Ruin damage equal to your PB"
         result = deal(ctx.engine, ctx.actor, obj, [(int(amount), str(kind).upper())], ctx.source, ignore_threshold=any(one.get("ignore_threshold") for one in (row, *more)),
-                      ignore_resistance=any(one.get("ignore_resistance") for one in (row, *more)), multiplier=2 if double else 1)
+                      reduce_threshold=row.get("reduce_threshold", 0), ignore_resistance=any(one.get("ignore_resistance") for one in (row, *more)), multiplier=2 if double else 1)
         _destroyed(ctx, obj, more, result)
         unmaking.overdraw_object(ctx, obj)
     if extras:
@@ -1460,7 +1460,7 @@ def cells_reached(engine: Any, vertex: Any, aim: Any, cells: Any, area: dict[str
 
 def _technique_row(engine: Any, actor: Any, typed: dict[str, Any]) -> dict[str, Any] | None:
     """The character's row saying this area technique damages objects (the feature block "object_damage", on "technique")."""
-    return _row_for(engine, actor, typed, "technique")
+    return next((row["object_damage"] for row in typed.get("effects", ()) if "object_damage" in row), None) or _row_for(engine, actor, typed, "technique")
 
 
 def _struck(engine: Any, vertex: Any, aim: Any, area: dict[str, Any], row: dict[str, Any]) -> list[Any]:
@@ -1576,7 +1576,7 @@ def technique_used(ctx: Any) -> None:
         else:
             result = deal(engine, actor, obj, each, ctx.source, ignore_threshold=any(one.get("ignore_threshold") is True for one in (row, *upgrades))
                           or row.get("ignore_threshold") == "by_cl" and _yields(ctx, obj),
-                          ignore_resistance=any(one.get("ignore_resistance") for one in (row, *upgrades)), multiplier=multiplier)
+                          reduce_threshold=row.get("reduce_threshold", 0), ignore_resistance=any(one.get("ignore_resistance") for one in (row, *upgrades)), multiplier=multiplier)
             _destroyed(ctx, obj, upgrades, result)
 
 

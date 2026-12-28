@@ -3929,7 +3929,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             source_definition_id=f"action:typed.{short}.{key}", display_name=name, owner_id=actor_id, economy=EconomyKind.ACTION,
             resolution_kind="TYPED", target_kind="SELF",
             parameters={"typed": {"effects": [effect], "numbers": numbers, "duration": {"kind": "instant"}, "riders": []},
-                        "expected_damage": 0, "player_only": True, "stealth": key, "basic": True}))
+                        "expected_damage": 0, **({"player_only": True} if key == "hide" else {}), "stealth": key, "basic": True}))
     for action in actions:  # an ability that begins with the Hide action is offered where that action is
         first = next(iter((action.parameters.get("typed") or {}).get("effects") or ()), {})
         if first.get("type") == "basic_action" and first["action"] == "hide":

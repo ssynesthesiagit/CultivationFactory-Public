@@ -205,6 +205,14 @@ def _kept(actor: Any, row: dict[str, Any], friend: bool) -> tuple[str, int] | No
     return name and (name, die)
 
 
+def held_offer(ctx: Any, name: str, rule: dict[str, Any]) -> dict[str, Any]:
+    """A condition offers one change to its bearer's roll. Keep the grantor's numbers until it is used."""
+    offer, = compile_rows({"rules": [rule]}, {"feature_id": ctx.source, "name": name, "ask": True}, ctx.numbers, {})
+    if die := rule.get("amount"):
+        offer["dice"] = list(map(int, die.split("d")))
+    return offer
+
+
 def store_roll(ctx: Any, row: dict[str, Any]) -> None:
     """"Roll a d20 and record the result": kept as a condition until a rule with this "stored" name uses it. ``most_by_cl`` at a
     time; the least telling one makes room for a new one. ``formula``: this number in place of a new roll ("fallen_d20").
@@ -613,7 +621,10 @@ def rewrite(engine: Any, roll: Any) -> Any:
             done.add(option)
             accepted = _accepts(engine, actor, row, roller, context, roll, price)
             if (held := row.get("held")) and (accepted or row.get("consume") == "next"):
-                engine._update_condition_data(roller, held, {k: v for k, v in held.data.items() if k != "rewrite"}, row["feature_id"])
+                if row.get("on"):  # a stored die on an independent mark or blessing
+                    engine._update_condition_data(roller, held, {k: v for k, v in held.data.items() if k != "rewrite"}, row["feature_id"])
+                else:
+                    engine._remove_condition_instance(roller, held.instance_id, row["feature_id"])
             if accepted:
                 roll = _use(engine, actor, row, roller, context, roll, price)
                 rerolled = rerolled or row["op"] in _DICE
