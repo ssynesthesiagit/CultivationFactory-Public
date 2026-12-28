@@ -95,9 +95,10 @@ def settle(world, key: str) -> None:
     land = mortal.region(key)
     masters, head = sect.texts(key)["masters"], land["head"]
     own = {one["name"]: {"dao": one["way"], "level": one["level"]} for one in masters} | {head["name"]: {"dao": masters[0]["way"], "level": head["level"], "rules": True}}
-    rows = [("place", row, row.get("in")) for row in land["places"]] + [("person", row, row["at"]) for row in (*land["people"], head)] + [("faction", row, None) for row in land["factions"]]
-    _settle(world, land["key"], rows, own)
+    own |= {one["name"]: {key: one[key] for key in ("dao", "path", "level", "circle")} for one in land["people"] if "circle" in one}
+    _settle(world, land["key"], [("place", row, row.get("in")) for row in land["places"]], own)
     settle_city(world, land["key"], land["map"]["town"])
+    _settle(world, land["key"], [("person", row, row["at"]) for row in (*land["people"], head)] + [("faction", row, row.get("at")) for row in (*land["factions"], *land.get("circles", ()))], own)
 
 
 def sights(land: dict, *towns: str) -> list[str]:
@@ -120,12 +121,11 @@ def _settle(world, region: str, rows: list, own: dict) -> None:
                 made = world.add(kind, row["name"], row["about"], hidden=row.get("hidden", ""), place=where and _same(world, "place", region, where)["id"], region=region, data=data)
                 if "grade" in data:
                     days.stock(world, world.thing(made))
-            elif own and found["about"] != row["about"]:
-                world.change(found["id"], about=row["about"])
-            elif "wants" in row and found["data"].get("wants") != row["wants"]:
-                world.change(found["id"], hidden=found["hidden"].replace(row["wants"], "").strip(), data={**found["data"], "wants": row["wants"]})
-            if found and found["data"].get("dao") != own.get(row["name"], found["data"]).get("dao"):  # who teaches a Way walks it
-                world.change(found["id"], data={**found["data"], **own[row["name"]]})
+                continue
+            data, mine = found["data"], own.get(row["name"], {})
+            now = data | ({"wants": row["wants"]} if "wants" in row and "wants" not in data else {}) | (mine if mine.get("dao") != data.get("dao") else {})  # who teaches a Way walks it
+            if now != data or own and found["about"] != row["about"]:
+                world.change(found["id"], about=row["about"] if own else found["about"], hidden=found["hidden"].replace(row.get("wants", ""), "").strip(), data=now)
 
 
 def there(world, region: str, road: dict) -> dict:

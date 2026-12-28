@@ -12,7 +12,7 @@ FORM = """A player says who they want to play, somebody who {comes}:
 Fill in the slip of this character from the player's words. Write these eleven lines and nothing else:
 NAME | the name that the player gives them, or none
 SEX | woman or man, or none if the words do not tell
-AGE | a number from 16 on that fits the words, also where they only say young (16 to 20) or old, or none if they do not tell
+AGE | one number from 16 on that fits the words, like 17 or 58, or none if they do not tell or only say young
 TRADE | the one that the words call for, or none if they do not tell: {trades}
 FROM | the place they come from, or what kind of place it is, or none if the words do not tell
 REASON | why they left home, in one sentence that begins with a verb and has no name in it, like "{reason}", or none if the words do not tell

@@ -3,7 +3,7 @@
 Each has a page, ``regions/houses/<land>/<house>.md``, with everything that is its own: what it believes, its one law, its village, its
 trial, its duties, masters, rooms and bouts, and who rules it. ``mortal.region("<land>/<house>")`` is the land as whoever belongs to that house has it: the
 land's own record with the page laid over it. The parts that the land's own house has in files of their own (``*_sect.md``, ``*_trial.md``,
-``*_duties.md``, ``*_matters.md``) have the same form here, each under its title.
+``*_duties.md``, ``*_matters.md``) have the same form here, each under its title. A page can also have the circles among the pupils.
 """
 from __future__ import annotations
 
@@ -76,10 +76,19 @@ def scheme(head: str, rows: list[str], ways: list[str]) -> dict | None:
     return {"title": head, "size": size, "effect": effect, **dict(zip(("one", "other"), sides)), "truth": rows[1], "signs": ways, "clues": clues, **{key: row.partition(": ")[2] for key, row in zip(("done", "failed", "since"), rows[5:])}}
 
 
+def _circle(head: str, rows: list[str], people: list[str]) -> dict:
+    """Pupils who keep together: what everybody sees of them, what they are after, how one gets in, and who they are."""
+    name, at = head.split(" | ")
+    does, wants, enters = rows
+    who = [dict(zip(("name", "at", "dao", "path", "level", "about", "wants"), one.split(" | "))) for one in people]
+    return {"name": name, "at": at, "about": f"{does} What they are after: {wants} How one gets in: {enters}", "people": [one | {"level": int(one["level"]), "circle": name} for one in who]}
+
+
 def over(land: dict, key: str) -> dict:
     """The land's record with a house's page laid over it."""
     has = page(key)
     own, trial, bouts, sale = (said(has[title]) for title in ("House", "Trial", "Bouts", "Sale"))
+    circles = [_circle(*block) for block in blocks(has.get("Circles", ""))]
     town, at, by, about = re.match(r"## (.+)\n\d+ \| ([\d. ]+) \| (.+)\n.+\n(.+)", here := seat(key)).groups()
     spots, people = _rows(has["Places"]), _rows(has["People"])
     where, who = {role: name for role, name, _ in spots}, {role: name for role, name, *_ in people}
@@ -95,6 +104,6 @@ def over(land: dict, key: str) -> dict:
         "trial": {**trial, "stages": [{"place": place, "hour": hour, "about": about, "work": work, "events": 2} for place, hour, about, work in re.findall(r"^## (.+) \| (.+)\n(.+)\n(.+)", has["Trial"], re.M)]},
         "standing": land["standing"] | {"disciple": disciple, "refused": {"is": f"who took the trial of the {own['name']} and was turned away", "page": "Turned away", "errands": "ways", "at": where["start"]}},
         "places": [{"name": town, "about": about}] + [{"name": name, "about": about} | ({} if role == "house" else {"in": own["name"] if role in INSIDE else town}) for role, name, about in spots],
-        "people": [{"name": name, "at": place, "about": about, "hidden": hidden} for _, name, place, about, hidden in people],
+        "people": [{"name": name, "at": place, "about": about, "hidden": hidden} for _, name, place, about, hidden in people] + [one for circle in circles for one in circle["people"]], "circles": circles,
         "corners": re.findall(r"^- (.+)$", has["Corners"], re.M),
         "primer": land["primer"][:4] + [PRIMER.format(**own, town=town, by=by, first=land["sect"], there=land["map"]["town"], begins=own["trial"])]}
