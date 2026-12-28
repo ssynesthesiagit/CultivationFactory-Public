@@ -33,7 +33,7 @@ def hurt_by(button, side):
 
 def test_a_neutral_is_spared_what_hits_enemies_and_hurt_by_what_hits_everybody():
     assert hurt_by("Thunderous Clap", NEUTRAL_TEAM) == {FOE}
-    assert hurt_by("Earthquake Stomp", NEUTRAL_TEAM) == {FOE, ALLY}
+    assert hurt_by("Earthquake Stomp — Hits bystanders too: Factory character", NEUTRAL_TEAM) == {FOE, ALLY}
 
 
 def test_who_turns_on_you_is_an_enemy_at_once():

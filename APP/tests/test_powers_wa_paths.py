@@ -91,6 +91,20 @@ def test_a_capture_needs_three_stones_around_the_target():
     assert offered == [False, False, True]
 
 
+# Claimed ground lies between the stones, not around where its owner stood.
+def test_claimed_ground_lies_between_the_stones():
+    from combat import zones
+
+    f = fight(STONES + "place_stone", STONES + "living_board")
+    for square in ("5,6", "5,7", "4,8", "3,7"):
+        press(f, "Place Stone: White Stone", at=square)
+    press(f, "Claim Territory")
+    claimed, = zones.owned(f.e, f.me, "claimed territory")
+    inside = lambda x, y: zones._inside(f.e, f.foe, claimed, f.foe.position.model_copy(update={"x": x, "y": y}))
+    assert claimed.affected_cells and all(inside(cell.x, cell.y) for cell in claimed.affected_cells)
+    assert not inside(f.me.position.x + 1, f.me.position.y)
+
+
 # Smoke that changes its scent must change what those standing in it feel, at once.
 def test_a_standing_area_follows_the_state_it_depends_on(monkeypatch):
     from tests.test_powers_points_masks import choose

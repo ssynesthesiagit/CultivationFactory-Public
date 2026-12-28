@@ -70,7 +70,7 @@ from .targeting import aim_requires_line_of_effect, line_of_effect, remembered_s
 from .typed_executor import _area_targets, away, presence, CP_POOLS, cp_locked, condition_rule_instances
 from .voluntary_movement import approach_bar, edge_predicate, path_allowed
 from .weapon_delivery import weapon_disabled
-from .zones import hazard_test
+from .zones import funded_action, hazard_test
 from .technique_costs import effective
 from .cost_reductions import capped, resource
 from itertools import product
@@ -576,7 +576,8 @@ def lose_hp(engine: Any, actor: Any, amount: int, source: str, *, floor: int = 0
 
 
 def hp_cost(ctx: Any, eff: dict[str, Any]) -> None:
-    """A fixed ``amount``, or rolled ``dice``/``formula``; ``restore_times`` gives the target that many times what was lost.
+    """A fixed ``amount``, or rolled ``dice``/``formula``; ``restore_times`` gives the target that many times what was lost,
+    ``cap_at_missing_hp``: never more than it misses.
     ``untested``: it tests no Concentration. ``overheat``: Overheat damage. It leaves 1 HP, does not test Concentration on the technique that caused it, and a condition
     rule ``overheat`` ("half", "none") cuts it. A rule ``hp_cost_less`` takes its amount off, down to 1."""
     from .roll_modifiers import _amount
@@ -590,6 +591,8 @@ def hp_cost(ctx: Any, eff: dict[str, Any]) -> None:
     if amount > 1:
         amount = max(1, amount - sum(_amount(ctx.engine, ctx.actor, held, rule["hp_cost_less"])
                                      for held, rule in condition_rule_instances(ctx.actor) if rule.get("hp_cost_less")))
+    if eff.get("cap_at_missing_hp"):
+        amount = min(amount, ctx.target.maximum_hp - ctx.target.current_hp)
     overheat = bool(eff.get("overheat"))
     if overheat:
         cuts = {row.get("overheat") for row in condition_rules(ctx.actor)}
@@ -2037,7 +2040,8 @@ class Gate2Engine:
         from .primary_intents import allows_primary
         if not allows_primary(action):
             return deny(source, 'PARENT_OPTION', 'Choose this option when you use its ability; it cannot be used by itself.')
-        if not self._can_pay(actor, action.costs, source_id=action.source_definition_id):
+        funded = funded_action(self, actor, action)
+        if funded is False or funded is None and not self._can_pay(actor, action.costs, source_id=action.source_definition_id):
             return []
         req_condition = action.parameters.get("requires_condition")
         if req_condition and not self._has_condition(actor, req_condition):
@@ -3034,7 +3038,11 @@ class Gate2Engine:
     def _pay_action(self, actor: ActorState, action: ActionDefinition) -> bool:
         """The Action or Bonus Action and its costs are spent; whether its user can still go on with it."""
         self._consume_economy(actor, action)
-        self._spend_costs(actor, action.costs, action.source_definition_id)
+        funded = funded_action(self, actor, action, spend=True)
+        if funded is False:
+            return False
+        if funded is None:
+            self._spend_costs(actor, action.costs, action.source_definition_id)
         # Payment can deliver damage or conditions through recorded event riders.
         # Costs stay spent, but an incapacitated payer cannot complete the action.
         from .typed_executor import condition_rules

@@ -9,6 +9,7 @@ import json
 from dataclasses import replace
 from typing import Any
 from . import traps
+from .borrowed_abilities import techniques
 from .chosen_system import _choices
 from .effect_endings import _FILTER_KEYS, eligibility, found
 from .paid_relocation import paid
@@ -204,7 +205,7 @@ def nothing_to_act_on(ctx: Any, subject: Any, effects: list[dict[str, Any]]) -> 
 def idle(engine: Any, actor: Any, subject: Any, effect: dict[str, Any]) -> bool:
     """Whether this effect of ``actor`` on ``subject`` can change nothing now: it ends something the subject does not bear, takes
     a weapon from an empty hand, moves a summoned creature that is not there, changes places with oneself, gives one's own Hit
-    Dice to oneself, fills a pool that is full, asks for a state its user is not in or a mark the subject does not bear, takes an object from one that carries none, is for another kind of creature, opens an empty choice, refunds what cost less than 2, strips Temporary Hit Points it has none of, uses ground its user has none of, or needs a Reaction that is spent. A save counts with what it leads to."""
+    Dice to oneself, fills a pool that is full, asks for a state its user is not in or a mark the subject does not bear, takes an object from one that carries none, is for another kind of creature, opens an empty choice, refunds what cost less than 2, strips Temporary Hit Points it has none of, uses ground its user has none of, needs a Reaction that is spent, or casts what its user cannot pay for. A save counts with what it leads to."""
     kind = effect.get("type")
     if kind == "save":
         then = [*(effect.get("on_fail") or []), *(effect.get("on_success") or [])]
@@ -214,10 +215,13 @@ def idle(engine: Any, actor: Any, subject: Any, effect: dict[str, Any]) -> bool:
         # An unclassifiable instance remains reachable as a GM decision; known ineligible ones cannot justify the cost.
         return all(eligibility(engine, item, effect) is False
                    for _, _, item in found(engine, holder, {k: v for k, v in effect.items() if k not in _FILTER_KEYS}))
+    if kind == "cast_technique" and effect.get("of") and not {"paid", "waive_charges", "again"} & set(effect):
+        user = subject if effect.get("by") == "target" else actor
+        return not any(engine._can_pay(user, one.costs, source_id=one.source_definition_id) for one in techniques(engine, user, effect))
     if kind in {"with_reaction", "release"}:
         return not getattr(actor, effect.get("economy", "reaction") + "_available") or all(idle(engine, actor, subject, row) for row in effect["effects"])
     if kind == "gain_resource" and effect.get("applies_to") == "self":
-        pool = pool_of(actor, effect["resource_id"])
+        pool = pool_of(actor, effect["resource_id"], gain=not effect.get("refund"))
         if effect.get("refund") and paid(engine, actor).get(pool, 0) < 2:
             return True
         return actor.resources.get(pool, 0) >= actor.resource_maximums.get(pool, 0)

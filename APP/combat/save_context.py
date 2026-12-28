@@ -200,6 +200,8 @@ def apply_ongoing(ctx: Any, effect: dict[str, Any]) -> None:
                 "damage_save_mode": effect.get("damage_save_mode") or "ADVANTAGE",
                 "damage_save_exclude_source": effect.get("damage_save_exclude_source"),
                 "damage_save_exclude_summons": list(effect.get("damage_save_exclude_summons") or [])}
+        if effect.get("link"):
+            data["link"] = [effect["link"], ctx.damage_cache.setdefault(("link", ctx.source), len(ctx.engine.events))]
         if effect.get("per_mark"):  # so much for each of the user's marks on it
             from .mark_limits import count
             number = count(ctx.engine, ctx.actor, subject, effect["per_mark"])

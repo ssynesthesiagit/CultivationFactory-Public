@@ -29,6 +29,9 @@
        "formula": "key_ability_modifier",
        "within_ft": 5
       }
+     ],
+     "needs": [
+      "repairable 5"
      ]
     },
     {

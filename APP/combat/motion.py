@@ -635,23 +635,24 @@ def striking_routes(engine, actor, target, action, row, weapon=None, destination
     from .targeting import line_of_effect
     strike = attack_action(engine, actor, action, weapon)
     feet = allowance(engine, actor, row)
-    if destination is None:
-        from .attack_reach import maximum
-        limit = maximum(engine, actor, strike)
-        if limit is not None and engine._effect_distance(actor, target) > limit + feet:
+    from .attack_reach import maximum
+    limit, square, end_z = maximum(engine, actor, strike), engine.grid.square_size_ft, None
+    if limit is not None:
+        if destination is None and engine._effect_distance(actor, target) > limit + feet:
             return  # out of reach even after the whole movement
-    # Only the strike has a descent requirement. Movement left after it is unrestricted.
-    square = engine.grid.square_size_ft
-    end_z = actor.position.z - (row.get("descent_ft", 0) + square - 1) // square
-    if end_z < 0:
-        return
+        top = max(z for _, _, z in engine._effect_volume(target)) if destination is None else destination.z
+        end_z = top + limit // square  # nobody strikes from farther above
+    if descent := row.get("descent_ft"):  # a strike out of a dive ends so much lower; movement left after it is unrestricted
+        low = actor.position.z - (descent + square - 1) // square
+        if low < 0:
+            return
+        end_z = low if end_z is None else min(end_z, low)
     for cell, route in routes(engine, actor, row, feet, flight_end_z=end_z).items():
-        if cell.z > end_z or (row.get("straight_ft") and not _straight_run(route[0], square, row["straight_ft"])):
+        if (end_z is not None and cell.z > end_z) or (row.get("straight_ft") and not _straight_run(route[0], square, row["straight_ft"])):
             continue
         at = actor.model_copy(update={"position": cell})
         if destination is not None:
             from .action_geometry import valid as origin_valid
-            from .attack_reach import maximum
             limit = maximum(engine, at, strike)
             legal = (origin_valid(engine, at, strike)
                      and (limit is None or engine._effect_distance_to_cell(at, destination) <= limit)

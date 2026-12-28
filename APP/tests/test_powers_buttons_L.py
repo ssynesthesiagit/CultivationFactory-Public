@@ -52,7 +52,7 @@ def test_current_moves_between_pools():
 def test_printed_buffs():
     """A buff button leaves its printed benefit on the creature, not just a log line."""
     pills = T + "alchemy.antidote_pill_calming_heart_pill_common_bonus_action#"
-    for ids, button, target in [([pills + "antidote_pill"], "Antidote", ME), ([pills + "calming_heart_pill"], "Calming", ME), (["LIFE_BASE_LIFE_INITIATION"], "Life Initiation", ALLY)]:
+    for ids, button, target in [([pills + "antidote_pill"], "Antidote", ME), ([pills + "calming_heart_pill"], "Calming", ME), (["LIFE_BASE_READ_THE_PULSE"], "Read the Pulse", ALLY)]:
         f = Fight(ids, qi=12, cl=10)
         name = next(c.display_name for c in offered(f, "") if button in c.display_name)
         worn = f.e.state.actors[target]

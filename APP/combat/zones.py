@@ -600,7 +600,7 @@ def _create(ctx: Any, spec: dict[str, Any], center: Position) -> ZoneState | Non
     if spec.get("facets"):
         joined_areas.dress(ctx, zone, spec)
     if (cells := joined_areas.followed(engine, actor.entity_id, spec)) is not None:
-        zone.affected_cells = cells
+        zone.affected_cells, zone.trigger_profile["shape"] = cells, "painted"  # that ground only, whatever the shape of the ability
     if wall:
         clear_wall_plan(engine, actor, ctx.source)  # the points it laid out are used up
     for greater in owned(engine, actor, spec["part_of_area"])[:1] if spec.get("part_of_area") else ():
@@ -1753,6 +1753,9 @@ def _run_trigger(engine: Any, zone: ZoneState, creature: ActorState, trigger: di
         typed_executor.run_effects(ctx, typed["effects"])
     if zone.trigger_profile.get("trap"):
         if extra := zone.trigger_profile.pop("then", None):
+            from .state_events import record_zone_update
+
+            record_zone_update(engine, zone)
             typed_executor.run_effects(ctx, extra)
         traps.went_off(engine, zone, creature, owner, events_before)
     # Hungry Darkness limits the damage, not the save ("may take this damage only once per round"): a save that succeeds
@@ -2598,6 +2601,35 @@ def lend_uses(engine: Any) -> None:
                         ally.resource_maximums.setdefault(key, owner.resource_maximums[key])
 
 
+def owner_funded(engine, actor, owner_id, source, terms, *, spend=False):
+    """One loan per round across all allies and options. Reserve it before the owner's payment can trigger another use."""
+    from .effect_eligibility import once_gate
+    from .event_filters import _in_state
+
+    owner = engine.state.actors[owner_id]
+    key = "once_per_round:loan:" + source
+    price = terms["price"]
+    pool, amount = price["resource_id"], price["amount"]
+    if (not owner.active or actor.team_id != owner.team_id or once_gate(engine, owner, key, "round")
+            or owner.resources.get(pool, 0) < amount or not _in_state(engine, owner, actor, terms["requires"])):
+        return False
+    if spend:
+        once_gate(engine, owner, key, "round", spend=True)
+        engine._spend_resource(owner, pool, amount, source)
+    return True
+
+
+def funded_action(engine, actor, action, *, spend=False):
+    """None for ordinary actions and loans paid by the borrower."""
+    if action.owner_id != actor.entity_id:
+        typed = action.parameters.get("typed") or {}
+        terms = typed.get("lent")
+        if isinstance(terms, dict):
+            price = terms["price"]
+            return action.costs == ((price["resource_id"], price["amount"]),) and owner_funded(
+                engine, actor, action.owner_id, typed["source"], terms, spend=spend)
+
+
 def lent_actions(engine: Any, actor: ActorState) -> list[str]:
     """What an ally's area lets everyone keyed to it do (typed ``lent``), unless the creature has that button itself.
     ``only_from_inside`` keeps it to creatures standing in the area."""
@@ -2817,9 +2849,10 @@ def follow_area(engine: Any, carrier: ZoneState) -> None:
 
 def follow(engine: Any, owner: ActorState) -> None:
     """An aura that moves with its creator ("It moves with you") is re-centered after the creator moves; so is an area
-    anchored to a creature (Clinging Darkness: "The Darkness is anchored to the creature or object and moves with it")."""
+    anchored to a creature (Clinging Darkness: "The Darkness is anchored to the creature or object and moves with it").
+    An aura that is worked out from the fight as it stands (_hooked_zones) needs no moving."""
     for zone in typed_zones(engine):
-        if rides(engine, zone, owner):
+        if zone.zone_id in engine.state.zones and rides(engine, zone, owner):
             _recenter(engine, zone, owner.position, owner.entity_id)
     if owner.summon:  # whoever has gone inside it goes with it
         from .typed_executor import host_of

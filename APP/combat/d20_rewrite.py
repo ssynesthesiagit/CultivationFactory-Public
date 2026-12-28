@@ -62,7 +62,7 @@ each printed option). Nothing here knows an ability by name. An entry says:
                    whoever rolled, and applies_to "attacker" is who forced the roll
 
 An upgrade (combat/factory_compiler.py upgraded) changes such an ability with "plus", which adds to the bonus, and with
-"rewrite": any field above, set anew; its "then" adds effect rows, and its "plus" {state: [amounts]} adds to the bonus
+"rewrite": any field above, set anew; its "before" leads the always effects, its "then" adds effect rows, and its "plus" {state: [amounts]} adds to the bonus
 while the owner is in that state. "for" selects rules by their fields ({"op": "advantage"}); "option" offers a variant first.
 "shared": true on an upgrade pays once per activation. "heal_instead": true turns a successful save's damage into healing.
 
@@ -110,7 +110,9 @@ def compile_rows(spec: dict[str, Any], row: dict[str, Any], numbers: dict[str, A
                 continue
             if change.get("shared"):
                 rule = {**rule, "share_payment": True}
-            rule = {**rule, **{name: value for name, value in change.items() if name not in ("then", "plus")}}
+            rule = {**rule, **{name: value for name, value in change.items() if name not in ("then", "plus", "before")}}
+            if change.get("before"):
+                then.setdefault("always", [])[:0] = change["before"]
             for name, effects in (change.get("then") or {}).items():
                 then.setdefault(name, []).extend(effects)
         made.append({**row, "op": "reroll", "rolls": ["save"], "who": "self", "when": "bad",

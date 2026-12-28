@@ -1958,6 +1958,8 @@ def _notify_damage_dealt(ctx: Context, subject: ActorState, first_event: int, la
         from .relations import judged
 
         judged(ctx, subject, amount)
+        if "_secondary" in ctx.damage_cache and ctx.failed_save is not False:
+            ctx.damage_cache.setdefault("_damaged_targets", {})[subject.entity_id] = subject.display_name
         if claimant := ctx.damage_cache.pop(("heal_claimant", subject.entity_id), None):
             ctx.engine._heal(ctx.engine.state.actors[claimant], amount, ctx.source, ctx.actor.entity_id, notify_healed=True)
 
@@ -4136,6 +4138,7 @@ def block_mark(ctx: Context, effect: dict[str, Any]) -> None:
     ``resist_attacker`` resists damage from the attack's source only while the mark lasts.
     A zone rule ``blocks_mark_from_outside`` (e.g. "Trace") keeps that mark from crossing into it.
 
+    ``limit_with`` counts those other names toward the same limit.
     ``by_triggering_source: true``: the hostile creature that forced the roll marks the user.
     ``effect["move_from"]`` (an actor id, or "first": the creature an extra_targets row measures from) makes this a *move* of the mark that actor already carries
     (The Ground Keeps Score: "you may move your Burden Mark ... to another creature you can see within 30
@@ -4261,7 +4264,8 @@ def block_mark(ctx: Context, effect: dict[str, Any]) -> None:
             # object mark placement (combat/mark_limits.py): one slot is one condition instance, including when
             # several connected objects store marks on one bearer. A moving mark takes back the slot it frees.
             from .mark_limits import reserve_mark_slot
-            reserve_mark_slot(ctx.engine, family_ids, cap, ctx.source)
+            shared = {mark_condition_id(other, owner) for other in effect.get("limit_with", ())}
+            reserve_mark_slot(ctx.engine, family_ids | shared, cap, ctx.source)
         sequence = int(ctx.engine.state.event_sequence)
         if moving is not None:
             # The slot this placement takes is freed below, so a sweep that runs on CONDITION_APPLIED must not
@@ -6737,9 +6741,12 @@ def empties_pool(resource_id: str, before: int, after: int) -> bool:
     return resource_id in CP_POOLS and before > 0 and after == 0
 
 
-def pool_of(subject: ActorState, resource_id: str) -> str:
-    """"cp" names whichever CP pool this creature has (Qi, Stamina or Resonance)."""
-    return next((pool for pool in CP_POOLS if pool in subject.resources), resource_id) if resource_id == "cp" else resource_id
+def pool_of(subject: ActorState, resource_id: str, *, gain: bool = False) -> str:
+    """"cp" names whichever CP pool this creature has (Qi, Stamina or Resonance). Of two pools the first; ``gain``: the one that misses more."""
+    pools = [pool for pool in CP_POOLS if pool in subject.resources] if resource_id == "cp" else []
+    if gain:
+        pools.sort(key=lambda pool: subject.resources[pool] - subject.resource_maximums[pool])
+    return next(iter(pools), resource_id)
 
 
 def block_gain_resource(ctx: Context, effect: dict[str, Any]) -> None:
@@ -6765,7 +6772,7 @@ def block_gain_resource(ctx: Context, effect: dict[str, Any]) -> None:
             if amount:
                 run_effects(replace(ctx, target=subject, targets=[subject]), [{"type": "healing", "applies_to": "target", "flat": amount}, *effect["then"]])
             continue
-        resource_id = pool_of(subject, effect["resource_id"])
+        resource_id = pool_of(subject, effect["resource_id"], gain=not effect.get("refund"))
         if resource_id == unmaking.STRAIN and subject is ctx.actor:
             unmaking.gain_strain_checked(ctx, amount, ctx.source)  # Last Inch Control answers every gain of Strain
             continue
@@ -6813,7 +6820,7 @@ def block_spend_resource(ctx: Context, effect: dict[str, Any]) -> None:
         if spend:
             ctx.engine._spend_resource(subject, resource_id, spend, ctx.source)
             if effect.get("regained_as"):  # "which you regain as Qi up to your maximum" ("cp": as its own CP); "half": half of it, rounded up
-                ctx.engine._gain_resource(ctx.actor, pool_of(ctx.actor, effect["regained_as"]), (spend + 1) // 2 if effect.get("half") else spend, ctx.source)
+                ctx.engine._gain_resource(ctx.actor, pool_of(ctx.actor, effect["regained_as"], gain=True), (spend + 1) // 2 if effect.get("half") else spend, ctx.source)
             run_effects(replace(ctx, typed={**ctx.typed, "numbers": {**ctx.numbers, "pool_spent": spend}}), effect.get("then") or [])  # what becomes of it
         if effect.get("without") and (amount > subject.resources.get(resource_id, 0) if effect.get("whole") else not subject.resource_maximums.get(resource_id)):
             # a creature that has no such pool ("whole": that cannot pay it all) suffers this instead
@@ -8137,6 +8144,13 @@ def _technique_used(ctx: Context) -> None:
     from .asset_anchor_runtime import areas_damage_assets
     from .factory_compiler import spent_on_these_creatures
 
+    if secondary := ctx.damage_cache.pop("_secondary", None):
+        choices = {key: label for key, label in ctx.damage_cache.pop("_damaged_targets", {}).items() if ctx.engine.state.actors[key].active}
+        if choices:
+            target, = save_context.pick(ctx.engine, ctx.actor, "secondary", ctx.action.display_name, list(choices), labels=choices,
+                                        subject=ctx.actor, optional=False, choose="Choose one damaged target.",
+                                        preferred=[key for key in choices if opposed(ctx.engine.state.actors[key], ctx.actor)][:1])
+            run_effects(ctx.on_hit_context(ctx.engine.state.actors[target]), [secondary])
     after_technique_finish(ctx)
     timed_copy(ctx)
     sense_while_active(ctx)

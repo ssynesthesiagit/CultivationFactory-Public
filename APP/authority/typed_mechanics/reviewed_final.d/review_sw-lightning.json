@@ -973,7 +973,8 @@
          },
          "duration": "instant"
         }
-       ]
+       ],
+       "link": "arc"
       }
      ],
      "on_success": [
@@ -1035,7 +1036,8 @@
            },
            "duration": "instant"
           }
-         ]
+         ],
+         "link": "arc"
         }
        ],
        "on_success": [
@@ -1052,6 +1054,26 @@
       "mark": "Conductive",
       "ft": 10
      }
+    },
+    {
+     "type": "on_event",
+     "event": [
+      "moved",
+      "forced_moved"
+     ],
+     "by": "any",
+     "subject": "separated 20 arc",
+     "limit": "once_per_turn_per_target",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "lightning"
+       ]
+      }
+     ]
     }
    ],
    "options": null,

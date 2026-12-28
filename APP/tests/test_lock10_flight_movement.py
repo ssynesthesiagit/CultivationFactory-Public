@@ -1,5 +1,5 @@
 """Flight uses ordinary move intents, reach, shared payment and persistence."""
-from combat import flight
+from combat import flight, motion
 from combat.gate2_runtime_models import ActionIntent
 from combat.gate5_service import CombatService
 from tests.h1_support import ROOT, ME, FOE, duel
@@ -34,6 +34,19 @@ def test_fly_up_spends_movement_and_leaving_reach_upward_opens_opportunity():
                and FOE in ev.target_ids for ev in e.events)
     assert any(ev.event_type == "ATTACK_ROLLED" and ev.actor_id == FOE for ev in e.events)
     assert e._distance_actor_to_actor(actor, e.state.actors[FOE]) == 10
+
+
+def test_a_charge_ends_above_its_start_and_only_a_dive_has_to_come_down():
+    e = duel([])
+    actor, foe = e.state.actors[ME], e.state.actors[FOE]
+    grant(e, actor)
+    strike = next(a for a in e.action_catalog.values() if a.owner_id == ME and a.display_name == "Unarmed Strike")
+    charge = {"type": "move_then_attack", "distance_ft": 30}
+    for height, down, reached in ((4, 0, True), (4, 15, False), (0, 15, False)):
+        foe.position = foe.position.model_copy(update={"z": height})
+        assert bool(motion.attack_routes(e, actor, foe, strike, {**charge, "descent_ft": down})) is reached
+    actor.position = actor.position.model_copy(update={"z": 3})
+    assert motion.attack_routes(e, actor, foe, strike, {**charge, "descent_ft": 15})
 
 
 def test_zero_speed_and_grounding_prohibit_vertical_candidates():

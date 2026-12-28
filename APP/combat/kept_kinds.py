@@ -7,6 +7,7 @@ The pool itself is an ordinary resource. The types wait on its holder as a condi
              "not_from_higher": types kept only from a source that is not above the user}: gains that many units. More than one
              type to keep is the holder's choice, and "from": "choice" lets them name any of "among". "as": {damage type or
              Aspect: the word or words it is kept as} in place of "among"; "from" may then be one such name ("$triggering_type"). "into": only remembered under that name, no unit gained.
+             "traits": keep one shape or secondary effect instead of a damage type; use_kept with stays applies it to the current activation.
              ``up_to`` declares up to that many already held types from the list; declining records none.
              ``among: aspects`` offers the user's playable Aspects, counting those of ``including`` techniques first.
              ``distinct_from`` marks a new member of that list; on reaching ``most`` it runs ``effects`` once.
@@ -34,7 +35,7 @@ def kept(engine: Any, actor: Any, pool: str) -> list[str]:
     return list(held.data["kinds"]) if held else []
 
 
-def store(engine: Any, actor: Any, pool: str, kinds: list[str], source: str) -> None:
+def store(engine: Any, actor: Any, pool: str, kinds: list[str], source: str, *, trait=None) -> None:
     name = pool.rsplit(".", 1)[-1]
     held = active(engine, actor, "kept_" + name)
     if not kinds:
@@ -43,6 +44,8 @@ def store(engine: Any, actor: Any, pool: str, kinds: list[str], source: str) -> 
         return
     data = {"kinds": kinds, "label": f"{name.replace('_', ' ').title()}: "
             + ", ".join(f"{count} {kind.title()}" for kind, count in Counter(kinds).items())}
+    if trait:
+        data["trait"] = trait
     if held:
         engine._update_condition_data(actor, held, data, source)
     else:
@@ -74,6 +77,21 @@ def _ask(ctx: Any, kinds: list[str], count: int, prompt: str) -> list[str]:
                  labels={option: option.split(".")[0].title() for option in options}, minimum=count, maximum=count, default_count=count,
                  required=True, prompt=prompt, name=ctx.action.display_name)
     return [option.split(".")[0] for option in picked]
+
+
+def traits(typed):
+    """Reproducible parts of a technique, without its costs, other effects or authority."""
+    area, choices = typed.get("area") or {}, {}
+    if area.get("shape") in ("sphere", "cylinder", "cube", "square", "line", "cone", "emanation"):
+        choices[area["shape"]] = {"shape": area["shape"]}
+    for row in _walk_rows(typed.get("effects")):
+        kind, condition = row.get("type"), row.get("condition")
+        if kind == "reaction_denied" or kind == "condition" and condition in ("prone", "grappled", "restrained"):
+            choices[condition or "no reactions"] = {k: row[k] for k in ("type", "condition", "duration", "against") if k in row}
+        if kind == "forced_movement" and row.get("direction") in (None, "away", "toward", "away_center", "toward_center") and row.get("distance_ft"):
+            pull = row.get("direction") in ("toward", "toward_center")
+            choices["pull" if pull else "push"] = {"type": kind, "distance_ft": row["distance_ft"], "direction": "toward" if pull else "away"}
+    return choices
 
 
 def keep(ctx: Any, row: dict[str, Any]) -> None:
@@ -121,11 +139,16 @@ def keep(ctx: Any, row: dict[str, Any]) -> None:
         among = kinds
     higher = ctx.target is not None and levels_below(ctx, ctx.target) < 0
     kinds = [kind for kind in kinds if kind in among and not (higher and kind.lower() in row.get("not_from_higher", ()))]
+    if row.get("traits"):
+        choices = traits(typed)
+        kinds.extend(choices)
     if not kinds and row.get("or"):
         kinds = [row["or"].upper()]
     if not kinds:
         return
     kind = _ask(ctx, kinds, 1, f"{ctx.action.display_name}: choose what to keep.")[0] if len(kinds) > 1 else kinds[0]
+    if row.get("traits"):
+        return store(engine, ctx.actor, row["into"], [kind], ctx.source, trait=choices.get(kind))
     if row.get("into"):
         store(ctx.engine, ctx.actor, row["into"], kept(engine, ctx.actor, row["into"]) + [kind], ctx.source)
         return
@@ -137,6 +160,35 @@ def keep(ctx: Any, row: dict[str, Any]) -> None:
 def use(ctx: Any, row: dict[str, Any]) -> None:
     """``among`` limits which units can pay, e.g. ["fire", "cold"]; ``distinct`` takes at most one of each kind."""
     pool = row["resource_id"]
+    if row.get("stays") and (entry := active(ctx.engine, ctx.actor, "kept_" + pool.rsplit(".", 1)[-1])) and (trait := entry.data.get("trait")):
+        from .typed_executor import _area_targets, area_cells, point, save_context
+        from .movement_costs import DIRECTIONS
+
+        flight = ctx.engine._typed_pending_technique["context"]
+        if "shape" not in trait:
+            flight.damage_cache["_secondary"] = {**trait, "applies_to": "target"}
+            return
+        typed, shape = flight.typed, trait["shape"]
+        area, origin = typed["area"], point(ctx.engine, flight.actor)
+        aim = flight.damage_cache.get("_checkpoint_aim") or origin
+        radial = ("sphere", "cylinder", "emanation")
+        size = area["size_ft"] * (2 if area["shape"] in radial else 1) // (2 if shape in radial else 1)  # as wide as before, no wider
+        typed["area"] = area = {**area, "shape": shape, "size_ft": size}
+        if shape in ("line", "cone") and aim == origin:
+            direction, = save_context.pick(ctx.engine, ctx.actor, "direction", shape.title(), list(DIRECTIONS), subject=ctx.actor, optional=False)
+            dx, dy = DIRECTIONS[direction]
+            aim = origin.model_copy(update={"x": origin.x + dx, "y": origin.y + dy})
+        typed.pop("_area_centre", None)
+        typed.pop("_area_aim", None)
+        typed["_area_aim" if shape in ("line", "cone") else "_area_centre"] = (aim.x, aim.y)
+        if typed.get("zone_spec"):
+            typed["zone_spec"] = {**typed["zone_spec"], "shape": shape, "size_ft": size, "cells": area_cells(ctx.engine, origin, aim, area)}
+        flight.targets[:] = _area_targets(ctx.engine, flight.actor, aim, area, typed=typed)
+        if typed.get("requires_hearing"):
+            from .speech import can_hear_from
+            flight.targets[:] = [t for t in flight.targets if can_hear_from(ctx.engine, flight.actor, t, flight.source)]
+        flight.target = flight.targets[0] if len(flight.targets) == 1 else None
+        return
     owner = ctx.actor
     if row.get("from") == "origin":
         from .action_geometry import record_for

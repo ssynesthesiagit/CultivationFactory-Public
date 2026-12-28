@@ -11036,6 +11036,23 @@
        "lent_to": "borrowed_lineage|ancestor_heir"
       }
      }
+    },
+    {
+     "of": [
+      "tianxia.subpath.qi.bloodline_cultivator.feature.bloodline_art"
+     ],
+     "set": {
+      "lent_to": {
+       "requires": [
+        "ancestor_heir",
+        "inside Ancestral Aura"
+       ],
+       "price": {
+        "resource_id": "resource:named.ancestral_resonance",
+        "amount": 2
+       }
+      }
+     }
     }
    ]
   },
@@ -17623,7 +17640,7 @@
               "part_of": "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.assimilate_the_pattern",
               "part": [
                "effects",
-               2,
+               1,
                "effects",
                0,
                "effects",

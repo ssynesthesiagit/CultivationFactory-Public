@@ -988,6 +988,7 @@ def on_summon(ctx: Any, eff: dict[str, Any]) -> None:
     ``turn_from``: before saves each target may take one damage component as a type kept by one of its covering origins."""
     from . import zones
     from .save_context import pick
+    from .state_events import record_zone_update
     from .summons import dismiss, in_command, nearest, owned_by, summon
     from .typed_executor import run_effects
 
@@ -1003,6 +1004,7 @@ def on_summon(ctx: Any, eff: dict[str, Any]) -> None:
             for zone in zones.typed_zones(ctx.engine):
                 if zone.trigger_profile.get("anchor_id") == one.entity_id:  # what stands around it stays around the new form
                     zone.trigger_profile["anchor_id"] = forms[group].entity_id
+                    record_zone_update(ctx.engine, zone)
             if summon(ctx.engine, ctx.actor, group, ctx.source, beside=(one.position, 0), held_by=one.summon["source"]):
                 forms[group].current_hp = one.current_hp
                 forms[group].summon.update({key: one.summon[key] for key in ("expires_on", "duration_text", "commanded")})
@@ -1239,12 +1241,16 @@ def free_interaction(ctx: Any, row: dict[str, Any]) -> None:
 
 def use_now(ctx: Any, row: dict[str, Any]) -> None:
     """One of the user's own abilities ("of": the ability, or one of its buttons) uses itself, with no action: its cost and its use are paid as ever, or
-    neither ("free"). ``leave_state`` keeps the starting square only if the user moves."""
+    neither ("free"). Of several buttons it is the first its user could press now. ``leave_state`` keeps the starting square only if the user moves."""
+    from .event_filters import needs_met
     from .typed_executor import run_effects
 
     engine, actor = ctx.engine, ctx.actor
-    action = next(engine.action_catalog[key] for key in actor.action_ids
-                  if row["of"] in (key, ((engine.action_catalog[key].parameters or {}).get("typed") or {}).get("source")))
+    buttons = {key: engine.action_catalog[key] for key in actor.action_ids}
+    action = next((action for key, action in buttons.items() if row["of"] in (key, ((action.parameters or {}).get("typed") or {}).get("source"))
+                   and needs_met(engine, actor, None, action) is not False), None)
+    if action is None:
+        return
     costs = () if row.get("free") else action.costs
     if not engine._can_pay(actor, costs, source_id=action.source_definition_id):
         return

@@ -3353,20 +3353,27 @@
      "name": "walk_the_border",
      "label": "Walk The Border",
      "applies_to": "self",
-     "duration": "special"
+     "duration": "special",
+     "rule": {
+      "damage_resistance_rules": [
+       {
+        "damage_types": [
+         "force",
+         "psychic"
+        ],
+        "from_effects": [
+         "teleport",
+         "spatial_absence",
+         "possession_separation",
+         "spiritual_collision"
+        ]
+       }
+      ]
+     }
     },
     {
      "type": "creature_passage",
      "applies_to": "self",
-     "duration": "special"
-    },
-    {
-     "type": "resistance",
-     "applies_to": "self",
-     "damage_types": [
-      "force",
-      "psychic"
-     ],
      "duration": "special"
     },
     {
@@ -10684,7 +10691,6 @@
      "by": "any",
      "on": "any",
      "subject": "marked recorded soul",
-     "condition": "charmed",
      "while": "living_chronicle",
      "effects": [
       {
@@ -10693,84 +10699,20 @@
        "duration": {
         "kind": "until_removed"
        },
-       "applies_to": "target"
+       "applies_to": "target",
+       "limit": "pb",
+       "limit_with": [
+        "Living Entry: the fall",
+        "Living Entry: the failure"
+       ]
       }
-     ]
-    },
-    {
-     "type": "on_event",
-     "event": "condition_gained",
-     "by": "any",
-     "on": "any",
-     "subject": "marked recorded soul",
-     "condition": "frightened",
-     "while": "living_chronicle",
-     "effects": [
-      {
-       "type": "mark",
-       "mark": "Living Entry",
-       "duration": {
-        "kind": "until_removed"
-       },
-       "applies_to": "target"
-      }
-     ]
-    },
-    {
-     "type": "on_event",
-     "event": "condition_gained",
-     "by": "any",
-     "on": "any",
-     "subject": "marked recorded soul",
-     "condition": "stunned",
-     "while": "living_chronicle",
-     "effects": [
-      {
-       "type": "mark",
-       "mark": "Living Entry",
-       "duration": {
-        "kind": "until_removed"
-       },
-       "applies_to": "target"
-      }
-     ]
-    },
-    {
-     "type": "on_event",
-     "event": "condition_gained",
-     "by": "any",
-     "on": "any",
-     "subject": "marked recorded soul",
-     "condition": "incapacitated",
-     "while": "living_chronicle",
-     "effects": [
-      {
-       "type": "mark",
-       "mark": "Living Entry",
-       "duration": {
-        "kind": "until_removed"
-       },
-       "applies_to": "target"
-      }
-     ]
-    },
-    {
-     "type": "on_event",
-     "event": "condition_gained",
-     "by": "any",
-     "on": "any",
-     "subject": "marked recorded soul",
-     "condition": "possessed",
-     "while": "living_chronicle",
-     "effects": [
-      {
-       "type": "mark",
-       "mark": "Living Entry",
-       "duration": {
-        "kind": "until_removed"
-       },
-       "applies_to": "target"
-      }
+     ],
+     "conditions": [
+      "charmed",
+      "frightened",
+      "stunned",
+      "incapacitated",
+      "possessed"
      ]
     },
     {
@@ -10787,7 +10729,12 @@
        "duration": {
         "kind": "until_removed"
        },
-       "applies_to": "target"
+       "applies_to": "target",
+       "limit": "pb",
+       "limit_with": [
+        "Living Entry",
+        "Living Entry: the failure"
+       ]
       }
      ]
     },
@@ -10805,7 +10752,12 @@
        "duration": {
         "kind": "until_removed"
        },
-       "applies_to": "target"
+       "applies_to": "target",
+       "limit": "pb",
+       "limit_with": [
+        "Living Entry",
+        "Living Entry: the fall"
+       ]
       }
      ]
     },
@@ -10895,6 +10847,40 @@
             {
              "type": "spend_mark",
              "mark": "Living Entry",
+             "applies_to": "target"
+            }
+           ]
+          },
+          {
+           "type": "extra_targets",
+           "count": "any",
+           "choose": false,
+           "who": "any",
+           "exclude_self": false,
+           "sight": false,
+           "range_ft": 600,
+           "bearing_mark": "Living Entry: the fall",
+           "effects": [
+            {
+             "type": "spend_mark",
+             "mark": "Living Entry: the fall",
+             "applies_to": "target"
+            }
+           ]
+          },
+          {
+           "type": "extra_targets",
+           "count": "any",
+           "choose": false,
+           "who": "any",
+           "exclude_self": false,
+           "sight": false,
+           "range_ft": 600,
+           "bearing_mark": "Living Entry: the failure",
+           "effects": [
+            {
+             "type": "spend_mark",
+             "mark": "Living Entry: the failure",
              "applies_to": "target"
             }
            ]

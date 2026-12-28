@@ -117,3 +117,30 @@ def test_a_swallowed_creature_breaks_free_and_the_toad_bites_again(monkeypatch):
     h1.use(engine, "Break free", actor_id=h1.FOE)
     h1.use(engine, "End turn", actor_id=h1.FOE)
     h1.use(engine, "Bite")
+
+
+def test_a_core_answers_with_what_serves_best(monkeypatch):
+    """Auto keeps Stamina Guard for what the Imprint cannot stop whole; a gift costs what it mends; a pool with room is filled before a full one."""
+    from tests import test_powers_path_body as body
+
+    def carrying(core, **pools):
+        made = h1.sheet
+        with monkeypatch.context() as patch:
+            patch.setattr(h1, "sheet", lambda *args, **how: table_advance.apply(made(*args, **how), {"being": {"core": core}}))
+            return body._fight("stamina_guard", **pools)
+
+    kiln = carrying("flame.mend")
+    for kind, spent in (("FIRE", 0), ("SLASHING", 4)):
+        before = kiln.pool("stamina")
+        kiln.foe_hits(24, kind)
+        assert before - kiln.pool("stamina") == spent, kind
+
+    giver = carrying("sea.line")
+    giver.ally.current_hp -= 5
+    h1.use(giver.e, "Give Life: Give 50 HP", h1.ALLY)
+    assert giver.me.maximum_hp - giver.me.current_hp == 5 and giver.ally.current_hp == giver.ally.maximum_hp
+
+    kiln.me.resource_maximums["resource:core.qi"] = kiln.me.resources["resource:core.qi"] = 9  # a second Path, its pool still full
+    before = kiln.pool("stamina")
+    kiln._give(h1.ME, {"type": "gain_resource", "applies_to": "self", "resource_id": "cp", "flat": 1})
+    assert kiln.pool("stamina") == before + 1
