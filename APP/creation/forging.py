@@ -148,12 +148,9 @@ class Forge:
 
     def cost(self, design: Design) -> dict[str, int]:
         """CP and Complexity as printed: the form, each further art, the Augments, less the Drawbacks."""
-        form, extra = self.forms[design["form"]], [self.augments[key] for key in design["augments"]]
-        full = int(form["starting_cp"]) + sum(forged.second_cp(design["form"], self.mechanics[key]) for key in design["secondaries"]) + sum(int(row["cp"]) for row in extra)
-        saved = sum(int(self.drawbacks[key]["cp_reduction"]) for key in design["drawbacks"])
-        aspect = int(self.rules["secondary_aspect_effect"]["complexity_per_additional_aspect"])
-        return {"full": full, "cp": full - saved, "saved": saved,
-                "complexity": int(form["complexity"]) + aspect * len(design["secondaries"]) + sum(int(row["complexity"]) for row in extra)}
+        cp, complexity = forged.price(self.rules, self.forms[design["form"]], design["secondaries"], [self.augments[key] for key in design["augments"]],
+                                      [self.drawbacks[key] for key in design["drawbacks"]], self.mechanics)
+        return {"full": cp["final"] + cp["drawback_reduction"], "cp": cp["final"], "saved": cp["drawback_reduction"], "complexity": complexity["final"]}
 
     def design_of(self, technique: dict[str, Any]) -> Design:
         """The design a finished technique was built from; one that was made without a job has the job it does."""
@@ -170,13 +167,12 @@ class Forge:
 
     def rough(self, design: Design) -> dict[str, Any]:
         """The design in the shape of a finished record, for the compiler."""
-        cost = self.cost(design)
         return {
             "name": design["name"], "technique_id": "draft", "base_form": {"form_id": design["form"], "display_name": self.forms[design["form"]]["display_name"]},
             "primary_aspect_effect": {"talent_id": design["primary"]}, "secondary_aspect_effects": [{"talent_id": key} for key in design["secondaries"]],
             "augments": [{"augment_id": key} for key in design["augments"]], "drawbacks": [{"drawback_id": key} for key in design["drawbacks"]],
             "limits": [key for key in design["drawbacks"] if key.startswith("once")], "action_type": _action_type(design["form"], set(design["augments"])),
-            "table_choices": design["choices"], "cp_cost": {"final": cost["cp"]}, "complexity": {"final": cost["complexity"]}, "design_policy": "single_resolution_v1"}
+            "table_choices": design["choices"], "design_policy": "single_resolution_v1"}
 
     def compiled(self, design: Design) -> dict[str, Any] | None:
         key = json.dumps([design[piece] for piece in PIECES], sort_keys=True)

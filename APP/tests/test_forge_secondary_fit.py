@@ -41,7 +41,7 @@ def test_every_augment_and_drawback_offered_changes_what_some_technique_does():
     def compiled(talent, form, piece=None, kind="augments"):
         own = [{f"{kind[:-1]}_id": piece, "display_name": piece}] if piece else []
         technique = {"name": "Probe", "base_form": {"form_id": form}, "primary_aspect_effect": {"talent_id": talent}, "secondary_aspect_effects": [], "augments": [], "drawbacks": [],
-                     "cp_cost": {"final": 2}, "complexity": {"final": 4}, "action_type": "action", "design_policy": "single_resolution_v1", kind: own}
+                     "action_type": "action", "design_policy": "single_resolution_v1", kind: own}
         return mechanic_for(technique, MECHANICS)
 
     paid_elsewhere = {"reaction_activation", "bonus_action_activation", "once_per_short_rest", "once_per_long_rest"}  # the record's own action type and limits
@@ -86,7 +86,7 @@ def test_legacy_compilation_stays_unchanged_even_for_hidden_composites():
     technique = {"name": "Fever Dose", "base_form": {"form_id": "strike", "display_name": "Strike"},
                  "primary_aspect_effect": {"talent_id": primary},
                  "secondary_aspect_effects": [{"talent_id": secondary, "talent_name": "Deliver the Dose"}],
-                 "augments": [], "drawbacks": [], "cp_cost": {"final": 0}, "action_type": "action"}
+                 "augments": [], "drawbacks": [], "action_type": "action"}
     action = mechanic_for(technique, MECHANICS)
     assert action and action["kind"] == "forged_technique" and action["base_form"] == "strike"
     hit_effects = action["effects"][0]["on_hit"]
@@ -107,7 +107,7 @@ def test_a_counter_built_on_an_event_talent_answers_that_event():
 
     counter = {"technique_id": "forged:backlash", "name": "Backlash Counter", "base_form": {"form_id": "counter"},
                "primary_aspect_effect": {"talent_id": "TAL_WEATHER_WEATHER_BACKLASH"}, "action_type": "reaction",
-               "cp_cost": {"final": 1}, "design_policy": "single_resolution_v1"}
+               "design_policy": "single_resolution_v1"}
     f = Fight(["TAL_WEATHER_WEATHER_BACKLASH"], qi=9, forged=[counter])
     answered = lambda: [e for e in f.e.events if e.event_type == "PASSIVE_TRIGGERED" and e.source_definition_id == "forged:backlash"]
     f.foe_hits()
@@ -116,7 +116,7 @@ def test_a_counter_built_on_an_event_talent_answers_that_event():
     held = f.pool("qi")
     f.foe_hits()
     assert len(answered()) == 1 and answered()[0].target_ids == (FOE,)
-    assert f.pool("qi") == held - 1 and not f.me.reaction_available
+    assert f.pool("qi") == held - 3 and not f.me.reaction_available
     # The same technique as a Strike lands the first of the talent's effects on whoever it hits.
     strike = mechanic_for({**counter, "base_form": {"form_id": "strike"}, "action_type": "action"}, MECHANICS)
     assert [row["type"] for row in strike["effects"][0]["on_hit"]] == ["damage"]

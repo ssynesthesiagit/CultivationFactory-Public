@@ -117,6 +117,17 @@ def test_a_weapon_carries_a_technique(ability, weapon, button):
     assert len(damage(done)) >= 2 and f.me.resources[QI_POOL] < 30
 
 
+@pytest.mark.parametrize("flight", [60, 0])
+def test_committed_descent_strikes_before_speed_is_lost_and_lands_safely(flight):
+    f = fight(own("mountain_cleaving_greatblade_cultivator", "mountain_weight_stroke", "heaven_weight_descent"), "zhan_ma_dao", cl=14)
+    f.me.fly_speed_ft, f.foe.hover = flight, True
+    f.foe.position = f.foe.position.model_copy(update={"z": 6})
+    done = press(f, "Heaven-Weight Descent", target=FOE, dice=[15])
+    assert any(e.event_type == "ATTACK_ROLLED" for e in done) and f.foe.current_hp < 2000
+    assert f.e._effective_speed(f.me) == 0 and f.me.position.z == 0 and f.me.current_hp == 2000
+    assert not f.e._has_condition(f.me, "condition:typed.prone")
+
+
 def test_a_line_opens_the_marks_of_everyone_it_crosses(monkeypatch):
     """A line attack is one strike at each creature in it, so what a hit of that weapon leaves is left on all of them."""
     f = fight(own("spear_meridian_cultivator"), "duan_qiang")

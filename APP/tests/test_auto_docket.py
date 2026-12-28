@@ -369,7 +369,7 @@ def test_a_patch_of_difficult_terrain_made_by_a_blow_stops_at_walls():
 def _forged(name, form, talent, augments=(), trigger=None):
     return {"name": name, "technique_id": f"forged.{name}", "action_type": "reaction", "base_form": {"form_id": form, "display_name": form.title()},
             "primary_aspect_effect": {"talent_id": talent}, "augments": [{"augment_id": row} for row in augments], "drawbacks": [],
-            "cp_cost": {"final": 3}, **({"trigger": trigger} if trigger else {})}
+            **({"trigger": trigger} if trigger else {})}
 
 
 def test_a_counter_expressing_a_reaction_runs_on_that_reactions_trigger_and_others_wait_for_a_trigger():
@@ -380,7 +380,7 @@ def test_a_counter_expressing_a_reaction_runs_on_that_reactions_trigger_and_othe
     bundle = compile_character(sheet, actor_id=ME)
     rows = {row["name"]: row for row in bundle["typed_reactions"]}
     counter = rows["Arrow-Turning Counter"]
-    assert counter["kind"] == "ally_hit" and counter.get("forged") and counter["costs"] == [{"resource_id": QI, "amount": 3}]
+    assert counter["kind"] == "ally_hit" and counter.get("forged") and counter["costs"] == [{"resource_id": QI, "amount": 4}]
     assert [e["type"] for e in counter["effects"]][:1] == ["negate_attack"]  # what Arrow-Turning Breath prints
     assert any(e["type"] == "save" for e in counter["effects"])  # the Minor Hindrance augment, behind its save
     assert "Death Counter" in bundle["diagnostics"]["skipped"]["reaction"]  # no trigger on the record: the GM's

@@ -683,11 +683,9 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
     fly_prices, travel = {}, Steps(engine, actor, difficult, passage_difficult)
     def search_cost(previous, destination):
         if mode != 'fly':
-            return step_cost(engine, actor, position(previous), position(destination), mode, difficult,
-                             passage_difficult=passage_difficult)
+            return travel.cost(position(previous), position(destination), mode)
         key = destination[:3]
         if key not in fly_prices:
-            # Inside the search's own repriced() context, which already fixes the exemption for every edge.
             square = position(key)
             fly_prices[key] = travel.cost(square, square, mode)
         return fly_prices[key] + (climbing if previous[2] != key[2] else 0)
@@ -738,10 +736,8 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
                     heapq.heappush(queue, (total, nxt))
     # Search never moves this actor. Its current-square terrain exemption is
     # fixed for the entire read-only search, including elevation providers.
-    # Walking keeps its existing per-step repricing path.
-    from contextlib import nullcontext
     from .motion import repriced
-    with repriced(engine, actor) if mode == 'fly' else nullcontext():
+    with repriced(engine, actor):
         climbing = elevation_surcharge(actor) * engine._drag_multiplier(actor) if mode == 'fly' else 0
         search()
     # Cost strictly increases along every edge. Keep all cost-optimal parents,

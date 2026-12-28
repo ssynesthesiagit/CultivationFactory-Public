@@ -367,6 +367,17 @@
     {
      "applies_to": "self",
      "distance_ft": "half_speed",
+     "where": [
+      "shadowed",
+      "Shadow Anchor",
+      {
+       "beside": "any",
+       "within_ft": 5,
+       "state": [
+        "not hidden"
+       ]
+      }
+     ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/61_shadow.md:35",
      "type": "teleport"
     }

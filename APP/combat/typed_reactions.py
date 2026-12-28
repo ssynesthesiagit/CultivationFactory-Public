@@ -523,21 +523,29 @@ def _answer_ready(engine: Any, target: Any, attacker: Any | None, row: dict[str,
     return not (at == stage == 2 and not _damage_ok(engine, target, row, attacker, target))
 
 
-def _stops_damage(row: dict[str, Any]) -> bool:
-    return any(isinstance(e, dict) and e.get("type") == "immunity" for e in row.get("effects") or [])
+def _damage_rank(row: dict[str, Any], *, mortal: bool) -> tuple[bool, bool]:
+    """How good an answer to damage it is: an item is kept for the blow that would fell its owner."""
+    item = row.get("resource_id", "").startswith("resource:item.") or any(
+        pool.startswith("resource:item.") and amount for pool, amount in _listed_costs(row))
+    immunity = any(isinstance(e, dict) and e.get("type") == "immunity" for e in row.get("effects") or [])
+    return mortal or not item, immunity
 
 
 def _outranked(engine: Any, target: Any, attacker: Any | None, row: dict[str, Any], stage: int, info: dict[str, Any]) -> bool:
     """The owner's order of importance: a ranked reaction waits while a more important one can still answer
     the same attack (e.g. Cloud-Sleeve Guard, ranked under Stamina Guard, is not spent before the roll while
-    Stamina Guard is ready for the damage). With no order of its own (Auto), an answer that only softens the
-    damage waits for one that stops all of it."""
+    Stamina Guard is ready for the damage). With no order of its own (Auto), an item waits for an answer that comes
+    back by itself, unless the blow would fell its owner; then the one that stops all the damage comes first."""
     if row.get("free") or _asking(engine, target, row):
         return False
     rows = (getattr(engine, "typed_reaction_rows", {}) or {}).get(target.entity_id, [])
     if "priority" not in row:
-        return stage == 2 and not _stops_damage(row) and any(
-            _stops_damage(other) and not other.get("held_back") and _answer_ready(engine, target, attacker, other, stage, info) for other in rows)
+        if stage != 2:
+            return False
+        mortal = info["pending"] >= target.current_hp
+        rank = _damage_rank(row, mortal=mortal)
+        return any(_stage(other) == stage and not other.get("held_back") and _damage_rank(other, mortal=mortal) > rank
+                   and _answer_ready(engine, target, attacker, other, stage, info) for other in rows)
     return any(other is not row and not other.get("held_back") and not other.get("free") and other.get("priority", 10**6) < row["priority"]
                and _answer_ready(engine, target, attacker, other, stage, info) for other in rows)
 

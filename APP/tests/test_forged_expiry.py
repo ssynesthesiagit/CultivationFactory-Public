@@ -74,7 +74,7 @@ def _walk(effects):
 def _technique(form, *augments, **choices):
     return {"technique_id": "forged:test.expiry", "name": "Test Expiry", "primary_aspect_effect": {"talent_id": PRIMARY_ID},
             "base_form": {"form_id": form}, "drawbacks": [], "augments": [{"augment_id": name} for name in augments],
-            "table_choices": choices, "cp_cost": {"final": 3}, "action_type": "action"}
+            "table_choices": choices, "action_type": "action"}
 
 
 # ------------------------------------------------------------------ bug 1: Severe Hindrance

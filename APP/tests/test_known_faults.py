@@ -117,6 +117,7 @@ def test_kept_shape_does_not_double_a_line_into_a_radius():
     f.e._typed_pending_technique = {'context': ctx}
     row = {'resource_id': 'held', 'applies_to': 'self'}
     kept_kinds.keep(ctx, {**row, 'from': 'technique', 'traits': True, 'into': 'held'})
+    assert tx.active(f.e, f.me, 'kept_held').data['label'] == 'Copied shape: Sphere'
     ctx.typed['area'] = {'shape': 'line', 'size_ft': 20, 'recipients': 'hostile'}
     kept_kinds.use(ctx, {**row, 'count': 1, 'stays': True})
     assert ctx.typed['area']['size_ft'] == 10 and ctx.targets == [f.foe]
@@ -245,3 +246,16 @@ def test_an_option_chosen_before_the_damage_is_paid_at_once():
     assert f.me.resources['resource:core.stamina'] == 0
     path_numbers.paid_hit(ctx, f.foe, 'other')  # what it does then costs nothing more
     assert path_numbers._paid_already(ctx, path_numbers._rows(f.e, f.me, 'paid_hit')[0])
+
+
+def test_shadow_step_leads_to_shadows_only():
+    """On a bright field: beside another creature, whose shadow falls there, or to an Anchor of one's own."""
+    from tests.foundation_fight import ME
+    f = Fight(['TAL_SHADOW_SHADOW_STEP', 'TAL_SHADOW_SECOND_SILHOUETTE'], cl=14, qi=9)
+    f.e.typed_control_modes = {ME: 'MANUAL'}
+    offers = lambda: {(c.destination.x, c.destination.y) for c in f.e.legal_candidates() if 'Shadow Step' in c.display_name and c.destination}
+    others = [who.position for who in f.e.state.actors.values() if who is not f.me]
+    beside = offers()
+    assert beside and all(any(max(abs(x - at.x), abs(y - at.y)) <= 1 for at in others) for x, y in beside)
+    f.me_uses('Second Silhouette: Shadow Anchor at 1,8')
+    assert offers() == beside | {(1, 8)}

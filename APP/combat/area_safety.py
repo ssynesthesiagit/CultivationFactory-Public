@@ -174,10 +174,8 @@ def _preview(engine, actor, action, destination, *, actors=None, foes_only=False
                     'ally_expected_damage': 0 if automatic_spares else
                         sum(risk[(a.entity_id, False)] for a in allies),
                     'unavoidable_allies_in_area': 0 if automatic_spares else len(allies)})
-    label = ('Allies you can choose: ' if choice else 'Hits allies too: ') + ', '.join(a.display_name for a in allies) if allies else ''
-    if bystanders:
-        warning = ('Bystanders you can choose: ' if choice else 'Hits bystanders too: ') + ', '.join(bystanders)
-        label = '; '.join(filter(None, (label, warning)))
+    names = [a.display_name for a in allies] + bystanders
+    label = ('You can include: ' if choice else 'Also hits: ') + ', '.join(names) if names else ''
     return caught, metadata, label
 
 
@@ -620,7 +618,7 @@ def suppress_area(ctx: Any, row: dict[str, Any]) -> None:
         objects.deal(engine, actor, gate, [(typed_executor._roll(ctx, dice, "DAMAGE"), "FORCE")], ctx.source)
         return
     if not found:
-        ctx.rider(f"{ctx.action.display_name}: no area there that it can suppress.")
+        ctx.rider(f"{ctx.action.display_name}: There’s no area effect here that this technique can stop.")
         return
     zone = found[0]
     if len(found) > 1:

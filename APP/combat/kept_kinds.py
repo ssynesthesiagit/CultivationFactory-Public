@@ -42,10 +42,14 @@ def store(engine: Any, actor: Any, pool: str, kinds: list[str], source: str, *, 
         if held:
             engine._remove_condition_instance(actor, held.instance_id, source)
         return
-    data = {"kinds": kinds, "label": f"{name.replace('_', ' ').title()}: "
-            + ", ".join(f"{count} {kind.title()}" for kind, count in Counter(kinds).items())}
+    data = {"kinds": kinds}
     if trait:
         data["trait"] = trait
+        what = "shape" if "shape" in trait else "effect"
+        data["label"] = f"Copied {what}: {kinds[0].title()}"
+    else:
+        units = ", ".join(f"{count} {kind.title()}" for kind, count in Counter(kinds).items())
+        data["label"] = f"{name.replace('_', ' ').title()}: {units}"
     if held:
         engine._update_condition_data(actor, held, data, source)
     else:

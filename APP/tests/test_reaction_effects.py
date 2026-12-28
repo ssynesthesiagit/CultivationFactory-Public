@@ -200,6 +200,20 @@ def test_hold_up_and_auto():
     assert spec["attack_bonus"] == 2
 
 
+def test_auto_spends_an_item_only_without_stamina_or_against_a_mortal_blow():
+    from tests.foundation_fight import Fight
+
+    item = "tianxia.treasure.consumable.165.sugar_figure_with_your_face"
+    figure = {"consumable_id": item, "name": "Sugar Figure", "batch_quantity": 1}
+    kit = {"starting_kit": {"resolved_treasure_purchases": {"consumables": [figure]}}}
+    for stamina, hp, kept in ((6, 60, 1), (0, 60, 0), (6, 12, 0)):
+        f = Fight(["tianxia.path.body_refining.feature.stamina_guard"], primary="Stamina", stamina=stamina, kit=kit)
+        f.me.current_hp = hp
+        f.foe_hits(12, "FIRE")
+        assert f.me.resources["resource:item.sugar_figure_with_your_face"] == kept
+        assert f.pool("stamina") == (3 if kept else stamina) and not f.me.reaction_available
+
+
 def test_auto_keeps_a_retaliation_for_the_damage_reduction():
     """Owner 2026-09-26: Du Daoyuan's Spines Answer Violence (strikes back on a hit) spent the Reaction before
     Stamina Guard every time. On Auto a hit-stage reaction that neither turns the hit into a miss nor reduces it

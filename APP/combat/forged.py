@@ -15,9 +15,11 @@ import json
 from pathlib import Path
 from typing import Any, Iterator
 
+from character_creation.constructed_arts import forging_authority as printed
 from rule_files import rule_json
 from .effect_harm import classify_effect
 
+PRINTED_PATH = printed.forging_authority_path(Path(__file__).resolve().parents[1])
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "forged_techniques.json"
 #: What an art makes of its user, also where no row says whom it is for.
 _OWN = {"stance", "state", "path_passive", "rider_step"}
@@ -142,6 +144,20 @@ def second_cp(form_id: str, mechanic: dict[str, Any]) -> int:
         return 0
     prices = [*(mechanic.get("cost") or []), *(row["costs"] for row in mechanic.get("effects") or [] if row.get("costs"))]
     return max((sum(each["amount"] for each in price if "cp" in (each.get("resource"), each.get("resource_id"))) for price in prices), default=0)
+
+
+def price(authority, form, secondaries, augments, drawbacks, mechanics):
+    """Price the chosen arts and current printed rows, not the numbers on a saved technique."""
+    arts = sum(second_cp(form["form_id"], mechanics[key]) for key in secondaries)
+    extra = sum(int(row["cp"]) for row in augments)
+    saved = sum(int(row["cp_reduction"]) for row in drawbacks)
+    added = sum(int(row["complexity"]) for row in augments)
+    aspect = int(authority["secondary_aspect_effect"]["complexity_per_additional_aspect"])
+    cp = {"base_form": int(form["starting_cp"]), "secondary_arts": arts, "augments": extra, "drawback_reduction": saved,
+          "final": int(form["starting_cp"]) + arts + extra - saved}
+    complexity = {"base_form": int(form["complexity"]), "secondary_aspects": len(secondaries), "augments": added,
+                  "final": int(form["complexity"]) + aspect * len(secondaries) + added}
+    return cp, complexity
 
 
 #: Effects that stay on a creature.
@@ -350,10 +366,13 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
         # Exhausting technique actually pays for it, the same as self_damage above.
         effects.append({"type": "exhaustion", "applies_to": "self", "amount": 1,
                         "evidence": "Exhausting: 1 level of Exhaustion after the technique resolves."})
+    authority = rule_json(PRINTED_PATH)
+    cp, complexity = price(authority, printed.base_form(authority, form_id), [row["talent_id"] for row in technique.get("secondary_aspect_effects") or []],
+                           [printed.augment(authority, key) for key in augments], [printed.drawback(authority, key) for key in drawbacks], mechanics)
     if "backlash" in drawbacks and effects and effects[0]["type"] == "attack":
-        price = table["drawbacks"]["backlash"]
-        effects[0]["on_miss"] = [{"type": "if_missed_by", "min": int(price["missed_by"]), "effects": [
-            {"type": "damage", "applies_to": "self", "flat": int((technique.get("complexity") or {}).get("final") or 0), "formula": price["formula"], "damage_types": [price["damage_type"]]}]}]
+        backlash = table["drawbacks"]["backlash"]
+        effects[0]["on_miss"] = [{"type": "if_missed_by", "min": int(backlash["missed_by"]), "effects": [
+            {"type": "damage", "applies_to": "self", "flat": complexity["final"], "formula": backlash["formula"], "damage_types": [backlash["damage_type"]]}]}]
     stays = any(row.get("type") in _LASTS and row.get("condition") != "prone" and not (row.get("duration") or row.get("expires_on")) for row in _walk(effects))
     if not stays and not any(row.get("type") == "zone" or "conc" in str(row.get("duration")) for row in _walk(effects)):
         duration = {"kind": "instant", "amount": None, "concentration": False}  # nothing here lasts as long as the art it was taken from
@@ -376,7 +395,7 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
         "schema": "TianxiaFoundry.TypedMechanic.v1", "mechanic_id": str(technique.get("technique_id") or technique.get("name")),
         "kind": "forged_technique", "name": str(technique.get("name") or "Forged Technique"), "aspect_id": primary.get("aspect_id"),
         "activation": {"economy": economy if economy in ("action", "bonus_action", "reaction") else "action", "trigger": trigger},
-        "cost": [[{"resource": "cp", "amount": int((technique.get("cp_cost") or {}).get("final") or 0), "amount_formula": None}]],
+        "cost": [[{"resource": "cp", "amount": cp["final"], "amount_formula": None}]],
         "range": reach, "area": area, "target": {"kind": "ally_or_self"} if delivery == "ward" else None, "duration": duration, "effects": effects, "options": [],
         "riders": riders, "description": text, "typing_status": "forged", "coverage": "CORE" if riders else "FULL",
         "forged_from": primary_id, "base_form": form_id,
@@ -532,7 +551,7 @@ def secondary_fit(form_id: str, primary_id: str, candidate_id: str, mechanics: d
     probe_form = {"form_id": form_id, "display_name": form_id}
     technique = {"name": "Fit probe", "base_form": probe_form, "primary_aspect_effect": {"talent_id": primary_id},
                  "secondary_aspect_effects": [{"talent_id": candidate_id, "talent_name": candidate.get("name")}],
-                 "augments": [], "drawbacks": [], "cp_cost": {"final": 0}, "action_type": "action"}
+                 "augments": [], "drawbacks": [], "action_type": "action"}
     # Tag a throwaway copy of the candidate's actual rows, not the mechanic or
     # rider text. This proves a row survives this delivery (Ward and Movement
     # can discard a perfectly valid extracted payload). Never mutate authority.

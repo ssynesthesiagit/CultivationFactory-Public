@@ -61851,13 +61851,6 @@
    "text_sha256": "f76adb6b17c16a903b0a79953e516dc76fdcfa71da5417e959453858fc75d329",
    "effects": [
     {
-     "type": "speed",
-     "applies_to": "self",
-     "flat": -999,
-     "duration": "until_end_of_turn",
-     "expires_on": "END_OF_CURRENT_TURN"
-    },
-    {
      "type": "state",
      "name": "stroke_committed",
      "label": "Committed Stroke: no other weapon attack this turn",
@@ -61947,10 +61940,18 @@
      ]
     },
     {
+     "type": "speed",
+     "applies_to": "self",
+     "flat": -999,
+     "duration": "until_end_of_turn",
+     "expires_on": "END_OF_CURRENT_TURN"
+    },
+    {
      "type": "on_event",
      "event": "aimed",
      "effects": [
       {
+       "after_attack": true,
        "type": "speed",
        "applies_to": "self",
        "flat": -999,
