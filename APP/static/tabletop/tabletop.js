@@ -9,7 +9,7 @@ import {unsealShapes} from './unseal-shapes.js';
 
 import {api, enc} from "./api.js?v=menuspeed6f3";
 import {InstantToggles} from './instant-toggle.js';
-import {combineLightPayloads} from "./light_layer.js";
+import {combineLightPayloads, darkStretches} from "./light_layer.js";
 import {compactStatePath, expandMovementGrid} from './movement-grid.js?v=menuspeed6f3';
 import {OptionDraft} from "./option-composition.js?v=optdraft1";
 import {createFight, createPips, createVitals} from "./character-sheet.js?v=tablerules1";
@@ -879,12 +879,15 @@ function fogGeometry(seen) {
     app.fogBlockerGeometry = {walls, trees: map.trees, objects, blockedCells, dynamicCells, sources:bound?.lines, centerlineCells, width: map.width, height: map.height};
     app.fogEyes = new Map();
   }
-  // What each viewer sees is kept until it moves or the scenery changes.
+  // What each viewer sees is kept until it moves or the scenery or the light changes.
   const eyes = new Map(viewers.map((viewer, index) => {
-    const eye = JSON.stringify([viewer, viewerCells[index]]);
+    const dark = darkStretches(app.state.light?.[viewer.entity_id],
+      perceivedCells(map.width, map.height, [viewer], app.state.fog_perception), map.width, map.height);
+    const eye = JSON.stringify([viewer, viewerCells[index], dark]);
     return [eye, app.fogEyes.get(eye) || (bound && viewerEye(viewer) > 0
       ? altitudeVisibilityPolygons([viewer], bound, map.width, map.height)
-      : visibilityPolygons([viewer], blockerSegments({...app.fogBlockerGeometry,dynamicCells:viewerCells[index]}), map.width, map.height))];
+      : visibilityPolygons([viewer], blockerSegments({...app.fogBlockerGeometry,dynamicCells:viewerCells[index]}), map.width, map.height))
+      .map(polygon => dark.length ? {...polygon, covered: [...(polygon.covered || []), ...dark]} : polygon)];
   }));
   if (eyes.size !== app.fogEyes.size || [...eyes.keys()].some(eye => !app.fogEyes.has(eye))) app.fogPolygons = [...eyes.values()].flat();
   app.fogEyes = eyes;
@@ -4239,17 +4242,19 @@ async function buildFightBuilder() {
   const skillSelect = document.createElement("select");
   skillSelect.innerHTML = '<option value="personal">Each fighter’s own effort</option>' + COMPUTER_SKILLS.map(([title], index) => `<option value="${index + 1}">${title}</option>`).join("");
   skillSelect.value = "personal";
-  const [arenaDescription, skillDescription] = [0, 1].map(() => document.createElement("p"));
-  arenaDescription.className = skillDescription.className = "tt-muted";
+  const lightSelect = document.createElement("select");
+  lightSelect.append(...Object.entries(FIGHT_LIGHTS).map(([value, [title]]) => new Option(title, value)));
+  const [arenaDescription, skillDescription, lightDescription] = [0, 1, 2].map(() => document.createElement("p"));
+  arenaDescription.className = skillDescription.className = lightDescription.className = "tt-muted";
   const describe = () => {
     arenaDescription.textContent = [...(maps.maps || []), ...(maps.builtin || [])]
       .find(row => row.arena_id === mapSelect.value)?.description || "";
     skillDescription.textContent = skillSelect.value === "personal"
       ? "Every fighter has a level of its own, 1 to 5, and keeps it from fight to fight."
       : COMPUTER_SKILLS[skillSelect.value - 1][1];
+    lightDescription.textContent = FIGHT_LIGHTS[lightSelect.value][1];
   };
-  mapSelect.addEventListener("change", describe);
-  skillSelect.addEventListener("change", describe);
+  for (const select of [mapSelect, skillSelect, lightSelect]) select.addEventListener("change", describe);
   describe();
   const newMap = document.createElement("button");
   newMap.type = "button";
@@ -4322,7 +4327,7 @@ async function buildFightBuilder() {
       if (!pendingSetup) {
         const view = await api("/api/combat/factory-matches", {body: {
           project_ids: picked[0].map(row => row.pid), opponent_actor_ids: picked[1].map(row => FACTORY + row.pid), neutral_actor_ids: picked[2].map(row => FACTORY + row.pid),
-          control_modes: modes, display_name: name.value.trim() || null, arena_id: mapSelect.value || null, prefight,
+          control_modes: modes, display_name: name.value.trim() || null, arena_id: mapSelect.value || null, light: lightSelect.value || null, prefight,
           surprised: picked.flatMap((team, index) => sides[index].surprised.checked ? team.map(row => FACTORY + row.pid) : []),
           computer_players: Object.fromEntries(picked.flat().filter(row => row.mode in COMPUTER_PLAYERS)
             .map(row => [FACTORY + row.pid, COMPUTER_PLAYERS[row.mode]])),
@@ -4381,9 +4386,19 @@ async function buildFightBuilder() {
     box.append(field, line);
     return box;
   };
-  foot.append(described(mapPick, arenaDescription), described(labelled("How well the computer plays", skillSelect), skillDescription), labelled("Name of the fight", name), answers);
-  host.append(teams, presetBar(sides, name, mapSelect, skillSelect, characters, describe), foot);
+  foot.append(described(mapPick, arenaDescription), described(labelled("Light", lightSelect), lightDescription), described(labelled("How well the computer plays", skillSelect), skillDescription), labelled("Name of the fight", name), answers);
+  host.append(teams, presetBar(sides, name, mapSelect, lightSelect, skillSelect, characters, describe), foot);
 }
+
+// The hours a fight can be fought at: combat/lighting.py CHOICES.
+const FIGHT_LIGHTS = {
+  "": ["As the map is", "The hour and the lamps the map was made with."],
+  day: ["Day", "Everybody outside is in plain sight."],
+  dawn: ["Dawn", "Dim: anyone who hides or keeps still is harder to notice."],
+  dusk: ["Dusk", "Dim: anyone who hides or keeps still is harder to notice."],
+  moonlight: ["Night with a moon", "Dim outside, dark under a roof."],
+  night: ["Dark night", "Without a lamp, a torch or eyes for the dark nobody sees who stands where."],
+};
 
 // Who plays, and how well: combat/computer_players.py. The levels count from 1.
 const COMPUTER_PLAYERS = {LOCAL_AUTO: "mixed", LOCAL_TACTICS: "tactics", LOCAL_DAOHEART: "daoheart"};
@@ -4496,11 +4511,11 @@ function singleTeamBar(side, characters, refreshers, sideName) {
 }
 
 // Saved team setups: sides, who plays each fighter, their buffs before the
-// fight, the map and the fight name, kept by the Factory under its data folder.
-function presetBar(sides, fightName, mapSelect, skillSelect, characters, describe) {
+// fight, the map, its light and the fight name, kept by the Factory under its data folder.
+function presetBar(sides, fightName, mapSelect, lightSelect, skillSelect, characters, describe) {
   const bar = document.createElement("details");
   bar.className = "tt-presets";
-  bar.innerHTML = `<summary>Saved setups: all sides, map and name</summary><div><select data-preset aria-label="Saved setups"><option value="">— saved setups —</option></select>
+  bar.innerHTML = `<summary>Saved setups: all sides, map, light and name</summary><div><select data-preset aria-label="Saved setups"><option value="">— saved setups —</option></select>
     <button type="button" class="tt-tool" data-preset-load>Load</button>
     <button type="button" class="tt-tool" data-preset-save>Save…</button>
     <button type="button" class="tt-tool" data-preset-delete>Delete</button></div>`;
@@ -4520,6 +4535,7 @@ function presetBar(sides, fightName, mapSelect, skillSelect, characters, describ
     if (!preset) return toast("Choose a saved setup first.", true);
     const restores = sides.map((side, index) => fillSavedTeam(side, preset.teams[index] || [], characters));
     if (preset.arena_id && [...mapSelect.options].some(option => option.value === preset.arena_id)) mapSelect.value = preset.arena_id;
+    lightSelect.value = preset.light || "";
     skillSelect.value = preset.computer_skill || 4;
     describe();
     fightName.value = preset.fight_name || "";
@@ -4536,7 +4552,7 @@ function presetBar(sides, fightName, mapSelect, skillSelect, characters, describ
     if (!title || !title.trim()) return;
     if (presets.some(row => row.name === title.trim()) && !confirm(`Replace the saved setup “${title.trim()}”?`)) return;
     try {
-      const saved = await api("/api/tabletop/team-presets", {body: {preset: {name: title, teams, arena_id: mapSelect.value || null, fight_name: fightName.value.trim() || null, computer_skill: skillSelect.value === "personal" ? "personal" : Number(skillSelect.value)}}});
+      const saved = await api("/api/tabletop/team-presets", {body: {preset: {name: title, teams, arena_id: mapSelect.value || null, light: lightSelect.value || null, fight_name: fightName.value.trim() || null, computer_skill: skillSelect.value === "personal" ? "personal" : Number(skillSelect.value)}}});
       await refresh(saved.name);
       toast(`Saved “${saved.name}”.`);
     } catch (error) { toast(error.message, true); }

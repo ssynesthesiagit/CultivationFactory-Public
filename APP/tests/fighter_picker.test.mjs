@@ -143,7 +143,7 @@ async function builder() {
     escapeHtml: value => value, updatePresetSaveButtons: () => {}, toast: message => { throw new Error(message); },
     loadPrefight: entry => loads.push(entry.who.value), serializePrefight: () => [], loadMatch: async () => true,
     singleTeamBar: side => { sides.push(side); return new Element("div"); },
-    presetBar: (_sides, _name, _map, skill) => { picker.skill = skill; return new Element("div"); },
+    presetBar: (_sides, _name, _map, _light, skill) => { picker.skill = skill; return new Element("div"); },
     fighterPicker: {open: options => picker.opened.push(options), fillSlotFace: (button, row) => picker.faces.push([button, row?.project_id])},
   });
   const code = source.slice(source.indexOf("async function buildFightBuilder()"), source.indexOf("// Both team and whole-setup saves"));

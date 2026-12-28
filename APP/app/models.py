@@ -66,6 +66,7 @@ class CombatFactoryMatchRequest(StrictModel):
     surprised: list[str] | None = None  # the actor ids of the fighters taken by Surprise (combat/fight_setup.py)
     computer_skill: dict[str, int] | None = None  # how well the computer plays a fighter, 1 to 5, by actor id
     computer_players: dict[str, str] | None = None  # and which computer player: daoheart, tactics or mixed (combat/computer_players.py)
+    light: str | None = None  # the hour it is fought at, day, dawn, dusk, moonlight or night, in place of the map's own (combat/lighting.py)
 
 
 class CombatFactoryLineupRequest(StrictModel):

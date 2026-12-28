@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {installDOM} from "./objects_dom_stub.mjs";
-import {decodeLightCells} from "../static/tabletop/light_layer.js";
+import {darkStretches, decodeLightCells} from "../static/tabletop/light_layer.js";
 import {createBoard} from "../static/tabletop/board.js";
 
 installDOM("<body></body>");
@@ -19,6 +19,14 @@ const context = (fills, stops = []) => ({clearRect(){}, fillRect(...args){fills.
 
 test("decodes the server's two-bit row-major light field", () => {
   assert.deepEqual([...decodeLightCells(btoa(String.fromCharCode(0b00111001)), 4)], [1, 2, 3, 0]);
+});
+
+test("dark squares in a viewer's sight line stay covered unless the viewer sees into them", () => {
+  const cells = btoa(String.fromCharCode(0b01000000, 0));  // two rows of four: only the last square of the first row is lit
+  const seen = Uint8Array.from([1, 0, 0, 1, 0, 0, 0, 0]);  // the viewer's own square and the lit one
+  assert.deepEqual(darkStretches({cells}, seen, 4, 2).map(row => [...row]),
+    [[[1, 0], [3, 0], [3, 1], [1, 1]], [[0, 1], [4, 1], [4, 2], [0, 2]]]);
+  assert.deepEqual(darkStretches(undefined, seen, 4, 2), []);
 });
 
 test("legal area aims and hover cells are UI above crowns, roofs, fog and clouds", () => {

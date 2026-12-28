@@ -759,8 +759,9 @@ export function createBoard(viewport, handlers = {}, options = {}) {
 
   // ------------------------------------------------------------ light and fog
   // levels: what the server resolved for the viewers (0 dark, 1 dim, 2 bright). Without it the map is lit by its time of day.
+  // A dark square somebody sees all the same (Truesight, their own square) is drawn dim, one that nobody sees is the fog's to cover.
   function setLight(payload, perceived = null, {sources = []} = {}) {
-    const levels = payload?.cells ? decodeLightCells(payload.cells, map.width * map.height).map((level, i) => perceived && !perceived[i] ? 2 : level) : null;
+    const levels = payload?.cells ? decodeLightCells(payload.cells, map.width * map.height).map((level, i) => !perceived ? level : perceived[i] ? Math.max(level, 1) : 2) : null;
     // The editor's preview carries its placed sources inside the payload; the table's payload carries none.
     litLamps = [...(sources.length ? sources : payload?.sources || []).map(({x, y, dim_ft, bright_ft, color}) => ({x: x + .5, y: y + .5, reach: dim_ft / 5, full: Math.min(bright_ft, dim_ft) / 5, color}))];
     scene.setLight(levels, litLamps);

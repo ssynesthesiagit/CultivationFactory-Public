@@ -1350,7 +1350,7 @@ class TeamPresetStore:
             sides.append(members)
         arena = preset.get("arena_id")
         return {"name": name, "teams": sides, "arena_id": str(arena)[:200] if arena else None,
-                "fight_name": str(preset.get("fight_name") or "")[:120] or None, "computer_skill": preset.get("computer_skill")}
+                "fight_name": str(preset.get("fight_name") or "")[:120] or None, "computer_skill": preset.get("computer_skill"), "light": preset.get("light")}
 
     def save(self, preset: dict[str, Any]) -> dict[str, Any]:
         normalized = self._normalize(preset)

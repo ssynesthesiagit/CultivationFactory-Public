@@ -1344,6 +1344,7 @@ class CombatService:
         turns: dict[str, dict[str, str]] | None = None,
         computer_skill: dict[str, int] | None = None,
         computer_players: dict[str, str] | None = None,
+        light: str | None = None,
     ) -> dict[str, Any]:
         """A fight with finished Factory characters (playtest combat).
 
@@ -1356,6 +1357,7 @@ class CombatService:
         `turns` names who changes sides during the fight, by actor id: {"team": "team:opponents", "when": the actor id whose half of the hit points it waits for}.
         `computer_players` says which computer player plays a fighter, by actor id: daoheart, tactics or mixed (combat/computer_players.py); without it Daoheart.
         `computer_skill` says how well, 1 to 5, by actor id; without it by the fighter's own effort, or as well as it can when no player was named either.
+        `light` is the hour the fight is fought at (combat/lighting.py CHOICES); without it the map's own.
         """
         from .limits import MAX_FIGHTERS_PER_SIDE
 
@@ -1390,6 +1392,7 @@ class CombatService:
         from .relations import NEUTRAL_TEAM
         teams = {**{aid: "team:factory" for aid in factory_ids}, **{aid: "team:opponents" for aid in opponents},
                  **{aid: NEUTRAL_TEAM for aid in neutrals}}
+        from . import lighting
         from .gate2_grid import SquareGrid
 
         arena = self.factory_arena(arena_id or DEFAULT_FACTORY_ARENA)
@@ -1397,6 +1400,8 @@ class CombatService:
             raise self._error("COMBAT_UI_DATA_INVALID", "That arena is not available.", subsystem="combat.factory",
                               retry_safe=True, recommended_action="Choose one of the listed arenas.",
                               details={"arenas": sorted(self.factory_arenas())})
+        if light:
+            arena = lighting.under(arena, light)
         grid = SquareGrid(arena)
         edge = (grid.width // 2, 0)  # where neutral people stand, out of the line of fire, unless the map has places for them
         team_starts = arena.get("team_starts")
