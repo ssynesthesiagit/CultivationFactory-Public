@@ -55,8 +55,8 @@ Starting at **Foundation Realm (CL 5+)**, you can combine Aspects and talents yo
 | **Ritual** | Varies | 1 | Non-combat or 10-minute preparation art |
 
 2. **Attach Primary & Secondary Aspect Effects:**
-   - **Primary Aspect Effect:** Pick one base ability or talent you know—its dice, damage type, and save form the core payload.
-   - **Secondary Aspect Effects:** Add principles from other Aspects you know (**`+1 Complexity`** each). Secondary Aspects add their conditions and their damage: the dice and modifiers of all the arts are added together, and the whole blow deals one damage type of your choice from any of them. A Secondary Aspect that brings damage also adds its own CP cost. Recommended max Aspects: Mortal 1, Foundation 2, Core Formation 3, Nascent Soul 4, Immortal 4.
+   - **Primary Aspect Effect:** Pick one base ability or talent you know—its dice, damage type, and save form the core payload. The technique starts at the Base Form's Start CP or at what this ability costs on its own, whichever is higher; a point of Focus, Qi, or Stamina counts as 1 CP.
+   - **Secondary Aspect Effects:** Add principles from other Aspects you know (**`+1 Complexity`** each). Secondary Aspects add their conditions and their damage: the dice and modifiers of all the arts are added together, and the whole blow deals one damage type of your choice from any of them. A Secondary Aspect that brings damage also adds its own cost, counted the same way. Recommended max Aspects: Mortal 1, Foundation 2, Core Formation 3, Nascent Soul 4, Immortal 4.
 3. **Add Augments:**
    - **Basic Augments (`+1 Complexity`, `+1 CP` each):**
      - *Increased Damage* (`+1` damage die, default d8) · *Extended Range* (`×2` range) · *Expanded Area* (`+10 ft`) · *Additional Target* (`+1` target) · *Forced Movement* (push 10 ft, Str save) · *Minor Hindrance* (Slow -10 ft, no Reactions, or Prone for 1 round; save) · *Lingering Effect* (+1 round) · *Mobility Secondary Effect* (shift 10 ft without Opportunity Attacks).
@@ -76,7 +76,7 @@ Starting at **Foundation Realm (CL 5+)**, you can combine Aspects and talents yo
    - **Saving Throws for Forged Techniques:** When a Forged Technique calls for a saving throw and neither its Primary Aspect nor an applied effect specifies one, default to a **Dexterity** saving throw. Added conditions and effects use: **Strength** (*Prone, Grappled, Restrained, Pinned, Forced Movement*), **Dexterity** (*Burning* and default area damage), **Constitution** (*Slowed, Reaction denial, Stunned, Paralyzed, Poisoned, Blinded, Deafened*), and **Wisdom** (*Frightened, Charmed, Incapacitated*).
 
 4. **Add Optional Drawbacks (Reduce CP Cost Only — Never Complexity):**
-   - Total CP reduction from Drawbacks cannot exceed **your PB**, and final CP cost cannot drop below **1 CP**.
+   - Total CP reduction from Drawbacks cannot exceed **your PB**, and final CP cost cannot drop below **1 CP** or below the Primary Aspect Effect's own cost.
    - **`−1 CP`:** Concentration · Preparation (requires prior setup) · Long Invocation · **Self-Damage** *(inflicts **Force damage equal to your PB** to you when activated)* · Restricted Environment · Material Focus · Once per Short Rest · **Backlash** *(concrete failure trigger—e.g. miss by 5+ or countered—causes losing 1 CP, taking `Complexity + PB` damage, or losing the technique for 1 round)*.
    - **`−2 CP`:** Once per Long Rest · **Exhausting** *(inflicts 1 level of Exhaustion after resolving)*.
 

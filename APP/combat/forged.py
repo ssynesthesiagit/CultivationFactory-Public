@@ -23,6 +23,8 @@ PRINTED_PATH = printed.forging_authority_path(Path(__file__).resolve().parents[1
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "forged_techniques.json"
 #: What an art makes of its user, also where no row says whom it is for.
 _OWN = {"stance", "state", "path_passive", "rider_step"}
+#: What counts as CP in the price of an art.
+_PAID_IN = {"cp", "qi", "stamina", "resonance", "martial_focus"}
 _NOT_PAYLOAD = {"spend_resource", "gain_resource", "zone", "summon", "command_summons", "movement", "teleport"}
 # Portable zone-trigger contract: delivery changes may carry only these ordinary
 # creature effects. Extension handlers must not be assumed independent of their
@@ -138,23 +140,28 @@ def _damage(effects: list[dict[str, Any]]) -> dict[str, Any] | None:
     return next(filter(_deals, _walk(effects)), None)
 
 
-def second_cp(form_id: str, mechanic: dict[str, Any]) -> int:
-    """What an art adds to the price as a Secondary Aspect Effect: its own CP when its damage joins the blow. A Ward deals none."""
-    if rules()["forms"][form_id]["delivery"] == "ward" or not _damage(payload(mechanic)["effects"]):
-        return 0
+def own_cp(mechanic: dict[str, Any]) -> int:
+    """What an art costs on its own; a point of Focus, Qi or Stamina is one CP."""
     prices = [*(mechanic.get("cost") or []), *(row["costs"] for row in mechanic.get("effects") or [] if row.get("costs"))]
-    return max((sum(each["amount"] for each in price if "cp" in (each.get("resource"), each.get("resource_id"))) for price in prices), default=0)
+    return max((sum(each["amount"] for each in price if (each.get("resource") or each["resource_id"]).removeprefix("resource:core.") in _PAID_IN) for price in prices), default=0)
 
 
-def price(authority, form, secondaries, augments, drawbacks, mechanics):
+def second_cp(form_id: str, mechanic: dict[str, Any]) -> int:
+    """What an art adds to the price as a Secondary Aspect Effect: its own cost when its damage joins the blow. A Ward deals none."""
+    return 0 if rules()["forms"][form_id]["delivery"] == "ward" or not _damage(payload(mechanic)["effects"]) else own_cp(mechanic)
+
+
+def price(authority, form, primary, secondaries, augments, drawbacks, mechanics):
     """Price the chosen arts and current printed rows, not the numbers on a saved technique."""
+    own = own_cp(mechanics[primary])
+    start = max(int(form["starting_cp"]), own)
     arts = sum(second_cp(form["form_id"], mechanics[key]) for key in secondaries)
     extra = sum(int(row["cp"]) for row in augments)
-    saved = sum(int(row["cp_reduction"]) for row in drawbacks)
+    full = start + arts + extra
+    final = max(int(authority["drawback_rules"]["minimum_final_cp"]), own, full - sum(int(row["cp_reduction"]) for row in drawbacks))
     added = sum(int(row["complexity"]) for row in augments)
     aspect = int(authority["secondary_aspect_effect"]["complexity_per_additional_aspect"])
-    cp = {"base_form": int(form["starting_cp"]), "secondary_arts": arts, "augments": extra, "drawback_reduction": saved,
-          "final": int(form["starting_cp"]) + arts + extra - saved}
+    cp = {"base_form": start, "secondary_arts": arts, "augments": extra, "drawback_reduction": full - final, "final": final}
     complexity = {"base_form": int(form["complexity"]), "secondary_aspects": len(secondaries), "augments": added,
                   "final": int(form["complexity"]) + aspect * len(secondaries) + added}
     return cp, complexity
@@ -367,7 +374,7 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
         effects.append({"type": "exhaustion", "applies_to": "self", "amount": 1,
                         "evidence": "Exhausting: 1 level of Exhaustion after the technique resolves."})
     authority = rule_json(PRINTED_PATH)
-    cp, complexity = price(authority, printed.base_form(authority, form_id), [row["talent_id"] for row in technique.get("secondary_aspect_effects") or []],
+    cp, complexity = price(authority, printed.base_form(authority, form_id), primary_id, [row["talent_id"] for row in technique.get("secondary_aspect_effects") or []],
                            [printed.augment(authority, key) for key in augments], [printed.drawback(authority, key) for key in drawbacks], mechanics)
     if "backlash" in drawbacks and effects and effects[0]["type"] == "attack":
         backlash = table["drawbacks"]["backlash"]

@@ -363,19 +363,19 @@ def construct_forged_technique(authority: Mapping[str, Any], request: Mapping[st
     if len({row["augment_id"] for row in augments}) != len(augments):
         raise FoundryError("FORGING_AUGMENT_DUPLICATE", "An Augment is listed twice.", details={"augment_ids": [row["augment_id"] for row in augments]})
 
-    # CP: Base Form starting CP plus Augment CP; Ritual has no fixed CP.
+    # Ritual has no fixed CP.
     starting_cp = form.get("starting_cp")
     if starting_cp is None:
         raise FoundryError("FORGING_BASE_FORM_CP_UNPUBLISHED", "The Ritual Base Form's CP varies by ruling; the Factory does not construct it.", details={"base_form": form["form_id"]})
     secondaries = [row["talent_id"] for row in secondary_effects]
     mechanics = design_mechanics()
     drawbacks: list[dict[str, Any]] = []
-    cp, difficulty = price(authority, form, secondaries, augments, drawbacks, mechanics)
+    cp, difficulty = price(authority, form, primary_id, secondaries, augments, drawbacks, mechanics)
 
     def add_drawback(row):
         nonlocal cp
-        proposed, _ = price(authority, form, secondaries, augments, [*drawbacks, row], mechanics)
-        if proposed["drawback_reduction"] > pb or proposed["final"] < int(authority["drawback_rules"]["minimum_final_cp"]):
+        proposed, _ = price(authority, form, primary_id, secondaries, augments, [*drawbacks, row], mechanics)
+        if proposed["drawback_reduction"] > pb or cp["final"] - proposed["final"] < int(row["cp_reduction"]):
             return False
         cp = proposed
         drawbacks.append(row)
@@ -385,7 +385,7 @@ def construct_forged_technique(authority: Mapping[str, Any], request: Mapping[st
         for did in concept["drawback_ids"]:
             row = _drawback_row(authority, did)
             if not add_drawback(row):
-                raise FoundryError("FORGING_DRAWBACK_LIMIT_EXCEEDED", "Drawbacks cannot reduce CP below 1 or by more than Proficiency Bonus.", details={"drawback_id": did, "pb": pb})
+                raise FoundryError("FORGING_DRAWBACK_LIMIT_EXCEEDED", "Drawbacks cannot reduce CP below the main art's own cost or by more than Proficiency Bonus.", details={"drawback_id": did, "pb": pb})
     else:
         pool = list(authority["drawbacks"])
         count = rng.randint(0, 2)
@@ -616,7 +616,7 @@ def compile_forged_technique(
         if not realm_at_least(realm, row["minimum_realm"]):
             raise block("FORGING_AUGMENT_REALM_TOO_LOW", "An Augment needs a higher Realm.", augment_id=row["augment_id"], minimum_realm=row["minimum_realm"])
     drawbacks = [_drawback_row(authority, row["drawback_id"]) for row in technique.get("drawbacks", [])]
-    expected_cp_cost, expected_complexity = price(authority, form, [row["talent_id"] for row in effects[1:]], augments, drawbacks, design_mechanics())
+    expected_cp_cost, expected_complexity = price(authority, form, primary["talent_id"], [row["talent_id"] for row in effects[1:]], augments, drawbacks, design_mechanics())
     complexity = expected_complexity["final"]
     max_complexity = int(realm_complexity_limit(authority, realm)["maximum_complexity"])
     if complexity > max_complexity:
@@ -625,9 +625,9 @@ def compile_forged_technique(
         raise block("FORGING_DRAWBACK_DUPLICATE", "A Drawback is listed twice.")
     if _redundant_rest_drawbacks(drawbacks):
         raise block("FORGING_DRAWBACK_REDUNDANT", "Once per Long Rest already includes the Once per Short Rest restriction.")
-    reduction, final_cp = expected_cp_cost["drawback_reduction"], expected_cp_cost["final"]
-    if reduction > pb or final_cp < int(authority["drawback_rules"]["minimum_final_cp"]):
-        raise block("FORGING_DRAWBACK_LIMIT_EXCEEDED", "Drawbacks cannot reduce CP below 1 or by more than Proficiency Bonus.", reduction=reduction, pb=pb)
+    reduction = expected_cp_cost["drawback_reduction"]
+    if reduction > pb:
+        raise block("FORGING_DRAWBACK_LIMIT_EXCEEDED", "Drawbacks cannot reduce CP by more than Proficiency Bonus.", reduction=reduction, pb=pb)
     if any(row["drawback_id"] == "backlash" for row in drawbacks) and not isinstance(technique.get("backlash"), dict):
         raise block("FORGING_BACKLASH_UNDEFINED", "A Backlash Drawback must define its trigger and consequence when the technique is created.")
     if not any(row["drawback_id"] == "backlash" for row in drawbacks) and technique.get("backlash") is not None:
@@ -663,7 +663,7 @@ def compile_forged_technique(
     expected_complexity["realm_maximum"] = max_complexity
     expected = {
         "complexity": complexity,
-        "cp_cost": final_cp,
+        "cp_cost": expected_cp_cost["final"],
         "aspects_used": len(aspect_ids),
         "technique_forging_dc": _forging_dc(authority, complexity, len(aspect_ids)),
         "research_days": max(int(authority["forging_check"]["research_days"]["minimum"]), int(authority["forging_check"]["research_days"]["per_complexity"]) * complexity),
