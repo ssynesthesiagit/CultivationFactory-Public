@@ -90,7 +90,7 @@ def prepare(sheet: dict[str, Any], saved: dict[str, Any], choices: dict[str, Any
 def recorded(saved: dict[str, Any], row: dict[str, Any]) -> dict[str, Any]:
     """The growth record with this change of Method added."""
     out = copy.deepcopy(saved)
-    row["before"] = {k: copy.deepcopy(v) for k, v in saved.items() if k not in ("method_changes", "notes", "foundation_status")}
+    row["before"] = {k: copy.deepcopy(v) for k, v in saved.items() if k != "method_changes" and k not in ta.BESIDE_LEVELS}
     out["method_changes"].append(row)
     row["after_key"] = ta.overlay_key({k: v for k, v in out.items() if k != "method_changes"})
     return out
@@ -102,9 +102,7 @@ def undo(saved: dict[str, Any]) -> dict[str, Any]:
     row = saved["method_changes"][-1]
     if row["after_key"] != ta.overlay_key({k: v for k, v in saved.items() if k != "method_changes"}):
         reject("Undo later levels or remove later campaign gains first. Undo will not discard them.")
-    # Notes and the health of the Foundation are not part of the Primary Method change; both stay as they are now.
-    return {**copy.deepcopy(row["before"]), "notes": copy.deepcopy(saved["notes"]), "foundation_status": saved["foundation_status"],
-            "method_changes": copy.deepcopy(saved["method_changes"][:-1])}
+    return {**copy.deepcopy(row["before"]), **{key: copy.deepcopy(saved[key]) for key in ta.BESIDE_LEVELS}, "method_changes": copy.deepcopy(saved["method_changes"][:-1])}
 
 
 def install(sheet: dict[str, Any], row: dict[str, Any]) -> None:

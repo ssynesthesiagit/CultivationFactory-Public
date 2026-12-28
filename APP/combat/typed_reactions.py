@@ -355,9 +355,9 @@ def compile_blocks(mechanic_ids: list[str], *, pb: int, key_mod: int, saves: dic
             passives.append({**row, **spec, "cl": cl})  # better dice or hits with a kind of weapon (combat/factory_compiler.py _trained)
         elif block == "initiative":
             # Advantage on Initiative, or a "bonus" to it for the owner or for as many "allies", which may take the owner's
-            # Reaction ("reaction") and may need a resource in hand ("holding") (combat/gate2_engine.py)
+            # Reaction ("reaction"), an ally within "ally_within_ft", or a resource in hand ("holding") (combat/gate2_engine.py)
             passives.append({**row, "where": spec.get("where"), "reaction": spec.get("reaction"), "holding": spec.get("holding"),
-                             **{key: _number(spec[key], pb=pb, key_mod=key_mod) for key in ("bonus", "allies") if key in spec}})
+                             **{key: _number(spec[key], pb=pb, key_mod=key_mod) for key in ("bonus", "allies", "ally_within_ft") if key in spec}})
         elif block == "trap_rules":
             passives.append({**row, **spec})  # combat/traps.py
         elif block == "condition_immunity":

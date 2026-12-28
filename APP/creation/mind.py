@@ -21,6 +21,7 @@ from typing import Any, Callable, Iterator
 
 from combat.busy import busy
 from combat.table_advance import base_ability_index
+from creatures.peoples import HALF_SPIRIT
 from factory_authoring import names
 from factory_authoring.starting_kits import background_kit, item_definition, kit_places
 from factory_authoring.treasure_weapons import chassis_options
@@ -61,6 +62,7 @@ DIRECTION = """Answer with these lines:
 DEED | the idea once more in other plain words, as something one sees them do in a fight, in at most 20 words: who does what, and what comes of it
 ASPECT | the Aspect whose line lets one do that very thing. What they do counts, not where or in what mood: who calls wolves out of the snow needs an Aspect of beasts, not of ice
 {second}CONCEPT | who this is, in one sentence of at most 35 words that a player would repeat to a friend: everything the idea names is in it, and it becomes one particular person with a trade, an oddity and something they want. Without a name, and without words from the game
+PEOPLE | Human. Another only where the idea itself says that this is no ordinary human: {peoples}
 PATH | one the Aspect belongs to, or another where the idea needs it: Body Refining where the deed is done with a weapon or the body, Qi Cultivation where power flies from the hands, Spirit Awakening where minds, souls, beasts or fate are moved
 WHY PATH | what in this person made them walk that path and no other, in at most 15 plain words
 ABILITIES | all six from highest to lowest: the main ability of the path, then CON and DEX, because they are HP and AC and nobody lives long without them, then what this person is good at
@@ -189,8 +191,11 @@ def lists(rules: Any) -> dict[str, Any]:
         brings = {entries[int(place.rpartition(":")[2])]["printed"] for ways in kit_places(one["id"], menus.paths[0]["id"]).values() for place, _ in ways if place.startswith("background")}
         backgrounds.append(f"{one['name']} ({one['line'].split('.')[0].lower()}): {abilities}; {skills}; " + ", ".join(f"{' or '.join(names)} of {aspect}" for aspect, names in arts.items())
                            + (f"; {', '.join(sorted(brings))}" if brings else ""))
+    kin = [(one["name"], {"people": [one["id"]]}, one["line"]) for one in menus.peoples if one["id"] != HALF_SPIRIT]
+    kin += [(f"{HALF_SPIRIT}: {one['name']}", {"people": [HALF_SPIRIT], "likeness": [one["id"]]}, one["line"]) for one in menus.likenesses]
     return {
         "paths": paths, "aspects": {short(one["name"]): one["id"] for one in menus.aspects}, "lives": lives, "origins": {one["name"]: one["id"] for one in menus.origins},
+        "peoples": {name: choices for name, choices, _ in kin}, "kin": "; ".join(f"{name} ({line.split('.')[0].lower()})" for name, _, line in kin[1:]),
         "system": SYSTEM.format(aspects=aspects, backgrounds="\n".join(backgrounds), origins="\n".join(f"{one['name']}: {one['line']}" for one in menus.origins)),
     }
 
@@ -296,6 +301,7 @@ class Character:
         aspects = one_of(name for name, one in known["aspects"].items() if same("aspect", one))
         lives = {name: life for name, life in known["lives"].items() if all(same(slot, life[slot][0]) for slot in ("background", "background_talent"))}
         text = lambda part, shape: json.dumps(" ".join(story[part].split())) if part in story else shape
+        peoples = [name for name, one in known["peoples"].items() if all(same(slot, picked[0]) for slot, picked in one.items())]
         ways, rules, weapons, raising = [], [], {}, {}
         for number, path in enumerate(path for path in known["paths"] if same("path", path["id"])):
             mains = []
@@ -316,7 +322,7 @@ class Character:
         others = 1 + self.draft["level"] // 8 if trained else 0
         second = f'"\\nSECOND | " {' "; " '.join([one_of(known["aspects"])] * others)} ' if trained else ""
         origins = [name for name, one in known["origins"].items() if same("origin", one)]
-        shape = (f'"DEED | " said "\\nASPECT | " {aspects} {second}"\\nCONCEPT | " {text("concept", "said")} "\\nPATH | " ({" | ".join(ways)}) '
+        shape = (f'"DEED | " said "\\nASPECT | " {aspects} {second}"\\nCONCEPT | " {text("concept", "said")} "\\nPEOPLE | " {one_of(peoples)} "\\nPATH | " ({" | ".join(ways)}) '
                  f'"\\nFIGHTS | " {text("fights", "told")} "\\nORIGIN | " {one_of(origins)} "\\nWHY ORIGIN | " said\nability ::= {one_of(ABILITIES)}\n' + "\n".join(rules))
         here: dict[str, Any] = {}
 
@@ -337,9 +343,9 @@ class Character:
             self.put("origin", here["life"])
             self.score()
 
-        self.ask(DIRECTION.format(idea=self.draft["idea"] or "none. Surprise them", more=self.more(), level=self.draft["level"], weapons=", ".join(weapons), lives="; ".join(f"{main} for {', '.join(names)}" for main, names in raising.items()),
+        self.ask(DIRECTION.format(idea=self.draft["idea"] or "none. Surprise them", more=self.more(), level=self.draft["level"], peoples=known["kin"], weapons=", ".join(weapons), lives="; ".join(f"{main} for {', '.join(names)}" for main, names in raising.items()),
                                   second=f"SECOND | {'an Aspect' if others == 1 else f'{others} different Aspects'} they learned later, with ; between them: what else the idea names, or what helps the first do its work\n" if trained else ""),
-                 shape, {"DEED": self.why("dao"), "ASPECT": lambda name: self.put("dao", {"aspect": [known["aspects"][name]]}), "SECOND": second_aspect,
+                 shape, {"DEED": self.why("dao"), "ASPECT": lambda name: self.put("dao", {"aspect": [known["aspects"][name]]}), "SECOND": second_aspect, "PEOPLE": lambda name: self.put("origin", known["peoples"][name]),
                          "PATH": path, "WHY PATH": self.why("path"), "ABILITIES": abilities, "BACKGROUND": life,
                          "WEAPON": lambda name: self.put("gear", arms(here["path"]["id"], here["life"]["background"][0], self.draft["level"])[name]),
                          "ORIGIN": lambda name: self.put("origin", {"origin": [known["origins"][name]]}), "WHY ORIGIN": self.why("origin")},

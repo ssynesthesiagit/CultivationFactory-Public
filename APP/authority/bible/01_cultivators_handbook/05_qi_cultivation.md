@@ -87,7 +87,7 @@ Project or bind a floating external Qi implement—a flying sword, spear, fan, b
   - **Guard Mode (Shield / Defensive Form):** At the end of your turn, guard one creature within 5 feet of the Armament: it gains **`+2 AC` against ranged attacks** (or a bound shield's printed bonus + enhancement) until the start of your next turn. Stacks with *Qi Armor* (not another shield).
 
 ### CL 10 — Golden Core Form
-Condensing your Golden Core cuts *Qi Armor* to **1 Qi** and lets you pick one Golden Core Form (swappable once at CL 15; upgrades to **Perfected** at CL 17; pick a **second Perfected Form** at CL 20):
+Condensing your Golden Core cuts *Qi Armor* to **1 Qi** and lets you pick one Golden Core Form (swappable once at CL 15; upgrades to **Perfected** at CL 17; pick a **second Perfected Form** at CL 20). *(Cultivators who already carry a **Demonic Core** or **Tennin Core** never form a Golden Core; they refine their existing Core in place to gain the same Form choice plus their Core's Form interactions—see **Chapter 17**.)*
 - **Stable Golden Core:** When Initiative is rolled, if your Qi is below **PB**, refill it to **PB**. Start of each turn with Qi below **PB**, regain **1 Qi**. Once per round, reduce hostile Qi drain by **PB**.
   - *Perfected (CL 17):* Threshold becomes **`2 × PB`**, start-of-turn recovery becomes **2 Qi**, hostile drain reduction becomes **`2 × PB`**.
 - **Circulating Golden Core:** Once per turn after spending Qi on a technique that resolves, pick one: shift **5 feet** without Opportunity Attacks; step around a foe within reach without provoking; gain **PB Temporary HP**; or move your Domain Armament **10 feet**.
@@ -103,7 +103,7 @@ Your Domain Armament expands to **60-foot control range**, **30-foot movement**,
 - **Remote Technique Origin (+1 Qi):** Originate any non-Self Qi Path, Subpath, or Aspect technique from your floating Domain Armament (measuring range, cover, cones, lines, and touch from the Armament; blocked by Total Cover or spatial locks). A floating bound weapon can also deliver weapon-delivered techniques from its position.
 
 ### CL 15 — Nascent Soul
-Your Golden Core hatches into an autonomous Nascent Soul:
+Your Golden Core (or refined Demonic or Tennin Core) hatches into an autonomous Nascent Soul:
 - **Second Defensive Discipline:** Learn a second *Cultivated Response* discipline.
 - **Nascent Continuity (1/scene):** Start of your turn at 0 Qi, automatically regain **PB Qi** (does not remove 0-CP Exhaustion already gained).
 - **Independent Concentration (Reaction, 1 Qi, 1/round):** When you fail a Constitution save to maintain Concentration on Qi techniques, add **your PB** to the roll.

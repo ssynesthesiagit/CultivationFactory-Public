@@ -42,6 +42,16 @@ def imprint(row, column):
                 destination=COLUMNS[column]['verb'], **source['cells'][column])
 
 
+def kind_of_core(core):
+    """"demonic" or "tennin": which kind of Core this Imprint ("flame.mend") belongs to; None for no Core."""
+    return ROWS[core.split('.')[0]]['core'] if core else None
+
+
+def core_features(core, pb, size, con):
+    """The powers all Cores of a kind share, with the numbers of their bearer: its PB, the size of its Hit Dice, its Constitution."""
+    return {key: value.format(bite=f'{pb}d{size}', pb=pb, heal=max(1, size + mod(con))) for key, value in GRAPH['features'][core].items()}
+
+
 def _pick(body, row, core, rng):
     """Draw only an incident this body can perform. Explicit pairs bypass casting."""
     nature = ROWS[row]['core'] if row else core or 'demonic'
@@ -588,11 +598,7 @@ def build(animal='random', row=None, column=None, *, core=None, seed=None, name=
     pb = body['pb']
     count, size = map(int, re.match(r'(\d+)d(\d+)', body['hit_dice']).groups())
     if 'imprint' in sheet:
-        features = GRAPH['features'][sheet['imprint']['core']]
-        sheet['core_features'] = {
-            key: value.format(bite=f'{pb}d{size}', pb=pb, heal=max(1, size + mod(body['scores']['CON'])))
-            for key, value in features.items()
-        }
+        sheet['core_features'] = core_features(sheet['imprint']['core'], pb, size, body['scores']['CON'])
     if supernatural:
         sheet['reactions_per_round'] = 2 if cl >= 31 else 1
     if cl or 'imprint' in sheet or supernatural:

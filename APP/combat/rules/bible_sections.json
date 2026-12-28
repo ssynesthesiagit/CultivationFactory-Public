@@ -19,14 +19,14 @@
     "69": {
       "line_start": 69,
       "line_end": 73,
-      "source_file_sha256": "9ab4eb35c9ed4b424564a6a5d96e65577021f1b5668c585c16fceec9880668f0",
+      "source_file_sha256": "dcce6e31459e2fbc1f13e62481db1bf35c7b3fc832bf3717ea43121237f4b11b",
       "section_sha256": "a52f42fb3b1f11fa68be21940208b4449108ec419a3423a32067dc722cb8a83f",
       "text": "### CL 5 — Qi Armor\n**Reaction** | **Trigger:** You are hit by a ranged attack roll | **Cost:** 2 Qi *(drops to 1 Qi at CL 10)*\nCondense a deflection screen of Qi around yourself, gaining **`+5 AC`** until the start of your next turn, including against the triggering attack.\n- Applies to all ranged weapon, spell, cultivation, Aspect, Recorded Art, Forged Technique, Immortal Art, item, and Formation attack rolls.\n- Does not apply to melee attacks, saving throws, or automatic damage. Stacks with your base AC calculation and shields."
     },
     "75": {
       "line_start": 75,
       "line_end": 77,
-      "source_file_sha256": "9ab4eb35c9ed4b424564a6a5d96e65577021f1b5668c585c16fceec9880668f0",
+      "source_file_sha256": "dcce6e31459e2fbc1f13e62481db1bf35c7b3fc832bf3717ea43121237f4b11b",
       "section_sha256": "1603158be24ba697b9849e81569dc7d932304d30bccb2d5376cd77f430526c34",
       "text": "### CL 7 — Featherfall\n**Reaction** | **Trigger:** You or any creature within 60 ft starts falling | **Cost:** 1 Qi per target | **Duration:** 1 minute\nCushion up to **your PB** falling creatures in buoying Qi: each descends no faster than **60 feet per round**, takes **0 falling damage**, and lands on its feet."
     }

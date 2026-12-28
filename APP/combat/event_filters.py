@@ -14,7 +14,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   to_another      true: whoever did it did it to another creature than itself
   helped          true: the subject healed, shielded or protected whoever did it earlier in this fight
   accepted        true: "damage_reduced" by taking the damage for the protected creature
-  within_ft       how close the subject is to the owner; by_within_ft: how close whoever did it is ("reach": within the owner's melee reach); by_beyond_ft: farther than this; or_mark: these are
+  within_ft       how close the subject is to the owner; by_within_ft: how close whoever did it is ("reach": within the owner's melee reach; "weapon_range": within range of a held weapon, or in reach of bare hands); by_beyond_ft: farther than this; or_mark: these are
                   also counted from whatever bears this mark of the owner within 60 feet of them; apart_ft: how close the two are to each other;
                   wider: [[state, feet], ...]: that much instead while the owner is in this state
   weapon          true: only a weapon or unarmed attack
@@ -93,7 +93,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   paid            true: only a technique its user pays CP for
   harmed          true: the trap that went off cost it Hit Points or a failed save
   below           less than this amount (10: movement shorter than 10 feet)
-  least           at least this much, a number, "pb" or "half_hp": half the Hit Points it had (CP paid, HP regained or lost, feet moved)
+  least           at least this much (check_won/check_lost: the margin), a number, "pb" or "half_hp": half the Hit Points it had (CP paid, HP regained or lost, feet moved)
   beyond          more than this much
   rose            the healing brought the creature back from 0 Hit Points
   self, subject   a state each must be in, or several: the name of a condition (prone, dodging), "ally", "team", "enemy" (of the owner), hidden (when it attacked), stalking (hidden, or
@@ -136,7 +136,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   "has prisoner" (it holds a creature in a space of its own),
                   "tied <name>" (an end of a link the owner tied: links.py), "tethered to me" (the owner's tether holds it), tethered (that, or their chain, whip, rope or hook reaches it),
                   "larger 2" (at least two sizes larger than the owner), "size Large" (Large or smaller), "borne <item key> <part>" (it has that
-                  item where the part works: in hand or worn, not suppressed), lower_cl (a lower Cultivation Level than the owner's), lower_realm (a lower Mythic Realm), mount_ready (it rides a mount that has not acted this turn),
+                  item where the part works: in hand or worn, not suppressed), lower_cl (a lower Cultivation Level than the owner's), lower_realm (a lower Mythic Realm), "mount moved 20" (that mount has carried it that far), mount_ready (it rides a mount that has not acted this turn),
                   "wielding <words of ``with``, comma between>", "<state>|<state>" (either),
                   "3 of <state>|<state>|<state>" (at least that many of them),
                   "holding 3 <pool>" (at least that many points of it),
@@ -217,8 +217,10 @@ def shows(die: int, wanted: Any) -> bool:
 
 def widest(engine: Any, owner: Any, line: dict[str, Any], limit: str) -> int:
     """How many feet this limit of a line allows now, with what "wider" gives the owner in a state."""
-    from .attack_reach import melee_reach
+    from .attack_reach import maximum, melee_reach
 
+    if line[limit] == "weapon_range":
+        return max((maximum(engine, owner, weapon) for weapon in weapons_in_hand(engine, owner)), default=melee_reach(engine, owner))
     return max([melee_reach(engine, owner) if line[limit] == "reach" else line[limit],
                 *(feet for state, feet in line.get("wider") or () if _in_state(engine, owner, owner, state))])
 
@@ -1346,6 +1348,11 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .unmaking import cultivation_level
 
         return cultivation_level(engine, who) < cultivation_level(engine, owner)
+    if state.startswith("mount moved "):
+        from .mounts import _mount_movement_spent, mount_of
+
+        mount = mount_of(engine, who)
+        return mount is not None and _mount_movement_spent(who, mount) >= int(state[12:])
     if state == "mount_ready":
         return _in_state(engine, owner, who, "mounted") and not who.turn_flags.get("mount_action_used")
     if state in ("unmounted", "under_mount"):

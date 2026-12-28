@@ -69,7 +69,7 @@
   "armor_class": {
    "authority": {
     "pack_id": "tianxia.core.character_baseline.owner_r1",
-    "sha256": "d7ca0be91c4be43308f700c8fbcb2070f09fe18d92ff4e500de18406eb780250",
+    "sha256": "29eb088fc417c61d45289849a8f3fec2d9abe1d4c54aa5300c9622abd25cb6b9",
     "version": "1.0.0"
    },
    "base_value": 12,
@@ -114,7 +114,7 @@
    "ability": "DEX",
    "authority": {
     "pack_id": "tianxia.core.character_baseline.owner_r1",
-    "sha256": "d7ca0be91c4be43308f700c8fbcb2070f09fe18d92ff4e500de18406eb780250",
+    "sha256": "29eb088fc417c61d45289849a8f3fec2d9abe1d4c54aa5300c9622abd25cb6b9",
     "version": "1.0.0"
    },
    "bonus": 2,

@@ -1209,6 +1209,9 @@ class Gate2Engine:
                 if row.get("block") != "initiative" or row["where"] and not in_place(self, actor, row["where"]) \
                         or row.get("holding") and not actor.resources.get(row["holding"]):
                     continue
+                if row.get("ally_within_ft") and not any(other != entity_id and actors[other].team_id == actor.team_id
+                        and self._distance_actor_to_actor(actor, actors[other]) <= row["ally_within_ft"] for other in selected_primary):
+                    continue
                 if "bonus" not in row:
                     quick.add(entity_id)
                     continue

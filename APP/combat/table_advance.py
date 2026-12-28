@@ -23,6 +23,7 @@ from typing import Any, Iterable
 
 from app.core import FoundryError
 from character_creation import feature_choices
+from creatures import beast
 from stage2 import ability_changes
 from stage2.ability_changes import ability_change_rule, published_path_records
 from stage2.formulas import evaluate_formula
@@ -67,8 +68,13 @@ NOTES_SCHEMA = "TianxiaCharacterNotes.v1"
 NOTE_MAX_BYTES = 20 * 1024  # one note's text, in UTF-8 bytes (a sane cap)
 
 
+# What is no part of a level or of a Method change, so that neither blocks an Undo of one nor is taken back by it: notes, the health of the
+# Foundation, and what the person is: its "people", a Half-Spirit's "likeness", a devil's "hunger", the "core" it carries ("flame.mend").
+BESIDE_LEVELS = {"foundation_status": "", "being": {}, "notes": []}
+
+
 def empty() -> dict[str, Any]:
-    return {"schema": SCHEMA, "aspects": [], "talents": [], "forged": [], "manuals": [], "abilities": [], "levels": [], "insights": [], "immortal_arts": [], "method_changes": [], "feature_picks": {}, "feature_choices": [], "variant_key_abilities": {}, "foundation_status": "", "notes": []}
+    return {"schema": SCHEMA, "aspects": [], "talents": [], "forged": [], "manuals": [], "abilities": [], "levels": [], "insights": [], "immortal_arts": [], "method_changes": [], "feature_picks": {}, "feature_choices": [], "variant_key_abilities": {}, **copy.deepcopy(BESIDE_LEVELS)}
 
 
 def normalized(document: Any) -> dict[str, Any]:
@@ -78,6 +84,7 @@ def normalized(document: Any) -> dict[str, Any]:
             out[key] = [row for row in document.get(key) or [] if isinstance(row, dict)]
         out["abilities"] = [_ability_entry(row) for row in document.get("abilities") or [] if isinstance(row, dict)]
         out["foundation_status"] = document.get("foundation_status") or ""
+        out["being"] = document.get("being") or {}
         out["notes"] = [row for row in document.get("notes") or []
                         if isinstance(row, dict) and isinstance(row.get("id"), str) and isinstance(row.get("text"), str)]
         picks = document.get("feature_picks")
@@ -564,9 +571,8 @@ def manual_source(row: dict[str, Any]) -> dict[str, Any]:
 
 
 def overlay_key(document: Any) -> str:
-    """Fingerprint of the rules-bearing record. Notes and the health of the Foundation are excluded: neither is part of
-    a level or of a Primary Method change, so neither ever blocks an Undo of one."""
-    rules = {key: value for key, value in normalized(document).items() if key not in ("notes", "foundation_status")}
+    """Fingerprint of the rules-bearing record, without what stands beside the levels."""
+    rules = {key: value for key, value in normalized(document).items() if key not in BESIDE_LEVELS}
     return hashlib.sha256(json.dumps(rules, sort_keys=True).encode("utf-8")).hexdigest()[:16]
 
 
@@ -960,7 +966,7 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
     """The sheet with the table's additions: learned Aspects (and their base abilities), learned talents and
     Forged Techniques. The input sheet is not changed."""
     table = normalized(document)
-    if not any(table[key] for key in ("aspects", "talents", "forged", "manuals", "abilities", "levels", "insights", "immortal_arts", "method_changes", "feature_picks", "feature_choices", "variant_key_abilities", "foundation_status")):
+    if not any(table[key] for key in ("aspects", "talents", "forged", "manuals", "abilities", "levels", "insights", "immortal_arts", "method_changes", "feature_picks", "feature_choices", "variant_key_abilities", "foundation_status", "being")):
         return sheet
     from .table_method import replay
     leveled = replay(sheet, table["levels"], table["method_changes"])
@@ -972,6 +978,12 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
         out["body_refining_key_abilities"] = {**dict(out.get("body_refining_key_abilities") or {}), **dict(table["variant_key_abilities"])}
     if table["foundation_status"] and out.get("foundation"):
         out["foundation"] = {**out["foundation"], "status": table["foundation_status"]}
+    if table["being"]:
+        being = out["being"] = table["being"]
+        if being.get("people"):
+            out["identity"]["species"] = being["people"]
+        if beast.kind_of_core(being.get("core")) == "demonic":
+            out["identity"]["creature_types"] = ["Humanoid", "Demon"]
     feature_choices.normalize_acquisition_occurrences(out)
     block = out.setdefault("aspects_and_talents", {})
     aspects = list(block.get("aspect_record_ids") or [])

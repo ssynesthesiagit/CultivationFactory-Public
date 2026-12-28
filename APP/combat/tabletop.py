@@ -30,6 +30,7 @@ import threading
 from .limits import MAX_FIGHTERS_PER_SIDE
 from .map_openings import placed_wall_cells
 import path_keys
+from creatures import beast, peoples
 from rule_files import rule_json
 from .roof_settings import normalize_roofs
 from .map_heights import wall_height_ft, scenery_span
@@ -2841,7 +2842,7 @@ INSIGHT_BOUNDARY_STATUS = {"automated": "auto", "partial": "partial", "manual": 
 
 def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automated: set[str],
                    insight_boundaries: dict[str, dict[str, Any]] | None = None, numbers: dict[str, Any] | None = None,
-                   texts: dict[str, str] = {}, realm_gifts: list[dict[str, str]] = [], skipped: dict[str, list[str]] = {}) -> dict[str, Any]:
+                   texts: dict[str, str] = {}, realm_gifts: list[dict[str, str]] = [], core_powers: list[dict[str, str]] = [], skipped: dict[str, list[str]] = {}) -> dict[str, Any]:
     """Everything the character has, with its full rules text, grouped for reading and searching.
 
     Each entry says how the table handles it: ``action`` (a button runs it through the engine;
@@ -2857,7 +2858,7 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
     implemented one and one the fight skips no longer share one status. The
     sentence is added as ``automation`` only for those entries. ``texts``: what the
     abilities the character made itself say of themselves, by id. ``realm_gifts``: what
-    its Dao gives it from Cultivation Level 21 on (mythic.Dao.shown).
+    its Dao gives it from Cultivation Level 21 on (mythic.Dao.shown). ``core_powers``: what the Core it carries gives it.
     """
     # General display boundary for every library record; the sheet and authority
     # retain verbatim evidence, while the table reads the builder's projection.
@@ -3043,9 +3044,11 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
          "text": "\n".join(filter(None, (technique.get("picture"), technique.get("idea"), f"Cost: {'; '.join((str(technique['cp_cost']['final']) + ' CP', *technique['limits']))}.",
                                         *forged_told(technique, delivered_design(technique), numbers), made_from(technique))))}
         for technique in techniques or []]
+    being = sheet.get("being") or {}
     groups = [
         {"key": "aspects", "title": "Aspects", "aspects": aspects},
         {"key": "dao", "title": "Your Dao", "entries": [entry(row, "Realm gift") for row in realm_gifts]},
+        {"key": "core", "title": f"{(beast.kind_of_core(being.get('core')) or '').title()} Core", "entries": [entry(row, "Core power", combat=row["record_id"] in automated or row["record_id"] in by_record) for row in core_powers]},
         {"key": "path", "title": "Path & Subpath", "entries": path},
         {"key": "techniques", "title": "Forged Techniques", "entries": forged_rows},
         {"key": "arts", "title": "Immortal Arts", "entries": [entry(row, "Immortal Art") for row in of("Immortal Art")]},
@@ -3054,7 +3057,8 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
         {"key": "insights", "title": "Insights", "entries": [entry(row, "Insight", combat=False) for row in sections.get("insights") or []]},
         {"key": "manuals", "title": "Manuals & Recorded Arts", "entries": [entry(row, "Manual", combat=False) for row in sections.get("manuals") or []]},
         {"key": "origin", "title": "Background & Origin",
-         "entries": [entry(row, row.get("subsection") or "Origin", combat=row.get("record_id") in automated)
+         "entries": [entry({"record_id": f"being.{name}", "display_name": name, "full_description": text}, kind, combat=False) for kind, name, text in peoples.told(being)] +
+                    [entry(row, row.get("subsection") or "Origin", combat=row.get("record_id") in automated)
                      for row in sections.get("background_origin") or []] + [entry(row, "Equipment", combat=False) for row in of("Item")]},
     ]
     references = [entry(row, "Equipment reference", combat=False)

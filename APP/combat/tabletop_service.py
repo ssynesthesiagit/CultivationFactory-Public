@@ -2576,7 +2576,7 @@ class TabletopService:
 
         library = sheet_library(overlay_constructed_art_display(_sheet), presented, automated,
                                 {row["id"]: row for row in ((bundle.get("diagnostics") or {}).get("insights") or [])}, bundle["actor_numbers"], bundle["texts"],
-                                bundle["realm_gifts"], skipped)
+                                bundle["realm_gifts"], bundle["core_powers"], skipped)
         from factory_authoring.record_display import record_display
 
         typed = [(row.get("parameters") or {}).get("typed") or {} for row in rows.values()]
@@ -2906,6 +2906,14 @@ class TabletopService:
 
         saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
         self.buttons.save_advancement(project_id, {**saved, "foundation_status": "strained" if strained else ""})
+
+    @serialized_write
+    def change_core(self, project_id: str, core: str) -> None:
+        """The Core a person carries from now on, by its Imprint ("flame.mend"); "" for none."""
+        from . import table_advance
+
+        saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
+        self.buttons.save_advancement(project_id, {**saved, "being": {**saved["being"], "core": core}})
 
     @serialized_write
     def change_method(self, project_id: str, choices: dict[str, Any], *, primary_method_id: str = "") -> dict[str, Any]:

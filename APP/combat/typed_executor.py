@@ -5528,12 +5528,15 @@ def _spent_hit_dice(ctx: Context, effect: dict[str, Any], subject: ActorState, l
     else a d8) and the row's own bonus. Nothing is rolled once they are gone."""
     from .needle import numbers_of
 
-    key = "_round_hit_dice_spent"  # turn flags with "_round_" in them last the whole fight
+    key, pool = "_round_hit_dice_spent", "resource:named.hit_dice"  # turn flags with "_round_" in them last the whole fight; the pool: of whoever has a Core
     spent = subject.turn_flags.get(key, 0)
-    count = min(effect["hit_dice"], numbers_of(ctx.engine, subject)["cl"] - spent)
+    count = min(effect["hit_dice"], subject.resources.get(pool, numbers_of(ctx.engine, subject)["cl"] - spent))
     if count <= 0:
         return 0
-    subject.turn_flags[key] = spent + count
+    if pool in subject.resources:
+        ctx.engine._spend_resource(subject, pool, count, ctx.source)
+    else:
+        subject.turn_flags[key] = spent + count
     sides = 12 if "resource:core.stamina" in subject.resource_maximums else 8
     dice = ctx.dice({"count": count, "sides": sides}, formula=effect.get("formula"))
     healed = _roll(ctx, dice, label, preserve_sign=True)
@@ -7075,7 +7078,7 @@ def resolve_opposed_check(ctx: Context, target: ActorState, actor_check: dict[st
     ctx.engine._append_event("CHECK_ROLLED", ctx.source, actor_id=ctx.actor.entity_id,
                              target_ids=(target.entity_id,), payload=payload)
     typed_reactions.on_event(ctx.engine, {"kind": "check_won" if result.success else "check_lost", "actor": ctx.actor,
-                                          "subject": target, "source_id": ctx.source})
+                                          "subject": target, "source_id": ctx.source, "amount": abs(result.margin)})
     return result
 
 

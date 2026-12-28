@@ -24,6 +24,8 @@ Cultivation layers three major systems on top of 5.5e:
 | **Technique** | Any attack or ability a character activates: a basic strike, a Talent, an Aspect base ability, a Path or Subpath ability, a Recorded Art, a Forged Technique, or an Immortal Art. Moving, Dash, Dodge, Hide, and using an item are not techniques unless a rule says so. |
 | **Method** | Your cultivation technique for cycling energy and routing Attainment Points (AP) into one or more Paths. |
 | **Foundation** | Your deep structural architecture, formed when entering the Foundation Realm (CL 5+). |
+| **Demonic Core** | An inward-holding core condensed around refusal to lose something; grants the **Demon** targeting tag, shared Demonic Core powers, and a personal Core Imprint (Chapter 17). |
+| **Tennin Core** | An outward-giving core formed by an irrevocable selfless act and a stroke of luck; grants shared Tennin Core powers and a personal shelter Imprint (Chapter 17). |
 | **Recorded Art** | A fixed named technique learned from a manual, jade slip, mural, or teacher without needing to know its full Aspect. |
 | **Forged Technique** | A custom signature technique you build by combining Aspect effects you already know. |
 | **Immortal Art** | A high-rank law-shaping art constructed from Dao Divinities, unlocked at CL 15+. |
