@@ -2315,12 +2315,12 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     who, world = disciple(play, coin=500)
-    sheets, blows = play.game.world.bodies, ("Kuang Ren swings at you.", "TIME | 1 minute\nPERSON | Kuang Ren | a tall disciple, twenty-two | | here\nFIGHT | Kuang Ren | you | blood")
+    sheets, blows = play.game.world.bodies, ("Kuang Ren swings at you.", "TIME | 1 minute\nPERSON | Kuang Ren | a tall disciple, twenty-two | | here\nFIGHT | Kuang Ren | you | blood\nLIGHT | pitch dark")
     my, yard = world.thing(who["player"])["name"], "Disciples' Terrace"
     seen = play.act(who, *blows)
     assert "FIGHT | who" in play.asked[-1] and (seen["fight"]["sides"][0], seen["fight"]["mine"], seen["fight"]["match"]) == ("Kuang Ren, level 2", 1, None)
     seen = play.act(who, kind="fight", text="board")  # the player fights it themselves, and nothing is told before it is over
-    assert sheets.fights == [(["Kuang Ren"], [my], yard, by_hand) for by_hand in (False, True)] and seen["fight"]["match"] == "MATCH-2"
+    assert sheets.fights == [(["Kuang Ren"], [my], yard, by_hand) for by_hand in (False, True)] and (seen["fight"]["match"], sheets.how["light"]) == ("MATCH-2", "pitch dark")
     day, night = (ground.now(world.named(yard, "place"), mortal.region("empire"), hour * 60)["plan"] for hour in (12, 23))  # the place keeps its ground
     assert (day["place"], day["time"], day["lights"], night["place"], night["time"], night["lights"]) == ("meadow", "day", "few", "meadow", "night", "many")
     ren, pill = world.named("Kuang Ren", "person"), {"kind": "consumable", "item_name": "Nine-Breath Recovery Pill"}
@@ -2385,7 +2385,7 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     assert not seen["fight"] and mind.level(world.named("Tan Yuzhong")) == 1  # a mortal is left to the dice, until a sect takes him in
     seen = play.act(who, "BLOWS", "Answer: me | Kuang Ren | blood", "Kuang Ren turns.", "TIME | 1 minute\nGO | The dark stair", text="I go at Kuang Ren.")  # the player strikes first
     assert world.thing(ren["id"])["place"] == world.named("The dark stair", "place")["id"]
-    assert "It comes to blows between" in play.asked[-2] and "FIGHT | who" not in play.asked[-1] and seen["fight"]["sides"][1] == "Kuang Ren, level 2"
+    assert "It comes to blows between" in play.asked[-2] and "FIGHT | who" not in play.asked[-1] and "LIGHT | none" in play.asked[-1] and seen["fight"]["sides"][1] == "Kuang Ren, level 2"
     sheets.goes, robs = {"won": 1, "Kuang Ren": {"hp": 0}}, 2
     seen = play.act(who, "Dark.", "TIME | 1 minute", kind="fight", text="")
     assert sheets.fights[-1] == ([my], ["Kuang Ren"], yard, False) and "Kuang Ren had gone down as well" in play.asked[-2] and "is gone with it" in play.asked[-2]

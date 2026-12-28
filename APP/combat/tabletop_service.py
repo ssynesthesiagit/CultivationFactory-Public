@@ -24,7 +24,7 @@ import path_keys
 from proficiency_bonus import ability_cap
 
 from . import ground_text
-from . import busy, fight_stream, immortal, journal_feed
+from . import busy, creatures, fight_stream, immortal, journal_feed
 from .history_feed import format_history_feed
 from .status_text import printed_rules as _rules_texts
 from .tabletop import (
@@ -3336,12 +3336,13 @@ class TabletopService:
         store, out = self._token_store(), {}
         for actor_id in actor_ids:
             project_id = actor_id[len(FACTORY_PREFIX):] if actor_id.startswith(FACTORY_PREFIX) else ""
-            if project_id and "." not in project_id:
+            of_its_kind = creatures.picture(project_id)
+            if of_its_kind or project_id and "." not in project_id:
                 try:
                     url = store.url(project_id)
                 except TabletopError:
                     url = None
-                if url:
+                if url := url or of_its_kind:
                     out[actor_id] = url
         return out
 

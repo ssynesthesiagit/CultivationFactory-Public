@@ -735,9 +735,9 @@ class Table:
         return str([sides, self._how(scene, sides), *([one["data"].get(key) for key in ("hurt", "spent", "bears")] for one in scene.players if one["id"] in sum(sides, []))])
 
     def _how(self, scene: gm.Scene, sides: list[list[int]]) -> dict:
-        """What else there is to a fight between these sides, if it is the one before the player: who knows nothing of it yet, who stands by, and who changes sides on the way."""
+        """What else there is to a fight between these sides, if it is the one before the player: who knows nothing of it yet, who stands by, who changes sides on the way, and the light if the story says more of it than the hour does."""
         now = scene.party["data"].get("fight")
-        return {"caught": now.get("caught", []), "aside": now.get("aside", []), "turns": fight.torn(scene, now)} if now and sides == now["sides"] else {}
+        return {"caught": now.get("caught", []), "aside": now.get("aside", []), "turns": fight.torn(scene, now), "light": now.get("light")} if now and sides == now["sides"] else {}
 
     def _book(self, land: dict, place: dict, sides: list[list[dict]], how: dict, at: int, many: int = arena.AT_ONCE) -> Future:
         """The place gets its ground and everybody in a fight their sheet, and then it is fought, ``many`` bouts at a time."""
