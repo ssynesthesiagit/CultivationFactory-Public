@@ -14,6 +14,7 @@ import re
 from threading import Lock
 from typing import NamedTuple
 
+from .houses import blocks as _blocks
 from . import atlas, book, mortal, powers, trial, war
 
 LOW, MANY = 4, 4  # when fewer than so many of a kind are waiting, so many are written
@@ -130,13 +131,6 @@ def _holds(words: str, needs: set[str], may: set[str] = frozenset()) -> bool:
     return needs <= set(re.findall(r"\{(.*?)\}", words)) <= needs | may
 
 
-def _blocks(text: str) -> Iterator[tuple[str, list[str], list[str]]]:
-    """What stands under each ##: its first line, the other lines, and those with a dash."""
-    for block in re.split(r"^## ", text, flags=re.M)[1:]:
-        head, *rows = [row.strip() for row in block.strip().split("\n") if row.strip()]
-        yield head, [row for row in rows if not row.startswith("- ")], [row[2:] for row in rows if row.startswith("- ")]
-
-
 def _runs(text: str) -> set[tuple[str, ...]]:
     """Every five words that stand in a row."""
     words = re.findall(r"[\w']+", text.lower())
@@ -249,7 +243,7 @@ def kinds(key: str) -> dict[str, Kind]:
                     rolls, reads)
 
     def plot() -> Kind:
-        books = [powers.scheme(*block) for where in ("everywhere", key) for block in _blocks((book.REGIONS / f"{where}_plots.md").read_text(encoding="utf-8").replace("{tribe}", land["tribe"]))]
+        books = powers.plots("everywhere", land["tribe"]) + powers.plots(key, land["tribe"])
 
         def rolls() -> dict:
             size, effect = chance.choice([(one["size"], one["effect"]) for one in books])

@@ -7,6 +7,7 @@ land's own record with the page laid over it. The parts that the land's own hous
 """
 from __future__ import annotations
 
+from collections.abc import Iterator
 from functools import lru_cache
 from pathlib import Path
 import re
@@ -57,6 +58,22 @@ def said(text: str) -> dict[str, str]:
 
 def _rows(text: str) -> list[list[str]]:
     return [line.split(" | ") for line in re.findall(r"^- (.+)$", text, re.M)]
+
+
+def blocks(text: str) -> Iterator[tuple[str, list[str], list[str]]]:
+    """What stands under each ##: its first line, the other lines, and those with a dash."""
+    for block in re.split(r"^## ", text, flags=re.M)[1:]:
+        head, *rows = [row.strip() for row in block.strip().split("\n") if row.strip()]
+        yield head, [row for row in rows if not row.startswith("- ")], [row[2:] for row in rows if row.startswith("- ")]
+
+
+def scheme(head: str, rows: list[str], ways: list[str]) -> dict | None:
+    """One scheme out of its first line, the other lines and those with a dash, if it has everything that belongs to it."""
+    clues = [row[2:].split(" | ") for row in rows[2:5] if row.startswith("> ")]
+    if len(rows) != 8 or len(ways) != 3 or [len(clue) for clue in clues] != [2, 2, 2] or [row.partition(": ")[0] for row in rows[5:]] != ["Done", "Failed", "Since"]:
+        return None
+    size, effect, *sides = rows[0].split(" | ")
+    return {"title": head, "size": size, "effect": effect, **dict(zip(("one", "other"), sides)), "truth": rows[1], "signs": ways, "clues": clues, **{key: row.partition(": ")[2] for key, row in zip(("done", "failed", "since"), rows[5:])}}
 
 
 def over(land: dict, key: str) -> dict:

@@ -16,8 +16,9 @@ from functools import lru_cache
 from pathlib import Path
 import re
 
-from . import afar, atlas, days, houses, insight, mortal, mysteries, pace, roads, standing, war
+from . import afar, atlas, cities, days, houses, insight, mortal, mysteries, pace, roads, standing, war
 from .atlas import RULES, towns
+from .houses import scheme
 from .world import DAY
 
 MOST, EACH = 6, 2  # so many schemes are under way in a land at a time, and so many of them in one town
@@ -30,7 +31,7 @@ KNOWS = re.compile(r"\b(why|how|who|what|ask\w*|search\w*|examin\w*|inspect\w*|q
 COMMON = set("about after again along always another anybody around because before behind being below beside between could every everybody everything first from have here into just know like look more morning night nobody nothing other people round same since some somebody something still take that their them then there these they thing things this those three through today tomorrow until what when where which while with without would years".split())
 
 PAGE = """WHO HAS THE SAY IN {town}. Cultivators rule here, and mortals do the writing for them. {who}{serves} The town lives by this: {lives} Its criminals are the {under}: {crimes} {behind}{office}
-{terms}{lately}{schemes}
+{terms}{lately}{rich}{schemes}
 Whatever of this follows Secret: is yours alone, and so is every scheme. Of all of it let one thing at most show in a passage, as something small that is simply there: who steps aside for whom, whose seal is on a door, what a price has done, who has been seen with whom. Nobody explains it or says that there is a plan, and {name} may walk right past it. Whoever is asked says what they know and dare to say."""
 WANTS = " Secret: {wants}"
 SERVES = " The {house} answer to the {lord} of {town} since they lost."
@@ -42,7 +43,7 @@ OWES = "{head} owes that seat to the {house} of {town}, and wants to be rid of w
 FINDS = """({name} wonders about something that others in {town} only shake their heads at. People call it {title}: {about} After {hours} it is {when}. Write how {name} gets to the bottom of one thing in it, at this place: {place}. What it is like there, whom they have to talk to or get past, and then what they find out. This is it, and the reader has to learn all of it, plainly enough to draw a conclusion of their own: {clue}
 Nobody there says what it means, and neither do you.{more}{whole} Stop before {name}, who is "you", says or does anything about it.)"""
 WHOLE = """ But this was the last piece that was missing. Before the passage ends, everything that {name} has found falls into its place in their head, and the reader has to understand all of it, told in plain words in the order in which it happens, with who wants what and why: {truth}"""
-WARNS = """({name} goes to those who have the say in {town}, the {other}, and tells them what is behind something that people only shake their heads at: {title}. This is what {name} has found: {known} And this is all of it: {truth}
+WARNS = """({name} goes to the {other} in {town} and tells them what is behind something that people only shake their heads at: {title}. This is what {name} has found: {known} And this is all of it: {truth}
 Write how {name} gets as far as somebody who can decide something there, how this one at first does not want to believe it, and which of the things that {name} has found turns them round. Then what they do about it within the hour, so that it comes to nothing. What people will say of it: {end} The {other} pay {pays}, and would be glad if nobody heard who it was that had to tell them. Somebody who works for the {one} has seen {name} go in. Stop before {name}, who is "you", says or does anything more.)"""
 HELPS = """({name} goes to those who see to it for the {one} in {town}, says that they know what is behind {title}, and offers to help. This is what {name} has found: {known} And this is all of it: {truth}
 Write whom {name} finds there, how this one first reckons up what it would cost to have {name} disappear instead, and what they then ask of {name}: one small thing that fits into what they are doing, and that {name} sees to within the hour. With that it works. What people will say of it: {end} The {one} pay {pays}, and shake hands on never having met. Somebody who works for the {other} has seen {name} there. Stop before {name}, who is "you", says or does anything more.)"""
@@ -59,13 +60,10 @@ def lines() -> dict[str, list[str]]:
     return {title: re.findall(r"^- (.+)$", rows, re.M) for title, rows in houses.parts(Path(__file__).with_name("powers.md")).items()}
 
 
-def scheme(head: str, rows: list[str], ways: list[str]) -> dict | None:
-    """One scheme out of its first line, the other lines and those with a dash, if it has everything that belongs to it."""
-    clues = [row[2:].split(" | ") for row in rows[2:5] if row.startswith("> ")]
-    if len(rows) != 8 or len(ways) != 3 or [len(clue) for clue in clues] != [2, 2, 2] or [row.partition(": ")[0] for row in rows[5:]] != ["Done", "Failed", "Since"]:
-        return None
-    size, effect = rows[0].split(" | ")
-    return {"title": head, "size": size, "effect": effect, "truth": rows[1], "signs": ways, "clues": clues, **{key: row.partition(": ")[2] for key, row in zip(("done", "failed", "since"), rows[5:])}}
+@lru_cache(maxsize=None)
+def plots(region: str, tribe: str) -> list[dict]:
+    text = (mortal.REGIONS / f"{region}_plots.md").read_text(encoding="utf-8").replace("{tribe}", tribe)
+    return [scheme(*block) for block in houses.blocks(text)]
 
 
 def _turned(world, region: str) -> dict[str, dict]:
@@ -144,7 +142,15 @@ def goes_on(world, land: dict, at: int) -> None:
         elif one["data"]["next"] <= at:
             _goes_on(world, land, one, at)
     if there and mortal.chance.random() < 1 - len(now) / MOST:
-        begins(world, land, _of(world, land, mortal.chance.choice(there)), at)
+        start = _of(world, land, mortal.chance.choice(there))
+        busy = Counter(plot["data"]["town"] for plot in now)
+        free = [town for town in towns(key) if cities.key(town) in cities.files(key) and busy[town] < EACH and not any(plot["data"]["town"] == plot["data"]["home"] == town for plot in now)]
+        if start in free and mortal.chance.random() < 1 / 2:
+            inside(world, land, start, at)
+        elif free and mortal.chance.random() < 1 / 8:
+            inside(world, land, mortal.chance.choice(free), at)
+        else:
+            begins(world, land, start, at)
 
 
 def _of(world, land: dict, one: dict) -> str:
@@ -155,6 +161,8 @@ def _of(world, land: dict, one: dict) -> str:
 
 def _fits(world, region: str, effect: str, by: str, town: str) -> bool:
     """Whether that house could do this to that town, as things stand."""
+    if by == town:  # between two powers within the city
+        return True
     (what, _, job), house = effect.partition(" "), towns(region)[by]
     if what == "war" and len(open_(world, region, "strife")) >= WARS or what == "serves" and town in _turned(world, region)["lords"] or what == "head" and towns(region)[town]["page"]:
         return False
@@ -179,7 +187,29 @@ def begins(world, land: dict, start: str, at: int) -> int:
     one = world.fresh.take(key, "plot", lambda one: who(one["effect"]))
     by = chance.choices(able := who(one["effect"]), [1 + (tie.get(_pair(town, other)) == "foe") for other in able])[0]
     names = {"one": every[by]["house"], "home": by, "town": town, "other": every[town]["house"], "under": every[town]["under"]}
-    said = lambda text: re.sub(r"s's\b", "s'", text.format(**names))
+    return _start(world, land, at, one, names)
+
+
+def inside(world, land: dict, town: str, at: int) -> int:
+    """Within one town: its own schemes first, then any of the land's that can end here."""
+    key = land["key"]
+    city = cities.get(key, town)
+    used = {row["name"] for row in world.rows("SELECT name FROM thing WHERE kind='plot' AND region=? AND place=?", key, _place(world, key, town))}
+    if left := [one for one in city["schemes"] if one["title"] not in used]:
+        one = mortal.chance.choice(left)
+        first, other = one["one"], one["other"]
+    else:
+        local = plots(key, land["tribe"])
+        one = world.fresh.take(key, "plot", lambda one: one["effect"] in ("head", "none") and one in local)
+        first = mortal.chance.choice(list(city["powers"]))
+        other = city["powers"][first]["against"][0]
+    return _start(world, land, at, one, {"one": first, "other": other, "town": town, "home": town, "under": towns(key)[town]["under"]})
+
+
+def _start(world, land: dict, at: int, one: dict, names: dict) -> int:
+    key, town = land["key"], names["town"]
+    words = names | {side: names[side].removeprefix("The ") for side in ("one", "other")}
+    said = lambda text: text if "one" in one else re.sub(r"s's\b", "s'", text.format(**words))
     plot = world.add("plot", said(one["title"]), hidden=said(one["truth"]), place=_place(world, key, town), region=key, data={
         **names, "size": one["size"], "effect": one["effect"], "signs": [*map(said, one["signs"])], "clues": [[*map(said, clue)] for clue in one["clues"]], **{part: said(one[part]) for part in ("done", "failed", "since")}, "shown": 0, "begun": at})
     _goes_on(world, land, world.thing(plot), at)
@@ -200,7 +230,12 @@ def _ends(world, land: dict, plot: dict, at: int, worked: bool | None = None, ab
     """It has worked, or it has not. The stronger house has the better chance, unless somebody has had a hand in it."""
     key, data, town = land["key"], plot["data"], plot["data"]["town"]
     if worked is None:
-        worked = mortal.chance.random() < min(.8, max(.2, 1 / 2 + (ruler(world, key, data["home"])["level"] - ruler(world, key, town)["level"]) / 20))
+        if data["home"] == town:
+            rich = cities.today(world, key, town)
+            first, other = rich[data["one"]], rich[data["other"]]
+        else:
+            first, other = ruler(world, key, data["home"]), ruler(world, key, town)
+        worked = mortal.chance.random() < min(.8, max(.2, 1 / 2 + (first["level"] - other["level"]) / 20))
     world.change(plot["id"], state="done" if worked else "failed")
     more = _changes(world, land, data, at) if worked else ""
     if worked:
@@ -212,7 +247,9 @@ def _ends(world, land: dict, plot: dict, at: int, worked: bool | None = None, ab
 def _changes(world, land: dict, data: dict, at: int) -> str:
     """What is different from now on between the two houses. Returns what everybody hears of it."""
     key, by, town, (what, _, job) = land["key"], data["home"], data["town"], data["effect"].partition(" ")
-    if what in ("friends", "foes"):
+    if what == "trade":
+        cities.changes(world, key, data)
+    elif what in ("friends", "foes"):
         _turn(world, key, "ties", _pair(by, town), what[:-1])
     elif what == "office":
         _turn(world, key, "offices", town, [job, data["one"]])
@@ -220,16 +257,30 @@ def _changes(world, land: dict, data: dict, at: int) -> str:
         _declares(world, land, by, town, at)
     elif what == "serves":
         return _serves(world, key, town, by)
+    elif what == "head" and by == town:
+        other = data["other"].removeprefix("The ")
+        old = cities.today(world, key, town)[data["other"]]["head"]
+        head = _successor(world, land)
+        cities.changes(world, key, data, head)
+        if gone := roads._same(world, "person", key, old):
+            world.note(gone["id"], f"No longer at the head of the {other}. {head} has taken their place.")
+            roads.settle_city(world, key, town)
+        return f" {head} is at the head of the {other} now."
     elif what == "head":
         return _follows(world, land, town, at, f"when {ruler(world, key, town)['head']} was gone from one day to the next", by)
     return ""
 
 
+def _successor(world, land: dict) -> str:
+    key = land["key"]
+    taken = {name.removeprefix("Prefect ") for name in [who["name"] for who in world.things("kind='person' AND region=?", key)] + [ruler(world, key, other)["head"] for other in towns(key)]}
+    return mortal.called(land, mortal.chance, mortal.chance.choice("fm"), taken)["name"]
+
+
 def _follows(world, land: dict, town: str, at: int, why: str, by: str = "") -> str:
     """Somebody else sits at the head of a house, and may owe it to the house of another town. Returns what everybody hears of it."""
     key, one, old = land["key"], towns(land["key"])[town], ruler(world, land["key"], town)["head"]
-    taken = {name.removeprefix("Prefect ") for name in [who["name"] for who in world.things("kind='person' AND region=?", key)] + [ruler(world, key, other)["head"] for other in towns(key)]}
-    head = "Prefect " * old.startswith("Prefect ") + mortal.called(land, mortal.chance, mortal.chance.choice("fm"), taken)["name"]
+    head = "Prefect " * old.startswith("Prefect ") + _successor(world, land)
     _turn(world, key, "heads", town, {"head": head, "level": max(5, one["level"] - mortal.chance.randrange(4)), "how": NEWHEAD.format(head=head, day=at // DAY + 1, why=why)} | ({"wants": OWES.format(head=head, house=towns(key)[by]["house"], town=by)} if by else {}))
     for gone in world.things("kind='person' AND region=? AND name=?", key, old):
         if not gone["state"]:
@@ -344,7 +395,7 @@ def near(scene) -> list[dict]:
 
 def _sides(plot: dict) -> tuple[str, str]:
     """What somebody can do who knows all of it."""
-    return f"Warn the {plot['data']['other']} about {plot['name']}", f"Offer the {plot['data']['one']} your help with {plot['name']}"
+    return f"Warn the {plot['data']['other'].removeprefix('The ')} about {plot['name']}", f"Offer the {plot['data']['one'].removeprefix('The ')} your help with {plot['name']}"
 
 
 def _words(text: str) -> set[str]:
@@ -377,14 +428,14 @@ def sides(scene, marks: list[dict], title: str) -> str:
         marks += standing.gain(one, standing.ATTAINED[2 + (data["size"] == "great")])
     marks += insight.keeps(one, f"scheme {this['id']}", f"saw through what was going on behind {this['name']}", data["size"] == "great")
     _ends(world, land, this, world.now, helps, scene.ids)
-    if not helps and ties(world, land["key"]).get(_pair(data["home"], data["town"])) != "war":
+    if not helps and data["home"] != data["town"] and ties(world, land["key"]).get(_pair(data["home"], data["town"])) != "war":
         _turn(world, land["key"], "ties", _pair(data["home"], data["town"]), "foe")
     level = max(1, one["body"]["level"] + mortal.chance.randint(-1, 2))
-    hurt = data["other" if helps else "one"]
+    hurt = data["other" if helps else "one"].removeprefix("The ")
     foe = days.stranger(world, land, HAND.format(house=hurt), *war._like(level), place=this["place"])
     world.feels(foe["id"], one["id"], -6, HATES[helps].format(house=hurt, title=this["name"]))
     pace.begins(scene, {})
-    return (HELPS if helps else WARNS).format(name=one["name"], title=this["name"], truth=this["hidden"], known=mysteries.known(scene, this), end=data["done" if helps else "failed"], pays=f"{PAYS[data['size']]} GT", **{key: data[key] for key in ("one", "other", "town")})
+    return (HELPS if helps else WARNS).format(name=one["name"], title=this["name"], truth=this["hidden"], known=mysteries.known(scene, this), end=data["done" if helps else "failed"], pays=f"{PAYS[data['size']]} GT", town=data["town"], **{key: data[key].removeprefix("The ") for key in ("one", "other")})
 
 
 def _terms(world, region: str, town: str, why: bool) -> list[str]:
@@ -408,15 +459,16 @@ def page(scene) -> str:
     spot = _place(world, key, town)
     lately = [] if spot == scene.place["id"] else world.notes(spot, "fact", 3)
     known = lambda plot: f"this much of it: {found}" if (found := mysteries.known(scene, plot)) else "nothing of it"
+    plots = near(scene)
     return PAGE.format(town=town, name=name, who=RULES.format(**one, rung=mortal.rung(one["level"])) + (WANTS.format(**one) if one["wants"] else ""), serves=SERVES.format(house=one["house"], lord=towns(key)[lord]["house"], town=lord) if lord else "", lives=one["lives"],
                        under=one["under"], crimes=one["crimes"], behind=f"Secret: {one['behind']}", office=office, terms=" ".join(_terms(world, key, town, True)), lately=f" What has changed there lately: {' '.join(f'{fact.rstrip('.')}.' for fact in lately)}" if lately else "",
-                       schemes="".join(SCHEME.format(truth=plot["hidden"], signs=plot["about"], name=name, known=f"{known(plot)}{'' if known(plot).endswith('.') else '.'}") for plot in near(scene)))
+                       rich=cities.page(scene, town, plots), schemes="".join(SCHEME.format(truth=plot["hidden"], signs=plot["about"], name=name, known=f"{known(plot)}{'' if known(plot).endswith('.') else '.'}") for plot in plots))
 
 
-def card(world, region: str, town: str) -> dict:
+def card(world, region: str, town: str, been: bool = False) -> dict:
     """For the map, what everybody can say of it today."""
     one, lord, job = ruler(world, region, town), _turned(world, region)["lords"].get(town), holds(world, region, town)
-    return {"rule": f"{'' if one['page'] else f'It is ruled by the {one["house"]}, {one["kind"]}. '}At the head: {one['head']}, {mortal.rung(one['level'])}.", "lives": one["lives"], "terms": " ".join([*([f"It answers to {lord}."] if lord else []), *_terms(world, region, town, False)]),
+    return {**(cities.card(world, region, town) if been else {}), "rule": f"{'' if one['page'] else f'It is ruled by the {one["house"]}, {one["kind"]}. '}At the head: {one['head']}, {mortal.rung(one['level'])}.", "lives": one["lives"], "terms": " ".join([*([f"It answers to {lord}."] if lord else []), *_terms(world, region, town, False)]),
             "office": f"{job[0][0].upper()}{job[0][1:]} {'are' if job[0].startswith('the') and job[0].split()[1] in ('grain', 'locks', 'courts', 'schools') else 'is'} in the hands of the {job[1]}." if job else ""}
 
 

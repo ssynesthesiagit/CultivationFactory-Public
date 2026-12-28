@@ -12,7 +12,7 @@ import json
 import random
 import re
 
-from . import arts, atlas, beasts, book, caves, cores, crossing, danger, dao, days, doors, fight, forming, great, halls, heights, herbs, insight, journal, manuals, mind, mortal, mysteries, peoples, powers, roads, roots, scars, sect, signs, souls, spirits, standing, stones, tales, treasures, walls
+from . import arts, atlas, beasts, bets, book, caves, cities, cores, crossing, danger, dao, days, doors, fight, forming, great, halls, heights, herbs, insight, journal, manuals, mind, mortal, mysteries, peoples, powers, roads, roots, scars, sect, signs, souls, spirits, standing, stones, tales, treasures, walls
 from .world import COUNT, DAY, DEEP, GONE, HOUR, World, clock_label, named, plain, recaps, tale
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -219,7 +219,7 @@ CELL = """cell ::= ([^|\\n.!?(—] | [.!?]+ [0-9"',;])+ [.!?]*"""  # one sentenc
 def records(scene: Scene, told: str) -> tuple[str, str]:
     """The question for the records of what was just said and told, and the shape of its answer: only what can happen here is
     asked for, news and promises are picked from those there are, and where words like a promise or blows fell, the answer says whether it was one."""
-    known = {"HEARD": [str(row["id"]) for row in scene.world.news(scene.actor)], "DONE": [one["about"].partition(" (by ")[0] for one in scene.promises()]}
+    known = {"HEARD": [str(row["id"]) for row in scene.news()], "DONE": [one["about"].partition(" (by ")[0] for one in scene.promises()]}
     law = sect.record(scene)
     left_out = ["FIGHT", "LIGHT", "COIN", *(key for key, names in known.items() if not names), *["BREACH"] * (not law)]
     question = "\n".join([line for line in RECORDS.splitlines() if line.split()[0] not in left_out] + [law] * bool(law))
@@ -530,7 +530,7 @@ class Scene:
         pages = self.pages([*sure, *world.recall(self.last, meaning, self.books)], PAGES)
         out = ["FROM THE WORLD BOOK: what is true in this land. The RECORDS outrank it. Use what the moment calls for, in your own words. "
                "Rumours are no facts: someone may say one aloud, and you never state one yourself. Whatever follows Secret: is yours alone; nobody says it, and at most a sign of it shows.\n" + "\n".join(pages.values())]
-        near = world.things("kind='place' AND place=? AND id!=? ORDER BY id LIMIT 14", world.town(place["id"]), place["id"])
+        near = self.nearby()
         out.append("NEARBY\n" + "\n".join(
             f"- {spot['name']}" + (f" ({', '.join(one['name'] for one in found)})" if (found := world.things(
                 "kind='person' AND place=? AND state='' LIMIT 4", spot["id"])) else "") for spot in near))
@@ -540,7 +540,7 @@ class Scene:
         if others := world.things("kind='player' AND state='' AND region=? AND id NOT IN (SELECT value FROM json_each(?))", self.party["region"], str(self.ids)):
             out.append("PLAYED BY SOMEONE ELSE, elsewhere right now: " + ", ".join(f"{one['name']} ({world.thing(one['place'])['name']})" for one in others)
                        + ". People may talk about them. They never appear, speak or act in this story.")
-        if news := world.news(self.actor):
+        if news := self.news():
             out.append("NEWS OTHERS CAUSED, talked about here by now. Let someone mention it if it fits.\n"
                        + "\n".join(f"- {row['id']}: {row['text']} ({ago(world.now - row['at'])}, {world.thing(row['place'])['name']})" for row in news))
 
@@ -548,7 +548,7 @@ class Scene:
         out += ["ALSO IN THE PARTY, played by someone else\n" + self.sheet(one) for one in self.living if one["id"] != self.actor["id"]]
         if reborn:
             out.append(souls.page(self))
-        out += filter(None, (tales.page(self), standing.offers(self), sect.page(self), great.page(self), mysteries.page(self), powers.page(self), caves.page(self), manuals.page(self), journal.page(self), stones.page(self), roads.page(self), beasts.page(self), herbs.page(self), halls.page(self), doors.page(self), walls.page(self), crossing.page(self)))
+        out += filter(None, (tales.page(self), standing.offers(self), sect.page(self), great.page(self), mysteries.page(self), powers.page(self), bets.page(self), caves.page(self), manuals.page(self), journal.page(self), stones.page(self), roads.page(self), beasts.page(self), herbs.page(self), halls.page(self), doors.page(self), walls.page(self), crossing.page(self)))
         if owed := self.promises():
             out.append("OPEN PROMISES\n" + "\n".join(f"- {one['name']}: {one['about']}{self.left(one)}" for one in owed))
         if kept := world.things("pinned=1 AND id IN (SELECT thing FROM knows WHERE who=?)", self.actor["id"]):
@@ -587,12 +587,22 @@ class Scene:
     def brought(self, action: str, meaning) -> str:
         """What the player's words bring up that the page does not have: older records, and more of the world book."""
         shown, pages = self.shown
-        out = [self.person(one, True, meaning) for one in self.apart if named(one["name"], action)] + [f"- {text}" for text in self._older(action, meaning, shown)] + list(self.pages([ref for ref in self.asked(action, meaning) if ref not in pages], MORE).values())
+        out = [self.person(one, True, meaning) for one in self.apart if named(one["name"], action)] + self._ways(action, meaning, shown) + [f"- {text}" for text in self._older(action, meaning, shown)] + list(self.pages([ref for ref in self.asked(action, meaning) if ref not in pages], MORE).values())
         return "MORE RECORDS AND PAGES THAT MAY MATTER NOW\n" + "\n".join(out) + "\n\n" if out else ""
+
+    def _ways(self, action: str, meaning, shown: set[int]) -> list[str]:
+        """The two places of this town that the player's words are closest to, with whoever is found there."""
+        world, out = self.world, []
+        spots = {f"t{spot['id']}": spot for spot in world.things("kind='place' AND state='' AND place IN (?,?)", *cities.roots(self, cities.here(self))) if spot["id"] not in shown}
+        for spot in (spots[ref] for ref in world.recall(action, meaning, limit=2, among=spots)):
+            there = [one for one in world.things("kind='person' AND place=? AND state='' LIMIT 4", spot["id"]) if one["id"] not in shown]
+            shown |= {spot["id"], *(one["id"] for one in there)}
+            out.append("\n  ".join([f"- {spot['name']}, nearby: {spot['about']}", *(self.person(one, False).replace("-", "There:", 1) for one in there)]))
+        return out
 
     def _older(self, action: str, meaning, shown: set[int]) -> list[str]:
         """Records brought back because they resemble what is going on now, each of them once and with what is known of it that does."""
-        world, found, known, talk = self.world, {}, {}, {row["id"] for row in self.world.news(self.actor, 60)}
+        world, found, known, talk = self.world, {}, {}, {row["id"] for row in self.news(60)}
         for ref in world.recall(action, meaning):
             kind, number = ref[0], int(ref[1:])
             if kind in "tn":
@@ -650,14 +660,46 @@ class Scene:
         """Is this outside the land's towns and its sect, on the road or beyond it?"""
         return not self.city and self.world.town(self.place["id"]) not in {self.world.town(self.world.named(name, "place")["id"]) for name in (self.land["start"], self.land["sect"])}
 
+    def news(self, limit: int = 2) -> list[dict]:
+        town, school = cities.roots(self, cities.here(self))
+        return self.world.news(self.actor, limit, (town, school) if school else ())
+
+    def nearby(self) -> list[dict]:
+        """A day's selection from both the school and the town, including streets still to explore."""
+        world, here = self.world, self.place["id"]
+        if not (city := cities.here(self)):
+            return world.things("kind='place' AND place=? AND id!=? ORDER BY id LIMIT 14", world.town(here), here)
+        spots = world.things("kind='place' AND state='' AND place IN (?,?) ORDER BY id", *cities.roots(self, city))
+        draw = random.Random(f"{self.actor['id']} {world.now // DAY}")
+        draw.shuffle(spots)
+        known = {row["thing"] for row in world.rows("SELECT thing FROM knows WHERE who=?", self.actor["id"])}
+        near, rest = [], []
+        for local in (False, True):
+            group = [spot for spot in spots if spot["id"] != here and (spot["name"] in city["places"]) == local]
+            if all(spot["id"] in known for spot in group[:7]):
+                group.sort(key=lambda spot: spot["id"] in known)
+            near.extend(group[:7])
+            rest.extend(group[7:])
+        return (near + rest)[:14]
+
     def corners(self) -> list[str]:
         """Places nobody has been to yet, as long as there are any, and what is going on there."""
         draw, world = random.Random(self.lines[-1]["id"] if self.lines else self.party["id"]), self.world
+        local = []
+        if city := cities.here(self):
+            town, school = cities.roots(self, city)
+            spots = [row for row in world.things("kind='place' AND place=? AND state=''", town) if row["name"] in city["places"] and row["id"] != self.place["id"]]
+            many = min(len(spots), 1 if school else 2)
+            local = [f"{spot['name']}: {spot['about']} {going}" for spot, going in zip(draw.sample(spots, many), draw.sample(city["goings"], many))]
+            if len(local) == 2:
+                return local
         every = [spot.rstrip(".") for spot in self.city["lines"]] if self.city else self.land["wayside" if self.out else "corners"]
         spots = [spot for spot in every if not world.named(spot.partition(":")[0], "place")] or every
         if self.out:  # what goes on there is said with each of them
             return [f"{spot}." for spot in draw.sample(spots, min(len(spots), 2))]
-        return [f"{spot}. Right now {going}." for spot, going in zip(draw.sample(spots, min(len(spots), 2)), draw.sample(self.land["goings"] + mortal.tables()["Goings"], 2))]
+        many = min(len(spots), 2 - len(local))
+        local += [f"{spot}. Right now {going}." for spot, going in zip(draw.sample(spots, many), draw.sample(self.land["goings"] + mortal.tables()["Goings"], many))]
+        return local[::-1] if city and draw.randrange(2) else local
 
     def strangers(self) -> list[str]:
         taken = [row["name"] for row in self.world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")]

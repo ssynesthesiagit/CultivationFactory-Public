@@ -75,8 +75,20 @@ def born(world: World, everybody: list[dict], embed) -> None:
             world.change(one["id"], data=one["data"])
         for one in new:
             world.change(one["id"], data=one["data"])
-            if "comes" not in one["data"]:  # a crowd that is there for a day would carry off all there is
+            if "comes" not in one["data"] and "grade" not in one["data"]:  # a crowd that is there for a day would carry off all there is
                 treasures.perhaps(world, treasures.OWNED[mind.level(one) > 0], treasures.carried(mind.level(one)), one["id"], one["region"])
+
+
+def stock(world: World, one: dict) -> None:
+    """Fill a dealer's counter on arrival and again each morning."""
+    goods = [item["data"]["treasure"] for item in treasures.among(world.things("kind='item' AND holder=? AND state=''", one["id"]))]
+    for spec in ({"kind": "map", "land": where} for where in (one["region"], "world")):
+        if spec not in goods:
+            treasures.lay(world, treasures.made(spec), one["id"], one["region"])
+    grade = one["data"].get("grade", 0)
+    for _ in range(one["data"]["wares"] - sum(spec["kind"] != "map" for spec in goods)):
+        kind = mortal.chance.choices(list(treasures.KINDS), (treasures.KINDS | {"strange": 0}).values())[0] if grade else ""
+        treasures.lay(world, treasures.draw(mortal.chance, grade, kind, treasures.there(world), 0 if "grade" in one["data"] else treasures.LUCK), one["id"], one["region"])
 
 
 def go_on(world: World, land: dict, embed) -> None:
@@ -95,12 +107,7 @@ def go_on(world: World, land: dict, embed) -> None:
     born(world, people(world, land), embed)
     with world.saving():
         for one in world.things("kind='person' AND state='' AND json_extract(data,'$.wares')"):  # who deals in odd things has a full counter again in the morning, and always the maps
-            stock = [item["data"]["treasure"] for item in treasures.among(world.things("kind='item' AND holder=? AND state=''", one["id"]))]
-            for spec in ({"kind": "map", "land": where} for where in (one["region"], "world")):
-                if spec not in stock:
-                    treasures.lay(world, treasures.made(spec), one["id"], one["region"])
-            for _ in range(one["data"]["wares"] - sum(spec["kind"] != "map" for spec in stock)):
-                treasures.lay(world, treasures.draw(mortal.chance, 0, taken=treasures.there(world)), one["id"], one["region"])
+            stock(world, one)
         signs = world.things("kind='player'")  # what is secretly true waits for somebody to see it
         for day in since:
             if signs:
