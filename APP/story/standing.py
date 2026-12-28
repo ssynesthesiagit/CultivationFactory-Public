@@ -14,7 +14,7 @@ import re
 
 from combat import realm_bands
 
-from . import arts, atlas, beasts, book, caves, dao, days, forming, heights, herbs, insight, manuals, mind, mortal, realm, roads, scars, sect, signs, treasures, trial
+from . import arts, atlas, beasts, book, caves, cores, dao, days, forming, heights, herbs, insight, manuals, mind, mortal, realm, roads, scars, sect, signs, treasures, trial
 from .world import DAY, HOUR, clock_label, listed
 
 PASSAGES, SPOILT = 4, 2  # how long an errand is, and the failed rolls that spoil it
@@ -809,7 +809,7 @@ def _thrown(one: dict, path: str, by: int, gate: bool) -> tuple[str, list[dict]]
     return "half of what was gathered is lost, the qi tears something on its way out, and something is understood", marks + scars.leave(one, "gate", 2 if by < 10 else 3)
 
 
-def climb(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
+def climb(scene, marks: list[dict], chosen: str, ask) -> tuple[dict, str]:
     """Ten hours of sitting, and then the attempt. At home a disciple has a mat in the dormitory, or a cave where nobody disturbs them; anybody else sits where they are.
     ``chosen`` is where they sit, and what they reach for: an art, a school, an insight, a score, a version of a Way. Before a new realm there is nothing to reach for yet."""
     one, kind, way, path = scene.actor, of(scene), dao.every()[dao.leads(scene.actor)], ripe(scene.actor)
@@ -824,9 +824,10 @@ def climb(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
     scene.on_time(marks, "10 hours")
     level, gate, on, roll = one["body"]["paths"][path]["level"], _gate(one, path), _on(one, path), breakthrough(one, path, calm)
     if not roll["passed"]:
-        stake, stays = _thrown(one, path, roll["dc"] - roll["total"], gate)
+        by = roll["dc"] - roll["total"]
+        stake, stays = _thrown(one, path, by, gate)
         marks += stays
-        came = (f"failed. Write it in the image of {way['tested']}: how near it was, what it cost the body" + (f", and that this deed of theirs stood in the way, against all the others: {deed}" if (deed := dao.against(one)) else ", and what they understand now that they did not before")
+        came = cores.breaks(scene, marks, roll, by >= 5 or gate, ask) or (f"failed. Write it in the image of {way['tested']}: how near it was, what it cost the body" + (f", and that this deed of theirs stood in the way, against all the others: {deed}" if (deed := dao.against(one)) else ", and what they understand now that they did not before")
                 + "".join(f". {each['text']}" for each in stays if each["type"] == "odds"))
     elif gate:
         one["data"].update(storm=realm.storm(scene), opened=path)  # the realm is that path's until it has taken its form, whichever they work on meanwhile

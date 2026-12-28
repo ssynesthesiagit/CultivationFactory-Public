@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import re
 
-from . import arts, beasts, bets, caves, days, doors, great, halls, insight, journal, mind, mortal, standing, treasures, war
+from . import arts, beasts, bets, caves, cores, days, doors, great, halls, insight, journal, mind, mortal, standing, treasures, war
 from .world import COUNT, DAY, listed
 
 BLOWS = re.compile(r"\b(fight\w*|fought|duels?|bouts?|spar(?:ring|s)?|attack\w*|strik\w+|struck|hits?|brawl\w*|clash\w*|stab\w*|slash\w*|punch\w*|kick\w*|sw[iu]ng\w*|lung\w+|blades?|swords?|sabres?|spears?|kni(?:fe|ves)|daggers?|fists?|blows?|stances?|draw(?:s|n)?|go(?:es)? (?:at|for)|cuts?|thrust\w*|ram(?:s|med)?|slam\w*|smash\w*|dr[io]ves?|charg(?:es?|ing)|throws? (?:my|him|her|them)sel(?:f|ves)|chok\w+|strangl\w+|ambush\w*|clubs?|cudgels?|sta(?:ff|ves)|axes?|hatchets?|hammers?|hooks?|arrows?|weapons?|masks?|masked|pounc\w+|leaps?|tackl\w+|beat\w*|kill\w*|murder\w*|headbutt\w*|knock\w*|shov\w+|blast\w*|rush\w*|r[ua]n(?:s|ning)? at)\b", re.I)
@@ -28,6 +28,7 @@ CASES = (  # somebody's own words, and who fights whom with them, if anybody doe
     ("Cook Hu, Shen Lan, Brother Qi", "Three guards come up the stairs with cudgels.", "Shen Lan and Brother Qi take them on. I hold the lamp for them.", "Shen Lan, Brother Qi | three guards with cudgels | blood"),
     ("Cook Hu, Shen Lan, Brother Qi", "Shen Lan is bored.", "I tell Shen Lan to break Cook Hu's arm.", ""),
     ("Cook Hu, Shen Lan", "Two guards hold a carter by the ears at the gate.", "I run at the two of them with my spear low.", "me | two guards | blood"),
+    ("Cook Hu, Shen Lan, Brother Qi", "Brother Qi and a man with a torn ear drag Shen Lan to the well.", "Run, Shen Lan! I go at Brother Qi, so that both of them have to deal with me.", "me | Brother Qi, the man with the torn ear | blood"),
     ("Cook Hu, Shen Lan", "There is one cart left in the yard.", "Four carters and two clerks from the tax house go at each other over it. I watch from the stairs.", "four carters | two clerks from the tax house | blood"),
     ("Cook Hu, Shen Lan", "The wine is gone.", "The porters start a brawl among themselves. I eat my rice and watch.", "three porters | three other porters | blood"),
     ("Cook Hu, Shen Lan, Brother Qi", "Shen Lan and Brother Qi have drawn on each other, and neither moves.", "I step in and cut at Brother Qi's wrist.", "me, Shen Lan | Brother Qi | blood"),
@@ -47,7 +48,7 @@ BLOWS: they go at somebody, or set out to, alone or with others. Or others go at
 NO: anything else. They ask somebody to hurt another one. They stop a fight or walk away from it, talk of one, remember one, threaten, warn, draw or clean a weapon, practise alone, or strike a thing.
 
 """ + "\n\n".join(ASKED.format(there=there, before=before, now=now) + (" BLOWS" if sides else " NO") for there, before, now, sides in CASES)
-SIDES = """You read a story in which it comes to blows. Say who fights whom: everybody on the one side | everybody on the other side | bout, ambush or blood. People who go at each other stand on different sides, and whoever goes at one of two who fight already stands with the other one. A bout is a duel, a trial or practice. An ambush falls on people who know of no danger, because they sleep, do not see who is there, or trust them, and whoever springs it stands first. Anything else is blood.
+SIDES = """You read a story in which it comes to blows. Say who fights whom: everybody on the one side | everybody on the other side | bout, ambush or blood. People who go at each other stand on different sides, and whoever goes at one of two who fight already stands with the other one. A bout is a duel, a trial or practice. Whoever is only saved, shielded or told to run stands on neither side. An ambush falls on people who know of no danger, because they sleep, do not see who is there, or trust them, and whoever springs it stands first. Anything else is blood.
 Call them by name, and call the one who says "I" me, if they are in it themselves; "we" is me and whoever is with them. Somebody without a name is called by what they are, a disciple, a guard, a carter, and by what can be seen of them: the disciple with the scar, three guards with cudgels. Of many, say how many.
 
 """ + "\n\n".join(ASKED.format(there=there, before=before, now=now) + f" {sides}" for there, before, now, sides in CASES if sides)
@@ -394,10 +395,10 @@ def story(events: list[dict]) -> str:
     return "\n".join([*told[:2], f"(ROUNDS 3 TO {len(told) - 3} went back and forth in the same way.{fell})", *told[-3:]])
 
 
-def after(scene, marks: list[dict], now: dict, fought: dict) -> str:
+def after(scene, marks: list[dict], now: dict, fought: dict, ask) -> str:
     """What the fight leaves behind, for everybody in it. Returns what the game master is told."""
     one, world, place, name, bout, left = scene.actor, scene.world, scene.place, scene.actor["name"], now["bout"], fought["each"]
-    began, aside, turns, things = [fighters(scene, ids) for ids in now["sides"]], fighters(scene, now.get("aside", ())), torn(scene, now), []
+    began, aside, turns, things, cored = [fighters(scene, ids) for ids in now["sides"]], fighters(scene, now.get("aside", ())), torn(scene, now), [], ""
     met = [*sum(began, []), *aside]
     sides = [[each for each in met if left[each["id"]]["on"] == number] for number in (0, 1)]  # as they stood at the end
     turned = ""
@@ -448,6 +449,9 @@ def after(scene, marks: list[dict], now: dict, fought: dict) -> str:
         for each in sorted(down, key=lambda each: each is one) if not spares else ():  # it is settled with each of them in turn, as if the turn were theirs
             scene.actor = each
             ends.append(lost(scene, marks, winner, bout))
+            if came := cores.saved(scene, marks, f"{fought['story']}\n{ends[-1]}", ask):
+                ends.append(came)
+                cored = cores.TELLS.format(name=each["name"])
             if scene.fell == "dead":
                 scene.dies(each, scene.cause)
         scene.actor, scene.fell = one, scene.fell if one in down and not spares else ""
@@ -485,7 +489,7 @@ def after(scene, marks: list[dict], now: dict, fought: dict) -> str:
     for whose, bet in now.get("bets", {}).items():
         end += bets.settle(scene.beside(int(whose)), marks, bet, sides, [[level(each) for each in side] for side in sides], won)
     in_it, many = one in everybody, len(everybody) > 2
-    scene.tells = ORDER.format(name=name, words="290 to 400" if at_war else "260 to 360" if many or beside or "hall" in now or caved or asked else "180 to 250", saw="went through it" if in_it else "saw it from where they stand", part="" if in_it else ", and takes no part in it") + MANY.format(name=name) * many + SWAYED.format(turned=turned) * bool(turned) + also
+    scene.tells = ORDER.format(name=name, words="290 to 400" if at_war else "260 to 360" if many or beside or "hall" in now or caved or asked else "180 to 250", saw="went through it" if in_it else "saw it from where they stand", part="" if in_it else ", and takes no part in it") + MANY.format(name=name) * many + SWAYED.format(turned=turned) * bool(turned) + also + cored
     return TOLD.format(ours=listed(began[0]), foes=listed(began[1]), by="" if in_it else BY.format(name=name), sprung=now.get("sprung", "") + turned, story=fought["story"], end="How it ended: " + end,
                        used=" ".join(f"{art}: {about}" for art, about in used.items() if art in fought["story"]) or "none but their hands and weapons.")
 
