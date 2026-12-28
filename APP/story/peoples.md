@@ -1,7 +1,8 @@
 Who lives in each land besides humans (peoples.py). Under a land: one people after the other, with how many in a hundred they are there, the
 name the Handbook has for them, and how somebody of them is called; {who} is a woman or a man. Then what one sees of one of them, or knows
 after a day. One of these goes to each newcomer. A hero of that people has one of them up to its first comma, and the rest is their own. A people that is not under a land hardly ever comes there; a
-hero who does has what stands under Jambudvipa.
+hero who does has what stands under Jambudvipa. A town where a people of creatures/peoples.json is at home comes after its land, by its name without spaces: whoever is none of them is
+whoever else lives in that land.
 
 # jambudvipa
 
@@ -81,6 +82,54 @@ hero who does has what stands under Jambudvipa.
 - who lets a feather fall in every new room and looks where it goes
 - who calls the ground "your stone" and steps on it as one steps on a sleeping animal
 - who sleeps in a net, and pays extra for a beam to hang it from
+
+# nagapora
+
+## 62 | Naga | naga {who}
+- who came to the market as a whole serpent and is still looking for the second sleeve
+- with gills behind the ears, which clap shut when anybody nearby has eaten fried garlic
+- with twelve feet of brown coils, two of them lent to a neighbour's child as a seat
+- in a human body for the day, who keeps gathering up a tail that was left at home
+- with a cast skin over one arm, on the way to the seamstress and sore about the price
+- whose family name stands on the back of every scale, and who turns one up for clerks
+- with a warm stone in the lowest coil, which every tea house on the way has to change
+- who taps on the wood twice before stepping over anybody's tail and has waited a long time for the loop
+- who tastes the air before every answer and is seldom wrong about what was for breakfast
+
+# vanarakosha
+
+## 40 | Vanara | vanara {who}
+- who has a bowl in one hand, a spoon in the other, a rope underfoot and a tail over for the purse
+- who can tell by the rope how many have crossed since breakfast, and how many of them were carrying fruit
+- with grey hair down to the knuckles, combed for visitors
+- who always sits one branch higher than whoever owes the money
+- who smells at a fig, names the tree and asks who was told that they might pick it
+
+# whiteyakshacourt
+
+## 40 | Yaksha | yaksha {who}
+- with hair as dark as a plum skin, long enough to sleep on, and slept on
+- who dines on the steam of a dish and passes the dish itself to whoever sits nearest
+- who can say from the gate which kitchen has cut a mango
+- who pours the first cup for every guest and knows them ever after by the cup
+- with nails too long for buttons and a great many obliging friends
+
+# yakshapura
+
+## 25 | Yaksha | yaksha {who}
+- with hair as dark as a plum skin, let down the well in the evening to cool
+- who dines on the steam of a dish and is asked to pay for all of it
+- who can say from two floors up which kitchen has cut a mango
+- with a chair on the back, in case the river has to sit down
+
+# rakshasabazaar
+
+## 30 | Rakshasa | rakshasa {who}
+- with two rows of teeth and excellent table manners
+- whose smile is behind a painted mask, and is felt in the stomach like soup
+- who leaves an empty seat at every table for somebody who has been sent away from theirs
+- red to the elbows, who washes before touching anybody's child
+- who always asks after the health of whoever dinner came from
 
 # empire
 

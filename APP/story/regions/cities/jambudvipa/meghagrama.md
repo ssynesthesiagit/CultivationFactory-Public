@@ -15,6 +15,7 @@ trades: Sell a damp blanket by weight on the way up and buy it back dry by the y
 - Mullavi | The Inside Eaves | At 81 this soup spirit has a face like a wet dumpling and calls every customer back for seconds. | A guest dropped a letter into the pot and she can taste bad news. She offers dinner for help fishing out the address.
 - Kerumol | The Lost Bell | A talking ram of 32 with felt round his horns, he guides strangers uphill at a very deliberate pace. | His bell rope came back smelling of another ram. He offers a free guide down for someone to sit above the bell and describe the visitor.
 - Vairuni | The Weight of Sleep | A demon of a wealthy quarry family, she is 24 and checks the bed stones with a jeweller's glass. | She recognises a piece of her mother's tomb among the weights. She pays 6 CC for a discreet exchange with a stone of equal weight.
+- Half A Wet Sleeve | The Weight of Sleep | A monsoon spirit of 35, she measures rainfall for innkeepers. Damp climbs her sleeves as she wrings sheets. She signs fractions to the nearest quarter. | Sirumel charges a guest for every drop his bedding gains overnight. A roof leak soaked one bed. She will share the refund with anyone who holds a basin while she wrings the rain alone out of the sheet. | is monsoon_spirit
 
 # Powers
 ## The Bed Weighers

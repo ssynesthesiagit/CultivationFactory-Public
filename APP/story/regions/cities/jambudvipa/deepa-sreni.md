@@ -15,6 +15,7 @@ trades: Rent the far edge of a shop light for fine work and sell the soot to an 
 - Ennaveli | The Page Tent | A moth spirit of 19 with a wide white collar, she copies lessons and reads easily through cloth. | She found tomorrow's answers on the inside of her collar. She gives a free lesson to learn which pupil brushed against her.
 - Talumon | The Butter Stair | This smiling demon of 47 from a family of dairymen flips cakes with the flat of one horn. | His top runnel is draining sideways into a shop cellar. He offers breakfast for lifting the step while he plugs the cut.
 - Urripai | The Needle Bank | A slight boatwoman of 33 with a missing eyebrow, she holds a skiff still by breathing very slowly. | A lamp clerk wants her boat as a floating public seat. She offers half his fee for a second oar on the night trial.
+- Gold On Four Edges | The Needle Bank | A moth of 44, he lets patches of reflected light. Gold rims show on all four wings when he turns. His piping voice carries across still water. | Torulavi sold two cushions facing the same lamp because its reflection looked like a second light. He offers a week's sewing light to cover the lamp briefly and show both customers why their patches vanish together. | is moth_citizen
 
 # Powers
 ## The Water Cushions

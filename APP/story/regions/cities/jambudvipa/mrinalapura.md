@@ -15,6 +15,7 @@ trades: Sell a claim on your first army pay here and buy enough sound lotus root
 - Puvilli | The Elbow Pond | A half-spirit of 19 with transparent elbows, she tests cloth and laughs whenever a chair tips. | Her mother split the thread in the rejected rolls. She will give a sound dressing to anyone who gets a temple washer to try one.
 - Ariyettu | Six Knees Landing | A demon of good family aged 72, he lets deck space and brushes starch from his cuffs between customers. | His younger brother has booked the deck for a wedding today. He offers 4 CC to shift the sleepers without waking his mother below.
 - Venmali | The Dry Sleeve | A reed spirit of 33 with a green parting, she copies claims in a careful upright hand. | She has copied her own marriage settlement on the back of a claim due today. She offers two nights aboard for a clean exchange.
+- Stands Past Noon | The Elbow Pond | A heron of 36 with one yellow knee, she tests ponds for leaks. She stands perfectly still and spells out her findings with a reed in her bill. | Puvilli blames a torn dressing for the ripples under her chair. They start below water. The heron offers a length of sound cloth to lift the chair while she probes for a split in the pond lining. | is heron_citizen
 
 # Powers
 ## The Heron Sleeves

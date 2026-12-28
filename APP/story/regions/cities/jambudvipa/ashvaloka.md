@@ -15,6 +15,7 @@ trades: Sell a saddle by the mile or hire a mule to remember what you said when 
 - Nallurmi | The Spare Rump | At 36 this red-haired modeller kneads clay with her feet and measures horses with her arms round them. | Somebody has narrowed a royal mount overnight. She offers 6 CC for a fresh girth measurement before she fires the model.
 - Sevuttan | The Apple Roof | A cook of 64 with one pink eye, he catches the cores in a sieve above the millet. | He found a courier's seal in the sieve and offers breakfast for a week to find which roof guest lost it.
 - Vayaliru | The Hanging Mile | The 18-year-old rope tender has long plaits and a soft word for every rider who falls off. | She has learnt to imitate a particular mare's stumble. She wants a buyer for the lesson and will split the fee.
+- Grey Above Both Eyes | The Deposition Trough | A speaking mule of 47, she carries deeds over the pass. She can feel a difference of one scroll between her packs and insists on even loads. | Kottivel heard the buyer promise two copies of a saddle contract. One pannier came up light. She gives 4 CC to read the bargain back at the trough before she climbs a second time at her own expense. | is mule_citizen
 
 # Powers
 ## The Felt Seats

@@ -15,6 +15,7 @@ trades: Hire shoulders for the descent and buy a cushion cut to fit the promise 
 - Ellukki | The Rust Cloth | A red mountain hen of 25, she tends the rust cloth and pecks out the names of wrestlers she favours. | She has pecked through to a line of iron under the cloth. She offers the morning's dust to a mason who can trace it to a door.
 - Sathoru | The Storm Pantry | The pantry cook is 64 with one cauliflower ear and a perfect memory for the sound of boiling soup. | A jar has promised to bring him home. He offers a week's broth to anyone who can match the voice to a living escort.
 - Minthari | The Knee Garden | This half-spirit seamstress of 20 has steel grey fingers and takes stitches in time with the wall bell. | Her thread pulls tight whenever the bell sounds. She offers new boot linings for a length that stays slack through the next muster.
+- Padikural | The Upright Inn | A kinnara of 49, he sings the pace for basket porters. His bird feet lock round a rung while he repeats a latecomer's excuse in perfect imitation. | Poruvan works to the sound of a bell. Yesterday the singers copied it so well that half the bearers set off early. He offers a bed to walk behind the next descent striking a pan at every halt. | is kinnara
 
 # Powers
 ## The Hollow Knees

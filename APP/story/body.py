@@ -59,10 +59,32 @@ def _path(sheet: dict) -> list[str]:
     return [chosen(key) if arts.printed(chosen(key)) else key for key in path["path_feature_record_ids"]]
 
 
-def _beast(own: dict) -> dict:
-    """What a beast brings to a fight: its powers, as the game master is told of them. A bite that does nothing but hurt needs no words."""
-    says = {row["name"]: arts.short(ROLLED.sub("", row["text"]), row["name"]) for row in creatures.sheet(own["beast"])["own_abilities"].values()}
-    return {"level": own["level"], "walks": (), "arts": [], "raised": [], "learned": {}, "versions": [], "own": [{"key": name, "name": name, "aspect": None, "about": about} for name, about in says.items() if about.strip(".")]}
+@lru_cache(maxsize=None)
+def _peoples() -> dict[str, str]:
+    """The peoples with a body of their own, by what one calls them: a tank naga before a naga. A half-spirit or a yao fights as anybody does who has a sheet."""
+    names = {one["name"].lower().replace("ā", "a").replace("’", "'"): key for key, one in creatures.beast.PEOPLES.items() if one["family"] != "wayfarers"}
+    return {name: names[name] for name in sorted(names, key=len, reverse=True)}
+
+
+def frame(one: dict) -> dict | None:
+    """What makes the body of somebody who has no human one: of a beast, or of a cultivator of another people. That stands on the page of their town, or in the first words about them."""
+    own = one["data"]
+    if "beast" in own:
+        return own["beast"]
+    if not own.get("level") or one["kind"] != "person":
+        return None
+    first = re.split(r",| of | who | with ", one["about"].lower())[0]
+    kin = own.get("is") or next((key for name, key in _peoples().items() if re.search(rf"\b{name}\b", first)), "")
+    if kin not in _peoples().values():
+        return None
+    suits = [each for each in creatures.beast.choices_for(kin) if creatures.beast.METHODS[creatures.beast.DAOS[each]["method"]]["path"] == own.get("path", "").partition(" ")[0]]  # what their kin practise on this path
+    return {"animal": kin, "core": "base", "cl": own["level"], "seed": one["id"], "dao": suits[one["id"] % len(suits)] if suits else None}
+
+
+def _born(build: dict, level: int) -> dict:
+    """What such a body brings to a fight: its powers, as the game master is told of them. A bite that does nothing but hurt needs no words."""
+    says = {row["name"]: arts.short(ROLLED.sub("", row["text"]), row["name"]) for row in creatures.sheet(build)["own_abilities"].values()}
+    return {"level": level, "walks": (), "arts": [], "raised": [], "learned": {}, "versions": [], "own": [{"key": name, "name": name, "aspect": None, "about": about} for name, about in says.items() if about.strip(".")]}
 
 
 def _asks(rows: list[dict]) -> list[dict]:
@@ -100,10 +122,10 @@ class Bodies:
 
     def of(self, one: dict) -> dict:
         """What this player's character is and can do."""
-        if "beast" in one["data"]:
-            return _beast(one["data"])
-        if "project" not in one["data"]:
+        if "project" not in one["data"] and "beast" not in one["data"]:
             return mortal.body(one["data"])
+        if build := frame(one):
+            return _born(build, one["data"]["level"])
         sheet = self._sheet(one["data"]["project"])
         have, stats, held = table_advance.known(sheet), sheet["ability_scores_and_statistics"], sheet["aspects_and_talents"]
         learned = [held["background_talent_record_id"], *held["learned_talent_record_ids"]]
@@ -183,7 +205,7 @@ class Bodies:
 
     def end(self, one: dict) -> None:
         """Their character goes too: out of sight now, and for good when the game starts the next time."""
-        if (project := one["data"].get("project")) and "beast" in one["data"]:
+        if (project := one["data"].get("project")) and frame(one):
             (self.state.combat.characters_root / f"{project}.json").unlink()
         elif project:
             self.state.character_library_archives.archive(project)
@@ -355,8 +377,8 @@ class Bodies:
     def foe(self, person: dict, level: int) -> dict:
         """Somebody the player fights has a character of their own, and it grows up to the level they are to be fought at. A beast is as strong as it came."""
         own, pick = person["data"], mortal.chance.choice
-        if "beast" in own:
-            return {"project": own.get("project") or self.state.combat.add_creature(own["beast"] | {"name": person["name"]})}
+        if build := frame(person):
+            return {"project": "beast" in own and own.get("project") or self.state.combat.add_creature(build | {"name": person["name"]})}
         one = {**person, "data": {**own, "aspect": own["dao"]}} if "project" in own else self._newcomer(person, min(level, 4))
         one["body"] = self.of(one)
         if one["body"]["level"] < level:

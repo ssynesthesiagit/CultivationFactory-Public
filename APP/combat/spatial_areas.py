@@ -1,6 +1,4 @@
 """Volume membership for areas; stored cells remain compact drawing projections."""
-from collections import deque
-from functools import cache
 from itertools import product
 
 from .area_projection import cells as area_cells, geometry_key
@@ -35,8 +33,9 @@ def reaches(engine, vertex, aim, destination, area, *, everywhere=False):
     if spread is None:
         if not everywhere and _straight(engine, grid, vertex, aim, area, target):
             return True
-        spread = known[key] = _spread(engine, grid, vertex, aim, area, top)
-    return bool(spread.get((x, y), 0) >> z & 1)
+        steps = known.get(('steps', top)) or known.setdefault(('steps', top), _steps(grid, top))
+        spread = known[key] = _spread(engine, grid, steps, vertex, aim, area, top)
+    return grid.in_bounds((x, y)) and bool(spread >> _cube(grid, x, y, z) & 1)
 
 
 def _straight(engine, grid, vertex, aim, area, target):
@@ -51,48 +50,54 @@ def _straight(engine, grid, vertex, aim, area, target):
     return True
 
 
-_AROUND = tuple(product((-1, 0, 1), repeat=2))
+def _cube(grid, x, y, z=0):
+    """A cube's bit on a board: one whole number for all the cubes of the map, with an empty edge so that no step wraps around."""
+    return x + 1 + (grid.width + 2) * (y + 1 + (grid.height + 2) * z)
 
 
-def _spread(engine, grid, vertex, aim, area, top):
-    """Every cube an area walks to from its middle, step by step as in grid.volume_step_legal: square -> one bit for each height."""
-    from .typed_executor import _Cell, _in_shape
-    inside, heights, roofs = _in_shape(engine, vertex, aim, area), range(top + 1), grid.roof_geometry.by_cell
-    every = (1 << top + 1) - 1
+def _steps(grid, top):
+    """The steps the map lets every area on it walk, as in grid.volume_step_legal: how far each goes on a board, and the cubes it may leave."""
+    roofs, free, lids, steps = grid.roof_geometry.by_cell, 0, 0, []
+    for x, y, z in product(range(grid.width), range(grid.height), range(top + 1)):
+        roofed = (x, y) in roofs
+        if not roofed and (x, y) not in grid.blocked or grid.volume_legal((x, y, z)):  # nothing solid in the cube
+            free |= 1 << _cube(grid, x, y, z)
+        if roofed and grid.roof_step_blocked((x, y, z), (x, y, z + 1)):  # a roof between the cube and the one above it
+            lids |= 1 << _cube(grid, x, y, z)
+    middle = _cube(grid, 0, 0)
 
-    @cache
-    def free(cell):  # nothing solid in the cube
-        if not grid.in_bounds(cell):
-            return 0
-        if cell not in grid.blocked and cell not in roofs:
-            return every
-        return sum(1 << z for z in heights if grid.volume_legal((*cell, z)))
+    def beside(board, dx, dy, dz):  # the cubes whose neighbour that way is on the board
+        far = _cube(grid, dx, dy, dz) - middle
+        return board >> far if far >= 0 else board << -far
+    for dx, dy, dz in product((-1, 0, 1), repeat=3):
+        leave = -1
+        for cx, cy in {(0, 0), (dx, 0), (0, dy), (dx, dy)}:  # a slanting step does not squeeze past a corner
+            for cz in {0, dz}:
+                if cx or cy or cz:
+                    leave &= beside(free, cx, cy, cz)
+            if dz:
+                leave &= ~beside(lids, cx, cy, min(0, dz))
+        if dx or dy or dz:
+            steps.append((_cube(grid, dx, dy, dz) - middle, leave))
+    return steps
 
-    @cache
-    def lid(cell):  # a roof between the cube and the one above it
-        return sum(1 << z for z in heights if grid.roof_step_blocked((*cell, z), (*cell, z + 1))) if cell in roofs else 0
 
-    @cache
-    def shape(cell):
-        return sum(1 << z for z in heights if inside(_Cell(*cell, z)))
-
-    found, waiting = {(aim.x, aim.y): 1 << aim.z}, deque([(aim.x, aim.y)])
-    while waiting:
-        x, y = here = waiting.popleft()
-        for dx, dy in _AROUND:
-            to = (x + dx, y + dy)
-            crossed = {to, (x + dx, y), (x, y + dy)} if dx and dy else {to}  # a slanting step does not squeeze past a corner
-            level, shut = every, lid(here)
-            for cell in crossed:
-                level &= free(cell)
-                shut |= lid(cell)
-            side, slope = found[here], level & free(here)
-            if to != here:
-                side &= level
-            new = (side | (side & ~shut) << 1 & slope | side >> 1 & ~shut & slope) & shape(to) & ~found.get(to, 0)
-            if new:
-                found[to] = found.get(to, 0) | new
-                waiting.append(to)
+def _spread(engine, grid, steps, vertex, aim, area, top):
+    """The board of every cube an area walks to from its middle, all its edge one step at a time."""
+    from .typed_executor import _Cell, _in_shape, _squares_around
+    inside, (row, rows), shape = _in_shape(engine, vertex, aim, area), _squares_around(engine, vertex, aim, area), 0
+    for y, z in product(rows, range(top + 1)):  # no shape has a gap in it: its first and last cube settle a row
+        first = next((x for x in row if inside(_Cell(x, y, z))), None)
+        if first is not None:
+            last = next(x for x in reversed(row) if inside(_Cell(x, y, z)))
+            shape |= (2 << last - first) - 1 << _cube(grid, first, y, z)
+    found = edge = 1 << _cube(grid, *point(aim))
+    while edge:
+        reached = 0
+        for far, leave in steps:
+            reached |= (edge & leave) << far if far > 0 else (edge & leave) >> -far
+        edge = reached & shape & ~found
+        found |= edge
     return found
 
 
@@ -195,7 +200,8 @@ def positions_inside_zone(engine, positions, zone):
             columns = _zone_columns(engine, zone)
             positions = ((x, y, z) for x, y, z in positions if (x, y) in columns)
         vertex = position(spec.get('area_vertex', point(zone.center)))
-        return any(reaches(engine, vertex, zone.center, position(cell), spec, everywhere=True) for cell in positions)
+        lies = bool(zone.affected_cells)  # a trial placement (zones.prospective_zone) is not drawn: only its creatures are asked about
+        return any(reaches(engine, vertex, zone.center, position(cell), spec, everywhere=lies) for cell in positions)
     columns = _zone_columns(engine, zone)
     # Explicit footprint extrusions keep their recorded columns and base plane.
     # The exclusive top is independent of the display shape/radius. Unstamped

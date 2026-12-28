@@ -15,6 +15,7 @@ trades: Buy the last hour of a lecture from a washerwoman or sell a borrowed coa
 - Koppeli | The Ninth Pillow | At 69 this lodging keeper has eight silver earrings and turns her better ear towards the poorest speaker. | A sleeper keeps correcting the other eight in a dead master's voice. She offers the middle bed to anyone who can get his date of death.
 - Marudek | The Pen Well | A black stork of 51 with a careful gait, he fishes for pens and insists on receipts in good ink. | He has hooked a sealed ink horn. He offers half the contents to a strong hand that can pull the stopper without breaking the seal.
 - Tinnuli | The Cough Market | A half-spirit of 22 with a second mouth under her chin, she earns board by repeating difficult endings. | Her mouths disagree over the last word of a will. She offers three evenings of rehearsal for a look at the original before the heirs arrive.
+- Thoolirayan | The Pen Well | A moth yao of 18 from the Lamp-Eaters, he came to learn his letters before joining the family archives. He carefully brushes silver dust off his shoulders. | Marudek fished up his pen still wrapped in the list of pupils due a free meal. He ate one name trying to dry the paper. He will copy a letter for anyone who brings yesterday's kitchen roll. | is lamp_eater
 
 # Powers
 ## The Rice Reciters

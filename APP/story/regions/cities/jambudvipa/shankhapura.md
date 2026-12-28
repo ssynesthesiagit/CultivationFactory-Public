@@ -15,6 +15,7 @@ trades: Buy a windproof message for a fishing boat or earn a meal holding somebo
 - Nelavani | The Lip Market | At 27 this carver has a gold lower tooth and tries each rim on the inside of her wrist. | A buyer has ordered six mouths in the shape of one man's bite. She offers a fitted rim to learn his name.
 - Pakkulam | The Quiet Fry | The fish cook is a lean man of 64 with floury ears who tastes the breeze before salting a batch. | His flour has begun to call a boat inland. He offers supper for three to sift out the shell before the next gust.
 - Mullatti | The Backwash Seats | A 19-year-old cushion girl with webbed toes, she can hear a lost word through a full bench of arguing customers. | A passenger left an answer sewn into a cushion. She wants a witness when she opens it and offers half the hire.
+- Two Short Whistles | The Backwash Seats | A dolphin of 30 with a pale stripe down her beak, she pilots boats by the echoes of clicks. She answers in whistles and fin signs. | Tirukadal heard a distress call come back from an empty reef. She can hear the shape of a hull below it. She offers a silver to bring a boat and lower a line through the gap she marks. | is dolphin_citizen
 
 # Powers
 ## The Corked Cheeks

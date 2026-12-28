@@ -15,6 +15,8 @@ trades: Buy a wedding supper by the blossom and insure it against an early crop 
 - Kottaivi | The Stone Choir | A speaking flying fox of 33 with white ear tips, she sorts kernels by holding them against her cheek. | A stone has answered her knock from inside. She offers a basket's wages to fetch a witness before the oil press takes the lot.
 - Marudelu | The Sap Bath | A handsome demon of 70 from a landed family, he makes soap in a shell and apologises for the grit. | A knife has left its maker's name in the suds. He offers a cake of fine soap for news of the customer who washed it.
 - Ilampirai | The Bride Branch | A half-spirit of 19 with a long green plait, she paints wedding platforms and talks through a mouthful of pins. | She used a bride's good thread to mark a straight edge. She offers 3 CC to match the colour before the couple return.
+- Kilaithiru | The Bride Branch | A pear yao of 57 from the Hundred Grafts, he came to arrange orchard marriages. Buds on his temples turn sunwards during his long deliberations. | Mugilamma counted twelve wedding suppers because twelve orchards sent the same invitation in the same hand. He needs somebody to read the replies aloud while he sorts the stems by taste. There is a wedding seat going spare. | is hundred_grafts
+- Sempazhani | The Stone Choir | A flying fox of 28, she carries saplings in one foot. She has a russet collar and signs with her wing tips while sniffing the grafts. | Smoke from the pickle fires has blackened every label. She can still smell which shoots belong to Kottaivi's best mango. A basket of fruit goes to whoever ties fresh labels while she holds each shoot apart. | is flying_fox_citizen
 
 # Powers
 ## The Blossom Knots

@@ -15,6 +15,8 @@ trades: Buy a crust to fit a medicine jar or a witness to the hour you went to b
 - Murukki | The Flour Dial | A flour moth of 18 with a carrying voice, she tends the plates and takes her wages in the last hour. | Her plate has filled with chalk. She offers the best hour of the night to whoever catches the hand that dusts it there.
 - Tavurel | The Dawn Supper | At 58 the carters' cook has thick wrists and a habit of sniffing a visitor's sleeves before serving. | His shutter fell on a bowl of cold water. He offers six suppers to a nose that can find the feast in his kitchen.
 - Pellavan | The Crust Wardrobe | This lamp trimmer of 29 has a split thumbnail and sings softly to the sleepers while he cuts the wicks. | He found a prisoner's shoulder mark on a lamp. He offers 3 CC for a clean brush before the watch comes to count the beds.
+- Maavizhi | The Crust Wardrobe | A baker of the Unrisen Loaves who died at 26, she bakes jar covers. She tries to mist the glass out of habit and laughs when it stays clear. | Pulimel lent her six medicine jars to bake round. The last crust has set hard across the stopper. She offers the other five loaves to hold a damp cloth over the neck while she works the jar free. | is unrisen
+- Ponguruttu | The Backlit Beds | A baker of the Unrisen Loaves who died at 78, he keeps the night watch. His floury hands hold dough near sleepers' mouths to check for breath. | Oruvanil drew a dying man asleep. His family say the drawing shows a corpse and refuse to pay for the bed. The baker offers breakfast to watch dough stir at the sleeper’s lips before they take him away. | is unrisen
 
 # Powers
 ## The Hollow Heels

@@ -15,6 +15,7 @@ trades: Sell a clear singing voice by the hour and buy a chimney cap that keeps 
 - Kanimoli | The Throat Orchard | This sap keeper of 68 has a pointed chin and always waits for a nod before moving the ladder. | A buyer has hired every tree for a private recital. She will pay 4 CC to help sling cups under the cuts for the regulars.
 - Vettulan | The Last Syllable | At 31 the scarred cook reads lips across the steam and salts the lentils with a remarkably light hand. | Somebody has been ordering dinner through a speaking hole. He offers two meals to find the chimney and collect for yesterday's six bowls.
 - Amudiri | The Crosswind Bridge | A canal spirit of 22 with blue fingernails, she dyes the silk strips and laughs when they tickle her face. | Her best red silk came back smelling of funeral sticks. She offers a bolt of yellow for help tracing the smoke before the wedding guides complain.
+- Soot In The Fold | The Hat Roof | A roof spirit of 63, he cleans flues. He folds his black tiles close to fit the narrow ones and draws answers in soot with great care. | Marupani fitted two caps yesterday and now the widows next door smell one another's incense. He offers a cleaning to light one stick at a time below so he can follow each scent before the wind gets up. | is roof_spirit
 
 # Powers
 ## The Earthen Hats

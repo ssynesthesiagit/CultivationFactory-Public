@@ -15,6 +15,7 @@ trades: Hire seven changes of dry clothes or sell the hour between two baths to 
 - Chuvadilan | The Shrinking Walk | This lean cobbler of 28 has webbed toes and always walks a few steps in a customer's shoes. | A pair he fitted after seven baths is growing again. He offers 4 CC to follow its prints back to the bench and count the stops.
 - Aadaimel | The Empty Robe | A curtain spirit of 79 with a hem of grey hair, she calls the hooks by their former owners' names. | A robe has asked for its own turn in the water. She offers a silk sash for help carrying it round without mixing it with the numbered washing.
 - Kulampuli | The Waiting Pulse | A spotted fishing cat of 31, she makes rice balls with one paw and keeps time with the other. | Her customers chew in time with the drum and finish too quickly. She pays 3 CC to teach the drummer a slow tune before the supper rush.
+- Ootrani | The Empty Robe | A well naga of 19 with transparent eyelids, she retrieves lost buckets and follows the tug of a rope through water. She seldom comes up to argue. | Aadaimel has promised a bather her bucket back before she dresses. Three ropes pull at once below the curtain. For a free bath give each a different number of tugs so the diver can follow the right one. | is well_naga
 
 # Powers
 ## The Wrist Players

@@ -15,6 +15,7 @@ trades: Hire a handsome apology here and have it delivered in clothes exactly on
 - Kanimel | The Peach Stone | A garden spirit of 88 with a downy chin, he adjusts each chair to suit the dignity of its occupant. | He has seated two feuding guests on the same cushion. He offers 4 CC for an identical one before either rises from luncheon.
 - Selvuni | The Cold Course | A cook of 36 with elegant wrists, she can lift a cover without letting the sauce see daylight. | A guest has declined the same fish at three houses. She offers supper to anyone who brings her the first kitchen's account of its journey.
 - Pidaru | The Plain Chest | A speaking peacock of 28, he grades plain cloth with his tail firmly tied in a linen bag. | He shed a feather inside a penitent's collar. He offers a month's loose feathers to retrieve it before the man makes his bow.
+- Manappuli | The Cold Course | A yaksha of 32, he judges fruit for the kitchens. He winds his plum coloured hair round a stool and takes his dinner in deep sniffs. | Selvuni wants to charge him for six peaches because he took their scent while they cooled. He offers half the fruit to anyone who will eat one in front of her and say how much flavour remains. | is yaksha
 
 # Powers
 ## The Lower Eyes

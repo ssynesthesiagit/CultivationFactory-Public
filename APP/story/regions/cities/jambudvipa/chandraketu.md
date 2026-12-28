@@ -15,6 +15,7 @@ trades: Hire a dry pair of shoes at sunset and sell the prints they leave to a m
 - Polaveli | The Late Breakfast | A demon cook of 72 from a fine house of astronomers, she wears a pearl over each eyelid. | Her sunrise has been painted over a real window. She gives breakfast for help getting a little daylight in without spoiling the clouds.
 - Kadalurmi | The Oyster Stair | A stair spirit of 88 with a rough grey face, he reads the outside of a letter by touch. | A shell has shut on his thumb and he cannot reach the next step. He offers a tide of free messages for a little vinegar.
 - Nettali | The Sole Library | At 21 this half-spirit tile washer has feet of two colours and a most apologetic bow. | He washed away the only track of a lost witness. He gives his day's pay to anyone who can get the same shoes wet again.
+- Neerayan | The Other Bank | A judge who drowned at 60, he still hears night cases. Water runs from his cuffs as he reads reversed petitions aloud in a perfectly level voice. | Muttiran wants payment for shoeing six reflections. One belonged to a painted customer. He can tell which if the water lies still and pays 3 CC to keep the ducks on the stair with crumbs until judgement. | is drowned_judge
 
 # Powers
 ## The Heel Readers
@@ -60,3 +61,7 @@ Since: The Sole Library fits all shoes for crossing under court doors.
 ## A woman paid for the last six callers at her door and got six sets of her own footprints going out. She has been sitting in the breakfast room since sunset with both shoes in her lap. At the library {who} asks {name} to borrow the tiles and lay them beside the pool before it turns. They offer a silver tael or the woman must answer for six visits to a locked pearl chest.
 - A washer copied the same tile six times to cover a shelf he dropped and the original prints are in the drain.
 - The woman's hired reflection has been taking paying customers through the chest room one at a time in her shoes.
+
+## Judge Neerayan has called the floodgate keeper to give evidence against the Heel Readers. The keeper lives beyond a reflected door in the pool at the Other Bank. Each time the clerk rocks the platform the door breaks into ripples. {who} asks {name} to brace the boards with a pole while the keeper crosses and again to let her home. They offer a silver and a dry bed. If she misses the return tide she will spend a day here while the rising water runs through her open gate.
+- The clerk rocks the boards deliberately because the Heel Readers paid him to keep the gate keeper away. He will kick the pole loose.
+- The clerk has a shaking leg and has asked twice for a seat. He will hold the pole himself if somebody brings a stool.

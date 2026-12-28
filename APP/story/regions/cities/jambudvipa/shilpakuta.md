@@ -15,6 +15,7 @@ trades: Bring a cracked bronze god uphill for a new back and take home a clay co
 - Mukkilavi | The Shoulder Shelf | A small speaking she-bear of 26 takes bronze loads on her back and insists on exact change. | She paid for four bricks and got two hollow ones. She offers a ride uphill to whoever finds the potter's stamp inside.
 - Vannettu | The Soot Bath | A lanky demon of 32 from a family of judges, he paints faces and never lets a sitter wash twice. | He sold a sweeper's portrait to nine different buyers. He offers 8 CC to bring the rags back before the buyers meet at supper.
 - Illuvi | Nine Mouths | At 17 this half-spirit pipe mender has one clay ear and answers a question a little late. | She has dropped her ear into the toy pipe again. She will teach a caller's signal to anyone who fishes it out before firing.
+- Red Along The Jaw | Nine Mouths | A kiln spirit of 41, she traces heat along clay pipes. Red cracks run up her chin. She taps brisk replies against the warmest rim. | Ovvani has burnt a thumb taking calls from the hearth lanes. The spirit feels heat coming round a bend from a kiln. She offers 4 CC to carry a warning down the lane while she covers the offending mouth. | is kiln_spirit
 
 # Powers
 ## The Rim Listeners

@@ -15,6 +15,7 @@ trades: Bring a cracked bell for a bronze patch and buy its old voice back by th
 - Tanniravi | The Tongue Garden | A speaking fruit bat of 26, she tends the gourds and points out ripe ones with a folded wing. | She has sold a clapper still enclosed in a growing gourd. She offers half the price for help cutting it free without scratching the bronze.
 - Veluttu | The Lentil Curtain | This cook of 37 has a flat nose and holds the curtain open for customers carrying their own bowls. | He has promised silence for a funeral meal. He offers supper and 3 CC to grease every stool foot and sit on each in turn.
 - Isaimukhi | The Mute Well | A well spirit of 85 with a green fringe, she counts the bubbles aloud after each bell comes up. | A patch has trapped her best earring inside a bell. She will show a diver where the repairers drop their change for getting it back.
+- Counts In Clicks | The Mute Well | A bat of 33 with long folded ears, she counts hollow bells by their echoes. She signs with her feet and insists on a minute of quiet. | Madukel has charged for mending seven bells. She counts eight in his loft. She offers 3 CC to stuff the mouths with rags one at a time until she finds which bell has a smaller one inside. | is bat_citizen
 
 # Powers
 ## The Wax Thimbles

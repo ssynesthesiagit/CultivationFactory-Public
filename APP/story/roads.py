@@ -117,13 +117,13 @@ def _settle(world, region: str, rows: list, own: dict) -> None:
     with world.saving():
         for kind, row, where in rows:
             if not (found := _same(world, kind, region, row["name"])):
-                data = {key: row[key] for key in ("wares", "grade", "level", "wants") if key in row} | own.get(row["name"], {})
+                data = {key: row[key] for key in ("wares", "grade", "level", "wants", "is") if key in row} | own.get(row["name"], {})
                 made = world.add(kind, row["name"], row["about"], hidden=row.get("hidden", ""), place=where and _same(world, "place", region, where)["id"], region=region, data=data)
                 if "grade" in data:
                     days.stock(world, world.thing(made))
                 continue
             data, mine = found["data"], own.get(row["name"], {})
-            now = data | ({"wants": row["wants"]} if "wants" in row and "wants" not in data else {}) | (mine if mine.get("dao") != data.get("dao") else {})  # who teaches a Way walks it
+            now = data | {key: row[key] for key in ("wants", "is") if key in row and key not in data} | (mine if mine.get("dao") != data.get("dao") else {})  # who teaches a Way walks it
             if now != data or own and found["about"] != row["about"]:
                 world.change(found["id"], about=row["about"] if own else found["about"], hidden=found["hidden"].replace(row.get("wants", ""), "").strip(), data=now)
 

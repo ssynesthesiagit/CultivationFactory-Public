@@ -15,6 +15,8 @@ trades: Hire a diver to fetch your grandmother's washing from a street where the
 - Yalperi | The Sideways Inn | A ferry spirit of 79 with a deep list to port, she lets mats and never stands still. | She let six beds to an invisible crew. She offers the seventh to anyone who can get a name from them at breakfast.
 - Puvakan | The Silver Eaves | A young demon of 23 from a house of admirals, he sells fish and salutes each empty basket. | A polished buckle dropped out of a scale into his catch. He gives a day's fish for the name of its regiment.
 - Muttilai | The Toe Loft | A keen girl of 16 with ink on her chin, she copies toe marks on thin sailcloth. | She has drawn sixty identical heels and fears losing her place for idleness. She offers 3 CC to count them independently.
+- Meenkovan | The Shirt Buoy | A carp yao of 39, he came ahead of the Court of Red Gills to hire flooded lodgings. His whiskers whiten in cold water. He speaks formally. | Kelumari marks each working diver with an inflated shirt. His visitors mistake the shirts for vacant rooms. He pays 3 CC to sew a collar of reeds on the one marking the court's lodging before the procession arrives. | is red_gills
+- Heel Full Of Rain | The Toe Loft | A ferry spirit of 59, she settles fare disputes. She signs with wet fingers and keeps clay prints of regular passengers in a net round her waist. | Tannuvan has traced her mother's toes on a plank due to be burnt for pitch tonight. She offers five free crossings for help turning it over so she can match the heel against her last keepsake. | is ferry_spirit
 
 # Powers
 ## The Button Divers
@@ -60,3 +62,7 @@ Since: A recovered garment incurs a fare only when somebody boards the ferry wea
 ## At breakfast a lodger opened his fist and found a dry pinch of sand with a palace coin in it. His bed crossed the lock alone in the night and came back with two wet hollows. At the inn {who} offers {name} a silver tael to ride the empty mat tonight and learn where it stops. They need the answer before the admiral's purser takes the ropes for ferry service tomorrow.
 - A visiting guard from the drowned court has been using the spare half of the bed and left the proper fare for his host.
 - The innkeeper tried a new route to a concealed dry room and put the coin in the sleeper's hand to buy his silence.
+
+## The Charcoal Soles want to charge for every shirt the divers bring through the lock. A delegate made of mist wears four pilots' hats but Heel Full Of Rain has counted only three votes for the charge. The fourth pilot is deaf and sits across the canal. {who} offers {name} a week's crossings to take the question over in writing. If the wind scatters the delegate the charge goes through unopposed. Hold a cold bowl above the canal to gather mist to keep the delegate alive.
+- The fourth pilot opposes the charge. She lent her hat against the sun and will demand it back as soon as she reads the question.
+- The fourth pilot wants the charge doubled to pay for a new lock. She sent her hat to reserve her speaking turn and will send back figures.

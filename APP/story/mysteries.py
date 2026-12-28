@@ -64,7 +64,7 @@ def goes_on(world, land: dict, at: int) -> None:
 def begins(world, land: dict, place: int, at: int) -> int:
     one, taken, who = world.fresh.take(land["key"], "mystery"), [row["name"] for row in world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")], {}
     for key, (does, *known, why) in one["who"].items():
-        name, words = mortal.stranger(mortal.chance, land, taken, mortal.chance.choice((34, 39, 46, 54, 61)))
+        name, words = mortal.stranger(mortal.chance, land, taken, mortal.chance.choice((34, 39, 46, 54, 61)), world.thing(world.town(place))["name"])
         taken.append(name)
         who[key] = {"name": name, "about": f"{does[0].upper()}{does[1:]}, a {' '.join(words.split(', ')[:2])}. {name} {' and '.join(known)}. {why}"}  # nothing more, or it would look like a trace
     said = lambda text: text.format(**{key: each["name"] for key, each in who.items()})

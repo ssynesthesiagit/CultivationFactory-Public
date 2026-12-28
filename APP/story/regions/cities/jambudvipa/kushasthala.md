@@ -38,6 +38,7 @@ trades: Bid on a strip of standing razor grass, have it woven into a seat that c
 - Koman Vek | The Unsat Room | A priest of eighty-eight with a white film over his eyes, he feels the warmth of a stool with the backs of his calves. | Giradu pays him to keep the seat free for his father's last cast skin. Koman needs a witness to feel it before sunrise. He offers the place beside him when the son asks his father to step down.
 - Turns With Smoke | Whistle Bend | A walking spirit in the shape of a woman of forty, she carries warnings from the hollow ring with both cheeks puffed out. | She was the whistle that used to turn horses aside. A new ring has caught the wind she needs to speak. She offers a safe walk through flying ash to anyone who can set the old one back beside it.
 - Pavvi Rann | The Bread Rail | A former goldsmith of fifty-one with shaking hands, she has two heavy copper bracelets on each wrist and asks to be fed standing up. | She can hold her hands still under water. She offers to mend every broken bracelet on the rail if the porters will bring her a trough and a loaf that holds together wet.
+- Runs Through Blades | Single File | A grass naga of 23, he cuts seats for porters. He goes straight through the razor grass, calling out whenever his green back disappears. | Velan Rutti wants him to pay for six seats spoilt by restless porters. The cuts show where each man shifted. He offers breakfast to sit on a fresh seat while a loaded cart shakes the path. | is grass_naga
 
 # Powers
 ## Knee Orchard

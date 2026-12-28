@@ -715,8 +715,9 @@ class Scene:
     def strangers(self) -> list[str]:
         taken = [row["name"] for row in self.world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")]
         out, draw = [], random.Random(self.lines[-1]["id"] if self.lines else self.party["id"])  # the same three until something is said
+        town = self.world.thing(self.world.town(self.place["id"]))["name"]
         for _ in range(3):
-            name, words = mortal.stranger(draw, self.land, taken, draw.choice((17, 19, 24, 31, 38, 46, 55, 63, 74)))
+            name, words = mortal.stranger(draw, self.land, taken, draw.choice((17, 19, 24, 31, 38, 46, 55, 63, 74)), town)
             taken.append(name)
             out.append(f"{name}, {words}")
         return out

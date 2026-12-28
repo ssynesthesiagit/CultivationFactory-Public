@@ -15,6 +15,7 @@ trades: Buy a flower from the day your mother arrived or a waterproof envelope f
 - Soruvai | The Second Lunch | This talking spoonbill of 38 has a blue patch on her throat and serves rice with a very level bill. | A returning patient wants the other half of a meal ordered in his youth. She gives lunch for help sorting the dishes by the old family signs.
 - Azhuntan | The Reading Pole | A half-spirit reader of 22 with reversed eyebrows, he reads backwards more fluently than he speaks. | He has read his own dismissal in the mud and wants to see the date. He offers a free reading to a swimmer who can turn the mirror.
 - Malaruni | The Date Garden | A demon of 81 from a distinguished house of perfumers, she dives for flowers and sneezes very politely. | She has smelt a lost family scent in a deep pen. She offers a vial to anyone who can hold the pens apart while she goes down.
+- Broad As A Desk | The Dry Sentence | A river turtle of 81, he carries letter writers between landings. He taps answers on his flat shell and knows every stair by the wear underneath. | Ezhumol sealed a letter addressed to a landing pulled down last year. He can find the steps among the reused stones. He offers three rides to read the new household names while he swims beneath them. | is turtle_citizen
 
 # Powers
 ## The Dated Blooms

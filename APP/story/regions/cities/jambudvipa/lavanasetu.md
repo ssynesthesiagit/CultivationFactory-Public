@@ -15,6 +15,7 @@ trades: Buy a dry chair for a salted relation and sell a tide of wakefulness to 
 - Neyyali | The Pickle Stair | A white gull of 22 with a very pink tongue, she tends the fish and recommends the lower steps. | Her best crock tastes of wine. She offers supper for four to whoever finds the cart that left it before the ban.
 - Puvarek | The White Sleeve | At 36 the laundry boy wears a coat with one sleeve and a watchful look whenever the tide turns. | He has wrung a tiny deed out of a cuff. He offers 4 CC for a reader who can make out the writing before the salt dries.
 - Tannuki | The Grandfathers' Veranda | A salted aunt of 86 with a stiff neck, she values houses by the number of knocks they once answered. | Her nephews want her to sell a house she can still hear. She offers a silver to bring its door up to the veranda for questioning.
+- Uvarmelli | The Knocking Lane | One of the salted dead, she died at 54 and still tends brine pans. Salt flowers along her scarred cheek. She calls the turn of fresh water early. | Kadalon knocks at the turn of the tide. Tonight she tastes fresh water already and her sister's pan stands open. She offers a crock of fish to run ahead of the caller and help drag the cover across. | is salted_dead
 
 # Powers
 ## The Jar Seats

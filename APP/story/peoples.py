@@ -36,12 +36,13 @@ def _written() -> dict[str, dict[str, tuple[float, str, list[str]]]]:
             for land, part in re.findall(r"^# (\w+)\n(.+?)(?=^# |\Z)", text, re.M | re.S)}
 
 
-def drawn(dice, land: str, who: str) -> tuple[str, str]:
-    """What somebody in this land is called whom nobody has met, and what one sees of it: most are human."""
-    fell = dice.random() * 100
-    for share, called, signs in _written()[land].values():
-        if (fell := fell - share) < 0:
-            return called.format(who=who), dice.choice(signs) + ", "
+def drawn(dice, land: str, town: str, who: str) -> tuple[str, str]:
+    """What somebody in this land is called whom nobody has met, and what one sees of it: most are human. In a town that belongs to a people, it is asked first who is one of them."""
+    for rows in filter(None, (_written().get(re.sub(r"\W", "", town.lower())), _written()[land])):
+        fell = dice.random() * 100
+        for share, called, signs in rows.values():
+            if (fell := fell - share) < 0:
+                return called.format(who=who), dice.choice(signs) + ", "
     return who, ""
 
 

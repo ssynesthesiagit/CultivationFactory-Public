@@ -15,6 +15,7 @@ trades: Buy a little daylight by the spoonful or hire a discreet throat to cough
 - Chellavi | The Hollow Landing | A solid woman of 30 with striped ankles, she tests cane floors and walks lightly even on stone. | A sandbag went down two storeys and landed on a roof one storey up. She pays 6 CC to mark its path with flour.
 - Manuruk | The Upward Kitchen | A steam spirit aged 58 with a wet moustache, he sends broth uphill and reads complaints in the grease. | Twelve full cups have come down from a bricked landing. He offers hot meals for help getting a nurse through the wall.
 - Piyaveli | The Cough Gallery | A demon of 23 from a family of physicians, she tends sleepers and counts breaths on her claws. | Her patient keeps spelling a vault word with his fingers. She offers a silver tael for soft gloves before his visiting cousins arrive.
+- Komburayan | The Hollow Landing | A vault naga of 38, he bores footholds with his blunt nose horn and stretches across shafts for a living. He insists on bare feet. | Chellavi has found a split in the cane floor. While he carries the bankers across on his back he wants somebody at the head of the queue counting to four. A fifth passenger would pull him loose. Pay is 4 CC. | is vault_naga
 
 # Powers
 ## The Bent Suns

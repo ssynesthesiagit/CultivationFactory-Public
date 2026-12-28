@@ -15,6 +15,7 @@ trades: Buy a pair of knees for the stairs in the form of two stout women and a 
 - Nellichi | The Limp Arcade | At 22 this half-serpent clay raker wears a belled tail and makes a point of arriving audibly. | Somebody keeps smoothing a single left print in each track. She will share her tips with a watcher above the rails.
 - Kannaneri | The South Supper | The cook is a bald man of 57 who can carry a full pan through a turning doorway sideways. | His oil supplier has billed all four hatches separately. He offers a week's lentils for the delivery boy's route through the building.
 - Tiruvai | The Heel Library | A messenger of 17 with a split chin, she carries the clay soles in pairs against her ribs. | She dropped a village elder's right foot. She offers her good sandals for help fitting the pieces before his sons arrive.
+- Vellurukkam | The Sling Garden | A copper and white Ananta naga of 62, he tends the breathless. With permission he rests his chin against a patient's ribs and counts aloud. | He took a bearer's broken rib into his own side yesterday. Muttovel has six patients to get upstairs before supper. He will give his whole day's fee of 6 CC to anyone who takes his end of the sling. | is ananta_naga
 
 # Powers
 ## The Fired Soles

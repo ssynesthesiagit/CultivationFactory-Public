@@ -15,6 +15,7 @@ trades: Come for a ladle cut to your household measure and stay to sell the star
 - Kemmoli | The Empty Wedding | A talking mynah of 18 with white wing tips, she plays the difficult aunt with a great deal of feeling. | She has heard an actual aunt using her best lines. She pays 3 CC for a seat at the wedding to collect some new ones.
 - Vorukan | The Mouse Balcony | A demon of 69 from a good family of musicians, he inspects bowls and detests a flat note. | One bowl sounds full of rice under a bare foot. He gives supper to anyone who can prise it up without waking the day sleepers.
 - Nelumi | The White Canal | A starch spirit of 33 with a shiny forehead, she skims the gutter and never bends at the waist. | She has caught a wedding sash with a weight sewn inside. She offers a stiff collar for the name of the groom who wore it.
+- Alavunelli | The Mouth Tree | A granary naga of 55 with two broad yellow coils, she weighs rice between them and gives the difference in mouthfuls, very slowly. | Arulpan cut her family a ladle before her father lost his teeth. His share now goes into thin gruel. She gives a sack of bran for help weighing out a week of smaller portions before she orders another. | is granary_naga
 
 # Powers
 ## The Stiff Coats

@@ -15,6 +15,7 @@ trades: Hire a quiet room by the river to settle what you meant before you pay t
 - Ponneliri | Eggshell Quay | A river spirit of 68 with a forked tongue, she prices eggs and speaks very slowly for land customers. | Her gutter ends inside a debtor's boat this morning. She pays 4 CC for a second pair of hands to turn the spout.
 - Kiruvan | The Backwards Oven | At 22 this half-spirit baker has floury lashes and can repeat a long speech in a single breath. | He heard a man rehearse a claim on his oven. He offers hot bread for a copy of the claim before the sitting opens.
 - Temmuri | The Two Cup Rooms | A demon of 77 from a respected house, she darns wool screens and peers over a pair of green lenses. | Her sister vanished through a screen during a dispute about kinship. She lends the lenses to anyone willing to count the shadows inside.
+- Punalpari | Eggshell Quay | An otter of 42, she keeps the shallows clear for hearings. She gives evidence in river speech and checks each familiar stone with both forepaws. | Ponneliri lost a whole morning's prices down the gutter when a stone moved. She offers a dozen eggs for help damming the mouth with a coat while she puts the stone back in its bed. | is otter_citizen
 
 # Powers
 ## The Paired Stools

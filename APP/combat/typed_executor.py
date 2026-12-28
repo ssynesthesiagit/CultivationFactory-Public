@@ -8106,14 +8106,11 @@ def _square(x: int, y: int, z: int) -> Position:
     return Position(x=x, y=y, z=z)
 
 
-def area_cells(engine: Any, vertex, aim, area: dict[str, Any], *, include_altitude: bool = False) -> tuple[Position, ...]:
-    """Cells in the area; opt into altitude layers for three-dimensional placement.
-
-    The default retains the sealed aim-plane projection used by existing zones.
-    """
+def _squares_around(engine: Any, vertex, aim, area: dict[str, Any]) -> tuple[range, range]:
+    """The columns and rows of the map a shape can touch."""
     size = int(area.get("size_ft") or 0)
     reach = size // engine.grid.square_size_ft + 1
-    origin, in_shape = _shape_origin(vertex, aim, area), _in_shape(engine, vertex, aim, area)
+    origin = _shape_origin(vertex, aim, area)
     west = east = origin.x
     north = south = origin.y
     ray = _line_ray(engine, vertex, aim, area) if area.get("shape") in ("line", "cone") else None
@@ -8124,8 +8121,17 @@ def area_cells(engine: Any, vertex, aim, area: dict[str, Any], *, include_altitu
         far = reach / max(abs(dx), abs(dy), abs(dz))
         west, east = (math.floor(min(0, dx * far) - beside) + west, math.ceil(max(0, dx * far) + beside) + east)
         north, south = (math.floor(min(0, dy * far) - beside) + north, math.ceil(max(0, dy * far) + beside) + south)
-    xs = range(max(0, west), min(engine.grid.width, east + 1))
-    ys = range(max(0, north), min(engine.grid.height, south + 1))
+    return range(max(0, west), min(engine.grid.width, east + 1)), range(max(0, north), min(engine.grid.height, south + 1))
+
+
+def area_cells(engine: Any, vertex, aim, area: dict[str, Any], *, include_altitude: bool = False) -> tuple[Position, ...]:
+    """Cells in the area; opt into altitude layers for three-dimensional placement.
+
+    The default retains the sealed aim-plane projection used by existing zones.
+    """
+    reach = int(area.get("size_ft") or 0) // engine.grid.square_size_ft + 1
+    origin, in_shape = _shape_origin(vertex, aim, area), _in_shape(engine, vertex, aim, area)
+    xs, ys = _squares_around(engine, vertex, aim, area)
     zs = range(max(0, origin.z - reach), origin.z + reach + 1) if include_altitude else (aim.z,)
     inside = (cell for z in zs for y in ys for x in xs if in_shape(cell := _Cell(x, y, z)))
     if not area.get("spreads") and not area.get("levels"):

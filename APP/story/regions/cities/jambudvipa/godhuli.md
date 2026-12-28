@@ -15,6 +15,7 @@ trades: Buy a cow her favourite tune and sell the warmth of her stall to a winte
 - Sedumari | The Warm Partition | At 49 this landlady has a salt white plait and always offers guests the use of her comb. | A lodger has cut a window in his plank to talk to the cow. She pays 4 CC for a shutter both parties can open.
 - Kottumel | The Cake Wall | A wiry fuel dealer of 26 with beautifully clean cuffs, he tests each cake with a long brass pin. | Someone has copied his aunt's pattern in plain mud. He offers two sacks of fuel to find the mould while the impressions are wet.
 - Aviruthi | The Chewing School | A reed spirit of 18 with striped legs, she cuts flutes to length and takes requests very seriously. | The bean growers want their scare tune back before the parrots descend. She offers a new pipe to anyone who can whistle the last four notes.
+- Pulls With Rain | The Warm Partition | A speaking ox of 35 with a broad white neck, he hauls timber in partnership with his brother. He chews thoughtfully between the two halves of a price. | Sedumari hired the brothers to bring up a new partition. One is lame and the other cannot move it alone. He offers the warm side of the old partition tonight to anyone who will help saw the load in two. | is ox_citizen
 
 # Powers
 ## The Jaw Players

@@ -15,6 +15,7 @@ trades: Buy buds by the mile and a pair of sandals broken in by the fastest feet
 - Nanimuttu | The Red Cheeks | At 67 this dainty cook has crimson ears and a firm objection to anyone asking what goes into the filling. | A caller has ordered white dumplings for a feast of solemn witnesses. She offers 5 CC to try three batches and report the colour of each blush.
 - Sirutheni | The Bee Crossing | A speaking bee of 18 with one silver wing, she calls the passing families by name from a thimble on the post. | Her aunt went through twice with the same load. She offers a jar of comb for help spotting where the old lady turns back.
 - Kaalviran | The Practice Mile | A long legged half-spirit of 22, he marks the laps in dust and runs beside anyone who looks lonely. | His footprints have begun to overtake him. He offers the use of his racing belt to anyone who can catch them at the far bend.
+- Turns At Clover | The Bee Crossing | A bee of 22 with a white speck between her wings, she surveys flower beds. She dances out distances on a wet spoon and signs questions with her feet. | Sirutheni lowers the cord for every late scout. A new hedge has added half a mile to the last flight. She offers a jar of honey to walk the hedge with a measuring rope before the growers dock her pay. | is bee_citizen
 
 # Powers
 ## The Opening Lap
@@ -60,3 +61,7 @@ Since: A strip of worn bark goes out with each tested bundle as proof of distanc
 ## A runner took off his sandals behind the screens and found a love letter written across the two soles. He can read the first half by holding up his left foot. The second half has worn away on the track. At the orchard {who} asks {name} to find the impression in the dust before the evening trials. They offer a pair of broken shoes and 4 CC to learn where the meeting was arranged.
 - The cobbler wrote the message backwards for a lap marker who was meant to read it in the first two prints.
 - The runner stepped on a discarded wet letter at supper and the missing half is still stuck to the bottom of the screen.
+
+## The last open flower on the Practice Mile marks the turn for tomorrow's race. A sick runner has to hold it until it closes to bring down her fever. Once it shuts the surveyors will lose the spot among a thousand identical buds. Turns At Clover can dance the route in a minute. {who} asks {name} to follow the bee, tie a bright ribbon at the turn and witness the distance for the Opening Lap. They offer a pair of racing sandals. Without a witness the guild cancels tomorrow's race.
+- The runner fell ill on the true course. Her rival has moved the measuring rope and will challenge the ribbon to save her shorter time.
+- The runner carried the flower six yards in its pot to shorten the course before falling ill. The gardener will show the hole it left.

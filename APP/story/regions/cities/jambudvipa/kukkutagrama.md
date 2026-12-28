@@ -15,6 +15,7 @@ trades: Buy a quilt that passes for family at fifty paces and hire a bird to try
 - Veyyuni | The Kin Table | At 24 the rice cook has a round face and knows every visiting aunt by the pattern of her stitching. | She has fed nine men on the strength of one quilt. She offers supper to whoever can bring its owner to the table.
 - Pakkoru | The Latch Kiln | A thin smith of 47 with red palms, he listens to a latch before putting it in the coals. | He has two copies of a latch the farmer swears was unique. He offers a new door hook for a look at the second farm.
 - Niruppel | The Rag Fold | A wool spirit of 82 with little black horns, she mends the practice flock and sneezes at fresh straw. | She has found a live fleece growing on a stuffed ewe. She offers a winter quilt to a shearer who will keep quiet until judging.
+- Fourth Call Clear | The Rag Fold | A rooster of 28 with a split comb, he tests watch flocks. He speaks in short crows and beats out the four alarm calls with his spur. | Ollamma's newest quilt passed for a visiting aunt at fifty paces. At ten it drew the fire alarm. He offers a quilt lining to carry it towards the wall one pace at a time and find which patch turns red. | is rooster_citizen
 
 # Powers
 ## The Rag Shepherds

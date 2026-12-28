@@ -15,6 +15,7 @@ trades: Hire a dry corner for a sliding house and buy back a sandal the mud kept
 - Selvuki | The Going Oven | At 63 this baker has a crooked back and tests the ground with her peel between every two steps. | Her oven has crossed a rent line twice today. She offers hot bread all week for a witness who can say which way it went first.
 - Appuvan | The Stick Steps | A ferryman of 22 with mud to his belt, he counts the steps backwards even on the way up. | He found a surveyor's stick among the steps. He offers half the reward to a reader who can tell him whose land it measures.
 - Mannodi | The Corner Pens | This bank spirit of 77 has little bricks for teeth and enjoys giving exact estimates of the weight of houses. | She feels something digging under the pens. She offers a patch of firm ground for a night to whoever can name the digger.
+- Left Claw Full | The Corner Pens | A crab of 53, he keeps the brick tally for the ford. He holds a sample in each red claw and signs quantities with his walking legs. | Perunthi paid for two corners on this bank. He saw one unloaded opposite before the kitchen slid across. He offers 4 CC to take a sample over and compare the bricks before she buys another corner. | is crab_citizen
 
 # Powers
 ## The Spare Corners

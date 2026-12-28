@@ -15,6 +15,7 @@ trades: Buy a neck case that will keep your citizenship dry through a swim and l
 - Siluvaiya | The Shallow Bed | A spring spirit aged 71 with wet whiskers, he lets root beds and keeps his accounts on bark. | Somebody has paid for the same dry root in salt three nights running. He offers free lodging to watch who comes to lick it.
 - Thennuri | The Empty Quiver | A demon of 39 from a family of bowyers, she draws paths with the sharp end of a horn. | Her best map shows a dry path through today's spring. She gives a map case for a fresh tracing of the wet stones.
 - Iruneli | The Bite Garden | A half-spirit girl of 17 with green teeth, she plants beans and answers questions with extraordinary care. | She has grown a row nobody will touch. She pays 3 CC for a deer willing to explain the smell of its leaves.
+- Maanur Vel | The Shallow Bed | A deer of 25 with a torn ear, he finds springs for innkeepers. He signs with his forefeet and politely waits for the mud to settle between questions. | Siluvaiya has let six dry beds between the roots. He feels a spring opening under the dearest one. He offers his own bed to cut a shallow drain with him before the sleepers arrive. | is deer_citizen
 
 # Powers
 ## The White Ear Stitchers

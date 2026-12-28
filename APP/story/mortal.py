@@ -191,11 +191,11 @@ def any_of(*names: str) -> str:
     return "; ".join(chance.choice(tables()[name]) for name in names)
 
 
-def stranger(dice: random.Random, land: dict, taken: list[str], age: int) -> tuple[str, str]:
+def stranger(dice: random.Random, land: dict, taken: list[str], age: int, town: str = "") -> tuple[str, str]:
     """Somebody nobody has met: a name, and what one sees of them and what they want."""
     lean, kin = dice.choice("fm"), {name.split()[0] for name in taken[-12:]}  # those who come together are not all of one family
     name = next(name for name in iter(lambda: called(land, dice, lean, taken, ("classic", "double", "double"))["name"], None) if name.split()[0] not in kin)
-    who, shows = peoples.drawn(dice, land["key"], "woman" if lean == "f" else "man")
+    who, shows = peoples.drawn(dice, land["key"], town, "woman" if lean == "f" else "man")
     return name, f"{who}, aged {age}, {shows}{dice.choice(land['quirks'] + tables()['Quirks'])}, {dice.choice(land['wants'] + tables()['Wants'])}"
 
 

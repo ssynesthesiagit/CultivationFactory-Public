@@ -15,6 +15,8 @@ trades: Sell the fall of a ripe fig to a cook or insure it against landing in th
 - Pittari | The Seed Balcony | This seed judge of 69 wears a little wire cage over her beard and speaks only between mouthfuls. | She has found two kinds of pip in a single fig. She offers 4 CC for a second fruit from the same branch before the cup count.
 - Valukko | The Walking Bed | The hammock boy is 17 and long in the arm, with a courteous word for every passing branch. | His guest woke over the wrong stall and refuses rent. He offers a night's lodging for the loan of a rope long enough to measure the journey.
 - Meyyuli | The Catch Kitchen | A fig spirit of 46 with purple palms, she tastes the air before agreeing to flavour a pot. | She can taste her own first crop in the kitchen. She offers a season of sweetening to whoever finds which vault let it fall.
+- Vaalirukki | The Catch Kitchen | A grey vanara of 57, she walks the bowl ropes with her tail held level. She bargains in monkey speech and signs the final sum twice. | Kavunthi pays her for every basket that crosses the upper bridge. She can feel the crossings through the rope but the cook disputes the empty ones. She offers lunch to count full baskets from below for one rush. | is vanara
+- Thonguvel | The Walking Bed | A vanara of 18 with a black tail twice his height, he delivers breakfast along the hammock ropes and signs his greetings to spare the sleepers. | Valukko ties the shoes to the breakfast rope to keep them together. This morning a sleeper got his rice with a heel in it. The runner pays 2 CC for help stringing a separate line before anyone else wakes. | is vanara
 
 # Powers
 ## The Open Bowls

@@ -15,6 +15,8 @@ trades: Buy a patch of the colour you wore when you were brave and have it sewn 
 - Sirittai | The Laughing Stoop | A speaking civet of 32 with clipped whiskers, she pours tea from the safety of a high shelf. | Her bunting has begun making customers hiccup instead. She offers tea for a month to anyone who can trace the last repair to the seat.
 - Noolari | The Last Thread | A half-spirit mender of 74 with a forked tongue, he tastes both ends of a thread before naming a price. | He has tasted two different farewells on a single strand. He offers a fine needle to find which boat brought the cloth up the canal.
 - Karunevi | The Blank Laundry | A canal spirit of 86 with stone grey knuckles, she turns the slabs over whenever somebody starts to sing. | A slab has started singing on its own. She offers a dry sleeping place to anyone who helps lift it without touching the wet face.
+- Neelavatti | The Blank Laundry | A canal naga of 46, she mends banks and keeps a length of her own blue skin edged in silk for stopping leaks. She speaks through clenched teeth. | Veluppan pays her to keep the canal out of his drying yard. A crab has unpicked the silk below water. She offers 3 CC to hold the dry end while she dives with the needle. | is canal_naga
+- Mayilur Sen | The Last Thread | A peacock yao of 42, he matches patches for the dyers. He turns his blue neck this way and that to catch the light along the weave. | Noolari has a strip of mourning silk to mend before the funeral. Half the patches run across the grain and will shine like festival cloth. He offers a black sash to hold each piece against the sun for him. | is peacock_yao
 
 # Powers
 ## The Steady Wrists

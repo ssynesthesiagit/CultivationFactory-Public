@@ -15,6 +15,8 @@ trades: Buy a level place for a cooking pot and sell the use of your knees on th
 - Semparaivi | The Shelf of Names | A stone spirit of 80 with a fine crack along her smile, she paints a particularly handsome final syllable. | A family name has extended onto the next shelf overnight. She offers 5 CC for an introduction to the new relations.
 - Odaneri | The Downward Market | This basket seller of 23 has one very long arm and gives change by dropping it into upturned palms. | His best basket came back with a hole the size of a heel. He offers a full load of fruit to trace its journey.
 - Vellichammi | The Level Spoon | A 42-year-old soup cook with a silver front tooth, she serves the highest customer last on principle. | Soup has run into the bedding below. She offers a week's broth for help washing it before the household comes back from prayers.
+- Kombumari | The Knee Landing | A ram yao of 50 with blunt curled horns, she clears broken steps. She goes over the rubble on four feet before quoting a price. | Padiyelu wants the steps cleared before his next descent. She found a house name cut into the largest loose stone. She pays 4 CC to ask at the doors above which family wants its threshold back. | is ram_yao
+- Carries Six Faces | The Level Spoon | A stone spirit of 70, he fits kitchen supports. Little clay faces run down his spine. He signs very patiently with one hand against the wall. | Ammukili keeps cutting thicker wedges for the same cook. He can feel the weight of the upper kitchen shifting onto one post. He gives 5 CC for a hand propping it before the soup pot fills. | is stone_spirit
 
 # Powers
 ## The Spoon Wedges

@@ -139,7 +139,7 @@ def _comes(world: World, land: dict, at: int, town) -> None:
     for where, rows in rooms.items():  # nobody takes the place of a lone keeper on the road
         if now[where] < lived[where] and mortal.chance.random() < COMES:
             place, what = min(rows, key=lambda row: (sum(one["about"].startswith(row[1]) for one in here), mortal.chance.random()))
-            name, words = mortal.stranger(mortal.chance, land, [row["name"] for row in world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")], mortal.chance.choice((17, 19, 22, 26, 33, 41)))
+            name, words = mortal.stranger(mortal.chance, land, [row["name"] for row in world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")], mortal.chance.choice((17, 19, 22, 26, 33, 41)), world.thing(where)["name"])
             one = world.add("person", name, f"{what}, {words}", place=world.named(place, "place")["id"], region=land["key"])
             world.happened(f"{name} has come to live in {world.thing(where)['name']}: {what[0].lower()}{what[1:]}.", place=where, region=land["key"], reach="town", about=(one,), at=at)
 
@@ -285,7 +285,9 @@ def comers(world: World, land: dict, event: dict, levels: list[int]) -> list[dic
 
 def stranger(world: World, land: dict, what: str, level: int, age: int, place: int | None = None, **more) -> dict:
     """Somebody new, who stays in the world from now on."""
-    name, words = mortal.stranger(mortal.chance, land, [row["name"] for row in world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")], age)
+    name, words = mortal.stranger(mortal.chance, land, [row["name"] for row in world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")], age, world.thing(world.town(place))["name"] if place else "")
+    if (kin := words.partition(" ")[0]) in peoples.beast.PEOPLES:
+        more["is"] = kin
     if level and peoples.HOUSE.search(words) and mortal.chance.random() < 1 / 2:
         more["core"] = {"id": mortal.chance.choice([*cores.ROWS[cores.DEMONIC]])}
     return world.thing(world.add("person", name, f"{what}, {words}", place=place, region=land["key"], data={"level": level, **more}))

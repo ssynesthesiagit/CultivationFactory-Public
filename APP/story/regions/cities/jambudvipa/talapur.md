@@ -15,6 +15,7 @@ trades: Hire a sober pair of ears for both ends of a bargain and buy the vinegar
 - Puthalli | The Rope Hammock | A palm squirrel of 18 with a white tail, she rents the net and keeps corks in her cheeks. | A lodger paid with a cork that calls out a price when bitten. She offers free sleep for a week to find its tree.
 - Karumek | The Root Saucer | At 49 the water seller has a wet beard and addresses the roots of a palm before its walking relations. | A thirsty palm has ordered wine for itself. He offers 4 CC for an advocate to say who gets the first share of the price.
 - Alluvai | The Echo Palm | A half-spirit of 72 with a fringe of new leaves, she interprets the answers of very slow trees. | She began hearing a refusal last season and expects the last syllable today. She offers two readings for a quiet hour at the fork.
+- Fans The Cup | The Sour Yard | A palm spirit of 52, she dates vinegar by touch. Her broad leaves follow the sun while she patiently counts the hours on a string of knots. | Sembuvan sold a pot as old as a lawsuit. She puts its age at six hours. She wants the plaintiff to taste it before the hearing and gives a bottle for carrying a sample without tipping out the sediment. | is palm_spirit
 
 # Powers
 ## The Other Ear

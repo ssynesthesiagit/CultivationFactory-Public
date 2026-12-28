@@ -38,6 +38,7 @@ trades: Exchange medicinal bark for a cart of iron, learn a trade before the sta
 - Indi Moll | Rattle Loft | A carpenter of thirty-five with a blackened ear, he sells rare hinge pins that pick out one gate's rattle in the noise of the market. | He can breathe qi down a pin to feel when a partner decides to leave. He needs somebody to change their mind at his own table. He will fit their door free if the hinge notices twice. | wares 5 0
 - Uttal Seri | The Black Towel | A washerwoman of forty-six with one black palm, she shakes hands with her left and takes the caller's elbow in her right. | She lifts prints for Veladu of the Dry Ferry. The last towel has her husband's print on the back. She offers to wash a name out for good if someone brings it to her before Veladu sees both sides.
 - Sees The Far Chair | The Turned Glass | A walking spirit in the shape of a girl of seventeen, she puts two chairs back to back and tells a visitor which one feels occupied. | She was the first surprise of seeing someone else in the glass. She offers a look through her eyes if a visitor will sit in the far chair and tell her whether her mother is still there.
+- Buttons To The Left | The Same Hand | A mirror spirit of 30, she checks entry stamps. She fastens her coat backwards and writes quick replies on the mist inside her glass. | Niru Pekal needs to see both faces of a stamp on a tiger's folded paw. She offers 3 CC to hold one polished mirror under the willing tiger while she looks through its twin from the desk. | is mirror_spirit
 
 # Powers
 ## Last Ferry Kin

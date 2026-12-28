@@ -19,10 +19,13 @@ def read(file: Path) -> dict:
         kind, trade, head, level = line.split(" | ")
         rich[name] = {"kind": kind, "trade": trade, "head": head, "level": int(level), "about": about, "secret": secret.removeprefix("Secret: "),
                       "against": against.removeprefix("Against: ").split(" | "), "with": friend.removeprefix("With: ").split(" | ")}
-    for name, place, about, wants, *wares in houses._rows(parts["People"]):
+    for name, place, about, wants, *more in houses._rows(parts["People"]):
         person = {"name": name, "at": place, "about": about, "wants": wants}
-        if wares:
-            person["wares"], person["grade"] = map(int, wares[0].removeprefix("wares ").split())
+        for word, _, rest in (each.partition(" ") for each in more):
+            if word == "wares":
+                person["wares"], person["grade"] = map(int, rest.split())
+            else:
+                person["is"] = rest  # which people of creatures/peoples.json they belong to
         people.append(person)
     for title, (line, how), bets in houses.blocks(parts.get("Tables", "")):
         place, low, high = line.split(" | ")

@@ -447,3 +447,29 @@ drawn, and comes out when the matter turns.
 ## It takes four men to unload the elephant's parasol. The elephant steps ashore by herself and sits down hard on the tail of a man who has just welcomed {name} to the country. He had it tucked up neatly under his cloth. From behind the bales {who} rolls a length of sugar cane towards {name}. They want the elephant coaxed to her feet before she gives evidence. The man has holes punched in his ears for the earrings worn by the harbour judges.
 - The elephant caught a monkey wearing the judge's clothes to collect a landing tax from strangers. He hid the judge under the bales.
 - A merchant bribed the elephant to expose the judge after he ruled against him. The judge was born to a monkey mother and has kept his tail hidden since the last election.
+
+# The road
+
+## At dawn on a cart road three days from town, a voice at the bottom of a well calls for a rope. The well aunt can repeat the last water carrier's words until somebody draws again. Ask her a question and she sends a feeling of assent or alarm through the rim. {who} offers {name} a fresh waterskin to ask where the carrier went and follow the trail. They must water the oxen soon and the next bucket will cost them the voice.
+- The carrier is down the well on a ledge. The aunt will guide a rope towards him by making the rim warm under the right hand.
+- The carrier took the rope to mend a harness and rode away. The aunt wants it back and will point out his cart tracks with a splash.
+
+## At a night halt four days from town, {who} counts six bowls for five travellers. They have seen a borrowed child before. It takes the outline of the youngest diner and slips in at supper. Call each traveller by name and the little table spirit left over will nod or shake its head at questions. {who} offers {name} breakfast to find out where it carries the extra rice before the cook locks the pot and whoever waits beyond the fire goes hungry.
+- A lame salt carrier lies in the ditch. The spirit wants a covered bowl for him and will lead anyone bringing one straight to his bed.
+- Nobody waits outside. The spirit stores rice in a hollow stump against the lean season and will open it to show how much has spoiled.
+
+## At dawn on the coast road, five days from town, a length of red hair draws tight under a cart wheel. Round the bend the long bride sits comb in hand. She feels every weight on her braid and answers questions with a tug for yes and two for no. {who} asks {name} to ask which fork the last wedding guest took and tie a ribbon there. They offer a seat in the cart. Unless the bride finds the turn she will keep the whole party here until dark.
+- The guest took the cliff path before it fell into the sea. He is safe on the far side and will answer a wave from the bend.
+- The guest took the inland path to avoid paying for supper. He is hiding behind the first milestone and will come out for a free place.
+
+## Three days from town a snake lies round a sleeping carter at a night ferry. It says it must let him go if anyone speaks one of its nine names. A blue toll token hangs from its neck. Its reed pen rests on a drawing of a ferry painted blue. {who} offers {name} a silver to question the snake and read the names in the ferry book aloud. They need the carter awake before the boat leaves with his team at first light.
+- Blue Ferry is the first of its nine signatures. The carter asked to be held till he sobered up and will gladly pay for the trouble.
+- Blue Ferry is the last of its nine signatures. The snake caught the carter stealing its pen and wants an apology once he wakes.
+
+## Just before dawn, four days from town, a step-licker puts its tongue to the flour pattern outside a road shelter and stops after one stroke. It can taste the order in which the lines were drawn. Ask it about any stroke and it traces the shape in dust. {who} offers {name} a bag of meal to copy the pattern onto damp cloth and persuade it to clear the step. They promised the next party a clean threshold for their own protective lines before sunrise.
+- The shelter keeper drew a map to his new well before he left. The spirit wants a copy for thirsty walkers and will clean the step once it has one.
+- The keeper drew his late wife's name for the anniversary of her death. The spirit wants the cloth hung inside beside her bowl before it eats.
+
+## At night on a marsh road two days from town, a reed singer with green joints and roots for hair taps the axle of a stranded cart. Ask a question aloud and the singer answers with pulses through joined stems. The cutters have opened a channel and the far bank has fallen silent. {who} asks {name} to lay a fresh stalk across the cut and ask where the last heavy foot fell. They offer dry blankets. The water is rising over the only firm track out.
+- The last step belonged to a guide testing the ford. The singer will pass back his steady tread along the line of safe stones.
+- The last step belonged to a buffalo that broke through the crust. The singer will mark the hole and direct the cart round the long bank.

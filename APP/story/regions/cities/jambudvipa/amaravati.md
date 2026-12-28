@@ -37,6 +37,7 @@ trades: Pay to meet the herb that will cure you, find an heir for a cutting or k
 - Mala Perun | The Falling Stair | A fruit buyer of twenty-six, she has a soft step and a round scar on the forehead from a prize pear. | She pays a copper for a pear and two for the name of the person it fell on. The tree wants to apologise before the court can make it tie up its whole crop.
 - Pattu Koval | The Underleaf Beds | A retired physician of eighty-eight with a stoop, he sorts caterpillars by appetite and carries the hungry ones home in his hat. | He puts them on a creeper that has started to close his door. He offers a free consultation to anyone who can get the creeper to uncurl before he has to break a flower to get inside.
 - Ira Vanet | Fever Arbour | A small woman of thirty-three with one large green eye, she earns three coppers a day sitting in for patients who cannot travel. | Her glass eye holds the reflection of the last sick person who looked into it. She pays half her fee for a guide to lead her blindfold to the herb before she loses an image worth ten silver.
+- Two Buds Left | Foster Islet | An orchard graft spirit of 39 with a forked fig brow, he finds foster trees by touch. He signs his decisions slowly on a gardener's palm. | Kannan Uli has brought him a cutting that will take on either of two sisters. Each wants the other to bear the cost of watering. He offers a season's figs to ferry a shared watering pot between them. | is graft_spirit
 
 # Powers
 ## Green Aunts

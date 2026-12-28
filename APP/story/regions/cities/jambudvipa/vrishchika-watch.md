@@ -15,6 +15,7 @@ trades: Buy a little shade to carry on patrol and sell the exact shape of what s
 - Selvotti | The Cool Spoon | This talking scorpion of 23 has a pale claw and serves millet by tapping the cook on the wrist. | Somebody polished her spoon beyond climbing. She offers a dinner for two to roughen the handle without spoiling her rank marks.
 - Kallunai | The Boot Orchard | At 31 the boot keeper has enormous bare feet and apologises to each boot before shaking it. | Two customers claim the same embroidered pair. He offers his fee for a witness who remembers which man came in limping.
 - Vattiri | The Noon Cloth | A 17-year-old cloth stretcher with a crooked nose, she can set four pegs with one foot and a mallet. | She has pegged down a corner over a patrol signal. She wants a grown scout to hear it and will share her wages.
+- Sand Under Brass | The Cool Spoon | A scorpion of 46 with a brass band on his tail, he matches venoms to remedies. He taps answers on spoon handles and feels approaching feet through sand. | Selvotti served millet on the two spoons he uses for testing drops. Both were clean but the charcoal labels washed off. He offers a meal to anyone who fetches the labelled jars before the patrol sets out with the wrong remedy. | is scorpion_citizen
 
 # Powers
 ## The Black Elbows

@@ -15,6 +15,7 @@ trades: Bring a fresh grievance about pepper and sell the right to hear it befor
 - Mavilari | The Butter Margin | A smiling woman of 33 with yellow nails, she can spot the end of an argument before its author. | A speaker has kept her knife moving all morning. She offers half the remaining butter to somebody who can finish his point.
 - Kuruvayan | The Empty Perch | At 81 this grey-winged crow teaches elocution and reserves his rudest remarks for pupils with excellent diction. | Somebody is charging admission to his absences. He offers a lesson in throwing the voice for the name of the collector.
 - Chennuli | The Sniff Court | The 16-year-old funnel cleaner wears a green veil and repeats everything backwards to check the tubes are clear. | A funnel has answered her in proper order. She wants company opening the partition and will share the loose coppers inside.
+- Pepper In His Beak | The Sniff Court | A crow of 20 with a ragged white bib, he reports the pepper sales. He repeats a buyer's exact words and takes great pains over the sneeze. | Paruttan pays only for verdicts from buyers he knows. The partition hid today's best customer. The reporter offers half his fee to stand at the exit and lift the curtain so he can recognise the face. | is crow_citizen
 
 # Powers
 ## The Tight Mouths

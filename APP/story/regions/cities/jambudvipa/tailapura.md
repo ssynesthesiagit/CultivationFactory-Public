@@ -15,6 +15,8 @@ trades: Buy an evening of lamp light by the spoon and sell yesterday's frying to
 - Pidikombu | The Slippery Yard | A clay demon of 72 from a family of potters, she models shoulders on her own and corrects a poor grip sharply. | Someone has taken a cast of a famous wrestler's back without paying. She offers 6 CC to find the mould while the clay is still soft.
 - Kurunthuli | The Crust Gallery | A sparrow of 23 with a white breast, he lets crumb baskets and insists on a share of every catch. | His biggest basket came up with a silver thumb ring. He offers a season's crumbs to find the taster before the bread sellers divide the find.
 - Pazhaveni | The Second Fry | A soap cutter of 19 with glossy black curls, she wraps the pieces in thin slices of dried gourd. | Her last cakes left a smell of roses on a mule. She offers 3 CC to follow it through the market and count the customers it attracts.
+- Keerivalli | The Crust Gallery | A mongoose yao of 31 with a silver stripe on either cheek, she traces kitchen leaks. She takes boar fat off her sandals before changing shape. | Kurunthuli loses a basket of crumbs each evening through a gap in the boards. She can follow the smell below if somebody lifts the greasy trap. They will split the reward of six hot rolls. | is mongoose_yao
+- Musukilan | The Wick Race | A civet of 48 with wax on his whiskers, he judges oil by scent. He gives his verdict in paw signs well away from the smoke. | Vilakkodi trimmed every wick with the same knife. He smells yesterday's winning oil on it. He wants a spectator to wash the blade between trials and offers the spent oil, enough for two evenings. | is civet_citizen
 
 # Powers
 ## The Equal Wicks

@@ -3263,10 +3263,11 @@ def test_the_great_cities_fit_together(play, monkeypatch):
                 assert len(places) >= 9 and len(people) >= 12 and len(rich) >= 5
             else:
                 village = land == "yamato" and town in ("Dog Ferry", "Hot Tiles")
-                assert 4 <= len(places) <= (8 if village else 6) and 5 <= len(people) <= (10 if village else 7) and 2 <= len(rich) <= 3
+                assert 4 <= len(places) <= (8 if village else 6) and 5 <= len(people) <= (10 if village else 8) and 2 <= len(rich) <= 3
             assert not names.intersection(people) and not names.intersection(rich) and not people.intersection(rich)
             names.update(people, rich)
             assert all(person["at"] in places for person in city["people"])
+            assert all(one["is"] in peoples.beast.PEOPLES for one in city["people"] if "is" in one)
             dealers = [one for one in city["people"] if "wares" in one]
             assert len(dealers) >= 2 if great else len(dealers) <= 1
             assert all(one["wares"] in {0: (3, 4, 5, 6), 1: (2, 3), 2: (1,)}[one["grade"]] for one in dealers) and sum(one["grade"] == 2 for one in dealers) <= 1
@@ -3279,7 +3280,7 @@ def test_the_great_cities_fit_together(play, monkeypatch):
                 assert game["title"] not in games and game["at"] in places and 0 < game["low"] <= game["high"] and len(game["bets"]) >= 2
                 games.add(game["title"])
                 assert all(0 < chance <= 100 and 80 <= round(pay * chance, 8) <= 97 for _, pay, chance in game["bets"])
-            assert len(city["goings"]) >= 10 and len(city["schemes"]) >= 4 and len(city["matters"]) >= 5 if great else (len(city["goings"]), len(city["schemes"]), len(city["matters"])) == (5, 1, 2)
+            assert len(city["goings"]) >= 10 and len(city["schemes"]) >= 4 and len(city["matters"]) >= 5 if great else (len(city["goings"]), len(city["schemes"])) == (5, 1) and len(city["matters"]) in (2, 3)
             effects = {one["effect"].partition(" ")[0] for one in city["schemes"]}
             assert effects <= {"trade", "head", "none"} and (not great or len(effects) == 3)
             for one in city["schemes"]:
@@ -3352,6 +3353,13 @@ def test_the_great_cities_fit_together(play, monkeypatch):
         assert cities.today(world, "jambudvipa", town)["Green Gall"]["head"] == "Tinu Parel" and "head of the Green Gall now" in world.notes(new["id"], "fact")[0]
         world.change(new["id"], state="dead")
         assert not powers._fits(world, "jambudvipa", coup["effect"], town, town) and powers._fits(world, "jambudvipa", "trade", town, town)
+
+        roads.there(world, "jambudvipa", atlas.called("jambudvipa", "Nagapora"))
+        naga, human, water = world.named("Thelavi Sol", "person"), world.named("Pullan Sevi", "person"), world.named("Down Market", "place")["id"]
+        naga["data"]["path"] = "Qi Cultivation"  # as her life will have it
+        assert body.frame(naga)["animal"] == naga["data"]["is"] == "tank_naga" and body.frame(naga)["dao"] in ("upstream", "undertow") and not body.frame(human | {"data": {"level": 3}})
+        met = [days.stranger(world, scene.land, "boatman", 3, 30, water) for _ in range(12)]
+        assert {body.frame(one)["animal"] for one in met if ", naga " in one["about"]} == {"naga"} and not any(body.frame(one) for one in met if ", naga " not in one["about"])
 
 
 def test_a_life_in_hakata(play, monkeypatch):

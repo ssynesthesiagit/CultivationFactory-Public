@@ -37,6 +37,7 @@ trades: Hire a reputation for a peace conference, send it out to fight a duel an
 - Cholan Pit | The Glass Passage | A barber of sixty with a bald mask and a thick crop of black curls, he keeps a second chair for the customer's reflection. | He can draw a man's beard back through the glass with a breath. He drew out a pearl earring with the last one. He offers a year's shaving for the name of the woman on the other side.
 - Enni Tala | Wrong Husband Tea | A woman of forty with an extra thumb on each hand, she pours into two rooms through a hole in the partition. | She has served the same man his tea in both rooms for a year. Tonight he has brought a wife. Enni offers free supper to anyone who can seat the third guest without a reflection seeing him.
 - Borun Keti | The Back of the Mirror | A dancing master of twenty-six in a mask with gilt eyelids, he deals the games between lessons and counts the bows aloud. | He breathes qi into a line of dancers so they all take the same step. One has gone through the glass instead of the door. He offers a purse of silver for a partner to lead the return figure.
+- Silver At The Wrist | Second Lawn | A Silver Deputy of 56, he is the living reflection of a judge. He witnesses duels in a silver mask and spells out rulings with two scarred fingers. | Unnavi Pel bound his wrist after a duel. The pay clerk sent the damages to the judge whose reflection he was. He offers half the award to bring a mirror and show which man still wears the old uniform in glass. | is silver_deputy
 
 # Powers
 ## Pearl Mouth

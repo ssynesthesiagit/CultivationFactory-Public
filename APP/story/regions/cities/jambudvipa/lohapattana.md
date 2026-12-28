@@ -35,6 +35,7 @@ trades: Buy watered steel by the finger, give a sword a name and hear what its l
 - Karan Ulli | The Two Sterns | A boat cook of fifty with a split nose, he gives his crew the crisp side of the rice cake on alternate days. | He bought a night's grace from the nail crows by calling his voyage a funeral. He will cook for any family willing to take a relative's ashes out on his boat when the smiths let go the rope.
 - Ila Vennal | The Reed Grindstone | A grinder of thirty-four with a long white scar on her lip, she sings the name of the cutter as she turns his blade. | Since her spirit woke she feels the stroke that blunted each sickle. Her neighbours sit up with her after a bad boatload. She offers a lesson in grinding for help returning a blade that struck a man.
 - Ponnan Vir | The Test Door | A locksmith of sixty with very short thumbs, he puts his ear to the keyhole before taking a newly cut key in payment. | He fitted a copy of the volunteer's lock for Karumbi. The original sticks in damp weather. He offers a silver to anyone who can persuade the family to let him oil it before the descent.
+- Pannari Kol | Plait Hearth | A boar yao of 45 from the Broken Tusk foundries, she came to forge singing blades. She taps out the pitch on her brass tusk caps. | Kalvan Ner wants the first blade named after the singer who kept time at the forge. Two shifts claim the honour. She will sharpen a knife for whoever brings both singers to try the high note together. | is broken_tusk
 
 # Powers
 ## Plait and Point
@@ -178,3 +179,7 @@ Since: The kitchen sells iron pots under the naming smith's mark and pays the ba
 ## A cutter from Kushapura has brought a blade as long as a punt pole to the free grindstone. Ila says it has never touched a reed and wants a silver for every foot. The boat guards leave at dusk and the cutter has only the fare home. {who} asks {name} to show Ila what the blade does in the bed of reeds beside the two seized barges. They offer a rescue mat and a lesson in carrying a man on it alone.
 - The cutter stands on the bank and slices roots under water. A pull on the cord inside the handle turns the last foot of steel at right angles.
 - The blade is a barge hook with the point filed off. The cutter wants the smiths to see how easily it reaches the rope holding the two boats.
+
+## A sword due for sale in Scabbard Quarter never reached the auction. Its spirit has drawn a silver line across the counting room door. A loose copper rolled across and came out flat. Pannari Kol has the maker's oil receipt, which the spirit honours. {who} asks {name} to show it, look inside the empty scabbard for the carver's signature and enter both makers in the sale book. They offer a silver. Until the spirit sees both names it refuses to point out the buyer who took the sword before bidding opened.
+- The smith erased the carver's share to pay a debt. The buyer knows nothing about it and will bring the blade back for a proper sale.
+- The buyer erased the carver's share after the smith entered it. He will pay the carver privately to keep the blade out of the auction.

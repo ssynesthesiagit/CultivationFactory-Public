@@ -38,6 +38,7 @@ trades: Try a dozen shadows on for size before sundown and hire the one that wil
 - Miravai Sunt | The Lamp Behind You | A small woman of thirty-two with a fine black moustache, she pays each winner into whichever hand appears first through the slit. | She practises blowing qi through linen to lift the outline of a cheat's hand. Last night she lifted a hand clean off the wall. She offers a purse of silver to have it put back before the owner wakes.
 - Velan Satti | The Lamp Behind You | A broad dealer of twenty-two with a polished scalp, he stoops under the lights and offers a blindfold to suspicious players. | He deals a free round each night for his drowned father. The old man has won enough to retire. Velan wants a witness to help him buy a patch of wall where they can eat together.
 - Hands Above Water | Lime Run | A drowned plasterer of forty-six, she keeps her elbows high on the wall and shows apprentices how to finish a corner. | One of the new apprentices is her husband. She offers to teach him her trade in his sleep if somebody will get him to lay his cheek against the lime again.
+- Nerili Vatt | Lime Run | A guard who drowned at 38, she patrols the plaster as a wet shadow. She salutes passing masons and calls across gaps she cannot cross. | Kurum Pell left a hand's breadth bare where her watch ends. She can see her wife waiting with supper on the other wall. She offers her night wage to lay a wet strip of plaster across the gap. | is drowned_guard
 
 # Powers
 ## Longer Stride
