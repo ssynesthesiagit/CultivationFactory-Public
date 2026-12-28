@@ -99,6 +99,7 @@ class Table:
             world.db.execute("UPDATE thing SET data=json_set(data,'$.sect',region) WHERE kind='player' AND json_extract(data,'$.sect') IS NULL")
             world.db.execute("UPDATE thing SET data=json_set(data,'$.heat',json_object((SELECT region FROM thing AS party WHERE party.id=json_extract(thing.data,'$.party')),json_extract(data,'$.heat'))) WHERE kind='player' AND json_type(data,'$.heat')='integer'")
             world.db.execute("UPDATE thing SET data=json_set(json_remove(data,'$.spent'),'$.attained',json_object(coalesce(json_extract(data,'$.path'),'Qi Cultivation'),coalesce(json_extract(data,'$.attained'),0))) WHERE kind='player' AND 'integer' IN (json_type(data,'$.attained'),json_type(data,'$.spent'))")  # from when nobody walked two paths
+            world.db.execute("INSERT INTO words(text,ref) SELECT name||'. '||json_extract(data,'$.wants'),'w'||id FROM thing WHERE json_type(data,'$.wants')='text' AND 'w'||id NOT IN (SELECT ref FROM words)")  # from when nobody's business could be found by itself
             if not world.thing(self.number * SPAN):
                 world.db.execute("INSERT INTO thing(id,kind,name) VALUES(?,'world',?)", (self.number * SPAN, land["reigns"][self.number % len(land["reigns"])]))
             world.set("truths", {page: " ".join(map(mortal.chance.choice, blocks)) for page, blocks in book.mysteries().items()} | truths)
