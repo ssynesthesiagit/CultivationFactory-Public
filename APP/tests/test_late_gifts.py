@@ -20,7 +20,7 @@ def test_the_kept_fate_die_goes_to_the_other_side_once():
     total = fight.e._roll_save(fight.ally, "WIS", 14, "test:save").total  # Twist of Fate for the ally, the die is kept
     raised = _held(fight.me, "fate_die_added")["holds"]
     assert total >= 14 and raised == 4
-    assert typed_reactions.on_d20_pending(fight.e, fight.foe, "attack")["bonus"] == -raised
+    assert typed_reactions.on_d20_pending(fight.e, fight.foe, "attack", opponent=fight.me)["bonus"] == -raised
     assert _held(fight.me, "fate_die_added") is None
 
 

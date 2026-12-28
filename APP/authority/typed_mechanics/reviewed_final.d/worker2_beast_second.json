@@ -135,7 +135,8 @@
        "applies_to": "target",
        "distance_ft": 120,
        "no_opportunity_attacks": true,
-       "beside_user": true
+       "beside_user": true,
+       "to_strike": true
       }
      ]
     },

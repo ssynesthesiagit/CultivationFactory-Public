@@ -1,0 +1,272 @@
+{
+ "any": {
+  "One Practiced Life": {"story": true},
+  "Look the Other Way": {"subject_relation": "any", "when": {"kind": "creature_attack_missed", "range_ft": 5, "melee_only": true, "where": {"by": "enemy", "subject": "not unseen", "self": "near_ally can_react"}}, "effects": [{"type": "extra_targets", "who": "ally", "exclude_self": true, "count": 1, "range_ft": 5, "sight": false, "requires_state": "can_react", "effects": [{"type": "target_reaction", "options": [{"label": "Move", "when": "can_move", "effects": [{"type": "rider_step", "distance_ft": 10, "no_oa": true}]}]}]}]},
+  "Integrated Likeness": {"story": true},
+  "Take the Strain": {"when": {"kind": "creature_save_failed", "range_ft": 5, "where": {"subject": "ally", "against": ["forced_movement"]}}, "cost": [[{"resource": "hit_dice", "amount": 1}]], "effects": [{"type": "attack_modifier", "applies_to": "ally", "roll_target": {"kind": "save"}, "this_save": true, "dice": "$hit_die"}, {"type": "rider_step", "distance_ft": 5, "no_oa": true, "only_if_failed": true}]},
+  "Across the Threshold": {"subject_relation": "any", "when": [{"kind": "creature_hit", "subject_relation": "any", "where": {"to": "actor", "by": "enemy", "by_within_ft": 5, "actor": "not unseen"}}, {"kind": "ally_missed", "any_subject": true, "where": {"by": "enemy", "by_within_ft": 5, "actor": "not unseen"}}], "effects": [{"type": "choose_effects", "name": "Across the Threshold", "applies_to": "self", "options": [{"label": "Step", "effects": [{"type": "rider_step", "distance_ft": 5, "no_oa_from_target": true}]}, {"label": "Trade places", "effects": [{"type": "extra_targets", "who": "ally", "exclude_self": true, "count": 1, "range_ft": 5, "requires_state": "not larger 1", "effects": [{"type": "swap_places", "applies_to": "target"}]}]}]}]},
+  "Read the Back": {"story": true},
+  "Three Suits": {"story": true},
+  "Borrow a Coil": {"when": {"kind": "ally_forced_moved", "range_ft": 5, "where": {"pushed": true, "self": ["grounded", "not grappling"], "subject": "not larger 1"}}, "effects": [{"type": "forced_movement", "applies_to": "ally", "distance_ft": 10}]},
+  "Pull Along": {"when": {"kind": "starts_falling", "range_ft": 5, "where": {"self": ["free_hand", "not catching"], "subject": ["ally", "not larger 1"]}}, "effects": [{"type": "state", "name": "above_drop", "label": "Caught above the drop", "applies_to": "target", "duration": "until_removed", "rule": {"flight_suspended": true, "ends_beyond_ft": 5}}, {"type": "state", "name": "catching", "label": "Holding a falling ally", "applies_to": "self", "duration": "until_removed", "rule": {"speed_zero": true}}, {"type": "bearer_action", "state": "catching", "release": true, "economy": "action", "name": "Haul up", "effects": [{"type": "extra_targets", "who": "ally", "choose": false, "requires_state": "above_drop", "range_ft": 5, "count": 1, "effects": [{"type": "movement", "applies_to": "target", "distance_ft": 5, "unwilling": false, "no_opportunity_attacks": true}, {"type": "remove_condition", "applies_to": "target", "condition": "state.above_drop"}]}]}]}
+ },
+ "human": {
+  "Working Stance": {"blocks": [{"block": "defense", "defenses": [{"kind": "save_advantage", "against": ["forced_movement"]}]}]},
+  "Clear the Landing": {"area": {"shape": "line", "size_ft": 10, "width_ft": 5, "centered_on_self": true}, "target": null, "effects": [{"type": "save", "ability": "str", "dc": "technique_save_dc", "applies_to": "enemies_in_area", "on_fail": [{"type": "if_size_at_most", "max_size": "Medium", "effects": ["$hurt", {"type": "forced_movement", "applies_to": "target", "direction": "perpendicular", "distance_ft": 5}]}]}]},
+  "Unmoor": {"story": true},
+  "Between Posts": {"story": true}
+ },
+ "half_spirit": {
+  "Gold Inner Lid": {"story": true},
+  "Catch Line": {"needs": "not grappling", "range": {"kind": "feet", "feet": 25}, "target": {"kind": "enemy"}, "effects": [{"type": "save", "ability": "dex", "dc": "technique_save_dc", "applies_to": "target", "on_fail": [{"type": "condition", "applies_to": "target", "condition": "grappled", "until_escape": true, "condition_data": {"reach_ft": 25}}, {"type": "bound_object", "name": "Weighted line", "guards": ["grappled"], "ac": 11, "hp": 5}]}]},
+  "Reel In": {"range": {"kind": "feet", "feet": 25}, "target": {"kind": "one_creature", "requires_state": ["size Medium", "ally|held"]}, "effects": [{"type": "forced_movement", "applies_to": "target", "direction": "toward", "distance_ft": 10}]},
+  "Ride the Snag": {"when": {"kind": "forced_moved", "where": {"pushed": false}}, "effects": [{"type": "release_grapple", "applies_to": "self"}, {"type": "movement", "applies_to": "self", "distance_ft": 10, "direction": "toward", "no_opportunity_attacks": true}]}
+ },
+ "yao": {
+  "Guest Body": {"story": true},
+  "Multiattack": {"strikes": ["Twin Prong", "Twin Prong"]},
+  "Catch a Sleeve": {"needs": "not foe 5 pinned_sleeve", "range": {"kind": "feet", "feet": 5}, "target": {"kind": "enemy"}, "effects": [{"type": "save", "ability": "dex", "dc": "technique_save_dc", "applies_to": "target", "on_fail": [{"type": "state", "name": "pinned_sleeve", "label": "Sleeve pinned", "applies_to": "target", "duration": "until_removed", "rule": {"speed_zero": true, "ends_beyond_ft": 5}}, {"type": "bearer_action", "state": "pinned_sleeve", "release": true, "economy": "action", "name": "Discard garment", "effects": []}]}]},
+  "Empty Collar": {"range": {"kind": "feet", "feet": 10}, "target": {"kind": "enemy", "requires_state": "not unsighted"}, "effects": [{"type": "save", "ability": "wis", "dc": "technique_save_dc", "applies_to": "target", "on_fail": [{"type": "condition", "applies_to": "target", "condition": "no_opportunity_attacks", "on": "against you", "duration": "until_end_of_turn"}]}]},
+  "Loop the Wrist": {"subject_relation": "any", "when": {"kind": "creature_attack_missed", "melee_only": true, "range_ft": 5, "where": {"by": "enemy", "of": ["weapon"]}}, "effects": [{"type": "state", "name": "pinned_weapon", "label": "Weapon pinned", "applies_to": "target", "duration": "until_end_of_turn", "rule": {"no_attacks": "weapon"}}]}
+ },
+ "walking_spirit": {
+  "Flesh of a Gift": {"story": true},
+  "Multiattack": {"strikes": ["Hauler’s Chain", "Hauler’s Chain"]},
+  "Pull Up a Chair": {"range": {"kind": "feet", "feet": 15}, "target": {"kind": "ally", "requires_state": "ally"}, "effects": [{"type": "forced_movement", "applies_to": "target", "direction": "toward", "distance_ft": 15, "willing": true}, {"type": "stand_up", "applies_to": "target"}]},
+  "Hot Cloth": {"range": {"kind": "feet", "feet": 5}, "target": {"kind": "ally", "requires_state": ["ally", "wounded", "not bandaged"]}, "effects": [{"type": "healing", "applies_to": "target", "hit_dice": 1, "formula": "target_mod_con", "minimum": 1}, {"type": "state", "name": "bandaged", "label": "Bandaged", "applies_to": "target", "duration": "until_end_of_scene"}]},
+  "Last Place": {"when": {"kind": "ally_damaged", "range_ft": 5, "where": {"subject": ["not unseen", "fewer hp"], "attack": true}}, "cost": [[{"resource": "hit_dice", "amount": 1}]], "effects": [{"type": "damage_modifier", "applies_to": "ally", "dice": "$hit_die", "times": 2}]}
+ },
+ "cast_skin": {
+  "What the Hands Remember": {"story": true},
+  "Multiattack": {"strikes": ["Heel", "Heel"]},
+  "Twin Silhouettes": {"range": {"kind": "self"}, "target": null, "effects": [{"type": "extra_targets", "who": "hostile", "requires_state": "not unsighted", "range_ft": 20, "count": 2, "effects": [{"type": "save", "ability": "wis", "dc": "technique_save_dc", "applies_to": "target", "on_fail": [{"type": "disadvantage", "applies_to": "target", "vs": "source", "roll_target": {"kind": "attack"}, "duration": "until_start_of_your_next_turn"}]}]}]},
+  "Half Turn": {"range": {"kind": "feet", "feet": 5}, "target": {"kind": "ally", "requires_state": "ally"}, "effects": [{"type": "swap_places", "applies_to": "target"}]},
+  "Step out of Time": {"when": {"kind": "missed", "melee_only": true, "where": {"actor": "not unsighted"}}, "effects": [{"type": "rider_step", "distance_ft": 10, "no_oa_from_target": true}]}
+ },
+ "unfallen": {
+  "Read the Fall": {"story": true},
+  "Multiattack": {"strikes": ["Rigging Spike", "Rigging Spike"]},
+  "Trim the House": {"range": {"kind": "feet", "feet": 30}, "area": {"shape": "line", "size_ft": 30, "width_ft": 5}, "target": null, "effects": [{"type": "zone", "name": "Stay", "applies_to": "creatures_in_area", "duration": "until_end_of_scene"}, {"type": "bound_object", "name": "Rigging", "ac": 11, "hp": 6, "guards_zone": true}]},
+  "Run the Stay": {"needs": "free_hand", "range": {"kind": "self"}, "target": null, "effects": [{"type": "movement", "applies_to": "self", "distance_ft": 20, "no_opportunity_attacks": true}]},
+  "Belay": {"when": {"kind": "starts_falling", "range_ft": 20, "where": {"subject": "inside stay"}}, "effects": [{"type": "state", "name": "belayed", "label": "Held by a rope", "applies_to": "target", "duration": "until_removed", "rule": {"flight_suspended": true}}]}
+ },
+ "ribfolk": {
+  "Open Ribs": {"effects": [{"type": "on_event", "event": "moved", "by": "enemy", "within_ft": 60, "subject": "grounded", "effects": [{"type": "gain_sense", "applies_to": "self", "sense": "tremorsense", "range_ft": 60, "duration": "until_end_of_turn"}]}]},
+  "Sound the Floor": {"story": true},
+  "Tap Through": {"story": true},
+  "Loose Hook": {"when": {"kind": "moved", "range_ft": 5, "where": {"subject": "on ground rubble"}}, "effects": [{"type": "save", "ability": "dex", "dc": "technique_save_dc", "applies_to": "target", "on_fail": [{"type": "condition", "condition": "prone", "applies_to": "target"}]}]}
+ },
+ "naga": {
+  "Multiattack": {"strikes": ["Scale Spear", "Scale Spear"]},
+  "Scale Spear": {"then": [{"type": "if_target_state", "states": ["in_water"], "effects": [{"type": "speed", "applies_to": "target", "amount": -10, "duration": "until_start_of_your_next_turn"}]}]},
+  "Household Ring": {"needs": "not grappling", "range": {"kind": "feet", "feet": 5}, "target": {"kind": "enemy", "requires_state": "size Large"}, "effects": [{"type": "save", "ability": "str", "dc": "technique_save_dc", "applies_to": "target", "on_fail": ["$hurt", {"type": "condition", "condition": "grappled", "applies_to": "target", "until_escape": true, "condition_data": {"rule": {"cover_except_source": 2}}}], "on_success": [{"type": "half_damage"}]}]},
+  "Cross the Sill": {"needs": "came into water|left water", "range": {"kind": "self"}, "target": null, "effects": [{"type": "movement", "applies_to": "self", "distance_ft": 10, "no_opportunity_attacks": true}]},
+  "Answer the Other Bank": {"when": {"kind": "ally_hit", "where": {"by_within_ft": 10, "actor": "not unseen", "across_water": true}}, "effects": ["$Scale Spear"]}
+ },
+ "tank_naga": {
+  "Water Witness": {"effects": [{"type": "on_event", "event": "own_turn_start", "by": "self", "self": "in_water", "effects": [{"type": "gain_sense", "applies_to": "self", "sense": "tremorsense", "range_ft": 20, "duration": "until_start_of_your_next_turn"}]}]},
+  "Multiattack": {"strikes": ["Chin Blow", "Chin Blow"]},
+  "Hold the Hearing": {"range": {"kind": "feet", "feet": 40}, "area": {"shape": "square", "size_ft": 15}, "target": null, "effects": [{"type": "save", "requires_state": "in_water", "ability": "str", "dc": "technique_save_dc", "applies_to": "creatures_in_area", "on_fail": [{"type": "state", "name": "raised_water", "label": "On a standing wave", "applies_to": "target", "duration": "until_start_of_your_next_turn", "rule": {"flight_suspended": true, "fall_damage_immune": true}}, {"type": "forced_movement", "direction": "up", "distance_ft": 10, "applies_to": "target"}, {"type": "condition", "condition": "restrained", "applies_to": "target", "duration": "until_start_of_your_next_turn"}]}]},
+  "Read Below": {"needs": "in_water", "range": {"kind": "self"}, "target": null, "effects": [{"type": "forced_movement", "direction": "down", "distance_ft": 10, "applies_to": "self"}, {"type": "extra_targets", "who": "ally", "exclude_self": true, "count": 1, "range_ft": 5, "requires_state": "in_water", "effects": [{"type": "forced_movement", "direction": "down", "distance_ft": 10, "applies_to": "target"}]}]},
+  "Close the Jar": {"when": [{"kind": "attacked", "ranged_only": true, "range_ft": 15, "where": {"across_water": true, "actor": "not unseen", "technique": true}}, {"kind": "ally_attacked", "ranged_only": true, "range_ft": 15, "where": {"across_water": true, "actor": "not unseen", "technique": true}}], "effects": [{"type": "disadvantage", "applies_to": "target", "roll_target": {"kind": "attack", "next": true}, "expires_on": "END_OF_CURRENT_TURN"}]}
+ },
+ "canal_naga": {
+  "Hem Turn": {"when": {"kind": "damaged"}, "effects": [{"type": "damage_modifier", "applies_to": "self", "flat": 10, "through_wall": "Sluice Cloth"}]},
+  "Sluice Cloth": {"story": true},
+  "Multiattack": {"strikes": ["Shuttle Fang", "Shuttle Fang"]},
+  "Sew the Breach": {"range": {"kind": "feet", "feet": 10}, "target": null, "effects": [{"type": "zone", "applies_to": "creatures_in_area", "name": "Sluice Cloth", "at_once": 1, "duration": "until_removed", "wall": {"on_open": {"ground": "water", "area": {"shape": "line", "size_ft": 20, "width_ft": 10}, "effects": [{"type": "save", "ability": "str", "dc": "technique_save_dc", "applies_to": "creatures_in_area", "on_fail": ["$hurt", {"type": "forced_movement", "direction": "away", "distance_ft": 15, "applies_to": "target"}], "on_success": [{"type": "half_damage"}]}]}, "length_ft": 15, "height_ft": 5, "cover": "half", "see_through": true, "blocks_movement": false, "material": "silk", "object": {"ac": 13, "hp": 12, "scope": "wall"}}}]},
+  "Pull the Bobbin": {"needs": "near 30 sluice cloth", "range": {"kind": "self"}, "target": null, "effects": [{"type": "end_areas", "own": "sluice cloth"}]}
+ },
+ "grass_naga": {
+  "Leaf Edge": {"blocks": [{"block": "motion", "rules": [{"kind": "terrain_immunity", "names": ["grass", "razor grass"], "parts": ["difficult"], "owner": "any"}]}]},
+  "Multiattack": {"strikes": ["Grass Fang", "Grass Fang"]},
+  "Grass Fang": {"then": [{"type": "if_target_state", "states": ["moved 5"], "effects": [{"type": "paid_option", "name": "Grass Fang", "talent": "$me", "limit": "once_per_turn", "effects": [{"type": "speed", "applies_to": "target", "amount": -10, "duration": "until_end_of_next_turn"}]}]}]},
+  "Lay the Plain": {"range": {"kind": "feet", "feet": 15}, "area": {"shape": "square", "size_ft": 10}, "target": null, "effects": [{"type": "zone", "applies_to": "creatures_in_area", "zone_spec": {"name": "Razor Grass", "shape": "square", "size_ft": 10, "difficult": true, "at_once": 1, "duration": {"kind": "one_minute"}, "move_through": {"who": "any", "min_ft": 5, "inclusive": true, "effects": [{"type": "if_target_state", "states": ["grounded"], "effects": [{"type": "save", "ability": "dex", "dc": "technique_save_dc", "applies_to": "target", "on_fail": ["$hurt"]}]}]}}}]},
+  "Sheath": {"needs": "inside razor grass|on ground grass,litter", "range": {"kind": "self"}, "target": null, "effects": [{"type": "hide"}]},
+  "Warn the Heel": {"when": {"kind": "enters_hazard", "range_ft": 15, "where": {"subject": "hearing"}}, "effects": [{"type": "movement", "applies_to": "target", "unwilling": false, "distance_ft": 5, "no_opportunity_attacks": true}]}
+ },
+ "granary_naga": {
+  "Living Measure": {"story": true},
+  "Multiattack": {"strikes": ["Bushel Tail", "Bushel Tail"]},
+  "Bushel Tail": {"then": [{"type": "if_size_at_most", "max_size": "Large", "effects": [{"type": "paid_option", "name": "Bushel Tail", "talent": "$me", "limit": "once_per_turn", "effects": [{"type": "forced_movement", "applies_to": "target", "direction": "away", "distance_ft": 10}]}]}]},
+  "Empty the Scales": {"use_limit": "once_per_scene", "area": {"shape": "cone", "size_ft": 15, "centered_on_self": true}, "target": null, "effects": [{"type": "save", "ability": "dex", "dc": "technique_save_dc", "applies_to": "creatures_in_area", "on_fail": ["$hurt", {"type": "condition", "condition": "blinded", "applies_to": "target", "duration": "until_end_of_next_turn"}], "on_success": [{"type": "half_damage"}]}]},
+  "Roll a Load": {"range": {"kind": "self"}, "target": null, "effects": [{"type": "displace_object", "name": "Roll a Load", "size": ["Tiny", "Small", "Medium", "Large"], "within_ft": 5, "distance_ft": 15}]},
+  "Bar the Door": {"when": {"kind": "moves_in_reach", "range_ft": 10, "where": {"subject": "not unseen"}}, "effects": [{"type": "rider_step", "distance_ft": 5, "no_oa": true}]}
+ },
+ "vault_naga": {
+  "Bridge Back": {"story": true},
+  "Multiattack": {"strikes": ["Stone Ring", "Stone Ring"]},
+  "Drop the Counterweight": {"needs": "not bridging", "range": {"kind": "feet", "feet": 30}, "area": {"shape": "square", "size_ft": 10}, "target": null, "effects": [{"type": "save", "ability": "dex", "dc": "technique_save_dc", "applies_to": "creatures_in_area", "on_fail": ["$hurt", {"type": "condition", "condition": "prone", "applies_to": "target"}], "on_success": [{"type": "half_damage"}]}]},
+  "Ratchet": {"needs": "not bridging", "range": {"kind": "self"}, "target": null, "effects": [{"type": "state", "name": "bridging", "label": "Anchored bridge", "applies_to": "self", "duration": "until_removed", "rule": {"speed_zero": true}}, {"type": "bearer_action", "state": "bridging", "release": true, "economy": "bonus_action", "name": "Release bridge", "effects": []}]},
+  "Catch a Falling City": {"subject_relation": "any", "when": {"kind": "starts_falling", "range_ft": 15, "where": {"self": "bridging", "subject": "size Large"}}, "effects": [{"type": "state", "name": "clinging", "label": "Clinging to a bridge", "applies_to": "target", "duration": "until_removed", "rule": {"flight_suspended": true, "ends_beyond_ft": 15}}, {"type": "damage", "applies_to": "self", "dice": {"count_formula": "trigger_tens_0_10_20", "sides": 6}, "damage_types": ["bludgeoning"]}]}
+ },
+ "well_naga": {
+  "Seven Mouths": {"story": true},
+  "Multiattack": {"strikes": ["Rim Strike", "Rim Strike"]},
+  "Turn the Bath": {"range": {"kind": "feet", "feet": 40}, "area": {"shape": "sphere", "size_ft": 15}, "target": null, "effects": [{"type": "save", "requires_state": "in_water", "ability": "str", "dc": "technique_save_dc", "applies_to": "creatures_in_area", "on_fail": [{"type": "forced_movement", "direction": "toward_center", "distance_ft": 15, "applies_to": "target"}, "$hurt", {"type": "state", "applies_to": "target", "name": "waterlogged", "label": "Cannot swim", "duration": "until_end_of_next_turn", "rule": {"no_swim": true}}], "on_success": [{"type": "half_damage"}]}]},
+  "Pour Through": {"needs": "in_water", "range": {"kind": "self"}, "target": null, "effects": [{"type": "movement", "applies_to": "self", "mode": "swim", "distance_ft": 15}]},
+  "Catch the Rim": {"subject_relation": "any", "when": {"kind": "starts_falling", "range_ft": 10, "where": {"subject": ["ally", "in_water"]}}, "effects": [{"type": "forced_movement", "applies_to": "ally", "direction": "toward", "distance_ft": 10, "stance": "helpful"}]}
+ },
+ "milk_naga": {
+  "Bitter Milk": {"story": true},
+  "Multiattack": {"strikes": ["Hollow Fang", "Hollow Fang"]},
+  "Hollow Fang": {"then": [{"type": "paid_option", "name": "Hollow Fang", "talent": "$me", "limit": "once_per_turn", "effects": [{"type": "if_state", "states": ["not milked"], "effects": [{"type": "save", "ability": "con", "dc": "technique_save_dc", "applies_to": "target", "on_fail": ["$hurt2"], "on_success": [{"type": "half_damage"}]}]}, {"type": "if_state", "states": ["milked"], "effects": [{"type": "save", "ability": "con", "dc": "technique_save_dc", "applies_to": "target", "on_fail": [{"type": "condition", "condition": "poisoned", "duration": "until_end_of_next_turn", "applies_to": "target"}]}, {"type": "remove_condition", "condition": "state.milked", "applies_to": "self"}]}]}]},
+  "Borrow the Fever": {"range": {"kind": "feet", "feet": 5}, "target": {"kind": "ally", "requires_state": ["ally", "poisoned"]}, "effects": [{"type": "end_effect", "applies_to": "target", "select": "any", "conditions": ["poisoned"], "count": 1, "on_success": "take", "whole": true}]},
+  "Milk the Fang": {"range": {"kind": "self"}, "target": null, "effects": [{"type": "state", "name": "milked", "label": "Poison on the tooth", "applies_to": "self", "duration": "until_end_of_turn"}]},
+  "Cradle Loop": {"when": {"kind": "ally_damaged", "range_ft": 5, "melee_only": true, "where": {"melee": true, "self": "not poisoned", "of": ["weapon", "unarmed"]}}, "cost": [[{"resource": "hit_dice", "amount": 1}]], "effects": [{"type": "damage_modifier", "applies_to": "ally", "dice": "$hit_die", "times": 2}]}
+ },
+ "ananta_naga": {
+  "Pillow Coil": {"alternate": {"name": "Lay down", "range": {"kind": "feet", "feet": 10}, "target": {"kind": "ally", "requires_state": ["ally", "not prone"]}, "effects": [{"type": "condition", "condition": "prone", "applies_to": "target"}]}},
+  "Breath Counter": {"story": true},
+  "Multiattack": {"strikes": ["Pillow Coil", "Pillow Coil"]},
+  "Give Strength": {"needs": "not deferred_damage", "range": {"kind": "feet", "feet": 5}, "target": {"kind": "ally", "requires_state": ["ally", "kind living", "wounded"]}, "cost": [[{"resource": "hit_dice", "amount": 1}]], "effects": [{"type": "hp_cost", "dice": "$hit_die", "leaves": 1, "restore_times": 2}]},
+  "Turn South": {"range": {"kind": "feet", "feet": 5}, "target": {"kind": "ally", "requires_state": "ally"}, "effects": [{"type": "movement", "applies_to": "target", "unwilling": false, "distance_ft": 10, "no_opportunity_attacks": true}]},
+  "Keep the Watch": {"when": {"kind": "ally_damaged", "range_ft": 5, "where": {"self": "not deferred_damage", "subject": "asleep|incapacitated|unconscious"}}, "effects": [{"type": "damage_modifier", "applies_to": "ally", "flat": 20}, {"type": "defer_damage", "applies_to": "self"}]}
+ },
+ "yaksha": {
+  "Feast of Steam": {"effects": [{"type": "on_event", "event": "initiative", "by": "self", "effects": [{"type": "extra_targets", "who": "ally", "exclude_self": true, "count": "any", "range_ft": 15, "effects": [{"type": "state", "name": "guest", "label": "Protected guest", "applies_to": "target", "duration": "until_end_of_scene"}]}]}]},
+  "Multiattack": {"strikes": ["Orchard Crook", "Orchard Crook"]},
+  "Orchard Crook": {"then": [{"type": "if_size_at_most", "max_size": "Large", "effects": [{"type": "paid_option", "name": "Orchard Crook", "talent": "$me", "limit": "once_per_turn", "effects": [{"type": "forced_movement", "direction": "toward", "distance_ft": 5, "applies_to": "target"}]}]}]},
+  "Scent of Home": {"use_limit": "once_per_scene", "range": {"kind": "self"}, "target": null, "effects": [{"type": "extra_targets", "who": "hostile", "range_ft": 20, "count": 4, "sight": false, "requires_state": "breath_dependent", "effects": [{"type": "save", "ability": "wis", "dc": "technique_save_dc", "applies_to": "target", "on_fail": [{"type": "condition", "condition": "charmed", "duration": "until_end_of_your_next_turn", "applies_to": "target", "condition_data": {"rule": {"no_reactions": true, "ends_on_damage": true}}}]}]}]},
+  "Bring a Chair": {"range": {"kind": "feet", "feet": 10}, "target": {"kind": "ally", "requires_state": ["ally", "size Medium"]}, "effects": [{"type": "movement", "distance_ft": 10, "applies_to": "target", "unwilling": false, "no_opportunity_attacks": true}]},
+  "First Cup": {"when": {"kind": "ally_damaged", "range_ft": 15, "where": {"subject": "guest"}}, "cost": [[{"resource": "hit_dice", "amount": 1}]], "effects": [{"type": "damage_modifier", "applies_to": "ally", "dice": "$hit_die", "times": 2}, {"type": "hp_cost", "applies_to": "self", "of_prevented": 1}]}
+ },
+ "rakshasa": {
+  "Two Rows of Teeth": {"effects": [{"type": "on_event", "event": "initiative", "by": "self", "effects": [{"type": "extra_targets", "who": "ally", "exclude_self": true, "count": 1, "range_ft": 30, "effects": [{"type": "state", "name": "ward", "label": "Ward of the mask", "applies_to": "target", "duration": "until_end_of_scene"}]}]}]},
+  "Multiattack": {"strikes": ["Carving Blade", "Carving Blade"]},
+  "Carving Blade": {"then": [{"type": "if_state", "states": ["acting"], "effects": [{"type": "if_target_state", "states": ["below_half"], "effects": [{"type": "paid_option", "name": "Carving Blade", "talent": "$me", "limit": "once_per_turn", "effects": ["$hurt2"]}]}]}]},
+  "Divide the Portion": {"area": {"shape": "cone", "size_ft": 15, "centered_on_self": true}, "target": null, "effects": [{"type": "save", "ability": "dex", "dc": "technique_save_dc", "applies_to": "creatures_in_area", "on_fail": ["$hurt"], "on_success": [{"type": "half_damage"}]}]},
+  "Open the Mask": {"range": {"kind": "feet", "feet": 10}, "target": {"kind": "enemy", "requires_state": ["not unsighted", "not braved_mask"]}, "effects": [{"type": "state", "name": "unmasked", "label": "Mask raised", "applies_to": "self", "duration": "until_start_of_your_next_turn"}, {"type": "save", "ability": "wis", "dc": "technique_save_dc", "applies_to": "target", "on_fail": [{"type": "condition", "condition": "frightened", "duration": "until_start_of_your_next_turn", "applies_to": "target"}], "on_success": [{"type": "state", "name": "braved_mask", "label": "Immune to the mask", "applies_to": "target", "duration": "until_end_of_scene"}]}]},
+  "Pay the Red Price": {"when": {"kind": "ally_damaged", "range_ft": 30, "where": {"self": "not unmasked", "subject": "ward"}}, "effects": [{"type": "damage_modifier", "applies_to": "ally", "flat": 24}, {"type": "hp_cost", "applies_to": "self", "of_prevented": 1}]}
+ },
+ "vanara": {
+  "Three Points": {"story": true},
+  "Multiattack": {"strikes": ["Knot Stick", "Knot Stick"]},
+  "Knot Stick": {"then": [{"type": "if_state", "states": ["swung"], "effects": [{"type": "if_size_at_most", "max_size": "Medium", "effects": [{"type": "forced_movement", "applies_to": "target", "direction": "away", "distance_ft": 5}]}, {"type": "remove_condition", "condition": "state.swung", "applies_to": "self"}]}]},
+  "Close the Net": {"use_limit": "once_per_scene", "range": {"kind": "feet", "feet": 25}, "area": {"shape": "square", "size_ft": 10}, "target": null, "effects": [{"type": "save", "requires_state": "size Large", "ability": "dex", "dc": "technique_save_dc", "applies_to": "creatures_in_area", "on_fail": [{"type": "condition", "condition": "restrained", "applies_to": "target", "duration": "until_removed", "action_escape": {"name": "Woven net", "skill": "Athletics", "ability": "str"}}, {"type": "bound_object", "name": "Woven net", "kind": "net", "material": "silk", "ac": 11, "hp": 8, "guards": ["restrained"], "native_lifecycle": true}]}]},
+  "Take the High Rope": {"needs": "natural 5 support", "range": {"kind": "self"}, "target": null, "effects": [{"type": "state", "name": "swinging", "label": "On the rope", "applies_to": "self", "duration": "until_end_of_turn"}, {"type": "movement", "applies_to": "self", "distance_ft": 20, "no_opportunity_attacks": true}, {"type": "on_event", "event": "moved", "by": "self", "self": "moved 10 in swinging", "limit": "once_per_turn", "effects": [{"type": "state", "name": "swung", "label": "Swinging strike", "applies_to": "self", "duration": "until_end_of_turn"}]}]},
+  "Inspect the Knot": {"story": true}
+ },
+ "reef_kin": {
+  "Clear Second Lid": {"story": true},
+  "Multiattack": {"strikes": ["Shell Pick", "Shell Pick"]},
+  "Shell Pick": {"then": []},
+  "Bubble Train": {"needs": "in_water", "area": {"shape": "line", "size_ft": 30, "width_ft": 5, "centered_on_self": true}, "target": null, "effects": [{"type": "zone", "applies_to": "creatures_in_area", "name": "Bubble Train", "duration": "until_start_of_your_next_turn", "obscured": "heavy"}, {"type": "extra_targets", "who": "ally", "exclude_self": true, "count": 1, "range_ft": 30, "sight": false, "requires_state": [["in_water", "inside bubble train"]], "effects": [{"type": "forced_movement", "applies_to": "target", "direction": "up", "distance_ft": 20}]}]},
+  "Ballast": {"needs": "in_water", "range": {"kind": "self"}, "target": null, "effects": [{"type": "forced_movement", "applies_to": "self", "direction": "down", "distance_ft": 15}]},
+  "Pearl Wink": {"when": {"kind": "attacked", "range_ft": 30, "where": {"actor": "not unseen", "self": "bright light"}}, "effects": [{"type": "save", "ability": "con", "dc": "technique_save_dc", "applies_to": "target", "on_fail": [{"type": "disadvantage", "applies_to": "target", "roll_target": {"kind": "attack", "next": true}, "expires_on": "END_OF_CURRENT_TURN"}]}]}
+ },
+ "kinnara": {
+  "One Foot on Each Side": {"effects": [{"type": "on_event", "event": "save_forced", "on": "self", "subject": "on ground stairs", "against": ["prone"], "effects": [{"type": "advantage", "applies_to": "self", "roll_target": {"kind": "save", "next": true}, "duration": "until_end_of_turn"}]}]},
+  "Multiattack": {"strikes": ["Spur", "Spur"]},
+  "Spur": {"then": [{"type": "if_target_state", "states": ["on ground iron,metal"], "effects": [{"type": "condition", "condition": "no_opportunity_attacks", "on": "against you", "applies_to": "target", "duration": "until_end_of_turn"}]}]},
+  "Broken March": {"area": {"shape": "line", "size_ft": 30, "width_ft": 5, "centered_on_self": true}, "target": null, "effects": [{"type": "save", "requires_state": "hearing", "ability": "con", "dc": "technique_save_dc", "applies_to": "creatures_in_area", "on_fail": ["$hurt", {"type": "condition", "condition": "prone", "applies_to": "target"}], "on_success": [{"type": "half_damage"}]}]},
+  "Over the Rank": {"needs": "feet 5", "range": {"kind": "self"}, "target": null, "effects": [{"type": "rider_step", "distance_ft": 15, "mode": "impulse", "use_movement": true}]},
+  "Supply the Beat": {"when": {"kind": "creature_save_failed", "range_ft": 30, "where": {"subject": ["ally", "hearing"], "against": ["frightened", "prone"]}}, "cost": [[{"resource": "hit_dice", "amount": 1}]], "effects": [{"type": "attack_modifier", "applies_to": "ally", "roll_target": {"kind": "save"}, "this_save": true, "dice": "$hit_die"}]}
+ },
+ "garuda": {
+  "Messenger Plumage": {"story": true},
+  "Multiattack": {"strikes": ["Hooked Talon", "Hooked Talon"]},
+  "Hooked Talon": {"then": [{"type": "if_state", "states": ["acting"], "effects": [{"type": "if_state", "states": ["descended 20"], "effects": [{"type": "if_state", "states": ["not grappling"], "effects": [{"type": "if_size_at_most", "max_size": "Medium", "effects": [{"type": "paid_option", "name": "Hooked Talon", "talent": "$me", "limit": "once_per_turn", "effects": [{"type": "condition", "condition": "grappled", "until_escape": true, "applies_to": "target"}]}]}]}]}]}]},
+  "Break the Front": {"needs": "descended 20", "area": {"shape": "sphere", "size_ft": 10, "centered_on_self": true}, "target": null, "effects": [{"type": "save", "ability": "str", "dc": "technique_save_dc", "applies_to": "creatures_in_area", "on_fail": ["$hurt", {"type": "forced_movement", "direction": "away", "distance_ft": 10, "applies_to": "target"}], "on_success": [{"type": "half_damage"}]}]},
+  "Roll the Message": {"story": true},
+  "Updraught": {"when": {"kind": "starts_falling", "range_ft": 20, "where": {"subject": ["ally", "size Medium", "not unseen"], "self": ["flying", "not grappling"]}}, "effects": [{"type": "movement", "mode": "fly", "applies_to": "self", "distance_ft": 20, "direction": "toward"}, {"type": "if_target_state", "states": ["in_strike_reach"], "effects": [{"type": "state", "name": "caught", "label": "Caught in flight", "duration": "until_removed", "applies_to": "target", "rule": {"flight_suspended": true, "ends_beyond_ft": 10}}]}]}
+ },
+ "open_palm": {
+  "Water in the Palm": {"story": true},
+  "Multiattack": {"strikes": ["Ferry Pole", "Ferry Pole"]},
+  "Jam a Spillway": {"needs": "natural 5 water|in_water", "area": {"shape": "line", "size_ft": 10, "width_ft": 5, "centered_on_self": true}, "target": null, "effects": [{"type": "zone", "applies_to": "creatures_in_area", "zone_spec": {"name": "Jammed spillway", "shape": "line", "size_ft": 10, "width_ft": 5, "duration": {"kind": "until_start_of_your_next_turn"}, "triggers": [{"on": ["enter"], "name": "Cross the pole", "who": "hostile", "effects": [{"type": "if_target_state", "states": ["in_water"], "effects": [{"type": "save", "ability": "str", "dc": "technique_save_dc", "applies_to": "target", "on_fail": [{"type": "stop_movement"}, {"type": "speed", "becomes": 0, "applies_to": "target", "duration": "until_end_of_turn"}]}]}]}]}}]},
+  "Set the Feet": {"range": {"kind": "self"}, "target": null, "effects": [{"type": "state", "name": "feet_set", "label": "Feet set", "applies_to": "self", "duration": "until_start_of_your_next_turn", "rule": {"save_against": {"mode": "ADVANTAGE", "abilities": ["STR"]}, "ends_on_move": true}}]},
+  "Pole Vault": {"when": {"kind": "moved", "includes_self": true, "where": {"by": "self", "self": "came into water"}}, "effects": [{"type": "rider_step", "mode": "impulse", "distance_ft": 10, "no_oa": true}]}
+ },
+ "red_thread": {
+  "Palm Eyes": {"story": true},
+  "Multiattack": {"strikes": ["Awl", "Awl"]},
+  "Stitch Shut": {"needs": "not foe 60 stitched", "range": {"kind": "feet", "feet": 5}, "target": {"kind": "enemy"}, "effects": [{"type": "save", "ability": "dex", "dc": "technique_save_dc", "applies_to": "target", "on_fail": [{"type": "state", "name": "stitched", "label": "Hand stitched to coat", "duration": "until_removed", "applies_to": "target", "rule": {"hands_busy": 1}}, {"type": "bound_object", "name": "Stitch", "ac": 10, "hp": 5, "guards": ["state.stitched"]}]}, {"type": "bearer_action", "state": "stitched", "name": "Free hand", "economy": "action", "release": true, "effects": []}]},
+  "Spool Out": {"needs": "moved 5", "range": {"kind": "self"}, "target": null, "effects": [{"type": "zone", "applies_to": "self", "zone_spec": {"name": "Trip Line", "shape": "path", "squares": "3", "at_once": 1, "duration": {"kind": "until_end_of_scene"}, "triggers": [{"on": ["enter"], "who": "any", "name": "Trip line", "effects": [{"type": "save", "ability": "dex", "dc": "technique_save_dc", "applies_to": "target", "on_fail": [{"type": "condition", "condition": "prone", "applies_to": "target"}]}, {"type": "end_areas", "own": "trip line"}]}]}}]},
+  "Catch the Shaft": {"when": {"kind": "ally_damaged", "range_ft": 10, "ranged_only": true, "where": {"subject": "not unseen", "self": "empty_handed", "with": ["bow", "crossbow", "longbow", "shortbow"]}}, "effects": [{"type": "damage_modifier", "applies_to": "ally", "dice": "$dice"}]}
+ },
+ "cranes_shadow": {
+  "Flight Line": {"story": true},
+  "Multiattack": {"strikes": ["Sky Hook", "Sky Hook"]},
+  "Pin the Kite": {"needs": "not foe 60 hooked", "range": {"kind": "feet", "feet": 30}, "target": {"kind": "enemy", "requires_state": ["flying", "size Large"]}, "effects": [{"type": "save", "ability": "dex", "dc": "technique_save_dc", "applies_to": "target", "on_fail": ["$hurt", {"type": "forced_movement", "direction": "down", "distance_ft": 15, "applies_to": "target"}, {"type": "condition", "condition": "hooked", "applies_to": "target", "duration": "until_removed", "condition_data": {"cannot_gain_altitude": true}}, {"type": "bound_object", "name": "Hooked cord", "ac": 11, "hp": 6, "guards": ["hooked"]}]}]},
+  "Walk the Drip": {"range": {"kind": "self"}, "target": null, "effects": [{"type": "movement", "applies_to": "self", "distance_ft": 15, "no_opportunity_attacks": true}]},
+  "Interpose a Shadow": {"when": {"kind": "enters_range", "range_ft": 5, "at_step": true, "where": {"self": "near_ally", "descending": true, "subject": "not unseen"}}, "strike": "Sky Hook", "then": [{"type": "stop_movement", "back": true}], "effects": ["$strike"]}
+ },
+ "grandmother_kiln": {
+  "Unequal Cooling": {"story": true},
+  "Multiattack": {"strikes": ["Firing Paddle", "Firing Paddle"]},
+  "Clay Blanket": {"uses": "pots", "range": {"kind": "feet", "feet": 5}, "target": {"kind": "one_creature"}, "effects": [{"type": "if_target_state", "states": ["ally"], "effects": [{"type": "resistance", "applies_to": "target", "damage_types": ["fire"], "duration": "until_start_of_your_next_turn"}, {"type": "speed", "applies_to": "target", "amount": -10, "duration": "until_start_of_your_next_turn"}]}, {"type": "if_target_state", "states": ["enemy"], "effects": [{"type": "save", "ability": "dex", "dc": "technique_save_dc", "applies_to": "target", "on_fail": [{"type": "resistance", "applies_to": "target", "damage_types": ["fire"], "duration": "until_start_of_your_next_turn"}, {"type": "speed", "applies_to": "target", "amount": -10, "duration": "until_start_of_your_next_turn"}]}]}]},
+  "Close the Vent": {"range": {"kind": "self"}, "target": null, "effects": [{"type": "state", "name": "behind_door", "label": "Half Cover behind the furnace door", "applies_to": "self", "duration": "until_removed", "rule": {"cover": 2, "ends_on_move": true}}]},
+  "Kiln Lip": {"uses": "pots", "when": [{"kind": "damaged", "damage_types": ["fire"]}, {"kind": "ally_damaged", "range_ft": 5, "damage_types": ["fire"]}], "effects": [{"type": "damage_modifier", "applies_to": "ally", "dice": "$dice", "only_damage_types": ["fire"]}]}
+ },
+ "guest_at_dusk": {
+  "One Beat Late": {"story": true},
+  "Multiattack": {"strikes": ["Latch Knife", "Latch Knife"]},
+  "Held Door": {"range": {"kind": "feet", "feet": 5}, "target": null, "effects": [{"type": "zone", "applies_to": "creatures_in_area", "name": "Barred doorway", "duration": "until_removed", "at_once": 1, "wall": {"placement": "doorway", "length_ft": 10, "height_ft": 10, "blocks_movement": true, "material": "wood", "object": {"ac": 14, "hp": 12, "scope": "wall"}}}, {"type": "bearer_action", "needs": "near 5 barred doorway", "economy": "action", "name": "Force the door", "effects": [{"type": "skill_check", "ability": "str", "skill": "Athletics", "applies_to": "self", "on_success": [{"type": "end_areas", "own": "barred doorway", "giver": true}]}]}]},
+  "Two Knocks": {"range": {"kind": "feet", "feet": 5}, "target": {"kind": "ally", "requires_state": ["ally", "can_react", "can hide"]}, "effects": [{"type": "target_reaction", "options": [{"label": "Hide", "effects": [{"type": "hide"}]}]}]},
+  "Behind the Guest": {"when": {"kind": "moved", "range_ft": 5, "any_subject": true, "where": {"subject": "crossed a threshold"}}, "effects": [{"type": "rider_step", "distance_ft": 5, "no_oa": true}]}
+ },
+ "broken_tusk": {
+  "Boar": {"story": true},
+  "Multiattack": {"strikes": ["Casting Hammer", "Casting Hammer"]},
+  "Cast Off": {"use_limit": "once_per_scene", "area": {"shape": "cone", "size_ft": 15, "centered_on_self": true}, "target": null, "effects": [{"type": "save", "ability": "dex", "dc": "technique_save_dc", "applies_to": "creatures_in_area", "on_fail": ["$hurt", {"type": "state", "name": "showered", "label": "No Reactions", "applies_to": "target", "duration": "until_start_of_next_turn", "rule": {"no_reactions": true}}], "on_success": [{"type": "half_damage"}]}]},
+  "Brace the Mould": {"range": {"kind": "self"}, "target": null, "effects": [{"type": "state", "name": "braced_mould", "label": "Braced", "applies_to": "self", "duration": "until_start_of_your_next_turn", "rule": {"save_against": {"mode": "ADVANTAGE", "against": ["forced_movement", "prone"]}, "ends_on_move": true}}]},
+  "Tusk Catch": {"when": {"kind": "damaged", "where": {"melee": true, "of": ["weapon"]}}, "cost": [[{"resource": "hit_dice", "amount": 1}]], "effects": [{"type": "damage_modifier", "applies_to": "self", "dice": "$hit_die", "times": 2}, {"type": "choose_effects", "name": "Caught weapon", "only_if_zero": true, "applies_to": "target", "chooser": "target", "options": [{"label": "Release weapon", "effects": [{"type": "condition", "condition": "disarmed", "applies_to": "target"}]}, {"label": "Stay in reach", "effects": [{"type": "condition", "condition": "weapon_caught", "applies_to": "target", "duration": "until_start_of_its_next_turn", "condition_data": {"tether_ft": 5, "label": "Weapon caught"}}]}]}]}
+ },
+ "hundred_grafts": {
+  "Pear": {"story": true},
+  "Multiattack": {"strikes": ["Grafting Hook", "Grafting Hook"]},
+  "Splint and Bind": {"range": {"kind": "feet", "feet": 5}, "target": {"kind": "ally", "requires_state": ["ally", "kind living", "wounded|bleeding"]}, "cost": [[{"resource": "hit_dice", "amount": 1}]], "effects": [{"type": "healing", "applies_to": "target", "dice": "$hit_die", "flat": 3, "until_dash": "until_start_of_its_next_turn"}, {"type": "end_effect", "applies_to": "target", "select": "any", "conditions": ["bleeding"], "count": "all"}]},
+  "Set a Scion": {"story": true},
+  "Take the Cut": {"when": [{"kind": "damaged", "damage_types": ["slashing"]}, {"kind": "ally_damaged", "range_ft": 5, "damage_types": ["slashing"]}], "effects": [{"type": "damage_modifier", "applies_to": "ally", "dice": "$dice", "only_damage_types": ["slashing"]}]}
+ },
+ "red_gills": {
+  "Carp": {"story": true},
+  "Multiattack": {"strikes": ["Fan Rib", "Fan Rib"]},
+  "Offer Safe Passage": {"needs": "in_water|natural 5 water", "area": {"shape": "line", "size_ft": 20, "width_ft": 5, "centered_on_self": true}, "target": null, "effects": [{"type": "zone", "name": "Floating route", "applies_to": "creatures_in_area", "duration": "until_start_of_your_next_turn"}, {"type": "extra_targets", "who": "ally", "exclude_self": true, "range_ft": 20, "requires_state": [["in_water", "inside floating route"]], "count": 3, "effects": [{"type": "movement", "applies_to": "target", "unwilling": false, "distance_ft": 10, "no_opportunity_attacks": true}]}]},
+  "Veil of Silt": {"needs": "in_water", "area": {"shape": "sphere", "size_ft": 5, "centered_on_self": true}, "target": null, "effects": [{"type": "zone", "name": "Silt", "applies_to": "creatures_in_area", "duration": "until_start_of_your_next_turn", "obscured": "heavy"}]},
+  "Turn Belly": {"when": {"kind": "missed", "melee_only": true, "where": {"self": "in_water"}}, "effects": [{"type": "movement", "applies_to": "self", "distance_ft": 10, "no_opportunity_attacks": true}, {"type": "stand_up", "applies_to": "self"}]}
+ },
+ "lamp_eater": {
+  "Moth": {"story": true},
+  "Multiattack": {"strikes": ["Paper Knife", "Paper Knife"]},
+  "Marginalia": {"range": {"kind": "feet", "feet": 5}, "area": {"shape": "cube", "size_ft": 10}, "target": null, "effects": [{"type": "save", "ability": "dex", "dc": "technique_save_dc", "applies_to": "creatures_in_area", "on_fail": [{"type": "exposed", "benefits": "invisible", "against": "anyone", "duration": "until_start_of_your_next_turn", "applies_to": "target"}]}, {"type": "bearer_action", "state": "exposed.invisible.anyone", "name": "Brush off dust", "economy": "action", "release": true, "effects": []}]},
+  "Collate": {"story": true},
+  "Save the Record": {"story": true}
+ },
+ "mongoose_yao": {
+  "Mongoose": {"story": true},
+  "Multiattack": {"strikes": ["Catch Stick", "Catch Stick"]},
+  "Fork to Floor": {"range": {"kind": "feet", "feet": 5}, "target": {"kind": "enemy"}, "effects": [{"type": "attack", "attack_kind": "unarmed", "name": "Catch Stick", "reach_ft": 5, "count": 1, "on_hit": [{"type": "condition", "condition": "pinned", "applies_to": "target", "duration": "until_removed", "condition_data": {"reach_ft": 5, "rule": {"speed_zero": true}}, "action_escape": {"name": "Pinned limb", "skill": "Athletics", "ability": "str"}}], "on_miss": []}]},
+  "Low Crawl": {"range": {"kind": "feet", "feet": 5}, "target": {"kind": "enemy", "requires_state": "not unseen"}, "effects": [{"type": "condition", "condition": "prone", "applies_to": "self"}, {"type": "rider_step", "distance_ft": 10, "no_oa_from_target": true}]},
+  "Wrong End": {"when": {"kind": "missed", "range_ft": 5, "where": {"with": ["bite"]}}, "effects": [{"type": "choose_effects", "name": "Wrong End", "applies_to": "self", "options": [{"label": "Step", "effects": [{"type": "movement", "applies_to": "self", "distance_ft": 5, "no_opportunity_attacks": true}]}, {"label": "Swap", "effects": [{"type": "swap_places", "applies_to": "self", "with": "ally", "within_ft": 5}]}]}]}
+ },
+ "leopard_yao": {
+  "Leopard": {"story": true},
+  "Multiattack": {"strikes": ["Roof Knife", "Roof Knife"]},
+  "Cut a Way Down": {"needs": "not low 0", "range": {"kind": "self"}, "target": null, "effects": [{"type": "forced_movement", "applies_to": "self", "direction": "down", "distance_ft": 20, "on_collision": [{"type": "extra_targets", "who": "hostile", "range_ft": 5, "count": 1, "effects": [{"type": "save", "ability": "dex", "dc": "technique_save_dc", "applies_to": "target", "on_fail": [{"type": "condition", "condition": "prone", "applies_to": "target"}]}]}]}]},
+  "Tread the Ridge": {"needs": "can hide", "range": {"kind": "self"}, "target": null, "effects": [{"type": "hide"}]},
+  "Follow the Leap": {"when": {"kind": "leaves_reach", "range_ft": 5, "where": {"subject": "leapt 5"}}, "effects": [{"type": "rider_step", "distance_ft": 15, "mode": "impulse", "visible_destination": true, "no_oa_from_target": true}]}
+ },
+ "peacock_yao": {
+  "Peacock": {"story": true},
+  "Multiattack": {"strikes": ["Fan Guard", "Fan Guard"]},
+  "Many Eyes": {"needs": ["illuminated", "friend 120 ally"], "area": {"shape": "cone", "size_ft": 15, "centered_on_self": true}, "target": null, "effects": [{"type": "save", "requires_state": "not unsighted", "ability": "wis", "dc": "technique_save_dc", "applies_to": "enemies_in_area", "on_fail": [{"type": "mark", "mark": "Dazzled", "applies_to": "target", "duration": "until_start_of_your_next_turn"}]}, {"type": "extra_targets", "who": "ally", "exclude_self": true, "range_ft": 120, "count": 1, "effects": [{"type": "state", "name": "concealed_by_fan", "label": "Concealed by the fan", "duration": "until_start_of_your_next_turn", "applies_to": "target", "rule": {"veil": "hostile", "veil_against": "Dazzled", "veil_sense": "sight"}}]}]},
+  "Fold the Train": {"needs": "illuminated", "range": {"kind": "feet", "feet": 5}, "target": {"kind": "enemy", "requires_state": "not unsighted"}, "effects": [{"type": "condition", "condition": "no_opportunity_attacks", "on": "against you", "duration": "until_end_of_turn", "applies_to": "target"}]},
+  "Show the Fault": {"when": {"kind": "starts_hiding", "range_ft": 30, "where": {"subject": ["bright light", "not unseen"]}}, "effects": [{"type": "disadvantage", "applies_to": "target", "roll_target": {"kind": "check", "checks": ["Stealth"], "next": true}, "duration": "until_end_of_turn"}]}
+ },
+ "ram_yao": {
+  "Ram": {"story": true},
+  "Multiattack": {"strikes": ["Malus", "Malus"]},
+  "Test the Hinge": {"range": {"kind": "feet", "feet": 5}, "target": null, "effects": [{"type": "object_damage", "needs": ["structure"], "dice": "$dice", "damage_types": ["bludgeoning"], "on_destroy": {"radius_ft": 5, "effects": [{"type": "save", "ability": "dex", "dc": "technique_save_dc", "applies_to": "target", "on_fail": ["$hurt2", {"type": "condition", "condition": "prone", "applies_to": "target"}]}]}}]},
+  "Square Up": {"range": {"kind": "self"}, "target": null, "effects": [{"type": "rider_step", "distance_ft": 5}, {"type": "state", "name": "squared", "label": "Braced against a push", "applies_to": "self", "duration": "until_removed", "passive_traits": [{"kind": "effective_size", "roles": ["resist"], "purposes": ["forced", "shove"], "steps": 1}], "rule": {"ends_on_move": true}}]},
+  "Keep the Gap": {"story": true}
+ },
+ "tortoise_yao": {
+  "Tortoise": {"story": true},
+  "Multiattack": {"strikes": ["Measure Rod", "Measure Rod"]},
+  "Find the Old Road": {"area": {"shape": "sphere", "size_ft": 20, "centered_on_self": true}, "target": null, "effects": [{"type": "zone", "applies_to": "creatures_in_area", "zone_spec": {"name": "Old paving", "shape": "sphere", "size_ft": 20, "duration": {"kind": "one_minute"}, "inside": [{"id": "paving", "name": "Old paving", "who": "ally", "rule": {"ignore_difficult": true}}]}}]},
+  "Plant the Rod": {"range": {"kind": "feet", "feet": 5}, "area": {"shape": "square", "size_ft": 5}, "target": null, "effects": [{"type": "zone", "applies_to": "creatures_in_area", "zone_spec": {"name": "Planted rod", "shape": "square", "size_ft": 5, "at_once": 1, "duration": {"kind": "until_removed"}, "inside": [{"id": "rod", "name": "Planted rod", "who": "ally", "rule": {"save_against": {"mode": "ADVANTAGE", "against": ["prone"]}}}]}}]},
+  "Still Here": {"when": {"kind": "moved", "at_step": true, "min_move_ft": 5, "range_ft": 5, "where": {"subject": ["size Large", "not unseen"]}}, "effects": [{"type": "save", "ability": "str", "dc": "technique_save_dc", "applies_to": "target", "on_fail": [{"type": "stop_movement"}]}]}
+ }
+}

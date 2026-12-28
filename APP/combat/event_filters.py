@@ -91,7 +91,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   "anyone": true: whoever they hit; "weapons": 2: with that many different weapons (see other_weapon);
                   "origins": 2, "group": "pack": hits from that many different creatures of this group in this action
   natural         the die showed one of these ([1], [20]), an "even" or an "odd" number
-  pushed, blocked true: a push (not a pull); a push or pull that something solid stopped
+  pushed, blocked true: a push (false: a pull); a push or pull that something solid stopped
   spent           what the activation this belongs to has cost whoever did it: a resource id, or any of several
   support         "support" only: "healing", "temp_hp" or "damage_reduction"
   paid            true: only a technique its user pays CP for
@@ -841,6 +841,9 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .senses import sees_true_body
 
         return not sees_true_body(engine, who, owner)
+    if state == "hearing":  # the subject can hear the owner
+        from .speech import can_hear_from, silenced
+        return not silenced(owner) and can_hear_from(engine, owner, who)
     if state == "unheard":
         from .speech import can_hear_from
         return not can_hear_from(engine, who, owner)
@@ -906,7 +909,9 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
 
         return who.position.z > 0 and remains_aloft(engine, who)
     if state == "grounded" or state.startswith("grounded "):  # "grounded 10": at most that many feet above firm ground
-        return who.position.z * 5 <= int(state[9:] or 0) and not _in_state(engine, owner, who, "in_water|incorporeal")
+        from .motion import firm_ground
+        return (who.position.z * 5 <= int(state[9:] or 0) and not _in_state(engine, owner, who, "incorporeal")
+                and (not _in_state(engine, owner, who, "in_water") or firm_ground(engine, who, "water")))
     if state.startswith(("beside ground ", "on ground ")):  # "beside ground fire,smoke": in or next to ground of one of these kinds
         where, _, kinds = state.partition(" ground ")
         return _on_ground(engine, who, set(kinds.split(",")), 1 if where == "beside" else 0)
@@ -917,11 +922,18 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .falling import plan_distance
 
         return plan_distance(engine, who) <= int(state[4:])
-    if state in ("in_water", "came into water"):
+    if state in ("in_water", "came into water", "left water"):
         from .movement_history import latest_start
         from .swimming import in_water
 
-        return in_water(engine, who, who.position) and (state == "in_water" or not in_water(engine, who, latest_start(engine, who)))
+        wet = in_water(engine, who, who.position)
+        if state == "in_water":
+            return wet
+        from .movement_steps import route
+        path = route(engine, who).get("path") or ()
+        index = path.index(who.position) if who.position in path else 0
+        before = path[index - 1] if index else latest_start(engine, who)
+        return wet == (state == "came into water") and wet != in_water(engine, who, before)
     if state.startswith(("cl below ", "cl above ")):  # "cl below 6": its Cultivation Level is at least 6 lower than the owner's
         from .source_authority import effective_level
 
@@ -984,6 +996,9 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
     if state == "last_standing":  # nobody else of its side is still up
         return not any(other.active and other.current_hp > 0 and other.team_id == who.team_id and other.entity_id != who.entity_id
                        for other in engine.state.actors.values())
+    if state == "can hide":
+        from .stealth import can_hide
+        return can_hide(engine, who)
     if state == "covered":  # behind cover from an enemy
         return any(foe.active and opposed(foe, who) and engine._cover_bonus_actor_to_actor(foe, who)
                    for foe in engine.state.actors.values())
@@ -1002,6 +1017,8 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return who.entity_id in engine._event_told["reached"]
     if state == "still":
         return not any(len(route) > 1 for route in walked_routes(engine, who, "TURN_ENDED"))
+    if state == "fewer hp":
+        return who.current_hp < owner.current_hp
     if state.startswith("at most "):  # "at most 50 hp"
         return who.current_hp <= int(state.split()[2])
     if state == "breath_dependent":
@@ -1158,6 +1175,9 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .creature_types import types_for
 
         return bool(set(types_for(who)) - {"humanoid"}) and who.armor_class >= int(state.split()[1]) and not wears_body_armor(engine, who)
+    if state in ("bright light", "illuminated"):
+        from .lighting import BRIGHT, DIM, seen_level
+        return seen_level(engine, None, who.position) >= (BRIGHT if state == "bright light" else DIM)
     if state == "magical_darkness":
         from .zones import _inside, heavy_zones, scope
 
@@ -1203,10 +1223,10 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .hold_position import grappled_by
 
         return who in grappled_by(engine, owner)
-    if state == "grappling":
+    if state == "grappling" or state.startswith("grappling "):
         from .hold_position import grappled_by
 
-        return bool(grappled_by(engine, who))
+        return len(grappled_by(engine, who)) >= int(state[10:] or 1)
     if state == "reaction spent":
         return not who.reaction_available
     if state.startswith("affected by "):
@@ -1443,8 +1463,9 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return _bled(engine, owner, who)
     if state == "hit_before":
         return _hit_before(engine, owner, who)
-    if state == "near_ally":
+    if state == "near_ally" or state.startswith("near_ally "):
         return any(ally.active and ally is not owner and ally.team_id == owner.team_id and engine._distance_actor_to_actor(ally, who) <= 5
+                   and (state == "near_ally" or _in_state(engine, owner, ally, state[10:]))
                    for ally in engine.state.actors.values())
     if state == "in_strike_reach":
         from .weapon_delivery import own_strike
@@ -1460,6 +1481,9 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .roof_movement import faces
 
         return bool(faces(engine, who, who.position, include_virtual=False))
+    if state == "repairable_ground":
+        from .terrain_patches import terrain_repair_options
+        return bool(terrain_repair_options(engine, who, bare=True))
     if state.startswith("repairable "):
         from .effect_cover import repairable
         return bool(repairable(engine, who, int(state.split()[1])))
@@ -1638,6 +1662,11 @@ def natural_ground(engine: Any, at: Any, kind: str, feet: int = 0) -> bool:
     names, reach = set(terrain_rules()["natural_ground"][kind]), feet // engine.grid.square_size_ft
     document, x, y = engine.battlefield_document or {}, at.x, at.y
     close = lambda cell: max(abs(cell[0] - x), abs(cell[1] - y)) <= reach  # noqa: E731
+    if kind == "support" and (any(close(cell) for cell in engine.grid.blocked) or any(
+            not obj.destroyed and obj.object_kind in names and close((obj.position.x, obj.position.y)) for obj in engine.state.objects.values())):
+        return True
+    if kind == "water" and any(close(cell) for cell in engine.grid.terrain_spans.get("WATER", {})):
+        return True
     grounds = document.get("grounds") or ()
     if any(close(cell) for row in grounds if row["name"] in names for cell in row["cells"]):
         return True
@@ -1695,6 +1724,8 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
     from .paid_relocation import paid
 
     actor, subject = event.get("actor"), event.get("subject") or event.get("actor")
+    if line.get("across_water") and _in_state(engine, owner, actor, "in_water") == _in_state(engine, owner, subject, "in_water"):
+        return False
     if not ready(engine, owner, line, subject):
         return False
     if line.get("see_source"):
@@ -1937,7 +1968,9 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
             return False
     if "melee" in line and line["melee"] == bool(event.get("ranged")):
         return False
-    if any(line.get(limit) and not event.get(limit) for limit in ("pushed", "blocked", "rose")):
+    if "pushed" in line and line["pushed"] != event.get("pushed"):
+        return False
+    if any(line.get(limit) and not event.get(limit) for limit in ("blocked", "rose")):
         return False
     if line.get("again") and not event.get("again"):  # a mark it already bore is placed anew
         return False

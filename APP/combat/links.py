@@ -94,6 +94,16 @@ def tied(ctx: Any, row: dict[str, Any]) -> None:
             _reel(ctx, held, first, other, row["reel_ft"], bool(row.get("instead")))
         if row.get("ends"):
             engine._remove_condition_instance(first, key, ctx.source)
+        if other and row.get("give_hp"):
+            # A willing donor chooses a direct loss it can survive; no other end may pay.
+            most = min(row["give_hp"], first.current_hp - 1, other.maximum_hp - other.current_hp)
+            if most > 0:
+                amounts = [str(n) for n in range(most, 0, -1)]
+                gift = pick(engine, first, "give_hp", row["name"], amounts, subject=other, intent=ctx.intent,
+                            labels={n: f"Give {n} HP to {other.display_name}" for n in amounts}, preferred=amounts[:1])
+                if gift:
+                    run_effects(replace(ctx, actor=first, target=other, targets=[other]),
+                                [{"type": "hp_cost", "amount": int(gift[0]), "restore_times": 1}])
         if other and row.get("effects"):
             run_effects(replace(ctx, target=other, targets=[other]), row["effects"])
 

@@ -995,6 +995,9 @@ def occupancy(engine: Any, actor: Any, *, grips: dict[str, int] | None = None) -
         key = part or next((p for p in hands if p not in occupied), f"occupied:overflow:{len(occupied)}")
         occupied.setdefault(key, []).append(who)
 
+    for held in actor.conditions.values():
+        for _ in range(((held.data or {}).get("rule") or {}).get("hands_busy", 0)):
+            place("hold:" + held.instance_id)
     for _, row in sorted(physical_holds(engine, actor), key=lambda item: (item[1].applied_sequence, item[1].instance_id)):
         place("hold:" + row.instance_id, (row.data or {}).get("grappling_part"))
     extra = stolen_object_hands(engine, actor)

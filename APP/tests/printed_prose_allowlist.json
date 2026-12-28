@@ -20,6 +20,7 @@
  {"files": ["combat/rules/acquisition_choices.json", "combat/rules/table_growth_choices.json"], "keys": ["prompt"], "reason": "NOTE: the question asked above a printed choice"},
  {"files": ["combat/rules/*.json"], "keys": ["authority", "gm", "note", "reason", "why"], "reason": "NOTE: why a table row is set the way it is"},
  {"files": ["combat/rules/summons.json"], "keys": ["label"], "reason": "TYPED: button and log labels of a printed ability"},
+ {"files": ["combat/rules/creatures/*"], "keys": ["label", "needs", "requires_state", "subject"], "reason": "TYPED: labels of a creature's printed ability, and the states and places it asks for in the engine's own words (\"came into water|left water\")"},
  {"files": ["combat/rules/feature_blocks.d/*"], "keys": ["label", "name", "other", "reading", "requires_self", "roller", "self"], "reason": "TYPED: labels and one-line results the fight log and sheet show beside the printed text, and the user's own state a block needs"},
  {"files": ["non_aspect_authority/authority/*ndex*"], "keys": ["authority", "authority_note", "authority_notes", "cultivation_check", "index_release", "maximum_formula", "reason", "release", "save_dc"], "reason": "NOTE: about the index files, and formulas put together from the printed ones"},
  {"files": ["non_aspect_authority/authority/owner_subpaths.d/*"], "keys": ["authority_note", "primary_identity", "primary_loop", "primary_role", "role_family"], "reason": "NOTE: summary fields of a subpath whose rules are quoted from the Bible"},

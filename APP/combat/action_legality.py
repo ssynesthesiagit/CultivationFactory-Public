@@ -643,12 +643,17 @@ def dazed_no_reaction(engine: Any, reactor: Any, other: Any) -> bool | None:
 
 
 def no_attacks(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
-    if action is None or action.target_kind not in ("HOSTILE_ENTITY", "CELL") or not actor.conditions:
+    if action is None or action.target_kind not in ("HOSTILE_ENTITY", "CELL"):
         return None
 
+    from .motion import _active
+    occupied = _active(engine, actor, "occupied")
+    if not occupied and not actor.conditions:
+        return None
     typed = (action.parameters or {}).get("typed") or {}
     rules = [rule for held, rule in condition_rule_instances(actor)  # one tied to a weapon speaks of that weapon only
              if not (held.data or {}).get("weapon") or held.data["weapon"] == weapon_identity(engine, action.source_definition_id, typed, action.parameters)]
+    rules.extend(occupied)
     broken = {word for rule in rules for word in rule.get("weapon_loses") or ()} - {"reach"}  # no shot, or no throw, with a broken weapon
     if any(rule.get("no_attacks") and (typed.get("weapon") or rule["no_attacks"] != "weapon") for rule in rules):  # "weapon": only attacks with one are refused
         return False

@@ -345,8 +345,8 @@
          {
           "kind": "creature_d20",
           "where": {
-           "by": "enemy",
-           "actor": "conditioned_check"
+           "on": "enemy",
+           "subject": "conditioned_check"
           },
           "rolls": [
            "check"

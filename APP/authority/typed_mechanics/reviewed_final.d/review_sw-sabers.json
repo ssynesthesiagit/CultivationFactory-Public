@@ -2753,7 +2753,7 @@
        "buried"
       ],
       "where": {
-       "by": "enemy",
+       "on": "enemy",
        "subject": "buried"
       }
      }

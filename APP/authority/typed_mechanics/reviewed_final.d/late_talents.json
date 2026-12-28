@@ -4235,7 +4235,7 @@
        ],
        "range_ft": 60,
        "where": {
-        "on": "enemy",
+        "by": "enemy",
         "self": "fate_die_added"
        }
       }

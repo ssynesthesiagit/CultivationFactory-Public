@@ -93,6 +93,8 @@ def granted(engine, attacker_id, target, ranged=False, origins=()):
     shielded = any(held.entity_id != attacker_id for held in grappled_by(engine, target))
     cover = 0
     for held, row in condition_rule_instances(target):
+        if attacker_id != held.source_actor_id:
+            cover = max(cover, row.get("cover_except_source", 0))
         cover = max(cover, row.get('cover') or 0, ranged and row.get('cover_vs_ranged') or 0, shielded and row.get('body_shield') or 0)
         if row.get('cover_from_outside'):
             zone = engine.state.zones[held.data['zone_id']]
@@ -358,6 +360,17 @@ def sections_of(zone: Any) -> tuple[Any, ...]:
     return (zone.center,) if thing else zone.affected_cells
 
 
+def in_way(engine, actor, attacker, protected, name):
+    """The owned wall crossed by this attack, and the part it crosses."""
+    from . import zones
+    from .space import ray
+
+    for zone in zones.typed_zones(engine):
+        if zone.owner_id == actor.entity_id and zone.trigger_profile.get("name") == name and zones._line_crosses_wall(zone, attacker, protected):
+            cells = {(x, y) for x, y, z in ray(attacker.position, protected.position)[1:-1]}
+            return zone, next(cell for cell in sections_of(zone) if (cell.x, cell.y) in cells)
+
+
 def section_at(engine: Any, cell: Any) -> tuple[Any, Any] | None:
     """The attackable wall and section in that square."""
     from . import zones
@@ -524,6 +537,9 @@ def wall_candidates(engine: Any, actor: Any, candidate: Any, action: Any) -> boo
         return None if zones.wall_plan(actor) else False
     spec = (parameters.get("typed") or {}).get("zone_spec") or {}
     wall = spec.get("wall") or {}
+    if wall.get("placement") == "doorway":
+        return any(not obj.destroyed and obj.object_kind in ("door", "gate", "doorway") and obj.position == candidate.destination
+                   for obj in engine.state.objects.values())
     if wall.get("placement") == "surface_or_anchors":
         from . import zones
         aim = candidate.destination
@@ -644,12 +660,19 @@ def _damage(engine: Any, zone: Any, section: Any, amount: int, source: str, kind
         if len(zone.trigger_profile["fallen"]) >= row["falls_at"]:
             zones.remove(engine, zone, "DESTROYED")
     else:
-        zone.affected_cells = tuple(cell for cell in zone.affected_cells if cell not in squares)
-        engine._append_event("ZONE_CREATED", zone.source_definition_id, actor_id=zone.owner_id, payload={"zone": zone.model_dump(mode="json")})
-        if not zone.affected_cells:
-            zones.remove(engine, zone, "DESTROYED")
-        zones.sync_walls(engine)
+        open_panel(engine, zone, squares)
     _tell(engine, zone, section, "structure_destroyed", source)
+
+
+def open_panel(engine, zone, squares):
+    """Open a section whether broken by damage or dismissed by its maker."""
+    from . import zones
+
+    zone.affected_cells = tuple(cell for cell in zone.affected_cells if cell not in squares)
+    engine._append_event("ZONE_CREATED", zone.source_definition_id, actor_id=zone.owner_id, payload={"zone": zone.model_dump(mode="json")})
+    if not zone.affected_cells:
+        zones.remove(engine, zone, "DESTROYED")
+    zones.sync_walls(engine)
 
 
 def _tell(engine: Any, zone: Any, section: Any, kind: str, blow: str | None = None, damage_type: str | None = None) -> None:

@@ -91,8 +91,8 @@ def formula_value(name, numbers, *, trigger_damage=0, unknown=0, attack_ability_
     if name == 'trigger_to_speed':  # "the same distance, up to its Speed"
         return min(int(trigger_damage or 0), int(numbers["speed"])), None
     if name.startswith('trigger_tens'):  # the tens of feet the event brought: "trigger_tens", or "trigger_tens_20_4": only those over 20, at most 4
-        over, most = [int(part) for part in name.split('_')[2:]] or (0, 20)
-        return max(0, min(most, (int(trigger_damage or 0) - over) // 10)), None
+        over, most, *step = [int(part) for part in name.split('_')[2:]] or (0, 20)
+        return max(0, min(most, (int(trigger_damage or 0) - over) // (step[0] if step else 10))), None
     if name == 'trigger_damage_to_double_pb':
         return min(int(trigger_damage or 0), 2 * int(numbers.get('pb', 0))), None
     if name == 'trigger_damage' or name.startswith('trigger_damage_to_cl_x'):

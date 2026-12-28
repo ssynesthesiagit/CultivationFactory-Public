@@ -70,6 +70,8 @@ DEAD = "condition:typed.death_finalized"
 SEAL = "condition:typed.yellow_spring_seal"
 MODE = "condition:typed.death_save_mode"
 UNCONSCIOUS = "condition:typed.life_unconscious"
+EXPOSED = "condition:typed.exposed_at_zero"
+AIDED = "life_round_aided"
 RECOVERY = "condition:typed.deathless_recovery"
 ROSE = "life_round_rose"  # a "rises" row used up this fight
 STAND_FT = 5
@@ -139,6 +141,9 @@ def reduce_to_dying(engine: Any, target: Any, source_id: str, actor_id: str, *, 
     engine._append_event('HIT_POINTS_SET', source_id, actor_id=actor_id,
         target_ids=(target.entity_id,), payload={'before': before, 'after': 0,
             'reason': 'Reduced directly to 0 Hit Points by a source rule.'})
+    if "exposed" in rows(engine, target):
+        engine._defeat(target, source_id)
+        return
     _set_record(target, 0, failures)
     engine._apply_condition(target, UNCONSCIOUS, source_id, actor_id, expires_on='UNTIL_REMOVED',
                             data={'label': 'Unconscious at 0 Hit Points'})
@@ -191,7 +196,10 @@ def wants_dying(engine: Any, target: Any) -> bool:
     # Summon records represent combat bodies that the summon lifecycle destroys
     # at zero HP, not ordinary fighters. Absent-rule legacy talent opt-ins retain
     # their prior behavior below; death-save bonuses do not override destruction.
-    if DEATH_SAVES_FOR_ALL or engine.state.rules.get("zero_hp") == "dying_2024":
+    traits = rows(engine, target)
+    if "disperses" in traits:
+        return False
+    if "exposed" in traits or DEATH_SAVES_FOR_ALL or engine.state.rules.get("zero_hp") == "dying_2024":
         return target.summon is None
     if any(condition.condition_id in (SEAL, SOUL) for condition in target.conditions.values()):
         return True
@@ -243,6 +251,26 @@ def _rise(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
 
 def zero_hp(engine: Any, target: Any, source_id: str, intent: Any) -> str | None:
     stable = any(rule.get("stable") for rule in typed_executor.condition_rules(target))  # an effect on it keeps it stable
+    traits = rows(engine, target)
+    if "disperses" in traits:
+        return None
+    if exposed := traits.get("exposed"):
+        from .action_text import HELP_ACTION, OPTION
+
+        # A fragile body is incapacitated, not unconscious. The ordinary adjacent
+        # Help action stabilizes it without removing the incapacity.
+        source = exposed["feature_id"]
+        round_no, slot = _now(engine)
+        engine._apply_condition(target, EXPOSED, source, target.entity_id, expires_on="UNTIL_REMOVED",
+                                data={"label": exposed["name"], "round": round_no, "slot": slot,
+                                      "rule": {"counts_as_incapacitated": True, "speed_zero": True, "no_actions": True, "no_reactions": True}})
+        if not stable and not target.turn_flags.get(AIDED):
+            guard = next(iid for iid, c in target.conditions.items() if c.condition_id == EXPOSED)
+            engine._apply_condition(target, OPTION, HELP_ACTION, target.entity_id, expires_on="UNTIL_REMOVED",
+                                    data={"guards": [guard], "kind": "certain", "help": 1, "name": exposed["name"],
+                                          "label": "An adjacent ally can stabilize with an Action", "keeps_hold": True,
+                                          "on_success": [{"type": "stabilize", "applies_to": "target"}]})
+        return "STABLE" if stable else "DYING"
     if any(rule.get("fights_at_zero") for rule in typed_executor.condition_rules(target)):
         _set_record(target, 0, 0)
         return "CONSCIOUS"
@@ -699,6 +727,8 @@ def death_save(engine: Any, target: Any, source_id: str = "system:death_save") -
         return
     if any(rule.get("stable") for rule in typed_executor.condition_rules(target, engine=engine)):  # something holds it stable
         return
+    if any(c.condition_id == EXPOSED for c in target.conditions.values()):
+        return
     roll = _roll_save(engine, target, source_id)
     natural = int(roll.natural_result or 0)
     record = _record(target)
@@ -738,7 +768,7 @@ def death_save(engine: Any, target: Any, source_id: str = "system:death_save") -
         note(engine, source_id, target, f"{target.display_name} fails a death saving throw ({min(bad, FAILURES)}/{FAILURES}).")
     from . import typed_reactions
 
-    typed_reactions.on_creature_event(engine, target, "death_save_failed")
+    typed_reactions.on_creature_event(engine, target, "death_save_failed", natural=natural)
     _settle(engine, target, source_id)
 
 
@@ -858,7 +888,9 @@ def _on_damage(engine: Any, kwargs: dict[str, Any]) -> None:
             if target.current_hp == 0 and before is not None and wants_dying(engine, target) and hp_damage - int(before) >= massive(engine, target):
                 target.turn_flags[DOOMED] = "massive damage"
             continue
-        if damage_taken >= massive(engine, target):
+        if any(c.condition_id == EXPOSED for c in target.conditions.values()):
+            target.turn_flags[DOOMED] = "damage while exposed"
+        elif damage_taken >= massive(engine, target):
             target.turn_flags[DOOMED] = "massive damage"
         elif not any(rule.get("stable") for rule in typed_executor.condition_rules(target)):
             record = _record(target)
@@ -878,7 +910,11 @@ def _events(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
     # Legacy life talents already subscribed to nested lifecycle events before
     # the fight-wide dying rule. Recovery and damage settlement must run in
     # both modes; wants_dying still owns the zero-HP opt-in.
-    if event_type == "REACTION_WINDOW_OPENED" and (kwargs.get("payload") or {}).get("checkpoint") == "DAMAGE_APPLICATION":
+    if event_type == "TURN_STARTED":
+        for target in engine.state.actors.values():
+            if target.active and target.life_state == "DYING" and any(c.condition_id == EXPOSED and rounds_since(engine, c) >= ROUND_SLOTS_MINUTE for c in target.conditions.values()):
+                die(engine, target, "a minute without aid", "system:exposure")
+    elif event_type == "REACTION_WINDOW_OPENED" and (kwargs.get("payload") or {}).get("checkpoint") == "DAMAGE_APPLICATION":
         for target_id in kwargs.get("target_ids") or ():
             target = engine.state.actors.get(target_id)
             if target is not None and target.active:
@@ -898,6 +934,15 @@ def _events(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
                 _settle(engine, target, "system:damage")
             elif target is not None and target.life_state == "STABLE":
                 stable_recovery(engine, target, "system:deathless")
+            if target is not None and target.life_state in (None, "STABLE") and (exposed := rows(engine, target).get("exposed")):
+                from .action_text import HELP_ACTION, options
+                for iid, option in options(target):
+                    if option.source_definition_id == HELP_ACTION:
+                        engine._remove_condition_instance(target, iid, exposed["feature_id"])
+                        if target.life_state == "STABLE":
+                            target.turn_flags[AIDED] = True
+                if target.life_state is None:
+                    engine._remove_condition(target, EXPOSED, exposed["feature_id"])
     elif event_type == "HEALING_APPLIED":
         for target_id in kwargs.get("target_ids") or ():
             target = engine.state.actors.get(target_id)
@@ -1084,7 +1129,7 @@ def death_save_now(ctx: Any, eff: dict[str, Any]) -> None:
             if eff["result"] == "failure":
                 add_failed_death_save(ctx.engine, subject, ctx.source)
             elif eff["result"] == "success":
-                _pass_failed_save(ctx.engine, subject, ctx.source)
+                _pass_failed_save(ctx, subject, eff)
             else:
                 erase_failed_death_save(ctx.engine, subject, ctx.source, ctx.actor.entity_id)
             continue
@@ -1096,9 +1141,13 @@ def death_save_now(ctx: Any, eff: dict[str, Any]) -> None:
         death_save(ctx.engine, subject, ctx.source)
 
 
-def _pass_failed_save(engine: Any, actor: Any, source: str) -> None:
-    natural = next(event.payload["actor"]["natural_result"] for event in reversed(engine.events)
+def _pass_failed_save(ctx: Any, actor: Any, eff: dict[str, Any]) -> None:
+    engine, source = ctx.engine, ctx.source
+    roll = next(event.payload["actor"] for event in reversed(engine.events)
                    if event.event_type == "CHECK_ROLLED" and event.actor_id == actor.entity_id and event.payload.get("skill") == "Death Saving Throw")
+    natural = roll["natural_result"]
+    if eff.get("dice") and roll["total"] + typed_executor._roll(ctx, ctx.dice(eff["dice"]), "DEATH_SAVE_BONUS") < DC:
+        return
     record = _record(actor)
     _set_record(actor, record["ok"] + 1, record["bad"] - (2 if natural == 1 else 1))
     note(engine, source, actor, f"{actor.display_name}'s failed death saving throw is a success instead ({record['ok'] + 1}/{SUCCESSES}).")

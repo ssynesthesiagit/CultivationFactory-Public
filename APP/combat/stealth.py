@@ -91,6 +91,7 @@ def can_hide(engine: Any, actor: ActorState, inside: str | None = None) -> bool:
 def veil(engine, viewer, target, *, search=False, sense="sight"):
     """The next veil this observer must pierce. Search tracks each observer separately from physical Stealth."""
     from .zones import actor_inside_zone
+    from .typed_executor import bears_mark
 
     for held in target.conditions.values():
         data = held.data
@@ -98,6 +99,8 @@ def veil(engine, viewer, target, *, search=False, sense="sight"):
             continue
         if any(c.condition_id.startswith("condition:typed.exposed.hidden_or_invisible.") and c.source_actor_id == viewer.entity_id
                for c in target.conditions.values()):
+            continue
+        if (mark := data["rule"].get("veil_against")) and not bears_mark(viewer, held.source_actor_id, mark):
             continue
         if data["rule"].get("veil_sense", sense) != sense:
             continue
@@ -268,6 +271,8 @@ def hide(engine: Any, actor: ActorState, bonus: int, source: str, mode: str = "N
     # Disadvantage. Carrying both hazards lets a scoped check mode name
     # either sense (combat/ability_checks.SOUND_RELIANCE) without changing
     # what an unscoped one reaches.
+    from .typed_reactions import on_creature_event
+    on_creature_event(engine, actor, "starts_hiding", source_id=source)
     modes = check_modes(actor, "DEX", "Stealth", engine=engine, hazards=basis)
     # Denial removes an auditory hiding benefit, not an unrelated Stealth
     # bonus. Keep disadvantages and independently supported Advantage.
