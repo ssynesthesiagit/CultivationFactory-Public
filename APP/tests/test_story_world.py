@@ -14,7 +14,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from combat import aspect_versions
+from combat import aspect_versions, immortal
 from creation.forging import PIECES
 from creation.ways import Ways
 from story import afar, arts, atlas, beasts, bets, body, book, caves, cities, cores, crossing, danger, dao, days, doors, fight, folds, forming, fresh, gm, great, ground, halls, heights, herbs, hidden, houses, insight, journal, manuals, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, routes, scars, sect, signs, slip, souls, standing, stones, table, tales, treasures, trial, voice, walls, war
@@ -1962,6 +1962,31 @@ def test_a_core_forms_in_somebody_who_should_have_died_and_in_hardly_anybody_els
     faces[:] = [20]
     seen = play.act(who, f"YES {gave}", "ward.wall", "The boy is away.", "TIME | 1 minute", kind="fight", text="")
     assert (seen["core"]["kind"], seen["you"]["hp"]) == ("Tennin Core", 1) and "dying" not in data()  # a fight that is lost in earnest is no different
+
+
+def test_immortal_arts_in_a_scene(play):
+    """A piece paid for in the Workshop must reach both readers, and its price must outlast the scene."""
+    assert set(own.IMMORTAL) == set("""persistent_seal planar_gate_lock reveal_source reveal_path reveal_value permanent_revelation_mark false_signature trace_erasure
+        deviation_hidden_injury_symptom_relief planar_world_crossing regional_domain persistent_domain domain_sovereignty material_creation vessel_creation resource_creation
+        wealth_creation day_creation permanent_creation living_creation soul_bearing_creation ascension_material_creation omen_reading destined_arrival root_restoration soul_sight
+        memory_mark death_soul_boundary soul_transfer ascension_gate world_law_appeal realm_mandate heavenly_law_alteration known_name_required trace_remains named_harm_only
+        direct_line_of_command detectably_created debt_created fate_scar known_name memory_fracture memory_offering true_name_required higher_authority_notice""".split())
+    assert all(25 <= len(text.split()) <= 60 for text in own.IMMORTAL.values())
+    who, world = disciple(play)
+    scene = gm.Scene(world, who["party"], who["player"])
+    source, stats = {"name": "Qi Sensing", "effects": []}, {"cl": 15, "pb": 5, "mod": 4}
+    shop = SimpleNamespace(who=stats, source=lambda d: source, art=lambda d: source, shown=lambda d: {"use": "Action", "lines": immortal.lines(d, source, stats)})
+    design = dict(name="Road Sign", picture="A stone turns.", idea="Find danger.", source="tianxia.path.qi.feature.qi_sensing", dao="FATE", factors=["omen_reading"], burdens=["debt_created", "fate_scar"])
+    art = own.raised(shop, design, ((), ()))
+    scene.actor["body"].update(raised=[art], pools={"Qi": 30})
+    told, paid = arts.called(scene.actor, design["name"])
+    for text in (paid["text"], told):
+        assert "for the Story" not in text and all(own.IMMORTAL[key] in text for key in design["factors"] + design["burdens"])
+    with world.saving():
+        for _ in range(4):
+            arts.spend(scene, paid)
+    assert any("Road Sign" in promise["about"] for promise in scene.promises())
+    assert [mark["weight"] for mark in scene.actor["data"]["marks"] if mark["from"] == "fate_scar"] == [1]  # a grave one would silence the Foundation
 
 
 def test_arts_cost_qi_and_are_learned_by_days_of_practice(play, monkeypatch):

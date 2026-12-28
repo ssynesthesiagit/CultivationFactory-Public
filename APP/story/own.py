@@ -5,6 +5,7 @@ Handbook, chapter 9: three days and a roll for each step of its Complexity, the 
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 from combat import forged, immortal
 from combat.body_variants import inward_line
@@ -13,6 +14,7 @@ from creation.forging import PIECES
 from . import arts, mortal, scars, sect, standing, treasures
 from .world import clock_label
 
+IMMORTAL = dict(part.strip().split("\n", 1) for part in Path(__file__).with_name("immortal.md").read_text(encoding="utf-8").split("## ")[1:])
 FROM = 5  # the level at which a body can carry a move of its own
 HIGH = 3  # so many Immortal Arts there are to choose from
 STRAIN = 5  # short by this much, and it comes back at them
@@ -33,8 +35,12 @@ def read(smith, design: dict, walks: tuple) -> dict:
 def raised(shop, design: dict, walks: tuple) -> dict:
     """The same for an Immortal Art: something they could do before, raised by a Dao. Every level from the Nascent Soul Realm on brings one."""
     shown, inward = shop.shown(design), inward_line(design["source"].partition("@")[0], *walks) or ""
-    return {"key": design["name"], "name": design["name"], "cost": immortal.price(design, shop.source(design), shop.who)["cp"], "aspect": None, "text": "\n".join([design["picture"], shown["use"], *shown["lines"]]), "inward": inward,
-            "about": f"An Immortal Art, which nobody else has. {design['idea']} It looks like this: {design['picture']} {arts.short(' '.join(shown['lines']), design['name'])}",
+    # The Workshop prints the source, then one line per factor and burden, then any ritual.
+    pieces = {at: IMMORTAL[key] for at, key in enumerate([*design["factors"], *design["burdens"]], 1) if key in IMMORTAL}
+    lines = [line for at, line in enumerate(shown["lines"]) if at not in pieces]
+    about = f"An Immortal Art, which nobody else has. {design['idea']} It looks like this: {design['picture']} {arts.short(' '.join(lines), design['name'])}"
+    return {"key": design["name"], "name": design["name"], "cost": immortal.price(design, shop.source(design), shop.who)["cp"], "aspect": None, "inward": inward,
+            "text": "\n".join([design["picture"], shown["use"], *lines, *pieces.values()]), "about": " ".join([about, *pieces.values()]), "burdens": design["burdens"],
             "harms": any(part["type"] in ("attack", "save", "damage") for part in shop.art(design)["effects"])}
 
 

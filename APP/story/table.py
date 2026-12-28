@@ -418,7 +418,7 @@ class Table:
                     self._marks(party_id, scene.marks + journal.hears(scene, passage) + tales.keeps(scene))
                     self._marks(party_id, deed.get("marks", []), player_id)
                     if paid and "fight" not in scene.party["data"]:  # in a fight it is paid for on the board
-                        self._marks(party_id, arts.spend(scene.actor, paid))
+                        self._marks(party_id, arts.spend(scene, paid))
                     if used:
                         self._marks(party_id, treasures.spend(scene, used))
                     began = scene.place["id"]
