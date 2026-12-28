@@ -17,7 +17,7 @@ import pytest
 from combat import aspect_versions
 from creation.forging import PIECES
 from creation.ways import Ways
-from story import afar, arts, atlas, beasts, body, book, caves, crossing, danger, dao, days, doors, fight, folds, forming, fresh, gm, great, ground, halls, heights, herbs, hidden, houses, insight, journal, manuals, mind, models, mortal, mysteries, own, pace, pictures, powers, realm, roads, roots, routes, scars, sect, signs, slip, souls, standing, stones, table, treasures, trial, voice, walls, war
+from story import afar, arts, atlas, beasts, body, book, caves, cores, crossing, danger, dao, days, doors, fight, folds, forming, fresh, gm, great, ground, halls, heights, herbs, hidden, houses, insight, journal, manuals, mind, models, mortal, mysteries, own, pace, pictures, powers, realm, roads, roots, routes, scars, sect, signs, slip, souls, standing, stones, table, treasures, trial, voice, walls, war
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 QI = "Qi Cultivation"  # the path that everybody walks here who wakes
@@ -34,7 +34,7 @@ class Sheets:
 
     def __init__(self, folder):
         self.ways = Ways(folder / "ways")
-        self.kept, self.rose, self.fights, self.borne, self.goes, self.brings, self.written = {}, [], [], {}, {"won": 0}, {}, []
+        self.kept, self.rose, self.fights, self.borne, self.goes, self.brings, self.written, self.cores = {}, [], [], {}, {"won": 0}, {}, [], {}
 
     def offer(self, background, ways):
         return {"homes": [self.HOME], "ways": {way: {path: {"arts": self.ARTS, "homes": ["HOME"]} for path in dao.PATHS} for way in ways}}
@@ -133,7 +133,7 @@ class Sheets:
         return None  # the player has painted nobody
 
     def bears(self, one, items):
-        self.borne[one["name"]], one["data"]["bears"] = [item["name"] for item in items], {}
+        self.borne[one["name"]], one["data"]["bears"], self.cores[one["name"]] = [item["name"] for item in items], {}, one["data"].get("core", {}).get("id")
 
     # Fights: how the next one goes is set by the test
 
@@ -186,7 +186,7 @@ def play(tmp_path, monkeypatch):
             return ""
         for judge, said, otherwise in ((pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (fight.ABLE, "YES", "NO"), (realm.JUDGE, "OWNED PAID MET", "TURNED"), (souls.JUDGE, "YES", "NO"), (folds.FITS, "YES", "NO"), (beasts.EASED, "BREAKS SUITS", "NO"), (trial.ANSWERS, "WORD OUT", "BODY"), (trial.GOES, "OUT", "IN"), (danger.JUDGE, "Athletics Stealth Constitution Persuasion Insight", "NO"), (danger.GETS, "NO YES", "YES"), (gm.PRESENT, "YES", "NO"), (fight.KILLED, "YES", "NO"), (dao.JUDGE, " ".join(dao.WAYS), "NONE"), (dao.HOLDS, "CARRIED", "HOLLOW"), (sect.FITS, "FITS AGAINST", "NEITHER"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
                                        (treasures.SEARCHES, "THE Old", "NO"), (treasures.USED, "Nine-Breath Minor", "NOTHING"), (treasures.WHOSE, "now", "now used up | NOBODY" if "burns away" in talk[-1] else "still there | NO"), (great.BIDS, "BID", "NOTHING"),
-                                       (pace.LEAVES, "YES", "NO"), (pace.STARTS, "BEGINS", "ELSE"), (pace.SLEEPS, "YES", "NO"), (pace.SEEKS, "YES", "NO"), (pace.MEDITATES, "YES", "NO"), (insight.NAMES, "Cold", "Two Stones in the Sleeve"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay, or what was used
+                                       (pace.LEAVES, "YES", "NO"), (pace.STARTS, "BEGINS", "ELSE"), (pace.SLEEPS, "YES", "NO"), (pace.SEEKS, "YES", "NO"), (pace.MEDITATES, "YES", "NO"), (insight.NAMES, "Cold", "Two Stones in the Sleeve"), (cores.GAVE, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay, or what was used
             if system == judge and coming not in said.split():
                 return otherwise
         if system == pace.TURNS_TO:
@@ -1796,6 +1796,65 @@ def test_what_somebody_has_lived_through_is_understood_by_cultivating_and_carrie
     before = gathered(play.game.view(who["party"], who["player"]))
     seen = sits(text="3 | | ")
     assert (seen["sits"]["left"], gathered(seen), seen["sits"]["mulls"][0]["sat"]) == (9, before, 0) and "came too near" in play.asked[-2]
+
+
+def test_a_core_forms_in_somebody_who_should_have_died_and_in_hardly_anybody_else(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
+    who, world = disciple(play, attained={QI: 300}, hurt=0)
+    faces = []  # what the next d20 show; every other die shows its lowest
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, most: faces.pop(0) if most == 20 and faces else low)
+    data, name = lambda: world.thing(who["player"])["data"], world.thing(who["player"])["name"]
+
+    def ready(**more):
+        with world.saving():
+            world.change(who["player"], data={**{key: value for key, value in data().items() if key not in ("dying", "marks")}, "attained": {QI: 300}, "hurt": 0, **more})
+            unthreatened(world, who)
+
+    fails = lambda *answers: play.act(who, *answers, "The wall stands.", "TIME | 1 minute", kind="rise", text="mat | ")
+    faces[:] = [1, 2]
+    assert not fails()["core"]  # the worst of throws is still not enough by itself
+    ready()
+    faces[:] = [2]
+    assert not fails()["core"] and not faces
+    ready()
+    faces[:] = [1, 1]
+    seen = fails("the last ember of the stove at home | flame.mend")
+    assert (seen["core"]["kind"], seen["core"]["name"], seen["you"]["hp"], play.game.world.bodies.cores[name]) == ("Demonic Core", "Kiln Lung", 1, "flame.mend") and "the last ember of the stove at home" in seen["core"]["from"]
+    assert "went as wrong as it can" in play.asked[-2] and "the last ember of the stove at home" in play.asked[-2] and "Demonic Core" not in play.asked[-2]
+
+    falls = lambda *said: play.act(who, "Constitution | fair | death | nobody | plain | to hold the beam", *said, "The roof comes down.", "TIME | 1 minute", text="I hold the beam until the boy is out.")
+    ready(hurt=seen["you"]["max_hp"] - 1)
+    faces[:] = [1]
+    falls()
+    assert data()["dying"] and "gave" not in data() and "carries a Demonic Core" in play.asked[-2]
+    gave = f"{name} held the beam until the boy was out."
+    ready(hurt=seen["you"]["max_hp"] - 1)
+    faces[:] = [1, 19]
+    seen = falls(f"YES {gave}")
+    assert data()["dying"] and data()["gave"] == gave and seen["core"]["kind"] == "Demonic Core"
+    ready()
+    faces[:] = [2, 20]
+    seen = fails("ward.wall")
+    assert (seen["core"]["kind"], seen["core"]["from"], seen["you"]["hp"]) == ("Tennin Core", gave, 1) and "gave" not in data() and gave in play.asked[-2] and "turns inside out" in play.asked[-2]
+    ready()
+    faces[:] = [1, 1]
+    assert fails()["core"]["kind"] == "Tennin Core"  # nobody has two
+
+    ready(core={}, hurt=seen["you"]["max_hp"] - 1)
+    faces[:] = [1, 20]
+    seen = falls(f"YES {gave}", "ward.wall")
+    assert (seen["core"]["kind"], seen["you"]["hp"]) == ("Tennin Core", 1) and "dying" not in data() and "It should have been the end" in play.asked[-2] and "goes down, bleeding" not in play.asked[-2]
+
+    ready(core={})
+    with world.saving():
+        world.add("person", "Kuang Ren", "An outer disciple.", place=world.thing(who["player"])["place"], region="empire", data={"level": 2})
+    world.bodies.goes = {"won": 1}
+    monkeypatch.setattr(mind, "does", lambda *_: 3)  # who walks away from whoever lies there
+    play.act(who, "BLOWS", "Answer: me | Kuang Ren | blood", "Kuang Ren turns.", "TIME | 1 minute", text="I run at Kuang Ren until the boy is away.")
+    faces[:] = [20]
+    seen = play.act(who, f"YES {gave}", "ward.wall", "The boy is away.", "TIME | 1 minute", kind="fight", text="")
+    assert (seen["core"]["kind"], seen["you"]["hp"]) == ("Tennin Core", 1) and "dying" not in data()  # a fight that is lost in earnest is no different
 
 
 def test_arts_cost_qi_and_are_learned_by_days_of_practice(play, monkeypatch):

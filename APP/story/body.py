@@ -190,11 +190,14 @@ class Bodies:
             self.state.project_deletion_queue.request(project, requested_by="story", confirmation=project)
 
     def bears(self, one: dict, treasures: list[dict]) -> None:
-        """The Bible's treasures that they carry are on their sheet, with as much of a pill or a charm as there is, and those they no longer have are off it. So is what a strained Foundation does."""
+        """The Bible's treasures that they carry are on their sheet, with as much of a pill or a charm as there is, and those they no longer have are off it. So is what a strained Foundation does. A Core that has formed in them is on it."""
         project, on = one["data"]["project"], one["data"].setdefault("bears", {})
         if one["data"].get("silent", "") != (silent := scars.strain(one)):
             self.table.strain_foundation(project, bool(silent))
             one["data"]["silent"] = silent
+        if one["data"].get("cored", "") != (core := one["data"].get("core", {}).get("id", "")):
+            self.table.change_core(project, core)
+            one["data"]["cored"] = core
         has = {f"{item['id']} {item['data'].get('uses', '')}".strip(): item["data"] for item in treasures if item["data"]["treasure"]["kind"] not in ("strange", "map", "manual", "lot")}
         for item in on.keys() - has.keys():
             self.owned.remove(project, on.pop(item))

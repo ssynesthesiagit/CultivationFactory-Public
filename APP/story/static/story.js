@@ -950,6 +950,13 @@ function stays(idle) {
       el("p", { className: "muted" }, `When you miss by 4 or less on ${one.touches.join(" or ")}, it adds 1d4, once between two nights.${one.used ? " Used today." : ""}`)))) : null];
 }
 
+/** The Core that has formed in somebody who should have died: what it does alone, and what all of its kind do. */
+function core() {
+  const one = view.core;
+  return one && el("section", { className: "group" }, el("h3", {}, `${one.kind}: ${one.name}`), el("p", {}, one.from), el("p", {}, one.text),
+    el("p", { className: "muted" }, `In a fight: ${one.action}. It stays in you as long as you live.`), el("details", {}, el("summary", {}, `What every ${one.kind} does`), ...one.shares.map(each => el("p", {}, el("strong", {}, `${each.name}.`), ` ${each.text}`))));
+}
+
 /** The Foundations that are forming: what somebody has seen of each, what it is called, and how it is proved. */
 function grows(idle) {
   const { all, town } = view.forming;
@@ -1000,7 +1007,8 @@ function you() {
   idle && view.sits && !view.wall.shut ? sitting() : null,
   one.light?.length ? group("What you have understood", one.light.map(each => el("li", { className: "entry" }, el("strong", {}, each.name), el("p", { className: "muted" }, `You ${each.from}. ${each.die} on every breakthrough.`)))) : null,
   ...stays(idle),
-    grows(idle),
+  core(),
+  grows(idle),
   ...view.arts ? arts(idle) : [],
   el("p", {}, el("strong", {}, one.purse), " in the purse"),
   idle && group("Who would teach you", view.manuals.teachers.map(each => el("li", { className: "entry" }, el("strong", {}, each.said), el("p", {}, each.about), el("p", { className: "muted" }, `It takes ${each.dc ? `some days, and Cultivation against ${each.dc}` : long(each.days)}.${each.twice ? " You roll twice and keep the better one." : ""}`), button("Learn it", () => send("taught", each.said))))),

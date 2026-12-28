@@ -12,7 +12,7 @@ import json
 import random
 import re
 
-from . import arts, atlas, beasts, book, caves, crossing, danger, dao, days, doors, fight, forming, great, halls, heights, herbs, insight, manuals, mind, mortal, mysteries, powers, roads, roots, scars, sect, signs, souls, standing, stones, treasures, walls
+from . import arts, atlas, beasts, book, caves, cores, crossing, danger, dao, days, doors, fight, forming, great, halls, heights, herbs, insight, manuals, mind, mortal, mysteries, powers, roads, roots, scars, sect, signs, souls, standing, stones, treasures, walls
 from .world import COUNT, DAY, DEEP, GONE, HOUR, World, clock_label, named, plain, recaps, tale
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -310,6 +310,7 @@ class Scene:
         self.sought: int | None = None  # what the errand of this passage leads to, once it has come up, for treasures.passed()
         self.given: set[int] = set()  # what the game itself has handed over since the passage, which knows nothing of it, for treasures.passed()
         self.fell = self.cause = ""  # whether the character has gone down in this turn, "dying" or "dead", and what has killed them
+        self.formed: int | None = None  # in whom a Core has formed in this turn: the passage that tells it knows no more of it than they do
         self.marks: list[dict] = []  # what the dice have cost, for the player to see once it is told
 
     @property
@@ -424,7 +425,7 @@ class Scene:
             lines.append("Treasures, which do what is said here and nothing more: " + treasures.told(rare))
         if has["pools"]:
             lines += arts.sheet(one)
-        lines += heights.sheet(one) + scars.sheet(one) + forming.sheet(one) + insight.sheet(one)
+        lines += heights.sheet(one) + scars.sheet(one) + cores.sheet(one) * (one["id"] != self.formed) + forming.sheet(one) + insight.sheet(one)
         if data.get("dao"):
             lines.append("What they have understood about themselves, in their own words: " + data["dao"])
         if deeds := data.get("deeds"):
