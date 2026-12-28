@@ -55,7 +55,7 @@ def crosses(scene, marks: list[dict], town: dict, leaves: str, foot: bool) -> st
     if not falls(1 - (1 - ROAD) ** told["walk" if foot or told["poor"] else "days"]):
         return ""
     one, part, who = _new(scene), mortal.chance.uniform(.2, .8), listed(scene.living)
-    at = [round(here + part * (there - here), 1) for here, there in zip(atlas.spot(scene), town["at"])]
+    at = [round(here + part * (there - here), 1) for here, there in zip(atlas.spot(scene), atlas.stands(town["at"], world.now))]
     far, by, how = atlas.sets_out(scene, marks, {"at": at, "by": town["by"]}, foot)
     scene.passes((world.now // DAY + far) * DAY + mortal.chance.choice((9, 14, 18)) * HOUR)
     lies(scene, one, at)

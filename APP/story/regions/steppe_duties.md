@@ -52,9 +52,9 @@ A storm is coming, and there are four up. Everybody pulls on one rope. Whoever i
 
 ## Shoot for the pot
 Barley Stop | 7 | 1
-Gazelle, by the fence of the village. Do not eat anything there. Do not sit down there.
-- The gazelles are grazing among the villagers, and are not afraid of anybody, and the farmers have not cast a shadow since noon.
-- One of the farmers walks beside the rider along the fence and tries to say something, very slowly, and it takes until evening for it to become a word.
+Gazelle, along the tracks of the oven carts. Do not eat anything there. Do not sit down there.
+- The gazelles are grazing between the carts, and are not afraid of anybody, and the bakers have not cast a shadow since noon.
+- One of the bakers walks beside the rider along the line of carts and tries to say something, very slowly, and it takes until evening for it to become a word.
 - It is a good shot. The animal has seeds in its belly instead of a stomach, and they have already sprouted.
 
 ## Bring the bride past the Dun Horses

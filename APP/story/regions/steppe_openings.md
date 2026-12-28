@@ -10,7 +10,7 @@ One of the mounds stands open on its north side since dawn, like a tent whose fl
 
 ## Down the hole behind the vat
 The Grease Yard | 8 | 3
-The big vat has been moved for the first time, and behind it there is a shaft with rungs, greased, clean, going down farther than a rope reaches. It ticks down there. By evening the vat has to stand on it again, says Sarnai, or the fat goes cold.
+For the first time Sarnai has slid the big vat aside on its cart. A shaft with clean greased rungs goes down through the boards, farther than a rope reaches. It ticks down there. By evening the vat has to stand on it again, says Sarnai, or the fat goes cold.
 - There is a wheel down there as large as the town, and it is standing still, and somebody has put a shoe in the spokes.
 - Down there it is a yard like the one above, with a vat and a woman, and she has only now moved hers aside as well.
 - The rungs are ribs, and it is not so very far, and it breathes out.

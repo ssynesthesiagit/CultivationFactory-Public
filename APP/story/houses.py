@@ -63,7 +63,7 @@ def over(land: dict, key: str) -> dict:
     """The land's record with a house's page laid over it."""
     has = page(key)
     own, trial, bouts, sale = (said(has[title]) for title in ("House", "Trial", "Bouts", "Sale"))
-    town, at, by, about = re.match(r"## (.+)\n\d+ \| ([\d.]+ [\d.]+) \| (.+)\n.+\n(.+)", here := seat(key)).groups()
+    town, at, by, about = re.match(r"## (.+)\n\d+ \| ([\d. ]+) \| (.+)\n.+\n(.+)", here := seat(key)).groups()
     spots, people = _rows(has["Places"]), _rows(has["People"])
     where, who = {role: name for role, name, _ in spots}, {role: name for role, name, *_ in people}
     lowest, all_ = ("a sworn retainer", "Retainers") if own["order"] == "clan" else ("an outer disciple", "Disciples")
@@ -74,7 +74,7 @@ def over(land: dict, key: str) -> dict:
         "bouts": {**bouts, "field": FIELD[own["size"]], "at": where["ring"], "hour": int(bouts["hour"]), "healed": True}, "sale": {**sale, "at": where["hall"], "hour": int(sale["hour"]), "host": who["clerk"], "comer": bouts["comer"]}}
     return land | {
         "house": key, "head": head(key), "sect": own["name"], "known": own["line"], **{part: own[part] for part in ("order", "size", "creed", "law")}, "spots": where | {"town": town}, "start": where["start"], "gate": where["gate"], "host": f"{who['host']}, {own['host']}",
-        "map": land["map"] | {"home": [float(share) for share in at.split()], "town": town, "by": by, "gate": here.partition("\nGate: ")[2].strip()}, "starts": land["starts"] | {"trial": own["trial"]},
+        "map": land["map"] | {"home": [float(share) for share in at.split()], "town": town, "by": by, "gate": here.partition("\nGate: ")[2].partition("\n")[0].strip()}, "starts": land["starts"] | {"trial": own["trial"]},
         "trial": {**trial, "stages": [{"place": place, "hour": hour, "about": about, "work": work, "events": 2} for place, hour, about, work in re.findall(r"^## (.+) \| (.+)\n(.+)\n(.+)", has["Trial"], re.M)]},
         "standing": land["standing"] | {"disciple": disciple, "refused": {"is": f"who took the trial of the {own['name']} and was turned away", "page": "Turned away", "errands": "ways", "at": where["start"]}},
         "places": [{"name": town, "about": about}] + [{"name": name, "about": about} | ({} if role == "house" else {"in": own["name"] if role in INSIDE else town}) for role, name, about in spots],

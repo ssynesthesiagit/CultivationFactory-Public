@@ -1058,6 +1058,32 @@ def test_a_map_is_earned_and_every_town_on_it_can_be_travelled_to(play, monkeypa
     assert play.act(friend, "The barge, for two.", "TIME | 1 hour", kind="travel", text="Xiazhou")["place"]["name"] == "Xiazhou"
 
 
+def test_a_camp_moves_on_with_the_season_and_takes_along_whoever_is_in_it(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    who, world = disciple(play, land="steppe", coin=5000)
+    looks = lambda: play.game.view(who["party"], who["player"])
+    at = lambda title: next(one for one in looks()["cities"] if one["title"] == title)
+    everywhere = {**atlas.seats("steppe"), **atlas.read("steppe", "cities")}
+    assert all(len(one["at"]) == 4 and one["grounds"].count(" | ") == 3 for one in everywhere.values()) and {*everywhere} == {*atlas.towns("steppe")}
+    assert all(atlas.beside("steppe", one["at"][:2], random.Random(1), beasts.OUTSIDE) != one["at"][:2] for one in everywhere.values())  # what comes to live near a camp finds a spot on the day when it stands on its winter grounds as well
+
+    def goes_on(days):
+        with world.saving():
+            world.set("clock", world.now + days * 1440)
+            world.change(who["party"], data={**world.thing(who["party"])["data"], "last": world.now})
+
+    first, other = next(one for one in looks()["cities"] if one["here"]), next(one for one in looks()["cities"] if not one["here"])
+    goes_on(first["camp"]["moves"])
+    home, there = at(first["title"]), at(other["title"])
+    assert home["here"] and looks()["map"]["spot"] == home["at"] != first["at"] and home["at"] in home["camp"]["stops"] and there["at"] != other["at"]
+    seen = play.act(who, "A long ride.", "TIME | 1 minute", kind="travel", text=there["title"])
+    assert seen["place"]["name"] == there["title"] and f"{there['title']} is a camp" in play.asked[-2] and at(there["title"])["here"]
+    goes_on(15 * atlas.YEAR // 2)
+    assert at(there["title"])["here"] and at(first["title"])["days"] != 0
+    goes_on(15 * atlas.YEAR // 2)
+    assert at(there["title"])["at"] == next(one for one in seen["cities"] if one["here"])["at"]  # and in a year it has come round
+
+
 def test_a_walled_city_bars_its_gate_and_somebody_who_comes_too_late_is_outside(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story

@@ -271,7 +271,7 @@ def _comes(world, land: dict, day: int, old: bool = False) -> None:
     place = roads.kept(world, key, title, about, f"{name} | {look[0].upper()}{look[1:]} | {does}{wants} What breaks it: {breaks}", {"level": level, "beast": build, "eats": eats})
     world.change(place["data"]["keeper"], place=None, about=_said(LIVES, look=f"{look[0].upper()}{look[1:]}", ground=title, town=town))  # nobody sees it who has not gone in after it
     world.set("beasts", world.setting("beasts", {}) | {title: {
-        "title": title, "land": key, "place": title, "about": about, "level": level, "by": WAYS[country], "at": atlas.beside(key, at, dice, OUTSIDE, country == "sea"), "hours": 12, "danger": 3, "who": "",
+        "title": title, "land": key, "place": title, "about": about, "level": level, "by": WAYS[country], "at": atlas.beside(key, atlas.stands(at, world.now), dice, OUTSIDE, country == "sea"), "hours": 12, "danger": 3, "who": "",
         "beast": place["data"]["keeper"], "build": build, "name": name, "kind": kind["kind"], "look": look, "eats": eats, "does": does, "shows": shows, "breaks": breaks, "speaks": wants, "town": town, "at_town": _place(world, town, key) if town in cities else world.named(land["start"], "place")["place"],
         "until": day + _days(STAYS, old), "stirs": day, "deeds": 0, "told": _talk(build), "read": {}}})
 
