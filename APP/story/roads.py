@@ -116,12 +116,14 @@ def _settle(world, region: str, rows: list, own: dict) -> None:
     with world.saving():
         for kind, row, where in rows:
             if not (found := _same(world, kind, region, row["name"])):
-                data = {key: row[key] for key in ("wares", "grade", "level") if key in row} | own.get(row["name"], {})
+                data = {key: row[key] for key in ("wares", "grade", "level", "wants") if key in row} | own.get(row["name"], {})
                 made = world.add(kind, row["name"], row["about"], hidden=row.get("hidden", ""), place=where and _same(world, "place", region, where)["id"], region=region, data=data)
                 if "grade" in data:
                     days.stock(world, world.thing(made))
             elif own and found["about"] != row["about"]:
                 world.change(found["id"], about=row["about"])
+            elif "wants" in row and found["data"].get("wants") != row["wants"]:
+                world.change(found["id"], hidden=found["hidden"].replace(row["wants"], "").strip(), data={**found["data"], "wants": row["wants"]})
             if found and found["data"].get("dao") != own.get(row["name"], found["data"]).get("dao"):  # who teaches a Way walks it
                 world.change(found["id"], data={**found["data"], **own[row["name"]]})
 

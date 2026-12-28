@@ -3320,6 +3320,14 @@ def test_the_great_cities_fit_together(play, monkeypatch):
     scene = gm.Scene(world, who["party"], who["player"])
     assert not scene.city and "The Blind Harrow" in bets.page(scene) and "Three Hops Late" in [one["name"] for one in scene.people()]
     assert plot["hidden"] in powers.page(scene) and len(scene.nearby()) == 14
+    late = world.named("Three Hops Late", "person")
+    wants = late["data"].pop("wants")
+    assert late["hidden"] == "" and f"On their mind: {wants}" in scene.page([])
+    assert any(f"On their mind: {one['wants']}" in scene.page([]).partition("NEARBY")[2].partition("RECORDS")[0] for one in city["people"])
+    world.change(late["id"], data=late["data"], hidden=f"{wants} Killed Ro.")  # as those came into a world who were there before
+    roads.settle_city(world, "jambudvipa", "Kshetrapala Watch")
+    late = world.thing(late["id"])
+    assert (late["data"]["wants"], late["hidden"]) == (wants, "Killed Ro.")
 
     town = "Taihwa"
     with world.saving():
@@ -3344,7 +3352,7 @@ def test_a_life_in_hakata(play, monkeypatch):
     assert "holds" not in powers.card(world, "yamato", "Hakata")
     for person in city["people"]:
         one = world.named(person["name"], "person")
-        assert world.thing(one["place"])["name"] == person["at"] and world.town(one["place"]) == seen["place"]["id"] and one["hidden"] == person["hidden"]
+        assert world.thing(one["place"])["name"] == person["at"] and world.town(one["place"]) == seen["place"]["id"] and one["data"]["wants"] == person["wants"]
         if "wares" in person:
             stock = [item for item in treasures.among(scene().items(one["id"])) if item["data"]["treasure"]["kind"] != "map"]
             assert len(stock) == person["wares"] and one["data"]["grade"] == person["grade"] and all(treasures.price(item) > 0 for item in stock)

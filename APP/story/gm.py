@@ -491,6 +491,8 @@ class Scene:
         text += spirits.speaks(world, one)
         if one["data"].get("lies", 0) > world.now:
             text += " Was beaten to the ground in a fight today, and can hardly stand."
+        if "wants" in one["data"]:
+            text += f" On their mind: {one['data']['wants']}"
         if one["hidden"]:
             text += f" Secret: {one['hidden']}"
         if not fully:
@@ -529,11 +531,15 @@ class Scene:
         sure = [book.ref(self.books[-1], name) for name in (place["name"], *[one["name"] for one in with_them][:2], life, born and "The peoples here") if name] + [book.ref("everywhere", "Reincarnation")] * reborn
         pages = self.pages([*sure, *world.recall(self.last, meaning, self.books)], PAGES)
         out = ["FROM THE WORLD BOOK: what is true in this land. The RECORDS outrank it. Use what the moment calls for, in your own words. "
-               "Rumours are no facts: someone may say one aloud, and you never state one yourself. Whatever follows Secret: is yours alone; nobody says it, and at most a sign of it shows.\n" + "\n".join(pages.values())]
-        near = self.nearby()
-        out.append("NEARBY\n" + "\n".join(
-            f"- {spot['name']}" + (f" ({', '.join(one['name'] for one in found)})" if (found := world.things(
-                "kind='person' AND place=? AND state='' LIMIT 4", spot["id"])) else "") for spot in near))
+               "Rumours are no facts: someone may say one aloud, and you never state one yourself. Whatever follows Secret: is yours alone; nobody says it, and at most a sign of it shows. "
+               "What follows On their mind: is this person's own business of these days. They talk about it, and about the work they have and what they pay for it, to whoever asks or could help, and hold back only what would get them into trouble. Somebody who looks for work, news or a quarrel here finds these people and their business first. Once it is dealt with, it is over.\n" + "\n".join(pages.values())]
+        near = []
+        for spot in self.nearby():
+            found = world.things("kind='person' AND place=? AND state='' LIMIT 4", spot["id"])
+            busy = [one for one in found if "wants" in one["data"]]
+            names = ", ".join(one["name"] for one in found if one not in busy)
+            near.append("\n  ".join([f"- {spot['name']}" + (f" ({names})" if names else ""), *map(self._there, busy)]))
+        out.append("NEARBY\n" + "\n".join(near))
         if not self.far:
             out.append("IF THE STORY GOES SOMEWHERE NEW, take one of these\n" + "\n".join(f"- {seed}" for seed in self.corners()))
         out.append("IF YOU NEED SOMEONE NEW, take one of these\n" + "\n".join(f"- {seed}" for seed in self.strangers()))
@@ -590,6 +596,9 @@ class Scene:
         out = [self.person(one, True, meaning) for one in self.apart if named(one["name"], action)] + self._ways(action, meaning, shown) + [f"- {text}" for text in self._older(action, meaning, shown)] + list(self.pages([ref for ref in self.asked(action, meaning) if ref not in pages], MORE).values())
         return "MORE RECORDS AND PAGES THAT MAY MATTER NOW\n" + "\n".join(out) + "\n\n" if out else ""
 
+    def _there(self, one: dict) -> str:
+        return self.person(one, False).replace("-", "There:", 1)
+
     def _ways(self, action: str, meaning, shown: set[int]) -> list[str]:
         """The two places of this town that the player's words are closest to, with whoever is found there."""
         world, out = self.world, []
@@ -597,7 +606,7 @@ class Scene:
         for spot in (spots[ref] for ref in world.recall(action, meaning, limit=2, among=spots)):
             there = [one for one in world.things("kind='person' AND place=? AND state='' LIMIT 4", spot["id"]) if one["id"] not in shown]
             shown |= {spot["id"], *(one["id"] for one in there)}
-            out.append("\n  ".join([f"- {spot['name']}, nearby: {spot['about']}", *(self.person(one, False).replace("-", "There:", 1) for one in there)]))
+            out.append("\n  ".join([f"- {spot['name']}, nearby: {spot['about']}", *map(self._there, there)]))
         return out
 
     def _older(self, action: str, meaning, shown: set[int]) -> list[str]:
