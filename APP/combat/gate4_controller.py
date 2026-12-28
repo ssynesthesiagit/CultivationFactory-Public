@@ -290,7 +290,7 @@ class LocalDeterministicController:
     controller_version = CONTROLLER_VERSION
 
     def _score_candidate(self, context: DecisionContext, candidate: LegalCandidate, option_ids: tuple[str, ...], *,
-                         strike_available: bool | None = None) -> CandidateScore:
+                         strike_available: bool | None = None, checks_only: bool = False) -> CandidateScore:
         if candidate.metadata.get('placement_ai_unavailable'):
             return CandidateScore(candidate_id=candidate.candidate_id, option_ids=option_ids, total=-10000,
                 components=(ComponentScore(component='placement_admission', value=-10000,
@@ -298,7 +298,8 @@ class LocalDeterministicController:
         evaluation = candidate.metadata.get('placement_evaluation')
         if evaluation:
             preview = LegalCandidate.model_validate(evaluation)
-            score = self._score_candidate(context, preview, option_ids, strike_available=strike_available)
+            score = self._score_candidate(context, preview, option_ids, strike_available=strike_available,
+                                          checks_only=checks_only)
             return score.model_copy(update={'candidate_id': candidate.candidate_id})
         # One immutable decision's damage availability is shared by all scores.
         # Direct scoring callers retain the same result without a supplied value.
@@ -352,6 +353,17 @@ class LocalDeterministicController:
             return CandidateScore(candidate_id=candidate.candidate_id, option_ids=option_ids, total=-20000,
                 components=(ComponentScore(component='no_pacing_in_contact', value=-20000,
                     explanation='Already in reach with no actions left; do not shuffle.'),))
+        if checks_only:
+            # This planner values the fight itself: only the checks above count,
+            # and the two adjustments it carries through to the receipt.
+            from .ai_tactics import repeated_setting_value
+            from .target_knowledge import movement_value
+            kept = ()
+            if candidate.kind in (CandidateKind.END_TURN, CandidateKind.HOLD_POSITION):
+                kept = movement_value(context, candidate, option_ids) or ()
+            kept += repeated_setting_value(context, candidate, option_ids) or ()
+            return CandidateScore(candidate_id=candidate.candidate_id, option_ids=option_ids,
+                                  total=sum(p.value for p in kept), components=kept)
         target = next((a for a in context.actors if candidate.target_ids and a.entity_id == candidate.target_ids[0]), None)
         components: list[ComponentScore] = []
         weights = posture_weights(context, stressed)
@@ -540,7 +552,7 @@ class LocalDeterministicController:
         """Read-only table score projection; separate from the choice adapter API."""
         return self._primary_choice(decision_context, score_candidate_ids=candidate_ids)
 
-    def _primary_choice(self, decision_context: DecisionContext, *, score_candidate_ids=None) -> ControllerChoice:
+    def _primary_choice(self, decision_context: DecisionContext, *, score_candidate_ids=None, planner=None) -> ControllerChoice:
         """Optional presentation projection scores only requested native IDs.
 
         The complete context still supplies damage availability, collateral
@@ -588,7 +600,7 @@ class LocalDeterministicController:
         # A tier adapter may refine complete scores and verify bounded plans;
         # the adapter receives only the detached knowledge context, not engine.
         from .ai_tactics import make_plan, choice_explanation
-        plan = make_plan(decision_context)
+        plan = make_plan(decision_context) if planner is None else planner
         movement = ([c for c in candidates if c.kind == CandidateKind.MOVE] if plan.enabled else
                     _movement_representatives(decision_context, [c for c in candidates if c.kind == CandidateKind.MOVE],
             score_move=lambda candidate: max(self._score_candidate(decision_context, candidate, options,
@@ -598,10 +610,11 @@ class LocalDeterministicController:
             candidates = [c for c in candidates if c.candidate_id in score_candidate_ids]
         scored: list[CandidateScore] = []
         candidate_map = {c.candidate_id: c for c in candidates}
+        checks_only = getattr(plan, "supplies_values", False)
         for candidate in candidates:
             for options in _option_sets(candidate):
-                scored.append(plan.score(candidate, self._score_candidate(decision_context, candidate, options,
-                                                    strike_available=strike_available)))
+                scored.append(plan.score(candidate, self._score_candidate(
+                    decision_context, candidate, options, strike_available=strike_available, checks_only=checks_only)))
         if not scored:
             raise error(
                 "CONTROLLER_NO_LEGAL_CHOICE", "The local controller received no legal expanded choice.",

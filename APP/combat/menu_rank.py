@@ -176,8 +176,8 @@ def goal_text(sheet: dict) -> str:
     """
     built = sheet.get("character_dao") or {}
     if not built:
-        from factory_authoring.aspect_dao import character_dao, sheet_aspect_talents
-        built = character_dao(sheet_aspect_talents(sheet)) or {}
+        from factory_authoring.aspect_dao import sheet_dao
+        built = sheet_dao(sheet) or {}
     surface = ((sheet.get("surfaces") or {}).get("dao_i_ching") or {}).get("data") or {}
     guidance = (sheet.get("dao_iching") or sheet.get("dao_i_ching")
                 or (sheet.get("stats") or {}).get("dao_i_ching") or surface)

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService
+from combat.tabletop_service import TabletopService
 from combat.typed_executor import CP_POOLS
 
 from tests.factory_character_support import SHEET
@@ -43,6 +44,17 @@ def test_two_factory_characters_fight_each_other(tmp_path):
     final = CombatService(ROOT, tmp_path).get_match(match_id)  # a fresh service resumes from disk
     assert final["state"]["terminal_result"] is not None
     assert final["state"]["event_sequence"] > 0  # the fight left an event trail
+
+
+def test_whoever_found_their_nature_fights_by_it_from_the_next_fight_on(tmp_path):
+    _install(tmp_path, "the-seeker")
+    _install(tmp_path, "the-other")
+    service, seeker, postures = CombatService(ROOT, tmp_path), FACTORY_ACTOR_PREFIX + "the-seeker", []
+    for nature in ("", "kun"):
+        TabletopService(service, tmp_path).live_by("the-seeker", nature)
+        service.create_factory_match(project_ids=["the-seeker"], opponent_actor_ids=[FACTORY_ACTOR_PREFIX + "the-other"], match_seed=f"LIVED-{len(postures)}")
+        postures.append(service._dao_policy_for_actor(seeker)["role"][1])
+    assert postures[0] != postures[1] == "default posture: Kun / Earth"
 
 
 def test_factory_fights_default_to_the_sect_trial_platform(tmp_path):

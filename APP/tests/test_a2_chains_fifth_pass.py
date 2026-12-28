@@ -138,7 +138,7 @@ def clone_ai_sender(combat, table, mid, label, target_id):
             return ManualControllerAdapter(lambda _: (cid, tuple(candidate.option_ids) if candidate else ())).choose_primary_action(context)
         def __getattr__(self, name):
             return getattr(real, name)
-    combat.controller = Controller()
+    combat.controller = combat.tactics = Controller()
     combat.set_controller_mode(mid, actor_id=LEFT, controller_mode='LOCAL_AUTO')
     return lambda answers: table.auto_step(mid, table.state(mid)['last_sequence'], answers)
 

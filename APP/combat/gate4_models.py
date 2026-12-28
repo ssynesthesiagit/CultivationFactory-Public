@@ -56,6 +56,8 @@ class LocalControllerPolicy(StrictModel):
     source_doctrine_sha256: str | None = None
     source_projection_sha256: str | None = None
     goal_description: str = Field(default='', exclude_if=lambda value: not value)
+    dao_aspects: tuple[str, ...] = Field(default=(), exclude_if=lambda value: not value)
+    dao_verbs: tuple[str, ...] = Field(default=(), exclude_if=lambda value: not value)
     actor_id: str | None = None
     role: tuple[str, ...]
     preferred_range_bands_ft: tuple[tuple[int, int], ...]

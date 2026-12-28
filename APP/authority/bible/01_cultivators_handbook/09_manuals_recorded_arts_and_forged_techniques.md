@@ -56,7 +56,7 @@ Starting at **Foundation Realm (CL 5+)**, you can combine Aspects and talents yo
 
 2. **Attach Primary & Secondary Aspect Effects:**
    - **Primary Aspect Effect:** Pick one base ability or talent you know—its dice, damage type, and save form the core payload.
-   - **Secondary Aspect Effects:** Add principles from other Aspects you know (**`+1 Complexity`** each, plus CP cost if adding major effects). Secondary Aspects add their conditions and unlock their damage types as choices. Recommended max Aspects: Mortal 1, Foundation 2, Core Formation 3, Nascent Soul 4, Immortal 4.
+   - **Secondary Aspect Effects:** Add principles from other Aspects you know (**`+1 Complexity`** each). Secondary Aspects add their conditions and their damage: the dice and modifiers of all the arts are added together, and the whole blow deals one damage type of your choice from any of them. A Secondary Aspect that brings damage also adds its own CP cost. Recommended max Aspects: Mortal 1, Foundation 2, Core Formation 3, Nascent Soul 4, Immortal 4.
 3. **Add Augments:**
    - **Basic Augments (`+1 Complexity`, `+1 CP` each):**
      - *Increased Damage* (`+1` damage die, default d8) · *Extended Range* (`×2` range) · *Expanded Area* (`+10 ft`) · *Additional Target* (`+1` target) · *Forced Movement* (push 10 ft, Str save) · *Minor Hindrance* (Slow -10 ft, no Reactions, or Prone for 1 round; save) · *Lingering Effect* (+1 round) · *Mobility Secondary Effect* (shift 10 ft without Opportunity Attacks).

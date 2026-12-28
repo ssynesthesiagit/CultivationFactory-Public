@@ -372,14 +372,37 @@ test('whole-turn planning overrides a compact or tiny model; a saved override is
 test('fight setup offers installed models and splits a model choice into AI + model seat', async () => {
   const {setupControlHtml, splitSetupControl, MODEL_PREFIX} = await import('../static/tabletop/seats.js');
   const html = setupControlHtml([{id: 'haiku55', label: 'Claude Haiku 5.5'}, {id: 'x"<', label: 'Bad <name>'}]);
-  assert.match(html, /<option value="MANUAL">You<\/option><option value="SUGGESTED">You, with suggestions<\/option><option value="LOCAL_AUTO">AI, following their Dao<\/option>/);
+  assert.match(html, /<option value="MANUAL">You<\/option><option value="SUGGESTED">You, with suggestions<\/option><option value="LOCAL_AUTO">AI · Mixed<\/option>/);
   assert.match(html, /<option value="MODEL:haiku55">Claude Haiku 5\.5<\/option>/);
   assert.doesNotMatch(html, /Bad <name>/);
-  assert.equal(setupControlHtml([]), '<option value="MANUAL">You</option><option value="SUGGESTED">You, with suggestions</option><option value="LOCAL_AUTO">AI, following their Dao</option>');
+  assert.equal(setupControlHtml([]), '<option value="MANUAL">You</option><option value="SUGGESTED">You, with suggestions</option><option value="LOCAL_AUTO">AI · Mixed</option><option value="LOCAL_TACTICS">AI · Tactics</option><option value="LOCAL_DAOHEART">AI · Daoheart</option>');
   assert.match(setupControlHtml([{id: 'internal-code'}]), />Installed model 1<\/option>/);
   assert.doesNotMatch(setupControlHtml([{id: 'internal-code'}]), />internal-code</);
   assert.deepEqual(splitSetupControl(MODEL_PREFIX + 'haiku55'), {mode: 'LOCAL_AUTO', provider: 'haiku55'});
   assert.deepEqual(splitSetupControl('MANUAL'), {mode: 'MANUAL', provider: null});
   assert.deepEqual(splitSetupControl('LOCAL_AUTO'), {mode: 'LOCAL_AUTO', provider: null});
+  for (const mode of ['LOCAL_TACTICS', 'LOCAL_DAOHEART']) {
+    assert.deepEqual(splitSetupControl(mode), {mode: 'LOCAL_AUTO', provider: null});
+  }
   assert.deepEqual(splitSetupControl(''), {mode: 'LOCAL_AUTO', provider: null});
+});
+
+test("the GM can identify the saved player and level without revealing the roll on a player's screen", () => {
+  const text = readFileSync(new URL('../static/tabletop/tabletop.js', import.meta.url), 'utf8');
+  const start = text.indexOf("const PLAYERS =");
+  const end = text.indexOf("\n}", text.indexOf("function playedBy(actor)", start));
+  assert.ok(start >= 0 && end > start);
+  let gm = true;
+  const playedBy = Function("app", "modelOwner", "providerLabel", "isManualActor", "isGMView",
+    text.slice(start, end + 2) + "\nreturn playedBy;")(
+    {seatStatus: status, providers}, modelOwner, providerLabel, a => a.controller === "MANUAL", () => gm);
+  const actor = {entity_id: "b", controller: "LOCAL_AUTO", computer_player: "tactics", computer_skill: 5};
+  assert.equal(playedBy(actor), "Tactics · Level 5");
+  assert.equal(playedBy({...actor, computer_player: "daoheart", computer_skill: 2}), "Daoheart · Level 2");
+  assert.equal(playedBy({...actor, computer_player: "instinct", computer_skill: -1}), "the AI");
+  assert.equal(playedBy({...actor, entity_id: "a"}), "My <API>");
+  assert.equal(playedBy({...actor, controller: "MANUAL"}), "you");
+  assert.equal(playedBy({...actor, controller: "SUGGESTED"}), "you, with suggestions");
+  gm = false;
+  assert.equal(playedBy(actor), "the AI");
 });

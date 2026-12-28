@@ -93,6 +93,7 @@ test("card words read plainly", () => {
 class Element {
   constructor(tag) { this.tag = tag; this.children = []; this.handlers = {}; this.value = ""; this.attributes = {}; this.dataset = {}; this.style = {setProperty() {}}; }
   set innerHTML(value) {
+    this.markup = value;
     this.children = [];
     if (value.startsWith("<h4>")) {
       const slots = new Element("div"); slots.className = "tt-slots";
@@ -142,7 +143,7 @@ async function builder() {
     escapeHtml: value => value, updatePresetSaveButtons: () => {}, toast: message => { throw new Error(message); },
     loadPrefight: entry => loads.push(entry.who.value), serializePrefight: () => [], loadMatch: async () => true,
     singleTeamBar: side => { sides.push(side); return new Element("div"); },
-    presetBar: () => new Element("div"),
+    presetBar: (_sides, _name, _map, skill) => { picker.skill = skill; return new Element("div"); },
     fighterPicker: {open: options => picker.opened.push(options), fillSlotFace: (button, row) => picker.faces.push([button, row?.project_id])},
   });
   const code = source.slice(source.indexOf("async function buildFightBuilder()"), source.indexOf("// Both team and whole-setup saves"));
@@ -153,6 +154,25 @@ async function builder() {
 }
 const faceOf = entry => entry.slot.children.find(element => element.className === "tt-slot-face");
 const removeOf = entry => entry.slot.children.find(element => element.attributes["aria-label"] === "Remove fighter");
+
+test("each of the five computer levels reaches both teams and a neutral fighter as a number", async () => {
+  for (let level = 1; level <= 5; level++) {
+    const {sides, posts, picker, create} = await builder();
+    assert.match(picker.skill.markup, new RegExp('value="' + level + '">' + level + ' · '));
+    picker.skill.value = String(level);
+    picker.skill.handlers.change();
+    assert.equal(sides.length, 3);
+    assert.equal(sides[2].slots.length, 0);
+    sides[2].addSlot();
+    for (const [i, side] of sides.entries()) {
+      side.slots[0].who.value = ["a", "b", "c"][i];
+      side.slots[0].who.handlers.change({type: "change"});
+    }
+    await create.click();
+    assert.deepEqual(posts.at(-1).neutral_actor_ids, ["actor:factory.c"]);
+    assert.deepEqual(posts.at(-1).computer_skill, {"actor:factory.a": level, "actor:factory.b": level, "actor:factory.c": level});
+  }
+});
 
 test("a pick from the picker creates the same fight as the old dropdown", async () => {
   // Old way: choose in each slot's dropdown (its change event) and set You/AI in the control dropdown.
@@ -165,7 +185,9 @@ test("a pick from the picker creates the same fight as the old dropdown", async 
   old.sides[1].surprised.checked = true;
   await old.create.click();
   assert.deepEqual(old.posts.at(-1).surprised, ["actor:factory.b"], "a side taken by surprise names its fighters");
-  assert.deepEqual(old.posts.at(-1).computer_skill, {"actor:factory.a": 4, "actor:factory.c": 4, "actor:factory.b": 4}, "the computer plays as a master unless somebody chooses");
+  assert.equal(old.picker.skill.value, "personal");
+  assert.deepEqual(old.posts.at(-1).computer_skill, {}, "the server assigns each fighter one permanent effort");
+  assert.deepEqual(old.posts.at(-1).computer_players, {"actor:factory.a": "mixed", "actor:factory.b": "mixed"});
 
   // New way: click the slot face / "+ Add fighter", then a card in the picker.
   const now = await builder();
@@ -249,4 +271,22 @@ test("a creature is made on the server when it is picked, and fights like any ot
   await create.click();
   assert.deepEqual(posts[0].opponent_actor_ids, ["actor:factory.beast-1", "actor:factory.beast-2"]);
   assert.ok(!picker.opened.at(-1).characters.some(row => row.creature), "creatures are not among the characters");
+});
+
+test("Mixed, Tactics and Daoheart use local seats and keep explicit choices on a repeat pick", async () => {
+  const {sides, posts, picker, create} = await builder();
+  sides[2].addSlot();
+  for (const [i, mode] of ["LOCAL_DAOHEART", "LOCAL_TACTICS", "LOCAL_AUTO"].entries()) {
+    const entry = sides[i].slots[0];
+    entry.control.value = mode;
+    faceOf(entry).click();
+    const opened = picker.opened.at(-1);
+    assert.equal(opened.mode, "LOCAL_AUTO");
+    opened.onPick({pid: ["a", "b", "c"][i], mode: "LOCAL_AUTO"});
+    assert.equal(entry.control.value, mode);
+  }
+  await create.click();
+  assert.deepEqual(posts[0].computer_players, {"actor:factory.a": "daoheart", "actor:factory.b": "tactics", "actor:factory.c": "mixed"});
+  assert.deepEqual(posts[0].control_modes, {"actor:factory.a": "LOCAL_AUTO", "actor:factory.b": "LOCAL_AUTO", "actor:factory.c": "LOCAL_AUTO"});
+  assert.deepEqual(posts[0].computer_skill, {});
 });

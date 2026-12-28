@@ -69,8 +69,9 @@ NOTE_MAX_BYTES = 20 * 1024  # one note's text, in UTF-8 bytes (a sane cap)
 
 
 # What is no part of a level or of a Method change, so that neither blocks an Undo of one nor is taken back by it: notes, the health of the
-# Foundation, and what the person is: its "people", a Half-Spirit's "likeness", a devil's "hunger", the "core" it carries ("flame.mend").
-BESIDE_LEVELS = {"foundation_status": "", "being": {}, "notes": []}
+# Foundation, and what the person is: its "people", a Half-Spirit's "likeness", a devil's "hunger", the "core" it carries ("flame.mend"); and what a life has shown
+# of it ("lived"): the "nature" (a trigram) and the "lead" (an Aspect).
+BESIDE_LEVELS = {"foundation_status": "", "being": {}, "lived": {}, "notes": []}
 
 
 def empty() -> dict[str, Any]:
@@ -84,6 +85,7 @@ def normalized(document: Any) -> dict[str, Any]:
             out[key] = [row for row in document.get(key) or [] if isinstance(row, dict)]
         out["abilities"] = [_ability_entry(row) for row in document.get("abilities") or [] if isinstance(row, dict)]
         out["foundation_status"] = document.get("foundation_status") or ""
+        out["lived"] = document.get("lived") or {}
         out["being"] = document.get("being") or {}
         out["notes"] = [row for row in document.get("notes") or []
                         if isinstance(row, dict) and isinstance(row.get("id"), str) and isinstance(row.get("text"), str)]
@@ -966,7 +968,7 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
     """The sheet with the table's additions: learned Aspects (and their base abilities), learned talents and
     Forged Techniques. The input sheet is not changed."""
     table = normalized(document)
-    if not any(table[key] for key in ("aspects", "talents", "forged", "manuals", "abilities", "levels", "insights", "immortal_arts", "method_changes", "feature_picks", "feature_choices", "variant_key_abilities", "foundation_status", "being")):
+    if not any(table[key] for key in ("aspects", "talents", "forged", "manuals", "abilities", "levels", "insights", "immortal_arts", "method_changes", "feature_picks", "feature_choices", "variant_key_abilities", "foundation_status", "being", "lived")):
         return sheet
     from .table_method import replay
     leveled = replay(sheet, table["levels"], table["method_changes"])
@@ -978,6 +980,8 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
         out["body_refining_key_abilities"] = {**dict(out.get("body_refining_key_abilities") or {}), **dict(table["variant_key_abilities"])}
     if table["foundation_status"] and out.get("foundation"):
         out["foundation"] = {**out["foundation"], "status": table["foundation_status"]}
+    if table["lived"]:
+        out["lived"] = table["lived"]
     if table["being"]:
         being = out["being"] = table["being"]
         if being.get("people"):

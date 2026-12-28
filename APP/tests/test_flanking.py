@@ -330,3 +330,27 @@ def test_the_computer_counts_the_flanking_squares_the_rules_count(trio):
     for destination, expected in ((p(4, 4), True), (p(4, 5), False)):
         assert flanks(engine, actor.model_copy(update={"position": destination}), target) is expected
         assert (worth.place(destination)[0] > plain.place(destination)[0]) is expected
+
+def test_flank_survives_detached_read_frame_but_never_memory_or_position_only(trio, monkeypatch):
+    from combat import target_knowledge
+    from combat.ai_observation import KnownCreature, OwnKnowledgeFrame
+    from combat.ai_tactics import _flank_positions
+
+    engine, actor, ally, target = trio
+    partner = KnownCreature(entity_id=ALLY, name="Partner", position=(6, 5, 0), mode="DIRECT", observed_sequence=4)
+    enemy = KnownCreature(entity_id=FOE, name="Rival", position=(5, 5, 0), mode="DIRECT", observed_sequence=4)
+    frame = OwnKnowledgeFrame(position=(4, 5, 0), creatures=(partner, enemy))
+
+    def flank(a, b, chart=frame):
+        return _flank_positions(engine, actor, (a, b), (b,), (), chart)
+
+    original = flank(ally, target)
+    assert original
+    a, b = ally.model_copy(deep=True), target.model_copy(deep=True)
+    assert flank(a, b) == original
+    prior = partner.model_copy(update={"mode": "LAST_OBSERVED"})
+    assert not flank(a, b, frame.model_copy(update={"creatures": (prior, enemy)}))
+    assert not flank(a.model_copy(update={"position": p(4, 4)}), b)
+    monkeypatch.setattr(target_knowledge, "knowledge",
+                        lambda *args: target_knowledge.Knowledge("DIRECT", ally.position, position_only=True))
+    assert not flank(a, b)

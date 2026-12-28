@@ -2908,6 +2908,16 @@ class TabletopService:
         self.buttons.save_advancement(project_id, {**saved, "foundation_status": "strained" if strained else ""})
 
     @serialized_write
+    def live_by(self, project_id: str, nature: str = "", lead: str = "") -> None:
+        """What a life has shown of someone: the trigram of their true nature and the id of their leading Aspect.
+        Daoheart plays them by it from their next fight on, and hints and simulations ask for the same."""
+        from . import table_advance
+
+        saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
+        lived = {key: value for key, value in (("nature", nature), ("lead", lead)) if value}
+        self.buttons.save_advancement(project_id, {**saved, "lived": lived})
+
+    @serialized_write
     def change_core(self, project_id: str, core: str) -> None:
         """The Core a person carries from now on, by its Imprint ("flame.mend"); "" for none."""
         from . import table_advance

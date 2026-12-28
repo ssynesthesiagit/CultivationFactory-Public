@@ -147,9 +147,9 @@ class Forge:
     # ------------------------------------------------------------------ the rules of a design
 
     def cost(self, design: Design) -> dict[str, int]:
-        """CP and Complexity as printed: the form, one Complexity for each further Aspect, the Augments, less the Drawbacks."""
+        """CP and Complexity as printed: the form, each further art, the Augments, less the Drawbacks."""
         form, extra = self.forms[design["form"]], [self.augments[key] for key in design["augments"]]
-        full = int(form["starting_cp"]) + sum(int(row["cp"]) for row in extra)
+        full = int(form["starting_cp"]) + sum(forged.second_cp(design["form"], self.mechanics[key]) for key in design["secondaries"]) + sum(int(row["cp"]) for row in extra)
         saved = sum(int(self.drawbacks[key]["cp_reduction"]) for key in design["drawbacks"])
         aspect = int(self.rules["secondary_aspect_effect"]["complexity_per_additional_aspect"])
         return {"full": full, "cp": full - saved, "saved": saved,
@@ -378,8 +378,7 @@ class Forge:
         rule, has = self.table["augments"].get(key, {}) if kind == "augments" else {}, kinds(self.compiled(design)["effects"])
         same = self.table["same_deed"]
         if kind == "secondaries":
-            brings = self.seconds[key]
-            if brings & has - {"damage"}:
+            if self.brings[key] & has - {"damage"}:
                 return None
             suits = self.near.get(self.sources[key]["aspect_id"], 1.0)
         elif rule.get("like"):
@@ -393,11 +392,6 @@ class Forge:
     def keeps(self, design: Design) -> bool:
         """A Strike stays a blow of the weapon: what would turn it into a saving throw belongs to another form."""
         return design["form"] != "strike" or any(row["type"] == "attack" for row in (self.compiled(design) or {"effects": []})["effects"])
-
-    @cached_property
-    def seconds(self) -> dict[str, set[str]]:
-        """The arts that bring more than a damage type to another one, and what they bring."""
-        return {key: each for key, each in self.brings.items() if each - {"damage"}}
 
     @cached_property
     def brings(self) -> dict[str, set[str]]:
@@ -423,7 +417,7 @@ class Forge:
         job, table = design["job"], self.table["augments"]
         heavy = {key for other in apart for key in other["augments"] if int(self.augments[key]["complexity"]) > 1}  # what another technique already turns on
         used = arts_of(apart)
-        others = [key for key in self.seconds if key not in used and self.asks(key, job)]
+        others = [key for key in self.brings if key not in used and self.asks(key, job)]
         others, most = random.sample(others, min(8, len(others))), 1 if self.limit < 8 else 2  # one idea bears one further Aspect, a great one two
         while self.cost(design)["complexity"] < self.limit:
             now, better = self.serves(design, job), []
@@ -534,7 +528,7 @@ class Forge:
                      for other, rule in self.table["augments"].items() if other not in (*WHEN, *design["augments"]) and design["job"] in rule["serves"]
                      and self.compiled(rest) and (grown := self.with_piece(rest, "augments", other))]
         now, rest = design["secondaries"][-1:], {**design, "secondaries": design["secondaries"][:-1]}
-        others = [key for key in self.seconds if key not in arts_of([design, *apart])]
+        others = [key for key in self.brings if key not in arts_of([design, *apart])]
         others = random.sample(others, min(8, len(others)))
         ways += [(f"{self.sources[key]['display_name']} " + (f"instead of {self.sources[now[0]]['display_name']}" if now else "in it as well"), grown[0])
                  for key in others if self.compiled(rest) and (grown := self.with_piece(rest, "secondaries", key))]
@@ -625,8 +619,8 @@ class Forge:
         def row(key: str, name: str, line: str, chosen: bool, why: str = "", **more: Any) -> dict[str, Any]:
             return {"id": key, "name": name, "line": line, "chosen": chosen, "why_not": "" if chosen else why, **more}
 
-        def arts(why: Any, chosen: Any) -> list[dict[str, Any]]:
-            rows = [row(key, each["display_name"], self.gives[key], key in chosen, why(key), group=self.aspects[each["aspect_id"]])
+        def arts(why: Any, chosen: Any, more: Any = lambda key: {}) -> list[dict[str, Any]]:
+            rows = [row(key, each["display_name"], self.gives[key], key in chosen, why(key), group=self.aspects[each["aspect_id"]], **more(key))
                     for key, each in self.sources.items() if self.brings.get(key)]
             near = {self.aspects[key]: weight for key, weight in self.near.items()}
             return sorted(rows, key=lambda each: (-near[each["group"]], each["group"], each["name"]))
@@ -643,11 +637,11 @@ class Forge:
             "augments": [row(key, each["display_name"], self.table["augments"][key]["line"], key in design["augments"], listed("augments", key), price=price(each),
                              **({"choices": [{"id": word, "name": word.replace("_", " ").capitalize()} for word in self.table["augments"][key]["choices"]],
                                  "choice": design["choices"].get(key)} if key in HINDRANCES else {})) for key, each in self.augments.items()],
-            "secondaries": [each for each in arts(lambda key: listed("secondaries", key), design["secondaries"]) if each["group"] != self.aspects[self.sources[design["primary"]]["aspect_id"]]],
+            "secondaries": [each for each in arts(lambda key: listed("secondaries", key), design["secondaries"], lambda key: {"price": price({"cp": forged.second_cp(design["form"], self.mechanics[key]), "complexity": 1})}) if each["group"] != self.aspects[self.sources[design["primary"]]["aspect_id"]]],
             "drawbacks": [row(key, each["display_name"], self.table["drawbacks"][key]["line"], key in design["drawbacks"], listed("drawbacks", key), price=f"saves {each['cp_reduction']} CP")
                           for key, each in self.drawbacks.items()]}
         about = {"form": ("How it is used", "", True), "primary": ("The art it is made of", "", True), "augments": ("What makes it stronger", "", False),
-                 "secondaries": ("An art of another Aspect in it", "1 Complexity each.", False), "drawbacks": ("What it asks in return", "Makes it cheaper, never simpler.", False)}
+                 "secondaries": ("An art of another Aspect in it", "Everything it does joins in, its damage too.", False), "drawbacks": ("What it asks in return", "Makes it cheaper, never simpler.", False)}
         found = [{"key": key, "title": title, "hint": hint, "one": one, "rows": rows[key]} for key, (title, hint, one) in about.items()]
         if self.reacts(design):
             found.insert(1, {"key": "choices.trigger", "title": "What sets it off", "hint": "", "one": True,

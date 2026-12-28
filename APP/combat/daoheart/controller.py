@@ -12,17 +12,20 @@ from pathlib import Path
 
 import numpy as np
 
-from ..ai_tactics import dao_note
+from ..ai_tactics import dao_note, make_plan
+from ..ai_worth import _feet
 from ..canonical import canonical_sha256
 from ..gate2_runtime_models import Position
 from ..gate4_controller import LocalDeterministicController
 from ..target_knowledge import recent_events
+from .craft import Craft
 from .eyes import jot
 from .lens import Memory, view, wasteful
-from .nature import C, drawn
+from .nature import C, TRAITS, drawn, tempers
 from .past import about, chapter, feeling, person
-from .skill import MASTER, SKILLS, minded
+from .skill import MASTERMIND, SKILLS, minded
 from .soul import Soul
+from .trial import tried
 from .why import why
 
 DIAL = 0.5            # how much a fighter plays itself: 0 = only to win, 1 = as much as it dares
@@ -66,16 +69,41 @@ class DaoheartController(LocalDeterministicController):
                 out[person(i)] = {"won": 0 if won is None else 1 if won == team else -1, "people": {person(j): p for j, p in told[i].items() if person(j)}, "feeling": [round(float(x), 3) for x in kept]}
         return out
 
-    def choose_primary_action(self, ctx, skill=MASTER):
-        scored = super().choose_primary_action(ctx)
-        raw, best = jot(ctx, scored.record)
-        i, reason = self._pick(ctx, raw, best, SKILLS[skill])
+    def choose_primary_action(self, ctx, skill=MASTERMIND, trial=None):
+        """trial: copies of this fight in which a mastermind tries its ideas out first (trial.py)."""
+        skill, plan = SKILLS[skill], make_plan(ctx); scored = self._primary_choice(ctx, planner=plan); me, craft = ctx.active_actor_id, None
+        if skill and plan.enabled:
+            memory = self._sides(ctx.match_id)[0].get(next(a.team_id for a in ctx.actors if a.entity_id == me)); seen = memory[0].far if memory else {}
+            craft = Craft(ctx, skill["lore"], self._tempo(ctx, skill, memory and memory[0]), seen, trial.arts if skill.get("tries") and trial else None)
+            if craft.tempo and memory and not craft.offered and craft.close():
+                memory[0].held.setdefault(me, {}).setdefault(ctx.round_number, (max([0, *(e["sequence"] for e in ctx.recent_events)]), {f.entity_id: f.position for f in craft.foes}))
+        raw, first = jot(ctx, scored.record, plan, craft); raw["lure"] = bool(craft and craft.tempo and not craft.offered and craft.close())  # it lets the enemy come
+        if craft and skill.get("tries") and trial and len(raw["cands"]) > 1: raw = tried(ctx, raw, craft, trial, lambda c: self._intent(ctx, scored, c), skill["tries"])
+        best = max(range(len(raw["cands"])), key=lambda k: raw["cands"][k]["true"]) if craft and not raw["settled"] else first
+        if best != first: scored = self._played(ctx, scored, raw["cands"][best], None)
+        i, reason = self._pick(ctx, raw, best, skill)
         return self._played(ctx, scored, raw["cands"][i], reason) if i != best or reason else scored
 
-    def _pick(self, ctx, raw, best, skill):
-        if ctx.match_id not in self.fights: self.fights[ctx.match_id] = {}, {}, self._past(ctx.match_id)
-        sides, asked, past = self.fights[ctx.match_id]; self.fights.move_to_end(ctx.match_id)
+    def _tempo(self, ctx, skill, memory):
+        """How much it minds giving away the first blow. It waits a turn or three for an enemy that does not come, the patient longer than the bold; blood on either side, or an
+        enemy that comes, and it waits anew."""
+        if not skill.get("tempo") or not memory: return skill.get("tempo", 0)
+        me = next(a for a in ctx.actors if a.entity_id == ctx.active_actor_id); held = memory.held.get(me.entity_id, {}); now = {a.entity_id: a.position for a in ctx.actors}
+        struck = max([0, *(e["sequence"] for e in ctx.recent_events if e["event_type"] == "DAMAGE_COMMITTED")]); waited = 0
+        for r, (at, spots) in sorted(held.items()):
+            after = held[r + 1][1] if r + 1 in held else now
+            waited = 0 if at < struck or any(i in after and _feet(spot, me.position) - _feet(after[i], me.position) >= 15 for i, spot in spots.items()) else waited + (r < ctx.round_number)
+        calm = tempers(ctx.policy.role, ctx.policy.dao_verbs, me.entity_id)[0]
+        return skill["tempo"] if waited < 2 + (calm[TRAITS.index("patient")] > .5) - (calm[TRAITS.index("bold")] > .7) else 0
+
+    def _sides(self, match_id):
+        if match_id not in self.fights: self.fights[match_id] = {}, {}, self._past(match_id)
+        self.fights.move_to_end(match_id)
         if len(self.fights) > FIGHTS: self.fights.popitem(last=False)
+        return self.fights[match_id]
+
+    def _pick(self, ctx, raw, best, skill):
+        sides, asked, past = self._sides(ctx.match_id)
         me = next(a for a in raw["actors"] if a[0] == raw["me"]); memory, streams = sides.setdefault(me[1], (Memory(), {}))
         # The same question can come twice (a suggestion, then the move): what this fighter took from the first time is given back.
         if raw["me"] in asked and asked[raw["me"]][0] == raw["sv"]:
@@ -94,8 +122,10 @@ class DaoheartController(LocalDeterministicController):
             o = view(raw, memory, self.dial); friends = [streams[a] for a in o["seat"][1:] if raw["rel"][a] == "A" and a in streams][:2] if skill["team"] else []
             if not skill["whole"] and raw["r"] > 1 and not memory.me[raw["me"]]["count"]: stream = np.zeros(self.soul.H, np.float32)  # a new turn, and what was before is gone
             o["again"][best] = False; no = o["hits"] | o["again"] | wasteful(raw, best, o["hits"])  # a friend in the way; pacing up and down; a good blow thrown away
+            if skill.get("floor") and not no.all():  # what is clearly worse than the best is no choice of character any more
+                real = np.array([c["true"] for c in raw["cands"]]); top = max(1, real[~no].max()); no |= top - real > skill["floor"] * (25 + .25 * top)
             if no.all(): no = o["hits"] & ~o["hits"].all()
-            settled = lambda y: np.where(no, -99.0, y + WORTH * o["prior"] + TEAM * skill["team"] * o["cand"][:, C["focus"]])
+            settled = lambda y: np.where(no, -99.0, y + skill.get("worth", WORTH) * o["prior"] + TEAM * skill["team"] * o["cand"][:, C["focus"]])
             y, streams[raw["me"]] = self.soul.think(o, stream, friends); y, lift = settled(y), None
             if o["past"].any():  # what it would have done, had it forgotten: only what the past decided is given as the reason
                 plain = settled(self.soul.think({**o, "past": 0 * o["past"]}, stream, friends)[0]); y = drawn(y, o["cand"], o["pull"] * ~no)
@@ -109,13 +139,16 @@ class DaoheartController(LocalDeterministicController):
             past["far"][me[1]] = memory.far; self._keep(ctx.match_id, past)
         return i, reason
 
-    def _played(self, ctx, scored, row, reason):
-        """The scored choice, with the heart's move and its reason in the place of the best scored one."""
+    def _intent(self, ctx, scored, row):
         c = next(c for c in ctx.legal_candidates if c.candidate_id == row["id"]); place = c.metadata.get("placement_evaluation")
-        intent = scored.intent.model_copy(update={
+        return scored.intent.model_copy(update={
             "intent_id": f"intent:local:{canonical_sha256({'decision': ctx.decision_id, 'candidate': row['id'], 'options': row['o']})[:24]}",
             "candidate_id": row["id"], "target_ids": c.target_ids, "destination": c.destination,
             "placement_destination": Position.model_validate(place["destination"]) if place else None, "option_ids": row["o"]})
+
+    def _played(self, ctx, scored, row, reason):
+        """The scored choice, with the heart's move and its reason in the place of the best scored one."""
+        intent = self._intent(ctx, scored, row); c = next(c for c in ctx.legal_candidates if c.candidate_id == row["id"])
         rest = scored.record.scored_alternatives; mine = next(s for s in rest if s.candidate_id == row["id"] and s.option_ids == row["o"])
         if reason is None:
             from ..ai_tactics import choice_explanation

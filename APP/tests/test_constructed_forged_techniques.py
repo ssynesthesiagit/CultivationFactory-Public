@@ -131,7 +131,7 @@ def test_concept_is_honoured_when_legal(authority):
     assert technique["base_form"]["form_id"] == "counter"
     assert technique["action_type"] == "reaction"
     assert technique["complexity"]["final"] == 3 + 1 + 1
-    assert technique["cp_cost"] == {"base_form": 3, "augments": 1, "drawback_reduction": 3, "final": 1}
+    assert technique["cp_cost"] == {"base_form": 3, "secondary_arts": 0, "augments": 1, "drawback_reduction": 3, "final": 1}
     assert technique["backlash"] is not None
     assert technique["technique_forging_dc"] == 10 + 5 + 2
 

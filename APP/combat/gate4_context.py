@@ -176,6 +176,7 @@ def _decision_context(
     from .relations import ordinary_turn
     ordinary = ordinary_turn(raw_candidates)
     filtered: list[LegalCandidate] = []
+    spare_draws = []
     recovery_cache = {}  # local to this immutable decision query
     from .target_knowledge import movement_hazards, observation_frame, walking_attacks
     from .ai_tactics import restraint
@@ -199,11 +200,23 @@ def _decision_context(
                 and any(reply is False for reply in (
                     restraint(engine, actor, candidate, action),
                     ai_only_against_foes(engine, actor, candidate, action),
-                    ai_grip_choice(engine, actor, candidate, action),
                     dead_ai(engine, actor, candidate, action),
                     offered_ai(engine, actor, candidate, action),
                     useful_translation(engine, actor, candidate, action)))):
             continue  # e.g. casting again what is still up (fight audit 2026-09-29); a player keeps the choice
+        if (ai_vetoes and not candidate.metadata.get("placement_picker")
+                and ai_grip_choice(engine, actor, candidate, action) is False):
+            # Stock play never changes a ready weapon; Tactics may still fill an
+            # empty hand (no Stow, no Drop).
+            grip = action.parameters.get("equipment_grip") if action is not None else None
+            if (ordinary and own_profile and grip and grip.get("held") and grip.get("hands") == 1
+                    and action.owner_id == actor.entity_id and action.target_kind == "SELF"
+                    and action.economy.value == "NONE" and not action.costs
+                    and not action.parameters.get("player_only") and not action.parameters.get("item_action")):
+                from .carry import grip_unavailability
+                if grip_unavailability(engine, actor, action) is None:
+                    spare_draws.append(candidate.model_dump(mode="json"))
+            continue
         if for_ai and (candidate.metadata or {}).get("empty_area"):
             continue  # an area ability aimed where it catches no one (a player may still lay terrain there)
         if action is not None and action.parameters.get("player_only") and not include_item_actions:
@@ -243,6 +256,12 @@ def _decision_context(
             if support is not None:
                 candidate = candidate.model_copy(update={'metadata': {
                     **candidate.metadata, 'useful_recovery': support}})
+            elif for_ai and action.target_kind in {"SELF", "ALLY_OR_SELF", "ALLY"}:
+                from .support_estimates import menu_recovery
+                aid = menu_recovery(engine, actor, candidate, action)
+                if aid is not None:
+                    candidate = candidate.model_copy(update={'metadata': {
+                        **candidate.metadata, 'choice_recovery': aid}})
         filtered.append(candidate)
     candidates = tuple(filtered)
     if not candidates and for_ai and ordinary:
@@ -337,10 +356,13 @@ def _decision_context(
                 if c.candidate_id in annotations else c for c in candidates)
     from .information_results import for_observer
     from .ai_tactics import owned_profile, preparation_budget
+    tactics = owned_profile(engine, viewer, known_actors, candidates, own_frame=own_frame) if own_profile else {}
+    if spare_draws:
+        tactics["spare_draws"] = spare_draws
     context = DecisionContext(
         # Only Gate 5's player decision model omits this: menu, preview and
         # manual commit do not use an AI chooser. Recovery keeps the default.
-        tactics=owned_profile(engine, viewer, known_actors, candidates, own_frame=own_frame) if own_profile else {},
+        tactics=tactics,
         information=tuple(for_observer(engine, viewer)),
         relations=engine.state.relations,
         bystander=ordinary and bystander(engine, viewer),

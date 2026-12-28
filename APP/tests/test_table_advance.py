@@ -91,7 +91,7 @@ def test_a_forged_burst_is_built_by_the_rules_and_fights_as_an_area_save(tmp_pat
               "secondaries": ["tianxia.talent.stars.core_stellar_arts#falling_star"], "augments": ["increased_damage", "major_condition"],
               "drawbacks": [], "choices": {"major_condition": "blinded"}}
     shown = service.forge(PID, design)["design"]
-    assert shown["cost"] == "5 CP, Complexity 6 of 6" and not shown["why_not"]  # Burst 2 + Stars 1 + 1 + 2; CP 2 + 1 + 2
+    assert shown["cost"] == "11 CP, Complexity 6 of 6" and not shown["why_not"]  # Burst 2 + Stars 1 + 1 + 2; CP 2 + Falling Star's own 6 + 1 + 2
     assert shown["lines"][0].startswith("Each foe in a 15-foot radius where you choose makes a Dexterity saving throw")
     with pytest.raises(TabletopError, match="Too complex: 7 of 6"):  # Core Formation's Complexity 6: one more Augment is too much
         service.forge(PID, {**design, "augments": [*design["augments"], "expanded_area"]}, save=True)
@@ -107,15 +107,16 @@ def test_a_forged_burst_is_built_by_the_rules_and_fights_as_an_area_save(tmp_pat
     [action] = [row if isinstance(row, dict) else row.model_dump() for row in rows
                 if (row if isinstance(row, dict) else row.model_dump())["display_name"] == "Meteor Rain"]
     save = action["parameters"]["typed"]["effects"][0]
-    damage = next(effect for effect in save["on_fail"] if effect.get("type") == "damage")
-    assert action["target_kind"] == "CELL" and action["radius_ft"] == 15 and action["costs"][0][1] == 5
+    damage, star = [effect for effect in save["on_fail"] if effect.get("type") == "damage"]
+    assert action["target_kind"] == "CELL" and action["radius_ft"] == 15 and action["costs"][0][1] == 11
     # Lava Spit prints 2d8 / 4d8 / 6d8 / 7d8 by Cultivation Level (a CL-scaled row: dice_by_cl is what the executor rolls, "dice" is its
-    # CL 1-4 tier); Increased Damage adds one die to each.  The sheet is CL 10: 6d8 printed, so 7d8 rolled.  Falling Star's element joins.
+    # CL 1-4 tier); Increased Damage adds one die to each.  The sheet is CL 10: 6d8 printed, so 7d8 rolled.  Falling Star's own 6d8 join, and its element.
     from factory_authoring.typed_mechanics import dice_for_cl
     cl = action["parameters"]["typed"]["numbers"]["cl"]
     assert damage["dice_by_cl"] == [[1, 4, 3, 8], [5, 9, 5, 8], [10, 14, 7, 8], [15, 40, 8, 8]] and damage["dice"] == {"count": 3, "sides": 8}
     assert dice_for_cl(damage["dice_by_cl"], cl) == {"count": 7, "sides": 8}
-    assert set(damage["damage_types"]) >= {"fire", "radiant"}
+    assert star["dice_by_cl"] == [[1, 16, 6, 8], [17, 40, 8, 8]]  # a second art lent its damage type and dropped its dice
+    assert star["damage_types"] == damage["damage_types"] and set(damage["damage_types"]) >= {"fire", "radiant"}
     # Owner 2026-10-15 (f4bf1c9f): one initial resolution buys the payoff, so the Augment's blinded save joins the area save
     # instead of standing as a second roll; its repeat save is kept.
     assert len(action["parameters"]["typed"]["effects"]) == 1
