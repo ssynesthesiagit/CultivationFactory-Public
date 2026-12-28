@@ -2,6 +2,8 @@
   "schema": "TianxiaCombatLightSources.v1",
   "note": "The printed ability lights, read by combat/light_sources.py. 'follows' is where the printed text puts the light. 'state' is present only when the light rides a lasting condition or modifier on a creature (the condition id it is filed as, or 'modifier'); the creature holding that state sheds it, for exactly as long as that state lasts. A row without 'state' is carried by its own producer: a zone's visual.light, a summon's own light, or a condition that producer writes itself, so it must not be emitted twice. 'magical' is recorded for the darkness interaction and changes no arithmetic.",
   "sources": [
+    {"mechanic": "version.radiance.hidden_lamp_variant", "name": "Hidden Lamp", "bright_ft": 5, "dim_ft": 5, "follows": "self", "magical": true, "toggle": true},
+    {"mechanic": "version.yang.revealing_noon", "name": "Revealing Noon", "bright_ft": 5, "dim_ft": 5, "follows": "self", "magical": true},
     {
       "mechanic": "RADIANCE_BASE_GLOW",
       "name": "Glow",

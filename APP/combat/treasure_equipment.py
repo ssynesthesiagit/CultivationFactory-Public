@@ -95,6 +95,9 @@ def bound(parts, mechanics, features):
     """(the ids, the ability table with them): each part's record as its item's own. It holds only while the item is borne
     (combat/event_filters.py "borne"): its buttons and Reactions, what answers an event and its feature blocks are all gated."""
     table, ids, seen = dict(mechanics), [], Counter()
+    from .factory_compiler import _every_row
+
+    parts = list(parts)
     for part, key in parts:
         if part not in mechanics:
             continue
@@ -102,13 +105,59 @@ def bound(parts, mechanics, features):
         own = part if seen[part] == 1 else f"{part}@{seen[part]}"
         block = features.get(part)
         record = _named(copy.deepcopy({**mechanics[part], "blocks": [block, *(block.get("also") or [])] if block else []}), key)
+        if table[part].get("weapon_hits"):
+            record["weapon_hits"] = _named(table[part]["weapon_hits"], key)
         state = f"borne {key} {part}"
+        setup = next((e for e in record["effects"] if e.get("event") == "initiative"), {})
+        if setup.get("channel_types"):
+            kinds = sorted({kind.upper() for other, item in parts if key == item and other != part
+                            for row in _every_row(mechanics[other]) for kind in row.get("damage_types", [])})
+            setup["effects"][0]["rule"].update(channel_types=kinds, part=part)
         if record.get("charges"):
             record["tags"] = [*record.get("tags", ()), key]
         if seen[part] > 1:
             record["name"] = f"{record['name']} ({seen[part]})"
         record["activation"] = dict(record["activation"])
         answered = (record["activation"].get("trigger_reading") or {}).get("where")
+        if more := setup.get("improve_hits"):
+            choices = setup["effects"][0]["options"]
+            def offer(label, change=None):
+                name = f"expression_{len(choices)}_{part.rsplit('.', 1)[-1]}"
+                choices.append({"label": label, "effects": [{"type": "state", "name": name, "label": label, "applies_to": "self", "duration": "until_removed"}]})
+                if change:
+                    record.setdefault("upgrades", []).append({"of": [other], "while": name, "set": change})
+                return name
+
+            for other, item in parts:
+                if item != key or other == part:
+                    continue
+                base = table[other] = copy.deepcopy(table[other])
+                label = base["name"]
+                if (base.get("range") or {}).get("feet"):
+                    offer(label + ": Range", {"range": {**base["range"], "feet": base["range"]["feet"] + more["range"]}})
+                if more.get("die") and any(c["resource"] == "cp" for way in base.get("cost") or [] for c in way):
+                    offer(label + ": Cost", {"cost": [[{**c, "amount": c["amount"] - 1} if c["resource"] == "cp" else c for c in way] for way in base["cost"]]})
+                for kind, title in (("forced_movement", "Movement"), ("save", "First save")):
+                    effects = copy.deepcopy(base["effects"])
+                    rows = [e for e in _every_row(effects) if e.get("type") == kind]
+                    if not rows or kind == "save" and not more.get("die"):
+                        continue
+                    for effect in rows:
+                        if kind == "save":
+                            effect["first_disadvantage"] = other
+                        else:
+                            effect["distance_ft"] += more["movement"]
+                    offer(label + ": " + title, {"effects": effects})
+                for hit in list(_every_row(base.get("weapon_hits"))):
+                    if hit.get("type") != "damage" or not hit.get("dice"):
+                        continue
+                    name = offer(label + ": Damage")
+                    dice = hit["dice"]
+                    raised = {**dice, "sides": min(10, dice["sides"] + more["step"])} if more.get("step") else dice
+                    extra = [{**hit, "dice": {"count": 1, "sides": more["die"]}}] if more.get("die") else []
+                    old = dict(hit)
+                    hit.clear()
+                    hit.update(type="if_state", names=[name], applies_to="self", effects=[{**old, "dice": raised}, *extra], otherwise=[old])
         _gate(record["activation"], "needs", state + " struck" if _own_strike(answered, key) else state)
         for option in record.get("options") or []:
             _gate(option, "needs", state)
@@ -166,22 +215,23 @@ def borne(engine, actor, key, part, struck=None):
     bearer, location = carry.item_location(engine, actor, item)
     weapon = item.get("weapon_action")
     if bearer != actor.entity_id or not weapon:
-        return bearer == actor.entity_id and location == "worn"
+        return bearer == actor.entity_id and (location == "worn" or not item.get("body_slot") and item["kind"] != "armor")
     return not carry.supports_grips(engine, actor) or weapon in carry.weapon_grips(engine, actor)
 
 
 def owned_treasures(kit, owner_items, attuning):
     """The treasures whose own rules hold for this fighter, and how many uses each has: a wondrous treasure it carries (worn, if it
-    has a body slot; attuned, if it asks for that), and every batch of consumables."""
-    uses = {}
+    has a body slot; attuned or available for live attunement), and every batch of consumables. Also returns the wondrous item bindings."""
+    uses, parts = {}, []
     for key, row in wondrous_equipment(kit, owner_items):
-        if (not row.get("body_slot") or key in attuning["worn"]) and (not row.get("attunement_slots") or key in attuning["attuned"]):
+        if (not row.get("body_slot") or key in attuning["worn"]) and (not row.get("attunement_slots") or key in attuning["attuned"] or attuning["live"]):
+            parts.append((row.get("treasure_id"), key))
             uses.setdefault(row.get("treasure_id"), None)
     batches = [*((kit.get("resolved_treasure_purchases") or {}).get("consumables") or []),
                *(item["record"] for item in owner_items or [] if item.get("kind") == "consumable")]
     for row in batches:
         uses[row.get("consumable_id")] = (uses.get(row.get("consumable_id")) or 0) + int(row.get("batch_quantity") or 1)
-    return uses
+    return uses, parts
 
 
 def per_charged_item(ids, mechanics, uses):

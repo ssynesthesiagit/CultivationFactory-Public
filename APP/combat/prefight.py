@@ -89,7 +89,7 @@ def options(actions: list[Any], actor_id: str) -> list[dict[str, Any]]:
                     "description": _description(action, typed, parameters, costs), "gives": _gives(typed.get("effects"))})
         # Keep legal player choices; equipment changes and combat-disabling
         # forms require a deliberate choice rather than an automatic buff.
-        if any(e.get('type') in {'drop_item', 'take_weapon', 'pickup_item', 'recover_weapon', 'equipment_grip', 'handle_item'}
+        if any(e.get('type') in {'confirm_anchor', 'drop_item', 'take_weapon', 'pickup_item', 'recover_weapon', 'equipment_grip', 'handle_item'}
                or (e.get('type') == 'condition' and str(e.get('condition', '')).split('.')[-1]
                    in {'disarmed', 'unconscious', 'incapacitated'})
                or (e.get('state') and rules()['conditions'].get(f"state.{e['state']}", {}).get('no_attacks'))
@@ -206,7 +206,7 @@ def cast(engine: Any, actor: Any, bundle: dict[str, Any]) -> None:
             continue
         typed = dict(action.parameters.get("typed") or {})
         typed["numbers"] = dict(typed.get("numbers") or {})
-        effects = copy.deepcopy(typed.get("effects") or [])
+        effects = [copy.deepcopy(row) for row in typed.get("effects") or [] if row.get("type") != "confirm_anchor"]
         # Cast on itself before the fight (an ally buff too: its allies' picks are their own). A rite with an area
         # reaches its user's side standing in it.
         size = (typed.get("area") or {}).get("size_ft")
@@ -215,7 +215,15 @@ def cast(engine: Any, actor: Any, bundle: dict[str, Any]) -> None:
         ctx = typed_executor.Context(engine, actor, action, None, typed, side or [actor], None if size else actor)
         if option["concentration"]:
             engine._start_concentration(actor, action.source_definition_id)
-        typed_executor.run_effects(ctx, effects)
+        if delay := next((e for e in effects if e["type"] == "dormant_until"), None):
+            from . import zones
+            spec = typed["zone_spec"]
+            trigger = {"on": [delay["on"]], "who": delay["who"], "first_entrant": True,
+                       "effects": [{"type": "awaken_area", "then": [e for e in effects if e is not delay and e["type"] != "zone"]}]}
+            zones.create(ctx, {**spec, "name": action.display_name, "duration": delay["duration"],
+                               "profile": {}, "inside": [], "triggers": [trigger]})
+        else:
+            typed_executor.run_effects(ctx, effects)
 
 
 # Shared Spirit tradition helpers

@@ -13083,7 +13083,8 @@
          "among": [
           "fear"
          ],
-         "count": 1
+         "count": 1,
+         "remember_owner": true
         }
        ],
        "on_success": []
@@ -13141,7 +13142,8 @@
              "among": [
               "fear"
              ],
-             "count": 1
+             "count": 1,
+             "remember_owner": true
             }
            ],
            "on_success": []
@@ -13212,7 +13214,8 @@
          "among": [
           "courage"
          ],
-         "count": 1
+         "count": 1,
+         "remember_owner": true
         }
        ],
        "on_success": []
@@ -13284,7 +13287,8 @@
              "among": [
               "courage"
              ],
-             "count": 1
+             "count": 1,
+             "remember_owner": true
             }
            ],
            "on_success": []
@@ -13352,7 +13356,8 @@
          "among": [
           "rage"
          ],
-         "count": 1
+         "count": 1,
+         "remember_owner": true
         }
        ],
        "on_success": []
@@ -13421,7 +13426,8 @@
              "among": [
               "rage"
              ],
-             "count": 1
+             "count": 1,
+             "remember_owner": true
             }
            ],
            "on_success": []
@@ -13471,7 +13477,8 @@
          "among": [
           "loyalty"
          ],
-         "count": 1
+         "count": 1,
+         "remember_owner": true
         }
        ],
        "on_success": []
@@ -13522,7 +13529,8 @@
              "among": [
               "loyalty"
              ],
-             "count": 1
+             "count": 1,
+             "remember_owner": true
             }
            ],
            "on_success": []
@@ -13572,7 +13580,8 @@
          "among": [
           "calm"
          ],
-         "count": 1
+         "count": 1,
+         "remember_owner": true
         }
        ],
        "on_success": []
@@ -13623,7 +13632,8 @@
              "among": [
               "calm"
              ],
-             "count": 1
+             "count": 1,
+             "remember_owner": true
             }
            ],
            "on_success": []
@@ -13673,7 +13683,8 @@
          "among": [
           "attachment"
          ],
-         "count": 1
+         "count": 1,
+         "remember_owner": true
         }
        ],
        "on_success": []
@@ -13724,7 +13735,8 @@
              "among": [
               "attachment"
              ],
-             "count": 1
+             "count": 1,
+             "remember_owner": true
             }
            ],
            "on_success": []
@@ -13776,7 +13788,8 @@
           "hatred",
           "other"
          ],
-         "count": 1
+         "count": 1,
+         "remember_owner": true
         }
        ],
        "on_success": []
@@ -13829,7 +13842,8 @@
               "hatred",
               "other"
              ],
-             "count": 1
+             "count": 1,
+             "remember_owner": true
             }
            ],
            "on_success": []

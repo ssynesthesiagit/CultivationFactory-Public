@@ -366,7 +366,7 @@ def why_not(design: dict[str, Any], source: dict[str, Any] | None, who: dict[str
             why.append(f"{row['name']}: choose a speed surge or extra turn.")
         if "only_kind" in does and not lead:
             why.append(f"{row['name']}: choose an ability aimed at creatures.")
-        if "backlash" in does and not lead and not any("foe" in other["does"] for other in factors):
+        if "backlash" in does and not lead and not _merged(factors, dao, "foe"):
             why.append(f"{row['name']}: nobody resists it.")
     sums = price(design, source, who)
     if len(factors) + sums["bridges"] >= len(rules()["escalation"]):

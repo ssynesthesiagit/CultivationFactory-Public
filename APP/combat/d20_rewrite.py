@@ -57,6 +57,7 @@ each printed option). Nothing here knows an ability by name. An entry says:
                    on a foe's: its success leaves only these dice, [count, sides]
   counter          the save a foe of the owner's Cultivation Level or higher makes with its Reaction: its success halves the dice
   menu             {"before": "Move"} offers that option early; "options" adds choices after the roll against "other".
+  triggering_type  use the matched save condition as "$triggering_type" in what follows
   then             what follows: {"success" | "success_by_5" (that much over the DC) | "natural_20" | "failure" | "always" | "resisted": effect rows;
                    "success_against": [[causes], effect rows]: on a success, only if the roll was against one of these}; their target is
                    whoever rolled, and applies_to "attacker" is who forced the roll
@@ -533,7 +534,14 @@ def _use(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dic
         if row.get("pay_effects"):
             _run_generic_effects(engine, actor, actor, row, row["pay_effects"])
         if row.get("spend_mark"):
-            _run_generic_effects(engine, actor, _marked(engine, actor, row, roller, context), row,
+            marked = _marked(engine, actor, row, roller, context)
+            if (pair := row.get("paired_spend")) and engine._active_intent and marked is roller:
+                from .typed_executor import active
+                state = active(engine, marked, pair["state"])
+                if state and state.source_actor_id == actor.entity_id:
+                    engine._active_intent._shared_answers.update((actor.entity_id + ":" + roll.roll_id, other)
+                        for other in pair["answers"] if other != source)
+            _run_generic_effects(engine, actor, marked, row,
                                  [{"type": "spend_mark", "mark": row["spend_mark"], "applies_to": "target"}])
         if row.get("limit"):
             times = _used(engine, actor, row, roller) + 1
@@ -569,7 +577,19 @@ def _use(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dic
             menu = next(effect for effect in row["then"]["always"] if effect["type"] == "choose_effects")
             early = {**menu, "allow_decline": True, "options": [option for option in menu["options"] if option["label"] == before]}
             if picked := picked_options(generic_reaction_context(engine, actor, roller, row), early):
+                # A switched option can lend its old benefit only if the replacement roll works.
+                if departing := row['menu'].get('departing'):
+                    from .typed_numbers import authority_mechanics
+                    branches = [option['effects'][0] for option in authority_mechanics()[departing['of']]['options']]
+                    old = next(((one, held) for one in branches for held in actor.conditions.values()
+                                if held.condition_id == 'condition:typed.' + one['otherwise'][departing['grant']]['condition']), None)
                 _run_generic_effects(engine, actor, roller, row, picked[0]["effects"])
+                if departing and old and old[1].instance_id not in actor.conditions:
+                    branch, _ = old
+                    grant = branch['otherwise'][departing['grant']]
+                    lend = {'type': 'lend_choice', 'effects': [grant], 'arrival': branch['effects']}
+                    to = {**departing['to'], 'effects': [lend]}
+                    row = {**row, 'then': {**row['then'], 'success': [*row['then'].get('success', ()), to]}}
                 row = {**row, "then": {**row["then"], "always": [effect for effect in row["then"]["always"] if effect is not menu]}}
         result = _changed(engine, actor, row, _signed(engine, row, actor, roller, roll, rolled), context, roll)
         if row.get("heal_instead") and succeeded(engine, context, result):
@@ -602,6 +622,27 @@ def _branch(engine, actor, row, roller, context, roll):
     return choices.get(chosen[0]) if chosen else None
 
 
+def grouped_saves(engine, draws, group):
+    """Stream ordinary saves; hold a qualifying failure until its companions have rolled."""
+    for draw in draws:
+        if not group:
+            yield draw
+            continue
+        pending = [draw, *draws]
+        rolls = {item[0].entity_id: item[-2] for item in pending}
+        for (owner, _), entries in group.items():
+            actor = engine.state.actors[owner]
+            row, roller, context, price = entries[0]
+            if (len(entries) < row["group_failures"] and engine.state.current_actor_id != owner) or not _accepts(engine, actor, row, roller, context, rolls[roller.entity_id], price):
+                continue
+            for _, target, frame, _ in entries:
+                with engine.d20_scope(frame):
+                    rolls[target.entity_id] = _use(engine, actor, row, target, frame, rolls[target.entity_id], price)
+                row, price = {**row, "limit": None, "then": {}}, []
+        for item in pending:
+            yield (*item[:-2], rolls[item[0].entity_id], item[-1])
+
+
 def rewrite(engine: Any, roll: Any) -> Any:
     """The final roll, after every ability that may change it has been used or passed on."""
     rows = [pair for pair in _rows(engine) if not pair[1].get("held_back")]
@@ -630,6 +671,11 @@ def rewrite(engine: Any, roll: Any) -> Any:
             price = _price(actor, row)
             if price is None or not _qualifies(engine, actor, row, roller, context, roll) or not _matters(
                     engine, actor, row, roller, context, roll, [pair for pair in rows if (pair[0].entity_id, pair[1]["key"]) not in done]):
+                continue
+            if row.get("group_failures"):
+                done.add(option)
+                if (group := engine._d20_scopes[-1].get("save_group")) is not None and not succeeded(engine, context, roll):
+                    group.setdefault((actor.entity_id, row["key"]), []).append((row, roller, context, price))
                 continue
             done.add(option)
             if row.get("branches"):
@@ -679,6 +725,9 @@ def after_rewrite(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
     if payload["success"] and {*context.get("named", ()), *_origin(engine, context.get("source_id"))} & set(causes):
         effects += more
     if effects:
+        if row.get("triggering_type"):
+            from .typed_reactions import _of_event
+            effects = _of_event(effects, {"condition": next(kind for kind in row["against"] if kind in context["named"])})
         source = engine.state.actors.get(context.get("source_actor_id"))
         if options := (row.get("menu") or {}).get("options"):
             extra = [option for option in options if source and _in_state(engine, actor, source, option["other"])]

@@ -4573,7 +4573,7 @@
    "automation_coverage": "FULL",
    "options": [
     {
-     "label": "Ninefold Flash: 1 Spark",
+     "label": "Ninefold Flash",
      "activation": {
       "economy": "bonus_action"
      },
@@ -4593,23 +4593,11 @@
      },
      "effects": [
       {
-       "type": "reaction_teleport",
-       "distance_ft": 20,
-       "name": "Ninefold Flash"
-      },
-      {
-       "type": "extra_targets",
+       "type": "hops",
        "who": "hostile",
        "count": 1,
        "range_ft": 10,
        "effects": [
-        {
-         "type": "state",
-         "name": "flash_struck",
-         "label": "Struck by this Flash",
-         "applies_to": "target",
-         "duration": "until_end_of_turn"
-        },
         {
          "type": "save",
          "ability": "dex",
@@ -4636,6 +4624,10 @@
            "duration": {
             "kind": "until_removed"
            }
+          },
+          {
+           "type": "remember_failed_save_recipient",
+           "key": "flash_failed"
           }
          ],
          "on_success": [
@@ -4646,343 +4638,27 @@
         }
        ],
        "choose": true,
-       "requires_state": [
-        "not flash_struck"
-       ]
-      }
-     ]
-    },
-    {
-     "label": "Ninefold Flash: 2 Sparks",
-     "activation": {
-      "economy": "bonus_action"
-     },
-     "cost": [
-      [
-       {
-        "resource": "tribulation_spark",
-        "amount": 2
+       "hops": 3,
+       "move": {
+        "type": "reaction_teleport",
+        "distance_ft": 20,
+        "name": "Ninefold Flash"
+       },
+       "price": "resource:named.tribulation_spark",
+       "failed": "flash_failed",
+       "grant": {
+        "part_of": "tianxia.subpath.qi.heaven_thunder_storm_soul.feature.ninefold_heavenly_sentence",
+        "part": [
+         "options",
+         0,
+         "effects",
+         0,
+         "effects",
+         0,
+         "on_fail",
+         1
+        ]
        }
-      ]
-     ],
-     "range": {
-      "kind": "self"
-     },
-     "target": {
-      "kind": "self"
-     },
-     "effects": [
-      {
-       "type": "reaction_teleport",
-       "distance_ft": 20,
-       "name": "Ninefold Flash"
-      },
-      {
-       "type": "extra_targets",
-       "who": "hostile",
-       "count": 1,
-       "range_ft": 10,
-       "effects": [
-        {
-         "type": "state",
-         "name": "flash_struck",
-         "label": "Struck by this Flash",
-         "applies_to": "target",
-         "duration": "until_end_of_turn"
-        },
-        {
-         "type": "save",
-         "ability": "dex",
-         "applies_to": "target",
-         "on_fail": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "dice": {
-            "count": 2,
-            "sides": 8
-           },
-           "damage_types": [
-            "lightning",
-            "thunder"
-           ],
-           "owner_chooses_type": true
-          },
-          {
-           "type": "mark",
-           "mark": "Thunder Seal",
-           "applies_to": "target",
-           "stacking": "PB",
-           "duration": {
-            "kind": "until_removed"
-           }
-          }
-         ],
-         "on_success": [
-          {
-           "type": "half_damage"
-          }
-         ]
-        }
-       ],
-       "choose": true,
-       "requires_state": [
-        "not flash_struck"
-       ]
-      },
-      {
-       "type": "reaction_teleport",
-       "distance_ft": 20,
-       "name": "Ninefold Flash"
-      },
-      {
-       "type": "extra_targets",
-       "who": "hostile",
-       "count": 1,
-       "range_ft": 10,
-       "effects": [
-        {
-         "type": "state",
-         "name": "flash_struck",
-         "label": "Struck by this Flash",
-         "applies_to": "target",
-         "duration": "until_end_of_turn"
-        },
-        {
-         "type": "save",
-         "ability": "dex",
-         "applies_to": "target",
-         "on_fail": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "dice": {
-            "count": 2,
-            "sides": 8
-           },
-           "damage_types": [
-            "lightning",
-            "thunder"
-           ],
-           "owner_chooses_type": true
-          },
-          {
-           "type": "mark",
-           "mark": "Thunder Seal",
-           "applies_to": "target",
-           "stacking": "PB",
-           "duration": {
-            "kind": "until_removed"
-           }
-          }
-         ],
-         "on_success": [
-          {
-           "type": "half_damage"
-          }
-         ]
-        }
-       ],
-       "choose": true,
-       "requires_state": [
-        "not flash_struck"
-       ]
-      }
-     ]
-    },
-    {
-     "label": "Ninefold Flash: 3 Sparks",
-     "activation": {
-      "economy": "bonus_action"
-     },
-     "cost": [
-      [
-       {
-        "resource": "tribulation_spark",
-        "amount": 3
-       }
-      ]
-     ],
-     "range": {
-      "kind": "self"
-     },
-     "target": {
-      "kind": "self"
-     },
-     "effects": [
-      {
-       "type": "reaction_teleport",
-       "distance_ft": 20,
-       "name": "Ninefold Flash"
-      },
-      {
-       "type": "extra_targets",
-       "who": "hostile",
-       "count": 1,
-       "range_ft": 10,
-       "effects": [
-        {
-         "type": "state",
-         "name": "flash_struck",
-         "label": "Struck by this Flash",
-         "applies_to": "target",
-         "duration": "until_end_of_turn"
-        },
-        {
-         "type": "save",
-         "ability": "dex",
-         "applies_to": "target",
-         "on_fail": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "dice": {
-            "count": 2,
-            "sides": 8
-           },
-           "damage_types": [
-            "lightning",
-            "thunder"
-           ],
-           "owner_chooses_type": true
-          },
-          {
-           "type": "mark",
-           "mark": "Thunder Seal",
-           "applies_to": "target",
-           "stacking": "PB",
-           "duration": {
-            "kind": "until_removed"
-           }
-          }
-         ],
-         "on_success": [
-          {
-           "type": "half_damage"
-          }
-         ]
-        }
-       ],
-       "choose": true,
-       "requires_state": [
-        "not flash_struck"
-       ]
-      },
-      {
-       "type": "reaction_teleport",
-       "distance_ft": 20,
-       "name": "Ninefold Flash"
-      },
-      {
-       "type": "extra_targets",
-       "who": "hostile",
-       "count": 1,
-       "range_ft": 10,
-       "effects": [
-        {
-         "type": "state",
-         "name": "flash_struck",
-         "label": "Struck by this Flash",
-         "applies_to": "target",
-         "duration": "until_end_of_turn"
-        },
-        {
-         "type": "save",
-         "ability": "dex",
-         "applies_to": "target",
-         "on_fail": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "dice": {
-            "count": 2,
-            "sides": 8
-           },
-           "damage_types": [
-            "lightning",
-            "thunder"
-           ],
-           "owner_chooses_type": true
-          },
-          {
-           "type": "mark",
-           "mark": "Thunder Seal",
-           "applies_to": "target",
-           "stacking": "PB",
-           "duration": {
-            "kind": "until_removed"
-           }
-          }
-         ],
-         "on_success": [
-          {
-           "type": "half_damage"
-          }
-         ]
-        }
-       ],
-       "choose": true,
-       "requires_state": [
-        "not flash_struck"
-       ]
-      },
-      {
-       "type": "reaction_teleport",
-       "distance_ft": 20,
-       "name": "Ninefold Flash"
-      },
-      {
-       "type": "extra_targets",
-       "who": "hostile",
-       "count": 1,
-       "range_ft": 10,
-       "effects": [
-        {
-         "type": "state",
-         "name": "flash_struck",
-         "label": "Struck by this Flash",
-         "applies_to": "target",
-         "duration": "until_end_of_turn"
-        },
-        {
-         "type": "save",
-         "ability": "dex",
-         "applies_to": "target",
-         "on_fail": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "dice": {
-            "count": 2,
-            "sides": 8
-           },
-           "damage_types": [
-            "lightning",
-            "thunder"
-           ],
-           "owner_chooses_type": true
-          },
-          {
-           "type": "mark",
-           "mark": "Thunder Seal",
-           "applies_to": "target",
-           "stacking": "PB",
-           "duration": {
-            "kind": "until_removed"
-           }
-          }
-         ],
-         "on_success": [
-          {
-           "type": "half_damage"
-          }
-         ]
-        }
-       ],
-       "choose": true,
-       "requires_state": [
-        "not flash_struck"
-       ]
       }
      ]
     },
@@ -6249,6 +5925,10 @@
          ],
          "otherwise": []
         }
+       ],
+       "while": [
+        "standing incense cloud|standing palace of ten thousand scents",
+        "scent_calming"
        ]
       },
       {
@@ -6283,6 +5963,10 @@
          ],
          "otherwise": []
         }
+       ],
+       "while": [
+        "standing incense cloud|standing palace of ten thousand scents",
+        "scent_lotus"
        ]
       },
       {
@@ -6339,6 +6023,10 @@
          ],
          "otherwise": []
         }
+       ],
+       "while": [
+        "standing incense cloud|standing palace of ten thousand scents",
+        "scent_myrrh"
        ]
       },
       {
@@ -6399,6 +6087,10 @@
           }
          ]
         }
+       ],
+       "while": [
+        "standing incense cloud|standing palace of ten thousand scents",
+        "scent_bitter|scent_jasmine"
        ]
       },
       {
@@ -6433,6 +6125,10 @@
           }
          ]
         }
+       ],
+       "while": [
+        "standing incense cloud|standing palace of ten thousand scents",
+        "scent_bitter|scent_jasmine"
        ]
       },
       {
@@ -6471,6 +6167,10 @@
           }
          ]
         }
+       ],
+       "while": [
+        "standing incense cloud|standing palace of ten thousand scents",
+        "scent_bitter|scent_jasmine"
        ]
       }
      ]

@@ -1292,91 +1292,106 @@
   },
   "tianxia.talent.verdant_growth.sovereign_grove_arts#wood_dragon_climbs_the_sky": {
    "text_sha256": "4524a1586f89315ac2f0df1141bbf43b22d888095921e243125276f0251e957e",
-   "effects": [],
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "area": {
-    "shape": "line",
-    "size_ft": 120,
-    "width_ft": 10
-   },
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "area",
+     "name": "Wood Dragon Highway",
+     "wall": {
+      "material": "wood",
+      "object": {
+       "ac": 16,
+       "hp": "15*cl",
+       "scope": "wall"
+      },
+      "see_through": true,
+      "length_ft": 120,
+      "thick_ft": 10,
+      "height_ft": 30,
+      "walk_ft": 30,
+      "course": true,
+      "blocks_movement": false,
+      "walk_top": true
+     },
+     "inside": [
+      {
+       "id": "highway",
+       "who": "ally",
+       "name": "Wood Dragon Highway",
+       "rule": {
+        "ignore_difficult": true
+       }
+      }
+     ],
+     "triggers": [
+      {
+       "on": [
+        "created"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 6,
+            "sides": 8
+           },
+           "damage_types": [
+            "bludgeoning"
+           ]
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "extra_targets",
+     "who": "ally",
+     "exclude_self": true,
+     "count": "any",
+     "choose": false,
+     "range_ft": 0,
+     "requires_state": [
+      "inside Wood Dragon Highway|within 5"
+     ],
+     "effects": [
+      {
+       "type": "teleport",
+       "applies_to": "target",
+       "unwilling": false,
+       "distance_ft": "any",
+       "in_my_zone": "Wood Dragon Highway",
+       "destination_requires_sight": false,
+       "on_top": true
+      }
+     ],
+     "sight": false
+    }
+   ],
+   "automation_coverage": "FULL",
+   "area": null,
    "range": {
-    "kind": "self"
+    "kind": "feet",
+    "feet": 120
    },
    "tags": [
     "Nascent Soul"
    ],
-   "options": [
-    {
-     "label": "Highway for your allies",
-     "effects": [
-      {
-       "type": "zone",
-       "applies_to": "creatures_in_area",
-       "name": "Wood Dragon Highway",
-       "wall": {
-        "material": "wood",
-        "object": {
-         "ac": 16,
-         "hp": "15*cl",
-         "scope": "wall"
-        },
-        "see_through": true,
-        "length_ft": 120,
-        "thick_ft": 10,
-        "height_ft": 30,
-        "walk_ft": 30
-       },
-       "inside": [
-        {
-         "id": "highway",
-         "who": "ally",
-         "name": "Wood Dragon Highway",
-         "rule": {
-          "ignore_difficult": true
-         }
-        }
-       ]
-      }
-     ],
-     "area": null,
-     "range": {
-      "kind": "feet",
-      "feet": 120
-     }
-    },
-    {
-     "label": "Smash the enemies along its path",
-     "effects": [
-      {
-       "type": "save",
-       "ability": "dex",
-       "dc": "technique_save_dc",
-       "applies_to": "enemies_in_area",
-       "on_fail": [
-        {
-         "type": "damage",
-         "applies_to": "target",
-         "dice": {
-          "count": 6,
-          "sides": 8
-         },
-         "damage_types": [
-          "bludgeoning"
-         ]
-        }
-       ],
-       "on_success": [
-        {
-         "type": "half_damage"
-        }
-       ]
-      }
-     ],
-     "duration": {
-      "kind": "instant"
-     }
-    }
-   ]
+   "options": []
   },
   "tianxia.talent.axes.axe_bites_the_formation_split": {
    "text_sha256": "14749f7b744b72a875ce4b562916ed82d58b26303efef913b7b7bff49678cfea",

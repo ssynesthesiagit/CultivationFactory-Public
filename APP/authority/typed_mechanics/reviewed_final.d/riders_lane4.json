@@ -1576,11 +1576,17 @@
    "text_sha256": "b0f63a3b14e1c80da99b393cfeef4cdf3a54a924cd94e8c0ed0e4525854bea0a",
    "effects": [
     {
-     "type": "state",
-     "name": "sharpen",
-     "label": "Sharpen",
-     "applies_to": "self",
-     "duration": "one_minute"
+     "type": "chosen_weapon",
+     "held": true,
+     "effects": [
+      {
+       "type": "state",
+       "name": "sharpen",
+       "label": "Sharpen",
+       "applies_to": "self",
+       "duration": "one_minute"
+      }
+     ]
     },
     {
      "type": "on_event",
@@ -1589,11 +1595,7 @@
      "on": "enemy",
      "while": "sharpen",
      "limit": "once_per_turn",
-     "of": [
-      "weapon",
-      "unarmed",
-      "TAL_METAL_NEEDLE_FLICK"
-     ],
+     "weapon_of": "sharpen",
      "effects": [
       {
        "type": "damage",

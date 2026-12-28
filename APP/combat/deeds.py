@@ -102,15 +102,16 @@ def transfer_burden(ctx: Any, row: dict[str, Any]) -> None:
 
 def move_condition(ctx: Any, row: dict[str, Any]) -> None:
     """The user's condition of this name leaves whoever bears it and lands, with the time it has left, on the target
-    ("jump the Shroud to another enemy", Lightning Chooses the Rod)."""
+    ("jump the Shroud to another enemy", Lightning Chooses the Rod). ``from: first`` limits it to the original target."""
     from .effect_endings import may_change
     engine = ctx.engine
-    for bearer in engine.state.actors.values():
+    actors = engine.state.actors
+    for bearer in [actors[ctx.damage_cache["_first_target"]]] if row.get("from") == "first" else actors.values():
         for key, held in list(bearer.conditions.items()):
             if bearer is not ctx.target and held.source_actor_id == ctx.actor.entity_id and held.condition_id.split(".")[-1] == row["condition"]:
                 if not may_change(ctx, bearer, held):
                     continue
-                engine._apply_condition(ctx.target, held.condition_id, ctx.source, ctx.actor.entity_id, expires_on=held.expires_on, data=held.data)
+                engine._apply_condition(ctx.target, held.condition_id, held.source_definition_id, ctx.actor.entity_id, expires_on=held.expires_on, data=held.data)
                 engine._remove_condition_instance(bearer, key, ctx.source, expected=held, actor_id=ctx.actor.entity_id)
 
 

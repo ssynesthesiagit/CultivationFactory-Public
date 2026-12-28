@@ -6,26 +6,26 @@ choice (needle.ask), and the options come from the static rows or from the affec
 from __future__ import annotations
 
 import json
+from itertools import permutations
 from dataclasses import replace
 from typing import Any
 from . import traps
 from .borrowed_abilities import techniques
 from .chosen_system import _choices
-from .effect_endings import _FILTER_KEYS, eligibility, found
+from .effect_endings import remove_instance, _FILTER_KEYS, eligibility, found
 from .paid_relocation import paid
 from .read_queries import shared_query
 from .space import point
 from .summons import nearest
 from .theft import reachable
-from .typed_executor import bears_mark, pool_of, resolve_disarm_weapon, state_holds
+from .typed_executor import active, run_effects, bears_mark, pool_of, resolve_disarm_weapon, state_holds
 from .zones import owned
 
 
-def choose_from(ctx: Any, spec: dict[str, Any]) -> None:
+def choose_from(ctx: Any, spec: dict[str, Any], *, replacement=None) -> None:
     """Ask (picked_options), then run what was picked. ``both_ends`` offers effects on the target
     and its chosen option’s ``connection``: summoner, tied, source of a removed condition,
     recipients of ended concentration, or target alone when the other end is not a creature."""
-    from .typed_executor import run_effects
 
     if ctx.target is None and ctx.targets and spec.get("applies_to") != "self":  # an effect on several creatures: one choice for each
         for subject in ctx.targets:
@@ -34,7 +34,33 @@ def choose_from(ctx: Any, spec: dict[str, Any]) -> None:
     once = ("chosen", ctx.source, spec.get("name")) if spec.get("limit") == "activation" else None  # one target of the whole use
     if once in ctx.damage_cache:
         return
-    picked = picked_options(ctx, spec)
+    picked = replacement or picked_options(ctx, spec)
+    if picked and (display := spec.get("display_from")):
+        from . import save_context, typed_executor
+        entry = typed_executor.active(ctx.engine, ctx.actor, "kept_" + display["pool"])
+        if entry:
+            kinds = entry.data["kinds"]
+            choices = {o["label"]: o for o in spec["options"] if o not in picked and o["unit"] in kinds}
+            shown = save_context.pick(ctx.engine, ctx.actor, "display", spec["name"], list(choices), subject=ctx.actor,
+                                      maximum=display["count"], preferred=list(choices)[:display["count"]]) if choices else []
+            receipts = {}
+            for label in shown:
+                option = choices[label]
+                picked.append(option)
+                receipts[option["unit"]] = option["effects"][0]["name"]
+            ctx.engine._update_condition_data(ctx.actor, entry, {**entry.data, "display": receipts, "on_spend": display["effects"]}, ctx.source)
+    if picked and spec.get("inscribe"):
+        from .object_interaction import _newest_zone
+        from .state_events import record_zone_update
+        zone = _newest_zone(ctx.engine, ctx.source, ctx.actor.entity_id)
+        zone.trigger_profile = {**zone.trigger_profile, "installed": [option["label"] for option in picked]}
+        record_zone_update(ctx.engine, zone)
+    if picked and spec.get("minutes_by_label") and not replacement:
+        from .concentration import limit_duration
+
+        limits = spec["minutes_by_label"]
+        minutes = min(limits.get(row["label"], limits["*"]) for row in picked)
+        limit_duration(replace(ctx, typed={**ctx.typed, "duration": {"kind": "minutes", "amount": minutes}}), {})
     if saved := ctx.damage_cache.get("keep_choice"):
         saved["effects"] = [eff for option in picked for eff in option["effects"]]
     if not picked and spec.get("otherwise"):
@@ -54,7 +80,147 @@ def choose_from(ctx: Any, spec: dict[str, Any]) -> None:
 
                 cut(ctx, spec, row)
             else:
-                run_effects(ctx, json.loads(json.dumps(row.get("effects") or []).replace("$act", spec.get("act", ""))))
+                effects = json.loads(json.dumps(row.get("effects") or []).replace("$act", spec.get("act", "")))
+                if group := spec.get("exchangeable"):
+                    for kind, key in _grants(ctx, ctx.target, effects):
+                        if kind == "condition":
+                            held = ctx.target.conditions[key]
+                            ctx.engine._update_condition_data(ctx.target, held, {**held.data, "exchange": group, "option": row["label"]},
+                                                              ctx.source, expires_on=ctx.expires_on())
+                else:
+                    run_effects(ctx, effects)
+
+
+def paired_benefit(ctx, spec):
+    """Choose a companion benefit, optionally interleaving this menu with its movement."""
+    menu = {**spec, 'type': 'choose_effects'}
+    for choice in picked_options(ctx, menu.pop('companion')):
+        for effect in choice['effects']:
+            if effect['type'] == 'split_step':
+                return run_effects(ctx, [{**effect, 'between': [menu]}])
+            run_effects(ctx, [effect])
+    choose_from(ctx, menu)
+
+
+def pair_event(ctx, spec):
+    """Choose two distinct results of one recorded event in order, sharing its price."""
+    from .former_states import _noted
+    from .extra_targets import _pick
+
+    if "shared_price" in ctx.damage_cache or not active(ctx.engine, ctx.actor, spec["state"]):
+        return choose_from(ctx, spec)
+    event = _noted(ctx, spec["of"])
+    options = []
+    for first, second in permutations(spec["options"], 2):
+        both = [*first["effects"], *second["effects"]]
+        fixed = [event[effect["on"]] for effect in both if effect.get("on")]
+        if len(set(fixed)) < len(fixed) or (event.get("targets") and not any(effect.get("anew") for effect in both)):
+            continue
+        options.append({"label": f"{first['label']} → {second['label']}", "effects": both, "fixed": fixed})
+    for option in picked_options(ctx, {**spec, "options": options}):
+        paired = replace(ctx, damage_cache={**ctx.damage_cache, "shared_price": set()})
+        for effect in option["effects"]:
+            if effect["type"] == "extra_targets":
+                _pick(paired, effect, [ctx.engine.state.actors[key] for key in option["fixed"]])
+            else:
+                run_effects(paired, [effect])
+
+
+def _swaps(ctx, menu, live):
+    options = [{"label": f"{old} → {new['label']}", "old": old, "new": new} for old in live
+               for new in menu["options"] if new["label"] not in live]
+    return picked_options(ctx, {**menu, "count": 1, "allow_decline": True, "options": options})
+
+
+def lend_choice(ctx, spec):
+    """An option for one round, with any arrival resolved as the new bearer."""
+    for effect in spec["effects"]:
+        if effect.get("applies_to") == "self":
+            run_effects(ctx, [{**effect, "applies_to": "target", "expires_on": "START_OF_SOURCE_NEXT_TURN",
+                               "duration": "until_start_of_your_next_turn", "source_owned": True}])
+        else:
+            run_effects(replace(ctx, actor=ctx.target), [effect])
+    if spec.get('arrival'):
+        run_effects(replace(ctx, actor=ctx.target), spec['arrival'])
+
+
+def pass_choice(ctx, spec):
+    """Give one held choice away and replace it with a different option."""
+    owner = ctx.actor
+    held = owner.turn_flags.get(spec["group"], {})
+    menu = {row["label"]: row for row in spec["options"]}
+    for swap in _swaps(ctx, spec, held):
+        old = swap["old"]
+        _withdraw(ctx, owner, old, held.pop(old))
+        lend_choice(ctx, menu[old])
+        new = swap["new"]
+        held[new["label"]] = _grants(ctx.on_hit_context(owner), owner, new["effects"])
+
+
+def _withdraw(ctx, owner, old, grants):
+    from .temp_hp_terms import held_grant, lose
+
+    for kind, key in grants:
+        if kind == "temp_hp":
+            if (grant := held_grant(ctx.engine.events, owner.entity_id)) and grant[2] == key:
+                lose(ctx.engine, owner, ctx.source, owner.entity_id, old)
+        elif kind == "flag":
+            owner.turn_flags.pop(key, None)
+        else:
+            remove_instance(ctx.engine, owner, kind, key, ctx.source)
+
+
+def return_choices(ctx, spec):
+    """A bearer returns its held choices to the giver, ending just their grants."""
+    holder = ctx.target
+    held = active(ctx.engine, holder, spec['group'])
+    if held and held.source_actor_id == ctx.actor.entity_id:
+        for label, grants in held.data['choices'].items():
+            _withdraw(ctx, holder, label, grants)
+        remove_instance(ctx.engine, holder, 'condition', held.instance_id, ctx.source)
+        run_effects(ctx, spec['effects'])
+
+
+def hold_for_turn(ctx, spec):
+    """Keep the grants of each choice separately for later handoff."""
+    held = {}
+    for row in picked_options(ctx, spec):
+        held[row["label"]] = _grants(ctx, ctx.actor, row["effects"])
+    if spec['type'] == 'hold_for_turn':
+        ctx.actor.turn_flags[spec['group']] = held
+    elif len(held) == spec['count']:
+        ctx.engine._apply_condition(ctx.actor, 'condition:typed.state.' + spec['group'], ctx.source,
+                                    ctx.typed['giver'], expires_on='UNTIL_REMOVED', data={'choices': held, 'label': spec['name']})
+
+
+def _grants(ctx, actor, effects):
+    from .temp_hp_terms import held_grant
+
+    sources = {"condition": actor.conditions, "modifier": actor.modifiers, "flag": actor.turn_flags}
+    before, hp = {kind: set(items) for kind, items in sources.items()}, actor.temporary_hp
+    run_effects(ctx, effects)
+    grants = [[kind, key] for kind, items in sources.items() for key in items.keys() - before[kind]]
+    if actor.temporary_hp > hp:
+        grants.append(["temp_hp", held_grant(ctx.engine.events, actor.entity_id)[2]])
+    return grants
+
+
+def exchange(engine, owner, holder, group):
+    """The recipient may replace one condition option of a live menu with another, under the original cast."""
+    from .typed_executor import Context
+
+    live = {item.data["option"]: (key, item) for key, item in holder.conditions.items()
+            if item.source_actor_id == owner.entity_id and item.data.get("exchange") == group}
+    if not live:
+        return
+    action = engine.action_catalog[next(iter(live.values()))[1].source_definition_id]
+    typed = action.parameters["typed"]
+    ctx = Context(engine, owner, action, getattr(engine, "_active_intent", None), typed, [holder], holder, {})
+    menu = next(row for row in typed["effects"] if row.get("exchangeable") == group)
+    for swap in _swaps(ctx, {**menu, "chooser": "target"}, live):
+        key, item = live[swap["old"]]
+        remove_instance(engine, holder, "condition", key, ctx.source)
+        choose_from(ctx, menu, replacement=[swap["new"]])
 
 
 def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
@@ -90,6 +256,8 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
     if not (ctx.typed.get("source") or (ctx.typed.get("reaction_attack") and ctx.source)):
         return []
     subject = ctx.actor if spec.get("applies_to") == "self" else ctx.target or (None if ctx.typed.get("area") else ctx.actor)
+    if spec.get("applies_to") == "protected":
+        subject = ctx.engine.state.actors[ctx.typed["protects"]]
     if subject is None:
         return []  # an area that caught nobody; a button aimed at nobody has its user as the subject
     chooser = subject if spec.get("chooser", "actor") == "target" else ctx.actor
@@ -196,6 +364,7 @@ def nothing_to_act_on(ctx: Any, subject: Any, effects: list[dict[str, Any]]) -> 
 
     fallen, attack = not subject.active and subject.team_id != ctx.actor.team_id, ctx.typed.get("triggering_attack_spec")
     return bool(effects) and all(fallen and row.get("applies_to") == "target" or ctx.target is not ctx.actor and row.get("when") == "before"
+                                 or row.get("by") == "protected" and ctx.typed.get("protects") in (None, ctx.actor.entity_id)
                                  or row.get("type") == "redirect_miss" and not (attack and turn_targets(ctx.engine, ctx.actor, subject, attack, row))
                                  or row.get("duration") == "triggering_attack" and not attack
                                  or row.get("type") == "save" and nothing_to_act_on(ctx, subject, [*(row.get("on_fail") or []), *(row.get("on_success") or [])])

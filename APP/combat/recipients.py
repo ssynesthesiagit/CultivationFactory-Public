@@ -75,7 +75,15 @@ def allowed(engine, actor, target, action, *, allow_remembered=False):
     from .condition_requirements import condition_rules
     if harmful and any(target.entity_id in rule.get('no_harm_to', ()) for rule in condition_rules(actor)):
         return reject('NO_HARM', 'You cannot aim a hostile action at this creature for now.')
-    reach = min((rule['target_within_ft'] for rule in condition_rules(actor) if 'target_within_ft' in rule), default=None)
+    reach = None
+    for rule in condition_rules(actor):
+        if 'target_within_ft' in rule:
+            reach = rule['target_within_ft'] if reach is None else min(reach, rule['target_within_ft'])
+        if (cut := rule.get('cost_cut')) and cut.get('same_target') and cut['same_target'] != target.entity_id:
+            from .cost_reductions import quote
+            costs, _ = quote(engine, actor, action.source_definition_id, action.costs, target_id=target.entity_id)
+            if not engine._can_pay(actor, costs):
+                return reject('COST', 'The stored discount applies only to the original target.')
     if reach is not None and engine._distance_actor_to_actor(actor, target) > reach:
         return reject('TARGET_RANGE', f'While held, you can affect only creatures within {reach} feet of you.')
     needs = action.parameters.get('target_requires_condition')

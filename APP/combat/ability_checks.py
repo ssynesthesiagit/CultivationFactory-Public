@@ -189,7 +189,7 @@ def printed_modifier(engine: Any, actor: Any, row: dict[str, Any], *, numbers: d
         return None
     ability = str(row.get("ability") or "").upper()
     if row.get("kind") == "cultivation":
-        return int((numbers or {}).get("pb") or actor.proficiency_bonus) + int((numbers or {}).get("key_mod") or 0)
+        return int((numbers or {}).get("pb") or actor.proficiency_bonus) * (2 if row.get("extra_pb") else 1) + int((numbers or {}).get("key_mod") or 0)
     if row.get("kind") == "key_ability":
         return key_modifier(engine, actor, numbers=numbers)
     if row.get("kind") == "save":
@@ -384,9 +384,35 @@ def contest_against(ctx: Any, row: dict[str, Any]) -> None:
         if not first and (ours.get("picked") or ours.get("opening")):
             ours = {**ours, "mode": _theft_mode(sub, target, ours)}
         theirs = select_check(sub, rival, ctx.actor, defence, "target", opposing=ours)
+        from .source_compilation import has_trait
+        if has_trait(ctx.engine, ctx.actor, "authority_contest") and not first and ours.get("kind") == "cultivation":
+            from .observer_information import is_secret_inheritance
+            from .effect_eligibility import once_gate
+            from .effect_endings import parse_round, round_token
+            if not once_gate(ctx.engine, ctx.actor, "authority_contest", "turn") and is_secret_inheritance(ctx.action):
+                level = numbers_of(ctx.engine, rival)["cl"]
+                authority = max((held for held in rival.conditions.values() if held.source_actor_id == rival.entity_id and
+                                 ("treasure" in held.source_definition_id or is_secret_inheritance(ctx.engine.action_catalog.get(held.source_definition_id)))),
+                                key=lambda held: parse_round(held.expires_on) or (), default=None)
+                if authority or level >= 21:
+                    once_gate(ctx.engine, ctx.actor, "authority_contest", "turn", spend=True)
+                    ours = {**ours, "extra_pb": True}
         result = resolve_opposed_check(sub, rival, ours, theirs,
                                       save_fail_effects=row.get("on_success") or [],
                                       save_success_effects=row.get("on_fail") or [])
+        if ours.get("extra_pb") and not first and not result.success:
+            from .save_context import pick
+            from .history_feed import note
+            from .typed_executor import block_reaction_move
+            clock = authority and parse_round(authority.expires_on)
+            options = (["Shorten"] if clock else []) + ["Move 10 feet", "Read level"]
+            answer, = pick(ctx.engine, ctx.actor, "object_upgrade", "Contest authority", options, subject=rival, optional=False)
+            if answer == "Shorten":
+                authority.expires_on = round_token(ctx.engine, clock[0] - ctx.engine.state.round_number - 1)
+            elif answer == "Move 10 feet":
+                block_reaction_move(sub, {"distance_ft": 10, "direction": "away"})
+            else:
+                note(ctx.engine, ctx.source, ctx.actor, f"{rival.display_name}: CL {level}.", (rival,))
         if row.get("one_roll"):
             first = {**ours, "rolled": result.actor}
         branch = row.get("on_success" if result.success else "on_fail") or []
@@ -491,6 +517,11 @@ def resolve_escape_check(ctx: Any, effect: dict[str, Any], dc: int,
     modes = (check_modes(ctx.actor, str(ability), selected_skill,
                          engine=ctx.engine, hazards=against) if ability else escape_modes(ctx.actor, effect, against, engine=ctx.engine))
     modes.update(escape_hook_modes(ctx.engine, ctx.actor, grips, ability, selected_skill))
+    if target_id and target_id != ctx.actor.entity_id:
+        from .typed_executor import condition_rules
+        modes.update(r["rescue_mode"] for r in condition_rules(ctx.actor) if r.get("rescue_mode"))
+    if effect.get("check_mode"):
+        modes.add(effect["check_mode"])
     bonus_ctx = copy(ctx)
     bonus_ctx.check_ability = str(ability or "").upper()
     bonus_ctx.escape_hazards = against

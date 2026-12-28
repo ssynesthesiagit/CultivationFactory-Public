@@ -52,7 +52,8 @@ ACTIONS = {"system:combat.dash": "dash", "system:combat.disengage": "disengage",
 
 
 def _rows(engine: Any, actor: Any, kind: str) -> list[dict[str, Any]]:
-    return [row for row in (getattr(engine, "typed_passive_rows", {}) or {}).get(actor.entity_id, [])
+    from .borrowed_abilities import loan_rows
+    return [row for row in [*(getattr(engine, "typed_passive_rows", {}) or {}).get(actor.entity_id, []), *loan_rows(engine, actor)]
             if row.get("block") == "motion" and row.get("kind") == kind
             and enabled(engine, actor, row.get('feature_id'))]
 
@@ -615,6 +616,14 @@ def attack_routes(engine, actor, target, action, row, weapon=None, destination=N
     return dict(striking_routes(engine, actor, target, action, row, weapon, destination))
 
 
+def parallel_routes(engine, ally, speed, start, path):
+    from . import granted_movement
+    # Constrain the companion's legal route search to the same sequence of horizontal steps.
+    dx, dy = ally.position.x - start.x, ally.position.y - start.y
+    edges = {(a.x + dx, a.y + dy, b.x + dx, b.y + dy) for a, b in zip(path, path[1:])}
+    return granted_movement.routes(engine, ally, speed, edge_allowed=lambda a, b: (a.x, a.y, b.x, b.y) in edges)
+
+
 def _straight_run(path, square_ft, feet):
     """A single direction over at least the required distance."""
     return ((len(path) - 1) * square_ft >= feet
@@ -633,7 +642,11 @@ def striking_routes(engine, actor, target, action, row, weapon=None, destination
     feet = allowance(engine, actor, row)
     from .attack_reach import maximum
     limit, square, end_z = maximum(engine, actor, strike), engine.grid.square_size_ft, None
-    if limit is not None:
+    wings = []
+    if row.get('carry_center') and destination is None:
+        wings = [a for a in engine.state.actors.values() if a.active and a is not actor and a.team_id == actor.team_id
+                 and engine._distance_actor_to_actor(actor, a) <= row['formation']['within_ft']]
+    if limit is not None and not wings:
         if destination is None and engine._effect_distance(actor, target) > limit + feet:
             return  # out of reach even after the whole movement
         top = max(z for _, _, z in engine._effect_volume(target)) if destination is None else destination.z
@@ -656,6 +669,15 @@ def striking_routes(engine, actor, target, action, row, weapon=None, destination
         else:
             legal = (engine._target_in_range(at, target, strike)
                      and line_of_effect(engine, at, target=target))
+        if not legal and wings:
+            for ally in wings:
+                offset = cell.model_copy(update={'x': cell.x + ally.position.x - actor.position.x,
+                                                 'y': cell.y + ally.position.y - actor.position.y})
+                at = actor.model_copy(update={'position': offset})
+                if (engine._target_in_range(at, target, strike) and line_of_effect(engine, at, target=target)
+                        and offset in parallel_routes(engine, ally, engine._effective_speed(ally), actor.position, route[0])):
+                    legal = True
+                    break
         if legal and (leap := row.get("leap_ft")):
             # A visible point on the way divides the launch from the descent.
             from .senses import perceives_cell
@@ -826,9 +848,54 @@ def move(ctx, row):
         engine._apply_condition(actor, "condition:typed.leaping", ctx.source, actor.entity_id, expires_on=None,
                                 data={"flight_suspended": 1, "safe_landing": True})
         ctx.damage_cache["leaping"] = True
+    paths = ()
+    meetings = {}
+    if formation := row.get('formation'):
+        from . import granted_movement, zones
+        from .save_context import pick
+        from .typed_executor import active, run_effects
+        from .typed_reactions import on_event
+
+        labels = {a.entity_id: a.display_name for a in engine.state.actors.values() if a.active and a.team_id == actor.team_id
+                  and a is not actor and engine._distance_actor_to_actor(actor, a) <= formation['within_ft']}
+        companions = pick(engine, actor, 'formation', ctx.action.display_name, list(labels), subject=actor, labels=labels,
+                          maximum=formation['count'], preferred=list(labels)[:formation['count']]) if labels else []
+        areas = zones.owned(engine, actor, formation['area'])
+        center = areas[0] if areas else None
+        original = center.trigger_profile.get('anchor_id') if center else None
+        share = center and row.get('share_impact') and active(engine, actor, row['share_impact'])
+        for key in companions:
+            ally = engine.state.actors[key]
+            speed = engine._effective_speed(ally)
+            options = parallel_routes(engine, ally, speed, start, route[0])
+            if not options:
+                continue
+            path, _, mode = max(options.values(), key=lambda part: len(part[0]))
+            if center and not paths and row.get('carry_center'):
+                run_effects(ctx.on_hit_context(ally), row['carry_center'])
+            carries = center and zones.rides(engine, center, ally)
+            if carries:
+                paths = path
+            if share:
+                for a, b in zip(route[0][1:], path[1:]):
+                    for enemy in list(engine.state.actors.values()):
+                        if enemy.active and opposed(enemy, actor) and all(engine._distance_actor_to_cell(enemy, square) <= formation['within_ft'] for square in (a, b)):
+                            meetings[ally.entity_id, enemy.entity_id] = (ally, enemy, a, b)
+            granted_movement.resolve_path(engine, ally, path, ctx.source, feet=speed, intent=ctx.intent, mode=mode, provokes=False)
+            if share and not carries:
+                for a, b in zip(path, path[1:]):
+                    zones.center_moved(engine, [center], a, b)
     spent, crossed = traverse(ctx, row, route, feet, target)
+    for ally, enemy, a, b in meetings.values():
+        on_event(engine, {'kind': 'converged', 'actor': ally, 'subject': enemy, 'source_id': ctx.source,
+                          'lead': a.model_dump(), 'wing': b.model_dump()})
+    if paths:
+        zones.reshape(engine, center, profile={'anchor_id': original, 'follows_owner': not original})
+        back = engine.state.zones[original[5:]].center if original and original.startswith('zone:') else engine.state.actors[original or actor.entity_id].position
+        zones._recenter(engine, center, back, actor.entity_id)
+        zones.sync_inside(engine, ctx.source)
     if row.get("strike_passed"):
-        strike_passed(ctx, row, [start, *route[0]], target)
+        strike_passed(ctx, row, [start, *route[0], *paths], target)
     if row.get("attack_during"):
         ctx.damage_cache["move_attack_remainder"] = (row, max(0, feet - spent), crossed, target.entity_id)
 

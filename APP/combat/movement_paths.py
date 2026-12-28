@@ -172,7 +172,7 @@ def to_nearest_space(engine, actor, source, *, by, avoid=frozenset(), near=None)
     from .terrain_materials import placement_legal
 
     start = actor.position
-    spaces = sorted((start.model_copy(update={'x': x, 'y': y}) for x in range(engine.grid.width) for y in range(engine.grid.height)),
+    spaces = sorted(((near or start).model_copy(update={'x': x, 'y': y}) for x in range(engine.grid.width) for y in range(engine.grid.height)),
                     key=lambda cell: (engine.grid.distance_ft(near or start, cell), cell != (near or start), cell.x, cell.y))
     spot = next((cell for cell in spaces if not avoid & {(c[0], c[1]) for c in engine._actor_cells(actor, cell)}
                  and placement_legal(engine, actor, cell)), start)

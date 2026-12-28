@@ -246,6 +246,10 @@ def _on(engine: Any, owner: Any, row: dict[str, Any]) -> bool:
     if row.get("while"):
         from .event_filters import _in_state
 
+        from .typed_executor import condition_rules
+        if any(row["while"].startswith(prefix) and not _in_state(engine, owner, owner, state)
+               for rule in condition_rules(owner) for prefix, state in rule.get("aura_requires", {}).items()):
+            return False
         if not _in_state(engine, owner, owner, row["while"]):
             return False
     if row.get("while_stance"):

@@ -454,15 +454,27 @@ def _route(engine: Any, actor: Any, aim: Any, distance: int) -> list[Any] | None
     return min(paths.values(), key=lambda path: (engine.grid.distance_ft(path[-1], aim), len(path), path[-1].y, path[-1].x))
 
 
+def _walk_line(ctx, path):
+    """Only the traversed part counts if the mover is stopped inside another creature."""
+    from .creature_passage import finish
+    from .movement_routes import step
+
+    if len(path) > 1:
+        step(ctx.engine, ctx.actor, path, ctx.source)
+        if ctx.actor.position in path:
+            path = path[:path.index(ctx.actor.position) + 1]
+            finish(ctx.engine, ctx.actor, path)
+    return path
+
+
 def _rush(ctx: Any, row: dict[str, Any]) -> None:
     """"straight": the user crosses its own line to the aimed square, through creatures, liquids and open air, and stops in the
     last free space of it. What it does to objects comes first; something solid that still stands there ends the way, and
     the "stopped" effects follow. "barrier": what it does to each object or raised wall in its way before going on; each one
-    counts against the most targets it may choose. "aim_again" asks for a new endpoint, e.g. a second leg. "beside_ft": the creatures that near the way it went become the targets."""
-    from .creature_passage import finish
+    counts against the most targets it may choose. "aim_again" asks for a new endpoint, e.g. a second leg. "beside_ft": the creatures that near the way it went become the targets.
+    ``defer_while``: in this state select them along the route before moving, then ``follow`` the route later in the action."""
     from .gate2_runtime_models import Position
     from .objects import technique_used
-    from .movement_routes import step
     from .movement_speeds import can_move
     from .typed_executor import movement_distance_ft, run_effects
 
@@ -515,11 +527,13 @@ def _rush(ctx: Any, row: dict[str, Any]) -> None:
         if grid.volume_legal(cell, footprint=shape, occupied_cells=taken):
             free = len(path)
     went = path[:free]
+    if row.get('defer_while'):
+        from .event_filters import _in_state
+        if _in_state(engine, actor, actor, row['defer_while']):
+            ctx.damage_cache['planned_route'] = went
+            free = 0
     if free > 1:
-        step(engine, actor, went, ctx.source)
-        if actor.position in went:  # something on the way may have stopped it inside a creature
-            went = went[:went.index(actor.position) + 1]
-            finish(engine, actor, went)
+        went = _walk_line(ctx, went)
     if stopped:
         run_effects(ctx, row.get("stopped") or [])
     if row.get("beside_ft") is not None:
@@ -527,6 +541,8 @@ def _rush(ctx: Any, row: dict[str, Any]) -> None:
         ctx.targets = [other for other in sorted(engine.state.actors.values(), key=lambda a: a.entity_id)
                        if other.active and other is not actor
                        and min(engine._distance_actor_to_cell(other, cell) for cell in went) <= row["beside_ft"]]
+        if 'planned_route' in ctx.damage_cache:
+            ctx.targets.sort(key=lambda other: engine._distance_actor_to_cell(other, here))
         ctx.target = None
 
 
@@ -556,6 +572,13 @@ def move_to_aim(ctx: Any, row: dict[str, Any]) -> None:
     from .movement_routes import step
 
     engine, actor = ctx.engine, ctx.actor
+    if row.get("retrace"):  # keep the order actually walked, including turns and repeated squares
+        from .event_filters import walked_routes
+        ctx.damage_cache["return_path"] = _walk_line(ctx, walked_routes(engine, actor)[0][::-1])
+        return
+    if row.get("follow"):
+        _walk_line(ctx, ctx.damage_cache.pop('planned_route'))
+        return
     if row.get("straight"):
         return _rush(ctx, row)
     aim = ctx.damage_cache.get("_checkpoint_aim")
@@ -774,6 +797,7 @@ def physical_routes(engine, subject, cells, feet, occupiable=None):
 def reposition(ctx, row):
     """``toward_link: "10 60 beacon"`` requires a landing closer to another connected area.
     "nearest_center": true lands at the nearest open space to the aim; "beside_center" within 5 feet of a named center.
+    ``in_my_zone``: only in one of the controller’s areas of this name.
     ``saved_cell``: land beside the first target ("first") or a spent mark ("destination"), at the user's previous position ("left"), or at the position kept in a named condition.
     ``chooser: "target"`` lets the moving creature pick its destination; ``on_arrival`` runs there on reaching it."""
     if row.get("applies_to") in (None, "self") and not row.get("arrival") or not enabled(ctx.engine):
@@ -811,13 +835,45 @@ def reposition(ctx, row):
         requires_sight = not altitude and (not row.get("arrival") or row.get("visible_only"))
         cells = destinations(engine, subject, feet, where=row.get("where"), viewer=controller, requires_sight=requires_sight,
                              include_altitude=altitude)
+        if row.get("toward") == "target":
+            cells = [p for p in cells if engine._distance_actor_to_cell(ctx.target, p) < engine._distance_actor_to_actor(subject, ctx.target)]
+        if row.get("in_pending"):
+            from .typed_executor import in_area
+            start, aim, area = ctx.damage_cache["_remaining"]
+            cells = [p for p in cells if in_area(engine, start, aim, p, area)]
+        if price := row.get("speed_pool_ft"):
+            pool = "jump:" + row["beside_center"]
+            spent = controller.turn_flags.get(pool, 0)
+            if spent + price > engine._effective_speed(controller):
+                continue
+        if radius := row.get("across_breach_ft") or row.get("across_target"):
+            gap = ctx.target.position if row.get("across_target") else engine._broken_at
+            dx, dy = subject.position.x - gap.x, subject.position.y - gap.y
+            cells = [p for p in cells if engine.grid.distance_ft(p, gap) <= radius
+                     and (p.x - gap.x) * dx + (p.y - gap.y) * dy < 0]
+        if row.get("outside_here"):
+            from .action_geometry import here
+            zone, = here(engine, controller)
+            cells = [cell for cell in cells if engine.grid.distance_ft(zone.center, cell) == zones.spec_size_ft(zone.trigger_profile) + 5]
+        if area := row.get("in_my_zone"):
+            from .action_geometry import here
+            fields = here(engine, controller) if area == "here" else zones.owned(engine, controller, area)
+            cells = [cell for cell in cells if any(zones._inside(engine, subject, zone, position=cell) for zone in fields)]
+            if row.get("on_top"):
+                cells = [cell for cell in cells if cell.z * 5 == engine.grid.roof_height_at(cell.x, cell.y)]
         if saved := row.get("saved_cell"):
-            if saved == "first":
+            if saved == "promoted":
+                cells = [p for p in cells if engine.grid.distance_ft(p, ctx.damage_cache["_promoted"]) <= row["within_ft"]]
+            elif saved == "first":
                 first = engine.state.actors[ctx.damage_cache["_first_target"]]
                 cells = [cell for cell in cells if engine.grid.distance_ft(first.position, cell) == 5]
             elif saved in ("destination", "linked"):
                 ends = ctx.typed["linked"] if saved == "linked" else [ctx.destination]
                 cells = [cell for cell in cells if any(engine.grid.distance_ft(end, cell) == 5 for end in ends)]
+            elif saved == "remaining":  # from where the return first passed this passenger
+                path = ctx.damage_cache["return_path"]
+                start = next((i for i, at in enumerate(path) if engine._distance_actor_to_cell(subject, at) <= 5), len(path))
+                cells = [cell for cell in cells if any(engine.grid.distance_ft(cell, at) <= 5 for at in path[start:])]
             elif saved == "left":
                 from .movement_history import latest_start
                 start = latest_start(engine, controller)
@@ -839,6 +895,8 @@ def reposition(ctx, row):
         if row.get("beside_center"):
             ends = zones.owned(engine, controller, row["beside_center"], inside=row.get("inside"), linked_from=subject if row.get("through") else None)
             cells = [cell for cell in cells if any(engine.grid.distance_ft(cell, end.center) <= 5 for end in ends)]
+            if row.get("engage"):
+                cells = [cell for cell in cells if engine._distance_actor_to_cell(ctx.target, cell) <= row["engage"]]
         if row.get("beside_user") or row.get("within_user_ft"):
             radius = row.get("within_user_ft", 5)
             cells = [cell for cell in cells if engine._distance_actor_to_actor(controller, subject.model_copy(update={"position": cell})) <= radius]
@@ -973,11 +1031,19 @@ def reposition(ctx, row):
                 other.entity_id for other in engine.state.actors.values() if bears_mark(other, controller.entity_id, mark))} if mark else {"kind": "forced"}
             if row.get("chooser") == "target" and row.get("no_opportunity_attacks"):
                 walks = {"kind": "granted", "provokes": False}
-            resolve(engine, subject, routes[(destination.x, destination.y, destination.z)], ctx.source, **walks,
-                    feet=feet, intent=ctx.intent, source_actor_id=controller.entity_id, ctx=ctx)
+            path = routes[(destination.x, destination.y, destination.z)]
+            resolve(engine, subject, path, ctx.source, **walks, feet=feet, intent=ctx.intent, source_actor_id=controller.entity_id, ctx=ctx)
+            if row.get("carry_first") and subject.position in path:
+                passenger = engine.state.actors[ctx.damage_cache["_first_target"]]
+                trail = path[:path.index(subject.position)]
+                if trail:
+                    resolve(engine, passenger, (passenger.position, *trail), ctx.source, kind="forced", intent=ctx.intent,
+                            source_actor_id=subject.entity_id, ctx=ctx)
         ctx.hop_completed.add(hop)
         if "arrivals" in ctx.damage_cache and subject.position == destination:
             ctx.damage_cache["arrivals"].add(subject.entity_id)
+        if price and subject.position == destination:
+            controller.turn_flags[pool] = spent + price
         if row.get("on_arrival") and subject.position == destination:
             from .typed_executor import run_effects
             run_effects(ctx, row["on_arrival"])
@@ -1008,6 +1074,7 @@ def ends_no_farther(engine: Any, actor: Any, candidate: Any, toward_id: str, *, 
 
 
 def _rider_step(ctx: Any, row: dict[str, Any]) -> None:
+    """A distance may include a stored amount (held_in_<state>), spent by the following effects."""
     engine, actor = ctx.engine, ctx.actor
     if row.get('after_attack'):
         ctx.damage_cache.setdefault('_rider_pending_steps', []).append((ctx.target.entity_id if ctx.target else None, row))
@@ -1020,7 +1087,7 @@ def _rider_step(ctx: Any, row: dict[str, Any]) -> None:
 
     printed = row.get('distance_ft')
     feet = next((int(value) for low, high, value in row.get('distance_by_cl') or [] if low <= cl <= high),
-                movement_distance_ft(engine, actor, printed, ctx.numbers))
+                ctx.formula(printed) if isinstance(printed, str) and "held_in_" in printed else movement_distance_ft(engine, actor, printed, ctx.numbers))
     if row.get('after_bite_ft') and ctx.target is not None and ctx.damage_cache.get('_rider_bite_consumed') == ctx.target.entity_id:
         feet = int(row['after_bite_ft'])
     if not isinstance(printed, str) and row.get('mode') != 'fly' and not row.get('now'):  # extra movement cannot override effective Speed; "2*speed" already counts it
@@ -1071,8 +1138,93 @@ def _vault(ctx: Any, row: dict[str, Any], intent: Any, feet: int) -> None:
                                       'path': [here.model_dump(mode='json'), actor.position.model_dump(mode='json')]})
 
 
+def sweep_between(ctx, row):
+    """The lines between two linked movers, advancing one square per route at a time; the shorter waits at its end."""
+    from .action_geometry import marked_partner
+    from .movement_history import willing_route
+    from .relation_models import opposed
+    from .typed_executor import bears_mark, run_effects
+
+    engine, owner, first = ctx.engine, ctx.actor, ctx.target
+    partner = marked_partner(engine, owner.entity_id, row['mark'], first)
+    route = next(willing_route(e.payload) for e in reversed(engine.events) if e.event_type == 'MOVEMENT_COMMITTED' and e.actor_id == first.entity_id)
+    before = len(engine.events)
+    run_effects(ctx.on_hit_context(partner), row['alongside'])
+    other = next((willing_route(e.payload) for e in engine.events[before:] if e.event_type == 'MOVEMENT_COMMITTED' and e.actor_id == partner.entity_id), [partner.position])
+    for step in range(1, max(len(route), len(other))):
+        a, b = route[min(step, len(route)-1)], other[min(step, len(other)-1)]
+        cells = set(engine.grid.ray_cells(a, b))
+        for foe in list(engine.state.actors.values()):
+            if foe.active and opposed(foe, owner) and (foe.position.x, foe.position.y) in cells and not bears_mark(foe, owner.entity_id, row['crossed']):
+                run_effects(ctx.on_hit_context(foe), row['effects'])
+
+
+def split_step(ctx, row):
+    """Spend one step around a benefit or through a portal. An adjacent passenger follows both legs."""
+    from . import save_context, zones
+    from .movement_paths import to_nearest_space
+    from .typed_executor import default_subjects, run_effects
+
+    engine = ctx.engine
+    for mover in default_subjects(ctx, row):
+        feet = row['distance_ft']
+        step_ctx = replace(ctx, actor=mover, target=mover, targets=[mover])
+        intent = ctx.intent or moving_intent(engine, mover, ctx.source)
+        passenger = None
+        if row.get('carry'):
+            allies = {a.entity_id: a.display_name for a in engine.state.actors.values() if a.active and a != mover
+                      and a.team_id == mover.team_id and engine._distance_actor_to_actor(a, mover) <= 5}
+            if allies and (pick := save_context.pick(engine, mover, 'carry', 'Carry an ally', list(allies),
+                                                     subject=mover, labels=allies, intent=intent)):
+                passenger = engine.state.actors[pick[0]]
+        for leg in range(2):
+            start = mover.position
+            mark = len(engine.events)
+            _take_step(step_ctx, {**row, 'no_oa': True}, intent, feet)
+            path = next((e.payload for e in engine.events[mark:] if e.actor_id == mover.entity_id
+                         and e.event_type == 'MOVEMENT_COMMITTED' and 'granted_cost_ft' in e.payload), {})
+            if passenger and mover.position != start:
+                to_nearest_space(engine, passenger, ctx.source, by=mover, near=mover.position)
+            if leg:
+                break
+            if gate := row.get('through'):
+                gates = {z.source_definition_id for z in zones.owned(engine, ctx.actor, gate)}
+                boarding = {p for z in zones.owned(engine, ctx.actor, row['inside']) for p in z.affected_cells}
+                if not any(e.event_type == 'MOVEMENT_COMMITTED' and e.actor_id == mover.entity_id
+                           and e.source_definition_id in gates and e.payload.get('teleport')
+                           and Position.model_validate(e.payload['path'][0]) in boarding for e in engine.events[mark:]):
+                    break
+            run_effects(ctx, row['between'])
+            feet -= path.get('granted_cost_ft', 0)
+            if feet < engine.grid.square_size_ft or not mover.active:
+                break
+
+
+def set_down(ctx, row):
+    """After a step's along_path effects, drop a passenger on the remaining route or nearest the mover."""
+    from .movement_paths import to_nearest_space
+    from .terrain_materials import placement_legal
+    from . import needle
+
+    engine, actor, passenger = ctx.engine, ctx.actor, ctx.target
+    near = actor.position
+    if row.get('on_route'):
+        cells = {needle.cell_id(c): c for c in ctx.damage_cache['_route'] if placement_legal(engine, passenger, c)}
+        if not cells:
+            return
+        chosen = needle.ask(engine, ctx.intent, needle.checkpoint_id(engine, 'drop', ctx.source, passenger.entity_id),
+                            actor, 'choice:needle.subject_destination', list(cells), preferred=[next(reversed(cells))],
+                            labels={k: f'Drop {passenger.display_name} at {c.x},{c.y},{c.z}' for k, c in cells.items()},
+                            allow_decline=True, name=ctx.action.display_name, target_id=passenger.entity_id,
+                            prompt=f'Where along the route do you set down {passenger.display_name}?')
+        if not chosen:
+            return
+        near = cells[chosen[0]]
+    to_nearest_space(engine, passenger, ctx.source, by=actor, near=near)
+
+
 def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str = '') -> None:
-    """Offer the squares this granted step can reach and move to the one chosen."""
+    """Move to the chosen square. along_path runs ally or hostile effects once each, in encounter order."""
     from .action_legality import vetoed
     from . import falling, flight, needle
 
@@ -1100,6 +1252,9 @@ def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str 
         cells = mark_cells(engine, actor, row['toward_mark'])
         options = {key: candidate for key, candidate in options.items()
                    if any(engine.grid.distance_ft(candidate.destination, cell) < engine.grid.distance_ft(actor.position, cell) for cell in cells)}
+    if row.get('beside_target') and ctx.target is not None:
+        options = {key: candidate for key, candidate in options.items()
+                   if engine._distance_actor_to_actor(actor, ctx.target, actor_position=candidate.destination) <= engine.grid.square_size_ft}
     if row.get('way') and ctx.target is not None:  # approached, orbited or departed: this step goes that way around the target
         from .movement_history import goes
         options = {key: candidate for key, candidate in options.items()
@@ -1147,7 +1302,20 @@ def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str 
         positions={key: c.destination for key, c in options.items() if key.startswith('route:')})
     if chosen and chosen[0] in options:
         ignored = tuple(engine.state.actors) if row.get('no_oa') else ((ctx.target.entity_id,) if ctx.target else ())
-        engine._resolve_movement(actor, options[chosen[0]], intent, granted_ft=feet, ignore_oa_from=ignored)
+        route = options[chosen[0]]
+        engine._resolve_movement(actor, route, intent, granted_ft=feet, ignore_oa_from=ignored)
+        if along := row.get('along_path'):
+            from .typed_executor import run_effects
+            path = route.canonical_path
+            if actor.position in path:
+                path = path[:path.index(actor.position)+1]
+                seen = {actor.entity_id}
+                for i, cell in enumerate(path[1:], 1):
+                    for other in list(engine.state.actors.values()):
+                        if other.active and other.entity_id not in seen and engine._distance_actor_to_cell(other, cell) <= along.get('within_ft', 0):
+                            seen.add(other.entity_id)
+                            effects = along.get('hostile' if opposed(actor, other) else 'ally', [])
+                            run_effects(replace(ctx, target=other, targets=[other], damage_cache={**ctx.damage_cache, '_route': path[i+1:]}), effects)
         from .typed_reactions import on_event
         on_event(engine, {"kind": "shifted", "actor": actor, "subject": actor, "source_id": ctx.source})
     if row.get('ignore_difficult_terrain'):

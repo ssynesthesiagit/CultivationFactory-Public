@@ -100,6 +100,8 @@ def veil(engine, viewer, target, *, search=False, sense="sight"):
         if any(c.condition_id.startswith("condition:typed.exposed.hidden_or_invisible.") and c.source_actor_id == viewer.entity_id
                for c in target.conditions.values()):
             continue
+        if (viewers := data["rule"].get("viewers")) and viewer.entity_id not in viewers:
+            continue
         if (mark := data["rule"].get("veil_against")) and not bears_mark(viewer, held.source_actor_id, mark):
             continue
         if data["rule"].get("veil_sense", sense) != sense:
@@ -168,7 +170,7 @@ def _detect(engine, observer, target, layer, bonus, source, searched=None):
     return level
 
 
-def break_veil(engine, actor, when):
+def break_veil(engine, actor, when, *, attack=False):
     """A veil can break on movement or a hostile act, either by its own rule or the caster's terms. Each enemy gets a check at once
     against one that outlasts a hostile act."""
     from .ability_checks import ordinary_check_bonus
@@ -178,7 +180,9 @@ def break_veil(engine, actor, when):
         if not kind or kind == "area":
             continue
         caster = engine.state.actors[layer.source_actor_id]
-        if kind == when or any(c.source_definition_id == layer.source_definition_id and (c.data.get("rule") or {}).get("veil_ends") == when
+        if kind == "attack" and not attack:
+            continue
+        if kind in (when, "attack") or any(c.source_definition_id == layer.source_definition_id and (c.data.get("rule") or {}).get("veil_ends") == when
                                for c in caster.conditions.values()):
             engine._remove_condition_instance(actor, layer.instance_id, layer.source_definition_id)
         elif when == "hostile":
@@ -210,7 +214,7 @@ def after_attack(engine: Any, actor: ActorState, target: ActorState, hit: bool, 
     from .typed_executor import bears_mark
     from .typed_reactions import _typed
 
-    break_veil(engine, actor, "hostile")
+    break_veil(engine, actor, "hostile", attack=True)
     iid = hidden(actor)
     for row in motion._active(engine, actor, "hide_kept") if iid is not None else ():
         if row.get("of") and not _names(_typed(engine, source)) & set(row["of"]):

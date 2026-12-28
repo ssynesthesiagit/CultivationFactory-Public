@@ -3307,7 +3307,8 @@
       "crosses": "a threshold",
       "where": {
        "by": "enemy"
-      }
+      },
+      "at_step": true
      },
      {
       "kind": "teleported",
@@ -25634,41 +25635,45 @@
      "economy": "action",
      "effects": [
       {
-       "type": "attack",
-       "attack_kind": "cultivation_melee",
-       "count": 1,
-       "on_hit": [
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": "pb",
+       "prefer": "all_hostile",
+       "bearing_mark": "Handspan Subject",
+       "range_ft": 30,
+       "effects": [
         {
-         "type": "damage",
-         "applies_to": "target",
-         "damage_types": [
-          "bludgeoning",
-          "psychic"
+         "type": "attack",
+         "attack_kind": "cultivation_melee",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "bludgeoning",
+            "psychic"
+           ],
+           "dice": {
+            "count": 1,
+            "sides": 8
+           },
+           "formula": "key_ability_modifier"
+          }
          ],
-         "dice": {
-          "count": 1,
-          "sides": 8
-         },
-         "formula": "key_ability_modifier"
+         "on_miss": [],
+         "applies_to": "target"
         }
-       ],
-       "on_miss": [],
-       "applies_to": "target"
+       ]
       }
      ],
      "duration": {
       "kind": "instant"
      },
      "state": "one_handspan",
-     "range": {
-      "kind": "feet",
-      "feet": 30
-     },
      "once_group": "ten_thousand_hands",
-     "target": {
-      "text": "Up to your Proficiency Bonus Handspan Subjects",
-      "requires_mark": "Handspan Subject",
-      "count": "pb"
+     "range": {
+      "kind": "self"
      }
     },
     {

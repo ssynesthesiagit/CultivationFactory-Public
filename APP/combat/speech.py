@@ -78,8 +78,14 @@ def announce(engine, actor, source, words):
                              payload={"audience_actor_ids": listeners, "log": f"Heard: {words}"})
 
 
+def _through_silence(engine: Any, actor: Any, aspect: str | None) -> bool:
+    from .source_compilation import _traits
+
+    return bool(aspect and any(row["aspect"] == aspect for row in _traits(engine, actor, "through_silence")))
+
+
 def voiceless(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
-    if action is not None and silenced(actor) and needs_voice(action):
+    if action is not None and silenced(actor) and needs_voice(action) and not _through_silence(engine, actor, ((action.parameters or {}).get("typed") or {}).get("aspect")):
         return False
     return None
 
@@ -91,6 +97,8 @@ def stifled(engine: Any, actor: Any, typed: dict[str, Any]) -> bool:
     from .typed_executor import condition_rule_instances
     from .typed_reactions import _spoken
 
+    if _through_silence(engine, actor, typed.get("aspect")):
+        return False
     for held, rule in condition_rule_instances(actor, engine=engine):
         owner = engine.state.actors.get(held.source_actor_id)
         if not rule.get("voice_save") or owner is actor or not _spoken(typed):
@@ -139,6 +147,13 @@ def can_hear_from(engine: Any, speaker: Any, listener: Any, source: str = '') ->
     The listener's Deafened rule remains authoritative. No query consumes a use.
     """
     from .typed_executor import cant_hear, condition_rules
+    if source:
+        from .typed_reactions import _aspect
+
+        action = engine.action_catalog.get(source)
+        aspect = ((getattr(action, "parameters", None) or {}).get("typed") or {}).get("aspect") or _aspect(source)
+        if _through_silence(engine, speaker, aspect):
+            return True
     seen = {shout for rule in condition_rules(speaker) for shout in rule.get('seen_shouts') or ()}  # whoever sees this Shout takes it in
     if seen and listener.team_id == speaker.team_id:
         from .target_knowledge import can_see

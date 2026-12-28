@@ -277,10 +277,15 @@ def repeatable(engine: Any, event: dict[str, Any]) -> Any:
 def _pay(ctx: Any, action: Any) -> bool:
     from .roll_modifiers import cp_pool
 
+    shared = ctx.damage_cache.get("shared_price")
+    if shared is not None and action.source_definition_id in shared:
+        return True
     pool, cost = cp_pool(ctx.actor), sum(amount for pool, amount in action.costs if pool.startswith("resource:core."))
     if ctx.actor.resources.get(pool, 0) < cost:
         ctx.rider(f"{action.display_name} would cost {cost} Cultivation Points.")
         return False
+    if shared is not None:
+        shared.add(action.source_definition_id)
     if cost:
         ctx.engine._spend_resource(ctx.actor, pool, cost, ctx.source)
     return True
@@ -302,6 +307,7 @@ def repeat_technique(ctx: Any, row: dict[str, Any]) -> None:
         places = {"self": ctx.actor.position, **({"armament": zone.center} if zone else {})}
         hostile = any(opposed(one, caster) for one in targets) or not targets
         near = {key: [one for one in state.actors.values() if one.active and (opposed(one, ctx.actor)) == hostile
+                      and ("shared_price" not in ctx.damage_cache or one not in targets)
                       and engine._distance_actor_to_cell(one, at) <= reach] for key, at in places.items()}
         ways = [key for key in places if near[key]]
         if not ways:

@@ -227,6 +227,10 @@ def native_save_bonus(engine: Any, subject: Any, ability: str, dc: int,
     """Apply statuses to repeat/legacy saves; the typed route already applies them."""
     from .typed_executor import active_save_pending
 
+    # Both save paths reach this point after the mode is fixed.
+    for iid in subject.turn_flags.pop("_round_next_save", ()):
+        if held := subject.conditions.get(iid):
+            engine._remove_condition_instance(subject, iid, held.source_definition_id)
     if active_save_pending(engine, source_id, subject.entity_id):
         return None
     context = engine.d20_context() or {}
@@ -416,6 +420,10 @@ def repeat_save(ctx: Any, eff: dict[str, Any]) -> None:
             subject.conditions.pop(iid)
             engine._append_event("CONDITION_REMOVED", ctx.source, actor_id=actor.entity_id, target_ids=(subject.entity_id,),
                                  payload={"condition_id": condition.condition_id, "instance_id": iid, "repeat_save": True})
+            if subject is not actor and subject.team_id == actor.team_id and eff.get("on_removed"):
+                from .typed_executor import run_effects
+
+                run_effects(replace(ctx, targets=[subject], target=subject), eff["on_removed"])
             controller = engine.state.actors.get(condition.source_actor_id or "")
             if eff.get("source_damage") and controller is not None and controller is not subject and controller.active:
                 # "an ejected possessor": the one who put the effect there takes the damage.

@@ -110,10 +110,27 @@ def max_hp(ctx, row):
 
 
 def restore(ctx, row):
-    """Treat one identified loss. Reduce its own receipt so its expiry cannot refund the same points twice."""
+    """Treat one identified loss. Reduce its own receipt so its expiry cannot refund the same points twice.
+    ``end_loss`` ends this user's named loss on each target, runs ``effects`` on those whose maximum rose
+    and heals the user by the total restored."""
     from dataclasses import replace
     from .effect_endings import may_change, treatment
-    from .typed_executor import block_healing, default_subjects
+    from .typed_executor import PREFIX, block_healing, default_subjects, run_effects
+
+    if state := row.get('end_loss'):
+        total = 0
+        for subject in default_subjects(ctx, row):
+            injury = next((c for c in subject.conditions.values() if c.condition_id == PREFIX + state
+                           and c.source_actor_id == ctx.actor.entity_id), None)
+            if injury and may_change(ctx, subject, injury):
+                before = subject.maximum_hp
+                ctx.engine._remove_condition_instance(subject, injury.instance_id, ctx.source, actor_id=ctx.actor.entity_id)
+                if subject.maximum_hp > before:
+                    total += subject.maximum_hp - before
+                    run_effects(replace(ctx, target=subject, targets=[subject]), row['effects'])
+        if total:
+            block_healing(ctx, {'applies_to': 'self', 'flat': total})
+        return
 
     for subject in default_subjects(ctx, row):
         for key, loss in subject.maximum_hp_adjustments.items():

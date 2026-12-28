@@ -15,6 +15,8 @@
     },
     {"owner": "insight.internal-weapon-scripture", "attack_kind": "weapon", "key_of": "tianxia.path.body_refining"},
     {"owner": "insight.spear-body-adept", "attack_kind": "weapon", "weapon_group": "spear", "key_of": "tianxia.path.body_refining"},
+    {"owner": "version.spear.soft_spear_scripture", "attack_kind": "weapon", "weapon_group": "flexible_spear", "abilities": ["STR", "DEX"]},
+    {"owner": "synergy.body.spear", "attack_kind": "weapon", "weapon_group": "spear", "key_of": "tianxia.path.body_refining"},
     {
       "owner": "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit#qi_conduit_method_armament_conduit_initiate_casting_hand_weapon_method",
       "attack_kind": "weapon",

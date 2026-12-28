@@ -110,7 +110,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   moved or hampered the owner since the start of the owner's previous turn), hurt_team (it damaged the
                   owner or an ally since the owner's last turn ended), hurt_us (the owner), "hit this round" / "hit in two rounds" / "hit this fight" (an attack of the owner hit it since then), hit_before (an earlier attack of the
                   owner damaged it, since the start of the owner's previous turn), bled (anybody did, in that time), beside_ally (an ally of the owner is within 30 feet),
-                  near_ally (an ally of the owner is within 5 feet of it), held (the owner is grappling it), "held by 30 marked Grip" (a holder within 30 feet bears the owner's mark), grappling (it is grappling somebody),
+                  near_ally (an ally of the owner is within 5 feet of it), any_ally <state> (one in that state anywhere), held (the owner is grappling it), "held by 30 marked Grip" (a holder within 30 feet bears the owner's mark), grappling (it is grappling somebody),
                   in_line (beside another of the owner's team; "in_line 10": within 10 feet), "repairable 5" (a damaged structure is in reach), beside_object (something stands beside it), beside_wall (a face it could hold is in reach), hemmed (within the melee reach of two of them),
                   marked (it bears a mark the owner placed), "marked <mark>" (it bears the owner's mark of this name), "marked 2 <mark>" (that many), "bears <mark>" (anybody's),
                   "reaction spent", "leapt 10" (it has jumped that many feet this turn), "passed 10" (it has walked that many right beside a wall,
@@ -788,15 +788,24 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
     "marked places 2 60 beacon": at least two distinct marked positions within 60 feet."""
     from .effect_eligibility import STATES, holds
 
+    if isinstance(state, dict):
+        from .typed_executor import in_own_zone
+        return in_own_zone(engine, owner, who, state["in_my_zone"])
     if isinstance(state, list):
         return all(_in_state(engine, owner, who, one) for one in state)
     if state[:1].isdigit():  # "3 of <state>|<state>|..."
         least, _, some = state.partition(" of ")
         return sum(_in_state(engine, owner, who, one) for one in some.split("|")) >= int(least)
+    if state.startswith("original of "):
+        from .typed_executor import active
+        entry = active(engine, owner, "kept_" + state[12:])
+        return bool(entry and who.entity_id in entry.data["owners"])
     if state == "has prisoner":  # still holding at least one creature in a space of its own
         from .typed_executor import held_away
 
         return any(held_away(other, who.entity_id) for other in engine.state.actors.values())
+    if state.startswith("knows "):
+        return any(state[6:] in brings(engine.action_catalog[key].parameters.get("typed")) for key in who.action_ids)
     if state == "known personally":
         from .target_knowledge import personal_target
         return personal_target(engine, owner, who) is not None
@@ -1006,6 +1015,10 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .creature_types import matches
 
         return matches(who, state[5:])
+    if state == "spirit_body":  # ghost, spirit, projection, haunt, possession entity, or incorporeal
+        from .creature_types import matches
+
+        return _in_state(engine, owner, who, "incorporeal") or matches(who, ("ghost", "spirit", "projection", "projected soul", "haunt", "possession entity"))
     if state.startswith("doubly resists "):  # Resistance to this damage type from two sources ("if you already have it, ... instead")
         from .typed_reactions import _rows
 
@@ -1082,12 +1095,32 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
     if state.startswith("holding "):
         _, least, pool = state.split(" ")
         return int(who.resources.get(pool) or 0) >= int(least)
+    if state == "displaying":
+        from .carry import held_possessions
+        import re
+        from .typed_executor import condition_rules
+        focus = {word for rule in condition_rules(who) for word in rule.get("focus_items", ())}
+        return any(focus.intersection(re.findall(r"\w+", item["name"].lower())) for item in held_possessions(engine, who))
     if state.startswith("wielding "):
         return any(suits(action.parameters["typed"], set(state[9:].split(","))) for action in weapons_in_hand(engine, who))
     if state.startswith("tied "):
         from .links import links
 
         return bool(links(engine, owner, who, state[5:]))
+    if state == "held reach":
+        return engine._distance_actor_to_actor(owner, who) <= widest(engine, owner, {"within_ft": "weapon_range"}, "within_ft")
+    if state.startswith("witnessed "):
+        from .borrowed_abilities import witnesses
+        return bool(witnesses(engine, who, int(state.split()[1])))
+    if state == "before attacks":
+        for event in reversed(engine.events):
+            if event.event_type == "TURN_STARTED":
+                break
+            if event.actor_id == who.entity_id and event.event_type == "ATTACK_ROLLED":
+                return False
+        return True
+    if state == "answer available":
+        return not who.turn_flags.get("pair:committed") and not who.turn_flags.get("pair:paired_target")
     if state == "paired":
         held = {row.source_definition_id.split("#")[0]: row.parameters["typed"]["weapon"] for row in weapons_in_hand(engine, who)
                 if row.parameters["typed"].get("pair_role")}
@@ -1178,6 +1211,9 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
     if state in ("bright light", "illuminated"):
         from .lighting import BRIGHT, DIM, seen_level
         return seen_level(engine, None, who.position) >= (BRIGHT if state == "bright light" else DIM)
+    if state == "low_light":  # ambient dim or dark, independent of the viewer’s senses
+        from . import lighting
+        return lighting.base(engine, who.position.x, who.position.y) < lighting.BRIGHT
     if state == "magical_darkness":
         from .zones import _inside, heavy_zones, scope
 
@@ -1202,16 +1238,26 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         places = marked_places(engine, owner, {"mark": mark, "reach_ft": int(reach)})
         return len({tuple(place["position"].values()) for place in places}) >= int(least)
     if state.startswith("marked "):  # "marked 2 contagion token": that many of them
-        from .typed_executor import bears_mark
+        from .borrowed_abilities import shared_mark
 
         number, _, mark = state[7:].partition(" ")
         if number == "pb":  # as many as the owner's Proficiency Bonus
             return count(engine, owner, who, mark) >= owner.proficiency_bonus
-        return count(engine, owner, who, mark) >= int(number) if number.isdigit() else bears_mark(who, owner.entity_id, state[7:])
+        if number.isdigit() and "+" in mark:  # both free and set-aside units count toward a threshold
+            return sum(count(engine, owner, who, name) for name in mark.split("+")) >= int(number)
+        return count(engine, owner, who, mark) >= int(number) if number.isdigit() else shared_mark(engine, owner, who, state[7:])
     if state.startswith("bears "):
         from .typed_executor import bears_mark
 
         return any(bears_mark(who, maker, state[6:]) for maker in engine.state.actors)
+    if state.startswith("charge "):
+        from .prepared_attack import _charge_path
+        from .attack_reach import melee_reach
+        reach = melee_reach(engine, owner)
+        return engine._distance_actor_to_actor(owner, who) <= reach or bool(_charge_path(engine, owner, who, reach, {"distance_ft": state[7:], "ignore_target": True}, {}))
+    if state.startswith("held with "):
+        from .typed_reactions import _typed
+        return any(c.condition_id == "condition:typed.grappled" and c.source_actor_id == owner.entity_id and state[10:] in _names(_typed(engine, c.source_definition_id)) for c in who.conditions.values())
     if state.startswith("held by "):
         from .posture import is_hold
 
@@ -1235,6 +1281,13 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         families = tuple(state[12:].split(","))
         return any(c.source_actor_id == owner.entity_id and c.source_definition_id.partition("#")[0].endswith(families) for c in (*who.conditions.values(), *who.modifiers.values())) or any(
             z.source_definition_id.partition("#")[0].endswith(families) and zones._inside(engine, who, z) for z in zones.owned(engine, owner, "any"))
+    if state.startswith("inside eyes "):
+        from . import joined_areas, zones
+        eyes = [z for z in zones.owned(engine, owner, state[12:]) if z.trigger_profile.get("eye")]
+        if len(eyes) != 2:
+            return False
+        ring = [engine.state.zones[k] for k in eyes[0].trigger_profile["eye"]]
+        return all(z.active for z in ring) and all(joined_areas.inside_ring(ring, p) for p in (eyes[0].center, eyes[1].center, who.position))
     if state.startswith("inside friendly "):
         from . import zones
         return any(zones.allied_to(engine, zone, who) and state[16:] in zones.ground_names(zone) and zones._inside(engine, who, zone)
@@ -1243,6 +1296,20 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from . import zones
 
         return any(zones._inside(engine, who, zone) for zone in zones.owned(engine, owner, state[7:]))
+    if state.startswith("entered "):  # just crossed into the owner's area by step or teleport
+        from . import zones
+        from .movement_steps import route
+
+        jump = getattr(engine, "_teleporting", None)
+        if jump and jump[0] == who.entity_id:
+            before = jump[1]
+        else:
+            path = route(engine, who).get("path") or ()
+            if who.position not in path or not (index := path.index(who.position)):
+                return False
+            before = path[index - 1]
+        return any(zones._inside(engine, who, zone) and not zones._inside(engine, who, zone, before)
+                   for zone in zones.owned(engine, owner, state[8:]))
     if state.startswith("left "):  # it has just teleported out of such an area
         from . import zones
 
@@ -1311,6 +1378,12 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         level, _, name = state[9:].partition(" ")
         return any(zones.severity(engine, zone, who) >= int(level) and zones._inside(engine, who, zone)
                    for zone in zones.owned(engine, owner, name or "any"))
+    if state.startswith("end_of_trail "):
+        from . import zones
+        trails = zones.owned(engine, owner, state.split(" ", 1)[1])
+        walks = walked_routes(engine, who)
+        return bool(trails and walks and len(walks[0]) > 1 and walks[0][-1] == who.position
+                    and all(cell in trails[-1].affected_cells for cell in walks[0][:-1]))
     if state.startswith("near "):
         feet, _, area = state[5:].partition(" ")
         return near(engine, owner, who, area, int(feet)) if feet.isdigit() else near(engine, owner, who, state[5:])
@@ -1405,6 +1478,9 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
     if state.startswith("beset "):
         _, least, group = state.split(" ")
         return _threatening(engine, owner, who, group) >= int(least)
+    if state.startswith("uncommanded "):
+        from .summons import owned_by
+        return any(a.active and not a.summon["commanded"] for a in owned_by(engine, owner.entity_id, state[12:]))
     if state.startswith("with "):
         from .summons import in_command, nearest
 
@@ -1455,6 +1531,9 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return technique is not None and any(who is target for target in technique.targets)
     if state == "pressed_us":
         return _pressed(engine, owner, who)
+    if state.startswith("hurt_allies "):
+        return _hurt(engine, owner, who, {ally.entity_id for ally in engine.state.actors.values() if ally is owner or
+                     ally.team_id == owner.team_id and _in_state(engine, owner, ally, state[12:])})
     if state == "hurt_team":
         return _hurt(engine, owner, who, {actor.entity_id for actor in engine.state.actors.values() if actor.team_id == owner.team_id})
     if state == "hurt_us":
@@ -1463,9 +1542,11 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return _bled(engine, owner, who)
     if state == "hit_before":
         return _hit_before(engine, owner, who)
-    if state == "near_ally" or state.startswith("near_ally "):
-        return any(ally.active and ally is not owner and ally.team_id == owner.team_id and engine._distance_actor_to_actor(ally, who) <= 5
-                   and (state == "near_ally" or _in_state(engine, owner, ally, state[10:]))
+    if state == "near_ally" or state.startswith(("near_ally ", "any_ally ")):
+        which, _, wanted = state.partition(" ")
+        return any(ally.active and ally is not owner and ally.team_id == owner.team_id
+                   and (which == "any_ally" or engine._distance_actor_to_actor(ally, who) <= 5)
+                   and (not wanted or _in_state(engine, owner, ally, wanted))
                    for ally in engine.state.actors.values())
     if state == "in_strike_reach":
         from .weapon_delivery import own_strike
@@ -1523,6 +1604,15 @@ def _threatening(engine: Any, owner: Any, who: Any, group: str) -> int:
 def needs_met(engine: Any, actor: Any, _candidate: Any, action: Any) -> bool | None:
     """A button whose activation "needs" a state of its user ("mounted", "with 60 spirit") is offered only in it."""
     needs = action.parameters.get("needs") if action is not None else None
+    if needs and isinstance(needs[0], str) and needs[0].startswith("marked foes in range "):
+        from .attack_reach import maximum
+        from .typed_executor import bears_mark
+        count, mark = needs[0][len("marked foes in range "):].split(" ", 1)
+        reach = maximum(engine, actor, action)
+        if sum(1 for one in engine.state.actors.values() if one.active and one.team_id != actor.team_id
+               and bears_mark(one, actor.entity_id, mark) and engine._distance_actor_to_actor(actor, one) <= reach) < int(count):
+            return False
+        needs = needs[1:]
     return False if needs and not _in_state(engine, actor, actor, needs) else None
 
 
@@ -1545,9 +1635,12 @@ def ready(engine: Any, owner: Any, line: dict[str, Any], subject: Any = None) ->
         from .ability_checks import ability_modifier
         from .target_knowledge import can_see
 
+        state = line.get("foe_is")
+        if state == "as_target":  # the same requirement as the extra_targets selection after payment
+            state = line["effects"][0]["requires_state"]
         near = sum(1 for foe in engine.state.actors.values() if foe.active and opposed(foe, owner)
                    and engine._distance_actor_to_actor(owner, foe) <= line["foe_within_ft"] and can_see(engine, owner, foe)
-                   and (not line.get("foe_is") or _in_state(engine, owner, foe, line["foe_is"])))
+                   and (not state or _in_state(engine, owner, foe, state)))
         if near <= (max(1, ability_modifier(owner, line["foes_over"], engine=engine)) if line.get("foes_over") else 0):
             return False
     if line.get("inside"):
@@ -1724,6 +1817,10 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
     from .paid_relocation import paid
 
     actor, subject = event.get("actor"), event.get("subject") or event.get("actor")
+    if name := line.get("successor"):
+        from .object_interaction import successors
+        if not successors(engine, owner, name):
+            return False
     if line.get("across_water") and _in_state(engine, owner, actor, "in_water") == _in_state(engine, owner, subject, "in_water"):
         return False
     if not ready(engine, owner, line, subject):
@@ -1803,7 +1900,7 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         return False
     if line.get("support") and event.get("support") != line["support"]:
         return False
-    if any(line.get(limit) for limit in ("weapon", "scoped", "powered", "of", "prepared_by_me", "aspects", "with", "without", "paid", "technique", "modified_by", "tagged", "opened", "plain")) or line.get("powered") is False:
+    if any(line.get(limit) for limit in ("weapon", "scoped", "powered", "of", "prepared_by_me", "aspects", "with", "without", "paid", "technique", "supernatural", "modified_by", "tagged", "opened", "plain")) or line.get("powered") is False:
         from .action_availability import is_opened
         from .chosen_system import system_of
         from .factory_compiler import with_aspect_weapon
@@ -1815,6 +1912,10 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         # A power that strikes with a weapon in hand counts as an attack with that weapon.
         arm = _typed(engine, getattr(engine, "_struck_with", {}).get(event.get("source_id"))) or typed
         attack = WEAPON_ATTACKS & _source_attack_kinds(arm)
+        if line.get("supernatural"):
+            origin = typed.get("source") or ability
+            if not (typed.get("aspect") or typed.get("forged_from") or origin.startswith(("tianxia.", "insight.", "treasure:"))):
+                return False
         if line.get("technique") and (not typed or typed.get("weapon") and not typed.get("delivered_by")):
             return False
         if line.get("dealt_aspects") and _typed(engine, event.get("dealt_by")).get("aspect") not in line["dealt_aspects"]:  # the aspect of what dealt the damage
@@ -1825,8 +1926,9 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
                                              or system_of(str(typed.get("source") or ability)) in line["aspects"] or any(with_aspect_weapon(typed, own) for own in line["aspects"])) \
                 or line.get("with") and not (_struck_with(engine, event["struck_with"], set(line["with"])) if event.get("struck_with") else suits(event.get("strike") or arm, set(line["with"]))) \
                 or line.get("without") and (weapon_words(event.get("strike") or arm) | attack) & set(line["without"]) \
-                or line.get("of") and not (_names(typed) | _names(arm) | {ability}
-                                            | {"path_feature" if is_path_or_subpath_feature(event.get("source_id")) else None}) & set(line["of"]) \
+                or line.get("of") and not ((_names(typed) | _names(arm) | {ability}
+                                            | {"path_feature" if is_path_or_subpath_feature(event.get("source_id")) else None}) & set(line["of"])
+                                           or not event.get("ranged") and suits(event.get("strike") or arm, {w[6:] for w in line["of"] if str(w).startswith("melee:")})) \
                 or line.get("plain") and typed.get("grown") \
                 or line.get("modified_by") and not {(typed.get("modifier") or {}).get(key) for key in ("id", "name")} & set(line["modified_by"]) \
                 or line.get("powered") is not None and line["powered"] != bool(typed.get("qi_powered") or _costs_cp(engine, event)) \
@@ -1836,8 +1938,9 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
             return False
         if line.get("paid") and not _cp_cost(engine, event.get("via") or event.get("source_id")):
             return False
-    if line.get("action") and line["action"] != event.get("action"):
-        return False
+    if act := line.get("action"):
+        if event.get("action") not in (act if isinstance(act, (list, tuple, set)) else (act,)):
+            return False
     if line.get("method") and not {event["method"], event["method"].split(":")[0]} & set(line["method"]):
         return False
     if line.get("recorded_in"):
@@ -1854,7 +1957,7 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
 
         chosen, source = active(engine, owner, line["weapon_of"]), event.get("source_id")
         arm = getattr(engine, "_struck_with", {}).get(source) or source  # a power or a Reaction strikes with a weapon in hand
-        if chosen is None or chosen.data["weapon"] != weapon_identity(engine, arm, _typed(engine, arm), getattr(engine.action_catalog.get(arm), "parameters", None)):
+        if chosen is None or weapon_identity(engine, arm, _typed(engine, arm), getattr(engine.action_catalog.get(arm), "parameters", None)) not in (chosen.data.get("weapons") or [chosen.data["weapon"]]):
             return False
     if line.get("other_weapon"):
         arms = arms_used(engine, actor, upto=event.get("source_id"))

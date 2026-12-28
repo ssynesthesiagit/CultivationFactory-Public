@@ -200,7 +200,7 @@ def state_light_actions(info: dict[str, Any]) -> list[Any] | None:
 
     out = []
     for entry in rows():
-        if not entry.get("toggle_resource") or entry["mechanic"] not in info["owned_ids"]:
+        if not (entry.get("toggle_resource") or entry.get("toggle")) or entry["mechanic"] not in info["owned_ids"]:
             continue
         for enabled, verb in ((True, "Emit"), (False, "Suppress")):
             out.append(ActionDefinition(
@@ -208,7 +208,8 @@ def state_light_actions(info: dict[str, Any]) -> list[Any] | None:
                 display_name=f"{entry['name']}: {verb} light", owner_id=info["actor_id"],
                 economy=EconomyKind.NONE, resolution_kind="TYPED", target_kind="SELF",
                 parameters={"light_toggle": entry["mechanic"], "light_enabled": enabled,
-                            "description": f"{verb} {entry['name']}'s light (no action; once on your turn while you have its required resource).",
+                            "description": f"{verb} {entry['name']}'s light (no action)." if entry.get("toggle") else
+                                           f"{verb} {entry['name']}'s light (no action; once on your turn while you have its required resource).",
                             "typed": {"effects": [{"type": "printed_light_toggle", "mechanic": entry["mechanic"], "enabled": enabled}],
                                       "numbers": info["numbers"], "duration": {"kind": "instant"}, "riders": []},
                             "expected_damage": 0}))
@@ -228,8 +229,8 @@ def state_light_allowed(engine: Any, actor: Any, candidate: Any, action: Any) ->
     entry = row(mechanic) or {}
     stamp = f"{engine.state.round_number}:{actor.entity_id}"
     if (engine.state.current_actor_id != actor.entity_id
-            or int(actor.resources.get(entry.get("toggle_resource"), 0) or 0) < 1
-            or actor.turn_flags.get("_round_light_toggle:" + mechanic) == stamp
+            or entry.get("toggle_resource") and int(actor.resources.get(entry["toggle_resource"], 0) or 0) < 1
+            or not entry.get("toggle") and actor.turn_flags.get("_round_light_toggle:" + mechanic) == stamp
             or _light_enabled(actor, mechanic) == bool(params.get("light_enabled"))):
         return False
     return None
@@ -251,7 +252,7 @@ def printed_light_sources(engine: Any) -> Any:
     from .lighting import LightSource
 
     state_entries = state_rows()
-    toggles = [entry for entry in rows() if entry.get('toggle_resource')]
+    toggles = [entry for entry in rows() if entry.get("toggle_resource") or entry.get("toggle")]
     if not state_entries and not toggles:
         return None
     out: list[LightSource] = []
@@ -271,7 +272,7 @@ def printed_light_sources(engine: Any) -> Any:
                                    int(entry["bright_ft"]), int(entry["dim_ft"]), None, bool(entry.get("magical")),
                                    following=actor.entity_id))
         for entry in toggles:
-            if (int(actor.resources.get(entry["toggle_resource"], 0) or 0) < 1
+            if (entry.get("toggle_resource") and int(actor.resources.get(entry["toggle_resource"], 0) or 0) < 1
                     or not _light_enabled(actor, entry["mechanic"])):
                 continue
             out.append(LightSource(f"printed:{entry['mechanic']}:{actor.entity_id}", str(entry["name"]), cells,

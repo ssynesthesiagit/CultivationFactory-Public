@@ -39,7 +39,7 @@ def lowest(engine, attacker, target, spec, *, typed_ctx=None):
         answers.append(typed_ctx.attack_effect.get("lowest_critical", 20))  # printed on this very attack
         from .roll_modifiers import critical_ranges
         from .typed_executor import _attack_weapon
-        held = critical_ranges(engine, attacker, _attack_weapon(typed_ctx, typed_ctx.attack_effect), target.entity_id)
+        held = critical_ranges(engine, attacker, _attack_weapon(typed_ctx, typed_ctx.attack_effect), target.entity_id, typed_ctx.typed.get("pair_role"))
         if NEVER in held:
             return NEVER
         answers.extend(held)
@@ -81,7 +81,7 @@ def resolve(engine, attacker, target, spec, roll, intent, source, threshold, *, 
 
 def qualifying_pairs(engine: Any, actor: Any) -> list[tuple[str, str]]:
     """Enumerate allowed readied melee Lead weapons, including a Paired weapon itself."""
-    from .carry import weapon_grips, weapon_allowed
+    from .carry import free_hands, weapon_grips, weapon_allowed
     singles = []
     pairs = []
     for identity, hands in weapon_grips(engine, actor).items():
@@ -97,6 +97,9 @@ def qualifying_pairs(engine: Any, actor: Any) -> list[tuple[str, str]]:
             pairs.append((identity, identity))
         elif hands == 1:
             singles.append(identity)
+    if free_hands(engine, actor):
+        singles.extend(aid for aid in actor.action_ids if (act := engine.action_catalog.get(aid))
+                       and (act.parameters.get('typed') or {}).get('body_twin') and not (act.parameters.get('typed') or {}).get('uses'))
     return pairs + list(itertools.combinations(singles, 2))
 
 
@@ -147,10 +150,10 @@ def _weapon_fits(ctx: Any, wanted: str | None) -> bool:
 
 def own_rows(ctx: Any, target: Any) -> int | None:
     from .stealth import stalks
-    from .typed_executor import bears_mark
+    from .borrowed_abilities import loan_rows, shared_mark
 
     best = None
-    for row in getattr(ctx.engine, "typed_passive_rows", {}).get(ctx.actor.entity_id, []):
+    for row in [*getattr(ctx.engine, "typed_passive_rows", {}).get(ctx.actor.entity_id, []), *loan_rows(ctx.engine, ctx.actor)]:
         if row.get("block") != BLOCK:
             continue
         if row.get("pair_role"):
@@ -171,7 +174,7 @@ def own_rows(ctx: Any, target: Any) -> int | None:
                 continue
         if not _weapon_fits(ctx, row.get("weapons")):
             continue
-        if row.get("mark") and not bears_mark(target, ctx.actor.entity_id, row["mark"]) or row.get("hidden") and not stalks(ctx.engine, ctx.actor):
+        if row.get("mark") and not shared_mark(ctx.engine, ctx.actor, target, row["mark"]) or row.get("hidden") and not stalks(ctx.engine, ctx.actor):
             continue
         value = int(row.get("lowest") or 20)
         best = value if best is None else min(best, value)

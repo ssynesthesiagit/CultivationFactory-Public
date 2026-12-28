@@ -57,6 +57,10 @@ def bind(engine, actor, other, source, guarded=False, share_space=False):
 
 
 def shared(engine, left, right):
+    if (left.summon or {}).get("swarm") or (right.summon or {}).get("swarm"):
+        small, large = sorted((left, right), key=lambda a: len(engine._actor_cells(a)))
+        if len(engine._actor_cells(small)) == 1:  # two big ones could overlap in part
+            return {"rider_id": small.entity_id, "mount_id": large.entity_id, "contained": True}
     for actor, other in ((left, right), (right, left)):
         if carrier(engine, actor) is other:
             return {'rider_id': actor.entity_id, 'mount_id': other.entity_id, 'contained': True}

@@ -8,6 +8,9 @@ against one creature at a time (the one the user aims at); the existing bounded 
 within ``range_ft`` (the ability's own range by default; "reach": the user's melee reach, "thrown": how far its thrown weapon goes) that can perceive the user (``sight``, default on). Allies and the user are eligible
 unless ``who`` is "hostile"; ``area_only`` limits the choice to the compiled area; ``prefer``: "all_hostile" makes every eligible hostile
 creature (up to ``count``) the default pick instead of the aimed one alone. Each chosen creature receives the nested effects.
+``hops`` repeats a move and fresh pick, paying ``price`` after the prepaid first step. ``beside_mark`` permits a marked
+arrival and lifting one mark instead; a different failed target gains the ``grant``. ``longer`` changes the maximum
+in its state and can ``gather`` marks from failed recipients onto one of them before ``then``.
 ``party`` chooses one source of this user’s named state and takes all its bearers in place of the single pick.
 ``captive`` restricts the pool to the bound object’s holder; ``willing`` asks each included creature for consent.
 ``remember_as`` names the chosen secondary target for a later save's ``also_linked`` on this event only.
@@ -23,12 +26,13 @@ of the previous"); ``stops_unless``: no further than the first that is not in th
 The pool first goes through the one selector (combat/target_selection.py) for ``who``/``requires_mark``/
 ``requires_condition``; ``affected`` (the user, or one the use that raised the event is aimed at); ``bearing_mark``, ``in_my_zone`` (true: in an area of the user; "beside": in or within 5 feet of one;
 "ended <area name>": where that area lay when it ended), ``held`` (it is in the user's own space away from the fight),
+``range_from_user: "left"`` measures from the footprint at the start of the latest movement.
 ``beside_departure`` (next to where the user stood before this teleport; "or_arrival": or to where it stands now),
 ``reached_on_the_way`` (it came within ``range_ft`` as the user walked this turn; "reach" there is the user's melee reach), ``beside_the_way``
 (it was within ``range_ft`` of any square of that walk) and ``near_summon`` ({"summon": group, "within_ft": N}: beside one of the user's own creatures of that group; ``near_my_zone`` is the same for an area)
 ``from`` (["self", "first", "<area ability>"]: with ``area``, the user picks where the shape starts, itself, the struck creature or one
 of its areas ("mark:<name>": whatever bears that mark of the user, "summon:<group>": its creatures, "allies"), and which creature it points at; ``to``: the
-same words, for a line that runs from one of these places to one of those, no farther apart than the area is long;
+same words, for a line that runs from one of these places to one of those, no farther apart than the area is long; ``beyond_ft`` continues past the end by that many feet;
 ``may_include_first``: it may catch the struck creature too); ``through: "left"`` aims through the user's previous space, ``if_harmed``
 ({"least": 2, "effects": [...]}: when that many of them lost Hit Points to it),
 ``burst`` ({"name", "within_ft", "radius_ft"}: whoever is this near to a point the user picks)
@@ -50,7 +54,7 @@ from .relation_models import opposed
 
 def _count(ctx: Any, row: dict[str, Any], options: int) -> int:
     """The printed count, by CL band first (``count_by_cl``): "any" takes every eligible creature; a paid or
-    pb/double_pb/int count goes through the one selector (target_selection.target_count). At least one is chosen."""
+    pb/double_pb/int count goes through the one selector (target_selection.target_count). A paid count may have no free targets."""
     from .target_selection import target_count
     from .typed_amounts import by_cl
 
@@ -61,16 +65,87 @@ def _count(ctx: Any, row: dict[str, Any], options: int) -> int:
         return 1
     if value == "any":
         return options
-    return max(1, target_count(ctx, {"count": value}))
+    count = target_count(ctx, {"count": value})
+    return count if isinstance(value, dict) else max(1, count)
+
+
+def hops(ctx: Any, row: dict[str, Any]) -> None:
+    from .event_filters import _in_state
+    from . import mark_limits, paid_relocation
+    from .save_context import pick
+    from .typed_executor import run_effects
+
+    engine, actor, price = ctx.engine, ctx.actor, row["price"]
+    longer = row.get("longer") or {}
+    if longer and not _in_state(engine, actor, actor, longer["state"]):
+        longer = {}
+    beside = row.get("beside_mark") or {}
+    mark = beside.get("mark")
+    reached = []
+    for step in range(longer.get("hops", row["hops"])):
+        bearer = ctx.target if not step and row.get("first_mark") else None
+        paid = not step and not bearer
+        if step and beside:
+            choices = {t.entity_id: t.display_name for t in engine.state.actors.values() if t.active and opposed(t, actor)
+                       and mark_limits.count(engine, actor, t, mark) and engine._distance_actor_to_actor(actor, t) <= beside["within_ft"]}
+            if choices and (chosen := pick(engine, actor, "beside", mark, list(choices), subject=actor, labels=choices,
+                                           preferred=list(choices)[:1], prompt=f"Arrive beside a creature bearing {mark}?")):
+                bearer = engine.state.actors[chosen[0]]
+        lift = bearer and not paid and (not actor.resources.get(price) or pick(engine, actor, "lift", mark, [mark],
+                    subject=bearer, preferred=[mark], prompt=f"Spend a {mark} instead?"))
+        if not (paid or lift or actor.resources.get(price)):
+            break
+        move = row["move"]
+        if bearer:
+            move = {**move, "distance_ft": beside["within_ft"], "destination_filter": lambda p: engine._distance_actor_to_cell(bearer, p) <= 5}
+        if not paid_relocation.reaction_teleport(ctx, move):
+            break
+        if lift:
+            mark_limits.spend(engine, actor, bearer, mark, ctx.source)
+        elif not paid:
+            engine._spend_costs(actor, ((price, 1),), ctx.source)
+        for other in _pick(ctx, row, reached):
+            reached.append(other)
+            if lift and other is not bearer and other.entity_id in ctx.damage_cache.get("failed_recipients:" + row["failed"], ()):
+                run_effects(ctx.on_hit_context(other), [row["grant"]])
+    if longer:
+        run_effects(ctx, longer["then"])
 
 
 def extra_targets(ctx: Any, row: dict[str, Any]) -> None:
     from .event_filters import _in_state
 
+    if mark := row.get("split_attack"):  # an answer to technique_used; only double its strikes, not payment or benefits
+        from .typed_executor import bears_mark, run_effects
+
+        cast = ctx.engine._typed_pending_technique["context"]
+        if len(cast.targets) != 1 or cast.typed.get("area") or not bears_mark(cast.targets[0], ctx.actor.entity_id, mark):
+            return
+        attacks = [one for one in cast.typed["effects"] if one["type"] == "attack"]
+        if attacks:
+            run_effects(cast, [{"type": "spend_mark", "mark": mark, "applies_to": "target"}])
+            extra = {key: value for key, value in row.items() if key != "split_attack"}
+            extra["effects"] = [{**one, "continues_hit": True} for one in attacks]
+            cast.typed["effects"] = [*cast.typed["effects"], extra]
+        return
     if row.get("spend_places"):
         return _spend_places(ctx, row)
+    if row.get("different"):
+        reached = ctx.damage_cache.setdefault("_different", [])
+        reached.extend(_pick(ctx, row, reached))
+        return
     if not row.get("chain"):
         _pick(ctx, row)
+        if (row.get("burst") or {}).get("shorten") and "_remaining" in ctx.damage_cache:
+            from .typed_executor import _area_targets
+            from .action_geometry import activate
+            cast = ctx.engine._typed_pending_technique["context"]
+            aim = cast.damage_cache["_checkpoint_aim"]
+            start = ctx.damage_cache["_remaining"][0]
+            origin = {"id": cast.actor.entity_id, "position": start.model_dump(), "fixed": 1}
+            with activate(ctx.engine, cast.actor, cast.source, origin):
+                cast.targets[:] = _area_targets(ctx.engine, cast.actor, aim, cast.typed["area"], typed=cast.typed)
+            cast.target = cast.targets[0] if len(cast.targets) == 1 else None
         return
     reached = [ctx.target]
     for _ in range(_count(ctx, row, len(ctx.engine.state.actors))):
@@ -82,21 +157,41 @@ def extra_targets(ctx: Any, row: dict[str, Any]) -> None:
             return
 
 
-def _burst_center(ctx: Any, burst: dict[str, Any]) -> Any:
+def _burst_center(ctx: Any, burst: dict[str, Any], inside=None) -> Any:
     """The point the user puts a burst on ("one point within 120 feet"), when no action was aimed for it."""
     from .gate2_engine import MOVE_QUESTION, _legal_center
     from .needle import cell_id
     from .save_context import pick
 
     engine, me = ctx.engine, ctx.actor
+    if burst.get("at") == "breach":
+        return engine._broken_at
     foes = [other.position for other in engine.state.actors.values() if other.active and opposed(other, me)]
     cells = {cell_id(cell): cell for cell in engine.grid.cells_in_radius(me.position, burst["within_ft"] // engine.grid.square_size_ft)
-             if _legal_center(engine, cell)}
+             if _legal_center(engine, cell) and (inside is None or cell in inside.affected_cells)}
+    if burst.get("shorten"):
+        from .action_geometry import point
+        from .typed_executor import _shape_origin, in_area
+        cast = engine._typed_pending_technique["context"]
+        start, area = point(engine, cast.actor), cast.typed["area"]
+        aim = cast.damage_cache["_checkpoint_aim"]
+        origin = _shape_origin(start, aim, area)
+        cells = {k: p for k, p in cells.items() if p != origin and in_area(engine, start, aim, p, area)
+                 and engine._line_of_sight_actor_to_cell(me, p)}
+        if not cells:
+            return None
     order = sorted(cells, key=lambda key: (min((engine.grid.distance_ft(cells[key], foe) for foe in foes), default=0), key))
     chosen = pick(engine, me, MOVE_QUESTION + "burst", burst["name"], order, subject=me, preferred=order[:1], optional=False,
                   labels={key: f"Put it at {cell.x},{cell.y}" for key, cell in cells.items()},
                   trigger=f"{burst['name']}: a point within {burst['within_ft']} feet", prompt_context={"action_name": burst["name"]})
-    return cells[chosen[0]]
+    spot = cells[chosen[0]]
+    if burst.get("shorten"):
+        size = min(area["size_ft"], engine.grid.distance_ft(origin, spot))
+        cast.typed["area"] = {**area, "size_ft": size}
+        if spec := cast.typed.get("zone_spec"):
+            cast.typed["zone_spec"] = {**spec, "size_ft": size}
+        ctx.damage_cache["_remaining"] = start, aim, cast.typed["area"]
+    return spot
 
 
 def _places(ctx: Any, words: list[str], first: Any) -> list[tuple[str, Any]]:
@@ -127,7 +222,7 @@ def _places(ctx: Any, words: list[str], first: Any) -> list[tuple[str, Any]]:
 
 def _aimed_shape(ctx: Any, row: dict[str, Any], first: Any, *, covering=None, bodies=None) -> tuple[Any, bool]:
     """Where a shape with several starting places ("from") starts and points, as the user picks it: (the test whether a square is in
-    it, whether the struck creature counts). ``to: ["targets"]`` counts paths for ``overlap``; ``midpoint: true`` sets the pull center.
+    it, whether the struck creature counts). ``to: ["targets"]`` counts paths for ``overlap`` and lays ``along`` terrain on their union; ``midpoint: true`` sets the pull center.
     ``endpoints_ft`` limits both places (e.g. 120). It starts out on the pick that catches the most enemies and the fewest friends."""
     from .needle import CHOICE, ask, checkpoint_id
     from .typed_executor import in_area
@@ -153,6 +248,8 @@ def _aimed_shape(ctx: Any, row: dict[str, Any], first: Any, *, covering=None, bo
                 area = {**area, "size_ft": engine.grid.distance_ft(at, aim)}
             if aim == at or row.get("to") and area["size_ft"] > row["area"].get("size_ft", area["size_ft"]):
                 continue
+            if row.get("beyond_ft"):
+                area = {**area, "size_ft": area["size_ft"] + row["beyond_ft"]}
             enemies = fresh = 0
             hits_first = False
             for other in bodies:
@@ -172,6 +269,14 @@ def _aimed_shape(ctx: Any, row: dict[str, Any], first: Any, *, covering=None, bo
                 key = toward if independent else f"{place}:{goal}:{int(struck)}"
                 ways[key] = (score, f"{text} ({count} caught)", area, struck, at, aim)
     if row.get("to") == ["targets"]:
+        if terrain := row.get("along"):
+            from .terrain_patches import create_patch
+            from .typed_executor import area_cells
+
+            cells = {(p.x, p.y, p.z): p for _, _, area, _, at, aim in ways.values() for p in area_cells(engine, at, aim, area)}
+            if cells:
+                create_patch(engine, owner_id=me.entity_id, source=ctx.source, center=me.position, radius_ft=0,
+                             cells=cells.values(), effect=terrain, numbers=ctx.numbers)
         return lambda cell: sum(in_area(engine, at, aim, cell, area) for _, _, area, _, at, aim in ways.values()), True
     if not ways:
         return (lambda cell: False), False
@@ -285,10 +390,20 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None) -> 
     # creature is picked relative to the already-aimed one, not to the user, so it gets its own,
     # independent distance test.  General: any "another creature near your first target" clause uses it.
     near_first = by_cl(row.get("within_ft_of_first_by_cl"), ctx.numbers, row.get("within_ft_of_first"))
+    if near_first == "reach" and first is not None:
+        from .attack_reach import natural_reach_ft
+        near_first = natural_reach_ft(engine, first)
     # A clause that measures the extra creature from the already-aimed one ("within 10 feet of the
     # target") is not bounded by how far the extra creature stands from the user, so such a row turns
     # the user-distance test off with ``range_from_user: false``.  Absent, behaviour is unchanged.
     from_user = row.get("range_from_user", True)
+    if from_user == "left":
+        from .movement_history import latest_start
+        departure = latest_start(engine, actor)
+    # A single additional target can be picked in either radius.
+    if row.get("or_near_summon"):
+        from .summons import owned_by
+        centers = owned_by(engine, actor.entity_id, row["or_near_summon"])
     # "In a 60-foot cone toward the attacker": the shape starts at the user and points at the already-aimed creature.
     shape = None
     if segment:
@@ -307,6 +422,8 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None) -> 
         shape = {(cell.x, cell.y) for cell in area_cells(engine, actor.position, aim, row["area"])}
 
     burst = _burst_center(ctx, row["burst"]) if row.get("burst") else None
+    if row.get("burst") and burst is None:
+        return []
     behind = None
     if row.get("behind_first") and first is not None:
         from .typed_executor import in_area
@@ -316,6 +433,10 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None) -> 
         behind = lambda other: in_area(engine, at, beyond, other.position, row["behind_first"])
 
     def away(other: Any) -> int:  # from where the technique starts now, which need not be the user
+        if from_user == "left":
+            return engine._distance_actor_to_actor(actor, other, actor_position=departure)
+        if row.get("range_from_user"):
+            return engine._distance_actor_to_actor(actor, other)
         return engine.grid.distance_between_cell_sets_ft(engine._effect_volume(actor), engine._actor_volume(other))
 
     def jump(other: Any) -> int:  # "Your arcs jump +10 feet farther when chaining to or from" a marked creature
@@ -363,7 +484,9 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None) -> 
         # No "who" test here: the pool below already went through the one selector (target_selection),
         # which is the single relation filter for hostile/ally/self/any.
         return other.active and not resists(actor.entity_id, other, ability_id(ctx), "immune") and (not from_user or not reach or away(other) <= reach) and (
-            not near_first or (first is not None and other is not first and engine._distance_actor_to_actor(first, other) <= jump(other))) and (
+            not near_first or (first is not None and other is not first and (
+                engine._distance_actor_to_actor(first, other) <= jump(other) or row.get("or_near_summon") and any(
+                    engine._distance_actor_to_actor(center, other) <= jump(other) for center in centers)))) and (
             not sight or other is actor or (stealth.sees(engine, other, actor) and engine._line_of_sight_actor_to_actor(actor, other)))
 
     if row.get("held"):  # whoever the user holds in a space of its own
@@ -423,8 +546,8 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None) -> 
         mine = [zone for zone in zones.owned(engine, actor, pair["area"], inside=pair.get("inside"))
                 if "within_ft" not in pair or engine._distance_actor_to_cell(actor, zone.center) <= pair["within_ft"]]
         count = min(count, len(mine) - pair.get("leave", 0))
-        if count <= 0:
-            return []
+    if count <= 0:
+        return []
     preferred = [first.entity_id] if first is not None and first.entity_id in options else [other.entity_id for other in others if opposed(other, actor)][:1]
     default_count = None
     automatic = True
@@ -487,10 +610,29 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None) -> 
         if row.get("own_roster"):  # whoever the area of the ability is for
             ctx = replace(ctx, typed={**ctx.typed, "area": None})
         before = {other.entity_id: other.current_hp + other.temporary_hp for other in chosen}
-        for group in ([[other] for other in chosen] if row.get("each") else [chosen]):
+        if parent := row.get("parent_state"):
+            from .typed_executor import active
+            held = active(engine, ctx.actor, parent)
+            existing = {iid for other in chosen for iid in other.conditions}
+        if row.get("pass_on"):  # each chosen creature can give its own share to another member, even outside the burst
+            from .save_context import pick
+
+            members = select_targets(ctx, relation, (one for one in engine.state.actors.values() if one.active))
+            for index, giver in enumerate(chosen):
+                labels = {one.entity_id: one.display_name for one in members if one is not giver}
+                if labels and (recipient := pick(engine, giver, "pass_on", ctx.action.display_name, list(labels), subject=giver,
+                                                  labels=labels, prompt="Give your benefit to another member?", automatic=False)):
+                    chosen[index] = engine.state.actors[recipient[0]]
+        for group in ([[other] for other in chosen] if row.get("each") or row.get("pass_on") else [chosen]):
             effects = row["overlap"] if row.get("overlap") and shape[group[0].position.x, group[0].position.y] > 1 else row.get("effects")
             run_effects(replace(ctx, targets=group, target=group[0] if len(group) == 1 else None,
                                 damage_divisor=2 if row.get("half_damage") else ctx.damage_divisor), copy.deepcopy(effects or []))
+        if parent:
+            for other in chosen:
+                for iid in other.conditions.keys() - existing:
+                    child = other.conditions[iid]
+                    if child.source_definition_id == ctx.source:
+                        child.data["ends_with_instance"] = held.instance_id
         harmed = row.get("if_harmed")
         if harmed and sum(other.current_hp + other.temporary_hp < before[other.entity_id] for other in chosen) >= harmed["least"]:
             run_effects(ctx, copy.deepcopy(harmed["effects"]))

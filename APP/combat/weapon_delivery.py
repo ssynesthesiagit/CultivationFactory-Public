@@ -249,6 +249,9 @@ def own_strike(engine, actor, strike):
     melee attack, "unarmed" its Unarmed Strike, "ranged" its best attack with a ranged or thrown weapon ("thrown": only that), "other_form" its best
     melee attack of another Weapon Form than its latest attack this turn, "other_weapon" its best with another weapon than its latest hit, "off_hand" that weapon's off-hand attack, "armament" its floating Domain Armament's (with_own_strike), any other word its
     best melee weapon of that kind ("blade"; words of event_filters.weapon_words), or its Unarmed Strike without one."""
+    if strike == "last_strike":
+        from .event_filters import arms_used
+        return engine.action_catalog.get(next(iter(arms_used(engine, actor, misses=True)), None))
     if strike in ("off_hand", "other_weapon"):
         from .carry import weapon_allowed
         from .event_filters import arms_used

@@ -469,6 +469,8 @@ _KNOWN_BIBLE_RANGE_MISMATCHES = {
     "tianxia.subpath.qi.venomous_poison_cultivator.feature.venomous_incarnation",  # a form of its user; the 30 feet belong to Venom Possession inside it
     "tianxia.subpath.qi.yin_yang_cultivator.feature.balanced_flow",  # a stance; Touch belongs to Restorative Palm inside it
     "tianxia.talent.wax.hundred_seal_conflagration_wick_talent",  # its seals burn within the printed 90 feet of its user, who sets them off
+    "tianxia.talent.earth.turn_the_mountain_over",  # a wall within the printed 120 feet falls; the 30 is the length of its fall
+    "tianxia.talent.source.wake_the_jade_fault",  # from a Seal within the printed 150 feet runs a 90-foot line
     "tianxia.tradition.spirit.candlemaker.feature.thousand_year_lantern",  # measured from the Lantern, which its user carries
 }
 

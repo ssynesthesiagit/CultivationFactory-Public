@@ -102,10 +102,13 @@ def defer(engine: Any, target: Any, amount: int, source_id: str, source_actor_id
         engine._apply_condition(target, CONDITION, source_id, target.entity_id, expires_on=None, data=data, unavoidable=True)
 
 
-def reduce(engine: Any, target: Any, amount: int, source_id: str) -> int:
-    """Take up to ``amount`` off what waits, and return how much was taken."""
+def reduce(engine: Any, target: Any, amount: int, source_id: str, *, excess=True) -> int:
+    """Apply overflowing healing or a direct release against pending damage."""
+    waiting = _waiting(target)
+    if excess and amount and waiting:
+        amount += sum(row["pb"] for row in engine.typed_passive_rows.get(target.entity_id, ()) if row.get("excess_pb"))
     left = amount
-    for row in _waiting(target):
+    for row in waiting:
         taken = min(left, row.data["amount"])
         if taken <= 0:
             continue

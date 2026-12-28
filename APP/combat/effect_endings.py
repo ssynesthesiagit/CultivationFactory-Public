@@ -125,7 +125,7 @@ def remove_instance(engine: Any, holder: Any, kind: str, key: str, source: str, 
     )
     if kind == "condition":
         engine._reconcile_reaction_after_condition_removal(holder, [row])
-    if expiring and kind == "condition" and row.data.get("on_expire"):
+    if kind == "condition" and (expiring or row.data.get("also_on_removal")) and row.data.get("on_expire"):
         from .typed_executor import expired
 
         expired(engine, holder, row)
@@ -189,7 +189,7 @@ def dispatch(engine: Any, event: Any, ended_effect: dict[str, Any] | None = None
     holder = actors.get(event.target_ids[0]) if event.target_ids else source_actor
     condition = str((event.payload or {}).get("condition_id") or (ended_effect or {}).get("condition_id") or "")
     # The same bare name "condition_gained" carries ("prone"), so one row field reads both.
-    on_event(engine, {"kind": "effect_ended", "actor": source_actor, "subject": holder,
+    on_event(engine, {"kind": "effect_ended", "actor": source_actor, "subject": holder, "ended_effect": ended_effect,
                       "condition": condition.removeprefix(CONDITION_PREFIX), "source_id": event.source_definition_id})
 
 
@@ -209,6 +209,11 @@ def _finish_dependents(engine: Any, event: Any) -> None:
             return
         reason = str((event.payload or {}).get("reason") or event.event_type)
         concentration.end_all_copies(engine, creature, reason)
+        # Conditions sustained by the creature itself last only while it remains in play.
+        for holder in engine.state.actors.values():
+            for key, item in list(holder.conditions.items()):
+                if item.expires_on == "SOURCE_GONE" and item.source_actor_id == creature.entity_id:
+                    remove_instance(engine, holder, "condition", key, item.source_definition_id, expected=item)
         for zone in list(engine.state.zones.values()):
             profile = zone.trigger_profile
             if zone.active and (zone.owner_id == creature.entity_id and (profile.get("ends_with_owner") or profile.get("follows_owner"))
@@ -1569,6 +1574,12 @@ def unseal(ctx: Any, row: dict[str, Any]) -> None:
     kept = {key: held.data for key, held in ctx.actor.conditions.items() if held.condition_id == f"{CONDITION_PREFIX}state.{row['state']}"}
     if not kept:
         return
+    if window := row.get('from_window'):
+        from .typed_executor import active
+        selected = active(ctx.engine, ctx.actor, window).data['instance']
+        kept = {key: data for key, data in kept.items() if data['sealed']['effect']['instance_id'] == selected}
+        if not kept:
+            return
     labels = {key: data["label"] for key, data in kept.items()}
     picked = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "unseal"), ctx.actor, CHOICE + "unseal", list(labels), labels=labels,
                  name=ctx.action.display_name, prompt=f"{ctx.action.display_name}: which one do you release into {ctx.target.display_name}?") \
@@ -1590,6 +1601,14 @@ def _whole_effects(holder: Any, rows: list) -> list:
             kind, key, item = "condition", first, parent
         whole.setdefault(key, (kind, key, item))
     return list(whole.values())
+
+
+def by_damage_margin(ctx: Any, beats: dict[str, Any], amount: int, cl: int) -> int:
+    """How much ``amount`` exceeds a Sunder ``by_damage`` threshold (``flat + per_realm * realm``), with optional ``bonus``."""
+    from .unmaking import realm_index
+
+    bonus = ctx.formula(beats["bonus"]) if beats.get("bonus") else 0
+    return amount + bonus - beats["flat"] - beats["per_realm"] * (realm_index(cl) + 1)
 
 
 def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
@@ -1693,6 +1712,13 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
                 eligible = [row for row in eligible if row[2] is chosen]
         elif not all_instances:
             eligible = eligible[:1]
+        if resist := eff.get("resist"):
+            tied = any(item.data.get("payload", {}).get("tie") == resist["tie"] for kind, _, item in eligible if kind == "condition")
+            dc = ctx.numbers["save_dc"]
+            roll = ctx.engine._roll_save(holder, resist["ability"], dc, ctx.source, extra_mode="DISADVANTAGE" if tied else None,
+                                         roll_context={"source_actor_id": ctx.actor.entity_id})
+            if roll is None or roll.total >= dc:
+                continue
         if check is not None and check.get("pattern"):
             _unweave(ctx, holder, eff, check, eligible)
             continue
@@ -1741,9 +1767,8 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
             beats = eff.get("by_damage")  # this attack's damage against a number + so much for each Realm of the effect's maker
             if beats:
                 from .gate2_engine import dealt_since
-                from .unmaking import realm_index
 
-                over = dealt_since(ctx.engine, ctx.actor, holder, "ATTACK_ROLLED", ctx.actor) - beats["flat"] - beats["per_realm"] * (realm_index(source_cl(ctx, item)) + 1)
+                over = by_damage_margin(ctx, beats, dealt_since(ctx.engine, ctx.actor, holder, "ATTACK_ROLLED", ctx.actor), source_cl(ctx, item))
                 eff = {**eff, "on_success": "end" if over >= beats["end_over"] else "suppress"}
                 success = over >= 0
             repeat = eff.get("restored_by")
@@ -1781,6 +1806,9 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
                 _bear(ctx.engine, recipient, kind, item, expiry)
             if success and eff.get("seal_as"):
                 _seal(ctx, kind, item, label, eff["seal_as"])
+                if window := eff.get('next_hit'):
+                    ctx.engine._apply_condition(ctx.actor, CONDITION_PREFIX + 'state.' + window, ctx.source,
+                                                ctx.actor.entity_id, expires_on=None, data={'instance': item.instance_id})
             if success and eff.get("on_success") == "take":
                 if eff.get("to_ally_ft") and item.source_definition_id not in bearers:
                     bearers[item.source_definition_id] = _new_bearer(ctx, eff["to_ally_ft"], label)

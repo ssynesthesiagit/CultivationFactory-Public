@@ -16,6 +16,8 @@ where they deal none but physical ones, and a menu's option with ``each_nature``
 
 ``prepare_technique`` (an effect; ``name``, ``who`` "ally": it may give it to one of its side): the user picks one of its own
 techniques, and its bearer may use it once with the user's numbers and without its Cultivation Points.
+``pay_now``: prepay the whole action including its price (if not in the costs, pay that too). ``economy`` sets the
+bearer’s action; ``origins`` names the writer’s areas the bearer may start from.
 
 ``holds`` (a field of a record, with a build choice of the same id): the character knows the chosen technique too and pays
 it in Qi (:func:`held_record`).
@@ -24,8 +26,10 @@ it in Qi (:func:`held_record`).
 its turn: it aims as on its turn and pays what the technique costs, but no action. ``readied``: this one; ``paid``: already. ``at`` "target":
 at the creature the row is about; ``from``: it starts from another place, in the words an area's "center" has ("target": where the creature the row is
 about stands, "left": where the user's latest movement began, "departure", "impact"); ``again``: although it was used this turn; ``damage``: with at least these dice.
+``reuse_paid``: use_kept selects this many units from a previous damage roll's record_spent instead of spending again.
+``size_ft`` changes the size of the borrowed area.
 One that starts from areas of its user does so here too; ``another``: once from each it has not started from in this use ("Assault Mode attacks with both").
-``places``: from each of the user's areas of this name instead, ``count``: so many different ones, each from another of them, and ``both``: effects on every
+``places``: from each of the user's areas of this name instead (including normally self-centered areas), ``count``: so many different ones, each from another of them, and ``both``: effects on every
 enemy they all catch, before each goes off. ``after_damage`` runs once per cast with those actually damaged as its area roster and
 ``$event:aspect`` from the cast. ``qi``: only what is paid in Qi.
 
@@ -87,6 +91,8 @@ def techniques(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
     from .observer_information import is_secret_inheritance
     from .typed_numbers import authority_mechanics
 
+    if row.get("prepared"):  # the live single-use copy keeps its unwaived costs and its own consumption effect
+        return [engine.action_catalog[c.data["ability"]] for c in actor.conditions.values() if c.condition_id == "condition:typed." + _bearing(row)]
     if row.get("readied"):
         return [engine.action_catalog[row["readied"]]]
     out = []
@@ -96,7 +102,7 @@ def techniques(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
         lasts, aim = typed.get("duration") or {}, action.target_kind
         if row.get("attack") and not any(one.get("type") == "attack" for one in _every_row(typed.get("effects"))):
             continue
-        if row.get("resource_id") and row["resource_id"] not in costs:
+        if row.get("resource_id") and not row.get("pay_now") and row["resource_id"] not in costs:
             continue
         if row.get("of"):  # these abilities, whatever they cost ("consumable": the items it carries)
             source = str(typed.get("source") or "")
@@ -122,6 +128,10 @@ def techniques(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
     if row.get("exchange"):
         held = next((one for one in actor.conditions.values() if one.condition_id.endswith(_bearing(row))), None)
         previous = engine.action_catalog[held.data["ability"]].parameters["typed"]["aspect"] if held else authority_mechanics()[row["exchange"]]["aspect_id"]
+        if pool := row.get("recorded_in"):
+            from .kept_kinds import kept
+            recorded = kept(engine, actor, pool)
+            out = [a for a in out if a.parameters["typed"]["aspect"].rsplit(".", 1)[-1].upper() in recorded]
         return [one for one in out if one.parameters["typed"]["aspect"] != previous]
     return out
 
@@ -162,7 +172,10 @@ def prepare(ctx: Any, row: dict[str, Any]) -> None:
         if price and owner.resources.get(pool, 0) < price:
             return
         holder = owner
-        action = _pick(ctx, techniques(engine, owner, row), row["name"] + (f" ({number + 1})" if number else ""),
+        choices = techniques(engine, owner, row)
+        if row.get("pay_now"):
+            choices = [a for a in choices if engine._can_pay(owner, a.costs, source_id=a.source_definition_id)]
+        action = _pick(ctx, choices, row["name"] + (f" ({number + 1})" if number else ""),
                        automatic=not price)  # a computer keeps its CP for the fight
         if action is None:
             return
@@ -170,13 +183,24 @@ def prepare(ctx: Any, row: dict[str, Any]) -> None:
             run_effects(ctx, [{"type": "remove_condition", "applies_to": "self", "condition": _bearing(row)}])
             if action.parameters["typed"]["source"] == row["exchange"]:
                 return
+            if bridge := row.get("bridge"):
+                from .action_geometry import point
+                from .typed_executor import active
+                held = active(engine, owner, bridge["state"])
+                origin = {"type": "origin_choice", "saved_cell": True, "label": bridge["label"],
+                          "position": point(engine, owner).model_dump(), "prepared": _bearing(row).split(".")[-1],
+                          "carried": bridge["carried"], "since": next((i + 1 for i in reversed(range(len(engine.events)))
+                          if engine.events[i].event_type == "INTENT_ACCEPTED"), 0)}
+                engine._update_condition_data(owner, held, {**held.data, "lends_origin": origin}, ctx.source)
         if row.get("who") == "ally":
             free = [one for one in engine.state.actors.values() if one.active and one.team_id == owner.team_id and _bearing(row) not in _borne(one)]
             if not free:
                 return
             holder = pick_creature(engine, ctx.intent, owner, free, checkpoint=f"prepared:{row['name']}:{number}", choice_id="choice:prepared_holder",
                                    prompt=f"{row['name']}: who carries it?", name=row["name"], feature_id=ctx.source, preferred=free[0])
-        if price:
+        if row.get("pay_now"):
+            engine._spend_costs(owner, action.costs, action.source_definition_id)
+        if price and not (row.get("pay_now") and pool in dict(action.costs)):
             engine._spend_resource(owner, pool, price, ctx.source)
         run_effects(ctx.__class__(engine, ctx.actor, ctx.action, ctx.intent, ctx.typed, [holder], holder), [{
             "type": "condition", "condition": _bearing(row), "applies_to": "target", "duration": "until_removed", "condition_data": {
@@ -198,9 +222,100 @@ def ready_casts(ctx: Any, triggers: list) -> None:
                 trigger["effects"].remove(row)
 
 
+def share_active(ctx, row):
+    """Grant one active technique's timed personal benefits and penalties, not its activation or costs."""
+    from dataclasses import replace
+    from .typed_executor import run_effects
+
+    choices = [ctx.engine.action_catalog[c.source_definition_id] for c in ctx.actor.conditions.values()
+               if c.condition_id == "condition:typed.state." + row["state"] and c.source_definition_id in ctx.engine.action_catalog]
+    if action := _pick(ctx, choices, row["name"]):
+        effects = [{**effect, "duration": row["duration"]} for effect in action.parameters["typed"]["effects"]
+                   if effect.get("duration") and effect.get("applies_to") == "self"]
+        run_effects(replace(ctx, actor=ctx.target), effects)
+        run_effects(ctx, row["then"])
+
+
+def witnesses(engine, actor, reach):
+    from .factory_compiler import _every_row
+    from .observer_information import is_secret_inheritance
+    seen = {}
+    for event in reversed(engine.events):
+        if event.actor_id == actor.entity_id and event.event_type == "TURN_ENDED":
+            break
+        who, action = engine.state.actors.get(event.actor_id), engine.action_catalog.get(event.source_definition_id)
+        if not who or who is actor or not action or engine._distance_actor_to_actor(actor, who) > reach:
+            continue
+        kinds = {kind for e in _every_row((action.parameters.get("typed") or {}).get("effects")) for kind in (e.get("type"), e.get("condition")) if isinstance(kind, str)}
+        if event.event_type == "ATTACK_ROLLED" or (event.event_type == "INTENT_ACCEPTED" and kinds & {"movement", "teleport", "rider_step"} and not is_secret_inheritance(action)):
+            seen[who.display_name + ": " + action.display_name] = action, kinds, event.event_type
+    return seen
+
+
+def witnessed(ctx, row):
+    from .typed_executor import run_effects
+    from .save_context import pick
+    engine, actor = ctx.engine, ctx.actor
+    seen = witnesses(engine, actor, row["range_ft"])
+    if seen and (choice := pick(engine, actor, "witnessed", ctx.action.display_name, list(seen), subject=actor, optional=False)):
+        action, kinds, event = seen[choice[0]]
+        if event == "ATTACK_ROLLED":
+            blow = copy.deepcopy(row["strike"])
+            from .weapon_delivery import own_strike
+            if own_strike(engine, actor, "ranged"):
+                blow["strike_with"] = "ranged"
+            menu = blow["on_hit"].pop()
+            menu["options"] = [opt for opt in menu["options"] if opt["requires_kind"] in kinds]
+            run_effects(ctx, [{**blow, "on_hit": blow["on_hit"] + ([menu] if menu["options"] else [])}])
+        else:
+            cast_technique(ctx, {"readied": action.source_definition_id, "name": action.display_name, "paid": True, "own_numbers": True})
+
+
+def ordered_casts(ctx, row):
+    """Resolve distinct sibling options from their bearers, before and after the user's own option."""
+    from .effect_endings import remove_instance
+    from .save_context import pick
+    from .speech import silenced
+
+    engine, owner = ctx.engine, ctx.actor
+    if not row.get('resume'):
+        origins = {a.entity_id: (a, state) for a in engine.state.actors.values() if a.active and a.team_id == owner.team_id
+                   and a != owner and not silenced(a) for state in a.conditions.values()
+                   if state.source_actor_id == owner.entity_id and state.condition_id in row['bearers']}
+        if not origins:
+            return
+        order = pick(engine, owner, 'order', row['name'], [owner.entity_id, *origins], subject=owner,
+                     labels={key: engine.state.actors[key].display_name for key in [owner.entity_id, *origins]},
+                     maximum=min(len(origins), row['count']) + 1, choose='Choose voices in order. Omit yourself to go first.')
+        actions = {a.source_definition_id: a for a in techniques(engine, owner, row) if a.source_definition_id != ctx.source}
+        queue = ctx.damage_cache['pending_casts'] = []
+        for key in order:
+            if key == owner.entity_id:
+                queue.append(None)
+            elif actions and (answer := pick(engine, owner, 'cast', row['name'], list(actions), subject=origins[key][0],
+                                             labels={k: a.display_name for k, a in actions.items()})):
+                queue.append((*origins[key], actions.pop(answer[0])))
+        if owner.entity_id not in order:
+            return
+    queue = ctx.damage_cache.get('pending_casts')
+    while queue:
+        if not (part := queue.pop(0)):
+            return
+        bearer, state, action = part
+        if not bearer.active or silenced(bearer) or state.instance_id not in bearer.conditions:
+            continue
+        remove_instance(engine, bearer, 'condition', state.instance_id, ctx.source)
+        cast = action.model_copy(deep=True)
+        effects = cast.parameters['typed']['effects']
+        effects[:] = [e for e in effects if e['type'] != row['type']]
+        go_off(ctx, cast, _start(bearer.position), [owner], None)
+
+
 def cast_technique(ctx: Any, row: dict[str, Any]) -> None:
     """With ``by`` "target" that creature uses one of the giver's techniques, choosing its own aim.
+    ``from: "actor"`` starts it from the event actor while keeping the giver’s numbers.
     ``claimant`` names a mark this cast places for the protected creature to claim (spend_mark.heal_claimant).
+    ``pass_on`` lets each recipient of a marked group benefit redirect its share to another member.
     ``waive_charges``: true pays everything but the first property's charges.
     ``pair``: two floating items ("area") offer a second property (grant "title", e.g. "Quick Use") from either origin."""
     from . import action_geometry, zones
@@ -209,6 +324,12 @@ def cast_technique(ctx: Any, row: dict[str, Any]) -> None:
 
     from .typed_reactions import can_react, spend_reaction
 
+    if row.get("at") == "here":  # place it exactly where this effect starts, even on empty ground
+        action = _pick(ctx, techniques(ctx.engine, ctx.actor, row), row["name"])
+        if action:
+            spot = action_geometry.point(ctx.engine, ctx.actor)
+            go_off(ctx, action, {**_start(spot), "free_shapes": row.get("free_shapes")}, [ctx.actor], spot)
+        return
     if row.get("reaction") and not can_react(ctx.engine, ctx.target):
         return
     if row.get("by") == "target" or row.get("reaction"):
@@ -241,7 +362,17 @@ def cast_technique(ctx: Any, row: dict[str, Any]) -> None:
         for other in twice:
             run_effects(ctx.on_hit_context(other), copy.deepcopy(row["both"]))
         before = engine.state.event_sequence
+        if row.get("persist"):
+            from . import concentration
+            concentration.hold_current(engine, actor)
+        if row.get("own_numbers"):
+            action = action.model_copy(update={"owner_id": actor.entity_id, "parameters": {**action.parameters, "typed": {**action.parameters["typed"], "numbers": ctx.numbers}}})
         go_off(ctx, action, start, [target], spot)
+        if row.get("persist"):
+            from .effect_kinds import persist
+            if actor.concentration and actor.concentration.source_definition_id == action.source_definition_id:
+                persist(ctx, {"name": row["name"], "technique": concentration.technique_of(engine, action.source_definition_id), "until_released": True, "cp": 0})
+            concentration.resume_latest(engine, actor)
         if row.get("after_damage"):
             from dataclasses import replace
             from .gate2_engine import dealt_since
@@ -300,9 +431,28 @@ def _aimed(ctx: Any, row: dict[str, Any], before: list[Any]) -> tuple[Any, dict[
 
     engine, actor, aims, ways = ctx.engine, ctx.actor, {}, {}
     bodies = [one for one in engine.state.actors.values() if one.active]
-    starts = [_start(zones.zone_center(ctx, {"center": row["from"]}, None))] if row.get("from") else None
-    if row.get("from") == "target":  # keep the creature, not just its square, as the origin of its hits
-        starts[0].update(id=ctx.target.entity_id, label=ctx.target.display_name)
+    if row.get("from") == "trap":
+        starts = [_start(ctx.damage_cache["_delayed_zone"].center)]
+    elif row.get("from") in ("target", "actor"):  # keep the creature, not just its square, as the origin of its hits
+        origin = ctx.target if row["from"] == "target" else engine.state.actors[engine._event_doer]
+        starts = [dict(_start(origin.position), id=origin.entity_id, label=origin.display_name)]
+    else:
+        starts = [_start(zones.zone_center(ctx, {"center": row["from"]}, None))] if row.get("from") else None
+    if row.get("panels"):
+        starts = [_start(p) for p in row["panels"]]
+    if row.get("summon"):  # issue the technique from the summoned creature, not the user's own position
+        starts = [{**place, "fixed": 1} for place in action_geometry.marked_places(engine, actor, row)]
+    other_mark = row.get("other_origin_mark")
+    if other_mark:  # a single-target technique through one creature can repeat through another
+        from .typed_executor import bears_mark
+        origin = engine._active_candidate.metadata.get("effect_origin")
+        if not origin:  # not a declared cast from one of the creatures
+            return None
+        starts = [spot for spot in starts if spot["id"] != origin["id"]]
+    if row.get("different_allies") or other_mark:  # exclude the original recipient
+        starts = [spot for spot in starts if all(spot["id"] != origin["id"] for _, origin, *_ in before)]
+        original = next(event for event in reversed(engine.events) if event.event_type == "INTENT_ACCEPTED")
+        already = {*original.target_ids, *(target.entity_id for _, _, target, _ in before)}
     if row.get("items"):
         from .event_filters import _names
 
@@ -310,12 +460,28 @@ def _aimed(ctx: Any, row: dict[str, Any], before: list[Any]) -> tuple[Any, dict[
         previous = _names(before[0][0].parameters["typed"]) if before else set()
         available = {name for item in row["items"] if not previous.intersection((item["item"], item["key"]))
                      for name in (item["item"], item["key"])}
-    if row.get("places"):
+    if row.get("installed"):
+        zone, = action_geometry.here(engine, actor)
+        made = engine.action_catalog[zone.source_definition_id]
+        installed = zone.trigger_profile.get("installed") or [made.display_name.partition(": ")[2]]
+        starts = [action_geometry._area_origin(zone, None)]
+    if row.get("places") and (row["places"] != "moved" or ctx.damage_cache["areas_moved"]):  # no destination selected: aim normally
         used = {start["id"] for _action, start, *_ in before}
-        starts = [{**action_geometry._area_origin(zone, None), "fixed": 1} for zone in zones.owned(engine, actor, row["places"]) if zone.zone_id not in used]
+        places = ([engine.state.zones[key] for key in ctx.damage_cache["areas_moved"]] if row["places"] == "moved"
+                  else zones.owned(engine, actor, row["places"]))
+        starts = [{**action_geometry._area_origin(zone, None), "fixed": 1} for zone in places if zone.zone_id not in used]
     used = _started_from(engine, actor) if row.get("another") else ()
     for action in techniques(engine, ctx.target if row.get("by") == "target" else actor, row):
-        if any(action.parameters["typed"].get("source") == other.parameters["typed"].get("source") for other, *_ in before) or row.get("places") and action.target_kind == "SELF":
+        if row.get("different_allies") or other_mark:
+            if action.source_definition_id != original.source_definition_id:
+                continue
+            if other_mark and (len(original.target_ids) != 1 or action.parameters["typed"].get("area")):
+                continue
+        elif any(action.parameters["typed"].get("source") == other.parameters["typed"].get("source") for other, *_ in before):
+            continue
+        if row.get("installed") and action.display_name not in installed:
+            continue
+        if row.get("places") and action.target_kind == "SELF" and not action.parameters["typed"].get("area"):
             continue
         source = action.source_definition_id
         if row.get("items") and not available.intersection(_names(action.parameters["typed"])):
@@ -333,9 +499,24 @@ def _aimed(ctx: Any, row: dict[str, Any], before: list[Any]) -> tuple[Any, dict[
             if action.parameters.get("summon_command") or action.parameters.get("free_use"):
                 continue
             action = action.model_copy(update={"costs": tuple(cost for cost in action.costs if not cost[0].startswith("resource:uses."))})
-        if row.get("damage"):
+        if row.get("damage") or row.get("reuse_paid") or row.get("size_ft"):
             action = action.model_copy(update={"parameters": copy.deepcopy(action.parameters)})
+            typed = action.parameters["typed"]
+            if row.get("size_ft") and typed.get("area"):
+                typed["area"]["size_ft"] = row["size_ft"]
+                if typed["area"].get("centered_on_self"):
+                    action = action.model_copy(update={"range_ft": row["size_ft"]})
+            if row.get("reuse_paid"):
+                for effect in _every_row(typed["effects"]):
+                    if effect.get("type") == "use_kept":
+                        effect.update(count=row["reuse_paid"], distinct=False, paid_kinds=ctx.damage_cache["paid_kinds", effect["resource_id"]])
+        if row.get("damage"):
             at_least(action.parameters["typed"]["effects"], row["damage"])
+        if row.get("pass_on"):
+            action = action.model_copy(deep=True)
+            for effect in action.parameters["typed"]["effects"]:
+                if effect.get("requires_mark") == row["pass_on"]:
+                    effect["pass_on"] = True
         if row.get("resist_from"):
             from .typed_executor import active
             from .typed_reactions import _typed, _technique_types
@@ -346,24 +527,40 @@ def _aimed(ctx: Any, row: dict[str, Any], before: list[Any]) -> tuple[Any, dict[
                 for obj in _every_row(action.parameters["typed"]["effects"]):
                     if obj.get("type") == "bound_object":
                         obj["resist"] = [*obj.get("resist", []), *pick(engine, actor, "resist", obj["name"], kinds, subject=actor, optional=False)]
+        if reach_ft := row.get("reach_ft"):
+            action = action.model_copy(update={"range_ft": reach_ft, "parameters": copy.deepcopy(action.parameters)})
+            action.parameters["typed"]["range_ft"] = reach_ft
         ways[source] = action
         free = action.model_copy(update={"economy": EconomyKind.NONE, **({"costs": ()} if row.get("paid") else {}), "parameters": {
             **action.parameters, "free_primary": True, **({"blocked_by_turn_flag": None} if row.get("again") else {})}})
         calls = any(one.get("type") == "summon" for one in _every_row(action.parameters["typed"]["effects"]))  # it needs a free square
+        if area := row.get("place_inside"):
+            calls = True
+            cells = {cell for zone in zones.owned(engine, actor, area) for cell in zone.affected_cells}
         with only_at(None if calls else [one.position for one in bodies]):
             found = [] if starts is not None else [(aim, aim.metadata.get("effect_origin")) for aim in engine._action_candidates(actor, free)]
             for start in starts or ():
                 with action_geometry.activate(engine, actor, source, start, action=free):
                     found += [(aim, start) for aim in engine._action_candidates_at_origin(actor, free)]
         for aim, start in found:
+            if start and aim.destination:
+                from .typed_executor import aim_gives_direction
+                if not aim_gives_direction(free.parameters["typed"].get("area"), actor.position.model_copy(update=start["position"]), aim.destination):
+                    continue
             if row.get("another") and (not start or start["id"] in used):
                 continue
             if calls and aim.destination:
+                if area and aim.destination not in cells:
+                    continue
                 aims.setdefault(source, {})[cell_id(aim.destination)] = (0, start, aim.destination)
                 continue
             at = [actor] if action.target_kind == "SELF" else [engine.state.actors[key] for key in aim.target_ids if key in engine.state.actors] or \
                 [one for one in bodies if one.position == aim.destination]
             for one in at:
+                if other_mark and (one.entity_id in already or not opposed(one, actor) or not bears_mark(one, actor.entity_id, other_mark)):
+                    continue
+                if row.get("different_allies") and (one.entity_id in already or one.team_id != actor.team_id or one.entity_id == start["id"]):
+                    continue
                 if one is ctx.target or row.get("at") != "target" or action.target_kind == "SELF":
                     far = engine.grid.distance_ft(actor.position.model_copy(update=start["position"]), one.position) if start else -1  # its own body first, then the nearest
                     best = aims.setdefault(source, {}).get(one.entity_id)
@@ -507,19 +704,33 @@ def install(engine: Any) -> None:
 def _install_prepared(engine: Any, owner: Any, row: dict[str, Any]) -> None:
     """Each technique this row may set aside, for each creature that may carry it: without its prepaid cost.
     With ``spent_state`` ("empty") the copy stays but cannot be used again until that state ends."""
+    from .gate2_runtime_models import EconomyKind
+
     holders = [owner] if row.get("who") != "ally" else [one for one in engine.state.actors.values() if one.team_id == owner.team_id]
     for action in techniques(engine, owner, row):
         for holder in holders:
             key = _prepared(row, holder.entity_id, action)
             spend = {"type": "remove_condition", "applies_to": "self", "condition": _bearing(row)}
             parameters = action.parameters
+            if row.get("replaces_attack"):
+                parameters = {**parameters, "replaces_attack": 1}
             if row.get("spent_state"):
                 spend = {"type": "state", "applies_to": "self", "name": row["spent_state"], "duration": "until_removed"}
                 parameters = {**parameters, "needs": [*(parameters.get("needs") or []), "not " + row["spent_state"]]}
             typed = {**parameters["typed"], "prepared_by": [owner.entity_id, row["name"]] if row.get("resource_id") else None, "effects": [spend, *parameters["typed"]["effects"]]}
+            if row.get("origins"):
+                typed["effects"].append({"type": "origin_choice", "area": "|".join(row["origins"]), "by": owner.entity_id, "anywhere": True})
             engine.action_catalog[key] = action.model_copy(update={
+                "economy": EconomyKind(row["economy"]) if row.get("economy") else action.economy,
                 "source_definition_id": key, "owner_id": holder.entity_id, "display_name": f"{action.display_name} ({row['name']})", "variant": None,
-                "costs": () if row.get("realms") else tuple(cost for cost in action.costs if cost[0] != row.get("resource_id", QI)), "parameters": {**parameters, "typed": typed}})
+                "costs": () if row.get("realms") or row.get("pay_now") else tuple(cost for cost in action.costs if cost[0] != row.get("resource_id", QI)), "parameters": {**parameters, "typed": typed}})
+
+
+def prepared_actions(engine, actor, name):
+    """Action preparations the owner can transfer to a wall."""
+    return {c.data["ability"]: c for holder in engine.state.actors.values() for c in holder.conditions.values()
+            if c.source_actor_id == actor.entity_id and c.condition_id == HELD + "." + name.lower().replace(" ", "_")
+            and engine.action_catalog[c.data["ability"]].economy.value == "ACTION"}
 
 
 def offered(engine: Any, actor: Any) -> list[str]:
@@ -572,10 +783,11 @@ def with_expressions(ids: list[str], mechanics: dict[str, Any], sheet: dict[str,
     """The owned records with what a bonded spirit does through them filled in: a button for each ability it may know, there while that one is picked."""
     from .factory_compiler import _listed
     keys = [key for key in ids if (mechanics.get(key) or {}).get("expression")]
-    if not keys:
+    if not keys or (calls := mechanics[keys[0]]["pick_of"]) not in ids:  # a version of the Aspect may do without it
         return ids, mechanics
-    calls = mechanics[keys[0]]["pick_of"]
     aspects = [f"tianxia.aspect.{name}" for name in mechanics[calls]["picked"].split("+")]
+    needs = [*_listed(mechanics[calls]["activation"].get("needs")),
+             *(state for key in ids for state in mechanics.get(key, {}).get("expression_needs", ()))]
     kinds = _nature_damage(aspects, mechanics)
 
     def natural(node: Any, kinds: list[str] = kinds) -> Any:
@@ -595,13 +807,13 @@ def with_expressions(ids: list[str], mechanics: dict[str, Any], sheet: dict[str,
         realm, options = mechanics[key]["expression"].get("realm"), []
         if realm == "base":
             options.append({"label": "An attack of its Nature", "effects": [{"type": "state", "name": "expression", "applies_to": "self", "duration": "until_removed", "label": "Your spirit attacks with its Nature"}]})
-            changed[calls]["activation"] = {**changed[calls]["activation"], "requires_state": "expression"}
+            changed[calls]["activation"] = {**changed[calls]["activation"], "requires_state": "expression", "needs": needs}
         for ability, record in mechanics.items() if realm else ():
             if record.get("aspect_id") not in aspects or not _button_of_its_own(record, "base_ability" if realm == "base" else "talent") or _realm(record) != realm:
                 continue
             state = f"expression_{len(added)}"
             copied = {**copy.deepcopy(record), "name": f"{record['name']} (spirit)", "granted_with": None, "effects": copy.deepcopy(record.get("effects") or [])}
-            copied["activation"].update(economy="bonus_action" if realm == "base" else "action", requires_state=state, needs=mechanics[calls]["activation"].get("needs"))
+            copied["activation"].update(economy="bonus_action" if realm == "base" else "action", requires_state=state, needs=needs)
             added[f"{calls}::{key}::{ability}"] = copied
             if realm != "base":
                 for form in quick:
@@ -652,3 +864,55 @@ def with_imprints(ids: list[str], mechanics: dict[str, Any]) -> tuple[list[str],
                 {**pick, "name": "Imprint: which Aspect", "options": [
                     {"label": aspect, "effects": [{**pick, "name": "Imprint: which talent", "options": options}]} for aspect, options in sorted(menu.items())]}]}]}
     return [*ids, *added], mechanics
+
+
+def chosen_loan(ctx, row):
+    """Choose one compiled talent for the lifetime of a condition this user gave the bearer."""
+    from .save_context import pick
+    owner, ally, engine = ctx.actor, ctx.target, ctx.engine
+    known = {r['feature_id']: r['name'] for r in [*engine.typed_passive_rows.get(owner.entity_id, ()), *engine.typed_reaction_rows.get(owner.entity_id, ())]
+             if r.get('feature_id') in row['of']}
+    for held in ally.conditions.values():
+        if held.source_actor_id == owner.entity_id and held.condition_id == 'condition:typed.' + row['condition'] and not held.data.get('loan'):
+            choice = pick(engine, owner, 'chosen_loan', ctx.action.display_name, list(known), labels=known, subject=ally, optional=False) if known else []
+            loan = {**row, 'feature': next(iter(choice), None)}
+            engine._update_condition_data(ally, held, {**held.data, 'loan': loan}, ctx.source)
+            return
+
+
+def loans(engine, actor):
+    for held in actor.conditions.values():
+        if terms := held.data.get('loan'):
+            owner = engine.state.actors[held.source_actor_id]
+            if not terms.get('within_ft') or engine._distance_actor_to_actor(owner, actor) <= terms['within_ft']:
+                yield owner, terms
+
+
+def shared_mark(engine, actor, target, mark):
+    from .typed_executor import bears_mark
+    return bears_mark(target, actor.entity_id, mark) or any(t.get('share_mark') == mark and bears_mark(target, owner.entity_id, mark) for owner, t in loans(engine, actor))
+
+
+def loan_rows(engine, actor):
+    for owner, terms in loans(engine, actor):
+        for row in [*engine.typed_passive_rows.get(owner.entity_id, ()), *engine.typed_reaction_rows.get(owner.entity_id, ())]:
+            if row.get('feature_id') == terms['feature']:
+                yield row
+
+
+def name_family(ctx, row):
+    """Bind one distinct wielded family to each selected recipient's mark."""
+    from .event_filters import weapons_in_hand
+    from .save_context import pick
+    from .typed_executor import mark_condition_id, run_effects
+    for bearer in ctx.targets:
+        ctx = ctx.on_hit_context(bearer)
+        named = ctx.damage_cache.setdefault('_families', [])
+        options = {a.parameters['typed']['weapon']['weapon_family'] for a in weapons_in_hand(ctx.engine, ctx.target)}
+        if choices := sorted(options.difference(named)):
+            family, = pick(ctx.engine, ctx.target, 'family', ctx.action.display_name, choices, subject=ctx.target, optional=False)
+            named.append(family)
+            run_effects(ctx, [row['grant']])
+            for mark in ctx.target.conditions.values():
+                if mark.condition_id == mark_condition_id(row['grant']['mark'], ctx.actor.entity_id):
+                    ctx.engine._update_condition_data(ctx.target, mark, {**mark.data, 'family': family}, ctx.source)

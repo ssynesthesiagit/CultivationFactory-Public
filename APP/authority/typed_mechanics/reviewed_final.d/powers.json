@@ -44564,7 +44564,7 @@
      "watcher": "any_creature",
      "near_summon": {
       "summon": "puppet_vessel",
-      "within_ft": 5
+      "within_ft": 0
      },
      "effects": [
       {
@@ -44582,7 +44582,11 @@
     "economy": "passive",
     "trigger": null,
     "requirement": null,
-    "source": "inferred"
+    "source": "inferred",
+    "improve_summon": {
+     "creature": "puppet_vessel",
+     "swarm": "large"
+    }
    },
    "range": {
     "kind": "self"
@@ -46779,7 +46783,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "c53bbac1360d0e7605d2fc47e201aef129e878b45927f78f8ccbfbb30f8de6fa",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "insight.legacy-formation-breaker": {
    "effects": [],
@@ -58847,6 +58851,128 @@
        "expires_on": "START_OF_TARGET_NEXT_TURN"
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "while": "prima_materia",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Perfected Adaptation",
+       "applies_to": "self",
+       "count": 1,
+       "options": [
+        {
+         "label": "Adamant Form",
+         "effects": [
+          {
+           "type": "ac_bonus",
+           "applies_to": "self",
+           "flat": 2,
+           "duration": "until_start_of_next_turn",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Flowing Form",
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "self",
+           "flat": 15,
+           "duration": "until_start_of_next_turn",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          },
+          {
+           "type": "extra_targets",
+           "count": 1,
+           "who": "hostile",
+           "range_ft": 120,
+           "effects": [
+            {
+             "type": "ignore_oa_from_target",
+             "applies_to": "target",
+             "duration": "until_end_of_turn"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Vapor Form",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "vapor_form_flight",
+           "applies_to": "self",
+           "duration": "until_start_of_next_turn",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN",
+           "condition_data": {
+            "fly_speed_ft": 40,
+            "flight_hover": 1,
+            "label": "Fly Speed 40 feet and Hover"
+           }
+          }
+         ]
+        },
+        {
+         "label": "Reflective Form",
+         "effects": [
+          {
+           "type": "advantage",
+           "applies_to": "self",
+           "on": "the next saving throw",
+           "roll_target": {
+            "kind": "save",
+            "next": true,
+            "abilities": [],
+            "against": []
+           },
+           "duration": "until_start_of_next_turn",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Restorative Form",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "double_pb"
+          }
+         ]
+        },
+        {
+         "label": "Conductive Form",
+         "effects": [
+          {
+           "type": "state",
+           "name": "conductive_form",
+           "label": "Conductive Form",
+           "applies_to": "self",
+           "duration": "until_end_of_turn"
+          }
+         ]
+        },
+        {
+         "label": "Corrosive Form",
+         "effects": [
+          {
+           "type": "state",
+           "name": "corrosive_form",
+           "label": "Corrosive Form",
+           "applies_to": "self",
+           "duration": "until_end_of_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "activation": {
@@ -58875,125 +59001,25 @@
    "automation_coverage": "FULL",
    "modifier": null,
    "options": [],
-   "while_active": [
+   "upgrades": [
     {
-     "name": "Perfected Adaptation",
-     "economy": "no_action",
-     "state": "prima_materia",
-     "use_limit": "once_per_turn",
-     "range": {
-      "kind": "self"
-     },
-     "options": [
-      {
-       "label": "Adamant Form",
-       "effects": [
-        {
-         "type": "ac_bonus",
-         "applies_to": "self",
-         "flat": 2,
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        }
-       ]
-      },
-      {
-       "label": "Flowing Form",
-       "effects": [
-        {
-         "type": "speed",
-         "applies_to": "self",
-         "flat": 15,
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        },
-        {
-         "type": "extra_targets",
-         "count": 1,
-         "who": "hostile",
-         "range_ft": 120,
-         "effects": [
-          {
-           "type": "ignore_oa_from_target",
-           "applies_to": "target",
-           "duration": "until_end_of_turn"
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "label": "Vapor Form",
-       "effects": [
-        {
-         "type": "condition",
-         "condition": "vapor_form_flight",
-         "applies_to": "self",
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN",
-         "condition_data": {
-          "fly_speed_ft": 40,
-          "flight_hover": 1,
-          "label": "Fly Speed 40 feet and Hover"
-         }
-        }
-       ]
-      },
-      {
-       "label": "Reflective Form",
-       "effects": [
-        {
-         "type": "advantage",
-         "applies_to": "self",
-         "on": "the next saving throw",
-         "roll_target": {
-          "kind": "save",
-          "next": true,
-          "abilities": [],
-          "against": []
-         },
-         "duration": "until_start_of_next_turn",
-         "expires_on": "START_OF_SOURCE_NEXT_TURN"
-        }
-       ]
-      },
-      {
-       "label": "Restorative Form",
-       "effects": [
-        {
-         "type": "temp_hp",
-         "applies_to": "self",
-         "formula": "double_pb"
-        }
-       ]
-      },
-      {
-       "label": "Conductive Form",
-       "effects": [
-        {
-         "type": "state",
-         "name": "conductive_form",
-         "label": "Conductive Form",
-         "applies_to": "self",
-         "duration": "until_end_of_turn"
-        }
-       ]
-      },
-      {
-       "label": "Corrosive Form",
-       "effects": [
-        {
-         "type": "state",
-         "name": "corrosive_form",
-         "label": "Corrosive Form",
-         "applies_to": "self",
-         "duration": "until_end_of_turn"
-        }
-       ]
-      }
+     "of": [
+      "tianxia.subpath.qi.mercurial_cultivator.feature.quicksilver_step"
      ],
-     "effects": []
-    },
+     "while": "prima_materia",
+     "set": {
+      "cost": [
+       [
+        {
+         "resource": "qi",
+         "amount": 2
+        }
+       ]
+      ]
+     }
+    }
+   ],
+   "while_active": [
     {
      "name": "Elemental Transmutation",
      "economy": "no_action",
@@ -59891,24 +59917,6 @@
       }
      ],
      "state": "prima_materia"
-    }
-   ],
-   "upgrades": [
-    {
-     "of": [
-      "tianxia.subpath.qi.mercurial_cultivator.feature.quicksilver_step"
-     ],
-     "while": "prima_materia",
-     "set": {
-      "cost": [
-       [
-        {
-         "resource": "qi",
-         "amount": 2
-        }
-       ]
-      ]
-     }
     }
    ]
   },
@@ -96167,7 +96175,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Answer the Intrusion",
@@ -96180,20 +96188,21 @@
         "where": {
          "by": "enemy",
          "while": "bell_tower_formation",
-         "actor": "inside bell-tower formation"
-        }
+         "actor": "entered bell-tower formation"
+        },
+        "at_step": true,
+        "crosses": "Bell-Tower Formation"
        },
        {
         "kind": "teleported",
         "where": {
          "by": "enemy",
          "while": "bell_tower_formation",
-         "actor": "inside bell-tower formation"
+         "actor": "entered bell-tower formation"
         }
        }
       ]
      },
-     "free": true,
      "use_limit": "once_per_round",
      "effects": [
       {
@@ -96236,7 +96245,8 @@
         }
        ]
       }
-     ]
+     ],
+     "cost": []
     }
    ],
    "options": [
@@ -121403,7 +121413,17 @@
        "name": "heart_anchor",
        "label": "Heart Anchor: +1 AC",
        "applies_to": "target",
-       "duration": "until_removed"
+       "duration": "until_removed",
+       "tie": [
+        "fear",
+        "courage",
+        "rage",
+        "loyalty",
+        "calm",
+        "attachment",
+        "grief",
+        "hatred"
+       ]
       },
       {
        "type": "ac_bonus",
@@ -121421,7 +121441,17 @@
        "name": "heart_anchor",
        "label": "Heart Anchor: +1 to saving throws",
        "applies_to": "target",
-       "duration": "until_removed"
+       "duration": "until_removed",
+       "tie": [
+        "fear",
+        "courage",
+        "rage",
+        "loyalty",
+        "calm",
+        "attachment",
+        "grief",
+        "hatred"
+       ]
       },
       {
        "type": "save_bonus",
@@ -121440,7 +121470,17 @@
        "label": "Heart Anchor: +5 feet Speed",
        "applies_to": "target",
        "duration": "until_removed",
-       "speed_delta": 5
+       "speed_delta": 5,
+       "tie": [
+        "fear",
+        "courage",
+        "rage",
+        "loyalty",
+        "calm",
+        "attachment",
+        "grief",
+        "hatred"
+       ]
       }
      ]
     },
@@ -121452,7 +121492,17 @@
        "name": "heart_anchor",
        "label": "Heart Anchor: Temporary Hit Points",
        "applies_to": "target",
-       "duration": "until_removed"
+       "duration": "until_removed",
+       "tie": [
+        "fear",
+        "courage",
+        "rage",
+        "loyalty",
+        "calm",
+        "attachment",
+        "grief",
+        "hatred"
+       ]
       },
       {
        "type": "temp_hp",
@@ -121469,7 +121519,17 @@
        "name": "heart_anchor",
        "label": "Heart Anchor: Advantage on its first save against Charmed or Frightened",
        "applies_to": "target",
-       "duration": "until_removed"
+       "duration": "until_removed",
+       "tie": [
+        "fear",
+        "courage",
+        "rage",
+        "loyalty",
+        "calm",
+        "attachment",
+        "grief",
+        "hatred"
+       ]
       },
       {
        "type": "advantage",
@@ -121494,7 +121554,17 @@
        "name": "heart_anchor",
        "label": "Heart Anchor: 1d4 to one Cultivation Check",
        "applies_to": "target",
-       "duration": "until_removed"
+       "duration": "until_removed",
+       "tie": [
+        "fear",
+        "courage",
+        "rage",
+        "loyalty",
+        "calm",
+        "attachment",
+        "grief",
+        "hatred"
+       ]
       },
       {
        "type": "roll_modifier",
@@ -123246,7 +123316,8 @@
             }
            ]
           }
-         ]
+         ],
+         "unit": "COURAGE"
         },
         {
          "label": "Court of Grief: foes subtract 1d4 from their first attack",
@@ -123258,7 +123329,8 @@
            "applies_to": "self",
            "duration": "until_start_of_your_next_turn"
           }
-         ]
+         ],
+         "unit": "GRIEF"
         },
         {
          "label": "Court of Loyalty: allies may move when one of them is attacked",
@@ -123270,7 +123342,8 @@
            "applies_to": "self",
            "duration": "until_start_of_your_next_turn"
           }
-         ]
+         ],
+         "unit": "LOYALTY"
         },
         {
          "label": "Court of Fear: foes must save or cannot come closer",
@@ -123282,7 +123355,8 @@
            "applies_to": "self",
            "duration": "until_start_of_your_next_turn"
           }
-         ]
+         ],
+         "unit": "FEAR"
         },
         {
          "label": "Court of Calm: Concentration is steady, rage must save",
@@ -123294,7 +123368,8 @@
            "applies_to": "self",
            "duration": "until_start_of_your_next_turn"
           }
-         ]
+         ],
+         "unit": "CALM"
         },
         {
          "label": "Court of Hatred: one foe takes more damage from allies",
@@ -123322,7 +123397,8 @@
             }
            ]
           }
-         ]
+         ],
+         "unit": "HATRED"
         }
        ]
       }
@@ -131048,27 +131124,15 @@
      "of": [
       "tianxia.subpath.qi.iron_rain_cavalry_saber_cultivator.feature.break_the_infantry_line"
      ],
-     "effects": [
-      {
-       "type": "extra_targets",
-       "who": "ally",
-       "count": 2,
-       "range_ft": 10,
-       "exclude_self": true,
-       "allow_decline": true,
-       "choice_name": "Carry the Formation",
-       "effects": [
-        {
-         "type": "movement",
-         "applies_to": "target",
-         "distance_ft": "speed",
-         "no_opportunity_attacks": true,
-         "optional": true,
-         "choose_subject_destination": true
-        }
-       ]
+     "rows": {
+      "move_then_attack": {
+       "formation": {
+        "count": 2,
+        "within_ft": 10,
+        "area": "Iron Cavalry Front"
+       }
       }
-     ]
+     }
     }
    ]
   },
@@ -133096,6 +133160,11 @@
      }
     },
     {
+     "type": "attune",
+     "until": "treasury_overdrive",
+     "applies_to": "self"
+    },
+    {
      "type": "state",
      "name": "artifact_resonance_field",
      "applies_to": "self",
@@ -133204,7 +133273,7 @@
    "target": {
     "kind": "self"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Move Treasure Satellites",
@@ -149097,7 +149166,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -149140,15 +149209,15 @@
      "name": "Grove Node",
      "state": "grove_domain",
      "economy": "no_action",
-     "use_limit": "once_per_turn",
      "range": {
       "kind": "feet",
-      "feet": 30
+      "feet": 60
      },
      "area": {
       "shape": "cube",
       "size_ft": 5,
-      "placed": true
+      "placed": true,
+      "on_own": "Grove Domain: Court of Root and Branch"
      },
      "duration": {
       "kind": "minutes",
@@ -153982,7 +154051,50 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "FORMATIONS_BASE_PREPARED_ARRAY"
+     ],
+     "options": [
+      {
+       "label": "Usual",
+       "effects": []
+      },
+      {
+       "label": "Array Within Array",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 4
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "zone",
+         "zone_spec": {
+          "name": "Secondary Array",
+          "shape": "sphere",
+          "size_ft": 10,
+          "mark": "Secondary Array",
+          "profile": {
+           "counts_as": "array"
+          },
+          "duration": {
+           "kind": "hours",
+           "amount": 8
+          },
+          "anchor_id": "area:Prepared Array"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "tianxia.talent.formations.gate_pulse_prepared_mastery#self_sustaining_circuit": {
    "text_sha256": "05ec1817d2e5fb272438c0b230339165499ad6271de1f8c7c6fd1b07d1a57636",
@@ -154380,7 +154492,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -154392,7 +154504,7 @@
        "effects": []
       },
       {
-       "label": "Borrowed Geometry: 1 CP less",
+       "label": "Borrowed Geometry (pillar/tree/statue): 1 CP less",
        "cost": [
         [
          {
@@ -154401,7 +154513,89 @@
          }
         ]
        ],
-       "effects": []
+       "effects": [
+        {
+         "type": "confirm_anchor"
+        }
+       ]
+      },
+      {
+       "label": "Triggered Array: enemy enters",
+       "effects": [
+        {
+         "type": "dormant_until",
+         "on": "enter",
+         "who": "hostile",
+         "duration": {
+          "kind": "hours",
+          "amount": 24
+         }
+        }
+       ]
+      },
+      {
+       "label": "Triggered Array: enemy starts inside",
+       "effects": [
+        {
+         "type": "dormant_until",
+         "on": "start",
+         "who": "hostile",
+         "duration": {
+          "kind": "hours",
+          "amount": 24
+         }
+        }
+       ]
+      },
+      {
+       "label": "Triggered Array: enemy enters: Borrowed Geometry (pillar/tree/statue)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "dormant_until",
+         "on": "enter",
+         "who": "hostile",
+         "duration": {
+          "kind": "hours",
+          "amount": 24
+         }
+        },
+        {
+         "type": "confirm_anchor"
+        }
+       ]
+      },
+      {
+       "label": "Triggered Array: enemy starts inside: Borrowed Geometry (pillar/tree/statue)",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "dormant_until",
+         "on": "start",
+         "who": "hostile",
+         "duration": {
+          "kind": "hours",
+          "amount": 24
+         }
+        },
+        {
+         "type": "confirm_anchor"
+        }
+       ]
       }
      ]
     }
@@ -154587,6 +154781,7 @@
      "type": "choose_effects",
      "applies_to": "self",
      "name": "Pattern Layers",
+     "inscribe": true,
      "result": "is inscribed",
      "added_to": "FORMATIONS_BASE_SET_ARRAY",
      "count": 1,
@@ -157031,7 +157226,19 @@
   },
   "tianxia.talent.qiweaving.paired_resonance_harmonic": {
    "text_sha256": "e1e3f3c3fe18e41cd54ff81945b834669559aeb81066cd0e0dae7d9dbf9f29fa",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "pair_marks",
+       "name": "Paired Resonance"
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -157048,7 +157255,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.imbuement.paired_mandate_families": {
    "text_sha256": "2a6ed6c0d3b30aae68aa1e3cb3d328c2270811e0e73f1ea0ad65bf4d52c8d3b5",
@@ -161796,7 +162003,18 @@
   },
   "tianxia.talent.death.orthodox_rites_utility#death_mask": {
    "text_sha256": "2122bfe8c8f1a7da84b4b9e2932190c04e9bc4dc4efdd9ae3d8611f47391089b",
-   "effects": [],
+   "effects": [
+    {
+     "type": "state",
+     "name": "feigning_death",
+     "label": "Death Mask",
+     "applies_to": "target",
+     "duration": {
+      "kind": "hours",
+      "amount": 1
+     }
+    }
+   ],
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -161804,8 +162022,8 @@
     "source": "printed_action_type"
    },
    "range": {
-    "kind": "self",
-    "feet": 0
+    "kind": "touch",
+    "feet": 5
    },
    "area": null,
    "cost": [
@@ -161823,7 +162041,11 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL",
+   "target": {
+    "kind": "ally_or_self",
+    "count": 1
+   }
   },
   "tianxia.talent.death.orthodox_rites_utility#funerary_preservation": {
    "text_sha256": "a0ea03dc77bbfff1fb81a5d552497e14513aaef0e236ed9ede003498b292b663",
@@ -175673,7 +175895,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "597db132c1a96be64efc49e3b8d3d1b23b5985a7726a2a5d4a28f2d0003bb3c9",
-   "automation_coverage": "RIDERS_ONLY",
+   "automation_coverage": "FULL",
    "typing_status": "reviewed_final"
   },
   "insight.world-ringing-bell-keeper": {
@@ -180001,7 +180223,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "75bbcc0e3e29017143d223b3830278e6d14ce219e4035b650e743b4a60599c8b",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "insight.cultivated-weapon-channel": {
    "effects": [],
@@ -180444,7 +180666,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b997ff2b430dade391aaacca59cb9305beae136eb4228c107be1fd68a3c39b1b",
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "insight.moon-thread-weight": {
    "effects": [
@@ -193572,6 +193794,44 @@
      "centre_object": {
       "ac": 17,
       "hp": 75
+     },
+     "inside": [
+      {
+       "id": "palaces",
+       "name": "Palace boundary",
+       "who": "hostile",
+       "rule": {
+        "save_to_cross": {
+         "way": "divisions",
+         "ability": "wis",
+         "dc": 17
+        },
+        "on_fail": [
+         {
+          "type": "state",
+          "name": "palace_stop",
+          "label": "Palace boundary",
+          "duration": "until_end_of_turn",
+          "applies_to": "target",
+          "rule": {
+           "speed_zero": true
+          }
+         }
+        ]
+       }
+      },
+      {
+       "id": "cover",
+       "name": "Palace boundary",
+       "who": "ally",
+       "boundary": true,
+       "rule": {
+        "cover": 2
+       }
+      }
+     ],
+     "profile": {
+      "divisions": 3
      }
     }
    ],
@@ -193597,7 +193857,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.consumable.071.smoke_step_escape_bead": {
    "text_sha256": "0502b138e036285b1134f5c293f447d3cc9aaf6d1669501eb1626cfff96981e1",
@@ -195134,7 +195394,43 @@
   },
   "tianxia.treasure.wondrous.008.cold_moon_medicine_chest": {
    "text_sha256": "110816d8a8ce373cafd49f9bdb69181d417ed5ba87b84ea732becd41d4251189",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "state",
+       "name": "cold_moon",
+       "label": "Cold-Moon Medicine Chest",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "rule": {
+        "medicine_reroll": [
+         "tianxia.mortal.gear.healer_s_kit",
+         "tianxia.treasure.consumable.001.nine_breath_recovery_pill",
+         "tianxia.treasure.consumable.105.third_act_pill",
+         "tianxia.treasure.consumable.133.auntie_s_black_bone_soup",
+         "tianxia.treasure.consumable.177.bandage_cut_from_a_saint_s_sleeve",
+         "tianxia.treasure.consumable.002.clear_venom_antidote_pill",
+         "tianxia.treasure.consumable.004.calming_heart_elixir",
+         "tianxia.treasure.consumable.005.minor_qi_returning_pill",
+         "tianxia.treasure.consumable.006.bone_knitting_jade_paste",
+         "tianxia.treasure.consumable.007.meridian_cleansing_elixir",
+         "tianxia.treasure.consumable.008.furnace_body_tempering_pill",
+         "tianxia.treasure.consumable.009.nine_revolution_restoration_pill",
+         "tianxia.treasure.consumable.041.spirit_grain_recovery_wine",
+         "tianxia.treasure.consumable.048.phoenix_heart_restoration_soup",
+         "tianxia.treasure.consumable.003.fasting_meridian_pill",
+         "tianxia.treasure.consumable.135.spoonful_of_forgetting_soup",
+         "tianxia.treasure.consumable.141.locksmith_s_pill"
+        ]
+       }
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -195153,7 +195449,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.wondrous.044.smoke_breath_rescue_mask": {
    "text_sha256": "8d5759890158cd13afc98b1102398897cbf7c3b0287599d97705221305b420a3",
@@ -195371,10 +195667,220 @@
            "swim_speed_ft": "walk"
           }
          ]
+        },
+        {
+         "label": "Magical acid",
+         "effects": [
+          {
+           "type": "state",
+           "name": "adaptation",
+           "applies_to": "target",
+           "label": "Magical natural attacks",
+           "duration": "until_long_rest",
+           "rule": {
+            "magical_attacks": true
+           }
+          },
+          {
+           "type": "state",
+           "name": "natural_acid",
+           "label": "Natural acid",
+           "applies_to": "target",
+           "duration": "until_long_rest"
+          }
+         ]
+        },
+        {
+         "label": "Magical cold",
+         "effects": [
+          {
+           "type": "state",
+           "name": "adaptation",
+           "applies_to": "target",
+           "label": "Magical natural attacks",
+           "duration": "until_long_rest",
+           "rule": {
+            "magical_attacks": true
+           }
+          },
+          {
+           "type": "state",
+           "name": "natural_cold",
+           "label": "Natural cold",
+           "applies_to": "target",
+           "duration": "until_long_rest"
+          }
+         ]
+        },
+        {
+         "label": "Magical fire",
+         "effects": [
+          {
+           "type": "state",
+           "name": "adaptation",
+           "applies_to": "target",
+           "label": "Magical natural attacks",
+           "duration": "until_long_rest",
+           "rule": {
+            "magical_attacks": true
+           }
+          },
+          {
+           "type": "state",
+           "name": "natural_fire",
+           "label": "Natural fire",
+           "applies_to": "target",
+           "duration": "until_long_rest"
+          }
+         ]
+        },
+        {
+         "label": "Magical lightning",
+         "effects": [
+          {
+           "type": "state",
+           "name": "adaptation",
+           "applies_to": "target",
+           "label": "Magical natural attacks",
+           "duration": "until_long_rest",
+           "rule": {
+            "magical_attacks": true
+           }
+          },
+          {
+           "type": "state",
+           "name": "natural_lightning",
+           "label": "Natural lightning",
+           "applies_to": "target",
+           "duration": "until_long_rest"
+          }
+         ]
+        },
+        {
+         "label": "Magical poison",
+         "effects": [
+          {
+           "type": "state",
+           "name": "adaptation",
+           "applies_to": "target",
+           "label": "Magical natural attacks",
+           "duration": "until_long_rest",
+           "rule": {
+            "magical_attacks": true
+           }
+          },
+          {
+           "type": "state",
+           "name": "natural_poison",
+           "label": "Natural poison",
+           "applies_to": "target",
+           "duration": "until_long_rest"
+          }
+         ]
         }
        ]
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "lent_to": "natural_acid",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "damage_types": [
+        "acid"
+       ]
+      }
+     ],
+     "while": "natural_acid"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "lent_to": "natural_cold",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "damage_types": [
+        "cold"
+       ]
+      }
+     ],
+     "while": "natural_cold"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "lent_to": "natural_fire",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "damage_types": [
+        "fire"
+       ]
+      }
+     ],
+     "while": "natural_fire"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "lent_to": "natural_lightning",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "damage_types": [
+        "lightning"
+       ]
+      }
+     ],
+     "while": "natural_lightning"
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "lent_to": "natural_poison",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "damage_types": [
+        "poison"
+       ]
+      }
+     ],
+     "while": "natural_poison"
     }
    ],
    "activation": {
@@ -195393,7 +195899,7 @@
    "target": {
     "kind": "self"
    },
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "options": []
   },
   "tianxia.treasure.wondrous.119.ghost_warding_gate_lions": {
@@ -195544,13 +196050,13 @@
    "target": {
     "kind": "self"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.wondrous.186.celestial_formation_command_board": {
    "text_sha256": "e0dae4eeef110725a2f04c510d8aebe443224d54b13177702ce0de92d168d181",
    "effects": [],
    "activation": {
-    "economy": "passive",
+    "economy": "action",
     "trigger": null,
     "requirement": null,
     "source": "manual_review_required"
@@ -195566,8 +196072,102 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "target": {
+    "kind": "self"
+   },
+   "automation_coverage": "FULL",
+   "charges": 9,
+   "options": [
+    {
+     "label": "Change Mode",
+     "effects": [
+      {
+       "type": "set_area_mode",
+       "applies_to": "self",
+       "area": "array"
+      }
+     ]
+    },
+    {
+     "label": "Deactivate",
+     "effects": [
+      {
+       "type": "each_area",
+       "area": "array",
+       "choose": true,
+       "count": 1,
+       "uses_up": true,
+       "effects": []
+      }
+     ]
+    },
+    {
+     "label": "Fortify",
+     "cost": [
+      [
+       {
+        "resource": "charge",
+        "amount": 2
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "each_area",
+       "area": "array",
+       "choose": true,
+       "count": 1,
+       "temporary_hp": 200,
+       "effects": []
+      }
+     ]
+    },
+    {
+     "label": "Relay",
+     "cost": [
+      [
+       {
+        "resource": "charge",
+        "amount": 3
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "each_area",
+       "area": "array",
+       "choose": true,
+       "count": 1,
+       "effects": [],
+       "relocate_to": "array"
+      }
+     ]
+    },
+    {
+     "label": "Maintain",
+     "cost": [
+      [
+       {
+        "resource": "charge",
+        "amount": 5
+       }
+      ]
+     ],
+     "effects": [
+      {
+       "type": "each_area",
+       "area": "array",
+       "choose": true,
+       "count": 1,
+       "effects": [],
+       "persist_duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
+     ]
+    }
+   ]
   },
   "tianxia.treasure.wondrous.187.nine_sun_calamity_shelter": {
    "text_sha256": "2f00950ffe1f216cfc24c40e9fadcdfd4122761c9fb77518d99d49d1935679b8",
@@ -195619,7 +196219,7 @@
    "target": {
     "kind": "self"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.wondrous.212.pulse_reading_jade_dial": {
    "text_sha256": "b27544ce25efcb98dd7761450545bcb2bc2746667c4b1fa58e9514b492952eef",
@@ -198641,7 +199241,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.wondrous.152.storm_gathering_banner": {
    "text_sha256": "2456a479956340c3b714c5bf2acdeaaed7222d78e5b0c12a2476124d94477984",
@@ -198764,7 +199364,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.wondrous.162.ghost_court_judgment_seal": {
    "text_sha256": "cc567bf27dfec865c491eee0b55dead979473335dc93596fbb04abd7529b929d",
@@ -199023,7 +199623,142 @@
   },
   "tianxia.treasure.wondrous.173.sect_guardian_heaven_bell": {
    "text_sha256": "0a92f1486c765b40bb0f7b025c48585bfaeae4b65c5ea8a2b10d4b6340d67227",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Domain blessings",
+       "count": 3,
+       "options": [
+        {
+         "label": "Guard the mind",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "who": "ally",
+           "count": "any",
+           "sight": false,
+           "range_ft": 5280,
+           "effects": [
+            {
+             "type": "state",
+             "name": "guard_the_mind",
+             "applies_to": "target",
+             "label": "Guard the mind",
+             "duration": "until_removed",
+             "rule": {
+              "save_against": {
+               "mode": "ADVANTAGE",
+               "against": [
+                "charmed",
+                "frightened"
+               ]
+              }
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Seal teleportation",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "who": "hostile",
+           "count": "any",
+           "sight": false,
+           "range_ft": 5280,
+           "effects": [
+            {
+             "type": "state",
+             "name": "seal_teleportation",
+             "applies_to": "target",
+             "label": "Seal teleportation",
+             "duration": "until_removed",
+             "rule": {
+              "teleport_save": {
+               "ability": "CHA",
+               "dc": 19
+              }
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Shelter anchors",
+         "effects": [
+          {
+           "type": "each_area",
+           "area": "array",
+           "temporary_hp": 100,
+           "effects": []
+          }
+         ]
+        },
+        {
+         "label": "Shelter from weather",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "who": "ally",
+           "count": "any",
+           "sight": false,
+           "range_ft": 5280,
+           "effects": [
+            {
+             "type": "state",
+             "name": "shelter_from_weather",
+             "applies_to": "target",
+             "label": "Shelter from weather",
+             "duration": "until_removed",
+             "rule": {
+              "ignore_forced_from": [
+               "tianxia.aspect.weather"
+              ]
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Vigilance",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "who": "ally",
+           "count": "any",
+           "sight": false,
+           "range_ft": 5280,
+           "effects": [
+            {
+             "type": "state",
+             "name": "vigilance",
+             "applies_to": "target",
+             "label": "Vigilance",
+             "duration": "until_removed",
+             "rule": {
+              "condition_immunities": [
+               "surprised"
+              ]
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "source": "printed"
@@ -199040,7 +199775,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "RIDERS_ONLY"
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.wondrous.178.ocean_subduing_sovereign_pearl": {
    "text_sha256": "5723a90fd5b8325554ddc10631437fde709b9230878b07831ae0b93e275a510f",
@@ -199064,10 +199799,42 @@
        }
       }
      ]
+    },
+    {
+     "type": "zone",
+     "name": "Subdue the Ocean",
+     "applies_to": "creatures_in_area",
+     "duration": {
+      "kind": "hours",
+      "amount": 1,
+      "concentration": true
+     },
+     "dispels": {
+      "kinds": [
+       "water"
+      ],
+      "hostile": true,
+      "check": {
+       "name": "Cultivation Check",
+       "maker": "save_dc"
+      }
+     },
+     "inside": [
+      {
+       "id": "calm",
+       "name": "Calm Water",
+       "who": "ally",
+       "rule": {
+        "ignore_forced_from": [
+         "tianxia.aspect.water"
+        ]
+       }
+      }
+     ]
     }
    ],
    "activation": {
-    "economy": "passive",
+    "economy": "action",
     "trigger": null,
     "requirement": null,
     "source": "manual_review_required"
@@ -199075,19 +199842,27 @@
    "range": {
     "kind": "self"
    },
-   "area": null,
-   "cost": [],
+   "area": {
+    "shape": "sphere",
+    "size_ft": 5280
+   },
+   "cost": [
+    [
+     {
+      "resource": "charge",
+      "amount": 5
+     }
+    ]
+   ],
    "use_limit": null,
    "duration": {
-    "kind": "instant",
-    "amount": null,
-    "concentration": false
+    "kind": "hours",
+    "amount": 1,
+    "concentration": true
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "riders": [
-    "Commanding the water, and safety from its pressure and currents, is played at the table."
-   ]
+   "automation_coverage": "FULL",
+   "charges": 9
   },
   "tianxia.treasure.wondrous.180.imperial_ancestor_court": {
    "text_sha256": "75f0359ed90e904ea48191e8546895906ae054a0873b0f3f07f5afcb0c65ce6a",
@@ -209384,7 +210159,18 @@
    "automation_coverage": "FULL"
   },
   "insight.field-refinement-doctrine": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "refine_asset"
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -209406,24 +210192,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "af5a6f981537386f60f2e9df319ff4179ed9b9ebae503f3c2593a281191dbb67",
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "upgrades": [
-    {
-     "of": [
-      "tianxia.path.qi_cultivation.feature.domain_armament#move",
-      "tianxia.path.qi_cultivation.feature.domain_armament#assault"
-     ],
-     "plus_ft": 10,
-     "pick": "movement"
-    },
-    {
-     "of": [
-      "tianxia.path.qi_cultivation.feature.domain_armament#manifest"
-     ],
-     "plus_ft": 10,
-     "pick": "range"
-    }
-   ]
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks": {
    "text_sha256": "d47face0d0a95c8a049b51790540462b98305de168c09175846cefa55fe411b0",
@@ -210610,6 +211379,81 @@
    "text_sha256": "248575331ce98dfcc9f19d51c503cd503461a5bc388a62b464428d428f5539da",
    "automation_coverage": "FULL",
    "typing_status": "reviewed_final"
+  },
+  "insight.legacy-efficient-formula": {
+   "text_sha256": "bc565f1093af7a2311e1e5ec6f0500e9933d3a0c742ce97500fe5d8e331c5e4f",
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.core-sheltering-scripture": {
+   "text_sha256": "8e8eb38c31c3a0d3da2e78a0d411bee6be907532ca24a36c44db32568cb7a337",
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
+  },
+  "insight.armament-formation-node": {
+   "text_sha256": "3bf1ad384ff577a32c9fd628cbc0d68bb12da708d7d6c8ef75339a3fe96cb202",
+   "effects": [],
+   "modifier": null,
+   "activation": {
+    "economy": "passive",
+    "trigger": null,
+    "requirement": null,
+    "source": "reviewed_final"
+   },
+   "range": null,
+   "area": null,
+   "cost": [],
+   "use_limit": null,
+   "duration": {
+    "kind": "instant",
+    "amount": null,
+    "concentration": false
+   },
+   "target": null,
+   "after": null,
+   "options": null,
+   "min_cp_cost": null,
+   "automation_coverage": "FULL"
   }
  }
 }

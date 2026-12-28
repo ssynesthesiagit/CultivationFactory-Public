@@ -230,6 +230,23 @@ def spend(engine: Any, owner: Any, subject: Any, name: str, source: str, number:
     return True
 
 
+def move_marks(ctx, row):
+    """Set aside up to a chosen number of a party's marks, or return all unspent marks on their original bearers."""
+    from .save_context import pick
+
+    engine, owner = ctx.engine, ctx.actor
+    for bearer in [ctx.target] if row.get("most") else list(engine.state.actors.values()):
+        number = count(engine, owner, bearer, row["mark"])
+        if number and row.get("most"):
+            amounts = [str(n) for n in range(min(number, row["most"]), 0, -1)]
+            choice = pick(engine, owner, "set_aside", row["mark"], amounts, subject=bearer, preferred=amounts[:1])
+            if not choice:
+                return
+            number = int(choice[0])
+        if number and spend(engine, owner, bearer, row["mark"], ctx.source, number):
+            add(engine, owner, bearer, row["into"], number, ctx.source)
+
+
 def lift(ctx: Any, row: dict[str, Any], subjects: list[Any]) -> None:
     """Take a named mark off whoever placed it: "count" of them (one when it names none), or "all"."""
     name = str(row["mark"])
@@ -366,6 +383,9 @@ def needs_enough(engine: Any, actor: Any, candidate: Any, action: Any) -> bool |
         return None
     def held(r):
         amount = count(engine, actor, target, r["mark"])
+        for transfer in now:
+            if transfer.get("type") == "move_marks" and transfer["into"] == r["mark"] and not transfer.get("most"):
+                amount += count(engine, actor, target, transfer["mark"])
         if r.get("party") and amount:
             amount = 1 + len(contributors(engine, actor, target, r["party"], r["mark"]))
         return amount >= int(r.get("count") or 1)
@@ -373,3 +393,10 @@ def needs_enough(engine: Any, actor: Any, candidate: Any, action: Any) -> bool |
     own = [r for r in rows if r in effects and r.get("applies_to") == "target"]
     several = [r for r in rows if r.get("all") or int(r.get("count") or 1) > 1]
     return None if (not own or any(map(held, own))) and all(map(held, several)) else False
+
+
+def extend_mark(ctx, row):
+    """Delay an owner's turn-counted mark on this bearer without placing it again."""
+    held = _mark(ctx.actor, ctx.target, row['mark'])
+    if held and 'marker_turn' in held.data:
+        ctx.engine._update_condition_data(ctx.target, held, {**held.data, 'marker_turn': held.data['marker_turn'] + row['turns']}, ctx.source)

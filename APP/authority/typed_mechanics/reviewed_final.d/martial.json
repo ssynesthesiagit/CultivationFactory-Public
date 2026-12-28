@@ -211,7 +211,8 @@
          "applies_to": "target",
          "duration": {
           "kind": "until_removed"
-         }
+         },
+         "lodge": true
         }
        ],
        "on_miss": []
@@ -1090,7 +1091,10 @@
          "distance_ft": 5,
          "type": "movement",
          "modifier_once": "SPEAR_BASE_SPEAR_THRUST:choice",
-         "modifier_once_period": "turn"
+         "modifier_once_period": "turn",
+         "arrival": true,
+         "toward": "target",
+         "no_opportunity_attacks": true
         }
        ],
        "on_miss": [],

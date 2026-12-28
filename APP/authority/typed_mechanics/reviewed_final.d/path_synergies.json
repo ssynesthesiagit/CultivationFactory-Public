@@ -1062,7 +1062,8 @@
        "inherit_damage_type": true,
        "on_hit_bonus": null
       }
-     ]
+     ],
+     "self": "not elsewhere"
     },
     {
      "type": "on_event",
@@ -1102,7 +1103,50 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "4ea2ab10f6f72059689038ce110a2525ed5083bc30a858e12f8255d3eb44603c",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "synergy.body.glass"
+     ],
+     "from_cl": 10,
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "initiative",
+       "by": "self",
+       "effects": [
+        {
+         "type": "state",
+         "name": "tempered_glass_body",
+         "label": "Tempered Glass Surface",
+         "applies_to": "self",
+         "duration": "until_removed"
+        },
+        {
+         "type": "zone",
+         "applies_to": "self",
+         "duration": "until_removed",
+         "follows_owner": true,
+         "at_once": 1,
+         "profile": {
+          "counts_as": "glass surface"
+         },
+         "zone_spec": {
+          "name": "Glass Surface",
+          "shape": "cube",
+          "size_ft": 5,
+          "centered_on_self": true,
+          "visual": {
+           "material": "glass"
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "synergy.body.gravity": {
    "effects": [
@@ -2802,7 +2846,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "e2df66f679af7bd58cb894b9faf82fcd0a839329acdfa6c75423eb14a82218c7",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "synergy.body.stars": {
    "effects": [],
@@ -3573,19 +3617,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "acefd9662e6358bb411bac6a60279cb7864733fa0e838682cddbe1e813ddc532",
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "upgrades": [
-    {
-     "of": [
-      "tianxia.talent.axes.axe_bites_the_formation_split",
-      "tianxia.talent.axes.forest_of_falling_standards_authority_split_cl_15_prereq_sever_the_standard",
-      "tianxia.talent.axes.headsman_s_mandate_execution",
-      "tianxia.talent.axes.moon_cleaver_return_one_axe_opens_the_gate",
-      "tianxia.talent.axes.sever_the_standard_root_hewing_passage_authority_utility#root_hewing_passage"
-     ],
-     "plus_range_ft": 15
-    }
-   ]
+   "automation_coverage": "FULL"
   },
   "synergy.qi.barrage": {
    "effects": [
@@ -3600,11 +3632,65 @@
      "limit": "once_per_turn",
      "effects": [
       {
-       "type": "rider_step",
+       "type": "choose_effects",
+       "name": "Meridian-Guided Volley",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Shift 10 ft",
+         "effects": [
+          {
+           "type": "rider_step",
+           "applies_to": "self",
+           "distance_ft": 10,
+           "no_oa": true,
+           "label": "Meridian-Guided Volley"
+          }
+         ]
+        },
+        {
+         "label": "Ignore cover",
+         "effects": [
+          {
+           "type": "state",
+           "name": "meridian_cover",
+           "label": "Ignore cover",
+           "applies_to": "self",
+           "duration": "until_end_of_turn",
+           "rule": {
+            "half_cover_ignored": true
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "while": "meridian_cover",
+     "effects": [
+      {
+       "type": "remove_condition",
        "applies_to": "self",
-       "distance_ft": 10,
-       "no_oa": true,
-       "label": "Meridian-Guided Volley"
+       "condition": "state.meridian_cover"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "missed",
+     "by": "self",
+     "while": "meridian_cover",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.meridian_cover"
       }
      ]
     }
@@ -3630,7 +3716,25 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "18c3f90b35f6c1c5e4c718451afd12998b969ebbd7d1220d4b13c57b77600328",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "synergy.qi.barrage"
+     ],
+     "from_cl": 10,
+     "change": {
+      "match": {
+       "name": "meridian_cover"
+      },
+      "set": {
+       "rule": {
+        "cover_ignored": true
+       }
+      }
+     }
+    }
+   ]
   },
   "synergy.qi.beastmastery": {
    "effects": [
@@ -3639,133 +3743,14 @@
      "event": "own_action",
      "by": "beast_ally",
      "within_ft": 60,
-     "action": "dash",
-     "limit": "once_per_turn",
-     "once_group": "meridian_rein",
-     "effects": [
-      {
-       "type": "choose_effects",
-       "name": "Meridian-Rein Command",
-       "count": 1,
-       "allow_decline": true,
-       "options": [
-        {
-         "label": "Shift",
-         "effects": [
-          {
-           "type": "rider_step",
-           "applies_to": "self",
-           "distance_ft": 5,
-           "no_oa": true,
-           "label": "Meridian-Rein Command",
-           "distance_by_cl": [
-            [
-             1,
-             9,
-             5
-            ],
-            [
-             10,
-             40,
-             10
-            ]
-           ]
-          }
-         ]
-        },
-        {
-         "label": "Next Beastmastery Forged Technique costs 1 less",
-         "effects": [
-          {
-           "type": "state",
-           "name": "next_forged_beastmastery",
-           "label": "Your next Beastmastery Forged Technique costs 1 less",
-           "applies_to": "self",
-           "duration": "one_minute",
-           "rule": {
-            "cost_cut": {
-             "amount": 1,
-             "minimum": 1,
-             "aspect": "tianxia.aspect.beastmastery",
-             "forged": true
-            }
-           }
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "type": "on_event",
-     "event": "own_action",
-     "by": "beast_ally",
-     "within_ft": 60,
-     "action": "disengage",
-     "limit": "once_per_turn",
-     "once_group": "meridian_rein",
-     "effects": [
-      {
-       "type": "choose_effects",
-       "name": "Meridian-Rein Command",
-       "count": 1,
-       "allow_decline": true,
-       "options": [
-        {
-         "label": "Shift",
-         "effects": [
-          {
-           "type": "rider_step",
-           "applies_to": "self",
-           "distance_ft": 5,
-           "no_oa": true,
-           "label": "Meridian-Rein Command",
-           "distance_by_cl": [
-            [
-             1,
-             9,
-             5
-            ],
-            [
-             10,
-             40,
-             10
-            ]
-           ]
-          }
-         ]
-        },
-        {
-         "label": "Next Beastmastery Forged Technique costs 1 less",
-         "effects": [
-          {
-           "type": "state",
-           "name": "next_forged_beastmastery",
-           "label": "Your next Beastmastery Forged Technique costs 1 less",
-           "applies_to": "self",
-           "duration": "one_minute",
-           "rule": {
-            "cost_cut": {
-             "amount": 1,
-             "minimum": 1,
-             "aspect": "tianxia.aspect.beastmastery",
-             "forged": true
-            }
-           }
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "type": "on_event",
-     "event": "own_action",
-     "by": "beast_ally",
-     "within_ft": 60,
-     "action": "dodge",
+     "action": [
+      "dash",
+      "disengage",
+      "dodge",
+      "help",
+      "grapple",
+      "shove"
+     ],
      "limit": "once_per_turn",
      "once_group": "meridian_rein",
      "effects": [
@@ -3845,7 +3830,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "68b160bb3070129e1359535baeeeee7fa9cd409433499e2f5754c1139073e3e7",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "synergy.qi.beauty": {
    "effects": [],
@@ -3960,7 +3945,45 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "492f5a419d1892f9fa107df4ae3161fefbe8085b7f0a010ce3d9bd6e1e84a16a",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.berserker.cultivation_sunder_exertion_ruin"
+     ],
+     "change": {
+      "match": {
+       "type": "suppress_area"
+      },
+      "set": {
+       "by_damage": {
+        "flat": 10,
+        "per_realm": 2,
+        "end_over": 10,
+        "bonus": "pb"
+       }
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.berserker.cultivation_sunder_exertion_ruin"
+     ],
+     "change": {
+      "match": {
+       "type": "end_effect"
+      },
+      "set": {
+       "by_damage": {
+        "flat": 10,
+        "per_realm": 2,
+        "end_over": 10,
+        "bonus": "pb"
+       }
+      }
+     }
+    }
+   ]
   },
   "synergy.qi.blacksmith": {
    "effects": [
@@ -4163,13 +4186,51 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "45857a8dacd70c84856e01504782ae133877d27e224e98bee6aa21a3a64fa9cb",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
       "TAL_CHAINS_CHAIN_LASH_BASE"
      ],
      "plus_range_ft": 10
+    },
+    {
+     "of": [
+      "tianxia.talent.chains.chain_utility_mastery#chain_bridge"
+     ],
+     "set": {
+      "area": {
+       "shape": "line",
+       "size_ft": 60,
+       "width_ft": 5
+      }
+     },
+     "effects": [
+      {
+       "type": "zone",
+       "name": "Chain Bridge",
+       "applies_to": "creatures_in_area",
+       "wall": {
+        "span": true,
+        "material": "qi",
+        "see_through": true,
+        "length_ft": 60,
+        "thick_ft": 5,
+        "height_ft": 0,
+        "walk_ft": 5
+       },
+       "inside": [
+        {
+         "id": "bridge",
+         "who": "any",
+         "name": "Chain Bridge",
+         "rule": {
+          "ignore_difficult": true
+         }
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -4470,15 +4531,140 @@
      "limit": "once_per_turn",
      "effects": [
       {
-       "type": "chosen_weapon",
-       "held": true,
-       "effects": [
+       "type": "choose_effects",
+       "name": "Alternating Qi Circuit",
+       "count": 1,
+       "options": [
         {
-         "type": "state",
-         "name": "alternating_qi",
-         "label": "Alternating Qi Circuit: this weapon deals 1d6 more",
-         "applies_to": "self",
-         "duration": "until_end_of_turn"
+         "label": "Force",
+         "effects": [
+          {
+           "type": "chosen_weapon",
+           "held": true,
+           "effects": [
+            {
+             "type": "state",
+             "name": "alternating_qi",
+             "label": "Alternating Qi (Force)",
+             "applies_to": "self",
+             "duration": "until_end_of_turn",
+             "attack_types": [
+              "force"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Acid",
+         "effects": [
+          {
+           "type": "chosen_weapon",
+           "held": true,
+           "effects": [
+            {
+             "type": "state",
+             "name": "alternating_qi",
+             "label": "Alternating Qi (Acid)",
+             "applies_to": "self",
+             "duration": "until_end_of_turn",
+             "attack_types": [
+              "acid"
+             ]
+            }
+           ]
+          }
+         ],
+         "while": "knows damage:acid"
+        },
+        {
+         "label": "Cold",
+         "effects": [
+          {
+           "type": "chosen_weapon",
+           "held": true,
+           "effects": [
+            {
+             "type": "state",
+             "name": "alternating_qi",
+             "label": "Alternating Qi (Cold)",
+             "applies_to": "self",
+             "duration": "until_end_of_turn",
+             "attack_types": [
+              "cold"
+             ]
+            }
+           ]
+          }
+         ],
+         "while": "knows damage:cold"
+        },
+        {
+         "label": "Fire",
+         "effects": [
+          {
+           "type": "chosen_weapon",
+           "held": true,
+           "effects": [
+            {
+             "type": "state",
+             "name": "alternating_qi",
+             "label": "Alternating Qi (Fire)",
+             "applies_to": "self",
+             "duration": "until_end_of_turn",
+             "attack_types": [
+              "fire"
+             ]
+            }
+           ]
+          }
+         ],
+         "while": "knows damage:fire"
+        },
+        {
+         "label": "Lightning",
+         "effects": [
+          {
+           "type": "chosen_weapon",
+           "held": true,
+           "effects": [
+            {
+             "type": "state",
+             "name": "alternating_qi",
+             "label": "Alternating Qi (Lightning)",
+             "applies_to": "self",
+             "duration": "until_end_of_turn",
+             "attack_types": [
+              "lightning"
+             ]
+            }
+           ]
+          }
+         ],
+         "while": "knows damage:lightning"
+        },
+        {
+         "label": "Thunder",
+         "effects": [
+          {
+           "type": "chosen_weapon",
+           "held": true,
+           "effects": [
+            {
+             "type": "state",
+             "name": "alternating_qi",
+             "label": "Alternating Qi (Thunder)",
+             "applies_to": "self",
+             "duration": "until_end_of_turn",
+             "attack_types": [
+              "thunder"
+             ]
+            }
+           ]
+          }
+         ],
+         "while": "knows damage:thunder"
         }
        ]
       }
@@ -4496,9 +4682,7 @@
        "type": "extra_damage",
        "applies_to": "target",
        "on_hit_bonus": null,
-       "damage_types": [
-        "force"
-       ],
+       "inherit_damage_type": true,
        "dice": {
         "count": 1,
         "sides": 6
@@ -4528,7 +4712,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "5f588870ed87a065e7ca4bf16f35a5a33ed263e7c738ceb1ba8d3d7ba41d37ae",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "synergy.qi.equipment": {
    "effects": [],
@@ -4918,7 +5102,24 @@
    ]
   },
   "synergy.qi.force": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": [
+      "mark_removed",
+      "spend_mark"
+     ],
+     "by": "self",
+     "mark": "Pressure Anchor",
+     "effects": [
+      {
+       "type": "alter_zone",
+       "own": "Pressure Anchor",
+       "move_ft": 10
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -4940,7 +5141,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "574e2e63c9b6bcbc0b0851da0c5e0b3b593f3634ac066720e8910321bb31d812",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -4973,7 +5174,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "201d063a40925af22624036c92231f3382e5c861cb75f384e0a00ce2c1e77a8a",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -4989,6 +5190,39 @@
       "tianxia.talent.glass.thousand_pane_palace_flaw_within_the_golden_technique_glass_coffin#thousand_pane_palace"
      ],
      "plus_range_ft": 30
+    },
+    {
+     "of": [
+      "synergy.qi.glass"
+     ],
+     "from_cl": 10,
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "any_drop_to_zero",
+       "subject": [
+        "my raised_pane"
+       ],
+       "watcher": "any_creature",
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "hostile",
+         "count": 1,
+         "range_from_user": false,
+         "within_ft_of_first": 5,
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Faultline Mark",
+           "applies_to": "target",
+           "duration": "one_minute"
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -5087,7 +5321,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "696c4b044a1bda6376bf4507384ed25baa2265076e1b700484a68075bf22320e",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -5095,16 +5329,94 @@
      ],
      "effects": [
       {
-       "type": "temp_hp",
+       "type": "if_state",
        "applies_to": "self",
-       "formula": "pb"
+       "names": [
+        "qi_shell_hp_used"
+       ],
+       "otherwise": [
+        {
+         "type": "temp_hp",
+         "applies_to": "self",
+         "formula": "pb"
+        },
+        {
+         "type": "state",
+         "name": "qi_shell_hp_used",
+         "label": "Protective Qi Shell used",
+         "applies_to": "self",
+         "duration": "end_of_current_turn"
+        }
+       ]
+      }
+     ],
+     "answers": [
+      {
+       "name": "Interpose (Ranged Cultivation Attack)",
+       "activation": {
+        "economy": "reaction",
+        "trigger": "An ally is targeted by a ranged Cultivation Attack originating within 60 feet",
+        "trigger_reading": [
+         {
+          "kind": "ally_attacked",
+          "ranged_only": true,
+          "where": {
+           "supernatural": true,
+           "by_within_ft": 60
+          }
+         }
+        ]
+       },
+       "range": {
+        "kind": "feet",
+        "feet": 1000
+       },
+       "effects": [
+        {
+         "type": "redirect_attack"
+        },
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "qi_shell_hp_used"
+         ],
+         "otherwise": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "pb"
+          },
+          {
+           "type": "state",
+           "name": "qi_shell_hp_used",
+           "label": "Protective Qi Shell used",
+           "applies_to": "self",
+           "duration": "end_of_current_turn"
+          }
+         ]
+        }
+       ]
       }
      ]
     }
    ]
   },
   "synergy.qi.the_hidden_eye": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_turn_start",
+     "by": "self",
+     "effects": [
+      {
+       "type": "find_traps",
+       "range_ft": 60,
+       "automatic": true
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -5126,7 +5438,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "dcd80a0e7740ccb780a7e3fac8819e009febf11e8a51eecebbaae935f5511422",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -5715,7 +6027,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "10f53caad70cf2f4981139d3823ec7baa06e6bda357098ee56571062095f113b",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "synergy.qi.life": {
    "effects": [
@@ -5946,7 +6258,22 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a925f5bf9e3ddb984b95e2939e925cd8a0bbd98a106b55d38a99a417dbe70a69",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "METAL_BASE_SHARPEN"
+     ],
+     "change": {
+      "match": {
+       "type": "chosen_weapon"
+      },
+      "set": {
+       "all": 2
+      }
+     }
+    }
+   ]
   },
   "synergy.qi.monkey_style": {
    "effects": [],
@@ -6223,12 +6550,9 @@
      "limit": "once_per_turn",
      "effects": [
       {
-       "type": "extra_targets",
-       "count": 1,
-       "who": "servant",
-       "sight": false,
-       "range_from_user": false,
-       "choice_prompt": "{action}: one vessel may move 10 feet",
+       "type": "on_summon",
+       "summon": "puppet_vessel",
+       "choose": "Which vessel moves 10 feet?",
        "effects": [
         {
          "type": "movement",
@@ -6261,7 +6585,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "fe01030cabd5f26a4b0bc81013659ab207b98f8001ccfe0fc53495a0dc3a428e",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "synergy.qi.radiance": {
    "effects": [
@@ -6271,6 +6595,7 @@
      "by": "self",
      "on": "enemy",
      "limit": "once_per_turn",
+     "once_group": "refined_dawn",
      "aspects": [
       "tianxia.aspect.radiance"
      ],
@@ -6285,6 +6610,25 @@
        "formula": "key_ability_modifier",
        "inherit_damage_type": true,
        "on_hit_bonus": null
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "temp_hp_gained",
+     "by": "self",
+     "limit": "once_per_turn",
+     "once_group": "refined_dawn",
+     "aspects": [
+      "tianxia.aspect.radiance"
+     ],
+     "spent": "resource:core.qi",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "formula": "key_ability_modifier",
+       "adds": true
       }
      ]
     }
@@ -6310,7 +6654,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "9fe3d0a0fa45a54782584f6ac7dfdcc93eeb2e0e31283fc56639ccfd6297444d",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "synergy.qi.retribution": {
    "effects": [
@@ -6329,6 +6673,30 @@
        "formula": "key_ability_modifier",
        "inherit_damage_type": true,
        "on_hit_bonus": null
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "technique_used",
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.retribution"
+     ],
+     "spent": "resource:core.martial_focus",
+     "while": "mb_focus",
+     "limit": "once_per_turn",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:core.martial_focus",
+       "flat": 1
+      },
+      {
+       "type": "remove_condition",
+       "applies_to": "self",
+       "condition": "state.mb_focus"
       }
      ]
     }
@@ -6354,16 +6722,20 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "5312fe3ba80c13b75849a4a35bd3344170e26f3bfa4f5b7f66e681e1e686fa87",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
       "RETRIBUTION_BASE_COUNTERSTRIKE"
      ],
-     "effects": [
+     "prepare": {
+      "while": "mb_trigger",
+      "count": 1
+     },
+     "first": [
       {
        "type": "paid_option",
-       "name": "Spend 1 CP: Measured Breath: your Counterstrikes hit harder",
+       "name": "Measured Breath (1 CP)",
        "ways": [
         [
          {
@@ -6386,11 +6758,62 @@
        ],
        "effects": [
         {
-         "type": "state",
-         "name": "measured_breath",
-         "label": "Measured Breath: Counterstrikes deal more damage",
-         "applies_to": "self",
-         "duration": "until_start_of_your_next_turn"
+         "type": "choose_effects",
+         "name": "Measured Breath",
+         "count": 1,
+         "options": [
+          {
+           "label": "+1 trigger",
+           "effects": [
+            {
+             "type": "state",
+             "name": "mb_trigger",
+             "label": "Measured Breath (+1 trigger)",
+             "applies_to": "self",
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "Keep Focus",
+           "effects": [
+            {
+             "type": "state",
+             "name": "mb_focus",
+             "label": "Measured Breath (keep Focus)",
+             "applies_to": "self",
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "Raging Bull +10 ft",
+           "effects": [
+            {
+             "type": "state",
+             "name": "mb_bull",
+             "label": "Measured Breath (Raging Bull +10 ft)",
+             "applies_to": "self",
+             "duration": "until_start_of_your_next_turn",
+             "rule": {
+              "charge_plus_ft": 10
+             }
+            }
+           ]
+          },
+          {
+           "label": "+key mod damage",
+           "effects": [
+            {
+             "type": "state",
+             "name": "measured_breath",
+             "label": "Measured Breath (+key mod)",
+             "applies_to": "self",
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          }
+         ]
         }
        ]
       }
@@ -6421,36 +6844,38 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "e5dfb1fe7244d07036f608b03dbf0a3886120e651250a6365df6af28410ca6a0",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
-      "tianxia.talent.sabers.battleline_arcs_execution_presence#horse_cutting_arc"
-     ],
-     "set": {
-      "area": {
-       "size_ft": 40
-      }
-     }
-    },
-    {
-     "of": [
+      "tianxia.talent.sabers.battleline_arcs_execution_presence#horse_cutting_arc",
       "tianxia.talent.sabers.sovereign_saber_arts#thousand_saber_infantry_road"
      ],
-     "set": {
-      "area": {
-       "size_ft": 70
-      }
+     "grown": {
+      "label": "+10 ft line",
+      "wider": 10
      }
     },
     {
      "of": [
-      "tianxia.talent.sabers.battleline_arcs_execution_presence#army_line_chopping_field"
+      "tianxia.talent.sabers.battleline_arcs_execution_presence#army_line_chopping_field",
+      "tianxia.talent.sabers.the_crescent_comes_home"
      ],
-     "set": {
-      "area": {
-       "size_ft": 25
-      }
+     "grown": {
+      "label": "+5 ft cone",
+      "wider": 5
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.sabers.battleline_arcs_execution_presence#horse_cutting_arc",
+      "tianxia.talent.sabers.sovereign_saber_arts#thousand_saber_infantry_road",
+      "tianxia.talent.sabers.battleline_arcs_execution_presence#army_line_chopping_field",
+      "tianxia.talent.sabers.the_crescent_comes_home"
+     ],
+     "grown": {
+      "label": "+1 per extra target",
+      "per_extra_target": true
      }
     }
    ]
@@ -6512,7 +6937,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "3f05636be23a4ea32bb7ba68cef8d1ca00377062e141d3f4ddbca9907b2f7223",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -6524,6 +6949,30 @@
      "plus_ft_to": [
       "shield_face"
      ]
+    },
+    {
+     "of": [
+      "tianxia.talent.shield.core_shield_mastery#celestial_disc_sweep",
+      "tianxia.talent.shield.core_shield_mastery#orbiting_shield_disc",
+      "tianxia.talent.shield.core_shield_mastery#seal_the_breach",
+      "tianxia.talent.shield.extensive_defense_focus_no_action",
+      "tianxia.talent.shield.flexible_cover_face_action_bonus_action_if_expending_focus",
+      "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+      "tianxia.talent.shield.foundation_deflections_rescue_arts#unbroken_rim",
+      "tianxia.talent.shield.greater_deflect_focus",
+      "tianxia.talent.shield.redirecting_shield_deflect_counter_expend_focus",
+      "tianxia.talent.shield.sovereign_bastion_techniques#heaven_crushing_shield_descent",
+      "tianxia.talent.shield.sovereign_bastion_techniques#return_the_heavensent_blow",
+      "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections",
+      "tianxia.talent.shield.sovereign_bastion_techniques#world_shouldering_face",
+      "tianxia.talent.shield.sovereign_shield_soul_bastion_absolute_defense_apex",
+      "tianxia.talent.shield.the_world_has_only_one_front"
+     ],
+     "or_pays": {
+      "replaces": "martial_focus",
+      "with": "cp",
+      "one_a_turn": "synergy.qi.shield"
+     }
     }
    ]
   },
@@ -6685,7 +7134,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "177831fe0b258f3d5a96dd3249294d48111b44e594af501e41f205c9a4e6e5dd",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -6779,7 +7228,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "55208957803345f18bb0e38222ef726401d5cd97306cf9b63fefa26e89e86165",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -6812,7 +7261,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b73662017646fc02f7f24eaa8e251ed9c71e77cc57653e0aa7156e3025ba46cb",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -7230,7 +7679,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "4e68d266bf79073a84b526bb44ee41ea4c8486fcea78ea052468964e3b5bfb1f",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "synergy.qi.wrestling": {
    "effects": [
@@ -7546,7 +7995,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "ad2c3976d5e02ce3769f0c78388987a2dd04eec3d74460c60195be957712c061",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "synergy.spirit.barrage": {
    "effects": [
@@ -7740,22 +8189,110 @@
      "event": "moved",
      "by": "enemy",
      "by_within_ft": 30,
-     "self": "near_ally",
      "limit": "once_per_round",
+     "once_group": "intent_redirect",
      "effects": [
       {
-       "type": "extra_targets",
-       "who": "ally",
-       "exclude_self": true,
-       "range_ft": 5,
+       "type": "choose_effects",
+       "name": "Intent-Redirecting Hand",
        "count": 1,
        "allow_decline": true,
-       "choice_prompt": "{action}: one ally beside you may move 5 feet",
-       "effects": [
+       "options": [
         {
-         "type": "movement",
-         "applies_to": "target",
-         "distance_ft": 5
+         "label": "+2 Athletics",
+         "effects": [
+          {
+           "type": "roll_modifier",
+           "roll": "check",
+           "checks": [
+            "Athletics"
+           ],
+           "amount": 2,
+           "applies_to": "self",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Shift ally 5 ft",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "who": "ally",
+           "exclude_self": true,
+           "range_ft": 5,
+           "count": 1,
+           "allow_decline": true,
+           "effects": [
+            {
+             "type": "rider_step",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "no_oa": true,
+             "label": "Intent-Redirecting Hand"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "own_action",
+     "by": "enemy",
+     "by_within_ft": 30,
+     "action": [
+      "grapple",
+      "shove"
+     ],
+     "limit": "once_per_round",
+     "once_group": "intent_redirect",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Intent-Redirecting Hand",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "+2 Athletics",
+         "effects": [
+          {
+           "type": "roll_modifier",
+           "roll": "check",
+           "checks": [
+            "Athletics"
+           ],
+           "amount": 2,
+           "applies_to": "self",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Shift ally 5 ft",
+         "effects": [
+          {
+           "type": "extra_targets",
+           "who": "ally",
+           "exclude_self": true,
+           "range_ft": 5,
+           "count": 1,
+           "allow_decline": true,
+           "effects": [
+            {
+             "type": "rider_step",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "no_oa": true,
+             "label": "Intent-Redirecting Hand"
+            }
+           ]
+          }
+         ]
         }
        ]
       }
@@ -7783,7 +8320,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "1ec975b21edb6110bc26b2befbe4cbbbf0e249fef58a20428bdc274827b2f004",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "synergy.spirit.dreams": {
    "effects": [
@@ -8029,7 +8566,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "7eac633a7c4aa5336ec2348b11baa4d3b5e61857fa6fce22d23522cbfbf7fded",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "synergy.spirit.flowers": {
    "effects": [
@@ -8178,7 +8715,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "6d9ed64f4adb16e46334c46f4e80f8a9553f2c15df3e4166d21bdbed812b9a4b",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "synergy.spirit.jester": {
    "effects": [
@@ -8342,7 +8879,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "4bbd142e78e644472049773a678d83a0bbda6c09d5e258c09638244885b24885",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "synergy.spirit.magma": {
    "effects": [],
@@ -8559,7 +9096,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "0b15ac7215e287311a836d4ed41dc9f6417d5dfea62a2a98ab42cd919ae17ee9",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "synergy.spirit.sabers": {
    "effects": [
@@ -8726,7 +9263,40 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b76aa4847f5601b4ddf8f3050fd564f02265bfb4255c20f446719d8839955b40",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL",
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.sword.heart_of_the_sword_sword_heart_evolution"
+     ],
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "initiative",
+       "by": "self",
+       "effects": [
+        {
+         "type": "state",
+         "name": "sword_soul_possession",
+         "label": "Sword-Soul Resonance: Advantage vs possession",
+         "applies_to": "self",
+         "duration": "until_removed",
+         "rule": {
+          "save_against": {
+           "mode": "ADVANTAGE",
+           "against": [
+            "possession",
+            "category:possession",
+            "remnant_possession"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "synergy.spirit.unmaking": {
    "effects": [
@@ -8738,7 +9308,7 @@
      "aspects": [
       "tianxia.aspect.unmaking"
      ],
-     "subject": "summoned|possessed",
+     "subject": "summoned|possessed|spirit_body|kind puppet body",
      "effects": [
       {
        "type": "extra_damage",
@@ -8771,7 +9341,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "87a76d95d13668a390310c1201d437d1d990fc904a5989746cbb7a5099c89ecd",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "synergy.spirit.warleader": {
    "effects": [
@@ -8797,6 +9367,11 @@
          "applies_to": "target",
          "formula": "pb"
         }
+       ],
+       "requires_state": [
+        "bloodied",
+        "frightened",
+        "beside 1"
        ]
       }
      ]
@@ -8823,7 +9398,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "595229c542cac595ac43b18339ed5baa53bb9045eed2ba6316b3adfa01d47eb4",
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "synergy.spirit.wax": {
    "effects": [],

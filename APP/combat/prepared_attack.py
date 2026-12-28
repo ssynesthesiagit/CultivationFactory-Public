@@ -74,17 +74,19 @@ def _due(ctx: Any, row: dict[str, Any], found: dict[str, Any]) -> list[dict[str,
 
 
 def run_held(ctx: Any, row: dict[str, Any]) -> None:
+    """``from: "$event:ended_effect"`` uses the expired preparation, never a fresh one."""
     from .condition_requirements import remove_instance
     from .typed_executor import run_effects
 
-    found = held(ctx.actor, row["name"])
+    found = (None, row["from"]["data"]["prepared"]) if "from" in row else held(ctx.actor, row["name"])
     if found is None:
         return
-    rows = _due(ctx, row, found[1])
-    if row["when"] != "before" and not any(one.get("stays") for one in rows):
-        remove_instance(ctx.engine, ctx.actor, found[0], ctx.source)
+    iid, prepared = found
+    rows = _due(ctx, row, prepared)
+    if iid and row["when"] != "before" and not any(one.get("stays") for one in rows):
+        remove_instance(ctx.engine, ctx.actor, iid, ctx.source)
     answers = ctx.typed.get("answers_to") or [""]
-    act = next((name for name in answers if name in found[1]["waits_for"] and name != "any"), answers[0])
+    act = next((name for name in answers if name in prepared["waits_for"] and name != "any"), answers[0])
     for one in rows:
         run_effects(ctx, json.loads(json.dumps(one.get("effects") or []).replace("$act", act)))
 
@@ -271,9 +273,9 @@ def leaving_space(engine: Any, mover: Any, previous: Any, nxt: Any) -> None:
 # does not slow either.
 def _charge_path(engine: Any, actor: Any, foe: Any, reach: int, row: dict[str, Any], numbers: dict[str, Any]) -> tuple[Any, ...] | None:
     from .granted_movement import path_cost
-    from .typed_executor import movement_distance_ft, reaction_walks, step_rule
+    from .typed_executor import condition_rules, movement_distance_ft, reaction_walks, step_rule
 
-    feet = movement_distance_ft(engine, actor, row["distance_ft"], numbers)
+    feet = movement_distance_ft(engine, actor, row["distance_ft"], numbers) + sum(int(r.get("charge_plus_ft") or 0) for r in condition_rules(actor))
     (legal, _), start = step_rule(engine, actor), actor.position
 
     def straight(end: Any) -> tuple[Any, ...] | None:
@@ -282,6 +284,11 @@ def _charge_path(engine: Any, actor: Any, foe: Any, reach: int, row: dict[str, A
         cells = [start.model_copy(update={axis: getattr(start, axis) + round(far * n / steps) for axis, far in way.items()}) for n in range(steps + 1)]
         return tuple(cells) if all(legal(a, b) for a, b in zip(cells, cells[1:])) else None
 
+    if row.get("ignore_target"):
+        ray = (start.model_copy(update={"x": x, "y": y}) for x, y in engine.grid.ray_cells(start, foe.position))
+        end = next(cell for cell in ray if engine._distance_actor_to_actor(actor, foe, actor_position=cell) <= reach)
+        path = straight(end)
+        return path if path and path_cost(engine, actor, path) <= feet else None
     for end, walk in reaction_walks(engine, actor, feet).items():  # nearest first
         if end == start or engine._distance_actor_to_actor(actor, foe, actor_position=end) > reach:
             continue
@@ -298,14 +305,31 @@ def _reach(ctx: Any) -> int:
 
 
 def charge(ctx: Any, row: dict[str, Any]) -> None:
-    from .granted_movement import resolve_path
+    from .attack_reach import melee_reach
+    from .flight import step_allowed
+    from .granted_movement import movement_mode, resolve_path
+    from .terrain_materials import placement_legal
 
-    if ctx.engine._distance_actor_to_actor(ctx.actor, ctx.target) <= _reach(ctx):
+    reach = melee_reach(ctx.engine, ctx.actor) if row.get("ignore_target") else _reach(ctx)
+    if row.get("pass_target"):
+        start, at = ctx.actor.position, ctx.target.position
+        dx, dy = at.x - start.x, at.y - start.y
+        n = max(abs(dx), abs(dy), 1)
+        path = [start]
+        while len(path) < n + 2 or ctx.engine._distance_actor_to_actor(ctx.actor, ctx.target, actor_position=path[-1]) == 0:
+            i = len(path)
+            path.append(start.model_copy(update={"x": start.x + round(dx * i / n), "y": start.y + round(dy * i / n)}))
+        mode = movement_mode(ctx.engine, ctx.actor, path)
+        if path[1] == start or not placement_legal(ctx.engine, ctx.actor, path[-1], observed=True) or not all(
+                step_allowed(ctx.engine, ctx.actor, a, b, mode=mode, observed=True) for a, b in zip(path, path[1:])):
+            return  # straight above it, or a wall or somebody else behind it: stays beside it
+    elif ctx.engine._distance_actor_to_actor(ctx.actor, ctx.target) <= reach:
         return
-    path = _charge_path(ctx.engine, ctx.actor, ctx.target, _reach(ctx), row, ctx.numbers)
+    else:
+        path = _charge_path(ctx.engine, ctx.actor, ctx.target, reach, row, ctx.numbers)
     if path:
         resolve_path(ctx.engine, ctx.actor, path, ctx.source, feet=(len(path) - 1) * ctx.engine.grid.square_size_ft * 2, intent=ctx.intent,
-                     provokes=not row.get("flash"))
+                     provokes=not row.get("flash"), ignore_oa_from=(ctx.target.entity_id,) if row.get("ignore_target") or row.get("pass_target") else ())
 
 
 def charge_reaches(ctx: Any, effects: list[dict[str, Any]]) -> bool:

@@ -98,13 +98,16 @@ def _choose_extra(ctx: Any, resource: str, cap: int, name: str) -> int:
 
 def spend_pool_scaled(ctx: Any, row: dict[str, Any]) -> None:
     """With both bounds (e.g. maximum 5 and maximum_formula "trigger_damage"), the smaller one applies.
+    A resource_id of "held_in_<state>" spends a stored amount instead of pool points.
     "reserve": {"amount": 2, "on_fail": [...]} spends those extra units on a replacement for the save's damage."""
-    from .typed_executor import pool_of, run_effects
+    from .typed_executor import active, pool_of, run_effects
     from .save_context import pick
 
     holder = ctx.targets[0] if row.get("from") == "target" and ctx.targets else ctx.actor
     resource = pool_of(holder, str(row["resource_id"]))
-    left = int(holder.resources.get(resource, 0) or 0)
+    store = resource.removeprefix("held_in_") if resource.startswith("held_in_") else None
+    held = active(ctx.engine, holder, store) if store else None
+    left = held.data["holds"] if held else int(holder.resources.get(resource, 0) or 0)
     counted = int(row.get("counted_cost") or 0)
     bounded = "maximum" in row or row.get("maximum_formula")
     if bounded:
@@ -112,10 +115,16 @@ def spend_pool_scaled(ctx: Any, row: dict[str, Any]) -> None:
         if row.get("maximum_formula"):
             worth = int(ctx.formula(str(row["maximum_formula"])) or 0)
             maximum = worth if maximum is None else min(maximum, worth)
-        extra = _choose_extra(ctx, resource, max(0, min(int(maximum or 0) - counted, left)), str(ctx.action.display_name))
+        extra = _choose_extra(ctx, store or resource, max(0, min(int(maximum or 0) - counted, left)), str(ctx.action.display_name))
     else:
         extra = left
-    if extra > 0:
+    if held and extra:
+        if extra == left:
+            ctx.engine._remove_condition_instance(holder, held.instance_id, ctx.source)
+        else:
+            held.data["holds"] -= extra
+            held.data["label"] = f"{held.data['label'].rsplit(': ', 1)[0]}: {left - extra}"
+    elif extra > 0:
         ctx.engine._spend_resource(holder, resource, extra, ctx.source)
     spent = counted + extra
     per = row.get("per_unit") or {}

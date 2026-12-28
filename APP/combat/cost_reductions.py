@@ -51,6 +51,7 @@ def _concerns(engine: Any, actor: Any, rule: dict[str, Any], source_id: str) -> 
     "named" only of abilities with one of these words in their name or tags, "from" only of what starts from an area of this name of its user,
     "source" only of this one."""
     from .action_availability import named_with
+    from .event_filters import _in_state
     from .action_geometry import record_for
     from .chosen_system import closes
     from .speech import needs_voice
@@ -60,6 +61,7 @@ def _concerns(engine: Any, actor: Any, rule: dict[str, Any], source_id: str) -> 
     typed = ((action.parameters or {}).get("typed") or {}) if action is not None else {}
     ability = str(typed.get("source") or source_id)
     return rule.get("source", source_id) == source_id and (not rule.get("aspects") or bool(typed.get("aspect"))) and (not rule.get("aspect") or typed.get("aspect") == rule["aspect"]) and (not rule.get("voiced") or needs_voice(action)) and (not rule.get("of") or closes({rule["of"]}, ability)) \
+        and (not rule.get("while") or _in_state(engine, actor, actor, rule["while"])) \
         and (not rule.get("named") or action is not None and named_with(action, rule["named"])) \
         and (not rule.get("from") or any(zone.zone_id == (record_for(engine, actor) or {}).get("id") for zone in owned(engine, actor, rule["from"])))
 
@@ -121,20 +123,27 @@ def reductions(actor: Any, totals: dict[str, int]) -> dict[str, int]:
     return {resource_id: min(totals[resource_id], cut) for resource_id, cut in cuts.items() if cut}
 
 
-def next_cut(engine: Any, actor: Any, source_id: str) -> tuple[str, dict[str, Any]] | None:
+def next_cut(engine: Any, actor: Any, source_id: str, target_id=None) -> tuple[str, dict[str, Any]] | None:
     """The state that makes the owner's next technique of an Aspect ("any": of whatever Aspect), or next ability whose id begins with
     one of ``sources``, cost less, if this is such an ability: its instance id and its rule ``cost_cut`` {"aspect", "sources" (either), "pools",
     "amount", "minimum"} (``pools``: Cultivation Points when none are named; "but_not": not for this Aspect; "moves": only for a movement technique, "forged": only for a Forged Technique, "named": only for abilities and choices with one of these words in their name). Paying ends it (``cut_used``). With "hp_each" the points
     are not saved but paid in Hit Points, never the last one, and the rule stands until all its points are used ("once": for one technique)."""
     from .action_availability import named_with
 
+    if (refined := actor.turn_flags.get("once_per_round:refinement")) and refined[0] == "First cost" and source_id in refined[1]:
+        return "once_per_round:refinement", {"amount": 1, "minimum": 1}
     held = [(condition.instance_id, row["cost_cut"]) for condition, row in condition_rule_instances(actor) if row.get("cost_cut")]
     if not held:
         return None
     action = engine.action_catalog.get(source_id)
     typed = (action.parameters.get("typed") or {}) if action is not None else {"aspect": _aspect(source_id)}
     record, aspect = str(typed.get("source") or source_id), typed.get("aspect")
-    found = next(((iid, cut) for iid, cut in held if not cut.get("forged") or typed.get("forged_from")
+    # Before a target is selected, quote the best available price. Check again for each recipient and on payment.
+    intent = engine._active_intent
+    if target_id is None and intent and intent.actor_id == actor.entity_id and intent.target_ids:
+        target_id = intent.target_ids[0]
+    found = next(((iid, cut) for iid, cut in held if not target_id or cut.get("same_target", target_id) == target_id
+                  if not cut.get("forged") or typed.get("forged_from")
                   if not cut.get("moves") or fits(engine, actor, {"moves": True}, {"actor": actor, "source_id": source_id})
                   if not cut.get("named") or action is not None and named_with(action, cut["named"])
                   if record.startswith(tuple(cut.get("sources") or ())) or aspect and cut.get("aspect") in (aspect, "any") and cut.get("but_not") != aspect), None)
@@ -152,20 +161,21 @@ def cheaper(engine: Any, actor: Any, source_id: str) -> tuple[str, dict[str, Any
         return None
     action = engine.action_catalog.get(source_id)
     typed = ((action.parameters or {}).get("typed") or {}) if action is not None else {"source": source_id, "aspect": _aspect(source_id)}
-    own = {*_names(typed), *str((typed.get("modifier") or {}).get("id")).split("+"), typed.get("aspect")}
+    own = {*_names(typed), *str((typed.get("modifier") or {}).get("id")).split("+"), typed.get("aspect"),
+           *([f"forged:{typed['forged_slot']}", f"forged:{typed.get('source')}"] if typed.get("forged_slot") else ())}
     return next(((key, row) for row in traits
-                 if (own & set(row["of"]) or row["of"] == ["any"] and typed and not typed.get("weapon"))
+                 if (own & set(row["of"]) or (typed.get("modifier") or {}).get("name") in row["of"] or row["of"] == ["any"] and typed and not typed.get("weapon"))
                  and typed.get("one_a_turn") != row["feature_id"]  # that button spends the turn's use on something else
                  and not once_gate(engine, actor, key := f"{'cheaper_round_fight' if row.get('once') == 'fight' else 'typed_once_turn'}:{row['feature_id']}", "turn")), None)
 
 
-def quote(engine: Any, actor: Any, source_id: str, rows) -> tuple[tuple[tuple[str, int], ...], list[tuple[str, int]]]:
+def quote(engine: Any, actor: Any, source_id: str, rows, *, target_id=None) -> tuple[tuple[tuple[str, int], ...], list[tuple[str, int]]]:
     """``rows`` as they are paid, and what is used up by paying them: [(state or trait, points saved)]."""
     if not any(amount for _rid, amount in rows):
         return tuple(rows), []
     listed = tuple(rows)
     rows, used = apply(engine, actor, listed, source_id), []
-    for found in (next_cut(engine, actor, source_id), cheaper(engine, actor, source_id)):
+    for found in (next_cut(engine, actor, source_id, target_id), cheaper(engine, actor, source_id)):
         if found and not (found[1].get("nonstacking") and any(now < full for (_, now), (_, full) in zip(rows, listed))):
             pools = found[1].get("pools") or CP_POOLS
             paid_for = tuple((rid, max(min(amount, found[1]["minimum"]), amount - found[1]["amount"]) if rid in pools else amount) for rid, amount in rows)
@@ -180,6 +190,9 @@ def cut_used(engine: Any, actor: Any, iid: str, points: int, source_id: str) -> 
     from .roll_modifiers import remove_instance
     from .typed_reactions import on_amount
 
+    if iid == "once_per_round:refinement":
+        actor.turn_flags.pop(iid)
+        return
     if iid not in actor.conditions:  # a trait's use of this turn
         if points:
             actor.turn_flags[iid] = True

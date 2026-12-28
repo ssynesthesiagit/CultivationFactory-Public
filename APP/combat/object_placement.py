@@ -87,7 +87,6 @@ def displace_object(ctx: Any, row: dict[str, Any]) -> None:
     """Move an unattended object of a listed size and, with materials (e.g. ["wood"]), material."""
     from . import object_rules
     from . import needle
-    from .history_feed import note
     from .senses import perceives_cell
     engine, owner = ctx.engine, ctx.actor
     target = ctx.target or engine.state.objects.get(str(row.get('recipient_object_id') or ''))
@@ -112,7 +111,14 @@ def displace_object(ctx: Any, row: dict[str, Any]) -> None:
         automatic_options=[key for key, obj in eligible.items() if perceives_cell(engine, owner, obj.position)])
     if not selected:
         return
-    obj = eligible[selected[0]]
+    move_object(ctx, eligible[selected[0]], feet, name)
+
+
+def move_object(ctx, obj, feet, name):
+    from . import needle, object_rules
+    from .history_feed import note
+    from .senses import perceives_cell
+    engine, owner = ctx.engine, ctx.actor
     cells = {needle.cell_id(cell): cell for cell in displacement_destinations(engine, obj, feet)}
     # A direction does not require destination sight. Prefer actual movement,
     # then perceived endpoints, without removing unseen directions or staying put.
