@@ -311,7 +311,8 @@ export const CONDITION_READINGS = {
   ],
   "golden_core_form": [
     "CL 10 — Golden Core Form.",
-    "Condensing your Golden Core cuts Qi Armor to 1 Qi and lets you pick one Golden Core Form (swappable once at CL 15, upgrades to Perfected at CL 17, pick a second Perfected Form at CL 20): - Stable Golden Core: When Initiative is rolled, if your Qi is below PB, refill it to PB.",
+    "Condensing your Golden Core cuts Qi Armor to 1 Qi and lets you pick one Golden Core Form (swappable once at CL 15, upgrades to Perfected at CL 17, pick a second Perfected Form at CL 20).",
+    "(Cultivators who already carry a Demonic Core or Tennin Core never form a Golden Core, they refine their existing Core in place to gain the same Form choice plus their Core's Form interactions—see Chapter 17.) - Stable Golden Core: When Initiative is rolled, if your Qi is below PB, refill it to PB.",
     "Start of each turn with Qi below PB, regain 1 Qi.",
     "Once per round, reduce hostile Qi drain by PB.",
     "- Perfected (CL 17): Threshold becomes 2 × PB, start-of-turn recovery becomes 2 Qi, hostile drain reduction becomes 2 × PB.",

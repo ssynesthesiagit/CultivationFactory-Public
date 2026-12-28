@@ -44,7 +44,7 @@ Higher-Realm DCs are intentionally steep—you are meant to prepare:
 
 ### Breakthrough Outcomes
 - **Success:** Advance the Path by 1 level. If this raises your **Overall CL**, update PB, Hit Points, Level Talent *(banked for later if your known Aspects have no eligible talents left)*, ASI/Insight (if CL 4/8/12/16/19), Foundation (CL 5), or Immortal Art (CL 15+). New Aspects and Optional Cultivation Variants are not free choices at a level—they must be **Open** in your **Cultivation Journal** first (see Chapter 7).
-- **Failure:** You do not advance. Your routed AP toward that Path level drops to **half the required threshold** (you keep half your climb and must re-earn the rest to retry). Severe failure (by 5+ or on a Realm entry) can inflict meridian strain, a Hidden Injury, Qi Deviation, or Foundation Strain—and can also spark **Failure Enlightenment** (a permanent Enlightenment Die or corrective insight).
+- **Failure:** You do not advance. Your routed AP toward that Path level drops to **half the required threshold** (you keep half your climb and must re-earn the rest to retry). Severe failure (by 5+ or on a Realm entry) can inflict meridian strain, a Hidden Injury, Qi Deviation (possible on any Path, including Body Refining or Spirit Awakening), or Foundation Strain—and can also spark **Failure Enlightenment** (a permanent Enlightenment Die or corrective insight). If a severe failure causes a Qi Deviation on a **final kept natural 1**, that deviation condenses into a **Demonic Core** (see *When a Breakthrough Goes Wrong* below).
 
 ---
 
@@ -69,6 +69,13 @@ Deep internal cracks in meridians, bones, or organs caused by catastrophic fight
 Wild, inverted, or corrupted circulation caused by incompatible Methods, forced pills, rushing breakthroughs, or forbidden scriptures.
 - **Behavior:** Causes erratic CP surges, Backlash damage, loss of control under stress, or Disadvantage on Concentration and Breakthrough checks.
 - **Treatment:** Requires corrective meditation, Method alignment, Cleansing/Medicine arts, or a master's intervention.
+
+#### When a Breakthrough Goes Wrong (Accidental Demonic Core)
+Most Qi Deviations pass with care, but occasionally the body survives a violent deviation by locking it into a permanent crystal:
+- **Use the Roll Already Made:** Resolve the breakthrough normally with all preparation, Enlightenment Dice, rerolls, and consequence protections. Failure still prevents advancement and drops routed AP for that Path to half the required threshold.
+- **The Trigger:** If a **severe failure** (missing by 5+ or failing a Realm entry) causes a **Qi Deviation**—possible on any Path, including Body Refining or Spirit Awakening—and the **final kept d20 was a natural 1**, the uncontrolled current condenses into a **Demonic Core** before anyone can disperse it. Where a failure calls only for unspecified severe harm, a kept natural 1 selects this deviation as the harm (not an extra injury roll). A discarded 1, a successful check, or a prevented deviation never triggers this.
+- **What Changes:** Apply the **Demonic Core Template** (Chapter 17). Establish what the cultivator could not bear to lose in that instant from the failed exercise, deed, or Heart Demon, record the Core Imprint and any continuing symptom as a Chapter 10 consequence, and treat other injuries normally. Teaching the patient to release what they held cures the symptom, not the Core. No free advance, AP, Foundation, Path, CP pool, or Realm follows.
+- **No Breakthrough Tennin:** A high breakthrough roll (including a natural 20) never creates a **Tennin Core**. Tennin Cores form only from an irrevocable selfless sacrifice plus the hidden luck roll (see Chapter 17).
 
 ### Pill Impurity
 Accumulated toxic dregs from over-relying on low-grade cultivation or enhancement pills.

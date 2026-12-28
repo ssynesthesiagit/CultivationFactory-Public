@@ -43,6 +43,7 @@ from .treasure_equipment import (bound, given_item_key, item_parts, kit_armour, 
                                  weapon_hits, item_profile, wondrous_equipment)
 import path_keys
 from .creature_types import from_record as printed_creature_types
+from .creatures import core_abilities
 from .display_text import augment_toggle_label
 from .effect_rows import walk_effects as _walk
 from .gate2_runtime_models import ActionDefinition, ActorTemplate, DiceSpec, EconomyKind, ResourceDefinition
@@ -1479,13 +1480,14 @@ def at_least(effects: list[dict[str, Any]], least: dict[str, Any]) -> None:
 def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, Any]:
     """The records with every owned upgrade built in. An ability's ``upgrades`` rows each name the abilities they change
     ("of") and how: "plus" adds to the ability's own amount (its first one, or what it adds to a d20), "plus_ft" to the
-    distance it moves, the Speed it gives or its Shield Face's width ("plus_ft_to": only of effects of these types), "plus_range_ft" to its range, "zone", "attack" and "shield_face" what its area, its attack or its Shield Face has besides ("rows": the same for its effects of any other type, by type), "effects" adds effects ("first": before its own), "options" adds buttons that do the ability with one more
+    distance it moves, the Speed it gives or its Shield Face's width ("plus_ft_to": only of effects of these types), "plus_range_ft" to its range (also to a modifier’s range by level), "zone", "attack" and "shield_face" what its area, its attack or its Shield Face has besides ("rows": the same for its effects of any other type, by type), "effects" adds effects ("first": before its own), "options" adds buttons that do the ability with one more
     thing each, "numbers" adds to its own attack roll or save DC ({"save_dc": 1}), "modifier" adds effects to what it adds to the attack it hangs on, "modifier_options" adds choices to it, "answers" adds answers, "to_answers" adds effects to those it has (by name; "*": to all), "to_events" to what its own triggers do ("before_events" before that; "for_event" only for this event), "prepare" changes the attack it prepares (combat/prepared_attack.py), "checks" adds skills its check may use, "plus_uses" how many rolls its "next" mode covers, "two_at_once" a button (its "label" and "cost") for two different ones of its free buttons that harm nobody, "damage_types" adds types its damage may be, "plus_picks" how many talents its menu gives, "rewrite" changes the d20 it rewrites (combat/d20_rewrite.py), "wall" changes the walls it raises (their fields; "object": of its AC and hit points, "plus": {"hp": "2*cl"} adds to those), "by_label" adds to every button, answer or choice of a menu in it with that word in its label ("": to every button; "before" and after its "effects", and what a failed or a
-    passed save does), "or_pays" lets another pool pay what costs Cultivation Points ("stamina"), "needs" a state of combat/event_filters.py its user must be in, "at_most_ft" the farthest it reaches, "aim" whom it may choose (words of its target), "drop" the types of effects it
+    passed save does), "or_pays" lets another pool pay what costs Cultivation Points ("stamina"), "needs" states of combat/event_filters.py its user must be in (on follow-up attacks, "wielding" tests the weapon used), "at_most_ft" the farthest it reaches, "aim" whom it may choose (words of its target), "drop" the types of effects it
     no longer has, "damage" its dice ("step" sizes bigger or smaller, "dice" more of them, "each" so much more for every die, "at_least" what the greatest damage of every use has at least) and types ("types" in place of its own), and "set" replaces parts of the record (its range, cost, use limit ...). "from_cl" is the level it
-    starts at. "lend" gives a group of answers or events a borrower (e.g. {"guard": {"lent_to": "ward"}}).
+    starts at, "before_cl" the level it ends at. "lend" gives a group of answers or events a borrower (e.g. {"guard": {"lent_to": "ward"}}).
     A named answer with options passes its "by_label" effects to each option; "options" adds choices to a named menu.
     "attack_targets" ({"count": 1, "range_ft": "reach"}): pick the attack’s targets after the preliminary effects.
+    "change" replaces fields ("set") in every row matching "match", including inside modifiers and choices.
     "instead" offers an "option" in place of an effect whose fields match "match"; "set" appends that effect with the given changes.
     ``set.per_arrival`` adds a step and reduction per arriving ally when a Reaction commits.
     A Reaction’s ``set.cost_credit`` maps a resource id to a held amount credited before payment.
@@ -1496,7 +1498,7 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
     walls: list[tuple[str, dict[str, Any]]] = []
     buttons: dict[str, list[dict[str, Any]]] = {}
     owned = [{**upgrade, "by": key} for key in ids for upgrade in (mechanics.get(key) or {}).get("upgrades") or []
-             if cl >= upgrade.get("from_cl", 0) and not upgrade.get("while")  # those: while_active
+             if upgrade.get("from_cl", 0) <= cl < upgrade.get("before_cl", 41) and not upgrade.get("while")  # those: while_active
              and set(upgrade.get("beside") or ()) <= set(ids)  # "if you already know ...": only with these abilities too
              and (not upgrade.get("path") or any(own.startswith(upgrade["path"] + ".") for own in ids))  # only for who walks this Path
              and upgrade.get("pick") in (None, *str(mechanics[key].get("picked")).split("+"))]  # only for the choices the character made
@@ -1522,7 +1524,7 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
             part["cost"] = [*part["cost"], *([{**price, "resource": upgrade["or_pays"]} if price["resource"] == "cp" else price for price in way]
                                           for way in part["cost"] if any(price["resource"] == "cp" for price in way))]
         if upgrade.get("needs"):
-            record["activation"]["needs"] = [*_listed(record["activation"].get("needs")), upgrade["needs"]]
+            record["activation"]["needs"] = [*_listed(record["activation"].get("needs")), *_listed(upgrade["needs"])]
         if upgrade.get("at_most_ft"):
             for part in (record, *(record.get("options") or [])):
                 if far(part.get("range"), upgrade["at_most_ft"]):
@@ -1555,6 +1557,9 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
             for reach in [part["range"] for part in (record, *(record.get("options") or [])) if (part.get("range") or {}).get("feet")]:
                 reach["feet"] += upgrade["plus_range_ft"]
                 reach["feet_by_cl"] = [[low, high, feet + upgrade["plus_range_ft"]] for low, high, feet in reach.get("feet_by_cl") or []] or None
+            for key in ("range_ft_by_cl", "add_range_ft_by_cl"):
+                for band in (record.get("modifier") or {}).get(key) or ():
+                    band[2] += upgrade["plus_range_ft"]
             for event in record["activation"].get("trigger_events") or []:  # what a Reaction answers is as far away
                 if event.get("range_ft"):
                     event["range_ft"] += upgrade["plus_range_ft"]
@@ -1634,6 +1639,10 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
                 if effect.get("type") == part:
                     effect.update({key: [*(effect.get(key) or []), *copy.deepcopy(more)] if isinstance(more, list) and not isinstance(more[0], list) else copy.deepcopy(more)
                                    for key, more in words.items() if not (key == "at_once" and isinstance(more, int) and effect.get(key, 0) > more)})
+        if change := upgrade.get("change"):
+            for row in _every_row(changed[target]):
+                if all(row.get(key) == value for key, value in change["match"].items()):
+                    row.update(copy.deepcopy(change["set"]))
         if swap := upgrade.get("instead"):
             parts = [changed[target].get(part) for part in ("effects", "options", "answers", "while_active")]
             for effect in list(_every_row(parts)):
@@ -2600,8 +2609,6 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     ``held_weapons``: the other fighters' weapons in the same fight ({"owner_action", "row"} from their bundles'
     "weapons"), compiled with this character's own numbers and offered only while it holds one it took."""
     authority = typed_authority or rule_json(TYPED_AUTHORITY)
-    creature = owner_sheet.get("own_abilities") or {}  # what only this creature has (combat/creatures.py)
-    mechanics = {**authority["mechanics"], **creature}
     typed_resources = authority.get("resources") or {}
     identity = owner_sheet.get("identity") or {}
     pb = published_total(identity.get("proficiency_bonus"), default=2)
@@ -2629,6 +2636,11 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         name = str((definition or {}).get("name") or "").lower()
         if name in RESOURCE_IDS and name not in pools and (definition.get("max") is not None or definition.get("maximum") is not None):
             pools[name] = int(definition.get("max") if definition.get("max") is not None else definition.get("maximum") or 0)
+    # What only this fighter has: a creature its whole body (combat/creatures.py sheet), a person the powers of the Core it carries.
+    core = (owner_sheet.get("being") or {}).get("core")
+    own = core_abilities(core, int(identity["cultivation_level"]), pb, scores, 12 if "stamina" in pools else 8) if core else owner_sheet
+    creature = own.get("own_abilities") or {}
+    mechanics = {**authority["mechanics"], **creature}
     foundation_resource = _foundation_resource(owner_sheet)
     resources = [
         ResourceDefinition(resource_id=RESOURCE_IDS[name], initial=maximum, maximum=maximum) for name, maximum in pools.items()
@@ -2668,7 +2680,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     from .table_levelup import features_of_lower_paths
     by_path = {**subpath_grants, **features_of_lower_paths(owner_sheet)}
     by_path |= {part: level for key, level in by_path.items() for part in (mechanics.get(key) or {}).get("split_into", ())}
-    subpath_numbers = {**{key: {**numbers, 'cl': level} for key, level in by_path.items()}, **{key: {**numbers, **owner_sheet["own_numbers"][key]} for key in creature}}
+    subpath_numbers = {**{key: {**numbers, 'cl': level} for key, level in by_path.items()}, **{key: {**numbers, **own["own_numbers"][key]} for key in creature}}
     ids += [*subpath_grants, *creature]
     ids += list(paths.get("source_granted_subpath_feature_record_ids") or [])
     ids += [row.get("feature_id") for row in paths.get("earned_feature_occurrences") or [] if isinstance(row, dict) and row.get("feature_id")]
@@ -2760,7 +2772,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     # and these are matched alike (``_named_list``).
     named_pools = _named_pools(ids, mechanics, typed_resources, numbers, foundation_resource, authority.get("aspect_names"))
     named_pools += [*item_pools, *({"name": name, "resource_id": (pool := "resource:named." + _slug(name)), "definition": ResourceDefinition(resource_id=pool, initial=most, maximum=most)}
-                                   for name, most in (owner_sheet.get("own_pools") or {}).items())]
+                                   for name, most in (own.get("own_pools") or {}).items())]
     resources += [row["definition"] for row in named_pools]
     foundation_resource = [*([foundation_resource] if foundation_resource else []), *named_pools] or None
     mechanics, offered = offer_riders(ids, mechanics, primary, pools, foundation_resource)  # a menu's option may cost any of these pools
@@ -3059,6 +3071,14 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                 # Ability-owned weapon traits use the general plug-in seam.
                 "mundane": not weapon["refinement"] and not weapon["enchantments"] and not made_by,
             }
+            if follow_up:
+                from .event_filters import suits
+
+                needs = _listed((mechanics[follow_up["feature_id"]].get("activation") or {}).get("needs"))
+                if any(state.startswith("wielding ") and not suits(typed, set(state[9:].split(","))) for state in needs):
+                    continue
+                if needs:
+                    extra["needs"] = needs
             from .loadout import traits as thrown_traits
 
             traits = thrown_traits({"owned_ids": ids, "weapon": weapon, "typed": typed,
@@ -4119,6 +4139,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
 
     bundle["texts"] = {key: art["text"] for key, art in arts.items()}  # what the abilities its owner made say of themselves
     bundle["realm_gifts"] = dao.shown(realm_gifts.values())
+    bundle["core_powers"] = [{"record_id": key, "display_name": row["name"], "full_description": row["text"]} for key, row in creature.items()] if core else []
     bundle["concentration_rules"] = {"capacity": str(concentration.rules().get("capacity") or "cultivation_level"),
                                      "limits_by_cl": copy.deepcopy(concentration.rules().get("limits_by_cl") or [[1, 1]])}
     # Each of these keeps the bundle when it answers None.

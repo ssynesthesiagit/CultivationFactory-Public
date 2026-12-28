@@ -353,5 +353,4 @@ def undo(saved: dict[str, Any]) -> dict[str, Any]:
             reject("Remove the learning choices recorded after this level in Grow → Added at the table first: "
                    + names + ". Undo will not discard recorded choices.")
         reject("Remove the gains or score changes recorded after this level first. Undo will not discard campaign gains.")
-    # Notes and a strained Foundation are not part of the level; keep both as they are now.
-    return {**copy.deepcopy(last["before"]), "notes": copy.deepcopy(saved["notes"]), "foundation_status": saved["foundation_status"], "levels": copy.deepcopy(saved["levels"][:-1])}
+    return {**copy.deepcopy(last["before"]), **{key: copy.deepcopy(saved[key]) for key in ta.BESIDE_LEVELS}, "levels": copy.deepcopy(saved["levels"][:-1])}

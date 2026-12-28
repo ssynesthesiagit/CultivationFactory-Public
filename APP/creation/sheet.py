@@ -217,7 +217,8 @@ def with_own_arts(rules: Any, draft: dict[str, Any], owner: str, start: dict[str
 def growth(rules: Any, draft: dict[str, Any], own: dict[str, list[dict[str, Any]]] = {}) -> dict[str, Any]:
     """Everything after level 1 and every lasting pick, in the shape of growth gained at the table: that is where sheet,
     fight and level-up read them, and each level can be taken back there. ``own``: the arts the character made itself."""
-    return levels(rules, table_advance.empty(), draft["choices"], range(2, draft["level"] + 1), {}, own)
+    being = {key: draft["choices"][key][0] for key in ("people", "likeness", "hunger", "core") if draft["choices"].get(key)}
+    return levels(rules, {**table_advance.empty(), "being": being}, draft["choices"], range(2, draft["level"] + 1), {}, own)
 
 
 def levels(rules: Any, saved: dict[str, Any], choices: dict[str, list[str]], span: range, subpaths: dict[str, str],
@@ -247,7 +248,7 @@ def levels(rules: Any, saved: dict[str, Any], choices: dict[str, list[str]], spa
     paths, waiting = list(choices["path"]), (saved["levels"] or [{}])[-1].get("waiting", 0)
     top, stood = climbs_from or (1, dict.fromkeys(paths, 1))
     for cl in span:
-        before = {key: list(value) if isinstance(value, list) else value for key, value in (saved if climbs_from and cl == span[0] else table).items() if key not in ("levels", "notes")}
+        before = {key: list(value) if isinstance(value, list) else value for key, value in (saved if climbs_from and cl == span[0] else table).items() if key != "levels" and key not in table_advance.BESIDE_LEVELS}
         row: dict[str, Any] = {"cl": cl, "feature_choices": {}, "at": at, "source": "level"}
         for path_id in choices.get("second_path", []) if cl == span[0] else []:
             paths.append(path_id)

@@ -151,7 +151,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.path.qi_cultivation.feature.nascent_soul": {
-   "text_sha256": "08a1d7604293f78d0686f963d97b8a2625c13deb257feaa10884d3f077332323",
+   "text_sha256": "287231b8861c3b58b2ae3fd8d0dd277762fd9a1273a0342de362b43819dc706e",
    "effects": [
     {
      "type": "on_event",

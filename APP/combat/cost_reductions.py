@@ -24,7 +24,7 @@ from typing import Any
 from .typed_executor import CP_POOLS, condition_rules, condition_rule_instances
 from .typed_reactions import _aspect
 from .effect_eligibility import once_gate
-from .event_filters import _names
+from .event_filters import _names, fits
 from .source_compilation import _traits
 
 PREFIX = "cost_reduction:"
@@ -123,7 +123,7 @@ def reductions(actor: Any, totals: dict[str, int]) -> dict[str, int]:
 def next_cut(engine: Any, actor: Any, source_id: str) -> tuple[str, dict[str, Any]] | None:
     """The state that makes the owner's next technique of an Aspect ("any": of whatever Aspect), or next ability whose id begins with
     one of ``sources``, cost less, if this is such an ability: its instance id and its rule ``cost_cut`` {"aspect", "sources" (either), "pools",
-    "amount", "minimum"} (``pools``: Cultivation Points when none are named; "but_not": not for this Aspect; "forged": only for a Forged Technique, "named": only for abilities and choices with one of these words in their name). Paying ends it (``cut_used``). With "hp_each" the points
+    "amount", "minimum"} (``pools``: Cultivation Points when none are named; "but_not": not for this Aspect; "moves": only for a movement technique, "forged": only for a Forged Technique, "named": only for abilities and choices with one of these words in their name). Paying ends it (``cut_used``). With "hp_each" the points
     are not saved but paid in Hit Points, never the last one, and the rule stands until all its points are used ("once": for one technique)."""
     from .action_availability import named_with
 
@@ -134,6 +134,7 @@ def next_cut(engine: Any, actor: Any, source_id: str) -> tuple[str, dict[str, An
     typed = (action.parameters.get("typed") or {}) if action is not None else {"aspect": _aspect(source_id)}
     record, aspect = str(typed.get("source") or source_id), typed.get("aspect")
     found = next(((iid, cut) for iid, cut in held if not cut.get("forged") or typed.get("forged_from")
+                  if not cut.get("moves") or fits(engine, actor, {"moves": True}, {"actor": actor, "source_id": source_id})
                   if not cut.get("named") or action is not None and named_with(action, cut["named"])
                   if record.startswith(tuple(cut.get("sources") or ())) or aspect and cut.get("aspect") in (aspect, "any") and cut.get("but_not") != aspect), None)
     if found and found[1].get("hp_each"):

@@ -76,7 +76,9 @@ def test_what_the_ai_designs_is_legal_whole_and_leaves_alone_what_the_player_kee
         assert told == made["choices"]  # the page has heard of every choice
         own = sheet.made(made, "forged")  # its techniques are made of the arts it chose
         smith = core.smith(rules, made)
-        assert len(own) == min(Dice.forged(level), len(smith.leaning)) and not any(map(smith.why_not, own))  # one for each job at most
+        assert not any(map(smith.why_not, own)) and len(own) <= Dice.forged(level)
+        jobs = {design["job"] for design in own}  # one for each job, as long as an art is left for it
+        assert len(jobs) == len(own) and (len(own) == Dice.forged(level) or not any(smith.best(job, random.Random(0), apart=own) for job in smith.leaning if job not in jobs))
 
         made["kept"] = ["aspect", "background", "name", "concept"]
         other = mind.imagine(rules, made, heard.append, model, wish="older, and sly")
@@ -166,11 +168,13 @@ def test_a_finished_character_climbs_levels_with_a_second_path_and_comes_back_do
     state = create_app(catalog_environment["settings"]).state
     qi, body = "tianxia.path.qi_cultivation", "tianxia.path.body_refining"
     rules, table, leveling = state.creation.rules(), state.agent_seats.table, Leveling(state.creation)
-    made = state.creation.make(core.fill(rules, {"id": "x", "level": 4, "power": "heroic", "choices": {"path": [qi]}}, seed=3))
+    yao = {"people": "Yao", "core": "flame.mend"}
+    made = state.creation.make(core.fill(rules, {"id": "x", "level": 4, "power": "heroic", "choices": {"path": [qi], **{slot: [pick] for slot, pick in yao.items()}}}, seed=3))
     kept = table.buttons.get(made)
     owed = kept["advancement"]["feature_picks"].popitem()[0]  # an older choice still open: answered on the way, open again after the undo
     table.buttons._path(made).write_text(json.dumps(kept), encoding="utf-8")
     stood, record = leveling.stand(made)["sheet"], table.buttons.get(made).get("advancement")
+    assert stood["being"] == yao and stood["identity"]["species"] == "Yao"
     asked = leveling.look(made, 5, {"second_path": [body]})
     assert not any("key:" in step["slot"] for step in leveling.look(made, 5, {})["steps"])
     assert "rise:8" in leveling.look(made, 8, {"rise:8": ["CON:1"]})["missing"]  # one +1 waits for its second
@@ -212,7 +216,10 @@ def test_a_finished_character_climbs_levels_with_a_second_path_and_comes_back_do
     assert bodies(grown) < bodies(higher) and school in higher["path_and_subpath"]["subpath_record_ids"]
     same = lambda sheet: (table_advance.known(sheet)["talents"], table_advance.current_scores(sheet), sheet["ability_scores_and_statistics"]["hit_points"]["maximum"])
     assert same(grown) == same(higher)
+    table.change_core(made, "")  # the Core shattered: no level brings it back, and none is in the way of an undo
     table.undo_level(made)
+    assert leveling.stand(made)["sheet"]["being"] == {**yao, "core": ""}
+    table.change_core(made, yao["core"])
     assert table.sheet(made)["summary"]["path_summary"] == "Qi Cultivation 6 + Body Refining 1"
     assert set(whole["choices"]["talent:6"]) <= set(grown["aspects_and_talents"]["learned_talent_record_ids"])
     table.undo_level(made)

@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from combat import creatures
+from combat import creatures, table_advance
 from combat.factory_compiler import compile_character
 from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService
 from combat.tabletop_service import TabletopService
@@ -35,6 +35,17 @@ def test_a_core_and_a_practice_come_with_their_pools_and_buttons(build):
     if build.get("cl"):
         assert sheet["creature"]["cultivation"]["dao"]["name"] in names
         assert sheet["creature"]["cultivation"]["maximum"] in {row["maximum"] for row in bundle["actor_template"]["resources"] if row["resource_id"].startswith("resource:core.")}
+
+
+@pytest.mark.parametrize("core", ["demonic", "tennin"])
+def test_a_person_carries_a_core_with_the_powers_a_beast_has_from_it(core):
+    beast_of = creatures.sheet({"animal": "wolf", "seed": 3, "core": core})
+    imprint = beast_of["creature"]["imprint"]
+    person = compile_character(table_advance.apply(SHEET, {"being": {"core": "{row}.{column}".format(**imprint)}}), actor_id="actor:factory.person")
+    powers = {row["display_name"] for row in person["core_powers"]}
+    assert imprint["name"] in powers and powers <= {row["name"] for row in beast_of["own_abilities"].values()}
+    buttons = lambda bundle: {row["display_name"].split(":")[0] for row in bundle["action_catalog"]} & powers
+    assert buttons(person) == buttons(compile_character(beast_of, actor_id="actor:factory.wolf")) != set()
 
 
 def test_a_dragon_fights_with_the_realm_gifts_of_its_page():

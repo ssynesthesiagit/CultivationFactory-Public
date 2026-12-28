@@ -392,7 +392,8 @@
    "also": [
     {
      "block": "initiative",
-     "keeps_compiling": true
+     "keeps_compiling": true,
+     "ally_within_ft": 10
     }
    ]
   },

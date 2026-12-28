@@ -880,7 +880,7 @@
      ],
      "amount": 1,
      "minimum": 1,
-     "self": "corpse 10"
+     "self": "corpse 10|near 10 grave|with 10 death"
     }
    ]
   },
@@ -1394,6 +1394,27 @@
      "amount": 1,
      "minimum": 1
     }
+   ],
+   "also": [
+    {
+     "block": "d20_rewrite",
+     "keeps_compiling": true,
+     "rules": [
+      {
+       "name": "Sinking Meridian",
+       "rolls": [
+        "save"
+       ],
+       "who": "self",
+       "when": "before",
+       "op": "bonus",
+       "bonus": [
+        1
+       ],
+       "concentration": "yin"
+      }
+     ]
+    }
    ]
   },
   "synergy.spirit.axes": {
@@ -1450,7 +1471,10 @@
      "range_ft": 30,
      "against": [
       "charmed",
-      "frightened"
+      "frightened",
+      "dominated",
+      "possessed",
+      "control"
      ],
      "op": "bonus",
      "bonus": [

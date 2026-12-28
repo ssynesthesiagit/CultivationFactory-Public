@@ -6,7 +6,13 @@
   "Lend Cultivation": {"story": true},
   "Give Life": {"economy": "bonus_action", "range": {"kind": "feet", "feet": 5}, "target": {"kind": "ally", "requires_state": ["ally", "wounded"]}, "options": [{"label": "Give 10 HP", "effects": [{"type": "hp_cost", "amount": 10, "restore_times": 1}]}, {"label": "Give 25 HP", "effects": [{"type": "hp_cost", "amount": 25, "restore_times": 1}]}, {"label": "Give 50 HP", "effects": [{"type": "hp_cost", "amount": 50, "restore_times": 1}]}, {"label": "Give 100 HP", "effects": [{"type": "hp_cost", "amount": 100, "restore_times": 1}]}]},
   "Feed the flesh": {"economy": "bonus_action", "needs": "fed", "use_limit": null, "cost": [[{"resource": "hit_dice", "amount": 1}]], "range": {"kind": "self"}, "target": null, "effects": [{"type": "healing", "applies_to": "self", "flat": "$heal"}, {"type": "end_effect", "applies_to": "self", "conditions": ["state.fed"], "select": "any", "count": "all"}]},
-  "Swallow the art": {"economy": "reaction", "use_limit": "once_per_scene", "when": {"kind": "damaged", "where": {"by": "enemy", "powered": true}}, "effects": [{"type": "damage_modifier", "applies_to": "self", "dice": "$dice", "flat": 0}, {"type": "state", "name": "fed", "label": "Fed", "applies_to": "self", "duration": "until_end_of_your_next_turn"}]}
+  "Swallow the art": {"economy": "reaction", "use_limit": "once_per_scene", "when": {"kind": "damaged", "where": {"by": "enemy", "powered": true}}, "effects": [
+    {"type": "damage_modifier", "applies_to": "self", "dice": "$dice", "flat": 0},
+    {"type": "state", "name": "fed", "label": "Fed", "applies_to": "self", "duration": "until_end_of_your_next_turn"},
+    {"type": "on_event", "event": "damage_reduced", "by": "self", "of": ["$me"], "answers_own": true, "effects": [{"type": "choose_effects", "name": "Swallow the art", "applies_to": "self", "options": [
+      {"label": "Bite back: extra damage", "effects": [{"type": "state", "name": "swallowed_art", "label": "Swallowed art", "holds": "trigger_damage", "applies_to": "self", "duration": "until_end_of_your_next_turn"}]},
+      {"label": "Keep it: regain CP", "effects": [{"type": "gain_resource", "applies_to": "self", "resource_id": "cp", "formula": "trigger_damage", "most": "$pb"}]}]}]},
+    {"type": "on_event", "event": "own_hit", "by": "self", "self": "swallowed_art", "effects": [{"type": "extra_damage", "applies_to": "target", "formula": "held_in_swallowed_art", "inherit_damage_type": true, "on_hit_bonus": null}, {"type": "remove_condition", "applies_to": "self", "condition": "state.swallowed_art"}]}]}
  },
  "template": {
   "Weight of years": {"effects": [{"type": "on_event", "event": "own_hit", "by": "self", "of": ["unarmed"], "own_turn": true, "limit": "once_per_turn", "effects": [{"type": "extra_damage", "applies_to": "target", "dice": "$dice", "inherit_damage_type": true, "on_hit_bonus": null}]}]}

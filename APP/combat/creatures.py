@@ -321,6 +321,14 @@ def sheet(build: dict[str, Any]) -> dict[str, Any]:
         "nature": nature(made["animal"], cultivation), "instinct": made["animal"] in beast.ANIMALS and not cultivation, "creature": made}
 
 
+def core_abilities(core: str, cl: int, pb: int, scores: dict[str, int], hit_die: int) -> dict[str, Any]:
+    """What a Core ("flame.mend") gives a person: the abilities it gives a creature, with the person's own numbers."""
+    power = beast.imprint(*core.split("."))
+    held = _Body({"animal": "person", "body": {"scores": scores, "pb": pb, "attack_key": None, "dc_key": None, "hit_dice": f"{cl}d{hit_die}"}, "hit_dice_available": cl,
+                  "imprint": power, "core_features": beast.core_features(power["core"], pb, hit_die, scores["CON"])})
+    return {"own_abilities": held.records, "own_numbers": dict.fromkeys(held.records, {}), "own_pools": held.pools}
+
+
 def recharge(ctx: Any, row: dict[str, Any]) -> None:
     """The start of its turn: a d6 for an ability it has used, back on the printed number or more."""
     actor, engine = ctx.actor, ctx.engine

@@ -14,6 +14,7 @@ from combat import aspect_versions, summons
 from combat.table_advance import base_abilities, base_ability_index
 from combat.table_foundation import fm
 from combat.table_levelup import ROOT
+from creatures import beast, peoples
 from factory_authoring import path_access, treasure_armor, treasure_catalog, treasure_weapons
 from factory_authoring.record_display import record_display
 from factory_authoring.starting_kits import mundane_goods, path_kit_summary
@@ -195,6 +196,10 @@ class Menus:
                                  "narrow": any(shape["delta_proficiency_bonus_units"] < 0 for shape in shapes)})
         self.aspects = [{**row, "line": core_loops().get(row["name"]) or row["line"], "group": self._aspect_group(row["id"])} for row in options("aspect")]
         self.origins = [{**row, "line": plain_text(records[row["id"]]["summary"])} for row in options("origin_insight")]
+        self.peoples, self.likenesses, self.hungers = ([{"id": name, "name": name, "line": line} for name, line in rows.items()] for rows in
+                                                       ({name: row["line"] for name, row in peoples.peoples().items()}, peoples.likenesses(), peoples.hungers()))
+        self.birth_cores = [{"id": f"{row}.{column}", "name": cell["name"], "line": f"{cell['action']}. {cell['rule']}"}
+                            for row, source in beast.ROWS.items() if source["core"] == "demonic" for column, cell in source["cells"].items()]
         self.backgrounds = []
         for row in options("background"):
             source = authority.backgrounds[row["id"]]

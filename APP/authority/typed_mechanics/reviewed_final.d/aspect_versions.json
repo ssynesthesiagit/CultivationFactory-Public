@@ -673,12 +673,8 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "c62137464f00efdd0d47eb68f35ad3ca4c534491452b67c372b648d74b5103de",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
-    "never": [
-     "tianxia.talent.air.wind_borne_body_sky_step_sky_step#wind_borne_body",
-     "tianxia.talent.air.court_of_the_four_winds_air_domain"
-    ],
     "gives": [
      {
       "of": [
@@ -687,7 +683,34 @@
       "from_cl": 1
      }
     ]
-   }
+   },
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.air.wind_borne_body_sky_step_sky_step#wind_borne_body"
+     ],
+     "before_cl": 15,
+     "drop": [
+      "general_flight"
+     ]
+    },
+    {
+     "of": [
+      "tianxia.talent.air.court_of_the_four_winds_air_domain"
+     ],
+     "change": {
+      "match": {
+       "speeds": {
+        "fly_speed_ft": 30
+       }
+      },
+      "set": {
+       "speeds": {}
+      }
+     },
+     "before_cl": 15
+    }
+   ]
   },
   "version.air.sleeve_fan_dependency": {
    "effects": [],
@@ -1098,17 +1121,26 @@
      "event": "own_hit",
      "by": "self",
      "melee": true,
-     "self": [
-      "mounted",
-      "moved 20"
-     ],
+     "self": "mount moved 20",
      "effects": [
       {
        "type": "extra_damage",
        "applies_to": "target",
-       "formula_by_cl": [[1, 9, "pb"], [10, 40, "2*pb"]],
+       "formula_by_cl": [
+        [
+         1,
+         9,
+         "pb"
+        ],
+        [
+         10,
+         40,
+         "2*pb"
+        ]
+       ],
        "inherit_damage_type": true,
-       "on_hit_bonus": null
+       "on_hit_bonus": null,
+       "formula": "pb"
       }
      ]
     }
@@ -1134,7 +1166,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "5932488918c268ed725fec857f5d95dc23f3c59dc839ba79d40fbf4631b12479",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "without": [
      "BEASTMASTERY_BASE_RIDER_PACKAGE#skillful_riding"
@@ -1922,7 +1954,25 @@
    }
   },
   "version.brute.tether_tyrant": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "check_won",
+     "by": "self",
+     "subject": "tethered",
+     "least": 5,
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_oa": true,
+       "toward": "target",
+       "label": "Tether Tyrant"
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -1960,36 +2010,7 @@
      "of": [
       "TAL_BRUTE_GET_OVER_HERE"
      ],
-     "set": {
-      "modifier": {
-       "schema": "TianxiaFoundry.TypedModifier.v1",
-       "source": "reviewed",
-       "targets": [
-        "Brutal Shove"
-       ],
-       "scope": "named",
-       "when": "use",
-       "optional": true,
-       "limit": "none",
-       "precondition": "The target is held by your tether, or within reach of your chain, whip, rope or hook",
-       "target_requires_state": "tethered",
-       "range_ft_by_cl": [
-        [
-         1,
-         40,
-         40
-        ]
-       ],
-       "row_set": [
-        {
-         "type": "forced_movement",
-         "set": {
-          "direction": "toward"
-         }
-        }
-       ]
-      }
-     }
+     "plus_range_ft": 10
     }
    ]
   },
@@ -2269,7 +2290,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "d27c51bf71efd4c938cac6a1472562b35cb37c0788cb5679897eac76e3f00bbe",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -2778,11 +2799,22 @@
    "upgrades": [
     {
      "of": [
-      "tianxia.talent.disease.purging_breath_action_touch_1_cp"
+      "tianxia.talent.disease.purging_breath_action_touch_1_cp",
+      "tianxia.talent.disease.merciful_quarantine_physician"
      ],
      "rows": {
       "repeat_save": {
-       "bonus": "2"
+       "bonus": 2
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.disease.draw_the_fever_down"
+     ],
+     "rows": {
+      "healing": {
+       "flat": 2
       }
      }
     }
@@ -3269,7 +3301,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "5fe6b77c335f3fa2bf7f2048c27e84776cc292cd2f4f7df2918a63301872af37",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -4041,7 +4073,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "c28f4bf03e8f4238973d3f0df51949b14cc36375af0b8be033c17ba058bfefae",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -4837,7 +4869,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "46c73cd2851aa88dd9890df33722ec7b501f2b20273676f95bf20d9db276b9cf",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.guardian.deep_reservoir_up_to_2",
@@ -7480,7 +7512,6 @@
       "tianxia.aspect.music"
      ],
      "subject": "kind undead|kind spirit",
-     "limit": "once_per_turn",
      "effects": [
       {
        "type": "extra_damage",
@@ -7516,7 +7547,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "da21963b36ce64e62ab59e038cefadf29fcc83f5596d3ea9a863c23a4d0cbd69",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.music.rallying_song_bonus_action_1_cp_or_expend_focus",
@@ -7676,7 +7707,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a669ff750bce072dba88b70f24fe9d173ab0e6d940832b3a893644f8bbafe4a2",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.music.choruses_echoes_counter_harmonies#silence_breaking_note": 5
@@ -9962,7 +9993,26 @@
    ]
   },
   "version.spear.cavalry_spear_scripture": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_hit",
+     "by": "self",
+     "self": "mount moved 20",
+     "with": [
+      "spear"
+     ],
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "inherit_damage_type": true,
+       "on_hit_bonus": null
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -12650,7 +12700,9 @@
    "automation_coverage": "CORE_WITH_RIDERS",
    "version": {
     "never": [
-     "tianxia.talent.beastmastery.beast_tamer_tamer_coercive"
+     "tianxia.talent.beastmastery.beast_tamer_tamer_coercive",
+     "tianxia.talent.beastmastery.bronco_buster_rider_coercive",
+     "tianxia.talent.beastmastery.mass_tame_permanent_control_tamer_coercive"
     ],
     "gives": [
      {
@@ -12800,6 +12852,12 @@
       ],
       "from_cl": 1
      }
+    ],
+    "never": [
+     "tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#soul_hook",
+     "tianxia.talent.death.withering_field_corpse_explosion#corpse_explosion",
+     "tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue#grave_tax",
+     "tianxia.talent.death.strategic_projects_nascent_soul#legion_of_the_restless_dead"
     ]
    }
   },

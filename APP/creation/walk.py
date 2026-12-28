@@ -13,6 +13,7 @@ from combat import aspect_versions, table_advance, table_foundation, table_growt
 from combat.realm_bands import TOP
 from combat.resource_labels import resource_name
 from combat.table_levelup import source
+from creatures import peoples
 from factory_authoring import path_access, treasure_armor, treasure_catalog, treasure_weapons
 from factory_authoring.starting_kits import choice_menus, deterministic_kit_coin_cc, highest_path, item_definition, kit_places
 from non_aspect_authority.foundation_mechanics import verified_foundation_records
@@ -94,6 +95,7 @@ class Walk:
     def steps(self) -> None:
         """The whole life of a new character. A level-up walks only the end of it (climb.py)."""
         self.path()
+        self.being()
         self.origin()
         self.body()
         self.note(1, (row["id"] for row in self.menus.aspects), lambda key: self.why_aspect(key, known_is_fine=True))
@@ -191,6 +193,14 @@ class Walk:
             self.choices[name] = [options[0]["id"]]
             return self.choices[name]
         return self.slot(chapter, name, label, options, **more)
+
+    def being(self) -> None:
+        people = self.slot("origin", "people", "People", self.menus.peoples, usual=True, line="How you came into the world. It changes no number: your Background says what you did there.")
+        if people == [peoples.HALF_SPIRIT]:
+            self.slot("origin", "likeness", "Whose likeness you carry", self.menus.likenesses, line="A spirit among your ancestors shows in you. You notice one narrow thing without trying, and crave another.")
+        if people == [peoples.YAO]:
+            self.slot("origin", "core", "A Demonic Core from birth", self.menus.birth_cores, optional=True, line="Some yao are born with one. It gives you three powers that all demons share, and the one you choose here.")
+        self.slot("origin", "hunger", "A devil's hunger", self.menus.hungers, optional=True, line="A devil lives on something that belongs to other people. It changes no number, only how they look at you.")
 
     def origin(self) -> None:
         picked = self.slot("origin", "background", "Background", self.menus.backgrounds, shared="backgrounds")

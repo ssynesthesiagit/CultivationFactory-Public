@@ -31,8 +31,10 @@ class Dice:
 
     def pick(self, walk: Any, name: str, options: list[dict[str, Any]], needs: int, optional: bool) -> list[str]:
         """``needs`` different options for this slot, the fitting ones more often."""
+        if name == "people":
+            return [options[0]["id"]]  # Human; another people is the player's own choice
         if optional:
-            needs = 0 if name in ("wielded", "second_path", "versions") or name.startswith("raise:") else 1
+            needs = 0 if name in ("wielded", "second_path", "versions", "core", "hunger") or name.startswith("raise:") else 1
         if name == "treasure_weapon":  # a weapon the character cannot handle is no treasure
             options = [row for row in options if row["group"].startswith("Suits")]
         kind = name.split(":")[0]
