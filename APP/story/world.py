@@ -6,6 +6,7 @@ kept as a note. All characters in a world share its one clock.
 from __future__ import annotations
 
 import array
+from collections.abc import Iterable
 from contextlib import closing, contextmanager
 from functools import lru_cache
 import json
@@ -299,14 +300,14 @@ class World:
     def learns(self, who: list[int], thing_id: int) -> None:
         self.db.executemany("INSERT OR IGNORE INTO knows VALUES(?,?)", [(one, thing_id) for one in who])
 
-    def news(self, who: dict, limit: int = 2) -> list[dict]:
+    def news(self, who: dict, limit: int = 2, towns: tuple = ()) -> list[dict]:
         """Events that others caused and that have travelled this far, not yet heard by this character: the newest, and others as it falls out, but the same ones as long as the clock stands still."""
-        town, found = self.town(who["place"]), []
+        towns, found = towns or (self.town(who["place"]),), []
         for row in self.rows(
                 "SELECT * FROM event e WHERE (reach='world' OR reach!='here' AND region=?) AND at>? AND NOT EXISTS(SELECT 1 FROM part WHERE event=e.id AND thing=?) "
                 "AND NOT EXISTS(SELECT 1 FROM heard WHERE event=e.id AND who=?) ORDER BY id DESC LIMIT 60",
                 who["region"], self.now - 60 * DAY, who["id"], who["id"]):
-            near = self.town(row["place"]) == town
+            near = self.town(row["place"]) in towns
             delay = HOUR if near else NEWS_DELAY[row["reach"]]
             if (near or row["reach"] != "town") and row["at"] + delay <= self.now:
                 found.append(row)
@@ -347,10 +348,12 @@ class World:
             self.db.executemany("INSERT OR REPLACE INTO vector VALUES(?,?)",
                                 [(ref, array.array("f", v).tobytes()) for ref, v in zip(refs, vectors)])
 
-    def recall(self, text: str, meaning: list[float] | None, books: tuple[str, ...] = (), limit: int = 24) -> list[str]:
-        """Refs of the records, or of the pages in these books, closest to ``text`` by shared words and by meaning, best first."""
+    def recall(self, text: str, meaning: list[float] | None, books: tuple[str, ...] = (), limit: int = 24, among: Iterable[str] | None = None) -> list[str]:
+        """Refs of the records, or of the pages in these books, closest to ``text`` by shared words and by meaning, best first. ``among`` leaves only these refs."""
         score: dict[str, float] = {}
         shelf = " OR ".join(f"ref GLOB 'p:{book}:*'" for book in books) or "ref NOT GLOB 'p:*'"
+        if among is not None:
+            shelf = f"ref IN ({','.join(f"'{ref}'" for ref in among)})"
         words = re.findall(r"[^\W\d_]{3,}", text.lower())
         if words:
             query = " OR ".join(f'"{word}"' for word in dict.fromkeys(words))

@@ -177,3 +177,19 @@ Bear Castle, the hot south: a crater as wide as a province with farms in it, swe
 - They attack in one line, screaming, once. Whoever is still standing goes home for lunch.
 - The castle has a hundred and twenty wells and walls that curve up like a wave, and tatami stuffed with something edible, for sieges.
 - When the crater coughs people put a pot on their heads and go on with what they were saying.
+
+## Hot Tiles
+17 | 31.2 77.2 | by ferry from Susaki and up the slipway paved with broken pots
+The Woman with the Clay Hands | A square woman of about fifty with grey clay under her nails, who cups both hands round her tea and complains that it is cold. | She is a Tennin. When the kiln fell in on the night shift she held up the burning arch while the men crawled out. She took the heat of every brick into her hands. The youngest man she carried out died of old age last spring. She still sets a cup out for him.
+On a slope above the inner sea the potters built seven kilns end to end. Each roof in the village has a row of tiles running down the wall to the ground. If fire takes the roof, she can reach the tiles.
+- When she grips a tile, the heat of every tile joined to it passes down the row into her body until she lets go. A gap as narrow as a knife cut stops it.
+- On hot nights people bring fans to the house by the trees and sit up with her for as long as they please. A freely given hour brings her strength back. She can tell who came by the way her hair lies in the morning.
+- Chihono hears requests in the kitchen. She once sent a lord home with a lesson in leaving tiles to cool and a little stand to cool them on.
+
+## Dog Ferry
+19 | 80.0 37.2 | up the river from Umibata until a boat comes out with a dog in the bows
+The Man in the Footprints | A stooping man who looks seventy, with one red eyebrow and one white one, who stops to untangle burrs from every tail in the yard. | He is a Tennin. As a young hunter he sold a ferryman the names of people fleeing a levy. When the soldiers brought hounds he ran ahead to lead them off. He has done the same for hunted people ever since. He gave the money to the ferryman's great-granddaughter Chiyosu to return to the families.
+The dog breeders on both banks send their pups across the river to grow up knowing two homes. In winter things come down from the forest on all fours, calling to the dogs by name.
+- When the Man puts a bare foot into a fresh human footprint in snow, anything following that scent follows his instead until running water washes his feet. A pursuer with good eyes can still see both tracks.
+- Tonoharu keeps the kitchen by the trees. He turns away anyone who brings a captive to make a footprint. A lord brought a whole sledge of them and went away pulling it himself.
+- Anybody may take a dog out to walk beside the Man at night. Each hour of company freely given puts strength back in his legs. He has slept on his feet between two neighbours and woken in the morning still going uphill.

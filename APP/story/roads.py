@@ -13,7 +13,7 @@ from __future__ import annotations
 from functools import lru_cache
 import re
 
-from . import atlas, manuals, mortal, powers, sect, treasures
+from . import atlas, cities, days, manuals, mortal, powers, sect, treasures
 from .world import DAY
 
 EVEN, LEVEL, REALM = 13, 2, 5  # what a move is rolled against by somebody of the place's own level, and how much harder every level and every realm above them makes it
@@ -96,12 +96,26 @@ def settle(world, key: str) -> None:
     masters, head = sect.texts(key)["masters"], land["head"]
     own = {one["name"]: {"dao": one["way"], "level": one["level"]} for one in masters} | {head["name"]: {"dao": masters[0]["way"], "level": head["level"], "rules": True}}
     rows = [("place", row, row.get("in")) for row in land["places"]] + [("person", row, row["at"]) for row in (*land["people"], head)] + [("faction", row, None) for row in land["factions"]]
+    _settle(world, land["key"], rows, own)
+    settle_city(world, land["key"], land["map"]["town"])
+
+
+def settle_city(world, region: str, town: str) -> None:
+    """The city's page adds to the places and people already there."""
+    if city := cities.get(region, town):
+        rows = [("place", {"name": name, "about": about}, town) for name, about in city["places"].items()]
+        _settle(world, region, rows + [("person", row, row["at"]) for row in cities.people(world, region, town)], {})
+
+
+def _settle(world, region: str, rows: list, own: dict) -> None:
     with world.saving():
         for kind, row, where in rows:
-            if not (found := _same(world, kind, land["key"], row["name"])):
-                world.add(kind, row["name"], row["about"], hidden=row.get("hidden", ""), place=where and _same(world, "place", land["key"], where)["id"], region=land["key"],
-                          data=({"wares": row["wares"]} if "wares" in row else {}) | own.get(row["name"], {}))
-            elif found["about"] != row["about"]:
+            if not (found := _same(world, kind, region, row["name"])):
+                data = {key: row[key] for key in ("wares", "grade", "level") if key in row} | own.get(row["name"], {})
+                made = world.add(kind, row["name"], row["about"], hidden=row.get("hidden", ""), place=where and _same(world, "place", region, where)["id"], region=region, data=data)
+                if "grade" in data:
+                    days.stock(world, world.thing(made))
+            elif own and found["about"] != row["about"]:
                 world.change(found["id"], about=row["about"])
             if found and found["data"].get("dao") != own.get(row["name"], found["data"]).get("dao"):  # who teaches a Way walks it
                 world.change(found["id"], data={**found["data"], **own[row["name"]]})
@@ -111,7 +125,10 @@ def there(world, region: str, road: dict) -> dict:
     if "house" in road:  # a sect or a clan and its town come into a world with the first who go there
         settle(world, road["house"])
     powers.sits(world, region, road["title"])
-    return kept(world, region, road["title"], road["about"], road.get("keeper"), {"level": road["level"]})
+    place = kept(world, region, road["title"], road["about"], road.get("keeper"), {"level": road["level"]})
+    if "house" not in road:
+        settle_city(world, region, road["title"])
+    return place
 
 
 def hard(level: int, one: dict) -> int:

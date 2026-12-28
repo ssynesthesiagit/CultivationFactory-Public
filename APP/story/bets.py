@@ -1,4 +1,4 @@
-"""Money on a bout that others have in front of the player, in what they pay with at home.
+"""Money at the tables of the great cities, or on a bout that others have in front of the player.
 
 How good a side is goes by its levels, as the game's own fights turn out: one level more wins about seven times in ten, two nearly
 nine. Whoever holds the stakes keeps a tenth. A bet is laid as the bout begins, with a press or in the player's own words. If it is a friend's bout, it waits for the friend all the same.
@@ -8,7 +8,7 @@ from __future__ import annotations
 import json
 import re
 
-from . import standing
+from . import cities, mortal, standing
 from .great import NUMBER
 from .world import listed
 
@@ -62,3 +62,61 @@ def settle(scene, marks: list[dict], bet: list[int], sides: list[list[dict]], le
         return BACK.format(**words)
     standing.pay(scene, marks, gets if won == side else -stake, f"the bet on {words['whom']}")
     return (WON if won == side else LOST).format(gets=standing.says(scene, gets), **words)
+
+
+# In a gambling house
+
+COIN = re.compile(r"\b(silver|coppers?|cash|CC|ST|GT|one|two|three|four|five|six|seven|eight|nine|eleven|dozen|all|everything)\b", re.I)
+PLAYS = """Somebody is in a gambling house. Which bet do they lay now, for how much, in which coin? Copy the game and bet from the table. CC is copper, ST silver, GT gold. An unnamed coin is copper. NOTHING if they name no sum, only ask or watch, or speak of an earlier bet.
+
+On the table: Through the Breach: the red boat; Through the Breach: the black boat
+What they do: Five silver on red.
+Answer: Through the Breach: the red boat | 5 ST
+
+On the table: A Service for Two: two cranes; A Service for Two: two carp
+What they do: I ask what a gold on the carp would pay.
+Answer: NOTHING
+
+On the table: A Service for Two: two cranes; A Service for Two: two carp
+What they do: I push ten towards the cranes.
+Answer: A Service for Two: two cranes | 10 CC
+
+On the table: The Crossing: left bank; The Crossing: right bank
+What they do: Everything I have on the left bank.
+Answer: The Crossing: left bank | ALL"""
+LAID = 'root ::= "NOTHING" | ({}) " | " ("ALL" | [0-9]+ " " ("CC" | "ST" | "GT"))'
+
+
+def tables(scene) -> list[dict]:
+    return [one for one in cities.here(scene).get("tables", ()) if one["at"] == scene.place["name"]]
+
+
+def page(scene) -> str:
+    return "\n".join(f"{game['title']}, stakes {mortal.coins(game['low'])} to {mortal.coins(game['high'])}. {game['how']} For one, stake included: " + "; ".join(f"{what} pays {pay:g}" for what, pay, _ in game["bets"]) + ". Only the game settles a bet." for game in tables(scene))
+
+
+def lays(scene, words: str, ask) -> str:
+    """Settle a bet at the table where the character stands. These stakes always come out of their purse, never their merit."""
+    if not (LAYS.search(words) or NUMBER.search(words) or COIN.search(words)) or not (games := tables(scene)):
+        return ""
+    bets = {f"{game['title']}: {what}": (game, what, pay, chance) for game in games for what, pay, chance in game["bets"]}
+    bet, _, much = ask(PLAYS, f"On the table: {'; '.join(bets)}\nWhat they do: {words}\nAnswer:", LAID.format(" | ".join(map(json.dumps, bets)))).partition(" | ")
+    if not much:
+        return ""
+    one = scene.actor
+    game, what, pay, chance = bets[bet]
+    if much == "ALL":
+        much = f"{one['data']['coin']} CC"
+    count, unit = much.split()
+    stake = int(count) * mortal.COINS[unit]
+    if not game["low"] <= stake <= game["high"] or stake > one["data"]["coin"]:
+        reason = f"stakes run from {mortal.coins(game['low'])} to {mortal.coins(game['high'])}" if not game["low"] <= stake <= game["high"] else f"{one['name']} has only {mortal.coins(one['data']['coin'])}"
+        scene.marks.append({"type": "coin", "text": f"No bet: {reason}"})
+        return f"(The dealer refuses {much} on {what} and says why: {reason}. No money changes hands.)"
+    scene.on_coin(scene.marks, one["name"], f"-{stake} CC", f"on {what}")
+    result = "loses the stake"
+    if mortal.chance.random() * 100 < chance:
+        paid = round(stake * pay)
+        scene.on_coin(scene.marks, one["name"], f"+{paid} CC", f"from {game['title']}")
+        result = f"wins and gets {mortal.coins(paid)} back, stake included"
+    return f"(At {game['title']}, {one['name']} lays {much} on {what} and {result}. Show how it falls and the money changing hands.)"

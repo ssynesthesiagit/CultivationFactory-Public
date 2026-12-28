@@ -78,8 +78,9 @@ def cities(scene) -> list[dict]:
     """The home town and the cities, for the map."""
     one, sheet, now = scene.actor["data"], scene.land["map"], atlas.spot(scene)
     home = atlas.seats(scene.land["key"])[sheet["town"]] | {"by": atlas.where(scene).get("by", "")}
+    visited = {home["title"], atlas.here(scene).get("title"), *one.get("been", [])}
     camp = lambda town: {"moves": atlas.SEASON - scene.world.now // DAY % atlas.SEASON, "stops": [atlas.stands(town["at"], season * atlas.SEASON * DAY) for season in range(atlas.YEAR)]}
-    return [{**{key: town[key] for key in ("title", "about", "by", "days", "walk", "fare", "poor")}, "at": (at := atlas.stands(town["at"], scene.world.now)), "house": "house" in town and {key: town[key] for key in ("sect", "order", "size", "known")}, "been": town["title"] in (home["title"], *one.get("been", [])), "here": at == now, "camp": town["grounds"] and camp(town), "power": powers.card(scene.world, scene.land["key"], town["title"]), "gate": walls.told(scene, town)}
+    return [{**{key: town[key] for key in ("title", "about", "by", "days", "walk", "fare", "poor")}, "at": (at := atlas.stands(town["at"], scene.world.now)), "house": "house" in town and {key: town[key] for key in ("sect", "order", "size", "known")}, "been": (been := town["title"] in visited), "here": at == now, "camp": town["grounds"] and camp(town), "power": powers.card(scene.world, scene.land["key"], town["title"], been), "gate": walls.told(scene, town)}
             for town in (home | atlas.told(scene, home), *atlas.known(scene, atlas.cities(scene.land["house"])))]
 
 

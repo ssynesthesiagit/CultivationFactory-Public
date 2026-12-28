@@ -83,13 +83,13 @@ Beyond the northern forts there is one more, which is on no list, and the rider 
 - What comes out of the snow in the evening has the faces of the last visitors and excellent manners, and asks to be let in.
 - The letters are orders to open the gate. They are genuine.
 
-## The Gate of Eaten Fruit
-10 | 33.2 89.6 | by barge, by mule, and at last behind somebody who knows where to step
-The Fruit Bearer | A clanswoman of 50 with ash on her bare arms, who sets her basket down and stays beside it. | She is sworn to let nobody through who has come to take. She decides by what they do with the fruit.
-Behind the last fort of the Sun family the jungle opens on a gate that is on no map. The clans leave fruit there at dusk, and in the morning it has been eaten, neatly, with a knife.
-- The Suns have sent a hundred axes to the gate, under a captain with a homesick boy's letter in his sleeve.
-- The gate opens to both sides, and the trees from in there have begun to come and look out.
-- Somebody goes in ahead of them, with their walk and their voice, and is greeted as the one who was expected.
+## The Noon Field
+10 | 33.2 89.6 | by barge, by mule, and at last with a wet cloth over the face
+The Water Bearer | A woman of 50 with ash on her bare arms, who sets her yoke down and stays beside it. | She is sworn to let nobody through who has come to take. She decides by what they do with the last cup.
+On the last field before the southern wall it has been noon for three hundred years. A Sun general held the sun up there until a battle should be won, and nobody was left to tell it that it might go down.
+- The soldiers of both sides still stand there, dried to the bone and very polite, and each of them asks every visitor who has won.
+- Shadows have begun to come out of the field at night. They have been without people for a long time, and they take the first who walks by without a lamp.
+- The Suns have sent a hundred spades to dig the general out, under a captain with a homesick boy's letter in his sleeve. On the third day the field was twice as large.
 
 ## The Golden Forge
 11 | 23.9 38.4 | by post cart to where the road ends, and then after the smoke

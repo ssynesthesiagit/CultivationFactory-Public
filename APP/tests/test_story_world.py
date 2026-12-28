@@ -17,7 +17,7 @@ import pytest
 from combat import aspect_versions
 from creation.forging import PIECES
 from creation.ways import Ways
-from story import afar, arts, atlas, beasts, body, book, caves, cores, crossing, danger, dao, days, doors, fight, folds, forming, fresh, gm, great, ground, halls, heights, herbs, hidden, houses, insight, journal, manuals, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, routes, scars, sect, signs, slip, souls, standing, stones, table, tales, treasures, trial, voice, walls, war
+from story import afar, arts, atlas, beasts, bets, body, book, caves, cities, cores, crossing, danger, dao, days, doors, fight, folds, forming, fresh, gm, great, ground, halls, heights, herbs, hidden, houses, insight, journal, manuals, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, routes, scars, sect, signs, slip, souls, standing, stones, table, tales, treasures, trial, voice, walls, war
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 QI = "Qi Cultivation"  # the path that everybody walks here who wakes
@@ -2918,6 +2918,7 @@ def test_a_cave_is_taken_in_one_bout_and_others_come_for_it(play, monkeypatch):
     before, (seen, told) = gathered(seen), sleeps()
     assert seen["place"]["name"] == "Kettle Hole" and gathered(seen) == before + 2 * caves.WARMTH and "slept in their own room" in told and not seen["fight"]  # for a season nobody may ask for it
     with world.saving():
+        unthreatened(world, who)
         world.set("clock", world.now + days.SEASON * 1440)
     seen, told = sleeps()
     assert "before the door of Kettle Hole" in told and seen["fight"]["bout"] and cave(seen, "Kettle Hole")["mine"]
@@ -3212,3 +3213,138 @@ def test_a_promise_falls_due_and_is_broken_if_nobody_keeps_it(play, monkeypatch)
     assert [one["state"] for one in play.game.view(who["party"], who["player"])["promises"]] == ["broken"] * 2 and world.bond(shen["id"], who["player"]) == -3
     assert [one["about"].partition(" (")[0] for one in world.broke(world.thing(who["player"]))] == ["bring Old Shen his oar"]  # the meal that he did not give them is nothing that Heaven holds against them
     assert any("Old Shen did not keep a promise to" in row["text"] for row in world.rows("SELECT text FROM event"))
+
+
+def test_the_great_cities_fit_together(play, monkeypatch):
+    names, games = set(), set()
+    for land in mortal.LANDS:
+        towns = {cities.key(town): town for town in atlas.towns(land)}
+        assert len(cities.files(land)) == len(list((cities.FOLDER / land).glob("*.md")))
+        for key in cities.files(land):
+            town = towns[key]
+            city = cities.get(land, town)
+            assert city["name"] == town and city["size"] in ("great", "town")
+            ruler, rich, places = atlas.towns(land)[town], city["powers"], city["places"]
+            people = {one["name"] for one in city["people"]}
+            great = city["size"] == "great"
+            assert city["trades"] and len(people) == len(city["people"])
+            if great:
+                assert len(places) >= 9 and len(people) >= 12 and len(rich) >= 5
+            else:
+                village = land == "yamato" and town in ("Dog Ferry", "Hot Tiles")
+                assert 4 <= len(places) <= (8 if village else 6) and 5 <= len(people) <= (10 if village else 7) and 2 <= len(rich) <= 3
+            assert not names.intersection(people) and not names.intersection(rich) and not people.intersection(rich)
+            names.update(people, rich)
+            assert all(person["at"] in places for person in city["people"])
+            dealers = [one for one in city["people"] if "wares" in one]
+            assert len(dealers) >= 2 if great else len(dealers) <= 1
+            assert all(one["wares"] in {0: (3, 4, 5, 6), 1: (2, 3), 2: (1,)}[one["grade"]] for one in dealers) and sum(one["grade"] == 2 for one in dealers) <= 1
+            assert len({one["trade"] for one in rich.values()}) == len(rich)
+            for name, one in rich.items():
+                assert name.removeprefix("The ") != ruler["house"] and one["head"] in people and 1 <= one["level"] < ruler["level"] and one["level"] <= 14
+                assert {one["against"][0], one["with"][0]} <= rich.keys() - {name}
+            assert not city["tables"] or (len(city["tables"]) >= 2 if great else len(city["tables"]) == 1)
+            for game in city["tables"]:
+                assert game["title"] not in games and game["at"] in places and 0 < game["low"] <= game["high"] and len(game["bets"]) >= 2
+                games.add(game["title"])
+                assert all(0 < chance <= 100 and 80 <= round(pay * chance, 8) <= 97 for _, pay, chance in game["bets"])
+            assert len(city["goings"]) >= 10 and len(city["schemes"]) >= 4 and len(city["matters"]) >= 5 if great else (len(city["goings"]), len(city["schemes"]), len(city["matters"])) == (5, 1, 2)
+            effects = {one["effect"] for one in city["schemes"]}
+            assert effects <= {"trade", "head", "none"} and (not great or len(effects) == 3)
+            for one in city["schemes"]:
+                assert one["one"] in rich and one["other"] in rich.keys() - {one["one"]} and one["size"] in powers.PAYS and all(place in places for place, _ in one["clues"])
+            assert all(len(ways) == 2 and all(line.format(who="A", name="B") for line in (text, *ways)) for text, ways in city["matters"].items())
+
+    who, world = disciple(play, land="jambudvipa/coats")
+    scene = gm.Scene(world, who["party"], who["player"])
+    town, city = "Kshetrapala Watch", cities.here(scene)
+    assert not scene.city and city["name"] == town and world.thing(world.town(scene.place["id"]))["name"] == "Borrowed Coats"
+    assert "THE RICH OF Kshetrapala Watch" in powers.page(scene) and len(cities.page(scene, town, []).split()) <= 300
+    assert next(card for card in crossing.cities(scene) if card["title"] == town)["power"]["trades"] == city["trades"]
+    assert world.named("Palash Nimgaon", "person")["data"]["grade"] == 1
+    near = scene.nearby()
+    assert len(near) == 14 and sum(row["name"] in city["places"] for row in near) == 7
+    assert any(row["name"] in {spot["name"] for spot in scene.land["places"]} for row in near)
+    assert any(going in corner for corner in scene.corners() for going in city["goings"])
+    assert any(line in corner for corner in scene.corners() for line in scene.land["corners"])
+    with world.saving():
+        world.set("clock", world.now + 60)
+        assert scene.nearby() == near
+        hidden_place = next(name for name in city["places"] if name not in {row["name"] for row in near})
+        for name in city["places"].keys() - {hidden_place}:
+            world.learns(scene.ids, world.named(name, "place")["id"])
+        assert hidden_place in {row["name"] for row in scene.nearby()}
+        with monkeypatch.context() as now:
+            now.setattr(hidden, "falls", lambda chance: chance == 1 / 2)
+            matter = pace._matter(scene, "", world.now)[2]
+            assert any(matter["behind"] in ways for ways in city["matters"].values())
+        plot = world.thing(powers.inside(world, scene.land, town, world.now))
+        assert plot["hidden"] in powers.page(scene)
+        world.set("clock", world.now + 60)
+        assert plot["about"] in [row["text"] for row in scene.news(60)]
+    play.act(who, "The crows line up.", "TIME | 1 minute\nGO | The Mixed Perch")
+    scene = gm.Scene(world, who["party"], who["player"])
+    assert not scene.city and "The Blind Harrow" in bets.page(scene) and "Three Hops Late" in [one["name"] for one in scene.people()]
+    assert plot["hidden"] in powers.page(scene) and len(scene.nearby()) == 14
+
+
+def test_a_life_in_hakata(play, monkeypatch):
+    who, world = disciple(play, land="yamato/kagemori", coin=1500)
+    land, city = mortal.region("yamato"), cities.get("yamato", "Hakata")
+    scene = lambda: gm.Scene(world, who["party"], who["player"])
+    card = lambda: next(town["power"] for town in crossing.cities(scene()) if town["title"] == "Hakata")
+    seen = play.act(who, "A ship comes in.", "TIME | 1 minute", kind="travel", text="Hakata")
+    assert seen["map"]["in"] == "Hakata" and card()["trades"] == city["trades"] and not bets.page(scene())
+    assert "holds" not in powers.card(world, "yamato", "Hakata")
+    for person in city["people"]:
+        one = world.named(person["name"], "person")
+        assert world.thing(one["place"])["name"] == person["at"] and world.town(one["place"]) == seen["place"]["id"] and one["hidden"] == person["hidden"]
+        if "wares" in person:
+            stock = [item for item in treasures.among(scene().items(one["id"])) if item["data"]["treasure"]["kind"] != "map"]
+            assert len(stock) == person["wares"] and one["data"]["grade"] == person["grade"] and all(treasures.price(item) > 0 for item in stock)
+    with world.saving():
+        world.change(one["id"], state="gone", place=None)
+        steps = world.named("The Porcelain Steps", "place")
+        world.change(steps["id"], about="The dishes are gone.")
+        roads.there(world, "yamato", atlas.called("yamato", "Hakata"))
+        assert world.thing(steps["id"])["about"] == "The dishes are gone."
+        assert world.thing(one["id"])["state"] == "gone" and not world.thing(one["id"])["place"]
+    assert all(any(going in corner for going in city["goings"]) for corner in scene().corners())
+    with monkeypatch.context() as now:
+        now.setattr(hidden, "falls", lambda _: True)
+        assert {pace.drawn(world, scene().land["house"], "A", "B", "A town", town="Hakata")["text"] for _ in city["matters"]} == {text.format(name="A", who="B") for text in city["matters"]}
+    seen = play.act(who, "You climb into the wreck.", "TIME | 1 minute\nGO | The Keel Upstairs", text="I climb up to The Keel Upstairs.")
+    assert "- The Keel Upstairs, nearby: A wreck" in play.asked[-2] and "There: Uroko Shichi: A demon" in play.asked[-2]
+    assert "Uroko Shichi" in powers.page(scene()) and "the red boat pays 2.2" in bets.page(scene())
+    assert len(cities.page(scene(), "Hakata", []).split()) <= 300
+    before = seen["you"]["coin"]
+    for roll, answer, words, gain, told in ((.2, "5 ST", "Five silver", 60, "wins and gets"), (.8, "5 ST", "Five silver", -50, "loses the stake"), (.2, "1 CC", "One copper", 0, "stakes run from"), (.2, "50 GT", "Fifty gold", 0, "has only")):
+        with monkeypatch.context() as now:
+            now.setattr(mortal.chance, "random", lambda: roll)
+            seen = play.act(who, f"Through the Breach: the red boat | {answer}", "The boat comes out.", "TIME | 1 minute", text=f"{words} on the red boat.")
+        assert told in play.asked[-2] and seen["you"]["coin"] == before + gain
+        before += gain
+    with monkeypatch.context() as now, world.saving():
+        now.setattr(mortal.chance, "choice", lambda rows: next(one for one in rows if one["effect"] == "trade"))
+        plot = world.thing(powers.inside(world, land, "Hakata", world.now))
+    data = plot["data"]
+    assert card()["holds"][data["other"]] == "the fence rents" and plot["hidden"] in powers.page(scene())
+    with world.saving():
+        for place, clue in data["clues"]:
+            unthreatened(world, who)
+            here = scene()
+            assert clue in mysteries.looks(here, [], plot["name"])[1] and here.place["name"] == place
+            here.keep()
+        here = scene()
+        assert powers.sides(here, [], powers._sides(plot)[1]) and world.thing(plot["id"])["state"] == "done"
+    assert "the fence rents" in card()["holds"][data["one"]] and "White Chip Bank: the fence rents" in powers.page(scene()) and "lost the fence rents" in powers.page(scene())
+    assert world.one("SELECT reach FROM event WHERE text=?", f"Hakata: {data['done']}")["reach"] == "region"
+    with world.saving():
+        for _ in city["schemes"][1:]:
+            plot = world.thing(powers.inside(world, land, "Hakata", world.now))
+            assert plot["data"]["effect"] != "trade"
+            powers._ends(world, land, plot, world.now, True)
+        head = cities.today(world, "yamato", "Hakata")["Rush Coat Brotherhood"]["head"]
+        assert head != "Kusune Hama" and world.thing(world.named(head, "person")["place"])["name"] == "The Rush Baths"
+        later = world.thing(powers.inside(world, land, "Hakata", world.now))
+        assert later["data"]["effect"] in ("head", "none") and later["data"]["one"] in city["powers"] and later["data"]["other"] in city["powers"]

@@ -10,7 +10,7 @@ import traceback
 
 from combat.busy import busy
 
-from . import afar, arena, arts, atlas, beasts, book, caves, cores, crossing, danger, dao, days, doors, fight, folds, forming, fresh, gm, great, ground, halls, heights, herbs, houses, journal, manuals, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, scars, sect, slip, souls, standing, stones, tales, treasures, trial, voice, walls, war
+from . import afar, arena, arts, atlas, beasts, bets, book, caves, cores, crossing, danger, dao, days, doors, fight, folds, forming, fresh, gm, great, ground, halls, heights, herbs, houses, journal, manuals, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, scars, sect, slip, souls, standing, stones, tales, treasures, trial, voice, walls, war
 from .world import DAY, GONE, HOUR, SPAN, World, clock_label, counted, listed, named, tale
 
 # What the game itself has settled before a passage of this kind is told, so that no record may count it again. USES: what pills and charms are left
@@ -77,6 +77,10 @@ class Table:
         for land in mortal.LANDS:
             for house in (land, *(house for house in houses.every(land) if self.world.named(mortal.region(house)["sect"], "place"))):
                 roads.settle(self.world, house)
+            visited = {self.world.town(one["place"]) for one in self.world.things("kind='player' AND region=? AND state=''", land)}
+            for place in self.world.things("kind='place' AND region=? AND place IS NULL", land):
+                if place["id"] in visited or "keeper" in place["data"]:
+                    roads.settle_city(self.world, land, place["name"])
         threading.Thread(target=self._wake, daemon=True).start()
         for party, turn in (self.world.setting("playing") or {}).items():  # the game was stopped in the middle of these turns
             self.play(int(party), *turn)
@@ -396,7 +400,7 @@ class Table:
                 thing, used = treasures.called(scene, text, self._judge) if kind == "you" else ("", None)
                 found = found or (treasures.found(scene, text, self._judge) if kind == "you" else "")
                 page = (journal.asks(scene, text), tales.draws(scene, text)) if kind == "you" else ()
-                laid = fight.lays(scene, text, self._judge) if kind == "you" else ""
+                laid = fight.lays(scene, text, self._judge) or bets.lays(scene, text, self._judge) if kind == "you" else ""
                 deed = dao.answers(scene, text, self._judge) if kind == "you" and not talk and ("onward" in beat or self._counts(scene)) else {}
                 asked, passage, called, rolls, leap = self._ask(party_id, scene, model, text, kind, "\n".join(told for told in (*(told for _, told in untold if kind == "you"), acts, art, thing, found, *page, laid, pace.absent(scene, text)) if told), beat, struck, deed)
                 with world.saving():
