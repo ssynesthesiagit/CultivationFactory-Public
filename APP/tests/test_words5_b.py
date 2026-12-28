@@ -168,3 +168,20 @@ def test_bond_scores_precede_companion_attack_numbers():
     assert (beast.saving_throws['STR'], beast.saving_throws['WIS']) == (5, 4)
     hit = next(a for a in f.e.action_catalog.values() if a.owner_id == beast.entity_id and a.display_name == 'Companion Strike')
     assert hit.parameters['typed']['numbers']['attack_bonus'] == 9
+
+
+def test_only_the_first_armament_origin_halves_qi_rounded_up():
+    from tests.test_powers_path_qi import ARMAMENT, F, LINK, QI, _buttons, _turn, _use
+    bind = "tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_bind"
+    f = Fight([*ARMAMENT, LINK, F + 'nascent_soul', F + 'the_decree_rides_the_blade', bind], cl=31, qi=12)
+    f.foe.current_hp = f.foe.maximum_hp = 2000
+    _use(f, 'Domain Armament: Slashing at 6,6')
+    f.e.end_turn()
+    _turn(f, 5)
+    assert _use(f, 'Shadow Bind', FOE) == 3
+    _use(f, 'Nascent Armament')
+    remote, = _buttons(f, 'Shadow Bind', FOE)
+    assert remote.metadata.get('effect_origin') and _use(f, remote.display_name, FOE) == 2
+    f.me.resources[QI] = 3
+    _use(f, 'Remote Technique Origin')
+    assert not _buttons(f, 'Shadow Bind', FOE)

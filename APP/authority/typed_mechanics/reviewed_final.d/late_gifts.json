@@ -26743,6 +26743,7 @@
    "options": []
   },
   "tianxia.subpath.qi.venomous_poison_cultivator.feature.a_kingdom_under_the_skin": {
+   "automation_coverage": "FULL",
    "text_sha256": "1373d8613786476b9295b1dd282cb5dc749073020fe06ff6ba94420c97b1e508",
    "activation": {
     "economy": "passive",

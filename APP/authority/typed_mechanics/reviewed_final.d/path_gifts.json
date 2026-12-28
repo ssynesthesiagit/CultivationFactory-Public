@@ -455,6 +455,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.path.qi_cultivation.feature.the_decree_rides_the_blade": {
+   "automation_coverage": "FULL",
    "text_sha256": "bc2a7cf550a1ce6df60a5ecf7dc0dc8208afd7958d66d3cb8fd4b4f720d1c7d5",
    "activation": {
     "economy": "passive",

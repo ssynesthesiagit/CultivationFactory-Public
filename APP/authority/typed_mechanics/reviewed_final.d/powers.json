@@ -44599,7 +44599,7 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.puppetry.core_stagecraft_substitutions": {
    "text_sha256": "6c23ff533d5df78cf180e8cbbfb0bd0b0c5e71567b546a33514b6362dd9bc8bd",
@@ -185725,7 +185725,7 @@
    "target": {
     "kind": "self"
    },
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.wondrous.301.spectacles_of_the_late_magistrate": {
    "text_sha256": "24e504b7c2fe1b9976f5823105757499617d9572b4af9f6d06c0f25e70ce816c",

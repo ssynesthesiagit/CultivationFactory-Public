@@ -75,3 +75,28 @@ def test_course_joins_the_user_to_the_aim_through_wall_points():
     f.e._apply_condition(f.me, zones.WALL_PLAN, 'test', ME, expires_on='UNTIL_REMOVED', data={'points': [[bend.x, bend.y]]})
     cells = zones.wall_cells_for(f.e, f.me, aim, 120, 10, course=True)
     assert cells[0] == start and bend in cells and aim in cells and len(cells) == 14
+
+
+def test_swarm_walks_through_a_gap_but_cannot_finish_in_it():
+    from tests import test_powers_puppets as p
+    e, _, _, vessel = p._fight(p.P + 'control_grapple_swarms#paper_soldier_battalion', foe=(11, 6))
+    e.grid.blocked.update((6, y) for y in range(20) if y != 6)
+    e.typed_control_modes = {vessel.entity_id: 'LOCAL_AUTO'}
+    p._turn_of(e, vessel.entity_id)
+    vessel.summon['swarm'] = False
+    assert not p._buttons(e, 'Move to 7,6')
+    vessel.summon['swarm'] = True
+    assert not p._buttons(e, 'Move to 6,6')
+    p._use(e, 'Move to 7,6')
+    assert vessel.position == p.Position(x=7, y=6)
+
+
+def test_swarm_stands_in_part_of_a_large_foe_and_marks_it():
+    from tests import test_powers_puppets as p
+    e, _, foe, vessel = p._fight(p.P + 'control_grapple_swarms#paper_soldier_battalion', foe=(8, 6))
+    e.actor_footprints[foe.entity_id] = e._footprint(vessel).model_copy(deep=True)
+    p._turn_of(e, vessel.entity_id)
+    p._use(e, f'Move to {foe.position.x - 1},{foe.position.y}')
+    assert set(e._actor_cells(vessel)) & set(e._actor_cells(foe))
+    p._turn_of(e, foe.entity_id)
+    assert any((c.data or {}).get('mark') == 'Tension Mark' or 'tension' in c.condition_id.lower() for c in foe.conditions.values())
