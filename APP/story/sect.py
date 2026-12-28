@@ -26,10 +26,10 @@ FINE, WORK = 25, 5  # merit, and days
 HARD = {"argue": ("Persuasion", 10), "lie": ("Deception", 12)}  # what it is rolled with, and against what: 2 more for everything that is written down
 STEPS = ("", "fine", "work", "pain", "shame", "out")
 PLEAS = {"own": ("Own up", "owns up to all of it, and says nothing for themselves"), "argue": ("Argue", "says how it came about, and what speaks for them"), "lie": ("Lie", "says that it was not so")}
-ASKED = {"medicine": "to be seen by the physician of the house", "leave": "for leave", "backup": "for help with the next duty", "archive": "to be let in to the books"}
+ASKED = {"medicine": "to be seen by the physician", "leave": "for leave", "backup": "for help with the next duty", "archive": "to be let in to the books"}
 
 CALL = "Word has come from the {sect}, by whoever carries such things there, and it is said so that others hear it: {name} is to stand before {judge} within {days} days and answer for this: {what}. How such a thing ends is told in low voices."
-GONE = "Word has come from the {sect}. {judge} has waited for {name}, and has settled it without them. {out} {name} belongs to no house any more, and people here already know it."
+GONE = "Word has come from the {sect}. {judge} has waited for {name}, and has settled it without them. {out} {name} is one of theirs no longer, and people here already know it."
 LOST = "{master} is no longer {name}'s master. {leaves}"
 CHORE = """({name} has done a turn of duty: {title}, at {place}, {hours} hours of it. {about} {came}{seen} It is {when}. Write the work in two or three sentences, what it does to the hands or the back, and then this one thing close up. 100 to 160 words.)"""
 SEEN = (" {who} has seen it and thinks the worse of {name} for it.", " {who} has seen how {name} works, and thinks the better of them for it.")
@@ -39,9 +39,9 @@ PUPIL = """({name} has gone to {master}, at {place}, and has asked to be taken a
 TAKEN = "{master} takes them. In {master}'s own words: \"{says}\" A pupil of {master} may never do this, and {name} is told so to their face: {forbids}"
 NOT_TAKEN = "{master} does not take them, and says why in one sentence that {name} will still hear tonight."
 PETITION = """({name} has handed in a petition at {at}, {asked}, and has waited an hour for the answer. {came} It is {when}. Write who read it and how long they took over it, and what the answer was. 100 to 140 words.)"""
-QUIT = """({name} has given back what belongs to the {sect} and has walked out by its gate for good. From now on they belong to no house, and whoever cultivates without one is hunted. It is {when}. Write what they had to lay on the table, who saw them go, what one of them said, and the road outside.)"""
+QUIT = """({name} has given back what belongs to the {sect} and has walked out by its gate for good. From now on they stand alone, and whoever cultivates alone is hunted. It is {when}. Write what they had to lay on the table, who saw them go, what one of them said, and the road outside.)"""
 PAGE = """{name} IN THE {sect}: {rank}. What goes with it: {rights} Ranks, stipends, masters, hearings and who is put out are settled by the game when the player asks for it by a button. Until then people talk of them, and nobody grants, takes or promises any."""
-BREACH = """BREACH | {who} | what they did, as in: struck a cook (only if {name} did something in this passage, before somebody who will say so, for which a disciple has to answer: struck or robbed one of their own house, or broke its one law, "{law}"{or_})"""
+BREACH = """BREACH | {who} | what they did, as in: struck a cook (only if {name} did something in this passage, before somebody who will say so, for which a disciple has to answer: struck or robbed one of their own, or broke its one law, "{law}"{or_})"""
 
 FITS = """You know what a master looks for in a pupil, and what somebody has done when it counted. Say whether the master would see it in them.
 FITS: one of the deeds at least is of that kind, in its spirit, though it happened elsewhere and to other people.
@@ -83,7 +83,7 @@ def gates() -> list[dict]:
     """For the front page: the lands where one can be born, and in each the houses whose trial one can take, its own first."""
     gate = lambda land: {**{key: land[key] for key in ("house", "sect", "order", "size", "known", "creed", "law")}, "town": land["map"]["town"], "trial": land["starts"]["trial"], "head": {key: land["head"][key] for key in ("name", "title", "fame")},
                          "ways": [each["way"].removeprefix("Way of ") for each in texts(land["house"])["masters"]]}
-    return [{**{key: mortal.region(land)[key] for key in ("key", "name", "native", "hanzi", "line", "starts")}, "houses": [gate(mortal.region(each)) for each in (land, *houses.every(land))]} for land in mortal.LANDS]
+    return [{**{key: mortal.region(land)[key] for key in ("key", "name", "native", "hanzi", "line", "tribe", "tribes", "starts")}, "houses": [gate(mortal.region(each)) for each in (land, *houses.every(land))]} for land in mortal.LANDS]
 
 
 # What a disciple is
@@ -110,7 +110,7 @@ def stands(one: dict) -> dict:
     """What is different about a disciple who has been raised: what they are called and what they wear, and what things cost them."""
     has, land = of(one), mortal.region(one["data"]["sect"])
     costs = land["standing"]["disciple"].get("costs", COSTS)
-    grown = {"is": f"{rank(one)['name']} of the {land['sect']}, in {rank(one)['wears']}", "wears": rank(one)["wears"]} if has["court"] else {}
+    grown = {"is": f"{rank(one)['name']} of the {land['sect']}, in {rank(one)['wears']}", "wears": rank(one)["wears"]} if has["court"] or "school" in one["data"] else {}
     return grown | {"costs": costs | {"chamber": round(costs["chamber"] * CHAMBER[has["court"]])} | ({"reading": 0} if has["reads"] else {})}
 
 
@@ -256,7 +256,7 @@ def hearing(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
         fell, has["court"] = has["court"] > 0, max(0, has["court"] - 1)
         for other in _others(scene)[:2]:
             world.feels(other["id"], one["id"], -1, f"had to stand up and be shamed for this: {what}")
-        marks.append({"type": "gone", "text": f"{name} is {rank(one)['name']} again" if fell else f"{name} is shamed before the whole house"})
+        marks.append({"type": "gone", "text": f"{name} is {rank(one)['name']} again" if fell else f"{name} is shamed before everybody"})
     ends = court[STEPS[step]] if step else FREE.format(judge=judge, name=name)
     told = HEARING.format(name=name, judge=judge, at=_here(scene), what=what, how=court["how"], plea=PLEAS[how][1], held=held, speaks=speaks, ends=ends, when=clock_label(world.now))
     if step == 5:
@@ -326,7 +326,7 @@ def raised(scene, name: str, done: bool) -> list[dict]:
     one, has = scene.actor, of(scene.actor)
     if not done:
         has["tested"] = scene.world.now // DAY + AGAIN
-        return [{"type": "gone", "text": f"Not raised to {name}. The house tries nobody twice within {AGAIN} days"}]
+        return [{"type": "gone", "text": f"Not raised to {name}. They try nobody twice within {AGAIN} days"}]
     has.update(court=has["court"] + 1, judged=0)
     serves(one)
     scene.world.happened(f"{one['name']} is {name} of the {scene.land['sect']} now.", place=scene.place["id"], region=scene.party["region"], reach="town", about=scene.ids)
@@ -462,7 +462,7 @@ def petition(scene, marks: list[dict], chosen: str) -> str:
         if much:
             scene.on_coin(marks, name, f"+{5 * much} GT", "for the road")
         marks.append({"type": "done", "text": f"{MONTH * (much + 1)} days of leave, in which nothing is owed"})
-        came = f"They have leave for {MONTH * (much + 1)} days, in which they owe the house nothing{f', and {5 * much} gold taels for the road' if much else ', and not a copper for the road'}."
+        came = f"They have leave for {MONTH * (much + 1)} days, in which they owe no services{f', and {5 * much} gold taels for the road' if much else ', and not a copper for the road'}."
     elif what == "backup":
         has["eased"] = much
         if much:
@@ -514,7 +514,7 @@ def record(scene) -> str:
     if not home(scene):
         return ""
     one, master = scene.actor, _master(scene.world, scene.actor)
-    return BREACH.format(law=scene.land["law"].rstrip("."), who=f"the house, or {master['name']}" if master else "the house", name=one["name"], or_=f"; or did what {master['name']} forbids a pupil: {_own(one, master['name'])['forbids'].rstrip('.')}" if master else "")
+    return BREACH.format(law=scene.land["law"].rstrip("."), who=f"the {scene.land['tribe']}, or {master['name']}" if master else f"the {scene.land['tribe']}", name=one["name"], or_=f"; or did what {master['name']} forbids a pupil: {_own(one, master['name'])['forbids'].rstrip('.')}" if master else "")
 
 
 def meant(scene) -> dict[str, tuple[str, str, str]]:

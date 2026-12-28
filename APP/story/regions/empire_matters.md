@@ -316,6 +316,15 @@ drawn, and comes out when the matter turns.
 - The candidate has been dead for eleven years, and sits the examination every time.
 - It is the first half of something. Whoever has heard it dreams the second half, and says it aloud in their sleep.
 
+## In the examination hall the bowls of millet are jumping, all of them in time. {who} has the floor to sweep and has pointed it out to three officials. A strange girl has slipped in with the candidates. She has taken off one shoe and taps on the paving, listens, and taps again, and under her sash there is something white that is no belt. In an hour the bell will be rung and two hundred people will stand up here at once. {who} has laid an ear on the stone and come up quite pale. "It has asked me how many children are standing on its hand, {name}. What does one answer to that?"
+- The paving was bought cheap. It is a street from a country under the ground, and she is alive, and does not want anybody to be hurt on her. The girl is her daughter.
+- Others down there have found her as well. When the bell rings they will send a blow through her, and through eleven more halls. The contractor's book says which.
+- One tile was replaced with wood years ago, and there nothing jumps. The carpenter who did it knows why he did it.
+
+## {who} wears a cap and has worn it for eleven years, in the house as well, and tomorrow the examiners will have it taken off. A barber who can keep quiet has said what can be done about the ears, and {who} has thanked him and gone out again. There are two hours left in which one could fetch a paper from a cousin at the other end of the town. It says fever, bald, by order of a physician. Somebody has been following {who} since the barber's. "Would you walk behind me, {name}? Only walk. And if I stop, talk about the weather."
+- It is the barber's boy. His sister wears a cap too, and he wants to ask how one does that, with the examiners.
+- The cousin has sold the paper, and is waiting for {who} with two men from the house that wants the place in the examination for its own son.
+
 # The sect
 
 ## The count of the outer dormitory has come out one too many again, and lots have been drawn for who stays awake and finds out which of the sleepers is not one of them. It has fallen on {name}. {who} was holding the bag. Whoever finds out is let off the paddies until the new moon. The last one who tried says that there is nobody, and has asked to sleep in the stable.
@@ -425,6 +434,16 @@ drawn, and comes out when the matter turns.
 ## Each planting crew owes a song of thanks to the family that gave the seed. The family of this lot has been struck out in red. {who} wants {name} to lead off with a name everybody can safely sing and offers a day clear of the mud. In silence the crew must plant backwards and finish by touch after dark.
 - An old woman at the foot of the bank remembers the tune. She has brought enough little cakes for all her grandchildren.
 - A clerk offers his own family name for use in the song. Sung over a field it gives him a claim on the harvest.
+
+## At breakfast thirty-six little figures have climbed out of the ice chests of the infirmary and have set off uphill. By noon the fever medicine will spoil. The steward has given {who} a butterfly net, and {who} is holding it as if it belonged to somebody else. One of the figures has stopped at the gate, gone back for a pair of spectacles and joined the others again. "They had a contract," says {who}. "A winter of work, and each of them learns something that it could not learn on the mountain. You go and talk to them, {name}. I will ask the fish market about ice."
+- The steward has given them the same lecture each year. What one of them knows they all know in the same moment, and by now they can all recite it.
+- The one with the spectacles reads to an old man who is going blind. Yesterday he asked for a chapter that they had already had. She would like to know why, and would stay for that.
+- The steward has sold the real teacher's place. It was in the contract, and up on the mountain they are very exact.
+
+## Six people are standing before the registrar's window and want their fee back. Each of them can say exactly what they gave up to get here. None of them can say what for. One is wearing the weights with which she has trained for nine years, and was on her way to buy heavier ones when it occurred to her that she did not want to. {who} has sat next to her since the trial and does not recognise her. They all signed for a receipt with the thumb, and a pleasant clerk gave each of them a candied plum. {who}'s own slip is lying in the tray, already stamped. {name}'s is under it.
+- The clerk is a devil and lives on ambition. He used to sit at the foot of the stair, with those who had failed, where it lies about for nothing. Somebody has moved him up here, by order.
+- It is all still there until dusk, in the plums, in his sleeve. One of the six does not want hers back. For the first time in her life she can think of something else.
+- The seal does it, and the seal belongs to the registrar. He has to keep the numbers down, and no great family's child may be among them.
 
 # Their own past
 

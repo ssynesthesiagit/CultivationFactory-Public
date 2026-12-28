@@ -44,8 +44,11 @@ TELLS = " The last paragraph belongs to {name} alone and is the most important o
 HEARTS = {"": "The heart beats on", DEMONIC: "The stone that they carried until now turns inside out with it and is gone, with its hunger and all that it could do. The heart beats on"}
 
 KNOWN = {
-    DEMONIC: """{name} carries a Demonic Core, a stone below the breastbone. It formed when a breakthrough should have killed them and they would not let go of this: {held}. {does} They feel where the nearest thing is that it can feed on, and whether what comes at them is food. It gives them no qi and no level, it has nothing to do with devils and their arts, and to take it out would kill them. By the word that people use they are a demon now, though nobody sees it from outside; whoever reads a pulse feels it, and a talisman against demons turns red beside them. In the Empire hunters and clerks come for whoever is found out. In Jambudvipa a demon is a neighbour who pays taxes.""",
-    TENNIN: """{name} carries a Tennin Core, a hard, pale, warm knot below the breastbone. It formed because {gave} {does} They know who near them is in danger or dying, and can give of their own life to others by touch. It gives them no qi and no level, and to take it out would kill them. In Yamato people call somebody like that a Tennin, look after them and expect them to stand between the village and the sea. Elsewhere hardly anybody has a word for it, and some take them for a spirit."""}
+    DEMONIC: """{name} carries a Demonic Core, a stone below the breastbone. {formed} {does} They feel where the nearest thing is that it can feed on, and whether what comes at them is food. It gives them no qi and no level, it has nothing to do with devils and their arts, and to take it out would kill them. By the word that people use they are a demon now, though nobody sees it from outside; whoever reads a pulse feels it, and a talisman against demons turns red beside them. In the Empire hunters and clerks come for whoever is found out. In Jambudvipa a demon is a neighbour who pays taxes.""",
+    TENNIN: """{name} carries a Tennin Core, a hard, pale, warm knot below the breastbone. {formed} {does} They know who near them is in danger or dying, and can give of their own life to others by touch. It gives them no qi and no level, and to take it out would kill them. In Yamato people call somebody like that a Tennin, look after them and expect them to stand between the village and the sea. Elsewhere hardly anybody has a word for it, and some take them for a spirit."""}
+
+
+SLEEPS = " But {name} has no qi yet, and until it wakes the Core sleeps: it does none of this, and {name} feels it as one feels a pebble in a shoe, and is hungry when what it feeds on is near."
 
 
 def nature(one: dict) -> str:
@@ -116,7 +119,10 @@ def breaks(scene, marks: list[dict], roll: dict, severe: bool, ask) -> str:
 def sheet(one: dict) -> list[str]:
     """What the game master has to know of it."""
     core = one["data"].get("core")
-    return [KNOWN[nature(one)].format(name=one["name"], does=_does(core["id"]), **core)] if core else []
+    if not core:
+        return []
+    formed = f"It formed because {core['gave']}" if "gave" in core else f"It formed when a breakthrough should have killed them and they would not let go of this: {core['held']}." if "held" in core else "They were born with it, a child of a demon house."
+    return [KNOWN[nature(one)].format(name=one["name"], formed=formed, does=_does(core["id"])) + SLEEPS.format(name=one["name"]) * (not one["body"]["level"])]
 
 
 def view(one: dict) -> dict | None:
@@ -124,5 +130,6 @@ def view(one: dict) -> dict | None:
     if not (core := one["data"].get("core")):
         return None
     kind, has, (name, _, text) = nature(one), one["body"], _does(core["id"]).partition(": ")
-    return {"kind": NAMES[kind], "name": name, "text": text, "action": beast.imprint(*core["id"].split("."))["action"], "from": core.get("gave") or f"A breakthrough should have killed you, and you held on to this: {core['held']}.",
+    return {"kind": NAMES[kind], "name": name, "text": text, "action": beast.imprint(*core["id"].split("."))["action"], "sleeps": not has["level"],
+            "from": core.get("gave") or (f"A breakthrough should have killed you, and you held on to this: {core['held']}." if "held" in core else "You were born with it, a child of a demon house."),
             "shares": [{"name": each, "text": does} for each, does in beast.core_features(kind, has["pb"], has["die"], has["scores"]["CON"]).items()]}

@@ -7,7 +7,7 @@ they know on a jade tablet, once in a life, which teaches whoever reads it.
 """
 from __future__ import annotations
 
-from . import dao, manuals, mortal, standing
+from . import dao, manuals, mortal, peoples, standing
 from .world import clock_label, recaps
 
 RETURNS = 5  # the first level of the Foundation Realm
@@ -71,8 +71,8 @@ def words(scene) -> dict:
     old = world.thing(one["data"]["past"]["id"])
     died, data = world.one("SELECT * FROM note WHERE thing=? AND kind='change' AND text LIKE 'Died: %' ORDER BY id DESC LIMIT 1", old["id"]), old["data"]
     return {"name": one["name"], "past": old["name"], "born": f"on {clock_label(one['at'])}", "how": died["text"].removeprefix("Died: "), "when": f"on {clock_label(died['at'])}", "place_then": world.thing(old["place"])["name"],
-            "who": f"a {'woman' if one['data']['lean'] == 'f' else 'man'} of {one['data']['age']}, {one['data']['background']}",
-            "what": f"a {'woman' if data['lean'] == 'f' else 'man'} of {data['age']}, {data['aspect']}, once at {mortal.rung(one['data']['past']['level'])}, and this is what that life came to: {dao.words(old)}"}
+            "who": f"a {peoples.called(one)} of {one['data']['age']}, {one['data']['background']}",
+            "what": f"a {peoples.called(old)} of {data['age']}, {data['aspect']}, once at {mortal.rung(one['data']['past']['level'])}, and this is what that life came to: {dao.words(old)}"}
 
 
 def page(scene) -> str:

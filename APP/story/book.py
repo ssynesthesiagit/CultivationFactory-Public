@@ -3,7 +3,7 @@
 Every turn the game looks up the pages that matter and hands them to the game master, who never has to search.
 A page is a ``## Title`` and the paragraph under it. What follows ``Secret:`` is for the game master alone.
 Lines that start with ``- `` are possible answers to a mystery: each new world draws one from every block of them.
-The far places and the cities of a land are pages too (atlas.py).
+The far places and the cities of a land are pages too (atlas.py), and so is what is true in each of the lessons that a school gives (lessons.md).
 An answer may be followed by the signs it gives of itself, each after `` > ``. They become news one after another (days.py).
 """
 from __future__ import annotations
@@ -15,7 +15,7 @@ import re
 from . import atlas, houses, mortal
 
 BOOK, REGIONS = Path(__file__).with_name("book"), Path(__file__).with_name("regions")
-COMMON = ("everywhere", "running")
+COMMON = ("everywhere", "running", "lessons")
 OWN = ("The first evening", "The sect")  # the matters that each house has for itself
 ANSWERS = re.compile(r"(?:^- [^\n]+\n?)+", re.M)
 
@@ -62,9 +62,15 @@ def ref(book: str, title: str) -> str:
     return f"p:{book}:{title}"
 
 
+@lru_cache(maxsize=1)
+def lessons() -> list[tuple[str, str, str]]:
+    """What beginners are taught at every school: the name of the lesson, what is true in it, and how it goes."""
+    return re.findall(r"^## (.+)\nTruth: (.+)\nLesson: (.+)$", Path(__file__).with_name("lessons.md").read_text(encoding="utf-8"), re.M)
+
+
 def _written() -> list[tuple[str, str, str]]:
     return [(file.stem, title.strip(), text) for file in sorted(BOOK.glob("*.md"))
-            for title, text in re.findall(r"^## ([^\n]+)\n(.*?)(?=^#|\Z)", file.read_text(encoding="utf-8"), re.M | re.S)] + [(land, title, text) for land in mortal.LANDS for title, text in atlas.pages(land)]
+            for title, text in re.findall(r"^## ([^\n]+)\n(.*?)(?=^#|\Z)", file.read_text(encoding="utf-8"), re.M | re.S)] + [(land, title, text) for land in mortal.LANDS for title, text in atlas.pages(land)] + [("lessons", title, truth) for title, truth, _ in lessons()]
 
 
 @lru_cache(maxsize=1)

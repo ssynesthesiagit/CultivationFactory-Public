@@ -55,10 +55,10 @@ OWN = {  # errands for one person only, for which nobody pays: what is told of t
               "won": "it has held, and {name} feels in the body what is different from now on. It has a name, {what}, and somebody there says it aloud",
               "lost": "it has not held, and {name} feels in the body exactly where it gave way. Somebody who has watched says what they think of it",
               "head": "To prove {what}", "else": "this way of proving it is gone"},
-    "rank": {"took": "has been sent out to be tried for the next rank of the house, {what}", "along": "is sent along, and will be asked afterwards what they have seen",
+    "rank": {"took": "has been sent out to be tried for the next rank, {what}", "along": "is sent along, and will be asked afterwards what they have seen",
              "won": "{name} is {what} from now on. How that is done there: {how}",
              "lost": "{name} stands before {clerk} at the {at}, who has heard it already, and says how long it will be before anybody tries them again",
-             "head": "The test for {what}", "else": f"it will be {sect.AGAIN} days before the house tries you again"},
+             "head": "The test for {what}", "else": f"it will be {sect.AGAIN} days before they try you again"},
     "master": {"took": "has been asked for something by {what}, whose pupil they are", "along": "goes along, and knows who has asked for it",
                "won": "{name} stands before {what} at {at}, who looks at what has come of it for longer than it needs and is content. {what} says so in very few words, or does something instead of saying it",
                "lost": "{name} stands before {what} at {at} and has to say how it went. {what} will do without it, and thinks the less of them",
@@ -678,7 +678,7 @@ def sell(scene, marks: list[dict], name: str) -> str:
     world, one, kind = scene.world, scene.actor, of(scene)
     item = next(each for each in treasures.among(scene.items(one["id"])) if each["name"] == name)
     paid, clerk = _brings(scene, item), world.named(kind["clerk"], "person")
-    short = " It is worth many times as much, everybody in the room knows it, and there is no more money in the house." * (_asked(scene, item) > TILL)
+    short = " It is worth many times as much, everybody in the room knows it, and there is no more money here." * (_asked(scene, item) > TILL)
     pay(scene, marks, paid, name)
     world.change(item["id"], f"Sold by {one['name']} to {clerk['name']}", holder=clerk["id"])
     scene.on_time(marks, "20 minutes")

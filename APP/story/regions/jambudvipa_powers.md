@@ -6,6 +6,14 @@ Under: The Sneeze Buyers | They blow pepper through the crowd just when the auct
 Foe: Sudarshana | Both claimants to the crown offered the western lime pits with it. Sudarshana sent quarrymen to break up the auction benches. Six are in gaol.
 Friend: Kundavana | The hermits shelter witnesses between hearings in separate huts. The judges bought the wood round those huts for them in perpetuity.
 
+## Chhayapura
+Rule: The Five at the Eaves | Five half-spirit houses | Key-Bearer Ambuja | 13 | At each First Rain every house sends one of its cultivators to sit under the temple roof for a year. Three voices make a law, and the five give the keys to one of their number, who pays the watch. Mortal criers read each appointment out in the square. Whoever disputes it there and wins sends that house home to choose again.
+Wants: Ambuja has measured the river for three years. The next great flood will stand a hand above the doorsteps of the Drip. She wants a spillway through the royal gardens. Red Thread has let the gardens to a barge owner from the Empire, who would like a small Roof for his boats. So her masons have begun from below, at night, and carry the earth out in paint pots.
+Lives: Paint grinders, harness makers and lamp boys live by the Roof, and so does everybody who has a window to let. Letters meant for Chayapura, the city of shade far up in the north, are handed out here once a week, and one family in the Drip lives by carrying them on.
+Under: The Dry Feet | On flood nights they sell people of the Drip a bed inside the wall, and sell each bed four times. The three who were slower sit on the stairs and pay for those as well. | Kuttiyan, who makes the harnesses for the school, tells them which rooms stand empty. A clerk of the watch gets half, and has a room with a window.
+Foe: Garudanest | Two riders from the cliffs flew into the Roof at night, by mistake, as Garudanest says. The Crane's Shadow has kept their birds, and asks who sent them to count the masons.
+Friend: Navadvara | The temple sends its cracked bells down the river, and the school mends them for nothing, since a pupil learns more from a bell than from a jug.
+
 ## Sudarshana
 Rule: The Nine Eaves | White crow lineage | Rim King Vemari | 13 | Vemari led the households home through a white dust storm by calling each from its own roof. They made him king that evening. Crow cultivators command the nine rings and try boundary disputes from the air. Mortal bead counters take attendance on the evening walk. A missing household gets a visit before bed.
 Wants: Vemari has watched the western ditch creeping towards the houses while Chakri carries the stones back. His mother's rookery will go first. He pays a lime burner to fill the ditch at night with white rubble. Tomorrow he will send Chakri to dig a fresh stretch round the rookery with the whole outer guard.

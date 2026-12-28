@@ -87,12 +87,12 @@ Then one line that begins with "Before:", 20 to 40 words: what people have been 
 Then one line of 45 to 75 words, on the day itself: who has come and how, what they want of exactly this place, why nobody can let them have it, and who has called everybody out.
 Then three lines with a dash, 15 to 35 words each: what may really be behind it. Each of them turns the war over, they exclude each other, and they say plainly who did what and why.
 Then one line that begins with "Held:" and one that begins with "Lost:", 15 to 30 words each: what is said everywhere after a fight in which many have died on both sides, if this side has held the place, and if it has lost it. Whatever these say has to be true whichever of the three was behind it."""
-PLOT = """A scheme is what one powerful house does to another behind everybody's back, in a town that belongs to the other. It may be any two houses and any town of this land. Write the {one} for the house that is behind it, the {other} for the one at which it is aimed, and {town} for the town, in curly brackets; the game puts the names there. You may also write {home} for the town of the {one}, and the {under} for the criminals of {town}. Everybody else is called by what they are, without a name, and no town has a sea or a mountain that it might not have.
+PLOT = """A scheme is what one powerful {tribe} does to another behind everybody's back, in a town that belongs to the other. It may be any two {tribe}s and any town of this land. Write the {one} for the {tribe} that is behind it, the {other} for the one at which it is aimed, and {town} for the town, in curly brackets; the game puts the names there. You may also write {home} for the town of the {one}, and the {under} for the criminals of {town}. Everybody else is called by what they are, without a name, and no town has a sea or a mountain that it might not have.
 It takes three weeks, and nobody is told of it. Most people never notice more than something odd.
 First what people in the street call it, three to six words, as a harmless curiosity or a complaint.
-Then the line that stands behind the number, with its size and with what comes of it, copied as it is. "none" means that nothing is different afterwards but what the last line says. "friends": the two houses are bound to each other then, and "foes": they are enemies. "war": they go to war. "serves": the {other} have to serve the {one}. "head": whoever rules the {other} is gone, and somebody else sits there. "office" and a job: the {one} have taken over this job of the state in {town}.
+Then the line that stands behind the number, with its size and with what comes of it, copied as it is. "none" means that nothing is different afterwards but what the last line says. "friends": the two {tribe}s are bound to each other then, and "foes": they are enemies. "war": they go to war. "serves": the {other} have to serve the {one}. "head": whoever rules the {other} is gone, and somebody else sits there. "office" and a job: the {one} have taken over this job of the state in {town}.
 Then the truth in one line of 50 to 80 words, plainly and in the order in which it happens: what the {one} want and why, whom they use for it, what these people do step by step, and what has happened in the end. It is one idea that a clever person would really try, and it may even be good for the town.
-Then three lines with a dash, 15 to 32 words each: what anybody in the town can see of three steps of it, one after the other. Each looks like chance, bad service or gossip. They name neither house, and nobody in them guesses anything. Whoever has read the truth sees at once why it had to happen.
+Then three lines with a dash, 15 to 32 words each: what anybody in the town can see of three steps of it, one after the other. Each looks like chance, bad service or gossip. They name neither {tribe}, and nobody in them guesses anything. Whoever has read the truth sees at once why it had to happen.
 Then three lines that begin with "> ", for somebody who asks and digs: a place, two to five words as on a map, then | and 25 to 48 words on what can be seen, touched, read or heard there. The first shows that it is no accident. The second leads to whoever does it with their own hands. The third leads from there to the {one}, and names them. None of them explains itself.
 Then one line that begins with "Done:", what people say when it has worked, and one that begins with "Failed:", what they say when it has gone wrong, 18 to 40 words each.
 Then one line that begins with "Since:", 8 to 25 words: what is different in {town} from now on, if it has worked."""
@@ -249,7 +249,7 @@ def kinds(key: str) -> dict[str, Kind]:
                     rolls, reads)
 
     def plot() -> Kind:
-        books = [powers.scheme(*block) for land in ("everywhere", key) for block in _blocks((book.REGIONS / f"{land}_plots.md").read_text(encoding="utf-8"))]
+        books = [powers.scheme(*block) for where in ("everywhere", key) for block in _blocks((book.REGIONS / f"{where}_plots.md").read_text(encoding="utf-8").replace("{tribe}", land["tribe"]))]
 
         def rolls() -> dict:
             size, effect = chance.choice([(one["size"], one["effect"]) for one in books])
@@ -259,7 +259,7 @@ def kinds(key: str) -> dict[str, Kind]:
             one = powers.scheme(head, rows[:1] and [f"{rolled['size']} | {rolled['effect']}", *rows[1:]], ways)
             return one if one and _holds(" ".join((one["truth"], *(text for clue in one["clues"] for text in clue))), {"one", "other", "town"}, {"home", "under"}) and _holds(" ".join((head, *ways)), set(), {"town"}) and _holds(" ".join((one["done"], one["failed"], one["since"])), set(), {"one", "other", "town", "home"}) else None
 
-        return Kind(PLOT, {"one", "other", "town"}, books, lambda one: "\n".join((f"## {one['title']}", f"{one['size']} | {one['effect']}", one["truth"], _dashed(one["signs"]), *(f"> {' | '.join(clue)}" for clue in one["clues"]), f"Done: {one['done']}", f"Failed: {one['failed']}", f"Since: {one['since']}")), rolls, reads)
+        return Kind(PLOT.replace("{tribe}", land["tribe"]), {"one", "other", "town"}, books, lambda one: "\n".join((f"## {one['title']}", f"{one['size']} | {one['effect']}", one["truth"], _dashed(one["signs"]), *(f"> {' | '.join(clue)}" for clue in one["clues"]), f"Done: {one['done']}", f"Failed: {one['failed']}", f"Since: {one['since']}")), rolls, reads)
 
     def battle() -> Kind:
         def rolls() -> dict:

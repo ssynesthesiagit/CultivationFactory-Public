@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import re
 
-from . import mortal
+from . import mortal, peoples
 
 KIN = "father|mother|parents?|brothers?|sisters?|sons?|daughters?|child|children|wife|husband|cousins?|uncles?|aunts?|grand(?:father|mother|parents?|son|daughter)|family|kin|orphan|widow|widower"
 TOUCHED = re.compile(rf"\b(?:{KIN}|village|hometown|born|raised|grew up|childhood|came from|come from|years ago|when you were|before you came)\b", re.I)
@@ -101,7 +101,7 @@ def settled(one: dict) -> list[str]:
 
 def right(land: dict, one: dict, known: list[str], passage: str, ask) -> str:
     """The passage, with nothing in it that gives the character another past than theirs. ``ask`` puts a question by itself."""
-    slip = " ".join([f"{one['name']}, {'woman' if one['data']['lean'] == 'f' else 'man'} of {one['data']['age']}.", *settled(one), *known])
+    slip = " ".join([f"{one['name']}, {peoples.called(one)} of {one['data']['age']}.", *settled(one), *known])
     for name in one["data"].get("kin_names", []):
         if re.search(rf"\b{name}\b", passage) and (who := ask(NAMESAKE, LENT.format(settled=slip, passage=passage, name=name), WHO)) != "KIN":
             passage = re.sub(rf"\b{name}\b", mortal.called(land, mortal.chance, "f" if who == "ANOTHER WOMAN" else "m")["name"].split()[-1], passage)

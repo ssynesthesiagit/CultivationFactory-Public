@@ -11,7 +11,7 @@ from fastapi import Body, FastAPI, HTTPException
 from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import gm, models, mortal, own, sect, slip, voice
+from . import gm, models, mortal, own, peoples, sect, slip, tales, voice
 from .body import Bodies
 from .table import Table
 from .world import SPAN
@@ -67,8 +67,9 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
         with lock:
             if all(game.world.things("kind='player'") for game in every):
                 every.append(_open(len(every)))
-        return {"regions": sect.gates(), "worlds": [game.about() for game in reversed(every)], "lives": [life for game in reversed(every) for life in game.lives()],
-                "backgrounds": [row["name"] for row in mortal.backgrounds()]}
+        played = {tales.played(game.world) for game in every}
+        return {"tales": [tale for tale in tales.every(folder) if tale["key"] not in played], "regions": sect.gates(), "worlds": [game.about() for game in reversed(every)], "lives": [life for game in reversed(every) for life in game.lives()],
+                "backgrounds": [row["name"] for row in mortal.backgrounds()], "born": peoples.choices()}
 
     @app.get("/api/story/masters")
     def masters() -> dict:
@@ -97,6 +98,11 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
     @app.post("/api/story/lives")
     def begin(body: dict = Body()) -> dict:
         return once(body, lambda: worlds()[body["world"]].begin(body["life"], body.get("party"), body.get("past")))
+
+    @app.post("/api/story/tales/{key}")
+    def prepared(key: str, body: dict = Body()) -> dict:
+        """Begin a prepared beginning, in the world that nobody has been born in yet."""
+        return once(body, lambda: worlds()[home()["worlds"][0]["number"]].prepared(key))
 
     @app.get("/api/story/lives/{player}")
     def see(player: int, before: int | None = None) -> dict:

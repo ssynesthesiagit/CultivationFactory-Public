@@ -205,3 +205,16 @@ The Shogun has rewarded the {other} for winning a border quarrel by ordering the
 Done: The Shogun's men are eating well. The two clans have sworn to divide the harvest and the cost of every mouth he sends us.
 Failed: The inspector counted the mats and sent half the men to {home}. Each clan now has just enough rice to feed the other's guests.
 Since: Both clans send a steward to {town} to weigh out the border harvest together.
+
+## One More Small Thing
+small | foes
+In {town} there is somebody who stands, and as long as they stand there the {other} need no garrison on that road. The {one} would like to hire them one. Through a temple they send petitioners who know nothing of one another: a boat that has to be held, a fever, a bridge that must not fall before the wedding. Each of them is honest and each is a little heavier than the last. When the one who stands lies down, the {one} will offer spears by the month. The {other} will learn who paid the temple for its kindness.
+- The house by the trees has had visitors on eleven days running, all of them with a good reason and a small present.
+- Somebody was seen sitting down in the middle of the road at noon, and the whole street went indoors so as not to have seen it.
+- A cook has thrown a priest out into the mud with the ladle still in her hand.
+> The temple porch | The petitions are kept in a box in the order in which they are to be sent. Beside each somebody has put down how much it weighs.
+> The house by the trees | The cook has kept count as well. Nobody who came had thought of it alone. A kind man at the temple had told each of them whom to ask.
+> The pilgrims' inn | Forty spears of the {one} have been staying here for a month at the cheap rate, and have been told to be patient.
+Done: There is a garrison in {town} now, and it is paid by the month. The house by the trees is quiet, and people leave rice there and go away on tiptoe.
+Failed: The whole village went up to the temple with a request of its own, and each of them carried a stone. The priest is said to be building a wall.
+Since: The {one} have forty spears on the road at {town}, and nobody goes out to meet what comes down from the trees.

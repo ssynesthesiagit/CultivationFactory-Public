@@ -176,6 +176,14 @@ Under: The Dry Towels | A red stitch in a guest towel means the bearer buys brea
 Foe: Shirasu | Natsue asked the whalers for a day's breath from each household every winter. Tazune refused and recalled the rescue boats. The grandmothers now keep a diving pair ashore for emergencies.
 Friend: Amahara | Okiku taught Natsue's surviving daughter to dive without a line. The daughter has a berth at Okiku's fire whenever she comes ashore.
 
+## Oshima
+Rule: The Kitchen of Oshima | keepers of the rope | Keeper Isuzu | 8 | The nine houses choose who keeps the kitchen, and the Tenth House may give the post away and take it back. Isuzu has had it for eleven years. She once refused to marry him, and he says that this is why. She has the say over who may ask him for anything, and four Body Refiners stand with her at the rope. On land the mortal heads of the houses settle the rest over fish.
+Wants: Isuzu keeps a list of what he has given away, and it has become longer than the list of what he was given. She wants one winter in which nobody asks him for anything. The castle has just sent her a boat with a request, sealed, and very friendly.
+Lives: They fish, they twist rope for half the coast, and they pull in ships. A captain who was saved pays in timber, and four of the nine roofs were decks once.
+Under: The Wet Lanterns | They hang a lamp on the reef on a clear night, wait for the Tenth House to bring the crew in, and help themselves to the cargo in the meantime. | Yasaku of the sixth house, whose own father was pulled out of the water twice, sells the cargo to a factor at Shiomi Bay. The factor tells him which captains are not expected by anybody.
+Foe: Shirasu | The whalers towed a dying whale past the island for the Tenth House to hold, and rowed home to supper. He held it for two days. Oshima has twisted them no rope since then.
+Friend: Sabiura | People who have come home from the seven years go to the beach at Oshima first. The House of Ash lets them, and sends the island its rice before the snow.
+
 ## Shiomi Bay
 Rule: House of Shiomi | Great naval clan | Admiral Shiomi Kiyomune | 22 | Kiyomune drew thirty blockading ships onto a rock with empty fishing boats. The fishermen elected him admiral. From the flooded castle his cultivators command sixty ships and try cases of piracy. Mortal bell keepers follow Tide-Reader Asahi's tables. At the first stroke even the sick go upstairs, bed and all.
 Wants: Asahi told Kiyomune the next great tide would stay in. His nephew is marrying the owner of the only dry ridge within reach of the quays. Kiyomune pays her steward to keep other buyers away. Once the marriage marks are on their fingers he will sound the alarm and move the shipyards onto her land.

@@ -28,6 +28,16 @@ reason | An elephant stopped in the road, looked for a long time, and pointed up
 reason | Everybody in the family was a saint last time. It would be nice to find out what they did with the money.
 reason | Was turned back at the turtles last year, and has thought of the right answer since.
 reason | The river took the house, with the others in it, between supper and the washing up. || Nobody is left. Father, {man}, mother, {woman}, and a brother, {boy}, went by a neighbour's window with the lamp still burning. || Nobody is left but a grandmother, {woman}, alive, who had gone out to scold the river. She still goes, every evening, and it keeps its distance.
+place | The temple drew a name for a free place out of a brass pot. The monkey who drew it had to be chased across three roofs to get it back.
+place | A woman who taught the whole street to swim sold her boat to pay the fee. She wants a letter every month.
+place | The Court of Former Lives found a grandfather still owed nine years of wages. He took the lot in schooling for a grandchild.
+place | Everybody in the lane put in a copper a week. The last four came from the god at the corner.
+place | A pepper merchant pays for one pupil each year in memory of the thief who taught her to count.
+place | The prize for winning the debate at the cattle fair was a place at school. The loser got the bull.
+place | An old pupil left the price of a place to the first person who could read his will. It took six years.
+place | A troupe of players paid the fee in advance for the right to put the first three years on the stage.
+place | A river turtle owed a favour for a net cut in the dark. Yesterday two of her sons came up the steps with the money.
+place | The school owes the village a place each time the river takes the bridge. This was the third good year running.
 kin | Father, {man}, alive, was told by the birth-reader that he had been a king, and has done no work since. Mother, {woman}, alive, was told nothing, for that costs extra. A younger brother, {boy}, is the prince and carries water.
 kin | Mother, {woman}, alive, draws the straightest doorstep in nine streets and speaks to her family in the same manner. Father, {man}, dead of a snake that was only looking for somewhere dry.
 kin | Father, {man}, alive, has not said a word since he lost his voice in a wager, and one can sometimes hear it in the market, selling fish. Mother, {woman}, alive, goes there to quarrel with it.

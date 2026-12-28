@@ -12,11 +12,11 @@ from .world import DAY, HOUR, clock_label, listed
 
 ELSEWHERE = "THE OTHER LANDS: {ways}. Whoever wants to go says so, and then the game takes them there."
 GOES = """({who} {goes} {leaves}, {by}: {days} days on the way. {fare} It is {when} when they arrive. Tell the passage first, in three or four sentences: {about} One thing from it close up: {sight} \
-Then where they arrive: {place}. {looks} {eyes} {hand})"""
+Then, in a paragraph of its own, where they arrive: {place}. {looks} {eyes} {hand})"""
 FIRST = """{name} has never been in {land}. Show it as somebody from {home} sees, hears and smells it for the first time, and say in plain words what each strange thing is, and what the people there mean by it."""
 FOREIGN = " They hear at the first word that {name} comes from another land, and treat them so."
 TRAVELS = """({who} {goes} from {leaves} to {place}, {by}: {days} on the way. {how} It is {when} when they arrive. Tell the way first, in two or three sentences, with one thing from it close up: {sight}. \
-Then {place}. {looks} {eyes} {hand})"""
+Then, in a paragraph of its own, where they arrive and what strikes a stranger there first: {place}. {looks} {eyes} {hand})"""
 CITIES = "OTHER TOWNS that people here speak of, with the days on horses and boats, which cost money, and the days on foot: {names}. Nobody gets there within a passage. Whoever wants to go says so, and then the game takes them there. {map}"
 CHARTED, BARE = "{name} has a painted map of the land.", "{name} has no map of the land, and whoever is asked for the way only points. {none}"
 SAILS = "ship sail sea caravan sledge passage"  # whoever says one of these may mean any of the lands

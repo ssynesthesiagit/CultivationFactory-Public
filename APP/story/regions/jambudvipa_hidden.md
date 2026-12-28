@@ -75,3 +75,21 @@ On a bare plain there is a slit in the noon, and behind it the shadows lie the w
 - Somebody in there has been singing the missing verse, and has it wrong.
 - It has been dreaming them, up to now, and would like to see how it goes on.
 Left there: to wake up one moment before it happens
+
+## The Rooms Behind the Applause
+3 | by bowing to an empty hall after the play, until somebody claps inside one's sleeve
+Wardrobe Mistress Chitra | A thin woman of 70 with pins in her mouth, who measures visitors with her eyes and shakes her head. | She has been dead since the opening night, and has not been told, because nobody else knows where anything hangs.
+Behind the stage there are more rooms than the house has. Cast skins of dancers hang there on pegs, brushed and ticketed by the year, and all the hands are going through their last steps. Somebody has sat down before each of the mirrors and warmed the stool. Out in front the audience is still drawing its breath.
+- One of the skins has gone out by itself. It was seen at the Birth Office, making the signs of an advocate who is dead, and it asked for the right to refuse a role.
+- The one who makes the signs has got them the wrong way round, as if it had learned them in a mirror.
+- One leaves by the stage door, while somebody else is playing, and tonight nobody has a play.
+Left there: to leave a movement standing in the air, so that a blow is answered after one has gone
+
+## High Rain
+11 | over the lip of a waterfall in a boat, while the spray is rising
+Net-Mother Osei | A long, light woman of 60 with a mooring line round each ankle, who lies down on the air to think. | Her city has hauled up a mountain by mistake and can no longer let go of it. She has had the knots counted. There are fewer of them each morning.
+There is sky above and sky below, and a city of boats is falling through it, and has always been. Rain comes past from underneath. In the nets between the boats hangs the top of a mountain with a monastery on it, where they are still at breakfast, and people queue to stand on something that does not move.
+- The monastery takes a fee for each hour of standing still, and everybody who stands there makes the mountain a little heavier.
+- The net has begun to sing. It is one note, and since yesterday it has been higher.
+- A storm that began at home will carry one up again, if one catches the right side of it, and nobody here can say when the next one comes.
+Left there: to tie oneself to something that falls, and to be the lighter of the two

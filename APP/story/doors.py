@@ -12,12 +12,12 @@ from .world import DAY
 AGAIN = 30  # days until whoever lost there may ask once more
 PAGE = "THE GATE OF THE {sect} stands open to {name}, who belongs to no {order}: {line} {way} Nobody comes into the {order} in any other way. Whoever wants that says so, and then the game sees to it."
 WAYS = {True: "Whoever has no power yet is written down there for its trial.", False: "Whoever has qi already has to win a bout there against one of its own."}
-WRITES = """({name} has gone to the gate of the {sect} at {town} and asked for its trial, and has been written down for it. What is believed there: {creed} The one law of the house: {law} The bell for the trial is struck at dawn, at {gate}, and it is {trial}.
+WRITES = """({name} has gone to the gate of the {sect} at {town} and asked for its trial, and has been written down for it. What is believed there: {creed} Their one law: {law} The bell for the trial is struck at dawn, at {gate}, and it is {trial}.
 Tell how {name} comes to where names are written down, who has the brush, what {name} is asked and what two others who want the same say in the queue. Whoever writes says when the bell is struck, and that nobody waits for sleepers. The trial does not begin in this passage.)"""
-ASKS = """({name} has gone up to the {sect} at {town} and asked to be taken in. What is believed there: {creed} The one law of the house: {law} {name} has qi already and is no candidate for the trial, so the custom is a bout in the ring, against one of the house who has come as far as {name}: {foe} ({known}).
+ASKS = """({name} has gone up to the {sect} at {town} and asked to be taken in. What is believed there: {creed} Their one law: {law} {name} has qi already and is no candidate for the trial, so the custom is a bout in the ring, against one of theirs who has come as far as {name}: {foe} ({known}).
 Tell how {name} is let in, what somebody at the gate wants to know about where the qi comes from, how word goes round, and how {foe} takes off the outer coat at {ring}. No blow falls yet.)"""
 STANDS = "({foe} stands at {ring} and waits for {name}, for the bout that decides whether the {sect} takes {name} in. Nobody strikes in this passage; the bout begins when {name} steps in.)"
-TAKEN = " With that {name} is taken in and belongs to the {sect} from now on. {host}, gives them {gives}, {enters}, and says the one law of the house aloud once: {law} Then somebody shows {name} the way to {mat}, and {name} stands there in {wears}."
+TAKEN = " With that {name} is taken in and belongs to the {sect} from now on. {host}, gives them {gives}, {enters}, and says their one law aloud once: {law} Then somebody shows {name} the way to {mat}, and {name} stands there in {wears}."
 SENT = " With that {name} stays outside. They are seen to first, properly, and then led to the gate by the same people who let them in. Whoever has lost there may ask again after {again} days."
 
 
@@ -73,7 +73,7 @@ def fought(scene, marks: list[dict], foe: dict, won: bool) -> str:
         return SENT.format(**words, again=AGAIN)
     data.update(trial="disciple", sect=land["house"], merit=0, house=sect.enters(world))
     data.pop("was", None)
-    world.feels(foe["id"], one["id"], 1, "lost to them in the bout that brought them into the house")
+    world.feels(foe["id"], one["id"], 1, "lost to them in the bout for which they were taken in")
     world.happened(f"{one['name']} won a bout at {words['ring']} and was taken in by the {land['sect']}.", place=scene.place["id"], region=land["key"], reach="region", about=(*scene.ids, foe["id"]))
     marks.append({"type": "trial", "text": f"{one['name']} belongs to the {land['sect']} now"})
     scene.on_go(marks, words["mat"])
@@ -107,7 +107,7 @@ def meant(scene) -> dict[str, tuple[str, str, str]]:
     """What the player's own words may ask for."""
     if not (land := _open(scene)) or _shut(scene, land):
         return {}
-    return {f"Ask the {land['sect']} to be taken in": ("door", "ask join gate trial enter house disciple member student pupil taken take accept belong", "its trial" if scene.rank != "sectless" else "a bout against one of its own")}
+    return {f"Ask the {land['sect']} to be taken in": ("door", "ask join gate trial enter house horde disciple member student pupil taken take accept belong", "its trial" if scene.rank != "sectless" else "a bout against one of its own")}
 
 
 def page(scene) -> str:

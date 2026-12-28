@@ -75,3 +75,12 @@ Under a school that burned with everybody in it, the sums go on down the stair a
 - It has miscounted by one, and has just noticed whom it left out.
 - It has got to nine, and the brush is being dipped.
 Left there: to be passed over by whatever counts the living
+
+## The House of Long Goodbyes
+8 | from the end of a quay after the last ship has sailed, by standing where somebody stood to wave
+Warden Lin Qiuge | A neat person of 50 in mourning white, with a basket of plums on one arm, who smiles at everybody as if they were just leaving. | Warden Lin eats farewells, and has had nothing for nine days, because the people at the gate of late have been crying for show.
+A second row of people stands in the water under the quay and waves back. Behind them lies a town with orchards, clean streets and very quiet dogs, and all who live there are devils. Whatever hangs on the trees has been given up by somebody, of their own will. Nobody has been eaten inside the walls for a hundred years, and there is a brass plate about it.
+- Outside the wall, along the docks, wait those who have been hungry too long, and tell newcomers that they have no choice left.
+- A guild of young people takes travellers home for nothing. They only have to be taught to say goodbye properly, and it takes some of them years.
+- One gets out when somebody on the shore stops waiting. Somebody on the shore has sworn never to stop.
+Left there: to let go of something in the very moment when the other one pulls

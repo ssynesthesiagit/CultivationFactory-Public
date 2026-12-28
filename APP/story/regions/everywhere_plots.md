@@ -26,14 +26,14 @@ Since: The wrestling teacher in {town} now gives her private lessons on bare gro
 
 ## Two Pots for One Wedding
 small | friends
-The {one} spend a fortune lodging messengers in {town}. A widowed aunt of their chief steward wants to marry the widowed cook of the {other}. The {one} send a marriage broker to settle the only quarrel, which of the two must leave her kin. She prices a second kitchen in {home} and offers both households the use of both kitchens for their messengers. The houses will endow the marriage together and pledge to lodge each other's people.
+The {one} spend a fortune lodging messengers in {town}. A widowed aunt of their chief steward wants to marry the widowed cook of the {other}. The {one} send a marriage broker to settle the only quarrel, which of the two must leave her kin. She prices a second kitchen in {home} and offers both households the use of both kitchens for their messengers. The {tribe}s will endow the marriage together and pledge to lodge each other's people.
 - Two old women at the market buy one good cooking pot between them and ask what another just like it would weigh.
 - An old woman at the inn feeds six hungry runners out of one pot. A friend keeps count of the ladles.
 - The seller of sleeping mats has a wedding order for twelve narrow beds. The bride has sent back the one with flowers.
 > The pot stall | Each pot has the same two names punched under the lip. The smith had to leave room below the names for a count of the meals due to guests.
 > The inn kitchen | The innkeeper knows the woman who counted the helpings. She arranged his own marriage. She wanted his price for feeding and bedding six runners every night of the year.
 > The broker's lodging | The broker has two wedding gifts to show the cook of the {other}. The {one} offer to keep her in fuel here and give her a kitchen in {home} in return for six beds.
-Done: Both houses stood up at the wedding and promised a bed and a meal at either end of the road. The innkeeper ate well for the last time.
+Done: Both {tribe}s stood up at the wedding and promised a bed and a meal at either end of the road. The innkeeper ate well for the last time.
 Failed: The cook would take six guests. She drew the line at six wet cloaks hanging over her fire. They married quietly at the shrine.
 Since: Messengers of the {one} eat and sleep with the cook of the {other} in {town}.
 
@@ -52,14 +52,14 @@ Since: The bath house in {town} closes halfway through the afternoon.
 
 ## A Dent in the Cup
 small | foes
-The {one} want to stop sending costly annual gifts to the {other} without being blamed for the breach. A broker says he has found last year's cup for sale in {town}. They have him exhibit it and invite the bearers of the gift to identify it before a crowd. The {one} will denounce the sale and break off the friendship. The broker has had a copy made. He wants the trade in gifts for a rival house.
+The {one} want to stop sending costly annual gifts to the {other} without being blamed for the breach. A broker says he has found last year's cup for sale in {town}. They have him exhibit it and invite the bearers of the gift to identify it before a crowd. The {one} will denounce the sale and break off the friendship. The broker has had a copy made. He wants the trade in gifts for a rival {tribe}.
 - A metalworker is paying good money for a cup with a foot just wide enough to go round his thumb.
 - A dented silver cup at the market costs more to look at from underneath than most cups cost to buy.
 - Two well dressed porters have come to town. The elder keeps telling people about the time he dropped a very expensive parcel.
 > The silver stall | The dent goes through a flower on the bowl. There are fine scratches round the flower where somebody drew the shape of the dent before striking it.
 > The metalworker's bench | The smith has the broker's drawing of the flower. The broker brought it back twice to have the lowest petal bent a little further to the left.
 > The broker's booth | The two porters are rehearsing their account of the fall with the broker. Their mistress of gifts sent them from the {one} to name the cup in public and demand all the earlier gifts back.
-Done: The porters recognised the dent. The {other} sent out the very same cup with the dent beaten out. Now each house calls the other a cheat and the gift bearers stay home.
+Done: The porters recognised the dent. The {other} sent out the very same cup with the dent beaten out. Now each {tribe} calls the other a cheat and the gift bearers stay home.
 Failed: The smith came to collect his money while the porters were still telling the story. One of them paid him to tell it again to his mistress.
 Since: In {town} the {other} turn away anyone bearing a gift from the {one}.
 
@@ -78,7 +78,7 @@ Since: Families in {town} can buy a prisoner's debt from the gaoler for three co
 
 ## The Long Way Round
 small | friends
-The {one} keep losing porters on the road to {town}. An injured man can lie a day within earshot of the market. The {other} say it costs too much to keep a litter ready. The {one} send a bonesetter to walk the road with a loaded litter and take bids from the porters at each halt for carrying it to the next. Both houses can then afford to promise a ride home to each other's injured porters.
+The {one} keep losing porters on the road to {town}. An injured man can lie a day within earshot of the market. The {other} say it costs too much to keep a litter ready. The {one} send a bonesetter to walk the road with a loaded litter and take bids from the porters at each halt for carrying it to the next. Both {tribe}s can then afford to promise a ride home to each other's injured porters.
 - Two men carry a sack of grain out through the gate on a litter. They bring it back by the long road.
 - At the well the men waiting for work are trying how far they can carry a load without changing shoulders.
 - A woman with a bundle of splints stops at each shelter along the road to tie a strip of cloth to a pole.
@@ -87,18 +87,18 @@ The {one} keep losing porters on the road to {town}. An injured man can lie a da
 > The bonesetter's bench | On a pair of splints the bonesetter has marked out the whole road in stages. She tells the bidders that the {one} have authorised her to match whatever the {other} put up for each stage.
 Done: They made the bargain at the well. The first man to get a ride was the one who put his back out carrying the grain.
 Failed: At the last halt they asked for a day's wages to wait for the litter. By the time the news reached the gate every halt wanted the same.
-Since: The two houses share the cost of carrying injured porters home along the road to {town}.
+Since: The two {tribe}s share the cost of carrying injured porters home along the road to {town}.
 
 ## A Pupil Changes His Coat
 small | foes
-The {one} lent a promising young swordsman to the {other} for a year. He likes his new teacher in {town} and means to stay. The {one} want him back badly enough to risk the friendship. They have his old fencing partner enter them as a pair in a bout open only to pupils of one house. If he fights in his old colours they will claim his service in public and accuse the {other} of harbouring a runaway.
+The {one} lent a promising young swordsman to the {other} for a year. He likes his new teacher in {town} and means to stay. The {one} want him back badly enough to risk the friendship. They have his old fencing partner enter them as a pair in a bout open only to pupils of one {tribe}. If he fights in his old colours they will claim his service in public and accuse the {other} of harbouring a runaway.
 - A man at the practice ground is looking for a left handed swordsman. He knows his reach to an inch and cannot say where he lives.
 - Two young men are practising a turn together at the gate. The older one keeps calling the steps before they come.
 - A tailor has let out the back of a fencing coat twice this week. The sleeves still come halfway up the arm.
 > The tailor's stall | The tailor offered to make a fresh coat that would fit. His customer would only have the old one and stood over him to see he left the badge on the breast.
-> The practice ground | The young man's old partner brought the coat along when he entered the pair. He asked for the rule about serving one house to be read aloud just before their bout.
+> The practice ground | The young man's old partner brought the coat along when he entered the pair. He asked for the rule about serving one {tribe} to be read aloud just before their bout.
 > The partners' bench | The old partner is saving a place for the sword master of the {one}. The master has brought a year's unpaid wages to offer the lad in front of the crowd when he puts on the coat.
-Done: He fought in the coat and took the money. His new teacher stood across the way home. Now the two houses won't let their pupils so much as practise together.
+Done: He fought in the coat and took the money. His new teacher stood across the way home. Now the two {tribe}s won't let their pupils so much as practise together.
 Failed: The lad came out in his own coat and offered to fight his partner. It was a good bout once they found somebody to take the bets.
 Since: In {town} the {other} bar pupils of the {one} even from the public bouts.
 
@@ -130,20 +130,20 @@ Since: The shrine in {town} takes in lost goods behind a cloth for one day each 
 
 ## The Shorter of Two Arms
 small | friends
-The {one} have inherited a guard's method of turning a spear with the forearm. Their shorter pupils break a wrist trying it. A retired guard in {town} learnt a shorter turn in the service of the {other}, who forbid him to teach it abroad. The {one} send a draughtswoman to make a lesson both houses can use. She draws each turn over the other. The houses will exchange teachers under an oath to keep the drawings between them.
+The {one} have inherited a guard's method of turning a spear with the forearm. Their shorter pupils break a wrist trying it. A retired guard in {town} learnt a shorter turn in the service of the {other}, who forbid him to teach it abroad. The {one} send a draughtswoman to make a lesson both {tribe}s can use. She draws each turn over the other. The {tribe}s will exchange teachers under an oath to keep the drawings between them.
 - A woman at the inn will draw your likeness for the price of a drink. She leaves off the head.
 - An old guard has taken to going round with one sleeve rolled up and a red spot painted on his elbow.
 - Two men of very different sizes are trying to stand in the same pair of footprints at the practice ground.
 > The inn bench | The portraits all have a pinhole at the elbow. Hold two up to the light with a pin through the holes and the longer arm bends over the shorter one.
 > The practice ground | The old guard says the woman from the inn had him smear his arm with red and catch a padded spear. She took away the cover with his print on it.
 > The draughtswoman's lodging | She has pinned the red print over a lesson bearing the mark of the {one}. Their master asks which pupil the guard will send to {home} in exchange for a teacher of the long turn.
-Done: Both houses swore to keep the lesson close and sent a teacher each way. The old guard gets paid for every wrist that comes through sound.
+Done: Both {tribe}s swore to keep the lesson close and sent a teacher each way. The old guard gets paid for every wrist that comes through sound.
 Failed: The guard wanted his turn named after him. His old teacher came down to the inn with a very short arm and a better claim.
 Since: The {other} keep a teacher of the {one} at the practice ground in {town}.
 
 ## A Rattle in the Salt
 small | foes
-The {one} let the {other} send salt through their gate without paying duty. They suspect their friends of carrying silver for merchants under the salt and want grounds to end the favour. They pay the {under} to offer a load of clipped silver to the salt carriers in {town} and mark the sacks that take it. The {one} will open those sacks before both houses and seize the whole train against the duties lost.
+The {one} let the {other} send salt through their gate without paying duty. They suspect their friends of carrying silver for merchants under the salt and want grounds to end the favour. They pay the {under} to offer a load of clipped silver to the salt carriers in {town} and mark the sacks that take it. The {one} will open those sacks before both {tribe}s and seize the whole train against the duties lost.
 - A man at the market is buying bits of silver too small to weigh. He pays by the pinch.
 - A salt carrier comes into the inn for a fresh sack. Something in the old one has worn a neat little hole.
 - The last six loads out of the market have red wool worked into the seams. One carrier has a matching tassel on his cap.
@@ -182,7 +182,7 @@ Since: The {one} hire out blankets by the night at the gate of {town}.
 
 ## A Handle at Either End
 small | friends
-The well nearest the gate of {town} has begun to fall in. The {other} mean to close it, leaving drovers from {home} to pay for water by the skin. The {one} send a well digger to save the lining. She takes out a loose stone and shows both sets of drovers how little lies behind it. They put up their watering fees for repairs. The houses will stand surety together for the balance to keep the well free.
+The well nearest the gate of {town} has begun to fall in. The {other} mean to close it, leaving drovers from {home} to pay for water by the skin. The {one} send a well digger to save the lining. She takes out a loose stone and shows both sets of drovers how little lies behind it. They put up their watering fees for repairs. The {tribe}s will stand surety together for the balance to keep the well free.
 - Halfway down the well a lamp burns sideways. You have to lean right over the rim to see it.
 - Two drovers lift a bucket between them at the well. A third man has to help them tip out the stone.
 - Drovers have started dropping coppers into a dry bucket. The water seller comes over every afternoon to see how deep they lie.
@@ -191,7 +191,7 @@ The well nearest the gate of {town} has begun to fall in. The {other} mean to cl
 > The drovers' fire | The digger is telling the drovers what the {one} sent her to offer. If the {other} will answer for half the unpaid stone, the {one} will answer for the rest and neither may charge for water.
 Done: They both pledged their goods to the stone seller. He had a drink out of the new well this morning and said he could taste the interest.
 Failed: The water seller offered the drovers a season at half price. By evening there was barely enough in the bucket to pay for filling the hole.
-Since: Both houses owe the stone seller for the free well by the gate of {town}.
+Since: Both {tribe}s owe the stone seller for the free well by the gate of {town}.
 
 ## The Early Price of Pepper
 small | none
@@ -247,7 +247,7 @@ Since: The {one} no longer send their shivering pupils to {town} for treatment.
 
 ## Another Verse About the Hat
 small | foes
-The {one} gave a singer shelter after she mocked a captain of the {other} in {town}. Both houses let the matter drop on condition she never sing there again. Now the captain wants her driven out of {home} too. The {one} would sooner lose a friend than let him dictate who eats at their table. They send her back with a company of mimes. She will take the captain's part while the whole market sings the song.
+The {one} gave a singer shelter after she mocked a captain of the {other} in {town}. Both {tribe}s let the matter drop on condition she never sing there again. Now the captain wants her driven out of {home} too. The {one} would sooner lose a friend than let him dictate who eats at their table. They send her back with a company of mimes. She will take the captain's part while the whole market sings the song.
 - A company of players has bought a hat with a brim so wide the wearer has to go sideways through a door.
 - The players are teaching customers at the inn a song. Anyone who can get through the last verse gets to keep the hat till morning.
 - A woman in a captain's coat walks up and down the market bowing to people. Each time she bows the hat falls off.
@@ -273,15 +273,15 @@ Since: Soap made in {town} sells for half the price of a bar from {home}.
 
 ## One Shoe Comes Home
 small | friends
-The {one} want their dead carried home from {town}. Too often the {other} bury a stranger before word reaches his kin. A sandal maker who lost a brother offers to settle matters. She brings a shoe from each unclaimed body to market in {home} and returns with shoes from the dead there. Once both houses see how many of their people lie abroad they will pledge to exchange their dead at their own expense.
+The {one} want their dead carried home from {town}. Too often the {other} bury a stranger before word reaches his kin. A sandal maker who lost a brother offers to settle matters. She brings a shoe from each unclaimed body to market in {home} and returns with shoes from the dead there. Once both {tribe}s see how many of their people lie abroad they will pledge to exchange their dead at their own expense.
 - A woman at the market in {town} wants to buy a travelling bag that will let the air through.
 - There is a row of single shoes at the shrine. A man has been sitting in front of a small red one since breakfast.
 - Several families have come to the gate with lengths of clean cloth. They are comparing the lengths with one another.
 > The shrine steps | Each shoe has a little cord through the heel with knots for the length of the owner from head to foot. The man by the red shoe says the count is right for his wife.
 > The sandal stall | The sandal maker has the measurements of another dozen people in her bag. She says their shoes went the other way and eleven families recognised the work or the wear.
 > The gate shelter | A bearer of the {one} has brought eleven lengths of cloth cut to the sandal maker's measure. He asks the bearers of the {other} how many to take back and who will meet him here next year.
-Done: The houses made their pledge over the first two bundles. The sandal maker found her brother by a patch she had put on herself.
-Failed: Three men claimed the same shoe for three different wives. Neither house would pay to bring home a stranger and the women who laid them out had gone.
+Done: The {tribe}s made their pledge over the first two bundles. The sandal maker found her brother by a patch she had put on herself.
+Failed: Three men claimed the same shoe for three different wives. Neither {tribe} would pay to bring home a stranger and the women who laid them out had gone.
 Since: The {other} send the dead of the {one} home from {town} and receive their own in return.
 
 ## A Bell for the Sleepless
@@ -351,7 +351,7 @@ Since: Soldiers of the {one} collect a copper a wheel for upkeep at the new ford
 
 ## Somebody Still Takes Supper
 great | war
-The {one} have paid to free their best scout from gaol in {town}. The {under} bribe a gaoler to let them hide her at an inn. They send her gold tooth to the {one} as proof she needs rescuing before the {other} sell her to an enemy. The {one} send soldiers to storm the gaol. While the houses fight, the {under} sell her to that enemy themselves.
+The {one} have paid to free their best scout from gaol in {town}. The {under} bribe a gaoler to let them hide her at an inn. They send her gold tooth to the {one} as proof she needs rescuing before the {other} sell her to an enemy. The {one} send soldiers to storm the gaol. While the {tribe}s fight, the {under} sell her to that enemy themselves.
 - The gaol cook has a supper left over every evening. The man who sells hot pies outside takes it away in his basket.
 - A man from the inn brings a gold tooth to the pie stall. The pie man insists it never came out of one of his.
 - Two strangers at the market buy a plan of {town}. They pay a carter to walk them round the outside of the gaol.
@@ -390,7 +390,7 @@ Since: Every grain merchant in {town} has to keep a pack load ready for the {one
 
 ## A Bath Without Steam
 great | serves
-The {one} need cultivators to guard {home} while their own are away fighting. The finest pupils of the {other} in {town} have learnt a way to harden the skin that slowly stops the heart. The {one} send a physician to show the teachers the damage and cure one pupil in a cold bath. She will teach the cure to the whole house once the {other} swear to garrison {home} at the bidding of the {one}.
+The {one} need cultivators to guard {home} while their own are away fighting. The finest pupils of the {other} in {town} have learnt a way to harden the skin that slowly stops the heart. The {one} send a physician to show the teachers the damage and cure one pupil in a cold bath. She will teach the cure to the whole {tribe} once the {other} swear to garrison {home} at the bidding of the {one}.
 - The bath keeper will give back half the price of a hot bath to anybody willing to get in before he lights the fire.
 - At the market a young swordswoman lies flat with a dish of water on her chest. People have begun putting coins in it.
 - The swordswoman comes back to the baths on a litter. She takes one end of it on the way out.
@@ -481,7 +481,7 @@ Since: Traders from {home} can hire a stall in {town} on the same terms as anybo
 
 ## Two Doors for One Couple
 great | friends
-The {one} want a marriage with the {other} to end the fighting over a well outside {town}. Both heirs are willing. Neither house will send its heir to live under the other's roof. The {one} employ a matchmaker to have a dwelling put up at the well with a door facing each town. She brings the heirs out by their own roads to meet there. They marry and take joint command of the well guard.
+The {one} want a marriage with the {other} to end the fighting over a well outside {town}. Both heirs are willing. Neither {tribe} will send its heir to live under the other's roof. The {one} employ a matchmaker to have a dwelling put up at the well with a door facing each town. She brings the heirs out by their own roads to meet there. They marry and take joint command of the well guard.
 - A matchmaker in the market is buying household goods in pairs. She has made an exception for the bed.
 - Two door frames go past on a cart. The joiner walks behind with a stick to show they are exactly the same height.
 - The road to the well has been swept clean as far as the last bend. Two old women are still at work on the bend.
@@ -494,13 +494,13 @@ Since: A single guard under the married heirs now serves everyone drawing water 
 
 ## A Bell Nobody Owns
 great | friends
-Raiders escape pursuit by crossing from the lands of the {one} into those of the {other}. The {one} want leave to follow them. They send a bell founder to {town} to show how far a warning will carry. She stations listeners from both houses along the road and times a pursuit. Once the {other} see how quickly they can call help themselves, both houses swear to admit each other's troops on the sounding of the bell.
+Raiders escape pursuit by crossing from the lands of the {one} into those of the {other}. The {one} want leave to follow them. They send a bell founder to {town} to show how far a warning will carry. She stations listeners from both {tribe}s along the road and times a pursuit. Once the {other} see how quickly they can call help themselves, both {tribe}s swear to admit each other's troops on the sounding of the bell.
 - A woman gives a copper to anybody who can tell her how many times the bell rang while they were out fetching water.
 - At the inn a party of travellers compare notes over supper. The one who went furthest heard nothing and gets paid just the same.
 - Two dozen runners set off from the gate at a bell stroke. A cook under the gate shelter starts boiling an egg.
 > The gate shelter | The cook has boiled nine eggs for nine runs. He cracks one open each time the runners come back and shows the yolk to a pair of captains from opposite sides of the boundary.
 > The runners' fire | The fastest runner says the bell founder pays them to take turns playing raiders. Yesterday they had to stop at the boundary. Today the other captain let the pursuers go straight across.
-> The bell founder's bench | The founder is cutting the terms into the bronze for the {one}. A call of six strokes lets either house send troops after raiders across the boundary. There is room under the words for two seals.
+> The bell founder's bench | The founder is cutting the terms into the bronze for the {one}. A call of six strokes lets either {tribe} send troops after raiders across the boundary. There is room under the words for two seals.
 Done: The {other} put their seal beside that of the {one}. The first thief they ran down together was still waiting at the boundary for them to turn round.
 Failed: A man leading a laden mule got across the line and back before either captain would let the other through. He has kept the egg.
 Since: Six strokes on the market bell bring armed help to {town} from both sides of the boundary.
@@ -517,3 +517,29 @@ The {one} and the {other} share the profit on salt in {town}. The {other} now sp
 Done: The {one} demanded their servants back and tore up the salt bargain. The {other} have put a price on each of the badges, with the wearer attached.
 Failed: The cook took her bags to the gate when the sellers refused her refund. The collectors gave her twice what she asked and a job feeling luggage.
 Since: Travellers from {home} have to empty their food bags on a cloth before entering {town}.
+
+## Thirty Lessons at One Sitting
+small | none
+The {other} keep fish and medicine cold in {town} with young frost, thirty of them, hired for the winter against a lesson each. The {one} want the trade. They pay a schoolmaster to teach all thirty the same thing. What one of them learns they all know in that moment, so twenty-nine lessons are still owing. The frost gets up and walks home over the contract. Next morning the {one} open a cellar full of river ice.
+- The fishwives are buying salt by the sack, and the cats of the quarter have moved to their side of the street.
+- A schoolmaster has been practising one lesson aloud in the bath house. Everybody who washes on that day can say it by now.
+- Thirty rows of small wet footprints went up the street before dawn, side by side. Nobody has seen any that come down.
+> The cold store | Thirty little stools stand in a row with a copybook on each. All thirty have a blot on the same word.
+> The schoolmaster's room | He was paid for thirty lessons and asked to save himself the trouble of twenty-nine. The purse bears the mark of the {one}.
+> The river bank | Ice has been cut and laid in straw here since the first frost. The sawyers were told to the day when it would be wanted.
+Done: One buys one's fish from the {one} now. It costs a copper more and has straw on it.
+Failed: Somebody has taught the frost to play cards and they came back for that. Nobody in the house of the {other} dares to sit down with any of them.
+Since: The {one} have the only cold cellar in {town}.
+
+## The Needle Turns Red
+small | foes
+The physician whom the {other} keep in {town} is a demon of good family and has never made a secret of it. She draws more patients than the healer of the {one}. They have an exorcist sell brass needles that turn red, he says, near anybody who eats people. The needles turn red near liver and iron pills, and she gives those to every woman in childbed. The {other} send her away to quiet the street. When they learn who paid for the needles there is no more greeting between the two {tribe}s.
+- Every second door has a brass needle hanging over it. The boys go round pointing them at the magistrate.
+- A midwife has been turned away from three houses in one morning, and the needle was as red as a radish.
+- The butcher has asked the exorcist, loudly and before customers, what exactly he is supposed to have done.
+> The exorcist's stall | The box has a false bottom, and the needles in it have been laid in vinegar. The ones on top have not, and do nothing at all.
+> The healer's back room | The healer of the {one} has ordered two hundred needles from a brass founder and entered them under bandages.
+> The physician's house | She has kept a list of everybody at whom the needles point. It is her own list of patients, with the medicine beside each name.
+Done: The physician left on the grain boat. She went from door to door first and told each of them when to take the rest.
+Failed: Somebody held a needle over the healer's own supper. The {one} have bought them all back, and one gets a copper for each.
+Since: People in {town} go to the healer of the {one}, and more of them die in childbed than used to.

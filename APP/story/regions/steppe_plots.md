@@ -26,16 +26,16 @@ Since: Riders at {town} take three horses apiece to the fighting on the winter r
 
 ## A Bride With Two Doors
 small | friends
-The {one} want a felt mender from {town} to winter with their herders. She means to marry their best cartwright but the {other} need her for their own winter camp. The {one} have the groom build a second tent on a cart and present it to her mother. She takes her whole workshop along. Both houses pledge oxen to move it between the two camps for as long as the marriage lasts.
+The {one} want a felt mender from {town} to winter with their herders. She means to marry their best cartwright but the {other} need her for their own winter camp. The {one} have the groom build a second tent on a cart and present it to her mother. She takes her whole workshop along. Both hordes pledge oxen to move it between the two camps for as long as the marriage lasts.
 - A cartwright has been lying down in the grass beside a pair of wheels to see how much room his bed will take.
 - The cartwright is fitting a second door to a tent that already has a perfectly good way in.
 - The bride's brothers have been practising their part in the wedding with a man who can get out on either side.
 > The cart track | The wheels have been set wide enough for a whole roll of tent felt between them. The bed is hinged to the side to make room for a cutting board.
 > The wedding tent | The groom has fitted the second door himself. He shows how a strip of wet felt can be drawn straight through the tent without so much as disturbing his mother-in-law.
 > The ox line | The {one} have sent a yoke of oxen as a wedding gift. The groom's mother is waiting for the {other} to match it before she ties the blue bead for sharing the workshop.
-Done: The brothers lost the bride through the back door. Both houses have tied friendship braids and her mother has a business on wheels.
+Done: The brothers lost the bride through the back door. Both hordes have tied friendship braids and her mother has a business on wheels.
 Failed: The bride liked the cart. Her mother preferred the ground. They have had the wedding and the cartwright is learning to mend felt.
-Since: The wedding cart comes through {town} twice a winter to patch tents for either house.
+Since: The wedding cart comes through {town} twice a winter to patch tents for either horde.
 
 ## The Mare Will Decide
 great | head
@@ -91,14 +91,14 @@ Since: At {town} a cart of dry dung costs no more than a fleece even in winter.
 
 ## A Race Nobody Wins
 great | friends
-The Empire pays the {one} silver for each remount they take from the {other}. Both sides would rather keep the horses. The {one} send a race judge to {town} to arrange a return course past the Empire's pay tent. The {other} lend their swiftest mares for the outward chase and catch them again out of sight on the homeward stretch. The two houses swear friendship and divide the silver after every race.
+The Empire pays the {one} silver for each remount they take from the {other}. Both sides would rather keep the horses. The {one} send a race judge to {town} to arrange a return course past the Empire's pay tent. The {other} lend their swiftest mares for the outward chase and catch them again out of sight on the homeward stretch. The two hordes swear friendship and divide the silver after every race.
 - A judge has been walking the ground for a race and taking special care over the bit that nobody can see.
 - The fastest mares are all to start well ahead of the riders. The owners have been asked to bring a feed bag each.
 - There is a fine view of the turn from the new tent. At the finish there is nobody to say who came first.
 > The turning post | The hoof marks run straight past the post and into a hollow where the owners have laid out feed bags. A second set of tracks leads back to the start.
 > The judge's tent | The judge has two tallies. He cuts one for every loose mare overtaken before the turn and the other for every owner who gets the same mare back beyond it.
 > The pay tent | The Empire's clerk has orders to pay the {one} for every mare they drive past him bearing the mark of the {other}. The judge has brought two equal pans for sharing out the silver.
-Done: The clerk counted forty mares taken and paid for the lot. Both houses have put up blue beads and the mares have gone home for a rest.
+Done: The clerk counted forty mares taken and paid for the lot. Both hordes have put up blue beads and the mares have gone home for a rest.
 Failed: The clerk got on a horse to see the finish. He came back with a feed bag and took the silver away with him.
 Since: The {one} and the {other} bring their remounts to {town} together whenever the Empire sends silver.
 

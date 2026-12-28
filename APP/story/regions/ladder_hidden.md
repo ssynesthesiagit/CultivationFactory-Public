@@ -75,3 +75,12 @@ Under the deepest shaft the rock ends, and there is a shell. Somebody has built 
 - Behind the ninth door somebody is still sitting. He asks whether they have come to relieve him.
 - It has asked for its mother.
 Left there: to wait in the shell until it is worth coming out
+
+## The Rice Paddy in the Roof
+5 | by turning over a full cup when the mountain has just breathed in, and following the first drop upwards
+Water-Warden Ninefold Husk | A slight pale person with whiskers like silver wire and white ribs folded over the chest like a fan. | The city in the deep to which the paddy belongs is two harvests short. The Water-Warden has written home that all is well, because of what grows here instead.
+Frogs are calling above the ceiling. One comes out between rice stalks that hang head downwards over a slope of still water, under a low grey cloud with something bright tumbling about in it. Then it thunders, quite near, and a small voice says sorry.
+- The clouds are young thunder, a whole school of them. They frighten each other awake at night, and then the rice lies flat.
+- The oldest wants to be let loose above a real battle. The smallest would like to be a kettle.
+- One night in here is a season of planting outside, and the way out is to follow the falling water before the mountain breathes out.
+Left there: to hold a stroke of lightning for one breath, and to put it down somewhere else

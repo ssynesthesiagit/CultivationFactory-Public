@@ -66,7 +66,7 @@ def _feud(world, land: dict, last: list[str]) -> dict:
     """Another house of the land comes against this one: the one with which it is at war (powers.py), or whichever it is this time."""
     one = mortal.chance.choice([one for one in wars("everywhere") if one["event"] not in last])
     foe = mortal.region(mortal.chance.choice([house for house in (land["key"], *houses.every(land["key"])) if house != land["house"]]))
-    names = {"house": land["sect"], "town": land["map"]["town"], "foe": foe["sect"], "foetown": foe["map"]["town"], "colours": foe["standing"]["disciple"]["wears"]} | (strife := powers.against(world, land))
+    names = {"house": land["sect"], "tribe": land["tribe"], "town": land["map"]["town"], "foe": foe["sect"], "foetown": foe["map"]["town"], "colours": foe["standing"]["disciple"]["wears"]} | (strife := powers.against(world, land))
     said = lambda text: text.format(**names)
     return one | {key: strife[key] for key in ("strife", "side") if strife} | {"place": land["spots"][one["place"]], **{part: said(one[part]) for part in ("kind", "leads", "about", "before")}, **{part: [*map(said, one[part])] for part in ("whys", "ends")}}
 

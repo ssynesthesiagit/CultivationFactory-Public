@@ -126,6 +126,10 @@
 - The rider stole the children's shoulder souls to sell to a drummer. His own is still sitting under his collar and bites when another comes near.
 - The rider carried the souls out of a burning tent for the children. His own jumped down first to show the others how and is hiding in the bread bag.
 
+## It is the third day of a betrothal, and it ends when the sun touches the grass. {who} is going to be married. The kettle hangs between the two families, everybody has said what had to be said, a cough, a debt, an uncle, and they are being merry. {who} has a grey stripe down the back, from the neck to the belt, and has not said it. They have come out to look at the horses, and there is only {name}. "It has to be somebody who does not eat at either fire," says {who}. "You could say it for me. You could just mention it." The sun is a hand above the grass.
+- The other side knows it, and has known for a year. They are waiting to see whether it is said, and have begun to be sad.
+- The stripe is from no wolf that anybody has a song about. A grandmother would know which one it was, and she has sat down at the other fire and pulled her hood over her face.
+
 # A town
 
 ## The first cart of Sixty Wheels has rolled forward a hand's breadth in the night. The drivers have gathered round the tracks in silence. {who} lives in it. They were asleep. If the first cart set out on its own, the whole town must follow it today. If somebody pushed it, the town gets five more days on good grass. {who} will give a sheep to {name} to say they got drunk together last night and leaned against it.

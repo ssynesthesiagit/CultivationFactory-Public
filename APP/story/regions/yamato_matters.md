@@ -248,6 +248,15 @@ drawn, and comes out when the matter turns.
 - The governor bought a strip of skin to hide a flogging. The seller's widow needs a drawing of the birthmark to claim the price he was promised.
 - The governor had a chart of the reef cut into his back for a landing at low tide. The buyers intend to sell the defenders' only way out to the besieging ships.
 
+## A government boat sits on the rocks, and one single man is holding it. He stands on the beach with the rope over his shoulder, up to the knees in sand that he has ploughed himself. {who} comes running up with an axe and wants {name} to hold the rope taut while they cut it. The inspector in the bow is shouting that they are to be arrested. "Nine have come down the line already," says {who}. "That is everybody. So what is he still holding?" The rope is as tight as a string. Somebody has knocked on it. One can feel it in one's teeth.
+- A second line runs through a hole under the inspector's seat to a stone barge that is going down. He is finding out how much the man can hold, for a breakwater at the castle.
+- A diver is chained to the bottom of the barge, alive, and has been knocking for an hour. The inspector knows it, and has forbidden the sailors to pull up anything that answers.
+- The man would let go if one told him to. Nobody has told him, because everybody has known him since they were children.
+
+## The scales are standing in front of the cook's house, and {who} is weighing the children, as every seventh day. The seventh child has got lighter again, and laughs, and says that it is not hungry in the least. It is the third one since the new moon. In this village the cook eats last. She has cooked for all of them, and there is a pot on the fire, and she is sitting before it with both arms round her belly. "She will not say it," says {who}. "So I say it. Somebody is eating in there, and it is none of us. Will you go in and look at the pot, {name}, before she does?"
+- A stranger has had a bowl out of the common pot, and has something in him that is never full. She feels it as well, and has been bearing it for him.
+- The castle's assessor has a cousin among the mothers. The children have been told to say that they are not hungry, because of the harvest figures.
+
 # The sect
 
 ## The night watch on the Upper Wall goes up in pairs, tied together, and {who}'s partner has not been heard from since the bell. The rope goes over the edge and is tight. {who} would like not to pull it in alone. They have come to fetch {name} out of bed for it, in socks, because the officer must not know that one of the two had untied the knot for a moment. There is something on the rope. It is climbing.

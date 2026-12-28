@@ -21,6 +21,15 @@ The city of the seven bridges, three days from Navadvara. Five are always there.
 - The river has an advocate here. It has sued the bridges twice, because they pinch.
 Gate: 18 | 2 | The Pier Wife, a plait of wet hair in the stonework | Tell the river's clerk which bank has a claim on your return. | A seventh line of piers rises in the current with men tied by the ankles to the tops.
 
+## Chhayapura
+12 | 50.3 73.4 | by river boat, a day downstream, to where the rain stands still in the air
+Key-Bearer Ambuja | A broad half-spirit of 58 with wide wet hands and five keys on a mason's belt, who reads every doorstep for its high-water mark. | One old man is left of the house of the Guest at Dusk, and he is ill. She has seen that he nods to whatever was said last, and has told nobody, since a council of four can be bought.
+The city under one roof. Five spirits broke themselves among their children in the year of the great siege, and out of that came the shield that stands over the white walls, with the first rain hanging in it. Most of the people here are half-spirits.
+- Apprentices in harness walk about on the underside of the Roof with pots of blue paint. Down in the lanes people hold a hand over their soup.
+- Above the spice market a whole alley hangs on chains between two roofs, and a room with a window costs more than a boat.
+- Outside, along the foot of the wall, lies the Drip. Those who carry the paint up live there, and draw their line of flour twice.
+Gate: 18 | 1 | The Guest, an empty stool under the arch with a warm seat | Leave the stool free, and ask nobody in across a doorstep that is not your own. | Along the foot of the wall it calls to those inside in the voice of whoever came in last, and asks them to open once more.
+
 ## Talapur
 4 | 42.3 66.8 | by ox cart, through the palms
 Tapper-Advocate Bommi | A man of 44 with rope burns on his feet and a legal opinion on everything. | He has won a case for the palms. They may no longer be tapped without their consent, and he has now noticed that one of them is saying no.

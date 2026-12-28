@@ -165,6 +165,14 @@ names. The same rules hold as in the others. {who} is somebody whom the game has
 - The widow is smuggling food past a siege ration for the officers. The bearers took the ducks out of the ovens where the street bakes its bread.
 - The widow stuffed the coffin with the ducks that killed her husband to take them to the magistrate. The cook hired {who} to scatter the evidence among the hungry.
 
+## {who} is hungry, and is ashamed of it. What they eat are the things that people are about to say and then swallow, and in this inn everybody says everything. They have asked {name} for nothing. They have only sat down at the same table and moved a little nearer when {name} fell silent. A family two tables further on has begun to look, and the father has put his hand on something under his coat. "I pay for the soup," says {who} quietly. "I have never taken anything from anybody. Would you mind very much not finishing a sentence?"
+- It is true. The one who does not ask is somebody else, in the kitchen, and people here have begun to forget what they came in for.
+- The father hunts devils. The last three were nothing of the kind, and he has begun to suspect it.
+
+## Something is burning at the smithy, and it is the apprentice. He has been one for nine winters, and paid for, and nobody told the new owner that he is a flame. {who} has come out with a bucket and has stopped. He is standing in the forge no taller than a child, very bright, and he is saying the same sentence over and over. The bucket is for the roof, says {who}. The roof has caught. "He listens if one tells him what is being made. I do not know what is being made! Say something, {name}."
+- The old smith never finished the last piece. It is in the trough, and it was going to be a rattle for a child.
+- The new owner has sold him, with the anvil, to people who need a hot fire and do not care what goes into it.
+
 # The road
 
 ## {who} is sitting in the middle of the road and does not get up for anybody. They have walked for nineteen days to deliver a letter, paid in advance, in a town that must be somewhere along here. A child has just told them that it burned down in her grandmother's time. The seal on the letter is a month old. {who} asks whoever comes along what one does with such a letter, and would sooner open it in company.
@@ -222,6 +230,11 @@ names. The same rules hold as in the others. {who} is somebody whom the game has
 ## From a ditch beside the road comes a very good imitation of a woman in labour. The man doing it pauses now and then to spit out a grass seed. Behind him {who} waves a line of washing at {name}. They need it pulled tight across the road. A litter with a midwife in it is coming over the rise at a run. Further along the road a woman under a cart has bitten clean through a leather strap.
 - The bearers ran past the cart once already. The woman's husband is copying the cries she made with their first child because this time she is too weak to call out.
 - The woman under the cart escaped from the watch by biting through her bonds. Her brother is imitating her cries to stop the litter. They want the infant the midwife is taking to its father.
+
+## A single pear as large as a hut is hanging from the oldest tree of a valley, and eleven orchards have sent people in mourning for it. The twelfth has sent a midwife. Hired pickers have thrown hooks over the branch, and they are hauling. {who} is standing under it with a ladder and both arms up. "Get one of the hooks off, {name}. One! If they all come loose together it goes down into the gorge." Inside the pear something has turned over, and a hand has been laid against the rind from within.
+- A demon is growing in it, with the memories of twelve women who are dead. She would like to learn to mend ladders.
+- The pickers work for a village that was promised the fruit, honestly, when it hid the cuttings from the fire. Its children have the winter fever. The rind is enough for that, if nobody cuts.
+- If it is opened before it falls, the old mistress of the orchards grows out of the wound again. One of the mourners has a knife, and is weeping with joy.
 
 # Another way
 
