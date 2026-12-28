@@ -54,6 +54,6 @@ Eat the berries cold. The black left in the fingers by a hard winter gives way t
 
 ## The Second Crop
 16 | Chiyang | sits
-Nine days into the jungle, where the insects fall quiet, there is a paddy the length of a grave. A single ear of white grain bends over a row of human teeth.
+Nine days up the red river, where the insects fall quiet, there is a paddy the length of a grave. A single ear of white grain bends over a row of human teeth.
 It sows the reaper. Make a man of your travelling clothes, down to the last tie, and work the sickle through his sleeve. Leave him short of a button and your teeth come up here next rains.
 One ear between two disciples brings them both as far as their master got in forty years.

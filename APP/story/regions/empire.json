@@ -26,7 +26,12 @@
   "known": "Floating rice terraces that feed nine canal cities, run by clerks with spears. They take people with nobody behind them, because they need hands.",
   "creed": "Power is food that somebody has gone without. Qi stands in a terrace like water: it has to be measured, stored and handed on, and whoever spills a grain of it takes it out of a stranger's mouth. A disciple is a granary with legs. Fill it, seal it, and write down what goes out.",
   "law": "Nobody gets up from a bowl that still has something in it.",
-  "paths": {},
+  "walks": {"Body Refining": 15, "Qi Cultivation": 84, "Spirit Awakening": 1},
+  "beasts": 3,
+  "paths": {
+    "Body Refining": "In the Empire that is work for soldiers, guards and porters. They are paid, sent round to the side door and discussed in their own hearing, and a good family gives them no daughter.",
+    "Spirit Awakening": "In the Empire nobody sits down beside somebody like that. The inn is suddenly full, a match is called off, the family strikes out the name, and whoever reports it to the Audit is thanked. The state keeps a few for its own use, out of sight."
+  },
   "power": "qi, the breath in all things, which a body can be woken to; whoever has it is stronger than ten who have not, and everything in the empire turns on it",
   "start": "Three Lanterns House",
   "starts": {"trial": "Climb the Cloud Stair at dawn with the others, four thousand steps, and then a clerk's desk and a night in the rice. Whoever passes gets a grey robe, a mat on the terrace and duties at the White Lotus Cloud Granary.", "road": "You have a little qi that no office has written down. You begin alone on the road, and there are people who hunt for roots like yours.", "town": "You have no qi, and want no sect. You begin in some town of the Empire, wherever the road has left you, and ask in a low voice how a body is woken without one. It is against the law, and every town has somebody who knows."},
@@ -87,8 +92,8 @@
   "primer": [
     "Shenzhou is an ancient empire, rich, crowded and rotten. Everything has a form, a fee and a hand held out for the bribe. Its tools are old: paper, bronze, barges, oil lamps, the abacus, the ox. There is no gunpowder weapon and no machine finer than a lock gate. Under the paper stand clan halls, ancestor tablets, magistrates, kowtows and Face. The law is real, exact and for sale. People survive by owing the right person.",
     "The world is dark and does not forgive. The strong take from the weak and call it order. Kindness exists, costs the one who shows it, and is remembered for years. The poor sell their hair, their names and their children. People joke about it, drily, because they have to live here. Things that should stay dead are fed at the back door.",
-    "Qi is power, and cultivators run the state. The Vermilion Audit maps the dragon veins, taxes what flows from them and keeps the census in red archive halls. Doctrine is the Five Phases: Wood, Fire, Earth, Metal, Water. Unregistered cultivation is a crime called an untaxed root, and the whole family pays for it. The Jade Curtain, the secret police, is spoken of quietly or not at all.",
-    "Mortals are most of the world. They dig, haul, cook, copy and bury. Cultivators are rare, watched and owed deference, and one of them can kill a street and be fined for the paving. Mortals have some hold over them through money and the right seal on the right paper.",
+    "Qi is power, and cultivators run the state. The Vermilion Audit maps the dragon veins, taxes what flows from them and keeps the census in red archive halls. Doctrine is the Five Phases: Wood, Fire, Earth, Metal, Water. Breathing qi is the only official way. Body refiners are soldiers, guards and porters, useful and never invited, and whoever has awakened their spirit is shunned, by their own parents as well. Unregistered cultivation is a crime called an untaxed root, and the whole family pays for it. The Jade Curtain, the secret police, is spoken of quietly or not at all.",
+    "Mortals are nearly everybody: of a hundred people hardly one has qi, and that one has the office, the seal and the last word. They dig, haul, cook, copy and bury. Cultivators are rare, watched and owed deference, and one of them can kill a street and be fined for the paving. Mortals have some hold over them through money and the right seal on the right paper.",
     "The White Lotus Cloud Granary is a great sect of food, medicine and floating rice terraces. It feeds nine canal cities and never lets them forget it. In trial season it takes mortals with nobody behind them, because it needs hands. Its trial opens at every dawn of the season, at the foot of the Cloud Stair above Baizha. Most candidates fail. Some die.",
     "Baizha, the White Lock, is the canal town under the terraces: weigh-locks, grain barges, boarding houses, pawnshops, trial tutors, bookmakers taking bets on who comes down in a basket."
   ],

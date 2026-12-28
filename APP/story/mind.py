@@ -89,6 +89,8 @@ def begin(one: dict, embed, others: list[str]) -> None:
         return _begin_spirit(one, embed, others)
     near = net["raised.means"] @ np.array(meanings([f"{one['name']}, {one['about']} {one['hidden']}"], embed)[0])
     own.update(background=str(net["raised"][near.argmax()]), age=aged(one["about"]), dao=own.get("dao") or mortal.chance.choice(list(dao.aspects())), wrong=mortal.chance.random() < 1 / 3)
+    if level(one) and "beast" not in own:
+        own.setdefault("path", dao.walks(one))
     own.update(older=[], being=_made(own))
     if "rules" in own:  # what made them stands on the page of their house
         return

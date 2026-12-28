@@ -14,7 +14,7 @@ A plain with ten thousand open umbrellas standing in it, all sizes, as far as on
 ## Kingdom of the Monkeys
 2 | 46.8 69.1 | by ox cart, and the last hour with empty pockets
 King Nine-Tails-and-a-Half | An old monkey in a brass pot, which is the crown, on a real throne with real bones on it. | He cannot read, and has been signing treaties with the Empire for eleven years. They have begun to send troops to help him.
-A dead city in the jungle's edge with a full court: ministers, judges, a queue. It is all monkeys. They took it over with everything that was lying about and have been governing ever since, and not badly.
+A dead city in the fig trees with a full court: ministers, judges, a queue. It is all monkeys. They took it over with everything that was lying about and have been governing ever since, and not badly.
 - They have found the old treasury, and in it the old king, who only wanted to be left in peace, and now they keep asking him how it is done.
 - There are two parties at court, for and against trousers. It has come to knives.
 - They have learned everything from the pictures on the walls. They have now got to the last wall.
@@ -108,9 +108,9 @@ Nine gates lead out of the city, says everybody, and laughs a little, and talks 
 - The child has gone. The cash box stands open on the table, and from the other side somebody is just asking what it costs to come in.
 
 ## The Third Roost
-14 | 79.5 44.3 | through the jungle, and then climbing, in the wrong direction
+14 | 79.5 44.3 | up the gorge under the cliff city, and then climbing, in the wrong direction
 The Last Tenant | A lady of 80 in feathers and patched silk who receives visitors on a floor that stands upright. | When the Roost broke off everybody was told to hold on. She has not let go yet. If she did, it would finish falling.
-A piece of the cliff city, three storeys, a market and a court of law, that broke off and fell into the jungle with the people in it. It lies on its side among the trees, held in chains, and in there one falls towards the wall.
+A piece of the cliff city, three storeys, a market and a court of law, that broke off and fell into the gorge with the people in it. It lies on its side among the trees, held in chains, and in there one falls towards the wall.
 - The court is still in session. It has only one sentence left, and the condemned are becoming few.
 - The chains are humming. Something is pulling the Roost up again, by a hand every night, with the trees.
 - In the market everything is still lying on the tables, fresh, and the shadows of the sellers stand behind it and wait to be paid.

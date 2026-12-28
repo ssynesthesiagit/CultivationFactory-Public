@@ -81,6 +81,9 @@ Each household owes one body for two years, or 20 GT instead. The levy digs, mar
 ## Who commands at a fort
 A cultivator takes the wall as captain by examination. He must string a bow and get a load of damp grain through two districts on paper without losing any of it. The soldiers belong to him. The other cultivators belong to the officer whose seal hangs in the shrine, and come when the beacon burns green. A row of such forts guards a road closed at both ends since before the levy began. The villages cart rice to them in winter and petition for their removal in spring. One captain passed first in his year and has been asking for a look at the road. The shrine officer has sent him a drawing of the gate, from his own side.
 
+## Breathers, backs and open doors
+Whoever has qi in the Empire has the office as well. The breathers, who cultivate qi by the Five Phases, are more than eight in ten of them, and theirs is the only way that is examined, taxed and written on a wedding card. About one in seven refines the body. They are called backs: soldiers, guards, dyke workers, and the commanders of forts that nobody visits. A back is paid on time and eats in the yard, and at court it is considered witty to ask one to hold a horse. Hardly one in a hundred has awakened the spirit. They are called open doors, and nobody wants to live next to one. Wells are covered when they come by, children are called in, and parents have walked to the red hall at night to report their own daughter before a neighbour could. The Still Pond has a licence, since the magistrates need somebody who knows what a room has overheard. When she has gone they have the chair burned. Secret: the Audit pays three times as much for an open door as for a thief, and the reward is entered under repairs. More than one minister has one in the cellar and asks it every evening what the others are thinking.
+
 # Living here
 
 ## The canal cities
@@ -88,6 +91,9 @@ Nine great cities sit on the Long Canal: Changping of the dye works, Donglin of 
 
 ## The canal as an account book
 The nine cities together make up one great account of the Vermilion Audit. A tower enters a household by the smoke of its cook fire. A bridge enters a sentence by the weight that goes over and fails to come back. On the upper floors of the red halls men look at the stars through bamboo tubes and reckon what ought to be in the public granaries. The Audit takes credit for every barge that gets through and every quarrel between sects that ends before the harvest. It has some right to. A lock keeper who holds up the army rice for an afternoon can make two elders meet before supper. Secret: there is a province trying to get itself struck out on purpose. Its people have heard what became of the old debts in the last one.
+
+## How safe the roads are
+Nowhere does one travel as safely as on an imperial road, and the Throne says so on every milestone. There is a post house each twentieth mile, a road guard who is paid when there is money, and a price on every beast that is seen near a tow path. The great ones were hunted out of the provinces generations ago, at a cost of which nobody speaks. A merchant from the south looks about him for the first two days and then begins to sleep in the cart. All the same something comes down out of the hills every few years, or over the border in a dry spring, and takes a village or a line of barges. Then the drums go, all the cultivators of the district are called out, and the magistrate has to write a report in which it was not a beast.
 
 ## Travel and distances
 Barges carry most people: 3 CC a day on deck with your own blanket. A post horse is 1 ST a stage. From Baizha one can take a barge to Xiazhou, Changping or the capital. Whoever walks needs four times as long, and most people walk. Bandits work the roads by night and toll-men by day. A traveller alone is assumed to have nobody who will come looking.

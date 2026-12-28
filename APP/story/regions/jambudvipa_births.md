@@ -10,7 +10,7 @@ home | the salt pans at the river mouth, white from edge to edge, with nine huts
 home | a mango garden in the small kingdom of Kosal that belongs to a judge
 home | a milestone on the Causeway, with a tea stall at it and a family behind the tea stall
 home | the dyers' yard in Navadvara, where even the crows are blue
-home | a village at the edge of the jungle, with a ditch, a drum and a rule about whistling
+home | a village behind the last sugar cane, with a ditch, a drum and a rule about whistling
 home | Uttarmath, a temple city far inland, whose wall is said to be thicker
 reason | The birth-reader has found that the family burned a granary eleven lives ago, and the instalments are due at new moon.
 reason | A small sister has been asleep since the rains, and the temple is said to know a door into that. || The sister is {girl}, seven, who smiles in her sleep and gets thinner. Mother, {woman}, alive, sings to her in case. Father, {man}, dead of the same fever, said good night first. || The sister is {girl}, four, who turns the pages of a book in her sleep. Father, {man}, alive, writes down what page she is on. Mother, {woman}, dead at the birth.
@@ -99,10 +99,10 @@ kin | Father, {man}, alive, a night watchman, has never seen his family awake. M
 kin | Mother, {woman}, dead since the child was three, and in the dream she has been growing older all the same, a year each year. Father, {man}, alive, asks how she looks.
 
 ## Forest Hermit
-home | a tree house at the edge of the jungle, put up for watching tigers and rented since from one
+home | a tree house in the teak hills, put up for watching tigers and rented since from one
 home | a ruined shrine half a day from any path, with a god who has gone and bees that have not
-reason | The jungle speaks in sentences, and one of them had a name in it.
-reason | The clans behind the last village have closed the path with a red thread, and on the wrong side of it stands the hut.
+reason | The bamboo speaks in sentences, and one of them had a name in it.
+reason | The village has moved its boundary stones by night, and the hut now stands in no country at all.
 reason | A tiger came to the door in the rains with a letter, and waited for an answer.
 reason | Has not spoken for so long that the first word ought to be a good one.
 reason | The old one who lived there has turned to wood, sitting, over one summer, and he was smiling at the hill.
@@ -210,7 +210,7 @@ kin | Father, {man}, and mother, {woman}, both alive, gave their third child to 
 
 ## Beast Hunter
 home | the netters' huts at the edge of the reeds, with a list of citizens nailed to every door
-home | a hunters' camp at the jungle, where they ask before they shoot
+home | a hunters' camp in the thorn hills, where they ask before they shoot
 reason | Shot a tiger who was on the way to his own wedding, and by law has to make it up to the bride.
 reason | The snares have been empty for a year, and in each hangs a polite note.
 reason | The deer that was followed for three days turned round and wanted to know what this was about.
@@ -257,15 +257,15 @@ kin | Mother, {woman}, alive, fires the pots for the ashes of half the city and 
 kin | Both parents are bricks, says the foreman, when he is drunk. An aunt, {woman}, alive, did the raising and has shown the child a certain place in the wall, low down, warm in the evening.
 
 ## Herb-Gatherer
-home | a hut at the edge of the jungle, with leaves drying on it, in it and instead of it
+home | a hut behind the last mango garden, with leaves drying on it, in it and instead of it
 home | a root sellers' lane behind the House of Oils, where one sneezes for a living
-reason | A flower was picked that had been somebody's, behind the red thread, and since then drums have been heard at the hut.
-reason | A cure from the jungle has helped, and that is forbidden, and the healed man has reported it out of gratitude to the wrong person.
+reason | A flower was picked that had been somebody's, on a hill with no village near, and since then drums have been heard at the hut.
+reason | A cure from the hill villages has helped, and that is forbidden, and the healed man has reported it out of gratitude to the wrong person.
 reason | The root screamed. That is usual. It then said who had planted it.
 reason | The plant that keeps the family alive now grows in only one place, a garden on the seventh stair.
 reason | Has mixed up two leaves. The man is quite happy, but he no longer has a former life.
 kin | Mother, {woman}, alive, can find any plant with her eyes shut and has lost her child four times in the market. Father, {man}, alive, was one of the four who brought it back.
-kin | Grandmother, {woman}, alive, came out of the jungle for a man and never told the neighbours. She tells the child, at night, in a language that has no word for "secret". Father, {man}, her son, is dead of being careful.
+kin | Grandmother, {woman}, alive, came down out of the clouds for a man and never told the neighbours. She tells the child, at night, in a language that has no word for "secret". Father, {man}, her son, is dead of being careful.
 kin | Father, {man}, alive, tries everything himself, and is blue on some days. Mother, {woman}, alive, writes down the day and the shade. An elder sister, {girl}, sells the ones on which he laughed.
 
 ## Monastery Novice
@@ -406,10 +406,10 @@ kin | Father, {man}, alive, builds a small tomb for a client, and it has been ge
 home | a watch platform where the last field ends, with a ladder that is pulled up at night
 home | a guide's hut on the pilgrims' way, between the third river and the first tiger
 reason | Has gone round the city at night, outside, for a bet, and was not alone after the fourth gate.
-reason | The jungle has moved up by a day's march since the rains, and in it everything is standing in rows.
+reason | The bamboo has moved up by a day's march since the rains, and in it everything is standing in rows.
 reason | Led nineteen pilgrims over the hills and arrived with twenty.
 reason | The maps show nine gates. The one from the old chest shows something else.
-reason | Has seen the people in yellow burying something at the edge of the jungle, at regular distances.
+reason | Has seen the people in yellow burying something behind the last field, at regular distances.
 kin | Father, {man}, alive, can tell by the grass who has passed and in what mood. At home he looks at the floor in that way. Mother, {woman}, alive, jumps over certain boards. A sister, {girl}, walks on her hands.
 kin | Mother, {woman}, went to look at a light. Father, {man}, alive, went to look for her, and came back with one of her answers.
 kin | A guide, {man}, alive, found the child in a tiger's den, washed and fed, and has never been able to prove it. The tigress, {woman}, alive, comes by, and lies down across the door, and looks at him.

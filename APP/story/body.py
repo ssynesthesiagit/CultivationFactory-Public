@@ -30,7 +30,6 @@ from . import arena, arts, dao, forming, mortal, own, peoples, scars
 
 
 ROLLED = re.compile(r"^[\w ]+ Attack Roll: .*? Hit: [^.]* damage[.,]? ?")  # how a beast's attack is printed: its numbers are for the board
-ODD = 1 / 30  # so many of the cultivators in a land walk a path that its people do not
 SEEN = " Everybody there sees it, friend and foe, and it leaves nobody as they were."
 
 
@@ -370,11 +369,9 @@ class Bodies:
         """Their Dao and their past are given, and the dice choose the rest."""
         own, pick = person["data"], mortal.chance.choice
         name, past = own["dao"], own["background"] if own["background"] != "Spirit" else None
-        odd = {} if mortal.chance.random() < ODD else mortal.region(person["region"])["paths"]
-        opens = lambda born: {path: row for path, row in self.offer(born, [name])["ways"][name].items() if path not in odd}
-        while not (paths := opens(born := past or pick(mortal.backgrounds())["name"])):
-            name, past = name if past else pick(list(dao.aspects())), None  # too few arts for their Aspect, or no path that people here walk: another past, then another Aspect
-        path = pick(list(paths))
+        path = own.get("path") or dao.walks(person)
+        while path not in (paths := self.offer(born := past or pick(mortal.backgrounds())["name"], [name])["ways"][name]):
+            name, past = name if past else pick(list(dao.aspects())), None  # too few arts for their Aspect: another past, then another Aspect
         project = self._make(person["name"], name, level, {"versions": [*filter(None, [dao.follows({**person, "data": {**own, "dao": name}})])], "path": [_id(path)], "method": [pick(dao.suited(name, path))["id"]], "aspect": [dao.every()[name]["record"]],
                                                            "background": ["tianxia.background." + mortal.slug(born)], "background_talent": [pick(paths[path]["homes"])]})
         return {**person, "data": {**own, "path": path, "aspect": name, "project": project}}
