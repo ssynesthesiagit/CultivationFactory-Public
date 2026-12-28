@@ -600,7 +600,7 @@ def hp_cost(ctx: Any, eff: dict[str, Any]) -> None:
         cuts = {row.get("overheat") for row in condition_rules(ctx.actor)}
         amount = 0 if "none" in cuts else amount // 2 if "half" in cuts else amount
     holding = ctx.actor.concentration
-    lost = lose_hp(ctx.engine, ctx.actor, amount, f"{ctx.source}.hp_cost", floor=int(overheat),
+    lost = lose_hp(ctx.engine, ctx.actor, amount, f"{ctx.source}.hp_cost", floor=eff.get("leaves", int(overheat)),
                    tests_concentration=not eff.get("untested") and not (overheat and holding is not None and holding.source_definition_id == ctx.source))
     if lost and eff.get("restore_times"):
         block_healing(ctx, {"type": "healing", "applies_to": "target", "flat": lost * int(eff["restore_times"])})
@@ -4555,8 +4555,8 @@ class Gate2Engine:
         if actor.life_state in ("DYING", "STABLE"):return 0
         if self._has_condition(actor,"condition:core.grappled"):return 0
         from .typed_executor import condition_rules
-        if any(row.get("speed_zero") for row in condition_rules(actor)):return 0
-        from .motion import speed_adjustment
+        from .motion import _active, speed_adjustment
+        if any(row.get("speed_zero") for row in (*condition_rules(actor), *_active(self, actor, "occupied"))):return 0
         return max(0, actor.speed_ft + speed_adjustment(self, actor))
 
     def _has_condition(self,actor:ActorState,condition_id:str) -> bool:
