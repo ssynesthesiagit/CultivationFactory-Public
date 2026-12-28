@@ -42,7 +42,7 @@ from itertools import combinations
 from typing import Any, Iterator, NamedTuple
 from .relation_models import opposed
 from . import typed_executor
-from .read_queries import memo
+from .read_queries import memo, shared_query
 from .source_compilation import has_trait
 from .space import point
 from .movement_sequences import enabled
@@ -57,17 +57,22 @@ def _rows(engine: Any, actor: Any, kind: str) -> list[dict[str, Any]]:
             and enabled(engine, actor, row.get('feature_id'))]
 
 
+def _obscuring(engine: Any) -> list[Any]:
+    """The areas of darkness, smoke, fog or any obscurement, walls aside."""
+    from . import zones
+
+    def dims(profile: dict[str, Any], visual: dict[str, Any]) -> bool:
+        return not profile.get("wall") and (profile.get("obscured") in ("light", "heavy") or bool(visual.get("darkness"))
+                                            or visual.get("material") in ("darkness", "smoke", "fog"))
+
+    return [zone for zone in zones.typed_zones(engine) if dims(zone.trigger_profile, zone.trigger_profile.get("visual") or {})]
+
+
 def obscured(engine: Any, actor: Any) -> bool:
     from . import lighting, zones
 
-    for zone in zones.typed_zones(engine):
-        profile = zone.trigger_profile or {}
-        visual = profile.get("visual") or {}
-        if profile.get("wall"):
-            continue
-        if (profile.get("obscured") in ("light", "heavy") or visual.get("darkness") or visual.get("material") in ("darkness", "smoke", "fog")) \
-                and zones._inside(engine, actor, zone):
-            return True
+    if any(zones._inside(engine, actor, zone) for zone in _obscuring(engine)):
+        return True
     # An unlit square is obscurity too: Dim Light is lightly obscured and Dark is heavily obscured
     # (docs/specs/LIGHTING_SPEC.md §2.4, §5.2 row 6). With no light data on the map every square is Bright, so these
     # rows answer exactly as they did before.
@@ -76,19 +81,11 @@ def obscured(engine: Any, actor: Any) -> bool:
 
 def obscured_at(engine: Any, position: Any) -> bool:
     """Whether a square lies in darkness, smoke, fog or an obscured area (Step Through Darkness's destination)."""
-    from . import zones
-
-    for zone in zones.typed_zones(engine):
-        profile = zone.trigger_profile or {}
-        visual = profile.get("visual") or {}
-        if profile.get("wall"):
-            continue
-        if (profile.get("obscured") in ("light", "heavy") or visual.get("darkness") or visual.get("material") in ("darkness", "smoke", "fog")) \
-                and any(cell.x == position.x and cell.y == position.y for cell in zone.affected_cells):
-            return True
     from . import lighting
 
-    return lighting.obscured(engine, None, position)
+    squares = shared_query(engine, ("obscured_squares",), lambda: {
+        (cell.x, cell.y) for zone in _obscuring(engine) for cell in zone.affected_cells})
+    return (position.x, position.y) in squares or lighting.obscured(engine, None, position)
 
 
 def resource_gate(row: dict[str, Any], resources: dict[str, int]) -> bool | None:

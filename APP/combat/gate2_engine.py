@@ -1734,6 +1734,9 @@ class Gate2Engine:
             candidates.append(self._candidate(CandidateKind.HOLD_POSITION, actor, "system:combat.hold_position", "Hold position"))
         if sources is None:
             candidates.append(self._candidate(CandidateKind.END_TURN, actor, SYSTEM_TURN, "End turn"))
+        if intent is not None and intent.destination is not None:  # the rules look at the chosen square only, at each of its heights
+            at = intent.destination
+            candidates = [c for c in candidates if c.destination is None or (c.destination.x, c.destination.y) == (at.x, at.y)]
         # The general candidate rules ("leave that choice out of what the fighter
         # is offered now, player and AI alike") apply to this engine too. Without
         # them, options whose own rule says they are dormant (e.g. a scene check
@@ -2401,6 +2404,10 @@ class Gate2Engine:
         Actor/AI menus never offer a relation command. The owner-facing service
         builds it; actor/provider payloads cannot supply relation_change.
         """
+        with candidate_pass(self):  # one read-only pass, like every menu
+            return self._candidates_for_intent(intent)
+
+    def _candidates_for_intent(self, intent: ActionIntent) -> tuple[LegalCandidate, ...]:
         if intent.relation_change is not None:
             from .relations import command_candidate
             return (command_candidate(self, intent.relation_change),)
