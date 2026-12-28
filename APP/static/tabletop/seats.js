@@ -98,7 +98,7 @@ export const MODEL_PREFIX = "MODEL:";
 
 export function setupControlHtml(providers) {
   const models = (providers || []).map((p, index) => `<option value="${esc(MODEL_PREFIX + p.id)}">${esc(p.label || p.model || `Installed model ${index + 1}`)}</option>`).join("");
-  return `<option value="MANUAL">You</option><option value="SUGGESTED">You, with suggestions</option><option value="LOCAL_AUTO">AI, following their Dao</option>${models}`;
+  return `<option value="MANUAL">You</option><option value="SUGGESTED">You, with suggestions</option><option value="LOCAL_AUTO">AI · Mixed</option><option value="LOCAL_TACTICS">AI · Tactics</option><option value="LOCAL_DAOHEART">AI · Daoheart</option>${models}`;
 }
 
 // Re-renders one "Who plays" menu after the model list changes, keeping the chosen mode when it still exists.

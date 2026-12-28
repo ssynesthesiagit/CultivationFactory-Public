@@ -31,6 +31,42 @@ def prepare(engine, actor, action):
     return ready
 
 
+def menu_recovery(engine, actor, candidate, action):
+    """Preview the default choice of a simple single-recipient aid menu.
+
+    Reuse the engine's idle-option test and recovery projection. Never call
+    picked_options or ask. Random, paid, deferred and stateful menus need
+    a real resolution and receive no estimate.
+    """
+    if action.target_kind not in {"SELF", "ALLY_OR_SELF", "ALLY"} or len(candidate.target_ids) != 1:
+        return None
+    typed = action.parameters.get("typed") or {}
+    rows = typed.get("effects") or ()
+    if len(rows) != 1 or not isinstance(rows[0], dict) or rows[0].get("type") != "choose_effects":
+        return None
+    spec = rows[0]
+    if (not typed.get("source") or spec.get("chooser", "actor") != "actor" or spec.get("count", 1) != 1
+            or any(spec.get(k) for k in ("of_menu", "rolled", "options_from", "more_while", "unlike",
+                                        "same_for_all", "deferred", "added_to"))):
+        return None
+    target = engine.state.actors.get(candidate.target_ids[0])
+    if target is None or target.team_id != actor.team_id or not target.active:
+        return None
+    from .typed_executor import Context
+    from .effect_choose_from import nothing_to_act_on
+    ctx = Context(engine, actor, action, None, typed, [target], target)
+    for row in spec.get("options") or ():
+        effects = row.get("effects") or ()
+        if (row.get("costs") or row.get("while") or row.get("while_target") or row.get("rider")
+                or any(e.get("type") not in {"remove_condition", "healing", "temp_hp"} for e in effects)):
+            return None
+        if nothing_to_act_on(ctx, target, effects):
+            continue
+        simple = {**action.parameters, "typed": {**typed, "effects": effects}}
+        return recovery(engine, actor, candidate, action.model_copy(update={"parameters": simple}))
+    return None
+
+
 def recovery(engine, actor, candidate, action, *, cache=None):
     """Useful integer HP by recipient; None for actions without recovery rows.
 

@@ -60,12 +60,15 @@ def _hexagram(upper: str, lower: str) -> dict[str, Any]:
     }
 
 
-def character_dao(aspect_talents: Mapping[str, int]) -> dict[str, Any] | None:
+def character_dao(aspect_talents: Mapping[str, int], lived: Mapping[str, str] | None = None) -> dict[str, Any] | None:
     """Combine the known Aspects ({Aspect id: talents learned in it}) into the character's Dao.
 
     Aspects without a profile are reported, never guessed.  Returns None when
     the character knows no profiled Aspect.
+    lived: what their deeds have shown (the Story): {"nature": the trigram they answer with, "lead": the Aspect they found themselves in}.
+    That trigram comes before those of their Aspects, that Aspect before the ones they know better.
     """
+    lived = lived or {}
     data = authority()
     profiles = data["aspects"]
     layers = []
@@ -79,7 +82,7 @@ def character_dao(aspect_talents: Mapping[str, int]) -> dict[str, Any] | None:
         layers.append({"aspect_id": aspect_id, "profile": profile, "talents": marks - 1, "marks": marks, "weight": math.sqrt(marks)})
     if not layers:
         return None
-    layers.sort(key=lambda row: (-row["weight"], row["profile"]["name"]))
+    layers.sort(key=lambda row: (row["aspect_id"] != lived.get("lead"), -row["weight"], row["profile"]["name"]))
     total = sum(row["weight"] for row in layers)
 
     # Trigram pressure.  Ties go to the trigram the stronger layer lists first.
@@ -96,6 +99,10 @@ def character_dao(aspect_talents: Mapping[str, int]) -> dict[str, Any] | None:
                 order += 1
                 if kind == "shadow" and entry["line"] == 6:
                     line_six[trigram] = line_six.get(trigram, 0.0) + row["weight"]
+
+    if nature := lived.get("nature"):
+        scores["natural"][nature] = scores["natural"].get(nature, 0.0) + max(scores["natural"].values())
+        first_seen["natural"][nature] = -1
 
     def top(kind: str) -> str:
         return min(scores[kind], key=lambda trigram: (-round(scores[kind][trigram], 9), first_seen[kind][trigram]))
@@ -186,6 +193,10 @@ def sheet_aspect_talents(owner_sheet: Any) -> dict[str, int]:
         if owners.get(talent_id) in counts:
             counts[owners[talent_id]] += 1
     return counts
+
+
+def sheet_dao(sheet: Any) -> dict[str, Any] | None:
+    return character_dao(sheet_aspect_talents(sheet), (sheet or {}).get("lived"))
 
 
 # ---------------------------------------------------------------- combat AI
@@ -303,6 +314,8 @@ def controller_policy(dao: Mapping[str, Any], actor_id: str, *, primary_resource
         "policy_id": f"policy:dao.{actor_id}",
         "policy_version": "1.1.0",
         "goal_description": " / ".join(dao["dao_verbs"]),
+        "dao_aspects": tuple(layer["aspect_id"] for layer in dao["layers"]),
+        "dao_verbs": tuple(dao["dao_verbs"]),
         "source_doctrine_id": "tianxia.aspect_dao.R1",
         "source_doctrine_sha256": AUTHORITY_SHA256,
         "actor_id": actor_id,

@@ -103,7 +103,7 @@ Tianxia combat uses **3D grid geometry** measured in 5-foot steps:
 - **Cultivation Attacks:** Roll `d20 + PB + Path Key Ability Modifier` against target AC. On a hit, **all 0-CP Aspect base attacks deal their listed dice + Path Key Ability Modifier**.
 - **Cultivation Saves:** Target rolls `d20 + save modifier` against `8 + PB + Path Key Ability Modifier`.
 - **Countering Techniques:** You can counter or dispel another cultivator's technique only when a feature explicitly grants a counter/dispel procedure. When Source CL matters, compare the counter's Source CL against the target effect's Source CL.
-- **Forged Techniques in Combat:** A Forged Technique uses one of the ten standard Base Forms below, delivering its Primary Aspect Effect (dice and save) plus any Secondary Aspect Effects (conditions and alternate damage types) and Augments:
+- **Forged Techniques in Combat:** A Forged Technique uses one of the ten standard Base Forms below, delivering its Primary Aspect Effect (dice and save) plus any Secondary Aspect Effects (their conditions and their damage) and Augments:
 
 | Base Form | Action / Delivery | Default Area / Range |
 |---|---|---|

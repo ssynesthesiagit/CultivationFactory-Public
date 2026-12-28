@@ -367,7 +367,8 @@ def construct_forged_technique(authority: Mapping[str, Any], request: Mapping[st
     if starting_cp is None:
         raise FoundryError("FORGING_BASE_FORM_CP_UNPUBLISHED", "The Ritual Base Form's CP varies by ruling; the Factory does not construct it.", details={"base_form": form["form_id"]})
     augment_cp = sum(int(row["cp"]) for row in augments)
-    gross_cp = int(starting_cp) + augment_cp
+    arts_cp = _arts_cp(form, secondary_effects)
+    gross_cp = int(starting_cp) + arts_cp + augment_cp
 
     # Drawbacks: reduce CP, never below 1, by at most PB in total.
     drawbacks: list[dict[str, Any]] = []
@@ -427,7 +428,7 @@ def construct_forged_technique(authority: Mapping[str, Any], request: Mapping[st
         "backlash": backlash,
         "exhausting": exhausting,
         "action_type": action_type,
-        "cp_cost": {"base_form": int(starting_cp), "augments": augment_cp, "drawback_reduction": reduction, "final": gross_cp - reduction},
+        "cp_cost": {"base_form": int(starting_cp), "secondary_arts": arts_cp, "augments": augment_cp, "drawback_reduction": reduction, "final": gross_cp - reduction},
         "complexity": {"base_form": int(form["complexity"]), "secondary_aspects": len(secondary_effects), "augments": sum(int(row["complexity"]) for row in augments), "final": complexity, "realm_maximum": max_complexity},
         "aspects_used": len(aspects_used),
         "aspect_ids_used": list(aspects_used),
@@ -534,6 +535,13 @@ def design_mechanics():
     return rule_json(Path(__file__).resolve().parents[2] / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json")["mechanics"]
 
 
+def _arts_cp(form: Mapping[str, Any], secondary: Sequence[Mapping[str, Any]]) -> int:
+    from combat.forged import second_cp
+
+    mechanics = design_mechanics()
+    return sum(second_cp(form["form_id"], mechanics[row["talent_id"]]) for row in secondary)
+
+
 def _default_name(rng: random.Random, form: Mapping[str, Any], primary: Mapping[str, Any], secondary: Sequence[Mapping[str, Any]]) -> str:
     lead = primary["aspect_name"]
     tail = secondary[0]["aspect_name"] if secondary else primary["talent_name"]
@@ -621,7 +629,8 @@ def compile_forged_technique(
     if _redundant_rest_drawbacks(drawbacks):
         raise block("FORGING_DRAWBACK_REDUNDANT", "Once per Long Rest already includes the Once per Short Rest restriction.")
     reduction = sum(int(row["cp_reduction"]) for row in drawbacks)
-    gross_cp = int(form["starting_cp"]) + sum(int(row["cp"]) for row in augments)
+    arts_cp = _arts_cp(form, effects[1:])
+    gross_cp = int(form["starting_cp"]) + arts_cp + sum(int(row["cp"]) for row in augments)
     final_cp = gross_cp - reduction
     if reduction > pb or final_cp < int(authority["drawback_rules"]["minimum_final_cp"]):
         raise block("FORGING_DRAWBACK_LIMIT_EXCEEDED", "Drawbacks cannot reduce CP below 1 or by more than Proficiency Bonus.", reduction=reduction, pb=pb)
@@ -659,6 +668,7 @@ def compile_forged_technique(
     ]
     expected_cp_cost = {
         "base_form": int(form["starting_cp"]),
+        "secondary_arts": arts_cp,
         "augments": sum(int(row["cp"]) for row in augments),
         "drawback_reduction": reduction,
         "final": final_cp,

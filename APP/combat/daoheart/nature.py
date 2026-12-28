@@ -2,6 +2,9 @@
 
 The network was trained with exactly these numbers in exactly these places (C, WH): a change here needs new training.
 """
+from functools import lru_cache
+from hashlib import blake2s
+
 import numpy as np
 COMP = ("harm", "control", "command", "setup", "help", "guard", "reach", "danger", "ground", "escape", "stand", "way", "cost", "step", "risk", "own_harm", "allies", "wait")
 CF, WF = 63, 33
@@ -77,8 +80,37 @@ def dao_vector(pol):
     v[38:40] = pol["band"][0] / 30, min(120, pol["band"][1]) / 60
     return v
 
-def tempers(role):
-    """(calm, wounded, desperate): the natural trigram leads; wounded, the stress posture takes over; near death the shadow shows."""
+# The trigrams say how a fighter stands. What its Dao does is in the verbs of its Aspects (Tianxia_Aspect_Dao_Authority): each speaks for a trait, some for two.
+VERBS = {
+    "bold": "crosses lifts accelerates advances arrives ascends asserts bashes batters breaks channels charges climbs closes crashes endures ignites leaps outpaces overpowers presses pushes quickens rages risks shocks springs strikes surges thrusts thunders tumbles",
+    "wrath": "answers blasts breaks burns counters erupts frightens ignites judges mocks overwhelms provokes punishes purifies rages rebounds reflects repays reverses ripostes ruptures shatters shocks thunders",
+    "shield": "arms guides wraps anchors bears blesses bonds carries cleanses covers cures feeds guards heals honors hosts immunizes interposes listens nurtures preserves purifies rallies reinforces renews repairs restores sacrifices shelters shields stabilizes supports sustains tends vitalizes wards warms",
+    "patient": "breathes fits reframes teaches allocates analyzes arranges arrays balances buries conditions cools corrects delays diagnoses distills endures erodes evolves forges fortifies gathers grounds grows hardens inherits inscribes maintains measures molds observes organizes prepares preserves quarantines reads records refines reinforces remains roots seals settles sleeps stills stores tempers waits weighs withers writes",
+    "fixed": "pressures aims anchors binds chains clarifies commits connects entwines follows haunts hews honors hooks links locks lures marks orbits pins points pursues remembers stalks targets tracks traps vows weighs",
+    "cunning": "borrows melts moves opens passes adapts ambushes angles baits binds bargains captivates captures cheats conceals converts deceives deflects disables disarms disrupts distracts drifts escapes evades exploits feigns feints flows folds freezes hides imitates interrupts isolates lures mimics misdirects navigates nudges numbs pulls redirects restrains scrambles screens shifts silences slips slows snares steals substitutes switches taps transforms traps triggers turns unweaves weakens yields",
+    "ruthless": "abrades bleeds chokes chops cleaves consumes contaminates corrupts cuts devours digests dissolves doses drowns empties ends exiles exploits fells infects judges nullifies overpowers pierces poisons quenches ruptures severs smothers stalks suppresses thrusts unmakes withers",
+    "showy": "rolls stumbles adorns animates blinds blooms captivates commands conducts delegates echoes erupts flurries harmonizes impresses mocks pairs perfumes performs rains rallies releases reveals scatters shatters signals speaks splits summons sways transforms visions volleys"}
+SAYS = {verb: np.array([verb in VERBS[t].split() for t in TRAITS], np.float32) for t in TRAITS for verb in VERBS[t].split()}
+TONGUE, OWN = 0.8, 0.12  # how much the verbs say beside the trigrams, and how far one fighter differs from the next of the same school
+USUAL = np.array([0.12, 0.07, 0.15, 0.25, 0.13, 0.18, 0.07, 0.08], np.float32)  # what the verbs of all fighters say on average
+
+
+def drawn_from(who, what): return np.frombuffer(blake2s(f"{who}|{what}".encode(), digest_size=8).digest(), np.uint8) / 127.5 - 1  # eight numbers, -1..1, the same for ever
+
+
+@lru_cache(maxsize=4096)
+def tempers(role, verbs=(), who=None):
+    """(calm, wounded, desperate): the natural trigram leads; wounded, the stress posture takes over; near death the shadow shows. In all three it is still the
+    fighter its Aspects made it, and a little unlike everybody else."""
     n, s, h = trigrams(role); z = np.zeros(8, np.float32); N, S, H = (TM[i] if i >= 0 else z for i in (n, s, h))
     if s < 0: S = N
-    return np.stack([.75 * N + .25 * S, .3 * N + .7 * S, .2 * N + .45 * S + .5 * H])
+    said = [SAYS[v] for v in verbs if v in SAYS]; self = TONGUE * (sum(said) / len(said) - USUAL) if said else z
+    if who: self = self + OWN * drawn_from(who, "temper").astype(np.float32)
+    return np.clip(np.stack([.75 * N + .25 * S, .3 * N + .7 * S, .2 * N + .45 * S + .5 * H]) + self, -.6, 1.1)
+
+
+SCHOOL, FIT, LIKING = (.75, .4, .15), .6, .06  # how near the arts of its first Aspect are to a fighter, of its second, of the others it follows; how good such an art must be; its own taste
+def dear(pol, who, source, aspect):
+    """(how much of itself a fighter sees in an art: its own school's most; how it likes this one, for no reason but its own)"""
+    school = pol["aspects"].index(aspect) if aspect in pol["aspects"] else None
+    return 0 if school is None else SCHOOL[min(school, 2)], LIKING * drawn_from(who, source)[0]

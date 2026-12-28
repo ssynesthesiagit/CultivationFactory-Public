@@ -92,3 +92,15 @@ def test_single_team_api_and_old_setup_roundtrip(tmp_path, monkeypatch):
         assert client.delete(endpoint + "/Team%20%2F%20one", headers=headers).status_code == 404
         assert client.get("/api/tabletop/team-presets").json() == {"presets": [old.json()]}
         assert legacy_path.read_bytes() == original
+
+
+@pytest.mark.parametrize("mode", ["LOCAL_TACTICS", "LOCAL_DAOHEART", "LOCAL_AUTO", "SUGGESTED"])
+def test_individual_computer_choice_round_trips_in_both_kinds_of_preset(tmp_path, mode):
+    members = [{**SETUP["teams"][0][0], "mode": mode}]
+    team = SingleTeamPresetStore(tmp_path)
+    team.save({"name": "Computer", "members": members})
+    assert team.list()[0]["members"] == members
+    group = TeamPresetStore(tmp_path / "groups")
+    group.save({**SETUP, "computer_skill": "personal", "teams": [members, SETUP["teams"][1]]})
+    assert group.list()[0]["teams"][0] == members
+    assert group.list()[0]["computer_skill"] == "personal"

@@ -1,6 +1,11 @@
 """One plain line about why, taken from the same numbers the heart chose with (nothing is made up: every sentence needs its fact to be true)."""
 import numpy as np
 from .nature import C, MEAN, TRAITS
+def foiled(raw, c):
+    """Another blow at the same enemy promised more, and turned out worthless when it was tried."""
+    return any(z is not c and z.get("seen") and set(z["t"]) & set(c["t"]) and z["seen"][0] > 1.2 * c["seen"][0] and z["seen"][1] < .3 * z["seen"][0] for z in raw["cands"]) if c.get("seen") else False
+
+
 def why(raw, o, i, best, mem, names, before):
     """None when nothing stands out: then the sentence of the scores is kept. before: what this fighter remembers of the move's target, if that decided."""
     c = raw["cands"][i]; x = o["cand"][i]; n = lambda k: float(x[C[k]]); t = o["seat"][int(o["target"][i])]; T = names.get(t, "the enemy"); me = names.get(raw["me"], "it"); foe = n("foe") > 0
@@ -27,6 +32,13 @@ def why(raw, o, i, best, mem, names, before):
     if before and n("ally"):
         if before.get("saved"): return f"{T} once saved its life"
         if before.get("helped", 0) > .1: return f"{T} helped it before"
+    if c["k"] == "MOVE" and c["of"].get("danger", 0) >= 40: return f"steps out of {T}'s reach" if foe or T != "the enemy" else "steps out of reach"
+    if raw.get("lure") and (c["k"] == "END_TURN" or n("dodge")): return "lets the enemy come, and means to strike first"
+    told, seen, _ = c.get("seen") or (0, 0, 0)  # a mastermind tried this move out before it made it
+    if foe and seen > 40 and seen > 1.4 * told: return f"it has thought this through, and {T} has no answer to it"
+    if foe and foiled(raw, c): return f"the obvious blow would come to nothing against {T}, and it knows"
+    school = (c["a"].get("aspect") or "") == (raw["pol"]["aspects"] or ("?",))[0]
+    if school and float(o["cand"][:, C["total"]].max()) > n("total") and not n("kill"): return f"stays with the way of {c['a']['aspect'].rsplit('.', 1)[-1].replace('_', ' ').title()}, its first and oldest"
     for k in lead:
         if say.get(k): return say[k]
     if helped and n("focus"): return f"joins {helped} against {T}"

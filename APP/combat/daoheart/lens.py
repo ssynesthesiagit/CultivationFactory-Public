@@ -5,7 +5,7 @@ The places and scales of these numbers belong to the trained network (heart.npz)
 import math, re
 import numpy as np
 from ..condition_tone import condition_name, declared_rule, hurts
-from .nature import C, CF, COMP, PF, WF, dao_vector, deeds_of, doubt, pull_of, style_of, tempers
+from .nature import C, CF, COMP, FIT, PF, WF, dao_vector, dear, deeds_of, doubt, pull_of, style_of, tempers
 
 SEATS = 8
 LIFE = 500.0
@@ -29,18 +29,19 @@ def fallen(raw):
 
 def wasteful(raw, best, hits):
     """What throws the turn away. With a blow worth taking on offer a fighter strikes first and walks afterwards, and does not end the turn. Nothing
-    worth less than a quarter of the best of its kind: no weak use of the action, no walking about instead of closing in. The best scored move always stays.
+    worth less than a quarter of the best of its kind, or nothing at all: no weak use of the action, no walking about instead of closing in. The best scored move always stays.
     A blow that would hit a friend (hits) is no reason to stand still."""
     cands, top = raw["cands"], {}; real = [c for c, hit in zip(cands, hits) if not hit]
-    blow = any(c["a"].get("attack") and c["tot"] > 40 and c["k"] in ("ACTION", "BONUS_ACTION") for c in real)
-    for c in real: top[c["k"]] = max(top.get(c["k"], 0), c["tot"])
-    out = np.array([blow and c["k"] in ("MOVE", *ENDS) or c["k"] not in ENDS and c["tot"] < .25 * top.get(c["k"], 0) for c in cands], bool); out[best] = False
+    blow = any(c["a"].get("attack") and c["true"] > 40 and c["k"] in ("ACTION", "BONUS_ACTION") for c in real)
+    for c in real: top[c["k"]] = max(top.get(c["k"], 0), c["true"])
+    rest = any(c["k"] in ENDS for c in cands)  # nothing has to be done
+    out = np.array([blow and c["k"] in ("MOVE", *ENDS) or c["k"] not in ENDS and c["true"] < .25 * top.get(c["k"], 0) or rest and c["k"] in ("ACTION", "BONUS_ACTION") and c["true"] <= 0 for c in cands], bool); out[best] = False
     return out
 
 
 class Memory:
     """What one side remembers of a fight. Friends tell each other what they saw; nothing comes from the other side."""
-    def __init__(s): s.blows, s.life, s.body, s.spot, s.top, s.mark, s.me, s.burnt, s.far, s.past, s.said = {}, {}, {}, {}, -1, {}, {}, set(), {}, {}, {}  # body, spot: everybody as last seen, and where; far: from how far everybody was seen to strike; past, said: what each fighter knows of the others from before (past.py)
+    def __init__(s): s.blows, s.life, s.body, s.spot, s.top, s.mark, s.me, s.burnt, s.far, s.past, s.said, s.held = {}, {}, {}, {}, -1, {}, {}, set(), {}, {}, {}, {}  # body, spot: everybody as last seen, and where; far: from how far everybody was seen to strike; past, said: what each fighter knows of the others from before (past.py); held: the rounds in which it let the enemy come
 
     def mine(s, i): return s.me.setdefault(i, {"used": {}, "turn": {}, "last": None, "target": None, "many": {}, "count": 0, "round": None, "hp": None, "shown": 0.0, "style": None, "walked": False})
 
@@ -170,11 +171,13 @@ def view(raw, mem, dial):
         near_by = live_p if art(c["s"]) in mem.burnt else [f for f in live_p if f[0] in raw["unseen"]] if (c["caught"] or c["d"]) and not c["tele"] else []  # of a friend behind a wall the game does not warn; the fighter remembers where it stood
         if st and near_by:
             spots = [act[t][9:12] for t in tl] + ([c["d"]] if c["d"] else []); hits[k] |= any(cells(z, f[9:12]) <= 3 for z in spots for f in near_by)
-    tem = tempers(raw["pol"]["role"])[2 if hurt >= .8 else 1 if hurt >= .6 else 0]; deeds = deeds_of(X, who, glob, tgt); style = style_of(deeds, tem, X)
+    tem = tempers(raw["pol"]["role"], raw["pol"]["verbs"], me)[2 if hurt >= .8 else 1 if hurt >= .6 else 0]; deeds = deeds_of(X, who, glob, tgt); style = style_of(deeds, tem, X)
     m["style"] = {(c["id"], c["o"]): float(z) for c, z in zip(raw["cands"], style)}
     past = np.zeros((SEATS, PF), np.float32)
     for i, numbers in mem.past.get(me, {}).items():
         if i in at: past[at[i]] = numbers
-    prior = -np.minimum(8, (top - np.array([c["tot"] for c in raw["cands"]], np.float32)) / (25 + .25 * top))
+    real = np.array([c["true"] for c in raw["cands"]], np.float32); deed = np.array([c["true"] > 0 and c["k"] not in ("MOVE", *ENDS) for c in raw["cands"]])
+    near, liked = np.array([dear(raw["pol"], me, art(c["s"]), c["a"].get("aspect")) for c in raw["cands"]], np.float32).T; worth = real * (1 + liked * deed); top = max(1, worth.max())
+    prior = near * deed * (real >= FIT * real.max()) - np.minimum(8, (top - worth) / (25 + .25 * top))  # its own school first, where that is no folly
     return dict(cand=X, past=past, pull=pull_of(X, past[tgt], tem), who=who, there=there, me=glob, dao=np.concatenate([dao_vector(raw["pol"]), tem]).astype(np.float32), target=tgt, prior=prior.astype(np.float32), hits=hits,
                 seat=[a[0] for a in seat], temper=tem, deeds=deeds, again=np.array([m["walked"] and c["k"] == "MOVE" for c in raw["cands"]]))

@@ -496,7 +496,7 @@ _FORMULAS = {"pb": "your Proficiency Bonus",
              "mount_str": "your mount's Strength modifier"}
 # "you gains" is not a word: the second person takes the plain verb.
 _SECOND_PERSON = (("gains ", "gain "), ("takes ", "take "), ("becomes ", "become "),
-                  ("regains ", "regain "), ("moves ", "move "), ("is ", "are "), ("has ", "have "),
+                  ("regains ", "regain "), ("moves ", "move "), ("makes ", "make "), ("is ", "are "), ("has ", "have "),
                   ("'s ", "r "))
 
 
@@ -505,6 +505,10 @@ def _distance(value: Any) -> str:
     words = {"speed": "its Speed", "half_speed": "half its Speed", "half_fly_speed": "half its Fly Speed", "2*speed": "twice its Speed", "rest_of_move": "the rest of its movement",
              "half_trigger": "half as far as it was moved", "trigger_damage": "as far as it would have been moved", "any": "any distance"}
     return words.get(value) or (f"{int(value)} feet" if value else "")
+
+
+#: Kinds of creature that are said without "a".
+_QUALITIES = {"unclean", "living", "undead", "daemonic", "incorporeal", "summoned", "possessing"}
 
 
 def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") -> str:
@@ -627,7 +631,8 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
         return f"{who} {_PLAIN[kind]}{_tail(when)}"
     if kind == "if_creature_kind":
         children = _outcomes(effect.get("effects"), typed, who=who)
-        return children and f"if {who} is {' or '.join(_words(name).capitalize() for name in effect['kinds'])}, " + _join(children)
+        kinds = [name if name in _QUALITIES else f"{'an' if name[0] in 'aeiou' else 'a'} {name}" for name in effect["kinds"]]
+        return children and f"if {who} is {' or '.join(kinds)}, " + _join(children)
     if kind == "speed":
         possessive = "your" if who == "you" else "its" if who == "it" else f"{who}'s"
         if effect.get("halved"):
@@ -787,6 +792,7 @@ def _outcomes(effects: Any, typed: dict[str, Any], *, who: str = "it") -> list[s
     return [_second_person(row) for row in rows] if who == "you" else rows
 
 
+_BLOW = r"(.+ takes )([\dd+]+)((?: [a-z, ]+)? damage)"
 _ADDS = r"(.+ gains? \+|.+ is pushed )(\d+)( AC .+| feet away from you)"
 
 
@@ -800,8 +806,8 @@ def _one_blow(rows: list[str]) -> list[str]:
                 said[at], row = f"{same[1]}{int(same[2]) + int(more[2])}{same[3]}", ""
         if not row:
             continue
-        blow = re.fullmatch(r"(.+ takes )([\dd+]+)((?: [a-z ]+)? damage)", row)
-        before = blow and next((at for at, old in enumerate(said) if (same := re.fullmatch(r"(.+ takes )([\dd+]+)((?: [a-z ]+)? damage)", old)) and same[1] == blow[1] and same[3] == blow[3]), None)
+        blow = re.fullmatch(_BLOW, row)
+        before = blow and next((at for at, old in enumerate(said) if (same := re.fullmatch(_BLOW, old)) and same[1] == blow[1] and same[3] == blow[3]), None)
         if before is None:
             said += [row] * (row not in said)
             continue

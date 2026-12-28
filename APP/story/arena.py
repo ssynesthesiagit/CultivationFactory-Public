@@ -12,7 +12,7 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from combat.daoheart.skill import MASTER
+from combat.computer_players import HEART, HIGHEST, TACTICS, effort
 from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService, CombatServiceError
 from combat.land import make_map
 from combat.tabletop import MAP_PREFIX
@@ -30,8 +30,8 @@ def actor(one: dict) -> str:
 
 
 def skill(one: dict) -> int:
-    """How well the computer plays them (combat/daoheart/skill.py): by their own realm and years, whoever they meet. A player's character is always played as well as it can be."""
-    return MASTER if one["kind"] == "player" else min(MASTER, 2 + one["data"]["level"] // 5 + (one["data"].get("age", 0) >= 30))
+    """How well the computer plays them: a player's character as well as it can, everybody else by their own effort, which is theirs for good."""
+    return HIGHEST if one["kind"] == "player" else effort(actor(one))
 
 
 def over(combat: CombatService, match: str) -> bool:
@@ -51,7 +51,8 @@ def begin(combat: CombatService, sides: list[list[dict]], ground: dict, how: dic
         match = combat.create_factory_match(
             project_ids=[one["data"]["project"] for one in ours], opponent_actor_ids=[actor(one) for one in foes], neutral_actor_ids=[actor(one) for one in sum(aside, [])], arena_id=MAP_PREFIX + land, display_name=f"{ours[0]['name']} and {foes[0]['name']}",
             starts={actor(one): {"current_hp": mortal.hp(one), "cp": {f"resource:core.{pool.lower()}": now for pool, now in arts.left(one).items()}} for one in played}, control_modes={actor(one): "MANUAL" for one in played if by_hand}, surprised=[actor(everybody[each]) for each in how.get("caught", ())],
-            turns={actor(everybody[int(who)]): {"team": TEAMS[to], "when": actor(everybody[whom])} for who, (to, whom) in how.get("turns", {}).items()}, computer_skill={actor(one): skill(one) for one in everybody.values()})["match_id"]
+            turns={actor(everybody[int(who)]): {"team": TEAMS[to], "when": actor(everybody[whom])} for who, (to, whom) in how.get("turns", {}).items()}, computer_skill={actor(one): skill(one) for one in everybody.values()},
+            computer_players={actor(one): TACTICS if one["data"].get("crowd") else HEART for one in everybody.values()})["match_id"]
     finally:
         maps.delete(land)
     combat.controller.canon(match, {one["data"]["project"]: one["data"].get("pages", []) for one in everybody.values()})

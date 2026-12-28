@@ -169,7 +169,19 @@ def _flank_positions(engine, actor, known_actors, foes, candidates, own_frame):
     personal = {a.entity_id for a in own_frame.creatures if a.mode == "DIRECT"} if own_frame is not None else None
 
     def known_live(a):
-        return live.get(a.entity_id) is a and (personal is None or a.entity_id in personal)
+        if personal is not None and a.entity_id not in personal:
+            return False
+        current = live.get(a.entity_id)
+        if current is a:
+            return True
+        # A reloaded read frame can hold a detached copy of every actor.
+        # Confirm the same disclosure that actors_for used before accepting
+        # an exact copy. A position-only or stale record is never sufficient.
+        if current is None or current != a:
+            return False
+        from .target_knowledge import knowledge
+        sight = knowledge(engine, actor, current)
+        return bool(sight and sight.mode == "DIRECT" and not sight.position_only)
 
     partners = tuple(a for a in known_actors if a.active and a.entity_id != actor.entity_id
                      and known_live(a) and relation(engine, actor, a) == ALLY)
@@ -187,16 +199,185 @@ def _flank_positions(engine, actor, known_actors, foes, candidates, own_frame):
     return result
 
 
+def _modifier_limit(engine, actor, typed, effects):
+    """Project the owner's remaining uses of an optional rider, without spending it."""
+    modifier = (typed.get("modifier") or {}).get("id") if isinstance(typed.get("modifier"), dict) else None
+    if not modifier or not typed.get("variant_of"):
+        return {}
+    effect = next((e for e in effects if e.get("modifier_once") == modifier), None)
+    if not effect:
+        return {}
+    from .effect_eligibility import condition_rules, modifier_gate, modifier_key, once_gate
+    remaining = 0
+    if not modifier_gate(engine, actor, effect):
+        remaining = 1
+        if (not once_gate(engine, actor, modifier_key(effect), effect["modifier_once_period"])
+                and any(modifier in (row.get("used_twice") or ()) for row in condition_rules(actor))):
+            remaining += 1
+    result = {"rider_limit": [modifier, remaining], "plain": typed["variant_of"]}
+    if effect.get("type") == "disadvantage" and (effect.get("roll_target") or {}).get("kind") == "concentration":
+        result["break_focus"] = True
+    if effect.get("type") == "ignore_resistance":
+        result["pierces"] = True
+    return result
+
+
+def _spending_and_style(action, typed, effects, actor):
+    """Own-sheet facts for sequencing, without searching display names or effect prose."""
+    details = {}
+    grip = action.parameters.get("equipment_grip")
+    if grip and grip["held"] and action.economy.value == "NONE" and not action.costs:
+        details["draw"] = grip["weapon"]
+    if typed.get("weapon"):
+        if typed["weapon"].get("attack_delivery") == "ranged":
+            details["ranged"] = True
+        elif typed["weapon"].get("attack_delivery") == "melee":
+            details["melee"] = True
+        if typed.get("opens"):
+            details["opens"] = list(typed["opens"])
+        if typed.get("pair_role") == "answer" and typed.get("uses"):
+            details["uses"] = list(typed["uses"])
+        if typed.get("thrown_equipment") and typed.get("long_range_ft") and typed.get("option_of"):
+            details["throws"] = typed["option_of"]
+            if typed["thrown_equipment"].get("returning_inscription"):
+                details["returning"] = True
+    if isinstance(typed.get("aspect"), str):
+        details["aspect"] = typed["aspect"]
+    if action.target_kind in {"OBJECT", "SELF", "ALLY_OR_SELF", "ALLY", "CELL"}:
+        details["aim"] = action.target_kind
+    area = typed.get("area") or {}
+    if isinstance(area, dict) and area:
+        size = action.radius_ft or area.get("size_ft")
+        if isinstance(size, int) and size > 0:
+            details["area"] = {
+                "size": size, "shape": area.get("shape"), "centred": bool(area.get("centered_on_self")),
+                "safe": area.get("harmful_recipients") == "hostile",
+                "exclude_self": bool(area.get("exclude_self")),
+            }
+    if typed.get("long_range_ft") and isinstance(typed.get("range_ft"), int):
+        details["normal"] = typed["range_ft"]
+        details["ranged"] = True
+    if action.economy.value == "NONE":
+        details["free"] = True
+    # Some powers strike at departure, at arrival, or jump to bystanders
+    # around the first recipient. Keep the order and the printed bounds.
+    arrived = False
+    for row in typed.get("effects") or ():
+        if not isinstance(row, dict):
+            continue
+        if row.get("type") == "teleport":
+            arrived = True
+        if (not _picks_enemies(row) or row.get("who") != "hostile"
+                or row.get("requires_state") or row.get("requires_mark") or row.get("beside_the_way")):
+            continue
+        if not any(e.get("type") == "damage" for e in _effects(row.get("effects", ()))):
+            continue
+        if action.target_kind == "HOSTILE_ENTITY":
+            anchor = "target"
+            feet = row.get("within_ft_of_first")
+            cl = (typed.get("numbers") or {}).get("cl", 1)
+            for low, high, value in row.get("within_ft_of_first_by_cl", ()):
+                if low <= cl <= high:
+                    feet = value
+            if feet is None and row.get("range_from_user") is False:
+                feet = row.get("range_ft")
+        elif action.target_kind == "SELF":
+            anchor = "end" if arrived else "start"
+            feet = row.get("range_ft")
+        else:
+            continue
+        count = row.get("count", 1)
+        if count == "pb":
+            count = (typed.get("numbers") or {}).get("pb", 1)
+        if isinstance(feet, int) and feet > 0 and (isinstance(count, int) or count == "any"):
+            details.setdefault("pulses", []).append([anchor, feet, count])
+    for effect in effects:
+        kind = effect.get("type")
+        if kind == "attack" and effect.get("attack_kind") in {"cultivation_ranged", "ranged", "ranged_weapon", "weapon_ranged"}:
+            details["ranged"] = True
+        if kind == "attack" and effect.get("attack_kind") in {"cultivation_melee", "melee", "unarmed", "weapon_melee", "melee weapon"}:
+            details["melee"] = True
+        if kind == "save" and isinstance(effect.get("ability"), str):
+            details.setdefault("save", effect["ability"])
+        if (kind == "creature_bar" and effect.get("applies_to") == "self"
+                and isinstance(effect.get("bar"), dict) and effect["bar"].get("attack") == "any"
+                and (effect.get("bar") or {}).get("saves")):
+            details["bars_offence"] = True
+        if kind == "end_effect" and effect.get("applies_to") == "self":
+            removes = effect.get("conditions") or ()
+            if any(held.data.get("returns_to") and held.condition_id.removeprefix("condition:typed.") in removes
+                   for held in actor.conditions.values()):
+                details["return_to_body"] = True
+        if kind == "teleport" and effect.get("applies_to") == "self":
+            details["teleport"] = True
+        if kind == "half_damage":
+            details["half"] = True
+        if kind == "attack" and effect.get("attack_kind") in {"weapon", "unarmed", "natural", "ranged_weapon"}:
+            details["physical"] = True
+        if kind == "attack" and isinstance(effect.get("count"), int):
+            details["strikes"] = max(details.get("strikes", 1), effect["count"])
+        if kind == "damage" and effect.get("damage_types"):
+            details["elements"] = list(dict.fromkeys((*details.get("elements", ()), *effect["damage_types"])))
+        if kind == "path_passive" and effect.get("kind") == "reach_bonus":
+            details["extend"] = True
+        if effect.get("applies_to") != "self":
+            continue
+        if kind == "movement":
+            feet = effect.get("distance_ft")
+            if feet == "speed" or isinstance(feet, int) and feet > 0:
+                details["stride"] = actor.speed_ft if feet == "speed" else feet
+            if effect.get("no_opportunity_attacks"):
+                details["disengages"] = True
+        if kind == "condition" and effect.get("condition") == "prone":
+            details["kneel"] = True
+    return details
+
+
+def _exposed_bodies(engine, actor):
+    """Only personally visible bodies that transfer damage to an enemy.
+
+    The body is on the board. Never project the travelling spirit's identity,
+    location, health, duration, or private reaction options.
+    """
+    from .object_interaction import bound
+    from .senses import perceives_object
+
+    result = {}
+    for obj in getattr(engine.state, "objects", {}).values():
+        if obj.destroyed or obj.object_kind != "BOUND_BODY":
+            continue
+        record = bound(obj) or {}
+        if not record.get("shares_hp") or not perceives_object(engine, actor, obj):
+            continue
+        owner = engine.state.actors.get(record.get("owner"))
+        if owner is not None and relation(engine, actor, owner) == ENEMY:
+            result[obj.object_id] = [obj.position.x, obj.position.y, obj.position.z]
+    return result
+
+
+def _remembered_guesses(engine, actor, known_actors, own_frame):
+    from .senses import perceives_cell
+
+    # Check the actual last sighting in this observer's frame. The team
+    # roster may place the same creature in a different square. Consulting
+    # that square can change the answer after saving and restoring a fight.
+    if own_frame is not None:
+        from .gate2_runtime_models import Position
+
+        return sorted(a.entity_id for a in own_frame.creatures
+                      if a.mode == "LAST_OBSERVED" and a.relation == ENEMY
+                      and not perceives_cell(engine, actor, Position(x=a.position[0], y=a.position[1], z=a.position[2])))
+    return sorted(a.entity_id for a in known_actors if a.active and relation(engine, actor, a) == ENEMY
+                  and not perceives_cell(engine, actor, a.position))
+
+
 def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=None):
     """Own-sheet and current cover receipt, using only the projected known roster."""
     from .gate2_engine import ac_now
-    from .senses import perceives_cell
     from .target_knowledge import located
     foes = [a for a in known_actors if a.active and relation(engine, actor, a) == ENEMY
             and located(engine, actor, engine.state.actors[a.entity_id])]
-    # Enemies out of sight that may still be where they were last seen: that place is hidden from here too.
-    guesses = [] if foes else sorted(a.entity_id for a in known_actors if a.active and relation(engine, actor, a) == ENEMY
-                                     and not perceives_cell(engine, actor, a.position))
+    guesses = [] if foes else _remembered_guesses(engine, actor, known_actors, own_frame)
     nearest = min(foes, key=lambda a: (_distance(actor.position, a.position), a.entity_id), default=None)
     # Cover is a geometric estimate, not knowledge of an opponent's hidden weapon list.
     cover = engine.grid.cover_bonus(nearest.position, actor.position) if nearest else 0
@@ -251,6 +432,8 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                                        or bool(kinds & STRIKE_KINDS)
                                        or bool(action.parameters.get("delivers_strike")))
             actions[aid] = {
+                **_spending_and_style(action, typed, effects, actor),
+                **_modifier_limit(engine, actor, typed, effects),
                 "damage": max(0, int(damage)), "attack": strike, "control": control,
                 "creates_darkness": _creates_darkness(engine, actor, action),
                 "area_control": area_control, "hit_percent": hit_percent,
@@ -274,6 +457,10 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                 **({"harms_friend": True} if aid in friendly and action.target_kind != "SELF" and not typed.get("area") and (
                     _works_against(typed["effects"]) if effects else strike) else {}),
             }
+            if actions[aid].get("uses") and weapon_allowed(engine, actor, action) is True:
+                # Both weapons are in hand. The matching lead attack still
+                # has to set the turn flag before the reply can be selected.
+                actions[aid]["paired"] = True
     # What helps only the rest of this turn (a Feint's Advantage) belongs before a strike, and is worth nothing after the last.
     strikes = {info["economy"] for aid, info in actions.items() if aid in offered and info["attack"]}
     for aid, info in actions.items():
@@ -285,7 +472,17 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
     if actor.concentration:
         active.add(actor.concentration.source_definition_id)
     flank_positions = _flank_positions(engine, actor, known_actors, foes, candidates, own_frame)
-    return {**({"flank_positions": flank_positions} if flank_positions else {}),
+    bodies = _exposed_bodies(engine, actor)
+    # What the actor can spend on defence instead of its next technique.
+    from .typed_reactions import _rows, soak_dice
+    guards = {}
+    for row in _rows(engine, actor.entity_id, "damage_soak"):
+        dice, sides = soak_dice(engine, actor, row)
+        guards[row["resource_id"]] = [row["max_spend"], dice * (sides + 1) / 2]
+    return {"map_centre": [engine.grid.width // 2, engine.grid.height // 2, 0],
+            **({"guards": guards} if guards else {}),
+            **({"flank_positions": flank_positions} if flank_positions else {}),
+            **({"exposed_bodies": bodies} if bodies else {}),
             **({"instinct": True} if actor.summon else {}),
             "actions": actions, "maximums": dict(actor.resource_maximums),
             "active_sources": sorted(active), "current_cover": int(cover),

@@ -17,7 +17,7 @@ def record(actors, foes, now, blows=(), life=()):
 
 
 def move(kind, total, at=(), attack=True):
-    return {"k": kind, "tot": total, "t": tuple(at), "caught": {}, "a": {"attack": attack}}
+    return {"k": kind, "tot": total, "true": total, "t": tuple(at), "caught": {}, "a": {"attack": attack}}
 
 
 def test_a_blow_that_would_hit_a_friend_is_no_reason_to_stand_still():

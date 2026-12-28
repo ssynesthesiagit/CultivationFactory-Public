@@ -57,7 +57,8 @@ def _inside(effect: dict[str, Any]) -> list[dict[str, Any]] | None:
     """What a row brings that only says how it reaches a creature -- the event it answers, the foes it picks, the
     user's own check -- which the Base Form replaces. None for a row that is itself the effect."""
     if effect.get("type") == "on_event" or effect.get("type") == "extra_targets" and effect.get("who") == "hostile":
-        return effect.get("effects") or []
+        inner = effect.get("effects") or []
+        return [{"type": "if_creature_kind", "kinds": effect["kinds"], "effects": inner}] if inner and effect.get("kinds") else inner
     return effect.get("on_success") or [] if effect.get("type") == "aspect_check" else None
 
 
@@ -127,8 +128,20 @@ def payload(mechanic: dict[str, Any]) -> dict[str, Any]:
     return {"effects": rest, "ability": None, "half": False, "own": own}
 
 
+def _deals(effect: dict[str, Any]) -> bool:
+    return effect.get("type") in ("damage", "extra_damage") and effect.get("applies_to") != "self"
+
+
 def _damage(effects: list[dict[str, Any]]) -> dict[str, Any] | None:
-    return next((effect for effect in _walk(effects) if effect.get("type") in ("damage", "extra_damage")), None)
+    return next(filter(_deals, _walk(effects)), None)
+
+
+def second_cp(form_id: str, mechanic: dict[str, Any]) -> int:
+    """What an art adds to the price as a Secondary Aspect Effect: its own CP when its damage joins the blow. A Ward deals none."""
+    if rules()["forms"][form_id]["delivery"] == "ward" or not _damage(payload(mechanic)["effects"]):
+        return 0
+    prices = [*(mechanic.get("cost") or []), *(row["costs"] for row in mechanic.get("effects") or [] if row.get("costs"))]
+    return max((sum(each["amount"] for each in price if "cp" in (each.get("resource"), each.get("resource_id"))) for price in prices), default=0)
 
 
 #: Effects that stay on a creature.
@@ -177,7 +190,7 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
     riders: list[str] = []  # "Choose one effect from an Aspect base ability or talent": not the talent's other riders
     text: list[str] = []  # Base Form delivery is typed below; its printed cell is Bible ch. 9 prose, not stored here
 
-    # Secondary Aspect Effects: their conditions join the technique; their damage types become choices of its damage.
+    # Secondary Aspect Effects: what they do joins the technique, their damage too.
     for secondary in technique.get("secondary_aspect_effects") or []:
         mechanic = mechanics.get(str(secondary.get("talent_id") or ""))
         if not mechanic:
@@ -186,19 +199,18 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
         extra = payload(mechanic)
         if extra.get('rejected') or extra.get('success'):
             return None  # Dropping a selected secondary silently also misrepresents the technique.
-        damage = _damage(hits)
-        for effect in extra["effects"]:
-            if effect.get("type") in ("damage", "extra_damage") and damage is not None:
-                damage["damage_types"] = list(dict.fromkeys([*(damage.get("damage_types") or []), *(effect.get("damage_types") or [])]))
-            else:
-                hits.append(effect)
+        hits += extra["effects"]
         ability = ability or extra["ability"]
 
     augments = {str(row.get("augment_id")) for row in technique.get("augments") or [] if isinstance(row, dict)}
     choices = technique.get("table_choices") or {}
     rule = table["augments"]
+    hits.sort(key=lambda row: not _deals(row))  # the blow lands before what it brings: it would end the sleep of one it puts to sleep
+    blow = [row for row in hits if _deals(row)]
+    if types := list(dict.fromkeys(kind for row in blow for kind in row.get("damage_types") or [])):
+        for row in blow:  # one blow, of whichever of its arts' damage types lands best
+            row["damage_types"] = types
     damage = _damage(hits)
-    hits.sort(key=lambda row: row is not damage)  # the blow lands before what it brings: it would end the sleep of one it puts to sleep
     if "increased_damage" in augments and damage is not None:
         extra = int(rule["increased_damage"]["extra_dice"])
         if damage.get("dice_by_cl"):
@@ -532,13 +544,12 @@ def secondary_fit(form_id: str, primary_id: str, candidate_id: str, mechanics: d
         return False, "The rules do not let these Aspects combine on this Base Form."
     delivered = list(_raw_rows(compiled.get("effects")))
     survives = any(row.get("_forge_fit_probe") for row in delivered)
-    # Damage rows merge into the Primary's damage-type choices (or a Ward's
-    # resistance), rather than being copied as separate tagged rows.
+    # A Ward deals no damage: it takes the damage types as its Resistance.
     damage_types = {kind for row in _walk(carried.get("effects"))
                     if row.get("type") in ("damage", "extra_damage")
                     for kind in row.get("damage_types") or []}
     survives = survives or any(
-        row.get("type") in ("damage", "extra_damage", "resistance")
+        row.get("type") == "resistance"
         and damage_types.intersection(row.get("damage_types") or [])
         for row in delivered)
     if not survives:

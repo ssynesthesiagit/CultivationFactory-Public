@@ -24,6 +24,7 @@ APP/tests/test_action_variants.py	Variant choices keep identity, costs and effec
 APP/tests/test_active_gm_ability.py	Lasting GM ability shows marker on user until expiry	owner order 2026-09-29
 APP/tests/test_agent_seats.py	Model seat plays turn from fog view only; its plans and the built-in AI's choices are read as one list	APP/agent_seats/runner.py:drive; APP/combat/ai_thinking.py
 APP/tests/test_ai_restraint.py	AI summons walk in, strike, avoid hurting zones	APP/combat/ai_tactics.py:restraint
+APP/tests/test_tactics.py	Five Dao-driven levels adapt to the fight, honour personal knowledge and replay across restarts	APP/combat/tactics/planner.py:Turn
 APP/tests/test_ai_worth.py	A computer fighter closes in, strikes, finishes and stops; it follows its Dao, knows only what it saw, and a stopped step is finished as written	APP/combat/ai_worth.py:Worth
 APP/tests/test_aisteponce1_picker_root_bind.py	Picker root binds by source without whole-menu regeneration	APP/combat/gate2_engine.py:candidates_for_intent
 APP/tests/test_ai_tactics_table_rows.py	A computer turn builds its menu with Beheading Line	APP/combat/gate5_service.py:local_step
@@ -77,6 +78,7 @@ APP/tests/test_cost_alternatives.py	printed or-cost paid one way only in fights	
 APP/tests/test_d20_rewrites.py	Every kind of change to a rolled d20 is offered, paid once and changes the result	APP/combat/d20_rewrite.py
 APP/tests/test_damage_roll_replacements.py	damage replacement keeps original roll and flat bonuses	APP/combat/damage_roll_replacements.py:apply
 APP/tests/test_damage_type_choice_rows.py	printed damage type choice made by damage chooser	APP/combat/typed_executor.py:choose_damage_type
+APP/tests/test_daoheart_mastermind.py	Daoheart level five tests promising moves on a copy and preserves the live state	APP/combat/daoheart/trial.py:Trial
 APP/tests/test_daoheart_view.py	What a computer fighter knows of people out of sight, of life left, of friends in the way of a blow and of what holds somebody	APP/combat/daoheart/lens.py
 APP/tests/test_deafened.py	deafened creature skipped by abilities needing hearing	owner order 2026-09-26
 APP/tests/test_defensive_discipline_cold_reload.py	recorded discipline pick rescues save after reload	APP/combat/factory_compiler.py:compile_character

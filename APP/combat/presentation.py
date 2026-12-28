@@ -202,6 +202,8 @@ class CombatSheetProjection(StrictModel):
     display_name: str
     team_id: str
     team_display_name: str
+    computer_player: Literal["tactics", "daoheart"] | None = Field(default=None, exclude_if=lambda value: value is None)
+    computer_skill: int | None = Field(default=None, exclude_if=lambda value: value is None)
     team_index: int
     primary_combatant: bool
     owner_id: str | None = None
@@ -664,8 +666,11 @@ class CombatPresentationProjector:
                     actor_id=actor_id,
                     message="The actor footprint overlaps blocked geometry or another actor footprint.",
                 ))
+            player = (metadata.get("computer_players") or {}).get(actor_id)
             actors.append(CombatSheetProjection(
                 entity_id=actor_id,
+                computer_player=player,
+                computer_skill=(metadata.get("computer_skill") or {}).get(actor_id, 5) if player else None,
                 display_name=str(actor["display_name"]),
                 team_id=team_id,
                 team_display_name=team_display,

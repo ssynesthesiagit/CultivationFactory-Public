@@ -14,7 +14,7 @@ from combat.gate4_models import LocalControllerPolicy
 from combat.gate5_service import CombatService
 from combat.target_knowledge import personal_memory
 from combat.work_budget import WorkBudget
-from factory_authoring.aspect_dao import character_dao, controller_policy
+from factory_authoring.aspect_dao import character_dao, controller_policy, sheet_dao
 from tests.ai_tiers_native_support import ROOT, OWNER, FOE, fight, context_for, selected
 from tests.persistence_support import replays
 
@@ -183,6 +183,14 @@ def test_two_daos_go_to_different_places(tmp_path):
     assert places[0] != places[1]
 
 
+def test_what_a_life_has_shown_leads_the_dao():
+    sheet = {"nature": AIR_BERSERKER}
+    born, lived = (controller_policy(sheet_dao({**sheet, **more}), OWNER) for more in ({}, {"lived": {"nature": "gen", "lead": "tianxia.aspect.berserker"}}))
+    assert born["role"][:2] == ("Dao: Air / Berserker", "default posture: Zhen / Thunder")
+    assert lived["role"][:2] == ("Dao: Berserker / Air", "default posture: Gen / Mountain")
+    assert lived["dao_aspects"][0] == "tianxia.aspect.berserker" and lived["action_priorities"]["system:combat.dodge"] > born["action_priorities"]["system:combat.dodge"]
+
+
 # ---- what it knows
 def test_what_it_cannot_see_does_not_change_its_choice(tmp_path):
     combat, _, session = fight(tmp_path, ["FIRE_TAL_FIREBALL_ART", "FIRE_TAL_FLAME_LASH"])
@@ -278,10 +286,12 @@ def test_whoever_was_struck_down_remembers_by_whom_but_not_after_a_friendly_bout
 def test_a_fights_level_counts_for_the_computer_and_not_for_a_suggestion(tmp_path, monkeypatch):
     combat, mid, session = fight(tmp_path)
     combat._write_metadata(mid, {**combat._read_metadata(mid, session), "computer_skill": {OWNER: 1}})
-    asked, choose = [], combat.controller.choose_primary_action
-    monkeypatch.setattr(combat.controller, "choose_primary_action", lambda ctx, skill=4: asked.append(skill) or choose(ctx, skill))
+    asked = []
+    for who, player in (("daoheart", combat.controller), ("tactics", combat.tactics)):
+        monkeypatch.setattr(player, "choose_primary_action", lambda ctx, skill=None, who=who, choose=player.choose_primary_action:
+                            asked.append((who, skill)) or choose(ctx, **({"skill": skill} if skill else {})))
     for mode in ("MANUAL", "LOCAL_AUTO"):
         combat.set_controller_mode(mid, actor_id=OWNER, controller_mode=mode)
         session = combat._load_session(mid)
         combat._local_choice(session, combat._legal_candidates(session, knowledge_only=True))
-    assert asked == [4, 1]
+    assert asked == [("tactics", None), ("daoheart", 1)]

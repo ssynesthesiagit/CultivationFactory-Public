@@ -29,8 +29,11 @@ from .gate2_runtime_models import ActionIntent, Position, ReactionDecision
 from .gate3_storage import Gate3MatchStore
 from .gate4_adapters import ManualControllerAdapter
 from .gate4_context import build_decision_context, build_reaction_context
+from .computer_players import HEART, HIGHEST, MIXED, TACTICS, assignment, effort
 from .daoheart import DaoheartController
 from .daoheart.skill import ANIMAL
+from .daoheart.trial import Trial
+from .tactics import TacticsController
 from .gate4_engine import Gate4ControllerEngine
 from .gate4_models import DecisionRecord, ReactionContext
 from .gate4_persistence import Gate4Persistence, Gate4PersistentSession
@@ -198,7 +201,8 @@ class CombatService:
         self.source_root = Path(source_root).resolve()
         self.userdata_root = Path(userdata_root).resolve()
         self.characters_root = self.userdata_root / "character_sheets"
-        self.controller = DaoheartController(folder=self._match_dir)
+        self.controller = DaoheartController(folder=self._match_dir)  # everybody, unless Tactics plays them
+        self.tactics = TacticsController()
         self._dao_policies: dict[str, dict[str, Any] | None] = {}
         # What is worked out from one saved state of a fight (legal candidates, the decision menu); see _state_key.
         self._derived: OrderedDict[tuple[str, Any], dict[str, Any]] = OrderedDict()
@@ -389,13 +393,13 @@ class CombatService:
             return self._dao_policies[actor_id]
         policy = None
         try:
-            from factory_authoring.aspect_dao import character_dao, controller_policy, sheet_aspect_talents
+            from factory_authoring.aspect_dao import controller_policy, sheet_dao
 
             if actor_id.startswith(FACTORY_ACTOR_PREFIX):
                 from .factory_compiler import primary_resource
 
                 owner_sheet = self._factory_owner_sheet(actor_id[len(FACTORY_ACTOR_PREFIX):])
-                dao = character_dao(sheet_aspect_talents(owner_sheet))
+                dao = sheet_dao(owner_sheet)
                 policy = controller_policy(dao, actor_id, primary_resource=primary_resource(owner_sheet)) if dao else None
                 if policy is not None:
                     from .target_knowledge import policy_goal
@@ -1024,6 +1028,7 @@ class CombatService:
         # directly: legacy metadata synthesis can write files during a load.
         session.engine.typed_control_modes = dict(metadata.get("participant_control_modes") or {}) if metadata else {}
         session.engine.computer_skill = (metadata or {}).get("computer_skill") or {}
+        session.engine.computer_players = (metadata or {}).get("computer_players") or {}
         # Plain read-only policy data for a resolving placement's second stage;
         # no method replacement and no extra fight-state or execution authority.
         session.engine.placement_policies = {
@@ -1060,15 +1065,21 @@ class CombatService:
         """The one place where a computer-played fighter chooses its next action; a player's answer finds the choice again."""
         from .read_queries import candidate_pass
         actor_id, engine = candidates[0].actor_id, session.engine
-        # A suggestion for a person is always as good as it can be.
-        skill = getattr(engine, "computer_skill", {}).get(actor_id) if getattr(engine, "typed_control_modes", {}).get(actor_id) == "LOCAL_AUTO" else None
-        key, name = self._state_key(session), ("local_choice", skill)
+        style = skill = None
+        if getattr(engine, "typed_control_modes", {}).get(actor_id) == "LOCAL_AUTO":
+            style, skill = (getattr(engine, name, {}).get(actor_id) for name in ("computer_players", "computer_skill"))
+        else:
+            style = TACTICS  # a suggestion for a person, or a summoned helper, which has no Dao of its own: always as good as it can be
+        player, options = self.tactics if style == TACTICS else self.controller, {"skill": skill} if skill else {}
+        if skill == HIGHEST and style == HEART:
+            options["trial"] = Trial(self, engine, candidates)  # it plays its best ideas out in a copy first
+        key, name = self._state_key(session), ("local_choice", skill, style)
         chosen = self._derived_get(key, name) if key is not None else None
         if chosen is not None:
             return chosen
         with candidate_pass(session.engine):  # one read-only decision pass (re-entrant)
             context = self.ai_decision_context(session, progress_guard=True, candidates=candidates)
-            choice = self.controller.choose_primary_action(context, **({"skill": skill} if skill else {}))
+            choice = player.choose_primary_action(context, **options)
         from .ai_thinking import named_options
         from .gate4_engine import recovery_provenance
         selected = next(c for c in candidates if c.candidate_id == choice.intent.candidate_id)
@@ -1303,6 +1314,7 @@ class CombatService:
                 except TabletopError:  # A character unknown to the button store has no saved choices.
                     settings = {}
                 sheets[aid] = sheet = self._factory_owner_sheet(pid, table_settings=settings)
+                self._dao_policies.pop(aid, None)  # their Dao may have grown since their last fight
                 choices[aid] = settings
                 attuned = settings.get("attuned")
                 equipment[aid] = prepare_fight_equipment(
@@ -1331,6 +1343,7 @@ class CombatService:
         surprised: list[str] | None = None,
         turns: dict[str, dict[str, str]] | None = None,
         computer_skill: dict[str, int] | None = None,
+        computer_players: dict[str, str] | None = None,
     ) -> dict[str, Any]:
         """A fight with finished Factory characters (playtest combat).
 
@@ -1341,7 +1354,8 @@ class CombatService:
         `starts` gives a fighter's HP and CP as the fight begins, by actor id: {"current_hp": 7, "cp": {"resource:core.qi": 1}}.
         `surprised` names the fighters taken by Surprise, by actor id.
         `turns` names who changes sides during the fight, by actor id: {"team": "team:opponents", "when": the actor id whose half of the hit points it waits for}.
-        `computer_skill` says how well the computer plays a fighter, by actor id (combat/daoheart/skill.py); without it as a master.
+        `computer_players` says which computer player plays a fighter, by actor id: daoheart, tactics or mixed (combat/computer_players.py); without it Daoheart.
+        `computer_skill` says how well, 1 to 5, by actor id; without it by the fighter's own effort, or as well as it can when no player was named either.
         """
         from .limits import MAX_FIGHTERS_PER_SIDE
 
@@ -1368,7 +1382,9 @@ class CombatService:
                               retry_safe=True, recommended_action="Choose opponents from the combat catalog or your finished characters.",
                               details={"unknown": unknown})
         sheets, bundles = self._lineup(factory_ids + factory_foes + factory_neutrals)
-        computer_skill = {**(computer_skill or {}), **{aid: ANIMAL for aid, sheet in sheets.items() if sheet.get("instinct")}}
+        named, animals = computer_players or {}, {aid for aid, sheet in sheets.items() if sheet.get("instinct")}
+        computer_players = {aid: assignment(aid) if named.get(aid) == MIXED else named.get(aid, HEART) for aid in sheets if aid not in animals}
+        computer_skill = {**{aid: effort(aid) for aid in named}, **(computer_skill or {}), **{aid: ANIMAL for aid in animals}}
         bundles = [self._with_prefight(self._with_start(bundle, (starts or {}).get(bundle["actor_id"])), prefight)
                    for bundle in bundles]
         from .relations import NEUTRAL_TEAM
@@ -1413,7 +1429,8 @@ class CombatService:
                     positions[aid] = {"x": spot[0], "y": spot[1]}
             return self._finish_factory_match(bundles, primary, teams, positions, arena, factory_ids, opponents,
                                               control_modes=control_modes, match_seed=match_seed, display_name=display_name,
-                                              maximum_rounds=maximum_rounds, surprised=surprised, turns=turns, computer_skill=computer_skill)
+                                              maximum_rounds=maximum_rounds, surprised=surprised, turns=turns, computer_skill=computer_skill,
+                                              computer_players=computer_players)
         fixture_positions = {aid: (spot.x, spot.y) for aid, spot in grid.starting_positions.items() if aid in opponents}
         occupied: set[tuple[int, int]] = set()
         for aid, pos in fixture_positions.items():
@@ -1466,7 +1483,8 @@ class CombatService:
             positions[aid] = {'x': spot[0], 'y': spot[1]}
         return self._finish_factory_match(bundles, primary, teams, positions, arena, factory_ids, opponents,
                                           control_modes=control_modes, match_seed=match_seed, display_name=display_name,
-                                          maximum_rounds=maximum_rounds, surprised=surprised, turns=turns, computer_skill=computer_skill)
+                                          maximum_rounds=maximum_rounds, surprised=surprised, turns=turns, computer_skill=computer_skill,
+                                          computer_players=computer_players)
 
     def _refuse_crowded_setup(self, arena: dict[str, Any], count: int, whose: str) -> None:
         """Refuse incomplete setup before the engine or persistence sees it."""
@@ -1583,7 +1601,7 @@ class CombatService:
                 "pools": prefight.starting_pools(bundle)}
 
     def _finish_factory_match(self, bundles, primary, teams, positions, arena, factory_ids, opponents, *, control_modes,
-                              match_seed, display_name, maximum_rounds, surprised=None, turns=None, computer_skill=None) -> dict[str, Any]:
+                              match_seed, display_name, maximum_rounds, surprised=None, turns=None, computer_skill=None, computer_players=None) -> dict[str, Any]:
         from .settings_service import presets_for_roster
         presets = presets_for_roster(self, primary)
         seed = (match_seed or f"FACTORY-{secrets.token_hex(12)}").strip()[:200]
@@ -1607,6 +1625,7 @@ class CombatService:
             "display_name": (display_name or f"{' & '.join(names)} — test fight").strip()[:240],
             "battlefield_id": arena["stable_id"],
             "participant_control_modes": modes,
+            "computer_players": computer_players or {},
             "computer_skill": computer_skill,
             "ui_preferences": {},
             "factory_match": {

@@ -36,7 +36,7 @@ import {objectOn, tableObjectTokens} from "./object-presentation.js?v=afterimage
 import {createPrefightRow, renderPrefightList} from "./prefight_row.js?v=variants25-l40";
 import {automaticTurn} from "./automatic-turn.js";
 import {createFightStream} from "./fight-stream.js";
-import {controlOf, isModelSeat, modelOwner, pickerHtml, playedByHtml, providerLabel, serverDriving, styleHtml, styleToSend, MODEL_PREFIX, setupControlHtml, splitSetupControl, refreshSetupControl} from "./seats.js?v=setup-models-r2";
+import {controlOf, isModelSeat, modelOwner, pickerHtml, playedByHtml, providerLabel, serverDriving, styleHtml, styleToSend, MODEL_PREFIX, setupControlHtml, splitSetupControl, refreshSetupControl} from "./seats.js?v=mixed-1";
 import {createProviderList} from "./provider-list.js";
 import {fightSummaryHtml, summaryAutoOpen} from "./fight-summary.js?v=tablelook1";
 import {canAddFighter, MAX_FIGHTERS_PER_SIDE} from "./limits.js?v=r25";
@@ -1263,7 +1263,10 @@ const PLAYERS = {MANUAL: "you", SUGGESTED: "you, with suggestions", LOCAL_AUTO: 
 function playedBy(actor) {
   const seat = modelOwner(app.seatStatus, actor);
   if (seat) return providerLabel(app.providers, app.seatStatus.seats[seat].provider_id);
-  return PLAYERS[actor.controller === "SUGGESTED" ? "SUGGESTED" : isManualActor(actor) ? "MANUAL" : "LOCAL_AUTO"];
+  if (actor.controller === "SUGGESTED") return PLAYERS.SUGGESTED;
+  if (isManualActor(actor)) return PLAYERS.MANUAL;
+  const name = {tactics: "Tactics", daoheart: "Daoheart"}[actor.computer_player];
+  return name && isGMView() ? `${name} · Level ${actor.computer_skill}` : PLAYERS.LOCAL_AUTO;
 }
 
 // Installed models for the setup "Who plays" menus. A failed fetch keeps the last list and retries (provider-list.js).
@@ -4204,8 +4207,8 @@ async function buildFightBuilder() {
           if (!target) return false;
           const prior = target.control.value;
           applyPick(target, pick);
-          // The picker only knows You / AI: re-picking a fighter keeps a model chosen in the dropdown.
-          if (prior.startsWith(MODEL_PREFIX) && pick.mode === "LOCAL_AUTO") target.control.value = prior;
+          // Picking AI again preserves the computer player or installed model chosen for this slot.
+          if (pick.mode === "LOCAL_AUTO" && (prior.startsWith(MODEL_PREFIX) || prior in COMPUTER_PLAYERS)) target.control.value = prior;
           target = null;
           return canAddFighter(side.slots.length);
         },
@@ -4233,14 +4236,16 @@ async function buildFightBuilder() {
     ...(maps.builtin || []).map(row => `<option value="${escapeHtml(row.arena_id)}">${escapeHtml(row.display_name)} (built-in)</option>`)].join("");
   if (maps.default_arena_id) mapSelect.value = maps.default_arena_id;
   const skillSelect = document.createElement("select");
-  skillSelect.innerHTML = COMPUTER_SKILLS.map(([title], index) => `<option value="${index + 1}">${title}</option>`).join("");
-  skillSelect.value = COMPUTER_SKILLS.length;
+  skillSelect.innerHTML = '<option value="personal">Each fighter’s own effort</option>' + COMPUTER_SKILLS.map(([title], index) => `<option value="${index + 1}">${title}</option>`).join("");
+  skillSelect.value = "personal";
   const [arenaDescription, skillDescription] = [0, 1].map(() => document.createElement("p"));
   arenaDescription.className = skillDescription.className = "tt-muted";
   const describe = () => {
     arenaDescription.textContent = [...(maps.maps || []), ...(maps.builtin || [])]
       .find(row => row.arena_id === mapSelect.value)?.description || "";
-    skillDescription.textContent = COMPUTER_SKILLS[skillSelect.value - 1][1];
+    skillDescription.textContent = skillSelect.value === "personal"
+      ? "Every fighter has a level of its own, 1 to 5, and keeps it from fight to fight."
+      : COMPUTER_SKILLS[skillSelect.value - 1][1];
   };
   mapSelect.addEventListener("change", describe);
   skillSelect.addEventListener("change", describe);
@@ -4318,7 +4323,9 @@ async function buildFightBuilder() {
           project_ids: picked[0].map(row => row.pid), opponent_actor_ids: picked[1].map(row => FACTORY + row.pid), neutral_actor_ids: picked[2].map(row => FACTORY + row.pid),
           control_modes: modes, display_name: name.value.trim() || null, arena_id: mapSelect.value || null, prefight,
           surprised: picked.flatMap((team, index) => sides[index].surprised.checked ? team.map(row => FACTORY + row.pid) : []),
-          computer_skill: Object.fromEntries(all.map(pid => [FACTORY + pid, Number(skillSelect.value)])),
+          computer_players: Object.fromEntries(picked.flat().filter(row => row.mode in COMPUTER_PLAYERS)
+            .map(row => [FACTORY + row.pid, COMPUTER_PLAYERS[row.mode]])),
+          computer_skill: skillSelect.value === "personal" ? {} : Object.fromEntries(all.map(pid => [FACTORY + pid, Number(skillSelect.value)])),
         }});
         pendingSetup = {matchId: view.match_id, modelSeats, resolved: new Set()};
       }
@@ -4377,12 +4384,14 @@ async function buildFightBuilder() {
   host.append(teams, presetBar(sides, name, mapSelect, skillSelect, characters, describe), foot);
 }
 
-// The levels of combat/daoheart/skill.py, from 1 on.
+// Who plays, and how well: combat/computer_players.py. The levels count from 1.
+const COMPUTER_PLAYERS = {LOCAL_AUTO: "mixed", LOCAL_TACTICS: "tactics", LOCAL_DAOHEART: "daoheart"};
 const COMPUTER_SKILLS = [
-  ["Common", "Thinks of a move or two, often picks the wrong one and does not look after its friends."],
-  ["Trained", "Thinks of a few good moves and still misjudges many."],
-  ["Seasoned", "Thinks of most good moves and makes small mistakes."],
-  ["Master", "Sees every good move and has the whole fight in mind."],
+  ["1 · Common", "Thinks of a move or two, often picks the wrong one and does not look after its friends."],
+  ["2 · Trained", "Thinks of a few good moves and still misjudges many."],
+  ["3 · Seasoned", "Thinks of most good moves and makes small mistakes."],
+  ["4 · Master", "Sees every good move and has the whole fight in mind."],
+  ["5 · Grandmaster", "Knows what its arts are really worth and who should strike first."],
 ];
 
 // Both team and whole-setup saves share restoration state and member snapshots.
@@ -4510,7 +4519,7 @@ function presetBar(sides, fightName, mapSelect, skillSelect, characters, describ
     if (!preset) return toast("Choose a saved setup first.", true);
     const restores = sides.map((side, index) => fillSavedTeam(side, preset.teams[index] || [], characters));
     if (preset.arena_id && [...mapSelect.options].some(option => option.value === preset.arena_id)) mapSelect.value = preset.arena_id;
-    skillSelect.value = preset.computer_skill || COMPUTER_SKILLS.length;
+    skillSelect.value = preset.computer_skill || 4;
     describe();
     fightName.value = preset.fight_name || "";
     const results = await Promise.all(restores);
@@ -4526,7 +4535,7 @@ function presetBar(sides, fightName, mapSelect, skillSelect, characters, describ
     if (!title || !title.trim()) return;
     if (presets.some(row => row.name === title.trim()) && !confirm(`Replace the saved setup “${title.trim()}”?`)) return;
     try {
-      const saved = await api("/api/tabletop/team-presets", {body: {preset: {name: title, teams, arena_id: mapSelect.value || null, fight_name: fightName.value.trim() || null, computer_skill: Number(skillSelect.value)}}});
+      const saved = await api("/api/tabletop/team-presets", {body: {preset: {name: title, teams, arena_id: mapSelect.value || null, fight_name: fightName.value.trim() || null, computer_skill: skillSelect.value === "personal" ? "personal" : Number(skillSelect.value)}}});
       await refresh(saved.name);
       toast(`Saved “${saved.name}”.`);
     } catch (error) { toast(error.message, true); }

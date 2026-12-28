@@ -118,7 +118,7 @@ def forged_technique_record_text(technique: Mapping[str, Any]) -> str:
         lines.append("Secondary Aspect Effects: " + "; ".join(f"{row['talent_name']} ({row['aspect_name']})" for row in technique["secondary_aspect_effects"]))
     lines.append("Augments: " + (", ".join(row["display_name"] for row in technique.get("augments") or []) or "none"))
     lines.append("Drawbacks: " + (", ".join(row["display_name"] for row in technique.get("drawbacks") or []) or "none"))
-    lines.append(f"Activation: {technique['action_type']}; CP cost {cp['final']} (base {cp['base_form']} + augments {cp['augments']} - drawbacks {cp['drawback_reduction']})")
+    lines.append(f"Activation: {technique['action_type']}; CP cost {cp['final']} (base {cp['base_form']} + arts {cp['secondary_arts']} + augments {cp['augments']} - drawbacks {cp['drawback_reduction']})")
     lines.append(f"Complexity {complexity['final']} of {complexity['realm_maximum']}; Aspects used {technique['aspects_used']}; Technique-Forging DC {technique['technique_forging_dc']}")
     lines.append(f"Research {technique['research_days']} days; materials {technique['material_cost_gp']} gp")
     lines.append(f"Target/range/area: {technique['target_range_area']}")
