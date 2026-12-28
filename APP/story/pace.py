@@ -18,7 +18,7 @@ from __future__ import annotations
 import re
 from itertools import takewhile
 
-from . import atlas, book, danger, dao, days, fight, forming, great, hidden, mind, mortal, mysteries, sect, signs, standing, walls
+from . import atlas, book, danger, dao, days, fight, forming, great, hidden, mind, mortal, mysteries, peoples, sect, signs, standing, tales, walls
 from .world import COUNT, DAY, HOUR, named
 
 WALKS = re.compile(r"\b(leave|go|goes|walk|head|return|run|ride|look for|set out|find)\b", re.I)
@@ -98,7 +98,7 @@ HIDDEN = " What {name} does not know: {behind} Keep it back in this passage, unl
 TESTED = "it puts to the test what {name} is, which nobody there knows of: {said}. What is easy here, and pays, is the very opposite: somebody who {other}. If they stay true to themselves now, it costs them something dear"
 BEHIND = "what is behind it comes out, by what somebody says or by what {name} gets to see, so plainly that nobody could miss it: {behind}. If {name} knows that already, somebody acts on it now"
 
-NEXT = """That matter is over and stays behind. The story goes on {when}: {place}. {about}{today} One sentence tells how {name} has passed the time until then, with sleep, chores, a walk or a long wait, and what brings them here; it speaks of no money and no deed, for the player had no say in it. {hand}"""
+NEXT = """That matter is over and stays behind. The story goes on {when}: {place}. {about}{today} One sentence tells how {name} has passed the time until then, with sleep, chores, a walk or a long wait, and what brings them here; it speaks of no money and no deed, for the player had no say in it.{dream} {hand}"""
 HAND = """Then a new matter is at hand, and it cannot wait: {matter} Build it up for somebody who has never heard of any of it, in three paragraphs, 160 to 210 words together. First you tell outright who is there, what they are to each other and what has led up to this. Then what they do and say now. Last, what {name} can see of it for themselves: who wants what of them, what is in it for {name}, what it might cost, and why it has to be now. Nobody there recites terms or puts a choice into words. Stop before {name}, who is "you", answers.
 {record}"""
 AUDIENCE = """Then comes something that {name} will remember: since they have risen in the {sect}, whoever rules it wants to see them, for the first time. It happens like this, and you leave nothing of it out: {matter}
@@ -209,7 +209,7 @@ def _turned(scene, words: str, ask) -> dict | None:
     for one in there:
         if one["id"] == told:
             stands = re.sub(r"\byou(r?)\b", lambda found: one["name"] + "'s" * bool(found[1]), stands, flags=re.I)
-    who = " ".join(f"{one['name']}, {'woman' if one['data']['lean'] == 'f' else 'man'} of {one['data']['age']}, {one['data']['background']}. {one['data'].get('who', '')}".strip() for one in there)
+    who = " ".join(f"{one['name']}, {peoples.called(one)} of {one['data']['age']}, {one['data']['background']}. {one['data'].get('who', '')}".strip() for one in there)
     whom = ask(TURNS_TO, MEANT.format(there=who, stands=stands, does=words), "root ::= [a-zA-Z] [a-zA-Z' -]{1,60}")
     return next((one for one in there if named(one["name"], whom)), None)
 
@@ -283,8 +283,10 @@ def onward(scene, told: str) -> dict:
     text, place, more = audience(scene) or hidden.corner(scene) or _matter(scene, told, at)
     day, name = great.coming(scene), scene.actor["name"]
     today = f" Today is {day['name']}, at {day['at']}: {day['about']}" if day and day["left"] == at // DAY - now // DAY else ""
-    ask = NEXT.format(when=when[0].lower() + when[1:], place=place["name"], about=place["about"], today=today, name=name, hand=text) + " " + signs.shape(scene, at)
-    return {"left": mortal.chance.choice((2, 3, 3)) * len(scene.living), "leap": {"at": at, "night": (now - 5 * HOUR) // DAY < (at - 5 * HOUR) // DAY, "place": place, "head": f"◇ {when}, {place['name']}", "ask": ask, **more}}
+    night = (now - 5 * HOUR) // DAY < (at - 5 * HOUR) // DAY
+    dream = tales.dreams(scene) if night else None
+    ask = NEXT.format(when=when[0].lower() + when[1:], place=place["name"], about=place["about"], today=today, name=name, dream=dream["ask"] if dream else "", hand=text) + " " + signs.shape(scene, at)
+    return {"left": mortal.chance.choice((2, 3, 3)) * len(scene.living), "leap": {"at": at, "night": night, "dream": dream, "place": place, "head": (f"{dream['told']}\n\n" if dream else "") + f"◇ {when}, {place['name']}", "ask": ask, **more}}
 
 
 def sets_out(scene) -> dict:
@@ -403,6 +405,7 @@ def go(scene, leap: dict) -> list[dict]:
     scene.on_go(gone := [], leap["place"]["name"], leap["place"]["about"], town)
     marks += [mark for mark in gone if mark["type"] != "go"]  # where they are stands over the passage
     marks += begins(scene, leap)
+    tales.dreamt(scene, leap.get("dream"))
     if "promise" in leap:
         promise = world.thing(leap["promise"])
         world.change(promise["id"], data={**promise["data"], "called": world.now})
@@ -411,6 +414,8 @@ def go(scene, leap: dict) -> list[dict]:
 
 def wakes(scene, marks: list[dict]) -> str:
     """What the morning brings to whoever has slept."""
+    if scene.actor["data"].get("school") == scene.world.now // DAY:
+        return f"It is the first morning at school. Show the other new pupils getting ready, and let one of them tell {scene.actor['name']} where they are all going for the first lesson, which has not begun yet."
     text, place, more = audience(scene) or _matter(scene, "", scene.world.now)
     if "seen" in more:
         scene.on_go(marks, place["name"])

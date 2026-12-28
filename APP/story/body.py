@@ -25,7 +25,7 @@ from factory_authoring import path_access
 from factory_authoring.owner_items import OwnerItemStore
 from non_aspect_authority import foundation_features, foundation_mechanics
 from path_keys import key_options, sheet_key
-from . import arena, arts, dao, forming, mortal, own, scars
+from . import arena, arts, dao, forming, mortal, own, peoples, scars
 
 
 ROLLED = re.compile(r"^[\w ]+ Attack Roll: .*? Hit: [^.]* damage[.,]? ?")  # how a beast's attack is printed: its numbers are for the board
@@ -169,7 +169,7 @@ class Bodies:
         return self._make(one["name"], data["aspect"], 1, {
             "path": [_id(path) for path in paths], **{f"key:{_id(path)}": [mortal.key({**data, "path": path})] for path in paths}, "method": [method], "aspect": [dao.aspects()[data["aspect"]]["record"]], "aspect_talent": [first], "talent:1": [second], "versions": [],
             "background": ["tianxia.background." + mortal.slug(data["background"])], "background_talent": [home], "background_ability": [f"{key}:{more}" for key, more in raised.items()], "origin": [insight], "origin_skill": self._born_with(insight, data),
-            "scores": [f"{key}:{score - raised.get(key, 0)}" for key, score in data["abilities"].items()], "kit": [kit], **{f"kit:{choice}": [str(pick)] for choice, pick in picks.items()}})
+            "scores": [f"{key}:{score - raised.get(key, 0)}" for key, score in data["abilities"].items()], "kit": [kit], **peoples.chosen(data), **{f"kit:{choice}": [str(pick)] for choice, pick in picks.items()}})
 
     def _make(self, name: str, concept: str, level: int, choices: dict[str, list[str]]) -> str:
         """A finished character of the game's own. In the Story nobody starts with more arts than their levels give, or with treasures."""

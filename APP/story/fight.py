@@ -2,7 +2,7 @@
 
 The game master only says that blows are about to fall, who is on which side, and whether it is a bout or in earnest: before the
 passage if the player's own words lead there, after it if it came about by itself. From there on the game has it. Everybody in it gets a character
-sheet made like a player's own (body.py). A player who is in it fights on the board or has it played out; one who only stands by
+sheet made like a player's own (body.py). A player who is in it fights on the board or has it played out as a quick battle; one who only stands by
 watches, or steps in. The game master is given the fight blow by blow to tell, and what it leaves behind is settled here.
 """
 from __future__ import annotations
@@ -415,6 +415,8 @@ def after(scene, marks: list[dict], now: dict, fought: dict, ask) -> str:
         gone = treasures.fought(scene, each, left[each["id"]]["pieces"])
         if each in players:
             each["data"].update(hurt=each["body"]["hp"] - left[each["id"]]["hp"], spent={pool: most - left[each["id"]]["left"][pool] for pool, most in each["body"]["pools"].items()})
+            if left[each["id"]]["dice"] is not None:
+                each["data"]["dice"] = each["body"]["level"] - left[each["id"]]["dice"]
             marks += gone
         else:
             each["body"], each["data"]["fought"] = world.bodies.of(each), world.now

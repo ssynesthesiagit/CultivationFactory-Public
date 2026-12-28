@@ -130,6 +130,16 @@ drawn, and comes out when the matter turns.
 - The spearmen hired the pilgrim to get them past the farm guards and into the grain sheds before the truce ends.
 - The pilgrim is leading the spearmen away from the village by the longest road he knows. The farmer has sold them a shorter way through his yard if the bridge goes.
 
+## {who} has walked through three towns with a drawing of a woman who sews. In Chhayapura, in the middle of the night, a barred gate has opened by itself, and the watch found needle and thread on the threshold and nobody there. Whoever that gate opens for is the last of a line that the city cannot do without. {who} has been told to find her, politely, before somebody else does it with a rope. She was seen in this street this morning with a boy who carries her basket. "She knows my face, {name}. She does not know yours."
+- She has no idea what she is. All her life she has woken one breath before anybody knocked, and she has just packed.
+- {who} was sent by a house that would like to have her under guard. The people under the wall want to ask her for something first, and they have asked nicely, twice.
+- The boy is no son of hers. He has been answering for her since she lost her voice at that gate, and something outside it has it now.
+
+## A family of boat builders dreams one dream between them. The eldest begins it, wakes at midnight and shakes the next one awake, and at breakfast they draw the new piece of river on the wall. {who} is one of the cousins and is to have the last watch tonight. By then the dream will have come to the spring. Somebody has offered them a good deal of money to have the whole family sleep under one roof for it. {who} would like to be kept awake. "Talk to me, {name}. Sing. Pinch me. I am very fond of us as we are."
+- The dry river from which the family comes will run again if they agree on a bed for it. The old one goes through the middle of the town.
+- The dream shows who led the river away, and where the water has been going ever since. The money comes from that house.
+- Another branch of the family has been drawing the same map from the other end. They are a little ahead, and {name} is in it already, at breakfast.
+
 # A town
 
 ## There is a bare doorstep in this street, and it is almost dark. {who} lives next door. They have knocked, and they have called. An old man lives in there, always the first to draw, and he argues. {who} does not dare to go in, and the watch will take an hour. "Over the back wall, {name}. You can draw it from inside if you know the pattern." {who} is drawing it in the air with a finger, and it has nine turns. Something at the end of the lane has sat down to wait.
@@ -215,6 +225,14 @@ drawn, and comes out when the matter turns.
 ## The baker's dough has learnt to rise through stone. Small white fists punch out between the paving slabs, each with a currant in it. One has caught a bailiff by the ankle. With a bucket of scalding water {who} runs up to {name}. They need somebody to lift the lid off the kneading trough. A temple cook has bid a year's flour to whoever brings him the leaven alive. Under the street the first batch has reached the foundations of the houses.
 - The baker fed a pinch of a cultivator's rising powder to the dough to fill a short measure. The powder will lift the houses clear off their footings when the ovens get hot.
 - The earth spirit under the bakery sent its children up through the dough to plug a crack above a buried stream. Scalding the mother will let the street fall in.
+
+## The landlady has let the upper room to a demon and only found out over the washing. She was a boar once, she pays on the day, and she has put her knife on the table with the handle towards the door, as one does. The neighbours are against it. {who} is the demon's friend and has been told that three householders have to speak for her by sunset, and two have been found. {name} lives here for the moment, and that would do. "You only have to say that you have eaten with her." She has cooked, says {who}, and it smells very good.
+- A neighbour would like to have the room for his own daughter. He owns the pig as well that has been missing since Tuesday.
+- She did not say what her mother's house feeds on. She means to, over supper, and it is grudges.
+
+## {who} has kept the cast skin of their husband since the rains of the year in which he died. It sits by the window and its hands shell peas. Since yesterday they have been doing something else. They tie a knot, pull it tight and undo it again. {who} has shown it to a net maker, a sailor and a hangman. Now there is an advocate at the door who wants to question the skin before a court, and he has brought a chest to take it along in. "Learn it first, {name}. Watch the left hand. I should like to know before they do."
+- Somebody was here in the night and taught it that. A skin learns nothing new by itself.
+- It is the knot from the ferry that sank. He was the last one to tie it, and somebody has been blamed for that for four years.
 
 # The sect
 

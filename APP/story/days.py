@@ -15,7 +15,7 @@ from pathlib import Path
 import random
 import re
 
-from . import afar, beasts, book, houses, mind, mortal, mysteries, powers, roads, spirits, treasures, war
+from . import afar, beasts, book, cores, houses, mind, mortal, mysteries, peoples, powers, roads, spirits, treasures, war
 from .world import DAY, HOUR, World, plain
 
 SEASON = 15  # days
@@ -278,6 +278,8 @@ def comers(world: World, land: dict, event: dict, levels: list[int]) -> list[dic
 def stranger(world: World, land: dict, what: str, level: int, age: int, place: int | None = None, **more) -> dict:
     """Somebody new, who stays in the world from now on."""
     name, words = mortal.stranger(mortal.chance, land, [row["name"] for row in world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")], age)
+    if level and peoples.HOUSE.search(words) and mortal.chance.random() < 1 / 2:
+        more["core"] = {"id": mortal.chance.choice([*cores.ROWS[cores.DEMONIC]])}
     return world.thing(world.add("person", name, f"{what}, {words}", place=place, region=land["key"], data={"level": level, **more}))
 
 

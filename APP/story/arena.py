@@ -23,6 +23,7 @@ MEMORY = "/dev/shm"
 READS = ("character_sheets", "tabletop_buttons", "owner_items")  # what the board knows of its fighters
 AT_ONCE = 4
 TEAMS = ("team:factory", "team:opponents")  # what the board calls the two sides
+HIT_DICE = "resource:named.hit_dice"  # the pool that whoever has a Core pays some of its gifts from; nobody else has it
 
 
 def actor(one: dict) -> str:
@@ -50,7 +51,7 @@ def begin(combat: CombatService, sides: list[list[dict]], ground: dict, how: dic
     try:
         match = combat.create_factory_match(
             project_ids=[one["data"]["project"] for one in ours], opponent_actor_ids=[actor(one) for one in foes], neutral_actor_ids=[actor(one) for one in sum(aside, [])], arena_id=MAP_PREFIX + land, display_name=f"{ours[0]['name']} and {foes[0]['name']}",
-            starts={actor(one): {"current_hp": mortal.hp(one), "cp": {f"resource:core.{pool.lower()}": now for pool, now in arts.left(one).items()}} for one in played}, control_modes={actor(one): "MANUAL" for one in played if by_hand}, surprised=[actor(everybody[each]) for each in how.get("caught", ())],
+            starts={actor(one): {"current_hp": mortal.hp(one), "cp": {f"resource:core.{pool.lower()}": now for pool, now in arts.left(one).items()} | {HIT_DICE: one["body"]["level"] - one["data"].get("dice", 0)}} for one in played}, control_modes={actor(one): "MANUAL" for one in played if by_hand}, surprised=[actor(everybody[each]) for each in how.get("caught", ())],
             turns={actor(everybody[int(who)]): {"team": TEAMS[to], "when": actor(everybody[whom])} for who, (to, whom) in how.get("turns", {}).items()}, computer_skill={actor(one): skill(one) for one in everybody.values()},
             computer_players={actor(one): TACTICS if one["data"].get("crowd") else HEART for one in everybody.values()})["match_id"]
     finally:
@@ -77,7 +78,7 @@ def play(combat: CombatService, table: TabletopService, sides: list[list[dict]],
     def left(one: dict) -> dict:
         row = rows[actor(one)]
         has = {key.removeprefix("resource:"): number for key, number in row["resources_remaining"].items()}
-        return {"on": TEAMS.index(row["team_id"]) if row["team_id"] in TEAMS else None, "hp": row["final_hp"]["current"], "full": row["final_hp"]["maximum"], "left": {pool: has.get(f"core.{pool.lower()}", 0) for pool in one["body"]["pools"]} if "body" in one else {}, "pieces": {key.removeprefix("item."): number for key, number in has.items() if key.startswith("item.")}, "page": pages[one["data"]["project"]]}
+        return {"on": TEAMS.index(row["team_id"]) if row["team_id"] in TEAMS else None, "hp": row["final_hp"]["current"], "full": row["final_hp"]["maximum"], "left": {pool: has.get(f"core.{pool.lower()}", 0) for pool in one["body"]["pools"]} if "body" in one else {}, "dice": row["resources_remaining"].get(HIT_DICE), "pieces": {key.removeprefix("item."): number for key, number in has.items() if key.startswith("item.")}, "page": pages[one["data"]["project"]]}
 
     return {"won": TEAMS.index(winner) if winner else None, "rounds": end["rounds"],
             "each": {one["id"]: left(one) for one in everybody}, "story": fight.story(table.events(match, 0)["events"])}

@@ -13,7 +13,7 @@ import re
 
 FOLDER = Path(__file__).parent / "regions" / "houses"
 FIELD = {"small": 8, "middling": 16, "great": 32, "vast": 64}  # how many go in when a house of this size holds its bouts
-PRIMER = """This story plays at the {name}, a {size} {order}, whose seat is above {town}, {by}. {line} What is believed there: {creed} The one law of the house: {law} Its trial: {begins} The {first} of {there}, of whom everybody in the land has heard, are another house, days away, and have no say here."""
+PRIMER = """This story plays at the {name}, a {size} {order}, whose seat is at {town}, {by}. {line} What is believed there: {creed} Their one law: {law} Its trial: {begins} The {first} of {there}, of whom everybody in the land has heard, live days away and have no say here."""
 INSIDE = ("hall", "mat", "books", "chamber", "ring", "yards", "kitchen", "more")  # the places that lie in the house itself; the others are in its village
 
 

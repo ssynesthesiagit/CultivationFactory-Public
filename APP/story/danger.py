@@ -11,7 +11,7 @@ from .world import DAY, HOUR, listed, named
 
 EASE = {"fair": 13, "hard": 16, "desperate": 19}
 HARM = {"scratch": (1, 4), "wound": (1, 8), "death": (3, 6)}  # how many dice, and which; whoever does it adds one for each of their levels
-COSTS = (*HARM, "money", "time", "name")
+COSTS = (*HARM, "bout", "money", "time", "name")
 BODILY = {"Cultivation", "Strength", "Dexterity", "Constitution", "Animal Handling", "Survival", *(name for name, key in mortal.SKILLS.items() if key in ("STR", "DEX"))}  # in these a stronger body counts for more than a quick tongue
 AVENGES = 1 / 2  # how often somebody comes for whoever has killed a beaten one
 HUNTS = 1 / 3  # how often a matter is that somebody who hates the character has come for them
@@ -26,7 +26,7 @@ A roll: they try something that could go wrong here, and it would cost them some
 skill | fair, hard or desperate | what a failure costs | who it is done against, or nobody | plain, advantage or disadvantage | what is at stake, in three to ten words
 Skills: Athletics, Acrobatics, Sleight of Hand, Stealth, Arcana, History, Investigation, Nature, Religion, Animal Handling, Insight, Medicine, Perception, Survival, Deception, Intimidation, Performance, Persuasion; Cultivation for an art of qi used against somebody or on something that resists; Strength for a brawl, Constitution to endure.
 Fair is what somebody trained for it does more often than not, hard is what even they often fail at, and desperate is what nobody would bet on. How strong the other one is does not count here; the game adds that.
-What a failure costs is the worst that would really come of it there: scratch (a fist, a burn, a fall from a cart), wound (a knife, a club, a dog, a fall from a roof), death (a sword, several at once, deep water, a cliff, a beast, poison), money (a fine, a theft, a bad bargain), time (hours are gone, and something goes on without them) or name (they are laughed at, despised, or not trusted any more). Whoever goes against people who are armed or violent is wounded at least, also with words. It follows from what was told before: a fall ends on what is told to lie below them, and a blow comes from what somebody there is told to have in their hands. It is death only where what was told before shows plainly what it is that could kill them.
+What a failure costs is the worst that would really come of it there: scratch (a fist, a burn, a fall from a cart), wound (a knife, a club, a dog, a fall from a roof), death (a sword, several at once, deep water, a cliff, a beast, poison), bout (nothing worse than losing, where they ask for a bout or stand in one that ends as soon as one of the two is down), money (a fine, a theft, a bad bargain), time (hours are gone, and something goes on without them) or name (they are laughed at, despised, or not trusted any more). Whoever goes against people who are armed or violent is wounded at least, also with words. It follows from what was told before: a fall ends on what is told to lie below them, and a blow comes from what somebody there is told to have in their hands. It is death only where what was told before shows plainly what it is that could kill them.
 Advantage only for what they really have: a tool made for it, a treasure that gives it, somebody's help, a weakness they know of, a law of the place that they turn to their use. Disadvantage if they are drunk, tied, blind, in the dark, outnumbered or badly placed.
 
 """ + "\n\n".join(ASKED.format(who=who, there=there, before=before, does=does) + " " + answer for who, there, before, does, answer in (
@@ -43,6 +43,7 @@ Advantage only for what they really have: a tool made for it, a treasure that gi
     ("Bai Shu, a mortal", "the clerk, a mortal", "\"Either you sign,\" says the clerk, \"or you go home.\" He holds out the brush.", "I sign with somebody else's name", "Deception | fair | name | the clerk | plain | that the clerk believes the name"),
     ("Bai Shu, a mortal", "a boy, a mortal", "The letter has been in the water, and half of the ink has run. The boy watches your face.", "I try to make out who wrote it", "Investigation | hard | time | nobody | plain | the name under the letter"),
     ("Bai Shu, a mortal", "a boy, a mortal", "The letter has been in the water, and half of the ink has run. The boy watches your face.", "I tell the boy that his father is dead", "NO"),
+    ("Bai Shu, a mortal", "the drummer, a cultivator, level 1", "The drummer spins a stick on her palm. \"Nobody in this yard is any good,\" she says.", "I ask her for one bout, first to fall, and put up my fists", "Strength | fair | bout | the drummer | plain | to stay on their feet against her"),
     ("Mu Qing, a cultivator, level 3", "Elder Brother Tan, a cultivator, level 6", "Tan has laid his sabre across the table, and his sleeve lies on your letter. \"You were saying,\" he says.", "I take the letter from under his sleeve while he drinks", "Sleight of Hand | desperate | death | Elder Brother Tan | plain | the letter from under his sleeve"),
     ("Mu Qing, a cultivator, level 3", "Elder Brother Tan, a cultivator, level 6", "Tan has laid his sabre across the table, and his sleeve lies on your letter. \"You were saying,\" he says.", "I tell him that my master knows where I am tonight, and that he should think about it", "Intimidation | hard | wound | Elder Brother Tan | plain | that Tan lets them go"),
     ("Mu Qing, a cultivator, level 3", "nobody", "Mu Qing carries the buckets up from the river, two at a time.", "I want to try my luck, and go down to the gambling house", "NO"),
@@ -114,6 +115,9 @@ def rolled(scene, kind: list, threat: dict | None = None) -> tuple[dict, str]:
     if threat or cost in HARM and foe and not foe["data"].get("lies", 0) > scene.world.now and fight.wills(scene, foe) == 0:
         roll["text"] += f". {foe['name']} goes for {name}"
         return roll, strikes(scene, roll, foe)
+    if cost == "bout" and foe:
+        roll["text"] += f". {foe['name']} puts {name} on the ground"
+        return roll, f"\n({fight.lost(scene, scene.marks, foe, True)})"
     if cost in HARM or far:
         dice, sides = HARM.get(cost, HARM["scratch"])
         _hurt(scene, roll, far and roads.harm(far, one) or f"{dice + (fight.level(foe) if foe else 0)}d{sides}")

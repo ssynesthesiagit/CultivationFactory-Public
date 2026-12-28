@@ -118,6 +118,10 @@ drawn, and comes out when the matter turns. What may happen anywhere is that of 
 - The next family stole a foot of the niche during the funeral. They are pushing back to hide the fresh mortar until it sets.
 - The widow sold the space to the next family to pay for the boots. Their youngest is wedged behind the partition trying to keep the stone off his fingers.
 
+## Somebody has come out of a wet crack in the ceiling of the water cellar, has looked about and has said politely that this is the first sensible place they have seen here. Now they are sitting under the ceiling with a line round one ankle and will not come down, because down there nothing is holding the floor. {who} has the key to the cellar and the evening's water to draw. They have tried bread. "They want to know what all of this is tied to, {name}. I said, to nothing. They have gone quite grey. Tell them something! It need not be true."
+- They have come after a boat that has been caught here for eleven years. It is hanging in the shaft behind the cellar, and somebody has been living in it and paying {who} for that.
+- The crack closes when the mountain breathes out, and there are three more of them in it.
+
 # The sect
 
 ## It is {name}'s and {who}'s turn to sit by the third of the Shut Mouths and write down what they hear. The slate from last night is blank, and those who were on duty say that they heard nothing, both of them, in the same words. Now {who} has their ear to the wall and writes quickly without looking at the slate. They have not noticed that the chalk is used up. If {name} stops them the watch is broken, and Mason Hei will want to know why.

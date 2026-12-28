@@ -303,6 +303,8 @@ def _shut(scene, item: dict) -> str:
     if _has(one, spec):
         return {"art": "You know it already.", "way": "You have opened this Way already.", "version": "You know what stands in it.", "method": "It is the one that carries you now."}[kind]
     if not has["level"]:
+        if data["trial"] in ("weighing", "offered"):
+            return "First you have to wake."
         return "Only somebody with qi can learn from it." if kind != "method" else "First there is the trial." if data["trial"] != "refused" else "Nobody wakes by it: it makes a body hold less than it has." if "decrease" in dao.methods()[spec["id"]]["holds"] else ""
     if kind == "method":
         return f"It is for {' and '.join(this['paths'])}." if not has["paths"].keys() & {*this["paths"]} else f"Not before {clock_label(data['turns'])}." if data.get("turns", 0) > scene.world.now else scene.world.bodies.refuses(one, spec["id"])

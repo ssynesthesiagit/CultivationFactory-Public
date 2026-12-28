@@ -543,3 +543,16 @@ The Lodge of the Sun offers to educate the next rulers of both cities on credit.
 Done: The last thing the Lodge took was the little clay gate. The heirs are to learn government in each other's cities. Both houses have sworn to return them on demand.
 Failed: The Lodge sent a lady to thank the tutor for his excellent lesson. In front of the whole class she offered both heirs their schooling free.
 Since: The heir of the {one} attends every hearing of a great case in {town} as a pledge of friendship.
+
+## What the Hands Wrote
+small | none
+The {one} would like to read the letters of the {other}. Two of the clerks who write them in {town} are of the people who shed their skin at the first rain, and the hands of a cast skin do again what they did last. The {one} have the rag dealer buy old skins for the theatre, and set the right two at a desk. In the evening before the rain the {other} were writing to their banker.
+- The rag dealer pays silver for old skins and wants to know what their owners did for a living.
+- A lamp burns all night in the costume store, and somebody in there is dipping a pen.
+- Two clerks have sat up till dawn before the rain shelling peas. They say one never knows.
+> The costume store | Two empty skins are sitting at a desk with real pens in their hands. A boy changes the paper as soon as it is full.
+> The rag dealer's yard | His book has the names of the two clerks with a cross beside each, in the hand of a steward of the {one}.
+> The clerks' lodging | Both of them signed for a silver and thought that it was for the theatre. One has since recalled what he was writing when the thunder came.
+Done: The {one} knew the price before the {other} had named it. The banker has asked both houses who else is reading along.
+Failed: The clerks got to the desk first and gave the hands something else to do. The {one} have paid a great deal for a recipe for lentils.
+Since: The {one} know what the {other} owe, and to whom.

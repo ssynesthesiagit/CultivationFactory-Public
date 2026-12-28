@@ -155,6 +155,9 @@ A fold in the mountain opens with the breath. Some do so at the turn, for the mo
 ## People who live in folds
 A few families have moved in altogether. They have their own small sun, pay no rent and see their children grow up quicker than their goats. Once in a year one of them comes to the market in a coat of a cut that nobody wears, buys needles, salt and the last news sheet, and wants to know who is emperor. They pay with very good apples. If one asks what it is like in there, they say: quiet. If one asks whether they would not like to come back, they look round first to see who is listening.
 
+## The peoples here
+In the Silver Ladder it is hard to tell who is what, since everybody is grey from the stone, sits down before the mountain breathes in and has their hand on a wall. Half-spirits with a grandmother in the rock are asked to come along when somebody opens a new gallery, and get a share. A demon who was a bat finds lost people for a fee. Now and then somebody of the Unfallen comes in through a wet crack in a ceiling, looks about and says that this is the first sensible place they have seen here: rock on all sides, and it moves. Outside, in the Empire, people like these are stared at. In here there is one question, and it is put to all: do you know the breath?
+
 ## Getting lost
 One gets lost in the mountain politely, bit by bit. First one is not sure, then one is very sure. Those who know it sit down, put out the lamp to save oil, and wait for the breath, for in the evening it goes in and in the morning it goes out, and one only has to let oneself be pushed. Those who run are found too, sometimes, by somebody else who is lost. Every way in there has been scratched into the wall by somebody. The arrows are right. It is only never said for whom.
 

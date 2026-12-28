@@ -18,6 +18,14 @@ The valley with the castle whose clan has died out. The banners are put out each
 - Three neighbouring lords have sent troops to occupy it. They came home content, with a present, and could not say why they had turned round.
 - New tenants find a bowl of soup on their step in the first night.
 
+## Oshima
+8 | 59.3 62.9 | by sail from Sabiura along the coast, when the swell allows it
+The Tenth House | A man of about sixty, barefoot, with a groove worn into both palms, who counts under his breath whoever gets into a boat. | He is a Tennin, far older than he looks. In the ash winter he gave his own loop of the rope to a child, and the kami of the towing post gave its strength to him. When he counts the places in a boat he forgets his own, and it happens more often now.
+An island with nine houses, and children there say ten. In a storm the men on the wrecks look for one figure on the beach with a rope across its back.
+- Whoever wants something of the Tenth House has to go through his kitchen, where Keeper Isuzu eats first, asks what it will cost him, and says no.
+- An old towing post stands in the shrine with a straw rope round it. People greet it, and it answers nobody.
+- Swings hang from every tree that will bear one. He makes them, and is glad to be asked.
+
 ## Shiomi Bay
 9 | 61.7 65.4 | by boat up the coast, with the tide
 Tide-Reader Asahi | A woman of 40 with a wet hem and very pale eyes, who looks at the water while she speaks to somebody. | She has told her lord that a tide is coming that will not go out again. He has asked her not to repeat it before the wedding.

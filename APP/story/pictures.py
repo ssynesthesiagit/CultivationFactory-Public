@@ -14,6 +14,8 @@ import re
 from combat.portraits import LOOKS as WORN, paint_scene
 from PIL import Image
 
+from . import peoples
+
 APART = 4  # so many passages at least from one picture to the next
 ALWAYS = ("open", "vow", "cross")  # a life begins, qi wakes, a new land: these are painted without asking whether
 WORTH = """You choose which moments of a story get a picture. Few do: the first sight of somebody or of a place that one would remember, something strange to behold, the end of a fight, a breakthrough, a farewell. \
@@ -38,7 +40,7 @@ SHOWN = (
 )
 JUDGE = WORTH + "\n\n".join(f"{ASKED.format(people, passage)} {answer}" for people, passage, answer in SHOWN)
 SEEN = r'"PICTURE | " ("nobody" | who (", " who)?) " | " [A-Z] [^|"\n]{{60,360}} "."' "\nwho ::= {}"
-LOOKS = """You describe the people of a story for a painter who will paint them often, in other places and on other days. One sentence of 25 to 40 words: man, woman or what else they are, about how old, build, face, hair, and the clothes from collar to boots with their colours, as people wore them in that land. Skin is fair, tan, brown or dark. \
+LOOKS = """You describe the people of a story for a painter who will paint them often, in other places and on other days. One sentence of 25 to 40 words: man, woman or what else they are, about how old, build, face, hair, and the clothes from collar to boots with their colours, as people wore them in that land. A woman's clothes always cover her chest. Skin is fair, tan, brown or dark. \
 Keep to what is told of their looks, and choose the rest yourself so that they are easy to know again. What they were doing when somebody saw them does not belong in it, and neither do their name and the place.
 
 Land: old Japan
@@ -52,7 +54,6 @@ Told: the boy from the well
 twelve, wet to the knees, holds out a bucket
 A man.
 Answer: A boy of twelve, thin and long-legged, with big ears, a chipped front tooth and black curls, in a buttoned white cotton tunic, a faded red sash, wide brown trousers and worn leather sandals."""
-SEX = {"f": "A woman", "m": "A man"}
 PORTRAIT = "Solo, full body, standing, whole figure visible from head to feet, plain pale background. {}"
 
 
@@ -62,7 +63,7 @@ def moment(scene, kind: str, passage: str, ask) -> dict | None:
         return None
     people = {one["name"]: one for one in [*scene.living, *scene.people()] if "beast" not in one["data"]}  # a beast is painted as the passage shows it
     shape = SEEN.format(" | ".join(json.dumps(name, ensure_ascii=False) for name in people))
-    listed = ", ".join(f"{name} (you, {SEX[one['data']['lean']].lower()})" if one is scene.actor else name for name, one in people.items())
+    listed = ", ".join(f"{name} (you, a {peoples.called(one)})" if one is scene.actor else name for name, one in people.items())
     answer = ask(JUDGE, ASKED.format(listed, passage), "root ::= " + '"NO" | ' * (kind not in ALWAYS) + shape)
     if not answer.startswith("PICTURE"):  # DeepSeek is not held to the shape
         return None
@@ -78,8 +79,9 @@ def portrait(scene, one: dict, folder: Path, ask) -> tuple[Path, str]:
     if drawn := one["kind"] == "player" and scene.world.bodies.drawn(one):
         return drawn
     if "looks" not in data:
-        told = [f"Land: {scene.land['looks']}\nTold: {one['name']}", one["about"], f"{SEX[data['lean']]}." if "lean" in data else None, data.get("who"), WORN["backgrounds"].get(re.sub(r"\W+", "_", data.get("background", "").lower()))]
-        data["looks"] = ask(LOOKS, "\n".join(filter(None, told)) + "\nAnswer:", r'root ::= [A-Z] [^"\n]{80,320} "."')
+        told = [f"Land: {scene.land['looks']}\nTold: {one['name']}", one["about"], f"A {peoples.called(one)}." if data.get("lean") else None, peoples.shows(data["born"]) if "born" in data else None, data.get("who"), WORN["backgrounds"].get(re.sub(r"\W+", "_", data.get("background", "").lower()))]
+        begins = '"A %s"' % re.sub(r" \(.*\)", "", peoples.called(one)) if data.get("lean") else "[A-Z]"  # what the game knows is not left to a guess
+        data["looks"] = ask(LOOKS, "\n".join(filter(None, told)) + "\nAnswer:", "root ::= " + begins + r' [^"\n]{80,320} "."')
         with scene.world.saving():
             scene.world.change(one["id"], data=data)
     return folder / f"{one['id']}.jpg", data["looks"]

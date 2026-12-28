@@ -6,7 +6,7 @@ order: taking by force, giving way, going around it, and staying put or doing wh
 # Spirits
 
 ## Grandfather Latch
-A narrow old man with one shoulder always forward, who waits to be knocked for before he speaks.
+A narrow old man with one shoulder always forward, who waits to be knocked for before he moves.
 Secret: grown in a door that was carried out of four burning houses.
 > Every door in one lane was found ajar this morning, by the same two fingers.
 
@@ -31,7 +31,7 @@ Secret: grown in the last knot of a ferryman who drowned with the rope in his ha
 > All the boats on the landing were tied with one and the same knot this morning, and nobody can open it.
 
 ## The Widow Kettle
-A round, breathless woman who has begun a story and whistles softly before she loses her temper.
+A round, breathless woman who puffs out her cheeks and whistles softly before she loses her temper.
 Secret: grown in a kettle that boiled dry every day for forty years while its owner talked.
 > The tea tastes of iron this week, in every house at once.
 
@@ -71,7 +71,7 @@ Secret: grown in a calendar from which nobody would tear the next leaf.
 > Half the market wished one another a good day for a festival that was yesterday, and felt better for it.
 
 ## The Bride of the Sluice
-A very tall woman who only whispers, out of consideration, and cups break all the same.
+A very tall woman who holds herself in, out of consideration, and cups break all the same.
 Secret: grown in the sound a flood gate makes just before it gives.
 > Cups are breaking on the shelves at night, the good ones first.
 
@@ -163,7 +163,7 @@ Secret: grown at a bridge where everybody had always paid with a lie.
 - being counted
 - iron that has cut hair
 - its own name said twice
-- a lamp that is moved while it speaks
+- a lamp that is moved while it thinks
 - anything left half eaten
 - being thanked too soon
 - somebody walking backwards
@@ -209,7 +209,7 @@ Secret: grown at a bridge where everybody had always paid with a lie.
 - open one thing that is shut
 - find whoever is lost, alive or otherwise
 - keep a person unseen for as long as they hold their breath
-- bring word from the bottom of any water
+- bring up whatever lies at the bottom of any water
 - make one person speak the truth, once
 - stand in the way of a single blow
 - take away a fever, and put it somewhere
@@ -260,7 +260,7 @@ Secret: grown at a bridge where everybody had always paid with a lie.
 ## A child fell into it and could not be given back.
 - It goes out in the child's shape on feast days, to eat.
 - It has kept the child's place dry ever since.
-- It told the mother a better story, and visits her to keep it true.
+- It gave the mother a kinder memory, and visits her to keep it fresh.
 - It raised the child, who was a tax clerk for forty years and wrote every month.
 
 ## Somebody built a wall through the middle of it.
@@ -299,10 +299,10 @@ Secret: grown at a bridge where everybody had always paid with a lie.
 - It took back the stake, and the hand that held it.
 - It carries the winner's water every morning until the debt is paid.
 - It has been losing to everybody since, so that nobody can say who won.
-- It asked whether it might keep the dice, and talks to them.
+- It wanted to keep the dice, and sleeps beside them.
 
 ## The house it grew in was sold.
-- It came with the house, and says so at every meal.
+- It came with the house, and lets everybody feel it at every meal.
 - It sleeps in the gutter and keeps the rats off the children.
 - It has sold the house again, twice.
 - It carries the key and tries it in other doors.
@@ -310,7 +310,7 @@ Secret: grown at a bridge where everybody had always paid with a lie.
 ## Somebody remembered its old name and said it aloud.
 - It has taken that person's voice as a surety.
 - It came at once from eighty miles away, out of breath.
-- It answered in another voice that nobody of that name lived there.
+- It sent back the chill of an empty house, and nobody has asked for that name since.
 - It wrote the name on a wall, to see whether it still fits.
 
 ## A dying woman asked it what comes next.

@@ -101,7 +101,7 @@ Lost: A scar of bare earth runs across the row. Two families sit down to supper 
 ## Seats for Life
 ring | 12 | 80 | 72 | Disciple of the {foe}, in {colours} | One of the masters of the {foe}, a heavy woman in mourning carrying two cudgels
 Before: Yesterday a widow sold her place beside the ring for enough to keep her in flour for a year. This morning the buyer came to see her take her exercise.
-For each fighter who died in the great match between the houses the {house} gave a front seat for life to the widow. Nine buyers have brought the {foe} from {foetown} to put the widows in the row behind them. Our judges say a widow can sell her seat for one bout at a time. The second bout is due. Take an end of a bench.
+For each fighter who died in the great match between the {tribe}s the {house} gave a front seat for life to the widow. Nine buyers have brought the {foe} from {foetown} to put the widows in the row behind them. Our judges say a widow can sell her seat for one bout at a time. The second bout is due. Take an end of a bench.
 - Eight of the women sold the ninth woman's seat while she was ill. She got up this morning and sold it herself.
 - The nine women made good sales of nine seats. They have learnt what the buyers charge for letting a judge sit there for one bout.
 - Each woman sold a seat in her own kitchen and let the buyer draw up the deed. A joiner in {foetown} has the nine stools ready.
@@ -151,11 +151,11 @@ Lost: Eight clean patches show above the gate. The cobbler puts his stool out un
 ## Drawing the Short Straw
 ring | 9 | 51 | 51 | Disciple of the {foe}, in {colours} | One of the masters of the {foe}, a man with a white plait and a flail
 Before: Straws stand in a cup on every stall in {town}. The first customer draws for his breakfast and so far the only man to eat free sells straw.
-Once a year the two houses draw in the ring for the night watch on the road to {foetown}. Three watches running the {foe} drew the short straw. This morning their disciples have pushed the drawer down on his knees and want him to swallow the fourth. Our last turn cost us seven good walkers. Save the straw for the judges and the drawer if you can.
+Once a year the two {tribe}s draw in the ring for the night watch on the road to {foetown}. Three watches running the {foe} drew the short straw. This morning their disciples have pushed the drawer down on his knees and want him to swallow the fourth. Our last turn cost us seven good walkers. Save the straw for the judges and the drawer if you can.
 - The drawer trims one straw with his thumbnail as he hands it over. He learnt the trick after his wife came back walking on her knuckles.
 - Both straws were short when they went into the cup. The drawer has been selling places on the watch to men who rob travellers.
 - Both straws went in long. Something at the bottom of the cup takes a bite out of the one it fancies and follows the winner home.
-Held: The straw measured a good finger short in front of both houses. Our drawer has had to learn to eat on the other side.
+Held: The straw measured a good finger short in front of both {tribe}s. Our drawer has had to learn to eat on the other side.
 Lost: Every dusk a line of our people leaves the ring with spare sandals and a little cart for bringing back the lame.
 
 ## Room for an Apology
@@ -171,7 +171,7 @@ Lost: Eleven shallow hollows run the length of the hall. The clerks keep their b
 ## Bed and Board for Two
 start | 20 | 42 | 38 | Disciple of the {foe}, in {colours} | One of the masters of the {foe}, a round man with shy eyes carrying a bedpost
 Before: Thirty years running, the same two old porters have taken their evening meal in the doorway of the inn. Yesterday the innkeeper served them their dumplings on the far side of the street.
-Each porter carried a wounded master out of a losing fight. Both houses promised them board for life. The innkeeper has had their beds put out. The {foe} have come to give them beds in {foetown} where a sack of meal costs half as much. Both men have wives here. Each asks for four stout arms to carry him back inside.
+Each porter carried a wounded master out of a losing fight. Both {tribe}s promised them board for life. The innkeeper has had their beds put out. The {foe} have come to give them beds in {foetown} where a sack of meal costs half as much. Both men have wives here. Each asks for four stout arms to carry him back inside.
 - Both wives are alive and lodging upstairs. They have paid the innkeeper for one evening in thirty years to eat their dumplings hot.
 - Both wives died last winter. The porters sleep across the trap in the floor through which their wives come up to make the beds.
 - The two men married the same travelling pedlar ten years apart. She has rooms at both inns and has gone ahead to {foetown}.
@@ -224,7 +224,7 @@ Before: Round each practice yard a rain seller has chalked a square. He says tha
 Already the water is over our heels. Across the yards come the {foe} with basins held high to catch what they paid for in {foetown}. The seller owes them a soaking for their bean fields and us a full cistern against fire. He reckons there is one good stamp left in the cloud. Keep the basins upside down till the water runs into the drains.
 - The cloud is a sheet of grey felt slung between four kites. The seller's men have spent the morning dipping it in our cistern.
 - The seller caught a real rain cloud over the bean fields in a fine hair net. A dozen field hands came up with it.
-- The cloud is steam off the backs of the people stamping. The seller means to work both houses down to the weight of dry sticks.
+- The cloud is steam off the backs of the people stamping. The seller means to work both {tribe}s down to the weight of dry sticks.
 Held: The cistern filled to the lip. For a week afterwards we had to sit down to pull our feet out of the mud.
 Lost: The basins went home brimful. Two of us stand beside every cooking fire now with a bucket of sand between us.
 
