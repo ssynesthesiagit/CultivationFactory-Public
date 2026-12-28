@@ -69,7 +69,7 @@ def test_a_spotter_and_a_seen_shout():
     """"spotter": an ally that sees the creature tells its place. "seen_shouts": a deaf ally that sees the speaker takes a Shout in."""
     f = fight(extra=[WHIP], cl=4)
     f.e._apply_condition(f.me, "condition:blinded", "test", FOE, expires_on="UNTIL_REMOVED")
-    f.foe.position = f.foe.position.model_copy(update={"x": f.me.position.x + 8})
+    f.foe.position = f.foe.position.model_copy(update={"x": f.me.position.x + 13})  # too far to be heard
     before = senses.pinpoints(f.e, f.me, f.foe)
     rule(f, ME, "listening", {"spotter": "eyes"})
     rule(f, ALLY, "eyes", {})

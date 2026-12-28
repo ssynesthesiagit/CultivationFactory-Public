@@ -94,6 +94,12 @@ def is_attack(action: Any) -> bool:
     return action.attack_bonus is not None or any(effect.get('type') == 'attack' for effect in typed.get('effects', []))
 
 
+def needs_sight(action: Any) -> bool:
+    """Whether it cannot be used on a creature that is heard or felt but not seen; an attack can."""
+    typed = action.parameters.get('typed') or {}
+    return not is_attack(action) and (requires_sight(action) or typed.get('requires_perception') is not True)
+
+
 def _unseen_target_clause(action: Any) -> dict[str, Any] | None:
     typed = (getattr(action, 'parameters', None) or {}).get('typed') or {}
     target_spec = typed.get('target')

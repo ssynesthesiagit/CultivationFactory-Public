@@ -12,7 +12,7 @@ from .relation_models import opposed
 from .gate4_models import ComponentScore
 from .relations import relation, ENEMY, ALLY
 from .gate2_grid import SquareGrid
-from .gate2_runtime_models import CandidateKind
+from .gate2_runtime_models import CandidateKind, Position
 from .read_queries import invariant_query, shared_query
 from .knowledge_policy import enabled, roster
 from .rider_value import LASTING_KINDS, damage_against, estimate_rider_utility
@@ -93,6 +93,13 @@ def _one_hostile(value):
                       ("creatures_in_area", "enemies_in_area") else _one_hostile(item))
                 for key, item in value.items()}
     return value
+
+
+def _on_the_ground(actor, action):
+    """Where the weapon lies that this action would pick up again."""
+    spot = next((c.data["dropped_at"] for c in actor.conditions.values() if c.data.get("dropped_at")
+                 and c.data.get("disables_action") == action.parameters.get("requires_disabled_action")), None)
+    return {"lies_at": Position(x=spot["x"], y=spot["y"], z=spot.get("z", 0))} if spot else {}
 
 
 def _own_prerequisites(engine, actor, action):
@@ -362,8 +369,6 @@ def _remembered_guesses(engine, actor, known_actors, own_frame):
     # roster may place the same creature in a different square. Consulting
     # that square can change the answer after saving and restoring a fight.
     if own_frame is not None:
-        from .gate2_runtime_models import Position
-
         return sorted(a.entity_id for a in own_frame.creatures
                       if a.mode == "LAST_OBSERVED" and a.relation == ENEMY
                       and not perceives_cell(engine, actor, Position(x=a.position[0], y=a.position[1], z=a.position[2])))
@@ -375,7 +380,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
     """Own-sheet and current cover receipt, using only the projected known roster."""
     from .gate2_engine import ac_now
     from .stealth import foes as enemies, veil
-    from .target_knowledge import located
+    from .target_knowledge import can_see, located, needs_sight
     foes = [a for a in known_actors if a.active and relation(engine, actor, a) == ENEMY
             and located(engine, actor, engine.state.actors[a.entity_id])]
     guesses = [] if foes else _remembered_guesses(engine, actor, known_actors, own_frame)
@@ -439,9 +444,11 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                 "creates_darkness": _creates_darkness(engine, actor, action),
                 "area_control": area_control, "hit_percent": hit_percent,
                 "ready": _own_prerequisites(engine, actor, action),
+                **_on_the_ground(actor, action),
+                **({"needs_sight": True} if action.target_kind not in ("SELF", "CELL") and needs_sight(action) else {}),
                 "range": int(action.range_ft or action.reach_ft or 5),
                 "attack_bonus": (action.attack_bonus if action.attack_bonus is not None else
-                                 ((typed.get("numbers") or {}).get("attack_bonus") if "attack" in kinds else None)),
+                                 ((typed.get("numbers") or {}).get("attack_bonus") if kinds & {"attack", "recover_weapon"} else None)),
                 "costs": [list(pair) for pair in action.costs],
                 "economy": action.economy.value, "setup": setup,
                 "defense": action.resolution_kind == "DODGE",
@@ -490,6 +497,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
             "actions": actions, "maximums": dict(actor.resource_maximums),
             "active_sources": sorted(active), "current_cover": int(cover),
             "guesses": guesses,
+            "unseen": [a.entity_id for a in foes if not can_see(engine, actor, engine.state.actors[a.entity_id])],
             # How hurt and how well guarded a foe in sight looks: life left (none once it is down), most life, Armor Class.
             "foes": [[foe.entity_id, foe.current_hp and foe.current_hp + foe.temporary_hp, foe.maximum_hp, ac_now(engine, foe)]
                      for foe in sorted((engine.state.actors[a.entity_id] for a in foes), key=lambda a: a.entity_id)]}

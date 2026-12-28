@@ -182,6 +182,7 @@ def test_poison_sense_is_a_passive_information_sense_30_feet_at_every_level():
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     assert senses.of(engine, me) == {"poison_sense": {"range_ft": 30}}  # _sheet is CL 10
     assert senses.of(engine, foe) == {}
+    engine._apply_condition(foe, "condition:typed.invisible", "test", FOE, expires_on=None)  # else it is heard
     assert not senses.pinpoints(engine, me, foe)
 
 

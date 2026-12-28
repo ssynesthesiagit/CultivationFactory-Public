@@ -209,6 +209,7 @@ export function tokenSensePresentation(actor, viewers, perception, fogEnabled = 
     tremorsense: 'you feel its location through vibrations (Tremorsense)',
     spiritual_truesight: 'you sense its spiritual location with Spiritual Truesight',
     pinpointed: 'an effect tells you its location',
+    heard: 'you hear where it is',
     allied_location: "you know your ally's location",
     known_location: 'you know its location',
   };

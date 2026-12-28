@@ -154,7 +154,7 @@ def test_seat_modes_survive_service_reload_and_never_store_credentials(tmp_path,
 def test_prompt_and_renderer_use_only_actor_fog_view(tmp_path):
     from tests.r1i_service_support import OWNER, FOE as ENEMY, SECOND, fixture as team_fixture
     combat, table, mid, send, commit = team_fixture(tmp_path, ["DARK_BASE_DARKNESS"], allies=(SECOND,), wide=True,
-        positions={OWNER: {"x": 3, "y": 6}, ENEMY: {"x": 8, "y": 6}, SECOND: {"x": 12, "y": 6}})
+        positions={OWNER: {"x": 3, "y": 6}, ENEMY: {"x": 8, "y": 6}, SECOND: {"x": 21, "y": 6}})  # too far to hear it in the dark
     # Stage the identical native square directly; the table now presents the
     # ability's placement as a second-stage picker rather than eager rows.
     engine = combat._load_session(mid).engine

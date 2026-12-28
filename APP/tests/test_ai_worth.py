@@ -6,6 +6,7 @@ import pytest
 
 from combat import placement_menu
 from combat.ai_worth import Worth
+from combat.carry import lay_down
 from combat.daoheart.past import about, person
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.gate4_context import build_decision_context
@@ -62,6 +63,24 @@ def test_it_goes_to_an_enemy_it_can_strike_and_then_does_not_pace(tmp_path, flig
     assert FOE in candidate.target_ids and before <= 5
     spent(session)
     assert selected(context_for(combat, session))[1].kind == "END_TURN"
+
+
+@pytest.mark.parametrize("lies_at", [(1, 5), (3, 3)], ids=["in_view_of_the_enemy", "behind_a_pillar"])
+def test_it_fetches_the_weapon_it_threw(tmp_path, lies_at):
+    """Whoever had thrown its last dagger stood still, or went on with bare hands, until the rounds ran out."""
+    combat, _, session = fight(tmp_path, melee=True)
+    engine = session.engine
+    actor = engine.state.actors[OWNER]
+    pick = next(aid for aid in actor.action_ids if aid.endswith(".pickup"))
+    start, actor.position = actor.position, Position(x=lies_at[0], y=lies_at[1])
+    lay_down(engine, actor, {"key": "jian", "name": "Jian", "weapon_action": pick.removesuffix(".pickup")}, "test:thrown")
+    actor.position = start
+    done = []
+    for _step in range(2):
+        choice, candidate = selected(context_for(combat, session))
+        done.append(candidate.source_definition_id)
+        engine.execute_intent(choice.intent)
+    assert done == ["system:combat.movement", pick]
 
 
 def test_it_walks_toward_an_enemy_from_the_other_end_of_a_large_map(tmp_path):
