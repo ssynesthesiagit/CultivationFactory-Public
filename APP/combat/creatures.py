@@ -180,6 +180,7 @@ class _Body:
             self.add(name, text, "passive", table["core"].get(name) or {}, rule=beast.GRAPH["features"][made["imprint"]["core"]][name])
         if gift := made.get("imprint"):
             self.add(gift["name"], gift["rule"], "passive", table["imprint"].get(f"{gift['row']}.{gift['column']}") or {})
+            self.records[self.key(gift["name"])]["text"] = "\n".join([gift["rule"], *beast.bounds(gift)])
         if age := made.get("template"):
             blow = re.sub(r".*?(\+\d+) melee, reach (\d+) ft, ", r"Melee Attack Roll: \1, reach \2 ft. Hit: ", age["blow"])
             self.strikes["Body blow"] = self.strike("Body blow", blow)

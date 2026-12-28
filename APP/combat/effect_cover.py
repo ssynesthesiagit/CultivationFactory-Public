@@ -350,19 +350,23 @@ def section_at(engine: Any, cell: Any) -> tuple[Any, Any] | None:
 def weaken_barrier(ctx: Any, eff: dict[str, Any]) -> None:
     """The barrier the target has just raised stands with this many Hit Points fewer."""
     from .event_filters import raised_barrier
+    from .state_events import record_zone_update
     from .typed_amounts import effect_flat
     from .typed_executor import _effect_dice, _roll
 
     zone = raised_barrier(ctx.engine, ctx.target)
     less = _roll(ctx, ctx.dice(_effect_dice(ctx, eff), flat=effect_flat(eff, ctx.numbers), formula=eff.get("formula")), "DAMAGE")
     zone.trigger_profile = {**zone.trigger_profile, "weakened_by": less}
+    record_zone_update(ctx.engine, zone)
 
 
 def crack(engine: Any, zone: Any, *, broken: bool = False) -> None:
     """A Cracked barrier: any hit breaks it. ``broken``: it falls at once."""
     from . import zones
+    from .state_events import record_zone_update
 
     zone.trigger_profile = {**zone.trigger_profile, "cracked": True}
+    record_zone_update(engine, zone)
     if broken:
         zones.remove(engine, zone, "SHATTERED")
         zones.sync_walls(engine)
@@ -563,6 +567,7 @@ def wall_attack(ctx: Any, eff: dict[str, Any]) -> None:
 def _damage(engine: Any, zone: Any, section: Any, amount: int, source: str, kind: str) -> None:
     from . import zones
     from .borrowed_abilities import keeps_up
+    from .state_events import record_zone_update
 
     amount = withstands(engine, zone, section, amount, source, kind)
     row = stats(zone)
@@ -585,7 +590,7 @@ def _damage(engine: Any, zone: Any, section: Any, amount: int, source: str, kind
         left = 1
         zone.trigger_profile = {**zone.trigger_profile, "held": [*(zone.trigger_profile.get("held") or []), kept],
                                 **({WALL_KEY: row["hp"] - 1} if row["scope"] == "wall" else {SECTION_KEY: {**sections, key: row["hp"] - 1}})}
-
+    record_zone_update(engine, zone)
     engine._append_event("GM_RIDER", source, actor_id=engine.state.current_actor_id,
                          payload={"rider": f"{zone.trigger_profile.get('name') or 'Wall'}: {amount} {kind.lower()} damage to the "
                                            f"{'thing' if zone.trigger_profile.get('centre_object') else 'wall' if row['scope'] == 'wall' else 'section'} at ({section.x},{section.y}); "
@@ -599,23 +604,21 @@ def _damage(engine: Any, zone: Any, section: Any, amount: int, source: str, kind
         if not zone.active:
             return
     if left > 0:
-        engine._append_event("ZONE_CREATED", zone.source_definition_id, actor_id=zone.owner_id, payload={"zone": zone.model_dump(mode="json")})
-    elif row["scope"] == "wall":
+        return
+    if row["scope"] == "wall":
         zones.remove(engine, zone, "DESTROYED")
     elif row["posts"]:
         zone.trigger_profile = {**zone.trigger_profile, "fallen": [*(zone.trigger_profile.get("fallen") or []), key]}
+        record_zone_update(engine, zone)
         if len(zone.trigger_profile["fallen"]) >= row["falls_at"]:
             zones.remove(engine, zone, "DESTROYED")
-        else:
-            engine._append_event("ZONE_CREATED", zone.source_definition_id, actor_id=zone.owner_id, payload={"zone": zone.model_dump(mode="json")})
     else:
         zone.affected_cells = tuple(cell for cell in zone.affected_cells if cell not in squares)
         engine._append_event("ZONE_CREATED", zone.source_definition_id, actor_id=zone.owner_id, payload={"zone": zone.model_dump(mode="json")})
         if not zone.affected_cells:
             zones.remove(engine, zone, "DESTROYED")
         zones.sync_walls(engine)
-    if left <= 0:
-        _tell(engine, zone, section, "structure_destroyed", source)
+    _tell(engine, zone, section, "structure_destroyed", source)
 
 
 def _tell(engine: Any, zone: Any, section: Any, kind: str, blow: str | None = None, damage_type: str | None = None) -> None:
@@ -707,12 +710,30 @@ def reinforce(ctx: Any, eff: dict[str, Any]) -> None:
             republish(engine, zone, ctx.source)
 
 
+def repairable(engine: Any, actor: Any, reach: int, of: str | None = None) -> dict:
+    """The damaged structures offered by a repair, both before and after choosing the action."""
+    from . import object_rules, zones
+
+    found = {}
+    for zone in zones.typed_zones(engine):
+        owner = engine.state.actors.get(zone.owner_id)
+        if _hurt(zone) and (owner is actor if of == "own" else owner is None or owner.team_id == actor.team_id) \
+                and min(engine._distance_actor_to_cell(actor, cell) for cell in zone.affected_cells) <= reach:
+            found[zone.zone_id] = (zone, _hurt(zone), zone.trigger_profile.get("name") or "Wall")
+    if not of:
+        for obj in engine.state.objects.values():
+            if not obj.destroyed and obj.current_hp is not None and obj.maximum_hp and obj.current_hp < obj.maximum_hp \
+                    and engine._distance_actor_to_cell(actor, obj.position) <= reach and not object_rules.has_tag(obj, "artifact"):
+                found[obj.object_id] = (obj, obj.maximum_hp - obj.current_hp, (obj.component or {}).get("name") or obj.object_kind)
+    return found
+
+
 def repair(ctx: Any, eff: dict[str, Any]) -> None:
     """Hit points for a structure: the one about to break when this answers that moment, else a damaged one in reach that the
     user picks (``of``: "barrier" only walls raised by powers, "own" only the user's, "struck" the one just damaged, by no more
     than that damage). ``whole``: effects if nothing is left of the blow. ``blow``: "none" turns the breaking
     blow, "half" halves it, and with ``higher_realm`` a higher Realm's blow is only halved unless a Cultivation Check beats it. ``hold_at``: the structure keeps that many hit points of it."""
-    from . import object_rules, zones
+    from . import zones
     from .gate2_runtime_models import RuntimeObjectState
     from .needle import ask, checkpoint_id
     from .typed_amounts import effect_flat
@@ -746,17 +767,7 @@ def repair(ctx: Any, eff: dict[str, Any]) -> None:
         if amount >= dealt:
             run_effects(ctx, eff.get("whole") or [])
         return
-    reach, found = int(eff.get("within_ft") or ctx.typed.get("range_ft") or 5), {}
-    for zone in zones.typed_zones(engine):
-        owner = engine.state.actors.get(zone.owner_id)
-        if _hurt(zone) and (owner is ctx.actor if eff.get("of") == "own" else owner is None or owner.team_id == ctx.actor.team_id) \
-                and min(engine._distance_actor_to_cell(ctx.actor, cell) for cell in zone.affected_cells) <= reach:
-            found[zone.zone_id] = (zone, _hurt(zone), zone.trigger_profile.get("name") or "Wall")
-    if not eff.get("of"):
-        for obj in engine.state.objects.values():
-            if not obj.destroyed and obj.current_hp is not None and obj.maximum_hp and obj.current_hp < obj.maximum_hp \
-                    and engine._distance_actor_to_cell(ctx.actor, obj.position) <= reach and not object_rules.has_tag(obj, "artifact"):
-                found[obj.object_id] = (obj, obj.maximum_hp - obj.current_hp, (obj.component or {}).get("name") or obj.object_kind)
+    found = repairable(engine, ctx.actor, int(eff.get("within_ft") or ctx.typed.get("range_ft") or 5), eff.get("of"))
     if not found:
         ctx.rider("Nothing damaged is within reach to mend.")
         return

@@ -137058,7 +137058,10 @@
     "requirement": null,
     "source": "printed",
     "modifies": null,
-    "needs": "not spirit_recovering"
+    "needs": [
+     "not spirit_recovering",
+     "not absent bonded_spirit"
+    ]
    },
    "range": {
     "kind": "feet",
@@ -137310,7 +137313,10 @@
     "requirement": null,
     "source": "printed",
     "modifies": null,
-    "needs": "not spirit_recovering"
+    "needs": [
+     "not spirit_recovering",
+     "not absent bonded_spirit"
+    ]
    },
    "range": {
     "kind": "self",

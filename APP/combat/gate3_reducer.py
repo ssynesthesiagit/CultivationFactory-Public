@@ -219,13 +219,9 @@ def enrich_committed_events(
     """
     docs = [raw.model_dump(mode="json") if isinstance(raw, CombatEvent) else copy.deepcopy(raw)
             for raw in events]
-    removed_data = {}
-    for doc in docs:
-        if doc["event_type"] == "CONDITION_REMOVED":
-            payload = doc.get("payload") or {}
-            before = payload.get("gate3_condition_before")
-            if before and payload.get("instance_id"):
-                removed_data[payload["instance_id"]] = before.get("data") or {}
+    removed = [doc.get("payload") or {} for doc in docs if doc["event_type"] == "CONDITION_REMOVED"]
+    removed_data = {payload["instance_id"]: (payload.get("gate3_condition_before") or {}).get("data") or {}
+                    for payload in removed if payload.get("instance_id")}
 
     post_state: MatchState = post_engine.state
     for doc in docs:

@@ -7,7 +7,7 @@ const NEXT = "Applies to fights started after this is saved.";
 const REACTION_NOTES = {
   ask: "When you play this character at the table, the fight stops whenever one of its reactions can be used, and you choose Use or Pass. When the AI plays it, it reacts as Auto.",
   custom: "Most important first. When a reaction’s moment comes, it waits if one higher on the list can still answer the same attack (a hit, the damage); if that one can’t (no stamina left, damage too small), the lower one fires. Unticked reactions are never used; free triggers still happen. A reaction that answers only your marked creature keeps your Reaction for it (while it stands) from those ranked below it.",
-  auto: "Auto uses a reaction when its trigger comes up, but keeps your Reaction for a damage soak or reduction (like Stamina Guard) instead of spending it on one that fires before the attack roll or only strikes back. While a creature bearing your mark stands, a reaction that answers only that creature keeps your Reaction for it. Choose My order to rank them yourself.",
+  auto: "Auto uses a reaction when its trigger comes up, but keeps your Reaction for a damage soak or reduction (like Stamina Guard) instead of spending it on one that fires before the attack roll or only strikes back. An answer that stops all of the damage goes first. While a creature bearing your mark stands, a reaction that answers only that creature keeps your Reaction for it. Choose My order to rank them yourself.",
 };
 const REACTIONS_SAVED = {custom: "Your order is used in new fights.", ask: "You’ll be asked at the table in new fights.", auto: "Auto picks your reactions."};
 

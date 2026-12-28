@@ -547,6 +547,7 @@ def _nature_damage(aspects: list[str], mechanics: dict[str, Any]) -> list[str]:
 
 def with_expressions(ids: list[str], mechanics: dict[str, Any], sheet: dict[str, Any]) -> tuple[list[str], dict[str, Any]]:
     """The owned records with what a bonded spirit does through them filled in: a button for each ability it may know, there while that one is picked."""
+    from .factory_compiler import _listed
     keys = [key for key in ids if (mechanics.get(key) or {}).get("expression")]
     if not keys:
         return ids, mechanics
@@ -582,7 +583,7 @@ def with_expressions(ids: list[str], mechanics: dict[str, Any], sheet: dict[str,
             if realm != "base":
                 for form in quick:
                     added[f"{calls}::{key}::{ability}+{form}"] = {**copied, "name": f"{record['name']} (spirit, Bonus Action)",
-                                                                  "activation": {**copied["activation"], "economy": "bonus_action", "needs": form}}
+                                                                  "activation": {**copied["activation"], "economy": "bonus_action", "needs": [*_listed(copied["activation"]["needs"]), form]}}
             aspect = record["aspect_id"].rpartition(".")[2].replace("_", " ").title()
             options.append({"label": f"{record['name']} ({aspect})" if len(aspects) > 1 else record["name"], "effects": [
                 {"type": "state", "name": state, "applies_to": "self", "duration": "until_removed", "label": f"Your spirit knows {record['name']}"}]})

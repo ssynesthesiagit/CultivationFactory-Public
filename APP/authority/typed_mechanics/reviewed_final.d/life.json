@@ -5085,23 +5085,13 @@
   "LIFE_BASE_LIFE_INITIATION": {
    "text_sha256": "1dda2b7ab2386995b9210b022c2fc817b0bfb4bc67a34640b8706f7e8aaad961",
    "activation": {
-    "economy": "bonus_action",
+    "economy": "passive",
     "trigger": null,
     "requirement": null,
     "source": "model_v2",
     "modifies": null
    },
-   "effects": [
-    {
-     "type": "mark",
-     "mark": "Pulse Seal",
-     "applies_to": "ally",
-     "duration": {
-      "kind": "hours",
-      "amount": 1
-     }
-    }
-   ],
+   "effects": [],
    "cost": [],
    "duration": {
     "amount": null,

@@ -1078,7 +1078,7 @@
           {
            "type": "condition",
            "condition": "black_jade_bastion",
-           "applies_to": "target",
+           "applies_to": "ally",
            "duration": "until_start_of_your_next_turn",
            "expires_on": "START_OF_SOURCE_NEXT_TURN",
            "condition_data": {
@@ -1098,7 +1098,7 @@
          "effects": [
           {
            "type": "ac_bonus",
-           "applies_to": "target",
+           "applies_to": "ally",
            "flat": 2,
            "duration": "until_start_of_your_next_turn",
            "expires_on": "START_OF_SOURCE_NEXT_TURN"
@@ -1165,7 +1165,7 @@
           {
            "type": "condition",
            "condition": "black_jade_bastion",
-           "applies_to": "target",
+           "applies_to": "ally",
            "duration": "until_start_of_your_next_turn",
            "expires_on": "START_OF_SOURCE_NEXT_TURN",
            "condition_data": {
@@ -1185,7 +1185,7 @@
          "effects": [
           {
            "type": "ac_bonus",
-           "applies_to": "target",
+           "applies_to": "ally",
            "flat": 2,
            "duration": "until_start_of_your_next_turn",
            "expires_on": "START_OF_SOURCE_NEXT_TURN"
@@ -11107,9 +11107,7 @@
       "where": {
        "by": "enemy",
        "powered": true,
-       "carries": [
-        "typed_damage"
-       ]
+       "recordable": true
       }
      },
      {
@@ -11118,9 +11116,7 @@
        "by": "enemy",
        "powered": true,
        "on": "quicksilver_body",
-       "carries": [
-        "typed_damage"
-       ]
+       "recordable": true
       }
      }
     ]
@@ -11136,13 +11132,6 @@
    "automation_coverage": "FULL",
    "effects": [
     {
-     "type": "remove_condition",
-     "conditions": [
-      "state.kept_pattern"
-     ],
-     "applies_to": "self"
-    },
-    {
      "type": "keep_kind",
      "applies_to": "self",
      "from": "technique",
@@ -11150,7 +11139,8 @@
      "into": "pattern",
      "among": [
       "$triggering_type"
-     ]
+     ],
+     "traits": true
     },
     {
      "type": "on_event",
@@ -11204,10 +11194,7 @@
        "talent": "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.assimilate_the_pattern"
       }
      ],
-     "while": "kept_pattern",
-     "carries": [
-      "typed_damage"
-     ],
+     "expresses": "pattern",
      "unless": "undying_prima_materia"
     },
     {
@@ -11282,7 +11269,7 @@
         "part_of": "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.assimilate_the_pattern",
         "part": [
          "effects",
-         2,
+         1,
          "effects",
          0,
          "effects"
@@ -11291,10 +11278,7 @@
        "talent": "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.assimilate_the_pattern"
       }
      ],
-     "while": "kept_pattern",
-     "carries": [
-      "typed_damage"
-     ],
+     "expresses": "pattern",
      "self": "undying_prima_materia"
     }
    ]

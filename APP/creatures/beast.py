@@ -33,6 +33,11 @@ SKILLS = {'STR': ('Athletics',), 'DEX': ('Acrobatics', 'Stealth'), 'WIS': ('Perc
           'CHA': ('Deception', 'Persuasion')}
 
 
+def bounds(p):
+    """What an Imprint takes in, or whom it shelters, and what breaks it."""
+    return [('**Meal:** ' if p['core'] == 'demonic' else '**Shelter:** ') + p['link'], '**What breaks it:** ' + p['limit']]
+
+
 def imprint(row, column):
     """Look up a single witnessed exception, independently of the animal overlay."""
     source = ROWS[row]
@@ -699,9 +704,7 @@ def card(sheet):
         p = sheet['imprint']
         out += [f"## {p['core'].title()} Core · {p['name']} ({p['row']} / {p['column']})",
                 f"{p['source']} → {p['destination']} · Source CL {sheet['source_cl']}" + ('' if cultivated else ' · No Path or CP'),
-                f"**{p['action']}.** {p['rule']}",
-                ('**Meal:** ' if p['core'] == 'demonic' else '**Shelter:** ') + p['link'],
-                '**What breaks it:** ' + p['limit']]
+                f"**{p['action']}.** {p['rule']}", *bounds(p)]
         out.extend(f'**{k}.** {v}' for k, v in sheet['core_features'].items())
     if anatomy:
         return '\n\n'.join(out)

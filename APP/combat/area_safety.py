@@ -14,7 +14,7 @@ from . import zones
 from .creature_types import matches
 from .area_recipients import delayed_area_context, harmful_effect_scope
 from .factory_compiler import _expected_damage
-from .relations import ALLY, ENEMY, relation
+from .relations import ALLY, ENEMY, NEUTRAL, relation
 from .spatial_areas import zone_contains
 from .speech import can_hear_from
 from .source_expressions import numbers_of
@@ -153,10 +153,16 @@ def _preview(engine, actor, action, destination, *, actors=None, foes_only=False
             for key in {key for group in groups for key in group}:
                 risk[key] = risk.get(key, 0) + max(group.get(key, 0) for group in groups)
     choice = next((row for row in rows(typed.get('effects')) if row.get('type') == 'rider_choose_area_recipients'), None)
-    allies = sorted((by_id[who] for who, own in risk
-                     if not own and who in by_id and relation(engine, actor, by_id[who]) == ALLY), key=lambda a: a.entity_id)
-    if choice and choice.get('hostile_only'):
-        allies = []
+    # Warn about bystanders without counting them as allies in the score.
+    allies, bystanders = [], []
+    if not (choice and choice.get('hostile_only')):
+        for who, own in sorted(risk):
+            if not own and who in by_id:
+                side = relation(engine, actor, by_id[who])
+                if side == ALLY:
+                    allies.append(by_id[who])
+                elif side == NEUTRAL:
+                    bystanders.append(by_id[who].display_name)
     automatic_spares = choice is not None and not choice.get('automatic_friendly')
     metadata = {'creatures_in_area': [target.entity_id for target in targets], 'hostile_damage_by_id': {
         who: amount for (who, own), amount in direct_risk.items()
@@ -169,6 +175,9 @@ def _preview(engine, actor, action, destination, *, actors=None, foes_only=False
                         sum(risk[(a.entity_id, False)] for a in allies),
                     'unavoidable_allies_in_area': 0 if automatic_spares else len(allies)})
     label = ('Allies you can choose: ' if choice else 'Hits allies too: ') + ', '.join(a.display_name for a in allies) if allies else ''
+    if bystanders:
+        warning = ('Bystanders you can choose: ' if choice else 'Hits bystanders too: ') + ', '.join(bystanders)
+        label = '; '.join(filter(None, (label, warning)))
     return caught, metadata, label
 
 
@@ -548,7 +557,10 @@ def seam_mode(engine: Any, actor: Any, zone: Any) -> tuple[str, ...]:
     seam = zone.trigger_profile.get("seam")
     if not seam or seam["team"] != actor.team_id or engine.state.actors[seam["until"][0]].turns_started > seam["until"][1]:
         return ()
+    from .state_events import record_zone_update
+
     zone.trigger_profile = {key: value for key, value in zone.trigger_profile.items() if key != "seam"}
+    record_zone_update(engine, zone)
     return ("ADVANTAGE",)
 
 

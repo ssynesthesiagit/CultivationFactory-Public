@@ -168,6 +168,7 @@ def mend_object(ctx: Any, row: dict[str, Any]) -> None:
     placed things that carry its areas called "areas" ("a|b")."""
     from . import effect_cover, needle, zones
     from .history_feed import note
+    from .state_events import record_zone_update
     from .typed_executor import _roll
 
     engine, owner = ctx.engine, ctx.actor
@@ -188,4 +189,5 @@ def mend_object(ctx: Any, row: dict[str, Any]) -> None:
     else:
         taken = thing.trigger_profile[effect_cover.WALL_KEY]
         thing.trigger_profile = {**thing.trigger_profile, effect_cover.WALL_KEY: max(0, taken - amount)}
+        record_zone_update(engine, thing)
     note(engine, ctx.source, owner, f"The {name} regains {amount} Hit Points.")

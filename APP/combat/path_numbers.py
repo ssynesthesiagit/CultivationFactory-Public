@@ -141,7 +141,7 @@ def before_damage(ctx, target, dice):
 
 
 def _ask_paid(ctx, target, row):
-    """The option of a paid hit its owner picks, None when it is spent, unaffordable or passed."""
+    """The option of a paid hit its owner picks and pays for, None when it is spent, unaffordable or passed."""
     from .needle import ask, checkpoint_id
 
     from .event_filters import _in_state
@@ -155,7 +155,15 @@ def _ask_paid(ctx, target, row):
                  allow_decline=True, target_id=target.entity_id,
                  prompt=f"{row['name']}: {ctx.action.display_name} hit {target.display_name}; use it"
                         f"{' (' + ', '.join(f'{amount} ' + resource.rsplit('.', 1)[-1].replace('_', ' ').title() for resource, amount in costs) + ')' if costs else ''}?")
-    return chosen[0] if chosen else None
+    if not chosen:
+        return None
+    for resource, amount in costs:
+        ctx.engine._spend_resource(ctx.actor, resource, amount, row["feature_id"])
+    flag = f"condition:typed.path_hit_limit.{row['feature_id']}"
+    ctx.engine._remove_condition(ctx.actor, flag, row["feature_id"])
+    ctx.engine._apply_condition(ctx.actor, flag, row["feature_id"], ctx.actor.entity_id, expires_on="UNTIL_REMOVED",
+                                data={"stamp": _paid_stamp(ctx, row), "label": f"{row['name']}: used this turn"})
+    return chosen[0]
 
 
 def _paid_stamp(ctx, row):
@@ -178,12 +186,6 @@ def paid_hit(ctx, target, kind):
         chosen = ctx.damage_cache.pop(asked) if asked in ctx.damage_cache else _ask_paid(ctx, target, row)
         if not chosen:
             continue
-        flag = f"condition:typed.path_hit_limit.{row['feature_id']}"
-        for resource, amount in row.get("costs") or []:
-            ctx.engine._spend_resource(ctx.actor, resource, amount, row["feature_id"])
-        ctx.engine._remove_condition(ctx.actor, flag, row["feature_id"])
-        ctx.engine._apply_condition(ctx.actor, flag, row["feature_id"], ctx.actor.entity_id, expires_on="UNTIL_REMOVED",
-                                    data={"stamp": _paid_stamp(ctx, row), "label": f"{row['name']}: used this turn"})
         sub = ctx.on_hit_context(target, action=ctx.action, typed={**ctx.typed, 'numbers': {**ctx.numbers, 'cl': row['cl'], 'pb': row['pb']}}, damage_cache={}, effect_source=f"passive:{row['feature_id']}")
         typed_executor.run_effects(sub, [*(row.get("effects") or []),
             *next(option["effects"] for option in row["options"] if option["label"] == chosen)])

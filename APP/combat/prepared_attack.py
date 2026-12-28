@@ -137,7 +137,8 @@ def if_acting(ctx: Any, row: dict[str, Any]) -> None:
 
 def fail_act(ctx: Any, row: dict[str, Any]) -> None:
     """The act being answered fails, whatever it is, and what it cost is lost: the technique, the attack, the step, the check, or the
-    act about to begin. ``refund``: a technique's cost comes back. ``spares: "self"``: a technique fails only against whoever answers it and still reaches its other targets."""
+    act about to begin. ``kept``: a stopped act keeps its economy and resources, including a Reaction.
+    ``refund``: a technique's cost comes back. ``spares: "self"``: a technique fails only against whoever answers it and still reaches its other targets."""
     from .movement_steps import stop_movement
     from .paid_relocation import preserve_pending
     from .technique_interception import give_back
@@ -232,9 +233,14 @@ def act_begins(engine: Any, actor: Any, economy: str, source_id: str | None, act
     try:
         dispatch_creature_reactions(engine, actor, "creature_acts", accept=lambda row, _watcher: economy in row["economies"],
                                     event={"actor": actor, "subject": actor, "source_id": source_id or via, "via": via})
-        if action and engine._act_beginning == "kept":
+        if engine._act_beginning == "kept":
             setattr(actor, economy.lower() + "_available", True)
-            give_back(engine, actor, action, via)
+            if action:
+                give_back(engine, actor, action, via)
+            else:  # Reactions pay within their own resolution, not through a button.
+                from .paid_relocation import paid
+                for resource, amount in paid(engine, actor).items():
+                    engine._gain_resource(actor, resource, amount, source_id, cost_source_id=source_id)
         return engine.state.event_sequence == before or engine._act_beginning == actor.entity_id and actor.active and not any(
             rule.get("no_actions") for rule in condition_rules(actor))
     finally:

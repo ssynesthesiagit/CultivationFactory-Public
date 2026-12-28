@@ -27,6 +27,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   without         a weapon that has none of these properties; "unarmed": not an Unarmed Strike
   action          own_action: dodge, disengage, opportunity_attack, paired_strike, or paired_rhythm (both weapons of a pair hit)
   method          the Weapon Method is one of these ("Hooking", or one use of it: "Hooking: Pull")
+  recordable      a damage type, area shape or secondary effect can be kept; expresses: the kept pool suits this activation
   recorded_in     "memory": only the technique whose effect the owner ended to gain this state
   ended_on_save   true: this repeat save ended its effect
   weapon_of       only the weapon one of the owner's states was given for ("signature_weapon", see chosen_weapon)
@@ -107,12 +108,13 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   owner or an ally since the owner's last turn ended), hurt_us (the owner), "hit this round" / "hit in two rounds" / "hit this fight" (an attack of the owner hit it since then), hit_before (an earlier attack of the
                   owner damaged it, since the start of the owner's previous turn), bled (anybody did, in that time), beside_ally (an ally of the owner is within 30 feet),
                   near_ally (an ally of the owner is within 5 feet of it), held (the owner is grappling it), "held by 30 marked Grip" (a holder within 30 feet bears the owner's mark), grappling (it is grappling somebody),
-                  in_line (beside another of the owner's team; "in_line 10": within 10 feet), beside_object (something stands beside it), beside_wall (a face it could hold is in reach), hemmed (within the melee reach of two of them),
+                  in_line (beside another of the owner's team; "in_line 10": within 10 feet), "repairable 5" (a damaged structure is in reach), beside_object (something stands beside it), beside_wall (a face it could hold is in reach), hemmed (within the melee reach of two of them),
                   marked (it bears a mark the owner placed), "marked <mark>" (it bears the owner's mark of this name), "marked 2 <mark>" (that many), "bears <mark>" (anybody's),
                   "reaction spent", "leapt 10" (it has jumped that many feet this turn), "passed 10" (it has walked that many right beside a wall,
                   pillar or larger creature), "inside <area>" / "near <area>" (in, or in or beside, an area
                   of the owner of this name; "inside any": in any of its areas), "near 15 <area>" (within that many feet of it, or of a
-                  creature that bears the owner's mark of this name), "connected 10 60 <area>" (near one linked to another), "departure 5 <area>" (teleported from beside its center), "by 15 <area>" (of its center, or of an object of this name the owner set up), "object 60 <name>" (the owner has one standing within reach), "foe 60 <state>", "foes 2 60 <state>" or "friend 30 <state>" (an enemy or teammate of the owner in that state is that close to it), "owner <state>" (the owner is in it), "partner 60 <mark>" (of the other creature that shares this mark), "left <area>" (it has just teleported out of one), "ringed 3 <area>" (at least
+                  creature that bears the owner's mark of this name), "connected 10 60 <area>" (near one linked to another), "departure 5 <area>" (teleported from beside its center), "by 15 <area>" (of its center, or of an object of this name the owner set up), "object 60 <name>" (the owner has one standing within reach), "foe 60 <state>", "foes 2 60 <state>" or "friend 30 <state>" (an enemy or teammate of the owner in that state is that close to it), "owner <state>" (the owner is in it), "partner 60 <mark>" (of the other creature that shares this mark),
+                  "separated 20 <link>" (farther apart than this, both bearing the named ongoing link from one use), "left <area>" (it has just teleported out of one), "ringed 3 <area>" (at least
                   that many areas of the owner of this name have their center within 10 feet), "not <state>",
                   "within 5" (it is that many feet or less from the owner), in_strike_reach (the owner's melee weapon reaches it), "crowded 10" (another enemy of the owner is within that many feet of it),
                   "approached <mark>", "orbited <mark>", "departed <mark>" (it has walked 10 feet or more this turn and ends nearer to, about as
@@ -124,7 +126,7 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
                   outdoors, settlement, lamplight, storm (in_place), out_of_reach (no foe it could walk up to this turn), "short by 10" (with
                   that many feet less it could not), "corpse 10" (one lies within that many feet), cannot_heal,
                   a word for any of several ("states" in combat/rules/typed_conditions.json: aligned),
-                  "kind undead" (that kind of creature), "my <group>" (one of the owner's creatures: beast_ally, mount, spirit, pack),
+                  "kind undead" (that kind of creature), "absent <group>" (one of its summons is spatially absent), "my <group>" (one of the owner's creatures: beast_ally, mount, spirit, pack),
                   "beset 2 <group>" (that many of them threaten it), "with 30 <group>" (one of them is within
                   that many feet of it), unmounted, under_mount (smaller than the owner's mount),
                   unsighted (it cannot see the owner), "feet 5" (it has that much of its movement left this turn),
@@ -1212,6 +1214,13 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
             for point in ([turn_start_cell(engine, owner)] if mark == "me" else [
                 *(turn_start_cell(engine, one) for one in engine.state.actors.values() if one.active and bears_mark(one, owner.entity_id, mark)),
                 *(zone.center for zone in zones.owned(engine, owner, mark))]))
+    if state.startswith("separated "):
+        _, feet, name = state.split(" ", 2)
+        links = [c.data["link"] for c in who.conditions.values() if c.source_actor_id == owner.entity_id
+                 and (c.data or {}).get("link") and c.data["link"][0] == name]
+        return bool(links) and any(other.active and other is not who and engine._distance_actor_to_actor(who, other) > int(feet)
+                                   and any(c.source_actor_id == owner.entity_id and (c.data or {}).get("link") in links
+                                           for c in other.conditions.values()) for other in engine.state.actors.values())
     if state.startswith("partner "):
         from .action_geometry import marked_partner
 
@@ -1315,6 +1324,10 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .creature_types import matches
 
         return matches(who, [state[5:]])
+    if state.startswith("absent "):
+        from .summons import owned_by
+        from .typed_executor import absent
+        return any(absent(creature) for creature in owned_by(engine, who.entity_id, state[7:]))
     if state.startswith("my "):
         return _related(engine, owner, who, state[3:])
     if state.startswith("beset "):
@@ -1395,6 +1408,9 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .roof_movement import faces
 
         return bool(faces(engine, who, who.position, include_virtual=False))
+    if state.startswith("repairable "):
+        from .effect_cover import repairable
+        return bool(repairable(engine, who, int(state.split()[1])))
     if state == "beside_object":
         return any(not thing.destroyed and engine._distance_actor_to_cell(who, thing.position) <= 5 for thing in engine.state.objects.values())
     if state == "in_line" or state.startswith("in_line "):  # "in_line 10": within that many feet
@@ -1825,6 +1841,24 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         used = set(_typed(engine, event.get("source_id")).get("augments") or ())
         if not all(used & set(group) for group in line["augments"]):
             return False
+    if line.get("recordable") or line.get("expresses"):
+        from .kept_kinds import traits
+        from .typed_executor import active
+        from .typed_reactions import _technique_types
+
+        pending = getattr(engine, "_typed_pending_technique", None)
+        if not pending:
+            return False
+        used = pending["context"].typed
+        if line.get("recordable") and not (_technique_types(used) or traits(used)):
+            return False
+        if pool := line.get("expresses"):
+            entry = active(engine, owner, "kept_" + pool)
+            area = used.get("area") or {}
+            shape = entry and entry.data.get("trait", {}).get("shape")
+            suitable = area.get("size_ft") and area.get("shape") != shape if shape else _technique_types(used)
+            if not entry or not suitable:
+                return False
     if line.get("carries") and not _carries(engine, line["carries"], event):
         return False
     if line.get("repeats") and not _repeats(engine, actor, line["repeats"], event):

@@ -523,13 +523,21 @@ def _answer_ready(engine: Any, target: Any, attacker: Any | None, row: dict[str,
     return not (at == stage == 2 and not _damage_ok(engine, target, row, attacker, target))
 
 
+def _stops_damage(row: dict[str, Any]) -> bool:
+    return any(isinstance(e, dict) and e.get("type") == "immunity" for e in row.get("effects") or [])
+
+
 def _outranked(engine: Any, target: Any, attacker: Any | None, row: dict[str, Any], stage: int, info: dict[str, Any]) -> bool:
     """The owner's order of importance: a ranked reaction waits while a more important one can still answer
     the same attack (e.g. Cloud-Sleeve Guard, ranked under Stamina Guard, is not spent before the roll while
-    Stamina Guard is ready for the damage)."""
-    if row.get("free") or "priority" not in row or _asking(engine, target, row):
+    Stamina Guard is ready for the damage). With no order of its own (Auto), an answer that only softens the
+    damage waits for one that stops all of it."""
+    if row.get("free") or _asking(engine, target, row):
         return False
     rows = (getattr(engine, "typed_reaction_rows", {}) or {}).get(target.entity_id, [])
+    if "priority" not in row:
+        return stage == 2 and not _stops_damage(row) and any(
+            _stops_damage(other) and not other.get("held_back") and _answer_ready(engine, target, attacker, other, stage, info) for other in rows)
     return any(other is not row and not other.get("held_back") and not other.get("free") and other.get("priority", 10**6) < row["priority"]
                and _answer_ready(engine, target, attacker, other, stage, info) for other in rows)
 
@@ -933,8 +941,13 @@ def _counts_as_mundane(engine: Any, typed: dict[str, Any], source_actor_id: str 
 
 def _defense_applies(engine: Any, target: Any, row: dict[str, Any], kind: str, typed: dict[str, Any],
                      source_actor_id: str | None = None, source_definition_id: str | None = None) -> bool:
+    """``from_effects`` limits a defense to sources carrying one of those effects or movement modes."""
     if kind not in row["damage_types"]:
         return False
+    if causes := row.get("from_effects"):
+        if not any(e.get("type") in causes or e.get("effect_kind") in causes or e.get("type") == "movement" and e.get("mode") in causes
+                   for e in _walk_effects(typed.get("effects") or [])):
+            return False
     if row.get("mundane_only") and not _counts_as_mundane(engine, typed, source_actor_id, source_definition_id, target):
         return False
     if row.get("area") and not typed.get("area") or row.get("aspects") and typed.get("aspect") not in row["aspects"]:
@@ -1207,6 +1220,8 @@ def _row_note(row: dict[str, Any]) -> str | None:
         parts.append("against creatures of a lower cultivation level")
     if row.get("mundane_only"):
         parts.append("only against nonmagical attacks")
+    if row.get("from_effects"):
+        parts.append("only from " + " or ".join(kind.replace("_", " ") for kind in row["from_effects"]))
     if row.get("attacks_only"):
         parts.append("only against attacks")
     if row.get("attack_kinds"):
@@ -1962,13 +1977,23 @@ def _open(engine: Any, row: dict[str, Any], actor: Any, target_ids: tuple[str, .
 # candidate fires per checkpoint per actor; reaction_available already caps it to one per round.
 def _generic_rows(engine: Any, actor_id: str, kind: str) -> list[dict[str, Any]]:
     """The creature's own answers, and those an ally's bond lends it (``lent_to``: the state words of combat/event_filters.py
-    the ally must be in towards the owner; it pays with its own Reaction and pools).
+    the ally must be in towards the owner; it pays with its own Reaction and pools, or with the lender's price for a funded loan).
     ``stands_in_for``: the bearer answers for the giver on these marks, using the giver's Reaction."""
     from .event_filters import _in_state
 
     actor = engine.state.actors[actor_id]
-    lent = [row for ally in engine.state.actors.values() if ally.team_id == actor.team_id and ally is not actor
-            for row in _rows(engine, ally.entity_id, "generic") if row.get("lent_to") and _in_state(engine, ally, actor, row["lent_to"])]
+    lent = []
+    for ally in engine.state.actors.values():
+        if ally.team_id != actor.team_id or ally is actor:
+            continue
+        for row in _rows(engine, ally.entity_id, "generic"):
+            terms = row.get("lent_to")
+            if isinstance(terms, dict):
+                price = terms["price"]
+                if _listed_costs(row) == ((price["resource_id"], price["amount"]),):
+                    lent.append({**row, "funded_by": ally.entity_id, "or_costs": []})
+            elif terms and _in_state(engine, ally, actor, terms):
+                lent.append(row)
     from .prepared_actions import MOMENTS, READIED
 
     lent += [{**row, "reacting_for": held.source_actor_id} for held in actor.conditions.values()
@@ -2022,6 +2047,9 @@ def _generic_affordable(engine, actor: Any, row: dict[str, Any]) -> bool:
     from .deferred_damage import reservable
     from .mark_limits import payable
 
+    if row.get("funded_by"):
+        from .zones import owner_funded
+        return owner_funded(engine, actor, row["funded_by"], row["feature_id"], row["lent_to"])
     return all(_holds(engine, actor, pool, amount) for pool, amount in engine.effective_costs(actor, row["feature_id"], _listed_costs(row))) \
         and all(payable(engine, actor, effect) for effect in row.get("effects") or [] if effect.get("type") == "spend_mark" and (effect.get("within_ft") or effect.get("applies_to") == "self")) \
         and reservable(engine, actor, row.get("effects") or [], row.get("numbers") or {})
@@ -2147,6 +2175,9 @@ def _once_used(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
 
 def _spend_once(engine: Any, actor: Any, row: dict[str, Any]) -> None:
     """A shared answer ("shared": true) pays once for the whole active intent."""
+    if row.get("free_use") and row["free_use"]["once"]:
+        from .turn_uses import _flag
+        actor.turn_flags[_flag(engine, row["free_use"])] = True
     if row.get("waiver") and row["waiver"].get("once") == "round":
         actor.turn_flags[_usage_key(row["waiver"])] = engine.state.round_number
     if row.get("share_payment") and engine._active_intent:
@@ -2167,7 +2198,12 @@ def _spend_generic(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
         if resource_id == "movement":
             from .flight import restrict
             restrict(engine, actor, amount)
-    engine._spend_costs(actor, [(pool, amount) for pool, amount in listed if pool != "movement" and amount], row["feature_id"])
+    if row.get("funded_by"):
+        from .zones import owner_funded
+        if not owner_funded(engine, actor, row["funded_by"], row["feature_id"], row["lent_to"], spend=True):
+            return False
+    else:
+        engine._spend_costs(actor, [(pool, amount) for pool, amount in listed if pool != "movement" and amount], row["feature_id"])
     if row.get("pay_effects"):
         _run_generic_effects(engine, actor, actor, row, row["pay_effects"])
     if not row.get("free"):
@@ -2525,8 +2561,15 @@ def _ordered_generic_rows(engine: Any, actor_id: str, kind: str, other: Any = No
     reactor = engine.state.actors[actor_id]
     prepared = []
     for row in rows:
+        if row.get("funded_by"):
+            prepared.append(row)
+            continue
         grant = row.get("costs") and no_cost(engine, reactor, row)
         now = {"costs": [], "waiver": grant} if grant else {}
+        if not grant and row.get("costs") and row.get("free_uses"):
+            from .turn_uses import _live
+            if use := next((g for g in row["free_uses"] if _live(engine, reactor, g)), None):
+                now = {"costs": [], "free_use": use}
         if row.get("range_ft") == "reach":  # "enters your Spear Line": the reach it answers with now
             now["range_ft"] = _answering_reach(engine, reactor, row)
         prepared.append({**row, **now} if now else row)

@@ -85,7 +85,7 @@ class Fight:
         action = next(a for a in self.e.action_catalog.values() if a.owner_id == ME)
         t = self.e.state.actors[who]
         ctx = typed_executor.Context(self.e, self.me, action, None, {"numbers": {"pb": 4, "save_dc": 15}}, [t], t, {})
-        typed_executor.BLOCKS[effect["type"]](ctx, effect)
+        typed_executor.run_effects(ctx, [effect])
     def heal(self, who, amount): self.e.state.actors[who].current_hp -= amount; self._give(who, {"type": "healing", "flat": amount, "applies_to": "target"}); self.show("I heal")
     def temp(self, who, amount): self._give(who, {"type": "temp_hp", "flat": amount, "applies_to": "target"}); self.show("I give temporary HP")
     def my_turn_ends(self): self.e._append_event("TURN_ENDED", "test", actor_id=ME, payload={}); self.show("my turn ends")

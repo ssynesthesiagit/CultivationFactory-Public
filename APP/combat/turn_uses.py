@@ -289,7 +289,7 @@ and once used is gone for the turn (or the round).  It is declared on the talent
    "free_use": [{"of": ["Gather Charge"], "once": "turn"}]}          # its name or its id; "once": "turn" (default), "round" or "fight"
 
 A declaration may add ``"costless": true`` (the copy costs nothing) and ``"keep_economy": true`` (the copy keeps the ability's own
-Action/Bonus Action) for "use Empty Step once per turn without spending CP or Stamina" (Void's Court of the Empty
+Action/Bonus Action, or Reaction, sharing the same counter) for "use Empty Step once per turn without spending CP or Stamina" (Void's Court of the Empty
 Horizon and Void-Sovereign Incarnation); such a copy is named "... (no cost)". ``"economy": "bonus_action"`` makes the copy that ("use Dirty Trick as a Bonus Action"), and
 ``"once": null`` leaves it unlimited, and ``"cp": 2`` is what the copy costs instead, ``"less": 2`` takes that much off its cost (at least 1 is paid). ``range_for`` also sets how far a teleport goes.
 ``"techniques": 4`` in place of ``of`` means every Aspect technique of a base cost of 1 to 4 (true: of any) that takes an Action or a Bonus Action, and
@@ -366,7 +366,7 @@ def _aspect_technique(action: Any, up_to: int | bool) -> bool:
         and 0 < (paid := sum(amount for pool, amount in action.costs if pool in CP_POOLS)) and (up_to is True or paid <= up_to)
 
 
-def _free_copies(info: dict[str, Any]) -> list[Any] | None:
+def _free_copies(info: dict[str, Any], reactions: Any) -> list[Any] | None:
     declared = declarations(info)
     if not declared:
         return None
@@ -375,6 +375,13 @@ def _free_copies(info: dict[str, Any]) -> list[Any] | None:
     made = []
     for index, spec in enumerate(declared):
         wanted = [str(name) for name in spec.get("of") or ["an Aspect technique"]]
+        grant = {"state": spec["state"], "once": spec.get("once", "turn"),
+                 "key": f"{spec.get('mechanic') or spec.get('key') or 'free_use'}:{index}", "of": wanted,
+                 "source_record": spec["source_record"]}
+        if spec.get("costless") is True and spec.get("keep_economy") and spec.get("origin") == "state":
+            for row in reactions:
+                if row["feature_id"] in wanted or row.get("name") in wanted:
+                    row.setdefault("free_uses", []).append(grant)
         for action in info["actions"]:
             name, typed = str(action.display_name), dict((action.parameters or {}).get("typed") or {})
             source = typed.get("option_of") or typed.get("source")
@@ -403,9 +410,7 @@ def _free_copies(info: dict[str, Any]) -> list[Any] | None:
                 "display_name": f"{name} ({'no cost' if costless and keep else spec['economy'].replace('_', ' ') if spec.get('economy') else f"{spec['cp']} CP" if spec.get('cp') else 'free'})",
                 "economy": economy, "costs": costs,
                 "range_ft": int(feet) if feet is not None else action.range_ft,
-                "parameters": {**action.parameters, "typed": typed, "free_use": {"state": spec["state"], "once": spec.get("once", "turn"),
-                                                                  "key": f"{spec.get('mechanic') or spec.get('key') or 'free_use'}:{index}", "of": wanted,
-                                                                  "source_record": spec["source_record"],
+                "parameters": {**action.parameters, "typed": typed, "free_use": {**grant,
                                                                   **({"other_aspect": typed["aspect"]} if spec.get("other_aspect") else {}),
                                                                   **({"always": True} if spec.get("always") else {}),
                                                                   **({"title": str(spec["title"])} if spec.get("title") else {}),

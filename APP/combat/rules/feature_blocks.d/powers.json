@@ -7431,23 +7431,13 @@
       "attack"
      ],
      "who": "team",
-     "roller": "marked",
+     "roller": "marked forge mark",
      "op": "bonus",
      "bonus": [
       2
      ],
      "reaction": true,
-     "then": {
-      "always": [
-       {
-        "type": "spend_mark",
-        "mark": "Forge Mark",
-        "applies_to": "target",
-        "within_ft": 60,
-        "count": 1
-       }
-      ]
-     }
+     "spend_mark": "Forge Mark"
     },
     {
      "name": "Quench Against the Grain: a hit on marked armor becomes a miss",
@@ -7455,23 +7445,13 @@
       "attack"
      ],
      "who": "enemy",
-     "other": "marked",
+     "other": "marked forge mark",
      "op": "bonus",
      "bonus": [
       2
      ],
      "reaction": true,
-     "then": {
-      "always": [
-       {
-        "type": "spend_mark",
-        "mark": "Forge Mark",
-        "applies_to": "target",
-        "within_ft": 60,
-        "count": 1
-       }
-      ]
-     }
+     "spend_mark": "Forge Mark"
     },
     {
      "name": "Quench Against the Grain: a marked tool's check",
@@ -7479,7 +7459,7 @@
       "check"
      ],
      "who": "team",
-     "roller": "marked",
+     "roller": "marked forge mark",
      "skills": [
       "smith's tools",
       "thieves' tools",
@@ -7490,17 +7470,7 @@
       "pb"
      ],
      "reaction": true,
-     "then": {
-      "always": [
-       {
-        "type": "spend_mark",
-        "mark": "Forge Mark",
-        "applies_to": "target",
-        "within_ft": 60,
-        "count": 1
-       }
-      ]
-     }
+     "spend_mark": "Forge Mark"
     }
    ]
   },
@@ -12964,7 +12934,7 @@
      "rolls": [
       "attack"
      ],
-     "roller": "marked",
+     "roller": "marked forge mark",
      "op": "none",
      "reaction": true,
      "weapon": [
@@ -13005,7 +12975,7 @@
      "rolls": [
       "attack"
      ],
-     "roller": "marked",
+     "roller": "marked forge mark",
      "op": "none",
      "reaction": true,
      "weapon": [

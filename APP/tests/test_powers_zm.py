@@ -175,13 +175,13 @@ def test_an_area_laid_on_an_older_creature_ends_with_its_own_concentration(prima
     assert not areas()
 
 
-@pytest.mark.parametrize("stowed,drawn,kept", [("gun", "tie_bian", 1), ("tie_bian", "tie_jian", 0)])
-def test_the_method_of_the_weapon_put_away_serves_one_hit_with_another_family(stowed, drawn, kept):
-    """Catches: no Method remembered in the exchange, one remembered for a weapon of the same family, or one that serves two hits."""
+@pytest.mark.parametrize("stowed,drawn,first,kept", [("gun", "tie_bian", "Stow", 1), ("tie_bian", "tie_jian", "Stow", 0), ("gun", "tie_bian", "Draw", 1)])
+def test_the_method_of_the_weapon_put_away_serves_one_hit_with_another_family(stowed, drawn, first, kept):
+    """Catches: no Method remembered in the exchange, whichever way round it goes, one remembered for a weapon of the same family, or one that serves two hits."""
     kit = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon." + arm, "name": arm, "quantity": 1} for arm in (stowed, drawn)]}}
     f = fight("the_tool_you_put_away", "WEAPONS_BASE", kit=kit)
     remembered = lambda: sum("stored_method" in held.condition_id for held in f.me.conditions.values())
-    with picking("Stow " + stowed, "Draw " + drawn):
+    with picking(*sorted(("Stow " + stowed, "Draw " + drawn), key=lambda pick: not pick.startswith(first))):
         f.me_uses("Ready the Implement: Swap kit")
     new, = weapon_grips(f.e, f.me)
     assert (new.endswith("." + drawn), remembered()) == (True, kept)

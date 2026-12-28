@@ -296,7 +296,8 @@ def aura_zones(engine: Any) -> list[Any]:
         around = next((zone for zone in engine.state.zones.values() if zone.active and zone.owner_id == actor_id
                        and zone.trigger_profile.get("name") == row["centre"]), None) if row.get("centre") else None  # an own placed area of this name is the aura instead
         for seat in (one for one in owned_by(engine, actor_id, row["around_summon"]) if one.active) if row.get("around_summon") else (owner,):
-            key = (actor_id, row.get("feature_id"), row.get("name"), reach, seat.position.x, seat.position.y, around and around.zone_id)
+            center = around.center if around else seat.position
+            key = (actor_id, row.get("feature_id"), row.get("name"), reach, center.x, center.y, center.z, around and around.zone_id)
             zone = cache.get(key)
             if zone is None:
                 cells = around.affected_cells if around else tuple(Position(x=x, y=y) for y in range(engine.grid.height) for x in range(engine.grid.width)
@@ -307,7 +308,7 @@ def aura_zones(engine: Any) -> list[Any]:
                                     if 0 <= a < engine.grid.width and 0 <= b < engine.grid.height][:row["squares"] - 1])
                 zone = ZoneState(
                     zone_id=f"zone:aura:{seat.entity_id}:{row.get('feature_id')}:{n}", source_definition_id=f"passive:{row.get('feature_id')}", owner_id=actor_id,
-                    center=around.center if around else seat.position, radius_cells=reach // engine.grid.square_size_ft, affected_cells=cells, concentration_link=False,
+                    center=center, radius_cells=reach // engine.grid.square_size_ft, affected_cells=cells, concentration_link=False,
                     duration_rounds=None, created_round=0,
                     trigger_profile={"kind": zones.KIND, "name": str(row.get("name") or "Aura"), "terrain": [], "difficult": row.get("difficult"),
                                      "obscured": None, "color": zones.terrain_rules().get("default_color"), "follows_owner": True, "shape": "emanation",

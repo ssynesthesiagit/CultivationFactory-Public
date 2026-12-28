@@ -685,18 +685,19 @@ def ready_starting_equipment(engine: Any) -> None:
 
 
 def change_grip(ctx: Any, row: dict[str, Any]) -> None:
-    """A draw and the preceding stow form one exchange. ``on_change`` on either end answers a change of family."""
+    """A draw and a stow of one turn, whichever came first, form one exchange. ``on_change`` on either end answers a change of family."""
     from .typed_executor import run_effects
 
     engine, actor, weapon = ctx.engine, ctx.actor, row["weapon"]
     set_weapon_readiness(engine, actor, weapon, bool(row["held"]), source=ctx.source, source_actor_id=actor.entity_id)
-    if not row["held"]:
-        actor.turn_flags["stowed"] = (weapon, row.get("on_change"))
-    elif previous := actor.turn_flags.pop("stowed", None):
-        old, effects = previous
-        effects = effects or row.get("on_change")
-        if effects and len({engine.action_catalog[key].parameters["typed"]["weapon"]["weapon_family"] for key in (old, weapon)}) == 2:
-            ctx.damage_cache["exchange"] = (old, weapon)
+    grips = actor.turn_flags.setdefault("grips", {})
+    grips["draw" if row["held"] else "stow"] = weapon, row.get("on_change")
+    if len(grips) == 2:
+        del actor.turn_flags["grips"]
+        (old, stowing), (new, drawing) = grips["stow"], grips["draw"]
+        effects = stowing or drawing
+        if effects and len({engine.action_catalog[key].parameters["typed"]["weapon"]["weapon_family"] for key in (old, new)}) == 2:
+            ctx.damage_cache["exchange"] = (old, new)
             run_effects(ctx, effects)
 
 

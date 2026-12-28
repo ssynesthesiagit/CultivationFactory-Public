@@ -1489,52 +1489,6 @@
   },
   "tianxia.talent.destruction.blast_shapes#calamity_form": {
    "text_sha256": "712d7b12a60beec3b021a57b4ee1642426770b7df20e78ac4be159fe48d169a0",
-   "modifier": {
-    "targets": [
-     "Calamity Form"
-    ],
-    "scope": "named",
-    "when": "use",
-    "optional": true,
-    "limit": "none",
-    "group": "augment",
-    "extra_cp": 2,
-    "effects": [],
-    "name": "Calamity Form",
-    "options": [
-     {
-      "label": "30-foot cone",
-      "effects": [],
-      "modifier": {
-       "area_shape": "cone",
-       "area_size_ft": 30,
-       "range_ft_by_cl": [
-        [
-         1,
-         40,
-         30
-        ]
-       ]
-      }
-     },
-     {
-      "label": "120-foot line",
-      "effects": [],
-      "modifier": {
-       "area_shape": "line",
-       "area_size_ft": 120,
-       "area_width_ft": 5,
-       "range_ft_by_cl": [
-        [
-         1,
-         40,
-         120
-        ]
-       ]
-      }
-     }
-    ]
-   },
    "effects": [
     {
      "type": "save",

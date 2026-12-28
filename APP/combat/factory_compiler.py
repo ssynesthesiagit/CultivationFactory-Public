@@ -1485,7 +1485,8 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
     passed save does), "or_pays" lets another pool pay what costs Cultivation Points ("stamina"), "needs" states of combat/event_filters.py its user must be in (on follow-up attacks, "wielding" tests the weapon used), "at_most_ft" the farthest it reaches, "aim" whom it may choose (words of its target), "drop" the types of effects it
     no longer has, "damage" its dice ("step" sizes bigger or smaller, "dice" more of them, "each" so much more for every die, "at_least" what the greatest damage of every use has at least) and types ("types" in place of its own), and "set" replaces parts of the record (its range, cost, use limit ...). "from_cl" is the level it
     starts at, "before_cl" the level it ends at. "lend" gives a group of answers or events a borrower (e.g. {"guard": {"lent_to": "ward"}}).
-    A named answer with options passes its "by_label" effects to each option; "options" adds choices to a named menu.
+    Set "lent_to" to {"requires": states, "price": {"resource_id": ..., "amount": 2}} to lend that price's buttons and the answers once per round at the owner's expense.
+    A named answer passes its "by_label" effects to each option and its d20 rewrite of the same name; "options" adds choices to a named menu.
     "attack_targets" ({"count": 1, "range_ft": "reach"}): pick the attack’s targets after the preliminary effects.
     "change" replaces fields ("set") in every row matching "match", including inside modifiers and choices.
     "instead" offers an "option" in place of an effect whose fields match "match"; "set" appends that effect with the given changes.
@@ -1657,6 +1658,9 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
         for word, more in (upgrade.get("by_label") or {}).items():
             menus = [changed[target], *(_every_row([changed[target].get(part) for part in ("effects", "options")]) if word else ())]  # "": every button
             answers = [answer for part in ("answers", "while_active") if word for answer in changed[target].get(part) or [] if word in answer.get("name", "")]
+            for answer in answers:
+                changed[target].setdefault("rewrite", []).append({"for": {"name": answer["name"]},
+                                                                  "before": more.get("before", []), "then": {"always": more.get("effects", [])}})
             if more.get("options"):
                 for menu in _every_row(changed[target]):
                     if menu.get("type") == "choose_effects" and word == menu["name"]:
@@ -1848,7 +1852,7 @@ def with_repeats(ids: list[str], mechanics: dict[str, Any]) -> dict[str, Any]:
             if isinstance(row, dict) and row.get("type") == "same_effects" and "of" in row:  # without: a modifier's base ability
                 other = copy.deepcopy(mechanics[row["of"]])
                 rows = next(one["effects"] for one in _every_row([other.get("options"), other["effects"], other.get("while_active")])
-                            if row["option"] in (one.get("label"), one.get("name")) and one.get("effects")) if "option" in row else other["effects"] or [{"type": "choose_effects", "name": other["name"], "count": 1, "options": [
+                            if row["option"] in (one.get("label"), one.get("name")) and one.get("effects") is not None) if "option" in row else other["effects"] or [{"type": "choose_effects", "name": other["name"], "count": 1, "options": [
                     {"label": option["label"], "effects": option["effects"]} for option in other["options"]]}]
                 for grant in _every_row(rows) if row.get("lend") else ():
                     if grant.get("applies_to") == "self":
@@ -2451,7 +2455,7 @@ def _generic_reaction(mechanic_id: str, mechanic: dict[str, Any], *, pb: int, nu
         # in another printed alternative must not constrain every recipient.
         "requires_mark": match.requires_mark,
         **({"costless_when": mechanic["costless_when"]} if mechanic.get("costless_when") else {}),
-        **({"lent_to": mechanic["lent_to"]} if mechanic.get("lent_to") else {}),
+        **({"lent_to": mechanic["lent_to"]} if mechanic.get("lent_to") and not (isinstance(mechanic["lent_to"], dict) and mechanic.get("form_of")) else {}),
         **({"requires_zone_los": zone_name} if (zone_name := match.requires_zone_los or qualifiers.get("requires_zone_los")) else {}),
         # "targets your bonded spirit, ...": an ally_* row naming its protected subject as the
         # reactor's own summon(s); combat/typed_reactions._ally_row_ok enforces it. Inert when empty.
@@ -3639,7 +3643,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             "mods": mods, "save_proficiencies": _saving_throw_proficiencies(stats),
             "primary": primary, "pools": pools, "actions": list(actions),
             "weapon_kinds": weapon_kinds, "kit": kit, "owner_items": list(owner_items or [])}
-    for made in (toggles(info), wall_actions(info), grip_actions(info), _free_copies(info), lingering_actions(info),
+    for made in (toggles(info), wall_actions(info), grip_actions(info), _free_copies(info, generic_reactions.values()), lingering_actions(info),
                  mount_actions(info), object_actions(info), path_passives(info),
                  state_light_actions(info), reach_variants(info), movement_check_action(info), escape_choices(info),
                  state_ranges(info), willing_non_allies(info)):
@@ -7514,6 +7518,8 @@ def _target_mark(typed: dict[str, Any], mechanic: dict[str, Any]) -> None:
     the mechanic's ``target.requires_mark`` becomes the same ``target_requires_mark`` a modifier's variant may carry
     (_reach_fields), which _action_definition turns into the engine's ``target_requires_condition``. ``target.inside`` names an
     area of its user the target must stand in (recipients.allowed). ``within_sense`` limits reach, e.g. "blindsight"."""
+    if isinstance(mechanic.get("lent_to"), dict) and not mechanic.get("form_of"):
+        typed["lent"] = mechanic["lent_to"]
     target = mechanic.get("target")
     if not isinstance(target, dict):  # "self", "ally": says whom, and no more
         return
