@@ -12220,7 +12220,7 @@
       "damage": {
        "for_kind": {
         "half": true,
-        "subject": "team",
+        "subject": "not enemy",
         "kinds": [
          "living"
         ]
@@ -12229,7 +12229,7 @@
       "extra_damage": {
        "for_kind": {
         "half": true,
-        "subject": "team",
+        "subject": "not enemy",
         "kinds": [
          "living"
         ]
@@ -12885,13 +12885,13 @@
       "damage": {
        "for_kind": {
         "half": true,
-        "subject": "team"
+        "subject": "not enemy"
        }
       },
       "extra_damage": {
        "for_kind": {
         "half": true,
-        "subject": "team"
+        "subject": "not enemy"
        }
       }
      }
@@ -13124,7 +13124,7 @@
       "damage": {
        "for_kind": {
         "half": true,
-        "subject": "team",
+        "subject": "not enemy",
         "kinds": [
          "living"
         ]
@@ -13133,7 +13133,7 @@
       "extra_damage": {
        "for_kind": {
         "half": true,
-        "subject": "team",
+        "subject": "not enemy",
         "kinds": [
          "living"
         ]
@@ -13149,7 +13149,8 @@
      "type": "on_event",
      "event": "own_hit",
      "by": "self",
-     "subject": "unseen|unheard",
+     "unseen": true,
+     "or_unheard": true,
      "effects": [
       {
        "type": "mark",
@@ -13197,7 +13198,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "3d7854e44c990c54246ce99e696f118a509c99f8698192dd6d4fb898e7016db8",
+   "text_sha256": "17d36c664e04c8d352a0fdb073fb14f0e7fc39770bba402feb08c4281754cbb9",
    "automation_coverage": "FULL",
    "version": {}
   },

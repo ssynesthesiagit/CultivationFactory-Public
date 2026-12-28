@@ -9,7 +9,9 @@ activation cost, separate from collateral harm caused by the chosen placement.
 from dataclasses import replace
 from .relation_models import opposed
 from .effect_harm import rows, classify_effect
-from .read_queries import pure, projected_pass
+from .read_queries import pure, projected_pass, invariant_query
+from .action_geometry import point as origin
+from .space import point
 from . import zones
 from .creature_types import matches
 from .area_recipients import delayed_area_context, harmful_effect_scope
@@ -108,10 +110,8 @@ def _preview(engine, actor, action, destination, *, actors=None, foes_only=False
     """Scope all membership/risk queries to the actual knowledge projection.
 
     A copied engine has a different identity from the caller's read frame.
-    Bind a fresh frame on that copy so area targets and nested save/effect/zone
-    branches share pure geometry derivations. It lasts only this placement;
-    exceptions restore the enclosing frame and later placements compute anew.
-    No hook replies or recipient decisions are reused across projections.
+    Its own pass shares geometry and direct effects between placements,
+    never across projections. Zone exposure is assessed at each destination.
     """
     typed = action.parameters.get('typed') or {}
     area = typed.get('area') or {}
@@ -124,8 +124,17 @@ def _preview(engine, actor, action, destination, *, actors=None, foes_only=False
     if foes_only and not caught:
         return 0, {}, ''
     ctx = Context(engine, actor, action, None, typed, targets, targets[0] if len(targets) == 1 else None)
-    risk = _risk(ctx, typed.get('effects'))
-    direct_risk = dict(risk)
+    # Once the shape has picked its recipients, direct effects depend on those
+    # creatures, not the aim square. Zone exposure below still uses that square.
+    key = ('area_damage', id(action), id(actor), point(actor.position), point(origin(engine, actor)),
+           tuple((id(target), point(target.position)) for target in targets))
+    def direct():
+        effects = typed.get('effects')
+        choice = next((row for row in rows(effects) if row.get('type') == 'rider_choose_area_recipients'), None)
+        return _risk(ctx, effects), choice
+
+    direct_risk, choice = invariant_query(engine, key, direct, refs=(action, actor, *targets))
+    risk = dict(direct_risk)
     spec = typed.get('zone_spec')
     if spec and spec.get("shapes"):
         # Runtime pays activation costs before it chooses affordable shaping.
@@ -152,7 +161,6 @@ def _preview(engine, actor, action, destination, *, actors=None, foes_only=False
             # One possible exposure, not a sum of enter/start/future turns.
             for key in {key for group in groups for key in group}:
                 risk[key] = risk.get(key, 0) + max(group.get(key, 0) for group in groups)
-    choice = next((row for row in rows(typed.get('effects')) if row.get('type') == 'rider_choose_area_recipients'), None)
     # Warn about bystanders without counting them as allies in the score.
     allies, bystanders = [], []
     if not (choice and choice.get('hostile_only')):

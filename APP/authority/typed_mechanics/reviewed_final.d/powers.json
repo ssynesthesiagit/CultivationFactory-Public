@@ -198624,7 +198624,7 @@
    "text_sha256": "0b6ea969c5f9db1dc363dfba37bda39034323a15be66d3b03fee04c357c4a71a",
    "effects": [],
    "activation": {
-    "economy": "action",
+    "economy": "passive",
     "source": "printed"
    },
    "range": {
@@ -198638,60 +198638,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": {
-    "kind": "self"
-   },
-   "automation_coverage": "RIDERS_ONLY",
-   "options": [
-    {
-     "label": "Defensive Peal",
-     "economy": "action",
-     "use_limit": "once_per_long_rest",
-     "effects": [
-      {
-       "type": "extra_targets",
-       "who": "hostile",
-       "range_ft": 300,
-       "count": "any",
-       "sight": false,
-       "prefer": "all_hostile",
-       "effects": [
-        {
-         "type": "save",
-         "applies_to": "target",
-         "ability": "con",
-         "dc": 19,
-         "on_fail": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "dice": {
-            "count": 10,
-            "sides": 8
-           },
-           "damage_types": [
-            "thunder"
-           ]
-          },
-          {
-           "type": "condition",
-           "condition": "stunned",
-           "applies_to": "target",
-           "duration": "until_end_of_next_turn"
-          }
-         ],
-         "on_success": [
-          {
-           "type": "half_damage",
-           "applies_to": "target"
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   ]
+   "target": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.treasure.wondrous.152.storm_gathering_banner": {
    "text_sha256": "2456a479956340c3b714c5bf2acdeaaed7222d78e5b0c12a2476124d94477984",
@@ -199075,7 +199023,7 @@
    "text_sha256": "0a92f1486c765b40bb0f7b025c48585bfaeae4b65c5ea8a2b10d4b6340d67227",
    "effects": [],
    "activation": {
-    "economy": "action",
+    "economy": "passive",
     "source": "printed"
    },
    "range": {
@@ -199089,94 +199037,8 @@
     "amount": null,
     "concentration": false
    },
-   "target": {
-    "kind": "self"
-   },
-   "automation_coverage": "RIDERS_ONLY",
-   "options": [
-    {
-     "label": "Blessing: courage",
-     "effects": [
-      {
-       "type": "state",
-       "name": "bell_courage",
-       "label": "Heaven Bell: Advantage against Charmed and Frightened",
-       "applies_to": "allies_in_area",
-       "duration": "until_long_rest",
-       "rule": {
-        "save_against": {
-         "mode": "ADVANTAGE",
-         "against": [
-          "charmed",
-          "frightened"
-         ]
-        }
-       }
-      }
-     ],
-     "duration": {
-      "kind": "until_long_rest"
-     },
-     "economy": "ritual",
-     "area": {
-      "shape": "sphere",
-      "size_ft": 52800,
-      "centered_on_self": true
-     }
-    },
-    {
-     "label": "Heaven Peal",
-     "economy": "action",
-     "use_limit": "once_per_scene",
-     "effects": [
-      {
-       "type": "extra_targets",
-       "who": "hostile",
-       "range_ft": 5280,
-       "count": "any",
-       "sight": false,
-       "prefer": "all_hostile",
-       "effects": [
-        {
-         "type": "save",
-         "applies_to": "target",
-         "ability": "con",
-         "dc": 19,
-         "on_fail": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "dice": {
-            "count": 20,
-            "sides": 8
-           },
-           "damage_types": [
-            "thunder"
-           ]
-          },
-          {
-           "type": "condition",
-           "condition": "stunned",
-           "applies_to": "target",
-           "duration": "one_minute",
-           "repeat_save": {
-            "ability": "CON",
-            "when": "end"
-           }
-          }
-         ],
-         "on_success": [
-          {
-           "type": "half_damage",
-           "applies_to": "target"
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   ]
+   "target": null,
+   "automation_coverage": "RIDERS_ONLY"
   },
   "tianxia.treasure.wondrous.178.ocean_subduing_sovereign_pearl": {
    "text_sha256": "5723a90fd5b8325554ddc10631437fde709b9230878b07831ae0b93e275a510f",

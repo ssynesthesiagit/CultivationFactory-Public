@@ -289,6 +289,17 @@ def test_deadly_strike_needs_me_hidden():
     assert 4 in [x.payload["hp_damage"] for x in own(f, "DAMAGE_COMMITTED", "DEADLY_STRIKE")] and [len(dice) for dice in bonus] == [4]
 
 
+def test_waning_mark_uses_the_targets_senses_when_the_shot_was_fired():
+    bow = {"item_id": "tianxia.mortal.weapon.gong_jian", "name": "gong_jian", "quantity": 1}
+    for who, condition, expected in [(ME, HIDDEN, True), (ME, "condition:typed.deafened", False), (FOE, "condition:typed.deafened", True)]:
+        f = Fight(["version.yin.waning_assassin"], kit={"starting_kit": {"items": [bow]}})
+        f.foe.position = f.foe.position.model_copy(update={"x": 8})
+        f.e._apply_condition(f.e.state.actors[who], condition, "test", who, expires_on="END_OF_SCENE")
+        press(f, "Gong Jian (Bow and Arrow) attack", FOE)
+        assert marked(f, "Waning Mark") is expected
+        assert all(c.condition_id != HIDDEN for c in f.me.conditions.values())
+
+
 def in_darkness(ids, button="Darkness", meld=None):
     f = Fight(ids)
     if meld:

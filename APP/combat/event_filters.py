@@ -80,7 +80,8 @@ to), source_id, ...}. A line in an ability's data names the kind and any of thes
   margin          the attack hit or missed by no more than this
   short_by        creature_d20: the attack, save or check missed or failed by at least this
   advantage       whether the attack was rolled with Advantage; unseen: true: its target could not see the attacker
-                  (or cannot tell it from its false images); or_self: a state of the owner that counts as unseen too
+                  (or cannot tell it from its false images); or_self: a state of the owner that counts as unseen too;
+                  or_unheard: the target not hearing the attack also qualifies
   gained_by       "pool_gained" only: the kinds of event that gave the point; pool: which pool it went into
   pool            "pool_full" only: the pool (its full id) that could hold no more
   hindered        whether the attack was rolled with Disadvantage or against cover
@@ -484,6 +485,20 @@ def _short_by(engine: Any, actor: Any, event: dict[str, Any]) -> int:
         return event["short_by"]
     roll = next(row for row in reversed(engine.events) if row.event_type in ("ATTACK_ROLLED", "SAVE_ROLLED") and row.actor_id == actor.entity_id)
     return _margin(engine, actor) if roll.event_type == "ATTACK_ROLLED" else (roll.payload.get("dc") or 0) - roll.payload["total"]
+
+
+def perception(engine: Any, actor: Any, target: Any) -> dict[str, bool]:
+    """Record exceptions on the attack roll, before the hit reveals the attacker or impairs the target."""
+    from .senses import false_images
+    from .speech import can_hear_from
+    from .target_knowledge import can_see
+
+    result = {}
+    if not can_see(engine, target, actor) or false_images(engine, target, actor):
+        result["unseen"] = True
+    if not can_hear_from(engine, actor, target):
+        result["unheard"] = True
+    return result
 
 
 def _was_hidden(engine: Any, who: Any) -> bool:
@@ -1940,11 +1955,9 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         return False
     if line.get("hits") and line["hits"].get("foes") and len(_foes_damaged(engine, owner) | {subject.entity_id}) < line["hits"]["foes"]:
         return False
-    if line.get("unseen") and not _was_hidden(engine, actor) and not (line.get("or_self") and _in_state(engine, owner, actor, line["or_self"])):
-        from .senses import false_images
-        from .target_knowledge import can_see
-
-        if can_see(engine, subject, actor) and not false_images(engine, subject, actor):
+    if line.get("unseen") and not (line.get("or_self") and _in_state(engine, owner, actor, line["or_self"])):
+        senses = _attack(engine, actor)[0].payload if event.get("kind") == "own_hit" else perception(engine, actor, subject)
+        if not senses.get("unseen") and not (line.get("or_unheard") and senses.get("unheard")):
             return False
     if line.get("types"):
         from .typed_reactions import _technique_types, _typed

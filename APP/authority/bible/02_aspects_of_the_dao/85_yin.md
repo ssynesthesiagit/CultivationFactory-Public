@@ -137,7 +137,7 @@ Gather up to five unspent **Waning Marks** from creatures in range. Each mark yo
 
 - **Preserving Yin Tradition:** Gain *Moonlit Preservation* free (step up all durations: 7d / 30d / 1 yr) and may make *Withdrawing Thread* nonlethal; halve Yin damage vs living non-hostiles.
 - **Moonless Auditor:** Gain *Grave-Quiet Archivist* free and can *Mark the Waning* on anyone lying, breaking an oath, or destroying evidence within 60 ft.
-- **Waning Assassin:** Hitting an unseen/unheard target applies a free Waning Mark (plus `+1d8` Cold/Necrotic at CL 5+); max Mark Limit drops by `-1` (min 1).
+- **Waning Assassin:** Hitting a target that cannot see or hear you applies a free Waning Mark (plus `+1d8` Cold/Necrotic at CL 5+); max Mark Limit drops by `-1` (min 1).
 
 ---
 
