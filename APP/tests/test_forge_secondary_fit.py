@@ -2,7 +2,8 @@
 import json
 
 from combat.factory_compiler import TYPED_AUTHORITY
-from combat.forged import rules, secondary_fit, mechanic_for
+from combat.forged import PRINTED_PATH, mechanic_for, price, rules, secondary_fit
+from character_creation.constructed_arts import forging_authority as printed
 from character_creation.constructed_arts.forged_technique import construct_forged_technique
 from character_creation.constructed_arts.forging_authority import load_forging_authority
 from tests.test_grow1_abilities import ROOT
@@ -120,3 +121,17 @@ def test_a_counter_built_on_an_event_talent_answers_that_event():
     # The same technique as a Strike lands the first of the talent's effects on whoever it hits.
     strike = mechanic_for({**counter, "base_form": {"form_id": "strike"}, "action_type": "action"}, MECHANICS)
     assert [row["type"] for row in strike["effects"][0]["on_hit"]] == ["damage"]
+
+
+def test_a_technique_costs_what_its_arts_cost():
+    """A 12-CP art went for 1 CP once it was put into a technique, and a second art's Focus was free."""
+    authority = json.loads(PRINTED_PATH.read_bytes())
+    eclipse, focus = "tianxia.talent.dark.eclipse_of_the_black_sun_midnight#eclipse_of_the_black_sun", "TAL_BRUTE_MOUNTAIN_MOVING_PALM"
+
+    def cp(primary, seconds=(), augments=(), drawbacks=()):
+        rows = [printed.augment(authority, key) for key in augments], [printed.drawback(authority, key) for key in drawbacks]
+        return price(authority, printed.base_form(authority, "projection"), primary, seconds, *rows, MECHANICS)[0]["final"]
+
+    assert cp(eclipse) == 12
+    assert cp(eclipse, augments=["increased_damage"]) == 13 and cp(eclipse, augments=["increased_damage"], drawbacks=["once_per_long_rest"]) == 12
+    assert cp(eclipse, [focus]) == 13

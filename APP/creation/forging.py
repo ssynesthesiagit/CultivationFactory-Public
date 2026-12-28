@@ -148,7 +148,7 @@ class Forge:
 
     def cost(self, design: Design) -> dict[str, int]:
         """CP and Complexity as printed: the form, each further art, the Augments, less the Drawbacks."""
-        cp, complexity = forged.price(self.rules, self.forms[design["form"]], design["secondaries"], [self.augments[key] for key in design["augments"]],
+        cp, complexity = forged.price(self.rules, self.forms[design["form"]], design["primary"], design["secondaries"], [self.augments[key] for key in design["augments"]],
                                       [self.drawbacks[key] for key in design["drawbacks"]], self.mechanics)
         return {"full": cp["final"] + cp["drawback_reduction"], "cp": cp["final"], "saved": cp["drawback_reduction"], "complexity": complexity["final"]}
 
@@ -199,7 +199,7 @@ class Forge:
             return "One effect per Aspect."
         if len(aspects) > self.most_aspects:
             return f"At most {self.most_aspects} Aspects in one technique."
-        if cost["saved"] > self.room or cost["cp"] < 1:
+        if cost["saved"] > self.room or cost["saved"] < sum(int(self.drawbacks[key]["cp_reduction"]) for key in design["drawbacks"]):
             return "It already costs as little as it can."
         if {"once_per_short_rest", "once_per_long_rest"} <= set(design["drawbacks"]):
             return "Once per Long Rest already includes the Short Rest."
@@ -626,10 +626,11 @@ class Forge:
 
         bare = {**design, "secondaries": [], "augments": [], "drawbacks": []}
         price = lambda each: f"{each['cp']} CP, {each['complexity']} Complexity"
+        own = lambda key: forged.own_cp(self.mechanics[key])
         rows = {
-            "primary": arts(lambda key: "", [design["primary"]]),
+            "primary": arts(lambda key: "", [design["primary"]], lambda key: {"price": f"{own(key)} CP on its own"}),
             "form": [row(key, each["display_name"], self.table["forms"][key]["line"], key == design["form"], self.problem({**bare, "form": key}),
-                         price=price({"cp": each["starting_cp"], "complexity": each["complexity"]})) for key, each in self.forms.items()],
+                         price=price({"cp": max(each["starting_cp"], own(design["primary"])), "complexity": each["complexity"]})) for key, each in self.forms.items()],
             "augments": [row(key, each["display_name"], self.table["augments"][key]["line"], key in design["augments"], listed("augments", key), price=price(each),
                              **({"choices": [{"id": word, "name": word.replace("_", " ").capitalize()} for word in self.table["augments"][key]["choices"]],
                                  "choice": design["choices"].get(key)} if key in HINDRANCES else {})) for key, each in self.augments.items()],
