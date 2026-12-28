@@ -1,6 +1,9 @@
 {
   "schema": "TianxiaFoundry.SummonRules.v1",
   "sources": {
+    "tianxia.treasure.wondrous.154.sect_guardian_stone_lion_pair": {
+      "creature": "stone_lion", "arrives": "start", "count": 2, "command": "free", "command_range_ft": 300
+    },
     "tianxia.subpath.qi.paper_cultivator.feature.folded_familiar": {
       "creature": "paper_crane",
       "arrives": "start",
@@ -345,6 +348,7 @@
       "command_range_ft": 60
     },
     "tamer": {
+      "family": "tame",
       "kin": "beast_ally",
       "room": [
         {
@@ -530,6 +534,7 @@
     },
     "tianxia.talent.sword.severing_flying_formations_sword_step#thousand_sword_formation": {
       "creature": "formation_flying_sword",
+      "kin": "flying_sword",
       "arrives": "action",
       "count": [
         [
@@ -1135,6 +1140,23 @@
   "tamer_default": [],
   "mount_default": "warhorse",
   "improvements": {
+    "version.puppetry.corpse_puppet_scripture": {"creature": "puppet_vessel", "uses_body": true},
+    "synergy.qi.puppetry": {"creature": "puppet_vessel", "command_range_ft": [[1, 30], [10, 60]]},
+    "synergy.qi.sword": {"creature": "flying_sword", "on_command": [{"type": "on_summon", "summon": "flying_sword", "in_command": true, "choose": "Which sword?", "effects": [{"type": "speed", "applies_to": "target", "flat": 10, "movement_mode": "fly", "duration": "end_of_current_turn"}]}]},
+    "version.death.bound_retinue_scripture": {"creature":"death", "on_command":[{"type":"on_summon", "summon":"death", "in_command":true, "choose":"Which servant?", "required":true, "effects":[{"type":"temp_hp", "applies_to":"target", "formula":"cl"}]}]},
+    "version.glass.architect_of_panes": {"creature": "raised_pane", "anchor": true, "hp": "2*pb"},
+    "tianxia.subpath.qi.painting_cultivator.feature.wet_paint": {
+      "creature": "living_painting",
+      "after_ability": {
+        "type": "change_form",
+        "by": "owner",
+        "summon": "living_painting",
+        "name": "Wet Paint",
+        "act": "attack0",
+        "limit": "once_per_round"
+      },
+      "special": "painted_passage"
+    },
     "tianxia.talent.shadow.shadow_ambush_binding_lurks#animated_shadow": {
       "creature": "shadow_lurk",
       "hp": "cl",
@@ -1383,9 +1405,19 @@
         "SLASHING"
       ],
       "evidence": "indestructible *Ghost Lantern*"
+    },
+    "insight.legacy-beast-tamers-bond": {
+      "creature": ["bonded_spirit", "covenant_beast"],
+      "score_bonus": 2
     }
   },
   "creatures": {
+    "stone_lion": {
+      "name": "Stone Lion", "creature_type": "Construct", "size": "huge", "ac": 20, "hp": 250, "speed": 50,
+      "immune_damage": ["POISON", "PSYCHIC"],
+      "attacks": [{"name": "Stone Claw", "attack_bonus": 11, "reach_ft": 10, "dice": "4d10", "bonus": 6, "damage_type": "BLUDGEONING",
+                   "on_hit_save": {"ability": "str", "dc": 17, "condition": "prone"}}]
+    },
     "paper_crane": {
       "name": "Paper Crane",
       "size": "tiny",
@@ -2443,9 +2475,9 @@
       "attacks": [
         {
           "name": "Companion Strike",
-          "attack_bonus": "pb+3",
+          "attack_bonus": "pb+cstr",
           "dice": "companion",
-          "bonus": 3,
+          "bonus": "cstr",
           "damage_type": "BLUDGEONING",
           "reach_ft": 5
         }
@@ -2473,9 +2505,9 @@
       "attacks": [
         {
           "name": "Companion Strike",
-          "attack_bonus": "pb+3",
+          "attack_bonus": "pb+cstr",
           "dice": "companion",
-          "bonus": 3,
+          "bonus": "cstr",
           "damage_type": "BLUDGEONING",
           "reach_ft": 5
         }

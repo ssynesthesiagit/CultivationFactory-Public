@@ -39,11 +39,15 @@ def point(engine, actor):
 
 def cells(engine, actor):
     row = record_for(engine, actor)
+    if row and (body := engine.state.actors.get(row["id"])) and (body.summon or {}).get("swarm"):
+        return engine._actor_cells(body)
     return {(row['position']['x'], row['position']['y'])} if row else engine._actor_cells(actor)
 
 
 def distance(engine, actor, target):
     row = record_for(engine, actor)
+    if row and row.get('carried'):
+        return 0 if target.entity_id == row['carried'] else 10 ** 6
     if row and row.get('holder'):
         return engine._distance_actor_to_cell(actor, point(engine, actor)) if row['holder'] == target.entity_id else 10 ** 6
     if row and row.get('stands_for'):  # what strikes the area strikes the creature it stands for, wherever that is
@@ -139,13 +143,15 @@ def _lent(engine, actor, action):
     the technique, a standing one is not; one with "uses_up" ends with its first use, and so does the mark or area it started from; its "then"
     effects follow before that. "saved_cell" keeps a zone center ("trigger": the expended area; "protected": the ally defended)
     for the state's "grant" or the named "prepared" copy only."""
+    from .cost_reductions import quote
     typed = (action.parameters or {}).get('typed')
     if not typed or action.target_kind == 'SELF':
         return ()
     own = [row for row in typed.get('effects') or () if row.get('type') == 'origin_choice']
-    return [{**row, 'by': held.source_actor_id, **({'lent': key} if row.get('uses_up') or row.get('once') or (held.expires_on or '').startswith('END_OF_') else {})}
+    return [{**row, 'by': held.source_actor_id, **({'lent': key} if row.get('carried') or row.get('uses_up') or row.get('once') or (held.expires_on or '').startswith('END_OF_') else {})}
             for key, held in actor.conditions.items()
             if (row := (held.data or {}).get('lends_origin')) and row.get('area_source') != typed.get('source') and _lent_to(row, action, typed)
+            and (not row.get('paying') or any(pool == row['paying'] and price for pool, price in quote(engine, actor, action.source_definition_id, action.costs)[0]))
             and not (row.get('once') and (engine.state.current_actor_id != actor.entity_id or actor.turn_flags.get('typed_once_turn:' + key)))
             and not any(mine.get('only') or all(mine.get(place) == row.get(place) for place in ('area_source', 'area', 'summon', 'mark')) for mine in own)]
 
@@ -196,7 +202,21 @@ def origins(engine, actor, action):
             if row.get('prepared') and not any(c.condition_id == 'condition:typed.borrowed_ability.' + row['prepared']
                     and c.data['ability'] == action.source_definition_id and c.source_actor_id == maker.entity_id for c in actor.conditions.values()):
                 continue
-            out.append({'id': 'saved:' + row['label'], 'label': row['label'], 'position': row['position']})
+            if 'carried' in row:
+                from .cost_reductions import quote
+                if not any(key == row['lent'] and saved for key, saved in quote(engine, actor, action.source_definition_id, action.costs)[1]):
+                    continue
+                moved = set()
+                for event in engine.events[row['since']:]:
+                    if event.event_type == 'INTENT_ACCEPTED':
+                        break
+                    if event.event_type == 'MOVEMENT_COMMITTED' and event.actor_id != actor.entity_id:
+                        moved.add(event.actor_id)
+                for key in sorted(moved):
+                    other = engine.state.actors[key]
+                    if engine._distance_actor_to_actor(actor, other) <= row['carried']:
+                        out.append({'id': 'carried:' + key, 'label': other.display_name, 'position': actor.position.model_dump(), 'carried': key, 'fixed': 1})
+            out.append({'id': 'saved:' + row['label'], 'label': row['label'], 'position': row['position'], **({'fixed': 1} if 'carried' in row else {})})
             continue
         if row.get('object'):
             from . import object_interaction, zones
@@ -219,10 +239,15 @@ def origins(engine, actor, action):
             from .gate2_engine import _areas_of, in_leash
 
             areas = _areas_of(engine, maker, row['area_source']) if row.get('area_source') else zones.owned(engine, maker, row['area'])
+            if row.get("paired"):
+                areas = [z for z in areas if not suppressed(z) and engine._distance_actor_to_cell(actor, z.center) <= row["within_ft"]]
+                if len(areas) < 2:
+                    continue
             struck = arms_used(engine, actor, this_turn=True, misses=True) if row.get('another') else ()
             out.extend({**_area_origin(zone, row.get('moves_ft'), row.get('anywhere'), row.get('stands_for')), **({'lent': row['lent']} if row.get('lent') else {}),
                         **({'inside': True} if row.get('inside') else {})} for zone in areas
                        if in_leash(engine, zone, zone.center) and not suppressed(zone) and not (row.get('another') and zone.zone_id in struck)
+                       and (not row.get('within_ft') or engine._distance_actor_to_cell(actor, zone.center) <= row['within_ft'])
                        and (not row.get('linked_ft') or any(engine.grid.distance_ft(zone.center, other.center) <= row['linked_ft'] for other in areas if other is not zone)))
             continue
         if row.get('pair'):

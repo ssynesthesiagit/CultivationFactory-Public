@@ -586,6 +586,15 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
             # Drop those parser riders; nested riders in the reviewed fields
             # still count, so a FULL stamp over a rider-carrying tree demotes.
             mechanics[key]["riders"] = []
+    for key, mechanic in list(mechanics.items()):
+        for choice_id, spec in ((mechanic.get("version") or {}).get("choices") or {}).items():
+            mechanics[choice_id] = {
+                "mechanic_id": choice_id, "name": spec["name"], "kind": "talent", "aspect_id": mechanic.get("aspect_id"),
+                "activation": {"economy": "passive"}, "effects": copy.deepcopy(spec.get("effects") or []),
+                "riders": [], "description": [], "duration": {"kind": "instant"}, "source": mechanic["source"],
+                "choice_of": key, "coverage": "FULL", "typing_status": "reviewed_final", "structure_source": "reviewed",
+                **{field: copy.deepcopy(spec[field]) for field in ("upgrades", "answers") if field in spec},
+            }
     # A modifier printed "spend 1 CP, 1 Stamina, or expend Martial Focus" is paid one way, not all of them: modifier_from_text reads
     # the alternatives for the modifiers the parser makes, and this reads them from the printed text for a reviewed modifier that
     # keeps the two flags.
@@ -786,6 +795,7 @@ def main() -> int:
         json.dumps(sections, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     texts = bible_rules_texts(source_rows, native_texts)
     texts.update(split_part_texts(texts, data["mechanics"]))  # parts cut the unfiltered parent text, as apply_splits does
+    texts.update({cid: texts[m["choice_of"]] for cid, m in data["mechanics"].items() if m.get("choice_of") in texts})
     rules_text = {key: "\n".join(line for line in text.splitlines() if not _BOOKKEEPING_LINE.match(line)).strip()
                   for key, text in sorted(texts.items())}
     RULES_TEXT.write_text(json.dumps(rules_text, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")

@@ -91,13 +91,17 @@ def make_room(engine: Any, owner: Any, pb: int, trap: dict[str, Any] | None = No
 
 def set_down(engine: Any, owner: Any, zone: Any) -> None:
     """A trap was just set: on an enemy's own space it goes off at once, for whoever can snap one there."""
-    from .zones import _inside, fire_trigger, hostile_to
+    from .zones import _inside, fire_trigger, hostile_to, remove
 
-    if any(row.get("snaps") for row in _rules(engine, owner)):
+    rules = _rules(engine, owner)
+    immediate = any(row.get("immediate") for row in rules)
+    if immediate or any(row.get("snaps") for row in rules):
         for creature in list(engine.state.actors.values()):
             if creature.active and hostile_to(engine, zone, creature) and _inside(engine, creature, zone):
                 fire_trigger(engine, zone, creature, "enter")
-                return
+                break
+    if immediate and zone.active:
+        remove(engine, zone, "SPRUNG")
 
 
 def unnoticed(engine: Any, zone: Any, creature: Any) -> bool:
@@ -122,7 +126,7 @@ def find(ctx: Any, row: dict[str, Any]) -> None:
     engine, actor = ctx.engine, ctx.actor
     near = [zone for zone in engine.state.zones.values() if unnoticed(engine, zone, actor)
             and min(engine.grid.distance_ft(actor.position, cell) for cell in zone.affected_cells) <= int(row["range_ft"])]
-    if near:
+    if near and not row.get("automatic"):
         dcs = {zone.zone_id: int(zone.trigger_profile["numbers"]["save_dc"]) for zone in near}
         total = roll_aspect(ctx, "Cultivation Check", min(dcs.values()), row).total
         near = [zone for zone in near if total >= dcs[zone.zone_id]]
@@ -131,6 +135,23 @@ def find(ctx: Any, row: dict[str, Any]) -> None:
         republish(engine, zone, zone.source_definition_id)
     note(engine, ctx.source, actor, f"{ctx.action.display_name}: " + (", ".join(f"{zone.trigger_profile['name']} at {zone.center.x + 1}, {zone.center.y + 1}" for zone in near)
                                                                     or "no hidden trap found") + ".")
+
+
+def fit(ctx, row):
+    """Attach attack riders to this installed trap for this instance of a timed state."""
+    from .action_geometry import here
+    from .object_interaction import _newest_instances
+    from .state_events import record_zone_update
+
+    for zone in here(ctx.engine, ctx.actor):
+        for iid in _newest_instances(ctx.actor, ["state." + row["while_state"]], ctx.source, ctx.actor.entity_id):
+            zone.trigger_profile["fitting"] = {"instance": iid, "on_hit": row["on_hit"], "on_miss": row["on_miss"]}
+            record_zone_update(ctx.engine, zone)
+
+
+def rearm(ctx, row):
+    """Do not consume the trap after this delivery. Ordinary turn limits still apply."""
+    ctx.damage_cache["_rearmed"] = True
 
 
 def clicks(engine: Any, zone: Any, creature: Any, owner: Any, typed: dict[str, Any]) -> bool:
@@ -145,6 +166,12 @@ def clicks(engine: Any, zone: Any, creature: Any, owner: Any, typed: dict[str, A
         on_event(engine, {"kind": "trap_clicked", "actor": owner, "subject": creature, "source_id": zone.source_definition_id,
                           "zone_id": zone.zone_id})
         return True
+    fitting = zone.trigger_profile.get("fitting")
+    if fitting and fitting["instance"] in owner.conditions:
+        for attack in typed["effects"]:
+            if attack["type"] == "attack":
+                for branch in ("on_hit", "on_miss"):
+                    attack.setdefault(branch, []).extend(fitting[branch])
     if rig == "clicked":
         typed["effects"] = [{**row, "advantage": True} if row.get("type") == "attack" else row for row in typed["effects"]]
         typed["reaction_save_modes"] = {creature.entity_id: "DISADVANTAGE"}
@@ -153,14 +180,14 @@ def clicks(engine: Any, zone: Any, creature: Any, owner: Any, typed: dict[str, A
     return False
 
 
-def went_off(engine: Any, zone: Any, creature: Any, owner: Any, before: int) -> None:
+def went_off(engine: Any, zone: Any, creature: Any, owner: Any, before: int, *, rearmed=False) -> None:
     from .typed_reactions import on_creature_event
     from .zones import remove
 
     harmed = any(event.event_type == "DAMAGE_COMMITTED" and creature.entity_id in event.target_ids
                  or event.event_type == "SAVE_ROLLED" and event.actor_id == creature.entity_id and not event.payload.get("success")
                  for event in engine.events[before:])
-    if not zone.trigger_profile["trap"].get("stays") and not zone.trigger_profile.get("maintains"):
+    if not rearmed and not zone.trigger_profile["trap"].get("stays") and not zone.trigger_profile.get("maintains"):
         remove(engine, zone, "SPRUNG")
     on_creature_event(engine, creature, f"{zone.trigger_profile['trap'].get('kind') or 'trap'}_triggered", by=owner, source_id=zone.source_definition_id, harmed=harmed,
                       zone_id=zone.zone_id)
@@ -228,6 +255,16 @@ def rig(ctx: Any, row: dict[str, Any]) -> None:
     from .effect_kinds import own_areas, republish
 
     mine = own_areas(ctx.engine, ctx.actor, row) if row.get("area_source") else owned(ctx.engine, ctx.actor)
+    if mine and row.get("while_state"):  # one chosen trap carries the follow-up for this state instance
+        from .save_context import pick
+        from .typed_executor import active
+
+        labels = {z.zone_id: f"{z.trigger_profile['name']} at {z.center.x},{z.center.y}" for z in mine}
+        chosen = pick(ctx.engine, ctx.actor, "rig", ctx.action.display_name, list(labels), subject=ctx.actor, labels=labels)
+        if not chosen:
+            return
+        mine = [ctx.engine.state.zones[chosen[0]]]
+        mine[0].trigger_profile["then_until"] = active(ctx.engine, ctx.actor, row["while_state"]).instance_id
     if mine:
         if row.get("layer"):
             _layer(ctx, mine[-1].trigger_profile, mine[-1].trigger_profile.get("name"), mine[-1].zone_id)

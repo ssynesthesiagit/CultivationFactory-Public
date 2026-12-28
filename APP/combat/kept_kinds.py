@@ -16,7 +16,8 @@ The pool itself is an ordinary resource. The types wait on its holder as a condi
              the unit, "$kinds" every type taken and "$different" how many different ones. ``into``: they wait under that name
              instead, for a later ``use_kept`` of it. "stays": one of the types is only named, not taken. "count": "paid":
              as many as the pool has just paid; "or": the type of a unit that has none.
-             ``except_aspect`` skips that Aspect for ``each``; ``from: origin`` reads the acting origin's units; ``applies_to: target`` stores ``into`` on the target.
+             ``second_aim_at``: with this many different types, include the area in one more direction.
+             ``except_aspect`` skips that Aspect for ``each``; ``from: origin`` or ``target`` reads that creature’s units; ``applies_to: target`` stores ``into`` on the target.
 
 A damage row with ``damage_types_from``: the pool's id may have the types of the units just spent, and the type chosen is the one
 they take with them. ``alike``: every unit spent was of that one type.
@@ -35,7 +36,7 @@ def kept(engine: Any, actor: Any, pool: str) -> list[str]:
     return list(held.data["kinds"]) if held else []
 
 
-def store(engine: Any, actor: Any, pool: str, kinds: list[str], source: str, *, trait=None) -> None:
+def store(engine: Any, actor: Any, pool: str, kinds: list[str], source: str, *, trait=None, owners=None) -> None:
     name = pool.rsplit(".", 1)[-1]
     held = active(engine, actor, "kept_" + name)
     if not kinds:
@@ -43,6 +44,10 @@ def store(engine: Any, actor: Any, pool: str, kinds: list[str], source: str, *, 
             engine._remove_condition_instance(actor, held.instance_id, source)
         return
     data = {"kinds": kinds}
+    if owners:
+        if held:
+            data.update(held.data, kinds=kinds)
+        data["owners"] = owners
     if trait:
         data["trait"] = trait
         what = "shape" if "shape" in trait else "effect"
@@ -65,11 +70,14 @@ def offered(engine: Any, actor: Any, effect: dict[str, Any]) -> dict[str, Any]:
     return {**effect, "damage_types": [kind for kind, count in counts.items() if count >= least] or effect["damage_types"]}
 
 
-def spent(engine: Any, actor: Any, pool: str, kind: str, source: str) -> None:
+def spent(engine: Any, actor: Any, pool: str, kind: str, source: str, *, record=None) -> None:
     """The units spent are gone: first those of the type used, then the oldest."""
     kinds = kept(engine, actor, pool)
     for _ in range(len(kinds) - actor.resources[pool]):
-        kinds.remove(kind if kind in kinds else kinds[0])
+        unit = kind if kind in kinds else kinds[0]
+        kinds.remove(unit)
+        if record is not None:
+            record.append(unit)
     store(engine, actor, pool, kinds, source)
 
 
@@ -158,13 +166,23 @@ def keep(ctx: Any, row: dict[str, Any]) -> None:
         return
     before = ctx.actor.resources[pool]
     engine._gain_resource(ctx.actor, pool, row.get("count", 1), ctx.source)
-    store(ctx.engine, ctx.actor, pool, kept(engine, ctx.actor, pool) + [kind] * (ctx.actor.resources[pool] - before), ctx.source)
+    gained = ctx.actor.resources[pool] - before
+    owners = None
+    if row.get("remember_owner"):
+        entry = active(engine, ctx.actor, "kept_" + pool.rsplit(".", 1)[-1])
+        owners = (entry.data["owners"] if entry else []) + [ctx.target.entity_id] * gained
+    store(engine, ctx.actor, pool, kept(engine, ctx.actor, pool) + [kind] * gained, ctx.source, owners=owners)
 
 
 def use(ctx: Any, row: dict[str, Any]) -> None:
     """``among`` limits which units can pay, e.g. ["fire", "cold"]; ``distinct`` takes at most one of each kind."""
     pool = row["resource_id"]
-    if row.get("stays") and (entry := active(ctx.engine, ctx.actor, "kept_" + pool.rsplit(".", 1)[-1])) and (trait := entry.data.get("trait")):
+    owner = ctx.target if row.get("from") == "target" else ctx.actor
+    if row.get("from") == "origin":
+        from .action_geometry import record_for
+
+        owner = ctx.engine.state.actors[record_for(ctx.engine, ctx.actor)["id"]]
+    if row.get("stays") and (entry := active(ctx.engine, owner, "kept_" + pool.rsplit(".", 1)[-1])) and (trait := entry.data.get("trait")):
         from .typed_executor import _area_targets, area_cells, point, save_context
         from .movement_costs import DIRECTIONS
 
@@ -193,16 +211,15 @@ def use(ctx: Any, row: dict[str, Any]) -> None:
             flight.targets[:] = [t for t in flight.targets if can_hear_from(ctx.engine, flight.actor, t, flight.source)]
         flight.target = flight.targets[0] if len(flight.targets) == 1 else None
         return
-    owner = ctx.actor
-    if row.get("from") == "origin":
-        from .action_geometry import record_for
-
-        owner = ctx.engine.state.actors[record_for(ctx.engine, ctx.actor)["id"]]
-    held = kept(ctx.engine, owner, pool)
+    held = row["paid_kinds"] if "paid_kinds" in row else kept(ctx.engine, owner, pool)
     options = [kind for kind in held if kind.lower() in row["among"]] if row.get("among") else held
+    entry = active(ctx.engine, owner, "kept_" + pool.rsplit(".", 1)[-1])
+    owners = list(entry.data.get("owners", [])) if entry else []
+    if row.get("original"):
+        options = [k for k, who in zip(held, owners) if who == ctx.target.entity_id]
     if row.get("distinct"):
         options = list(dict.fromkeys(options))
-    count = len(held) if row["count"] == "all" else len(held) - ctx.actor.resources[pool] if row["count"] == "paid" else min(row["count"], len(held))
+    count = len(held) if row["count"] == "all" else len(held) - owner.resources[pool] if row["count"] == "paid" else min(row["count"], len(held))
     if row.get("except_aspect"):
         options = [kind for kind in options if kind != row["except_aspect"].split(".")[-1].upper()]
     if row.get("stays") and row["count"] != "all":
@@ -213,13 +230,35 @@ def use(ctx: Any, row: dict[str, Any]) -> None:
         taken = _ask(ctx, options, count, f"{ctx.action.display_name}: choose what to spend.")
     else:
         taken = options[:max(0, count)] or ([row["or"].upper()] if "or" in row else [])
-    if not row.get("stays"):
+    if not row.get("stays") and "paid_kinds" not in row:
         for kind in taken:
             if kind in held:
-                held.remove(kind)
-        store(ctx.engine, owner, pool, held, ctx.source)
+                index = next(i for i, k in enumerate(held) if k == kind and (not row.get("original") or owners[i] == ctx.target.entity_id))
+                held.pop(index)
+                if owners:
+                    original = ctx.engine.state.actors[owners.pop(index)]
+                    law = entry.data.get("display", {}).get(kind)
+                    if law and (grant := active(ctx.engine, owner, law)):
+                        ctx.engine._remove_condition_instance(owner, grant.instance_id, ctx.source)
+                        _run_effects_in_chain(ctx.on_hit_context(original), entry.data["on_spend"])
+        store(ctx.engine, owner, pool, held, ctx.source, owners=owners)
     if row.get("into"):
-        store(ctx.engine, ctx.target if row.get("applies_to") == "target" else ctx.actor, row["into"], taken, ctx.source)
+        holder = ctx.target if row.get("applies_to") == "target" else ctx.actor
+        prior = kept(ctx.engine, holder, row["into"]) if row.get("append") else []
+        store(ctx.engine, holder, row["into"], prior + taken, ctx.source)
+    if row.get("second_aim_at") and len(set(taken)) >= row["second_aim_at"]:
+        from .typed_executor import _area_targets, save_context
+
+        engine, area = ctx.engine, ctx.typed["area"]
+        aims = {other.entity_id: other for other in engine.state.actors.values()
+                if other.active and other.team_id != ctx.actor.team_id and other not in ctx.targets}
+        if aims and (chosen := save_context.pick(engine, ctx.actor, "choice:second_aim", ctx.action.display_name,
+                                                list(aims), subject=ctx.actor, preferred=list(aims)[:1],
+                                                labels={key: other.display_name for key, other in aims.items()},
+                                                prompt="Aim in another direction?")):
+            others = _area_targets(engine, ctx.actor, aims[chosen[0]].position, area, typed=ctx.typed)
+            ctx.targets.extend(other for other in others if other not in ctx.targets)
+            ctx.target = ctx.targets[0] if len(ctx.targets) == 1 else None
     kinds = json.dumps([kind.lower() for kind in dict.fromkeys(taken)])
     for kind in taken:
         _run_effects_in_chain(ctx, json.loads(json.dumps(row.get("each") or []).replace("$kind", kind.lower())))

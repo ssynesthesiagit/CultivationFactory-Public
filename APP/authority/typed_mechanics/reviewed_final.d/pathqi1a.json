@@ -3034,7 +3034,8 @@
             "duration": "instant",
             "label": "Flawless Batch"
            }
-          ]
+          ],
+          "talent": "tianxia.subpath.qi.alchemical_cultivator.feature.healing_pill_mastery"
          },
          {
           "type": "if_state",
@@ -3159,7 +3160,8 @@
             "duration": "instant",
             "label": "Flawless Batch"
            }
-          ]
+          ],
+          "talent": "tianxia.subpath.qi.alchemical_cultivator.feature.healing_pill_mastery"
          },
          {
           "type": "if_state",

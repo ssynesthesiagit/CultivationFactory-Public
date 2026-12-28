@@ -64,7 +64,11 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
                      source: dict[str, Any], names: dict[str, int], cl: int, pb: int, extra: list[dict[str, Any]],
                      table: dict[str, Any], owned: set[str], owner_saves: dict[str, int] | None = None, reaction_ask: bool = False) -> dict[str, Any]:
     scores = {ability: int((creature.get("scores") or {}).get(ability, 10)) for ability in ABILITIES}
+    for row in extra:
+        for ability in row.get("raised_scores", ()):
+            scores[ability] = min(20, scores[ability] + row["score_bonus"])
     mods = {ability: _mod(score) for ability, score in scores.items()}
+    names = {**names, **{f"c{ability.lower()}": value for ability, value in mods.items()}}
     # "owner": its summoner's own AC, which factory_compiler fills in once that is worked out.
     ac = 10 if creature["ac"] == "owner" else _value(source.get("ac", creature["ac"]), names) + sum(int(row.get("ac") or 0) for row in extra)  # a source's own "ac" wins
     hp = max(1, _value(creature["hp"], names) + sum(_value(row.get("hp") or 0, names) for row in extra))
@@ -102,6 +106,11 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
                                                  "damage_type": kinds[0], "damage_types": kinds},
                  "duration": {"kind": "instant"}, "range_ft": None, "riders": [], "source": source_id}
         expected = (count * (sides + 1) // 2 + bonus) * strikes
+        for improvement in extra:
+            if state := improvement.get("owner_numbers"):
+                typed["owner_numbers"] = {"while": state, "attack_bonus": names["atk"], "save_dc": names["dc"]}
+        if source.get("replace_first"):
+            typed["effects"][0]["replace_first"] = source["replace_first"]
         parameters: dict[str, Any] = {"typed": typed, "expected_damage": expected}
         if attack.get("requires_command"):
             # An improvement attack its owner must command this round (Animated Shadow: the lurk's strike
@@ -152,6 +161,18 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
                           "numbers": {"pb": pb, "cl": cl, "key_mod": names["key"]}, "free": bool(innate.get("free")),
                           **({"where": innate["where"]} if innate.get("where") else {}),
                           "effects": innate["effects"]})
+    for improvement in extra:
+        if after := improvement.get("after_ability"):  # a form's strike rider, named special or innate reaction
+            for action in actions:
+                effects = action.parameters["typed"]["effects"]
+                if action.source_definition_id.endswith("." + improvement["special"]):
+                    effects.append(after)
+                elif effects and effects[0]["type"] == "attack" and len(hit := effects[0]["on_hit"]) > 1:
+                    rider = hit[-1]
+                    (rider["effects"] if rider["type"] == "if_moved" else hit).append(after)
+            for answer in reactions:
+                if answer["feature_id"].endswith(".innate_reaction"):
+                    answer["effects"] = [*answer["effects"], after]
     catalog = list(actions)
     attacks = [row for row in actions if row.target_kind == "HOSTILE_ENTITY"]
     if attacks:
@@ -271,7 +292,8 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
 
 def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str, short: str, numbers: dict[str, Any], pb: int,
                     cl: int, plan: dict[str, Any] | None = None, mods: dict[str, int] | None = None,
-                    reaction_ask: bool = False, owner_saves: dict[str, int] | None = None) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
+                    reaction_ask: bool = False, owner_saves: dict[str, int] | None = None,
+                    owner_sheet: dict[str, Any] | None = None) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
     """(the character's creatures, {ability id: what using it does now, "_options": what the sheet offers}) -- the
     Painted Beast's own action summons the beast instead of making its Ink Fang attack itself (the typed text alone gave
     Ning Kai the beast's bite and AC); ``plan`` ({"counts": {group: n}, "beasts": [keys]}) is the owner's pick for this
@@ -306,7 +328,7 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
         options["groups"].append({"group": key, "name": creature["name"], "count": count, "max": most,
                                   "arrives": source.get("arrives", "start"), **({"family": source["family"]} if source.get("family") else {}),
                                   **({"control": source["control"], "load": int(source.get("load") or 1)} if source.get("control") else {})})
-        if source.get("arrives") == "action":
+        if source.get("arrives") == "action" and not source.get("per_target"):
             summoning[source_id] = {"group": key, "concentration": bool(source.get("concentration")),
                                     **({"placement_range_ft": int(source["range_ft"])}
                                        if source.get("choose_visible_space") and (count == 1 or source.get("limit")) else {})}
@@ -331,14 +353,32 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
             options["mount"] = ""
     trained = "tianxia.talent.beastmastery.lookout_mount_training" in owned  # 07_beastmastery.md, Mount Training
     riding = trained or rider
+    upgrades = dict(table.get("improvements") or {})
+    upgrades.update({key: upgrade for key in ids if (upgrade := ((mechanics.get(key) or {}).get("activation") or {}).get("improve_summon"))})
     for key, source_id, source, creature, count in groups:
-        extra = [row for row_id, row in (table.get("improvements") or {}).items() if row_id in owned and {*([row["creature"]] if isinstance(row["creature"], str) else row["creature"])} & {key, source.get("family"), source.get("kin")}]
+        extra = []
+        for row_id, row in upgrades.items():
+            groups_for_row = row["creature"] if isinstance(row["creature"], list) else [row["creature"]]
+            if row_id in owned and set(groups_for_row) & {key, source.get("family"), source.get("kin"), source.get("command_group")}:
+                if row.get("score_bonus"):
+                    from character_creation.feature_choices import picked
+                    from .factory_compiler import _insight_record_ids
+                    row = {**row, "raised_scores": picked(owner_sheet, row_id).upper().split("+") * _insight_record_ids(owner_sheet).count(row_id)}
+                extra.append(row)
         for index in range(max(0, count)):
             entity_id = f"{owner_id}.summon.{key}.{index + 1}"
             bundle = _creature_bundle(owner_id=owner_id, short=short, entity_id=entity_id, group=key, creature=creature,
                                       source_id=source.get("ability") or source_id, source=source, names=names, cl=cl, pb=pb, extra=extra,
                                       table=table.get("companion_dice_by_cl") or {"1": "1d8"}, owned=owned, owner_saves=owner_saves or mods,
                                       reaction_ask=reaction_ask)
+            for row in extra:
+                for word in ("on_command", "uses_body"):
+                    if row.get(word):
+                        bundle["summon"][word] = row[word]
+                if size := row.get("swarm"):
+                    bundle["summon"].update(size=size, swarm=True)
+            if any(row.get("anchor") for row in extra):
+                bundle["summon"]["anchor"] = True
             if source_id in extra_slots:
                 bundle["summon"]["independent"] = True
                 if source.get("per_ally"):
@@ -484,7 +524,7 @@ def add_to_match(engine: Any, actors: dict[str, ActorState], order: list[str], t
 
 def _free_anchor_near(engine: Any, anchor: Position, actors: dict[str, ActorState], footprint: Any, *,
                       around: Position | None = None, toward: Position | None = None,
-                      within_ft: int | None = None) -> Position | None:
+                      within_ft: int | None = None, include_anchor: bool = False) -> Position | None:
     """The nearest anchor whose whole footprint is on the map, unblocked and free of other creatures; with ``around``, only
     an anchor whose footprint holds that square (the rider's own, which does not count as taken).
     Placement uses full creature volumes and supported elevations (the owner's
@@ -513,7 +553,7 @@ def _free_anchor_near(engine: Any, anchor: Position, actors: dict[str, ActorStat
                     engine.grid.terrain_at((cx, cy, z - 1), "BLOCKED") for cx, cy in cells)):
                 continue
             distance = engine.grid.distance_ft(anchor, candidate)
-            if (distance == 0 and around is None and within_ft != 0) or (within_ft is not None and distance > within_ft):
+            if (distance == 0 and around is None and within_ft != 0 and not include_anchor) or (within_ft is not None and distance > within_ft):
                 continue
             key = (distance, engine.grid.distance_ft(candidate, toward) if toward is not None else 0, y, x, z)
             if best is None or key < best[0]:
@@ -590,7 +630,7 @@ def nearest(engine: Any, owner: ActorState, group: str, who: ActorState, within_
     feet = {creature.entity_id: engine._distance_actor_to_actor(who, creature) for creature in owned_by(engine, owner.entity_id, group)
             if creature.active and creature is not who}
     return engine.state.actors[min(feet, key=feet.get)] if feet and min(feet.values()) <= (
-        within_ft or (engine.state.actors[min(feet, key=feet.get)].summon or {}).get("command_range_ft", 120)) else None
+        within_ft if within_ft is not None else (engine.state.actors[min(feet, key=feet.get)].summon or {}).get("command_range_ft", 120)) else None
 
 
 def in_command(engine: Any, owner: ActorState, group: str) -> list[ActorState]:
@@ -730,7 +770,7 @@ def called(engine: Any, owner: ActorState, group: str) -> list[ActorState]:
 
 
 def summon(engine: Any, owner: ActorState, group: str, source_id: str, near: Position | None = None,
-           *, destination: Position | None = None, action: Any = None, beside: tuple[Position, int] | None = None,
+           *, destination: Position | None = None, action: Any = None, beside: tuple[Position, int | None] | None = None,
            duration: dict[str, Any] | None = None, held_by: str | None = None,
            for_ally: str | None = None, restore: bool = False) -> list[str]:
     """Bring the group's creatures onto the map beside the summoner (toward ``near``, e.g. the nearest foe), or within
@@ -761,7 +801,7 @@ def summon(engine: Any, owner: ActorState, group: str, source_id: str, near: Pos
             creature.active = False  # re-placed below, anywhere in range
         spot = destination if destination is not None and not arrived else _free_anchor_near(  # the others of a group stand beside the first
             engine, beside[0] if beside else destination or owner.position, engine.state.actors, engine._footprint(creature),
-            toward=near, within_ft=beside[1] if beside else int(record["range_ft"]))
+            toward=near, include_anchor=beside is not None and beside[1] is None, within_ft=beside[1] if beside else int(record["range_ft"]))
         if spot is None:
             creature.active = was_active
             engine._append_event("SUMMON_BLOCKED", source_id, actor_id=owner.entity_id, target_ids=(creature.entity_id,),
@@ -789,6 +829,15 @@ def summon(engine: Any, owner: ActorState, group: str, source_id: str, near: Pos
         creature.reaction_available = True
         creature.action_available = creature.bonus_action_available = False  # it acts on its own turn, after this one
         creature.movement_remaining_ft = 0
+        if record.get("uses_body"):
+            from .area_safety import is_corpse, held_down
+
+            record.pop("body", None)
+            for body in engine.state.actors.values():
+                if body.position == creature.position and is_corpse(body) and not held_down(engine, body):
+                    body.turn_flags["_round_body_spent"] = True
+                    record["body"] = body.entity_id
+                    break
         record.update(status="present", commanded=False)
         record.pop("held_by", None)
         if held_by:
@@ -802,8 +851,11 @@ def summon(engine: Any, owner: ActorState, group: str, source_id: str, near: Pos
             form = engine.action_catalog.get(source_id.split('#', 1)[0])
         typed = (getattr(form, 'parameters', None) or {}).get('typed') or {}
         duration = duration or typed.get('duration') or {}
-        if str(duration.get('kind') or '').lower() in {'rounds', 'minutes'}:
-            from .typed_executor import duration_expiry
+        from .typed_executor import duration_expiry, duration_turn
+        if duration_turn(duration.get('kind') or ''):
+            record['expires_on'] = duration_expiry(engine, duration, source=owner, holder=creature)
+            record['duration_text'] = duration['kind'].replace('_', ' ')
+        elif str(duration.get('kind') or '').lower() in {'rounds', 'minutes'}:
             amount = int(duration.get('amount') or 1)
             kind = str(duration['kind']).lower()
             record['expires_on'] = duration_expiry(engine, duration)
@@ -855,7 +907,7 @@ def owner_actions(bundle_summons: list[dict[str, Any]], *, owner_id: str, short:
             economy=EconomyKind.BONUS_ACTION, resolution_kind="TYPED", target_kind="SELF", range_ft=None,
             # own_card_text: the command names its own text (combat/action_text.py); "source" is the summoning talent,
             # kept for engine tracing, and must not be printed as this button's card.
-            parameters={"typed": {"effects": [{"type": "command_summons", "group": key}], "numbers": numbers, "weapon": None,
+            parameters={"typed": {"effects": [{"type": "command_summons", "group": key}, *record.get("on_command", ())], "numbers": numbers, "weapon": None,
                                   "duration": {"kind": "instant"}, "riders": [], "source": record["source"], "own_card_text": True},
                         # The whole group acts on one command (five Corpse Servants valued as one
                         # lost every turn to a single Bonded Spirit and stood Dodging all fight).

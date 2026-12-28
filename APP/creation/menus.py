@@ -235,7 +235,30 @@ class Menus:
         }
         # The versions of each Aspect, with all that is printed: what one gives up stands beside what it brings.
         self.versions: dict[str, list[dict[str, Any]]] = {}
+        mechanics = rule_json(TYPED_AUTHORITY)["mechanics"]
         for key, row in aspect_versions.every().items():
+            for original, copies in row["version"].get("repeats", {}).items():
+                parent = self.talents[original]
+                previous = key
+                for number, art in enumerate(copies, 2):
+                    name = f"{parent['option']['name']} ({number})"
+                    required = [{"kind": "talent", "target_id": need, "display_name": self.talents[need]["option"]["name"] if need != key else row["name"]}
+                                for need in dict.fromkeys((key, previous))]
+                    record = {**parent["record"], "canonical_talent_id": art, "display_name": name, "typed_constraints": required}
+                    option = {**parent["option"], "id": art, "name": name}
+                    self.talents[art] = {**parent, "record": record, "option": option}
+                    self.talent_options.append(option)
+                    self.talents_of[parent["aspect"]].append(art)
+                    previous = art
+            # Individual arts are gift options only, never extra entries in the ordinary talent list.
+            for gift in row["version"].get("gives", ()):
+                for art in gift["of"]:
+                    if "#" in art:
+                        parent = self.talents[art.split("#")[0]]
+                        name = mechanics[art]["name"]
+                        record = {**parent["record"], "canonical_talent_id": art, "display_name": name, "typed_constraints": [], "prerequisite_clauses": []}
+                        self.talents[art] = {**parent, "record": record, "open": True, "minimum": gift.get("minimum", {}).get(art, 1),
+                                             "option": {"id": art, "name": name, "line": does_line(printed[art]), "does": purpose(art, printed[art]), "group": parent["option"]["group"]}}
             self.versions.setdefault(row["aspect_id"], []).append({"id": key, "name": row["name"], "line": plain_text(re.sub(r"^\W*\*\*[^*]+\*\*\s*", "", printed[key])), "group": records[row["aspect_id"]]["display_name"]})
         # The long lists several choices share; what a character may take of them the walk says by id.
         self.lists = {

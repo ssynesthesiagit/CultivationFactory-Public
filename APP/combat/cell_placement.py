@@ -49,6 +49,15 @@ def legal(engine, actor, action, position, *, placement=None, preview=False):
                      and known.mode == 'DIRECT') for cell in engine._actor_volume(other)}
     if not engine.grid.volume_legal(position, footprint=footprint, occupied_cells=occupied):
         return False
+    if creature and creature.summon.get('anchor'):
+        from .falling import supported
+        if supported(engine, creature, position):
+            return True
+        return (any(engine.grid.terrain_at((position.x+dx, position.y+dy, position.z), 'BLOCKED')
+                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+                or any(other is not creature and other.active and other.summon
+                       and other.summon['group'] == creature.summon['group']
+                       and engine.grid.distance_ft(position, other.position) <= 5 for other in actors))
     return True
 
 

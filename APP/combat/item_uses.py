@@ -478,3 +478,37 @@ def refinement_ac(engine, target):
                 if (is_worn_body_armor(item) or item.get("shield"))
                 for p in item.get("cultivated_properties", [])
                 if p["key"] == "refinement" and (plain or suppressed(engine, target.entity_id, item["key"], p["key"]))) or None
+
+
+def attune(ctx, eff):
+    """Exchange an attunement or lend one until the granting state ends."""
+    from .save_context import pick
+    from .typed_executor import active
+
+    engine, actor = ctx.engine, ctx.actor
+    held = active(engine, actor, 'attunement')
+    silent = list(held.data['rule']['items_suppressed'])
+    items = {i['key']: i for i in carry.carrying_of(engine, actor.entity_id)['items']}
+    if 'restore' in eff:
+        silent.append(eff['restore'])
+    elif 'store' in eff:
+        old, new = eff['store'], eff['retrieve']
+        if old in silent or new not in silent or items[new].get('body_slot') or items[old].get('attunement_slots', 0) < items[new]['attunement_slots']:
+            return
+        if not pick(engine, actor, 'attune', 'Exchange attunement', [new], subject=actor, labels={new: items[new]['name']}, intent=ctx.intent):
+            return
+        silent.append(old)
+        silent.remove(new)
+        for grant in list(actor.conditions.values()):
+            if {'type': 'attune', 'restore': old} in grant.data.get('on_expire', ()):
+                engine._update_condition_data(actor, grant, {**grant.data, 'on_expire': [{'type': 'attune', 'restore': new}]}, ctx.source)
+    else:
+        choices = {k: items[k]['name'] for k in silent if not items[k].get('body_slot')
+                   and carry.item_location(engine, actor, items[k])[0] in (actor.entity_id, 'stored')}
+        if not choices:
+            return
+        key, = pick(engine, actor, 'attune', 'Attune a treasure', list(choices), subject=actor, labels=choices, optional=False, intent=ctx.intent)
+        silent.remove(key)
+        grant = active(engine, actor, eff['until'])
+        engine._update_condition_data(actor, grant, {**grant.data, 'also_on_removal': True, 'on_expire': [{'type': 'attune', 'restore': key}]}, ctx.source)
+    engine._update_condition_data(actor, held, {**held.data, 'rule': {'items_suppressed': silent}}, ctx.source)

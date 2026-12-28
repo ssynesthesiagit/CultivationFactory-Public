@@ -468,12 +468,37 @@ def suppress_system(ctx: Any, row: dict[str, Any]) -> None:
                          prompt=f"{_effect_name(ctx)}: choose the cultivation system of {creature.display_name} to suppress.")
             chosen = picked[0] if picked else next(iter(options))
             label = options[chosen]
+        from .prefight import numbers
+        if (refined := creature.turn_flags.get("once_per_round:refinement")) and refined[0] == "Ignore suppression" and ctx.numbers["cl"] < numbers(ctx.engine, creature)["cl"] and (chosen == "all" or any(system_of(key_of(ctx.engine.action_catalog[k])) == chosen for k in refined[1])):
+            creature.turn_flags.pop("once_per_round:refinement")
+            continue
         rule = {"all": {"no_cp_spend": True, "no_cp_regain": True}, "resource": {"no_cp_regain": True},
                 "flight": {"flight_disabled": True}}.get(chosen, {})
         keep = {key: row[key] for key in ("duration", "expires_on", "repeat_save") if key in row}
-        run_effects(replace(ctx, target=creature, targets=[creature]),
-                    [{"type": "condition", "applies_to": "target", "condition": SEALED + _slug(chosen), **keep,
-                      "condition_data": {"label": f"Suppressed: {label}", "rule": rule, **({"lasts_while": row["lasts_while"]} if "lasts_while" in row else {})}}])
+        from .typed_reactions import _rows
+        from .typed_executor import block_reaction_move
+        sub = replace(ctx, target=creature, targets=[creature])
+        delay = False
+        if chosen in ("golden_core", "golden_core_form", "all") and creature.team_id != ctx.actor.team_id and creature.turn_flags.get("once_per_round:shelter") != ctx.engine.state.round_number and any("core_suppression" in d.get("against", ()) for d in _rows(ctx.engine, creature.entity_id, "defense")):
+            qi = "resource:core.qi"
+            choices = (["Delay (2 Qi)"] if creature.resources.get(qi, 0) >= 2 else []) + ["Shorten", "Move 10 feet"]
+            if any(z.active and z.owner_id == creature.entity_id and z.trigger_profile.get("name") == "Domain Armament" for z in ctx.engine.state.zones.values()):
+                choices.append("Domain Armament")
+            pick = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "shelter", creature.entity_id), creature, CHOICE + "suppress_system", choices, name="Shelter the Core", allow_decline=True)
+            if pick:
+                creature.turn_flags["once_per_round:shelter"] = ctx.engine.state.round_number
+                if pick[0] == "Domain Armament":
+                    chosen, label, rule = "domain_armament", "Domain Armament", {}
+                elif pick[0] == "Move 10 feet":
+                    block_reaction_move(replace(sub, actor=creature, target=ctx.actor), {"distance_ft": 10, "direction": "away"})
+                elif pick[0] == "Shorten" and isinstance(duration := keep.get("duration"), dict) and duration["kind"] == "rounds":
+                    keep["duration"] = {**duration, "amount": max(1, duration["amount"] - 1)}
+                elif pick[0].startswith("Delay"):
+                    ctx.engine._spend_resource(creature, qi, 2, ctx.source)
+                    delay = True
+        seal = {"type": "condition", "applies_to": "target", "condition": SEALED + _slug(chosen), **keep,
+                "condition_data": {"label": f"Suppressed: {label}", "rule": rule, **({"lasts_while": row["lasts_while"]} if "lasts_while" in row else {})}}
+        run_effects(sub, [{"type": "state", "name": "pending_seal", "applies_to": "target", "expires_on": "END_OF_CURRENT_TURN", "on_expire": [seal]} if delay else seal])
 
 
 # ------------------------------------------------------------------------------------------------ enforcing it

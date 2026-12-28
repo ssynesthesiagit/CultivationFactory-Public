@@ -581,10 +581,16 @@ def choose_failed_save_recipient(ctx: Any, row: dict) -> None:
     ids = ctx.damage_cache.pop('failed_recipients:' + row['key'], [])
     subjects = {aid: ctx.engine.state.actors[aid] for aid in ids
                 if aid in ctx.engine.state.actors and ctx.engine.state.actors[aid].active}
+    if reach := row.get("within_ft"):
+        subjects = {aid: other for aid, other in subjects.items() if ctx.engine._effect_distance(ctx.actor, other) <= reach}
     # An AI does not acquire knowledge of concealed creatures from a save receipt.
     if ai_controlled(ctx.engine, ctx.actor):
         subjects = {aid: subject for aid, subject in subjects.items() if located(ctx.engine, ctx.actor, subject)}
     if not subjects:
+        return
+    if row.get('all'):
+        for subject in subjects.values():
+            run_effects(ctx.on_hit_context(subject), row['effects'])
         return
     labels = {aid: subject.display_name for aid, subject in subjects.items()}
     selected = pick(ctx.engine, ctx.actor, row['key'], row['name'], list(subjects),
@@ -594,4 +600,12 @@ def choose_failed_save_recipient(ctx: Any, row: dict) -> None:
                            + ' '.join(str(e.get('evidence') or '') for e in row['effects']))
     if selected:
         subject = subjects[selected[0]]
+        if grant := row.get('gather'):  # one mark from each other failed recipient, only while it fits
+            from . import mark_limits
+
+            for other in subjects.values():
+                if mark_limits.count(ctx.engine, ctx.actor, subject, grant['mark']) >= mark_limits._cap(ctx, grant['stacking']):
+                    break
+                if other is not subject and mark_limits.spend(ctx.engine, ctx.actor, other, grant['mark'], ctx.source):
+                    run_effects(ctx.on_hit_context(subject), [grant])
         run_effects(replace(ctx, targets=[subject], target=subject), row['effects'])

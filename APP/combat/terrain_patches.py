@@ -150,6 +150,15 @@ def select_terrain_enemies(ctx, row):
                  if z.active and z.owner_id == ctx.actor.entity_id and z.source_definition_id == ctx.source), None)
     if zone is None:
         return
+    if row.get('spare_ally'):
+        from .save_context import pick
+        key = 'once_per_round:scene.spare.' + ctx.source
+        if key not in ctx.actor.turn_flags:
+            allies = {a.entity_id:a.display_name for a in ctx.engine.state.actors.values() if a.active and a is not ctx.actor and a.team_id == ctx.actor.team_id}
+            ctx.actor.turn_flags[key] = pick(ctx.engine, ctx.actor, 'terrain', ctx.action.display_name, list(allies), subject=ctx.actor, labels=allies, optional=False)
+        zone.trigger_profile['difficult_target_ids'] = [aid for aid in ctx.engine.state.actors if aid not in ctx.actor.turn_flags[key]]
+        record_zone_update(ctx.engine, zone)
+        return
     pool = [a for a in sorted(ctx.engine.state.actors.values(), key=lambda a:a.entity_id)
             if a.active and opposed(a, ctx.actor) and can_see(ctx.engine,ctx.actor,a)
             and zones._inside(ctx.engine,a,zone)]
@@ -273,7 +282,7 @@ def veil_zone(ctx: Any, effect: dict[str, Any]) -> None:
     heavy = "heavy" in [effect["terrain"].get(name) for name in zone.trigger_profile.get("terrain") or []]
     create_patch(ctx.engine, owner_id=ctx.actor.entity_id, source=ctx.source, center=zone.center,
                  radius_ft=zone.radius_cells * ctx.engine.grid.square_size_ft, cells=zone.affected_cells,
-                 effect={"name": ctx.action.display_name, "obscured": "heavy" if heavy else "light",
+                 effect={"name": ctx.action.display_name, "triggers": effect.get("triggers"), "obscured": "heavy" if heavy else "light",
                          "duration": {"kind": effect["duration"]}}, numbers=dict(ctx.numbers))
 
 

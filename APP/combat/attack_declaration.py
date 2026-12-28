@@ -73,7 +73,7 @@ def declare(engine, actor, target, source, intent, index=1, *, range_ft=None, co
         raise ValueError("redirection requires a source_id")
     if (redirected is None or not redirected.active or redirected.entity_id == actor.entity_id
             or not engine._line_of_sight_actor_to_actor(actor, redirected)
-            or (range_ft is not None and engine._effect_distance(actor, redirected) > range_ft)):
+            or (range_ft is not None and engine._effect_distance(actor, redirected) > answer.get("within_ft", range_ft))):
         raise ValueError("illegal redirected attack target")
     if type(cover) is not int or cover not in {0, 2, 5}:
         raise ValueError("redirection cover must be 0, 2 or 5")
@@ -131,14 +131,17 @@ def take_the_attack(engine: Any, attacker: Any, ally: Any, intent: Any, context:
         if (known_level(engine, bystander) or 0) < level:
             continue
         step = next(effect for effect in row["effects"] if effect.get("type") == "redirect_attack")
-        if step.get("onto") == "another":  # "redirect it into another legal target in range": of the reactor's choice
+        if step.get("onto") == "another":  # contest: win the opposed roll first; otherwise take an unsecured item when alone
             others = sorted((foe for foe in engine.state.actors.values() if foe is not ally and opposed(foe, bystander)
-                             and legal_target(engine, attacker, foe, range_ft)), key=lambda foe: (foe.current_hp, foe.entity_id))
+                             and legal_target(engine, attacker, foe, step.get("within_ft", range_ft))), key=lambda foe: (foe.current_hp, foe.entity_id))
             taker = others[0] if others else None
         else:
             taker = summons.nearest(engine, bystander, step["summon"], ally, step.get("within_ft")) if step.get("summon") else bystander
         if taker is None:
-            continue
+            from .theft import reachable
+            if not step.get("otherwise") or not reachable(engine, attacker, step["otherwise"]):
+                continue
+            taker = attacker
         steps = taker is bystander or "move_ft" in step  # else it changes places with the target
         stood, path = taker.position, None if steps else [taker.position]
         walks = reaction_walks(engine, taker, int(step.get("move_ft") or 0)) if steps else {}
@@ -162,6 +165,21 @@ def take_the_attack(engine: Any, attacker: Any, ally: Any, intent: Any, context:
             if not reactions._spend_generic(engine, bystander, row):
                 continue
             reactions.spend_reaction(engine, bystander, row)
+            if check := step.get("contest"):
+                from .ability_checks import select_check
+                from .typed_executor import resolve_opposed_check, run_effects
+                from .save_context import pick
+                ctx = reactions.generic_reaction_context(engine, bystander, attacker, row, intent)
+                ours = select_check(ctx, bystander, attacker, check, "actor", opposing=step["against"])
+                theirs = select_check(ctx, attacker, bystander, step["against"], "target", opposing=ours)
+                if not resolve_opposed_check(ctx, attacker, ours, theirs).success:
+                    return None
+                if not others:
+                    run_effects(ctx, [step["otherwise"]])
+                    return None
+                chosen = pick(engine, bystander, "redirect", row["name"], [a.entity_id for a in others], subject=attacker,
+                              labels={a.entity_id: a.display_name for a in others}, optional=False)
+                return {"source_id": row["feature_id"], "target_id": chosen[0], "within_ft": step["within_ft"]}
             commit_reaction_walk(engine, taker, row["feature_id"], path)
             reactions._run_generic_effects(engine, bystander, attacker, row, [e for e in row["effects"] if e is not step],
                                            intent, protects=ally, recipient=taker, attack_spec=spec)

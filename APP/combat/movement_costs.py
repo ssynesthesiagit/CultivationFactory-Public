@@ -210,3 +210,20 @@ def optional_displacement_distance(ctx, subject, row, maximum_ft):
         minimum=1, maximum=1, preferred=[str(feet[0])],
         prompt=f'{ctx.action.display_name}: choose how far to push {subject.display_name}, up to {maximum_ft} feet.')
     return int(picked[0]) if picked else 0
+
+
+def shared_direction(ctx, row):
+    """One bearing per activation, including vertical displacement on a three-dimensional board."""
+    from .save_context import pick
+    from .typed_executor import block_forced_movement, run_effects
+
+    if "_bearing" not in ctx.damage_cache:
+        choices = [*DIRECTIONS, "up", "down"]
+        bearing, = pick(ctx.engine, ctx.actor, "bearing", ctx.action.display_name, choices, subject=ctx.actor,
+                        labels={key: key.title() for key in choices}, optional=False, preferred=["up"], intent=ctx.intent)
+        ctx.damage_cache["_bearing"] = bearing
+    bearing = ctx.damage_cache["_bearing"]
+    if bearing == "up" and row.get("on_ascent"):
+        run_effects(ctx, row["on_ascent"])
+    block_forced_movement(ctx, {**row, "type": "forced_movement", "direction": "away" if bearing in DIRECTIONS else bearing,
+                                "heading": DIRECTIONS.get(bearing)})

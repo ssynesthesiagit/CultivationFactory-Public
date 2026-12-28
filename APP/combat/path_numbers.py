@@ -98,12 +98,18 @@ def compile_passives(info: dict[str, Any]) -> None:
                     action.parameters["typed"] = {**typed, "weapon": {**typed["weapon"], "damage_types": kinds}}
 
 
-def less_healing(engine, actor):
-    """How much less another creature's healing gives this one while its row's limits hold (a full pool, a state)."""
+def less_healing(engine, actor, *, consume):
+    """How much less another creature's healing gives this one while its row's limits hold.
+    On a real heal, run ``before`` effects before testing those limits (a full pool, a state)."""
     from .event_filters import ready
     from .typed_amounts import formula_value
 
-    return sum(formula_value(row["formula"], row)[0] for row in _rows(engine, actor, "less_healing") if ready(engine, actor, row))
+    rows = _rows(engine, actor, "less_healing")
+    for row in rows:
+        if consume and row.get("before"):
+            from .typed_reactions import _run_generic_effects
+            _run_generic_effects(engine, actor, actor, {**row, "numbers": row}, row["before"])
+    return sum(formula_value(row["formula"], row)[0] for row in rows if "formula" in row and ready(engine, actor, row))
 
 
 def drain_reduction(engine, actor, resource_id, drained):

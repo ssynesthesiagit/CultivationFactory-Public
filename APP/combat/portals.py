@@ -96,7 +96,7 @@ def _through_own(ctx: Any, row: dict[str, Any]) -> None:
 
 
 def move_mouth(ctx: Any, row: dict[str, Any]) -> None:
-    """"Move one Gate up to 30 feet to another legal space you can perceive": the user picks the mouth, then its square."""
+    """"Move one Gate up to 30 feet to another legal space you can perceive": inside restricts either mouth to another owned area."""
     from . import zones
     from .needle import CHOICE, ask, cell_id, checkpoint_id, position_of
 
@@ -104,13 +104,25 @@ def move_mouth(ctx: Any, row: dict[str, Any]) -> None:
     zone = zones.owned(engine, actor, row["name"].lower())[-1]
     near, far = _mouths(zone)
     taken = engine._occupied_volumes_except(actor.entity_id) | set(engine._actor_volume(actor))
-    spots = {cell_id(cell): (mouth, cell) for mouth in (near, far) for cell in engine.grid.cells_in_radius(mouth[0], row["distance_ft"] // engine.grid.square_size_ft)
+    if row.get('inside'):
+        from .save_context import pick
+        cells = {c for area in zones.owned(engine, actor, row['inside']) for c in area.affected_cells}
+        ends = {f'Gate at {m[0].x},{m[0].y}': m for m in (near, far)}
+        answer = pick(engine, actor, 'mouth', row['name'], list(ends), subject=actor, intent=ctx.intent)
+        if not answer:
+            return
+        places = ((ends[answer[0]], c) for c in sorted(cells, key=lambda p: (p.x, p.y, p.z)))
+    else:
+        places = ((m, c) for m in (near, far) for c in engine.grid.cells_in_radius(m[0], row["distance_ft"] // engine.grid.square_size_ft))
+    spots = {cell_id(cell): (mouth, cell) for mouth, cell in places
              if engine.grid.volume_legal(cell, occupied_cells=taken) and cell not in zone.affected_cells and engine._line_of_sight_actor_to_cell(actor, cell)}
+    if not spots:
+        return
     chosen = ask(engine, ctx.intent, checkpoint_id(engine, "move_mouth", actor.entity_id), actor, CHOICE + "teleport_destination", list(spots),
                  allow_decline=True, name=row["name"], prompt=f"{row['name']}: choose where one of the two openings goes.")
     if not chosen:
         return
-    mouth, aim = spots[chosen[0]][0], position_of(chosen[0])
+    mouth, aim = spots[chosen[0]]
     moved = [aim] if mouth is far else [*far]
     zone.affected_cells = (*(near if mouth is far else [aim]), *moved)
     zone.trigger_profile["far_end"] = [[c.x, c.y, c.z] for c in moved]

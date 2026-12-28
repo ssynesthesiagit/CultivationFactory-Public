@@ -748,7 +748,7 @@ def handling(engine: Any, actor: Any, row: dict[str, Any]) -> dict[str, str]:
                 item.get("shield") or weapon and engine.action_catalog[weapon].parameters["typed"].get("proficient")
                 or row.get("release_area") and not weapon and not item.get("body_slot")):
             found["release"][key] = f"Release {item['name']}"
-        if "store" in ways and len(away) < by_cl(row["slots_by_cl"], level, 0) and can_drop(engine, actor, key) \
+        if "store" in ways and (row.get("exchange_spent") or len(away) < by_cl(row["slots_by_cl"], level, 0)) and can_drop(engine, actor, key) \
                 and pounds(item.get("weight_lb")) <= by_cl(row["pounds_by_cl"], level, 0):
             found["store"][key] = f"Store {item['name']}"
     return {f"{way}|{key}": label for way, rows in found.items() if way in ways for key, label in rows.items()}
@@ -766,6 +766,13 @@ def handle_item(ctx: Any, row: dict[str, Any]) -> None:
     for subject in default_subjects(ctx, row):
         changed = set()
         choices = handling(engine, subject, row)
+        if row.get('exchange_spent'):
+            # Take the retrieval menu before storing: the outgoing item cannot answer its own exchange.
+            outgoing = next((item['key'] for item in carrying_of(engine, subject.entity_id)['items']
+                             if 'store|' + item['key'] in choices and item['item_id'].endswith('.' + ctx.typed['spent'].split('.')[-1])), None)
+            if not outgoing:
+                continue
+            choices = {key: label for key, label in choices.items() if key.startswith('retrieve|')}
         if not choices:
             continue
         while choices:
@@ -776,7 +783,12 @@ def handle_item(ctx: Any, row: dict[str, Any]) -> None:
                          allow_decline=optional, automatic_options=[choice for choice in choices if choice.startswith(("draw|", "retrieve|", "don|", "call|", "fall|"))],
                          prompt=row["as"] if row.get("release_area") else f"{ctx.action.display_name}: {'choose what you put into it before the fight.' if row.get('any') else 'choose the item.'}")
             for way, key in (choice.split("|", 1) for choice in picked):
+                if row.get('exchange_spent'):
+                    _handle(ctx, subject, 'store', outgoing, row)
                 _handle(ctx, subject, way, key, row)
+                if row.get("attune"):
+                    from .item_uses import attune
+                    attune(ctx, {"store": outgoing, "retrieve": key})
                 changed.add(key)
             if not row.get("kit") or not picked:
                 break
@@ -1136,6 +1148,8 @@ def versatile_die_sides(engine: Any, actor: Any, action: Any) -> int | None:
 def weapon_allowed(engine: Any, actor: Any, action: Any, *, effect: dict[str, Any] | None = None) -> bool | None:
     if not supports_grips(engine, actor):
         return None
+    if (action.parameters.get("typed") or {}).get("body_twin") and pair_attack(action):
+        return bool(free_hands(engine, actor)) and any("offhand:body" in (engine.action_catalog[k].parameters["typed"].get("opens") or ()) for k in weapon_grips(engine, actor))
     requirement = weapon_requirement(engine, action, effect=effect)
     if requirement is None:
         return None
@@ -1153,6 +1167,9 @@ def weapon_allowed(engine: Any, actor: Any, action: Any, *, effect: dict[str, An
     # their own resting grip and genuinely empty hands.
     typed = action.parameters.get("typed") or {}
     if pair_attack(action):
+        if free_hands(engine, actor) and any((t := engine.action_catalog[k].parameters.get("typed")) and t.get("body_twin")
+                                            and set(t.get("opens", ())).intersection(typed.get("uses", ())) for k in actor.action_ids):
+            return True
         grips = [owners for p, owners in occupied.items() if p in hand_parts(engine, actor)]
         if sum(len(owners) == 1 and owners[0].startswith("weapon:") for owners in grips) < count:
             return False

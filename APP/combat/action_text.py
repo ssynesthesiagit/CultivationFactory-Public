@@ -723,7 +723,7 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
             return f"{'the next attack' if effect.get('shared_next_attack') else 'each attack'} against {who[:1].lower()}{who[1:]} has {kind.capitalize()}{_tail(when)}"
         moment = str(effect.get("roll")).startswith("triggering") or typed.get("forged_from") and (rolls.startswith(("this ", "triggering")) or not (effect.get("roll_target") or {}).get("kind"))
         return f"{who} has {kind.capitalize()} on {rolls}{_tail(when)}" if rolls and (typed.get("trigger") or not moment) else ""
-    if kind == "rider_step":
+    if kind == "rider_step" and "distance_ft" in effect:  # a change to somebody else's step names no distance of its own
         quiet = " without provoking Opportunity Attacks" if effect.get("no_oa") or effect.get("no_oa_from_target") else ""
         return f"{who} moves up to {_distance(by_cl(effect.get('distance_by_cl'), typed['numbers'], effect['distance_ft']))}{quiet}"
     if kind == "remove_condition":
@@ -1538,7 +1538,7 @@ def escape_option(ctx: Any, row: dict[str, Any]) -> None:
             data["skill_proficiency"] = 1
         if row.get("cultivation"):
             data["cultivation"] = "or" if row["cultivation"] == "or" else 1
-        for name in ("price", "keeps_hold", "advantage"):
+        for name in ("price", "keeps_hold", "advantage", "check_mode"):
             if row.get(name):
                 data[name] = row[name]
         if row.get("on_success"):
@@ -1690,7 +1690,7 @@ def attempt(ctx: Any, roller: Any, held: Any, key: str, record: Any) -> bool:
             cultivated = int(own["pb"]) + int(own["key_mod"])
             bonus = max(bonus, cultivated) if data["cultivation"] == "or" else cultivated
         success = resolve_escape_check(
-            check_ctx, {"bonus": bonus},
+            check_ctx, {"bonus": bonus, "check_mode": data.get("check_mode")},
             dc, grips, tuple(sorted(hazards)), target_id=held.entity_id, source_id=record.source_definition_id,
             source_actor_id=record.source_actor_id, check_ability=ability, check_skill=_skill(data, ability) or None,
             check_name=f"{data.get('name') or 'Hold'}: {_ABILITY.get(ability, ability)}"

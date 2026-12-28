@@ -250,6 +250,11 @@ def _rise(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
 
 
 def zero_hp(engine: Any, target: Any, source_id: str, intent: Any) -> str | None:
+    for shelter in list(target.conditions.values()):
+        if shelter.condition_id == typed_executor.CONDITION_PREFIX + "sheltering":
+            rider = engine.state.actors[shelter.source_actor_id]
+            engine._remove_condition_instance(rider, shelter.data["passenger"], source_id)
+            engine._remove_condition_instance(target, shelter.instance_id, source_id)
     stable = any(rule.get("stable") for rule in typed_executor.condition_rules(target))  # an effect on it keeps it stable
     traits = rows(engine, target)
     if "disperses" in traits:

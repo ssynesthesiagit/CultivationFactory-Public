@@ -533,13 +533,13 @@ def apply(ctx: Any, row: dict[str, Any]) -> None:
                                     expires_on=expires, data={**record, "expires": record["expires"] or expires or ""})
 
 
-def critical_ranges(engine: Any, attacker: Any, weapon: str | None, target: str) -> list[int]:
+def critical_ranges(engine: Any, attacker: Any, weapon: str | None, target: str, role=None) -> list[int]:
     """The critical ranges a "critical" row gives this weapon's attacks on ``target``: 19 for "crits on 19-20", 21 for "cannot".
     A "next" one is spent by the attack that reads it."""
     from .condition_requirements import remove_instance
 
     held = [c for c in attacker.conditions.values() if c.condition_id == ROLL_RECORD and (c.data or {}).get("roll") == "critical"
-            and _record_matches(c.data, (None,), target, None, None, weapon)]
+            and (c.data.get("scope") or {}).get("pair_role", role) == role and _record_matches(c.data, (None,), target, None, None, weapon)]
     for c in held:
         if c.data.get("consume") == "next":
             remove_instance(engine, attacker, c.instance_id, c.source_definition_id or "system:roll_modifier.consumed")
@@ -587,6 +587,10 @@ def roll_modifiers(engine: Any, creature: Any, roll: str, source: str | None = N
             continue
         if scope.get("aspect") and _typed(engine, source).get("aspect") != scope["aspect"]:
             continue
+        if scope.get("weapon_group"):
+            from .factory_compiler import in_group
+            if not in_group(_typed(engine, weapon), scope["weapon_group"]):
+                continue
         if roll == "save_dc" and (target is None) == bool(data.get("kinds") or data.get("against") or scope.get("target")):
             continue  # the DC is raised for everyone at once, or for each creature of these "kinds" and each save "against" this
         if roll in ("check", "checked") and data.get("checks") and check not in data["checks"]:  # only these checks ("Cultivation Check")

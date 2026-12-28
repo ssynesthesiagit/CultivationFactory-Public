@@ -122,7 +122,9 @@ def test_rider_and_horse_guard_each_other():
     f = fight(RIDER + "RIDER_PACKAGE")
     horse = mounts.mount_of(f.e, f.me)
     horse.maximum_hp = horse.current_hp = 100
-    f.save(horse.entity_id, "DEX", success=False, on_fail=[{"type": "damage", "flat": 20, "applies_to": "target", "damage_types": ["fire"]}])
+    script(f.e, [1, 1])
+    f._give(horse.entity_id, {"type": "save", "ability": "dex", "applies_to": "target", "on_success": [{"type": "half_damage", "applies_to": "target"}],
+                              "on_fail": [{"type": "damage", "flat": 20, "applies_to": "target", "damage_types": ["fire"]}]})
     assert horse.current_hp == 90
     f = fight(BEAST + "meat_shield_bonus_action_0_cp")
     horse = mounts.mount_of(f.e, f.me)

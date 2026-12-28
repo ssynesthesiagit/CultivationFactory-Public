@@ -150,6 +150,10 @@ def long_range_shot(engine, actor, target, typed):
     from .attack_reach import farther
     normal = farther(engine, actor, int(typed.get('range_ft') or 0), typed)
     if distance > normal:
+        if typed.get('thrown_equipment'):
+            from .typed_executor import condition_rules
+            if any(row.get('thrown_no_long_penalty') for row in condition_rules(actor, engine=engine)):
+                return None
         return distance, normal, typed['long_range_ft']
     return None
 

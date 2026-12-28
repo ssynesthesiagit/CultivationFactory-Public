@@ -400,7 +400,8 @@ def object_target_actions(info: dict[str, Any]) -> list[Any] | None:
     for row in info.get("actions") or []:
         typed = (row.parameters or {}).get("typed") or {}
         attack = next((eff for eff in typed.get("effects") or [] if isinstance(eff, dict) and eff.get("type") == "attack"), {})
-        if (attack.get("object_target") in ("unattended", "any") and row.target_kind not in ("OBJECT", "CELL")
+        carried = typed.get("carries") and any(r.get("carried_property") and _names(r, typed) for r in info["passives"])
+        if ((carried or attack.get("object_target") in ("unattended", "any")) and row.target_kind not in ("OBJECT", "CELL")
                 and not row.source_definition_id.endswith("#object")):
             out.append(row.model_copy(update={"source_definition_id": row.source_definition_id + "#object",
                                             "display_name": row.display_name + " (at an object)", "target_kind": "OBJECT",
@@ -459,6 +460,8 @@ def _names(row: dict[str, Any], typed: dict[str, Any]) -> bool:
     """Whether an "object_damage" row speaks for this technique: the ability itself or one of its parts, or every ability of an
     Aspect ("aspect": "Sound talents deal double damage to ...")."""
     source = str(typed.get("source") or "")
+    if prop := row.get("carried_property"):
+        return bool(typed.get("carries") and prop in (typed.get("weapon") or {}).get("properties", "").lower())
     if row.get("aspect"):
         return row["aspect"] == typed.get("aspect")
     return source == row["feature_id"] or source.startswith(row["feature_id"] + "#")
@@ -913,7 +916,14 @@ def expire_marks(engine: Any, actor: Any) -> None:
 
 
 def object_attack(ctx: Any, eff: dict[str, Any]) -> None:
-    """Never run through run_effects (the object candidate goes to object_action); a creature aimed at gets nothing."""
+    """A binding or other incidental object has a fixed AC, not a map body. Map objects go to object_action."""
+    if "fixed_ac" in eff:
+        from .typed_executor import run_effects
+        from .weapon_delivery import with_own_strike
+        shot = with_own_strike(ctx, eff["strike_with"])
+        if attack_object_roll(shot, None, fixed_ac=eff["fixed_ac"])[0]:
+            run_effects(ctx, eff["on_hit"])
+        return
     ctx.rider("An object attack needs an object to aim at.")
 
 
@@ -1218,13 +1228,14 @@ def object_attack_damage_bonus(ctx: Any, obj: Any, attack_kind: str, dice: Any) 
     return 0
 
 
-def attack_object_roll(ctx: Any, obj: Any, index: int = 0, *, modes: Any = ()) -> tuple[bool, int]:
+def attack_object_roll(ctx: Any, obj: Any, index: int = 0, *, modes: Any = (), fixed_ac=None) -> tuple[bool, int]:
     """One attack roll against the object's AC (a natural 20 hits, a natural 1 misses; cover does not apply to an object).
     Shared by this module and death_decay.py (Rotting Grasp). ``modes`` adds the caller's own printed attack modes (The One
     Opening Beneath Heaven rolls with Advantage); native conditions and modifiers still contribute through direct_attack_mode.
     Recorded as ATTACK_ROLLED, which the fight feed reads as "... vs Wooden door (AC 15): ... Hit/Miss."""
     engine, actor = ctx.engine, ctx.actor
     bonus = attack_roll_bonus(ctx)
+    modes = (*modes, *(row["mode"] for row in _rows(engine, actor.entity_id, "attack") if "mode" in row))
     if (opening := (getattr(obj, "component", None) or {}).get("opening")) and actor.team_id == opening[0]:
         from .gate2_runtime_models import DiceSpec
         bonus += engine.roller.roll(DiceSpec(count=1, sides=opening[1], modifier=0), actor_id=actor.entity_id,
@@ -1247,16 +1258,17 @@ def attack_object_roll(ctx: Any, obj: Any, index: int = 0, *, modes: Any = ()) -
     )
     engine._record_roll(roll)
     natural = int(roll.natural_result or 0)
-    hit = natural != 1 and (natural == 20 or roll.total >= int(obj.ac))
+    ac = int(obj.ac) if obj is not None else fixed_ac
+    hit = natural != 1 and (natural == 20 or roll.total >= ac)
 
     if isinstance(obj, WallSection):
         engine._append_event("CHECK_ROLLED", ctx.source, actor_id=actor.entity_id, target_ids=(),
-                             payload={"actor": roll.model_dump(mode="json"), "dc": int(obj.ac), "success": hit, "check": "Attack on a wall section",
+                             payload={"actor": roll.model_dump(mode="json"), "dc": ac, "success": hit, "check": "Attack on a wall section",
                                       "zone_id": obj.zone.zone_id, "cell": [obj.position.x, obj.position.y]})
         return hit, natural
-    engine._append_event("ATTACK_ROLLED", ctx.source, actor_id=actor.entity_id, target_ids=(obj.object_id,),
-                         payload={**roll.model_dump(mode="json"), "modified_total": int(roll.total), "target_ac": int(obj.ac), "cover_bonus": 0,
-                                  "provisional_hit": hit, "object_id": obj.object_id})
+    engine._append_event("ATTACK_ROLLED", ctx.source, actor_id=actor.entity_id, target_ids=(obj.object_id,) if obj else (),
+                         payload={**roll.model_dump(mode="json"), "modified_total": int(roll.total), "target_ac": ac, "cover_bonus": 0,
+                                  "provisional_hit": hit, **({"object_id": obj.object_id} if obj else {})})
     return hit, natural
 
 
@@ -1366,7 +1378,7 @@ def _direct(ctx: Any, obj: Any, row: dict[str, Any]) -> None:
         damage = {**damage, "damage_types": kinds}
     if damage is not None:
         amount, kind = typed_executor.damage_roll(ctx, damage)
-        dice = ctx.dice(typed_executor._effect_dice(ctx, damage))
+        dice = DiceSpec(**ctx.typed["weapon"]["damage"]) if damage.get("weapon_damage") else ctx.dice(typed_executor._effect_dice(ctx, damage))
         if row.get("maximum"):
             amount = dice.count * dice.sides + dice.modifier
         if natural == 20 and isinstance(dice, DiceSpec):
@@ -1381,8 +1393,26 @@ def _direct(ctx: Any, obj: Any, row: dict[str, Any]) -> None:
             amount += int(ctx.numbers.get("pb") or 0)  # Resonant Note: "add your Proficiency Bonus to the damage"
         if row.get("add_pb"):
             amount += int(ctx.numbers.get("pb") or 0)  # Black Trace's Crack: "If the target is an object ... additional Ruin damage equal to your PB"
-        result = deal(ctx.engine, ctx.actor, obj, [(int(amount), str(kind).upper())], ctx.source, ignore_threshold=any(one.get("ignore_threshold") for one in (row, *more)),
-                      reduce_threshold=row.get("reduce_threshold", 0), ignore_resistance=any(one.get("ignore_resistance") for one in (row, *more)), multiplier=2 if double else 1)
+        packets, choice = [], {}
+        if options := row.get("hit_choices"):
+            from . import typed_reactions, object_placement
+            from .save_context import pick
+            for part in attack["on_hit"]:
+                if part is not damage and part["type"] == "damage" and eligible(ctx, part):
+                    packets.append(typed_executor.damage_roll(ctx, part))
+            if ctx.engine.state.current_actor_id == ctx.actor.entity_id and not typed_reactions._once_used(ctx.engine, ctx.actor, row) and _paid(ctx, row):
+                amount += typed_executor.damage_roll(ctx, {**damage, "dice_only": True})[0]
+                offered = [label for label, opt in options.items() if not opt.get("distance_ft") or obj.unattended and obj.object_id in ctx.engine.state.objects]
+                chosen, = pick(ctx.engine, ctx.actor, "object_upgrade", row["label"], offered, subject=ctx.actor, optional=False)
+                choice = options[chosen]
+                if choice.get("dice"):
+                    packets.append(typed_executor.damage_roll(ctx, choice))
+        packets.insert(0, (int(amount), str(kind).upper()))
+        result = deal(ctx.engine, ctx.actor, obj, packets, ctx.source, ignore_threshold=any(one.get("ignore_threshold") for one in (row, *more, choice)),
+                      reduce_threshold=row.get("reduce_threshold", 0), ignore_resistance=any(one.get("ignore_resistance") for one in (row, *more)),
+                      ignore_resistance_types=(kind,) if choice.get("ignore_resistance") else (), multiplier=2 if double else 1)
+        if choice.get("distance_ft") and not result.get("destroyed"):
+            object_placement.move_object(ctx, ctx.engine.state.objects[obj.object_id], choice["distance_ft"], row["label"])
         _destroyed(ctx, obj, more, result)
         unmaking.overdraw_object(ctx, obj)
     if extras:
@@ -1589,6 +1619,9 @@ def technique_used(ctx: Any) -> None:
             each[0] = (each[0][0] + _added(ctx, upgrades, DiceSpec(count=1, sides=max(2, sides), modifier=0)), each[0][1])
         more = not row.get("double_for") or any(tagged(tag) for tag in row["double_for"])
         double = 2 if row.get("double") and more or any(one.get("double") for one in upgrades) else 1
+        for one in upgrades:
+            if excluded := one.get("exclude_damage"):
+                each = [(amount, kind) for amount, kind in each if kind not in excluded]
         return each, int(row.get("multiplier") or double) if more else double, upgrades
 
     for obj in struck:

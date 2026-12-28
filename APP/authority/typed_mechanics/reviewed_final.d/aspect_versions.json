@@ -336,7 +336,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a84f9e342cf46fe7a27adb67b604ee3abd6bdcad71c3cf492b45ae9913a41224",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -357,6 +357,17 @@
        "kind": "hours",
        "amount": 8,
        "concentration": true
+      }
+     }
+    },
+    {
+     "of": [
+      "PROTECTION_BASE_WARD"
+     ],
+     "zone": {
+      "profile": {
+       "counts_as": "ward",
+       "ends_on_departure": true
       }
      }
     }
@@ -476,7 +487,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "2ca2c09e8cd81abdbaacf9b84d5131b600af6f94202f9edbd355765e8ffb0531",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -493,7 +504,18 @@
    "upgrades": [
     {
      "of": [
-      "FIRE_BASE_IGNITE"
+      "FIRE_BASE_IGNITE",
+      "FIRE_TAL_FLAME_LASH",
+      "FIRE_TAL_SCORCHING_RAY_ART",
+      "FIRE_TAL_BURN_THROUGH",
+      "FIRE_TAL_FIREBALL_ART",
+      "FIRE_TAL_INCINERATING_LANCE",
+      "FIRE_TAL_CROWN_OF_INFERNO",
+      "tianxia.talent.fire.fire_sovereign_incarnation",
+      "tianxia.talent.fire.heaven_piercing_flame_lance",
+      "tianxia.talent.fire.sun_devouring_firestorm",
+      "tianxia.talent.fire.first_spark_that_burned_the_sky",
+      "tianxia.talent.fire.draw_the_wildfire_home"
      ],
      "damage": {
       "step": -1,
@@ -531,6 +553,34 @@
        }
       ]
      }
+    }
+   ],
+   "answers": [
+    {
+     "name": "Hearth Flame",
+     "activation": {
+      "economy": "no_action",
+      "trigger_reading": {
+       "kind": "ally_damaged",
+       "where": {
+        "by": "self",
+        "types": [
+         "fire"
+        ]
+       }
+      }
+     },
+     "allow_self_source": true,
+     "free": true,
+     "once": "scene",
+     "optional": true,
+     "effects": [
+      {
+       "type": "immunity",
+       "applies_to": "ally",
+       "duration": "instant"
+      }
+     ]
     }
    ]
   },
@@ -879,7 +929,7 @@
       "dart",
       "needle",
       "knife",
-      "sling"
+      "dan_gong"
      ],
      "effects": [
       {
@@ -913,7 +963,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "698b923cbfc5039a395bdd48a3d187c828829c93c4a725cadc05557a6e482d58",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -962,7 +1012,7 @@
       "version.barrage.hidden_weapon_scripture",
       "version.barrage.mobile_fusillade"
      ],
-     "needs": "wielding thrown,dart,needle,knife,sling"
+     "needs": "wielding thrown,dart,needle,knife,dan_gong"
     }
    ]
   },
@@ -989,12 +1039,12 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "30e6fee8c3ad27e88b3113eb9a5c9192bd89af1ebf529f802fdd185ce9d0eeaf",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
       "of": [
-       "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz",
+       "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz#distracting_shot",
        "tianxia.talent.barrage.redirection_blitz"
       ],
       "from_cl": 1
@@ -1039,7 +1089,7 @@
       "version.barrage.hidden_weapon_scripture",
       "version.barrage.mobile_fusillade"
      ],
-     "needs": "wielding bow,crossbow"
+     "needs": "wielding bow+not dan_gong"
     }
    ]
   },
@@ -1066,7 +1116,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "f016be606e6d6b60fd42c569eb021c3e283cc1935ac37ca63427bc8861742562",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.barrage.blowback_barrage_mobile_barrage_blitz#mobile_barrage": 1
@@ -1916,15 +1966,21 @@
    ]
   },
   "version.brute.living_battering_ram": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "charge",
+     "distance_ft": "half_speed",
+     "ignore_target": true
+    }
+   ],
    "modifier": null,
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "reviewed_final"
+    "economy": "action",
+    "needs_target": "charge half_speed"
    },
-   "range": null,
+   "range": {
+    "kind": "sight"
+   },
    "area": null,
    "cost": [],
    "use_limit": null,
@@ -1933,12 +1989,14 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
+   "target": {
+    "kind": "enemy"
+   },
    "after": null,
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "f24190e42ea9a5255fe2d9991d7918170440bf17ef1ebdca2eab4229a32fc588",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "never": [
      "TAL_BRUTE_ROBBERY"
@@ -1951,7 +2009,26 @@
       "from_cl": 1
      }
     ]
-   }
+   },
+   "upgrades": [
+    {
+     "of": [
+      "version.brute.living_battering_ram"
+     ],
+     "contest_from": "BRUTE_BASE_OVERRUN",
+     "win_from": "BRUTE_BASE_BRUTAL_SHOVE",
+     "choose_modifier": "Manhandle",
+     "after_win": [
+      {
+       "type": "charge",
+       "pass_target": true
+      }
+     ]
+    }
+   ],
+   "tags": [
+    "shove"
+   ]
   },
   "version.brute.tether_tyrant": {
    "effects": [
@@ -1995,7 +2072,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "48913eeff1e625e378662f265253ea9c28f5b051f70fab36e8ba67ac8f92bb7c",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -2374,7 +2451,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "d8be459490a209d40689fcfa3f7c092442c160fdfe3a9a9ed3be9c13d7704d17",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -2440,6 +2517,34 @@
        "force"
       ]
      }
+    },
+    {
+     "of": [
+      "tianxia.talent.daemonic_cultivation.black_sun_over_the_dantian_corrupt_the_righteous_law#corrupt_the_righteous_law"
+     ],
+     "by_label": {
+      "": {
+       "effects": [
+        {
+         "type": "state",
+         "name": "corrupted_save",
+         "applies_to": "target",
+         "duration": "until_removed",
+         "next_save": true,
+         "rule": {
+          "no_save_advantage": [
+           "STR",
+           "DEX",
+           "CON",
+           "INT",
+           "WIS",
+           "CHA"
+          ]
+         }
+        }
+       ]
+      }
+     }
     }
    ]
   },
@@ -2466,10 +2571,15 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "de469c9d1213bd787b7e98f0abc780b6146676a5326974c11cbda2e286965fa9",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "without": [
-     "DARK_BASE_DARKNESS"
+     "DARK_BASE_DARKNESS",
+     "tianxia.talent.dark.darkness_augments_utility#greater_darkness",
+     "tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness#creeping_lethargy",
+     "tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness#disorienting_darkness",
+     "tianxia.talent.dark.eclipse_of_the_black_sun_midnight#eclipse_of_the_black_sun",
+     "tianxia.talent.dark.court_of_endless_night_darkness_domain#domain"
     ],
     "gives": [
      {
@@ -2486,7 +2596,24 @@
       "from_cl": 1
      }
     ]
-   }
+   },
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.dark.night_sovereign_incarnation_sovereign_form"
+     ],
+     "drop": [
+      "zone"
+     ]
+    },
+    {
+     "of": [
+      "TAL_DARK_MELD",
+      "tianxia.talent.dark.rapid_meld_cl_5"
+     ],
+     "needs": "low_light|magical_darkness|inside darkness"
+    }
+   ]
   },
   "version.dark.shadow_dependence": {
    "effects": [],
@@ -2666,7 +2793,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "f79b661cac36c6a7dc87388e39eea3f430e18b10e70cdd33eeffc9221d0dca5e",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -2682,7 +2809,13 @@
      "of": [
       "TAL_DEATH_WITHERING_HAND"
      ],
-     "at_most_ft": 5
+     "at_most_ft": 5,
+     "effects": [
+      {
+       "type": "origin_choice",
+       "summon": "death"
+      }
+     ]
     },
     {
      "of": [
@@ -2699,7 +2832,28 @@
    ]
   },
   "version.destruction.visible_calamity_scripture": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "state",
+       "name": "visible_calamity",
+       "label": "Visible Calamity",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "rule": {
+        "hiding_denied": [
+         "visual_concealment",
+         "sound_reliance"
+        ]
+       }
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -2721,15 +2875,34 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "ce27791d053d93b5c8bd7fbb3d86f39e34698720f895b370d8c950aeb39b8b5b",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
-    "brings": {
-     "tianxia.talent.destruction.blast_discipline#controlled_ruin": 1
-    }
+    "gives": [
+     {
+      "of": [
+       "tianxia.talent.destruction.blast_discipline#controlled_ruin",
+       "tianxia.talent.destruction.blast_shapes#calamity_pearl"
+      ],
+      "from_cl": 1
+     }
+    ]
    }
   },
   "version.destruction.merciful_breaker_scripture": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_kill",
+     "by": "self",
+     "optional": true,
+     "effects": [
+      {
+       "type": "stabilize",
+       "applies_to": "target"
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -2751,7 +2924,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "01b1fabbc3e3a936dc61881b09321cc44c0af306d05c15295d2cfd2c4b063f8b",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.destruction.blast_types#withering_break",
@@ -2785,7 +2958,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "f2beb3f6b0d0cdb4992bba0c22202cf7668a3cb0ce2ff89f645b6da307c0774c",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -2941,7 +3114,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a72d07d01e7cf68c3c0efc61903881ad6c4db7a1118a20ed511d637f21210c0f",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.dreams.nightmare_glimpse_nightmare",
@@ -3695,7 +3868,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "d6b80b1b3bb50fbc57f9a57764421bcc912cb6f021a9949c87761aef27430874",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -3939,6 +4112,19 @@
        "square": true
       }
      ]
+    },
+    {
+     "type": "on_event",
+     "event": "turn_start",
+     "by": "self",
+     "effects": [
+      {
+       "type": "move_zone",
+       "zone_name": "Conflagration",
+       "max_ft": 10,
+       "drift": true
+      }
+     ]
     }
    ],
    "modifier": null,
@@ -3962,7 +4148,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "87ea2ff8525280d1659b7b11526e35b2f8daf09cd4175d13340c0a2c315a14ef",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -4125,7 +4311,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "4091359318c4feccba24f69c9a18fae56f1fedfcb4d70556545a0fba02378e30",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.force.sundering_pressure_impact_augment_1_cp",
@@ -4159,13 +4345,28 @@
       "plus": {
        "hp": "pb"
       }
+     },
+     "zone": {
+      "at_once": 2,
+      "profile": {
+       "counts_as": "force barrier"
+      }
      }
     }
    ]
   },
   "version.destruction.unadorned_calamity_scripture": {
    "effects": [],
-   "upgrades": [{"of": ["TAL_DESTRUCTION_DESTRUCTIVE_BLAST"], "damage": {"each": 1}}],
+   "upgrades": [
+    {
+     "of": [
+      "TAL_DESTRUCTION_DESTRUCTIVE_BLAST"
+     ],
+     "damage": {
+      "each": 1
+     }
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -4567,11 +4768,20 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "22eb5151845a82126584302e7f89012606fc005c6ffefcc9569665794c336b61",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
-    "brings": {
-     "tianxia.talent.formations.formation_compass_disrupt_node_breaking#formation_compass": 1
-    }
+    "gives": [
+     {
+      "of": [
+       "tianxia.talent.formations.formation_compass_disrupt_node_breaking#formation_compass",
+       "tianxia.talent.formations.formation_compass_disrupt_node_breaking#disrupt_node"
+      ],
+      "from_cl": 1
+     }
+    ],
+    "never": [
+     "tianxia.talent.formations.hidden_nodes_triggered_array_borrowed_geometry_prepared"
+    ]
    }
   },
   "version.formations.sect_architect_scripture": {
@@ -4690,7 +4900,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "65052b40bb0d89ec41d11d77b352583c751af9f648429c46f2efdec21f628d03",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -4742,14 +4952,20 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "f3ec2f58dd143e43c29b65e55cd33d1e75902ce37574524446f8a54ec9e2093f",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.gravity.world_crushing_pressure_event_horizon_prison_ten_thousand_weight_body#ten_thousand_weight_body"
     ],
-    "brings": {
-     "tianxia.talent.gravity.weight_arts#feather_body": 1
-    }
+    "gives": [
+     {
+      "of": [
+       "tianxia.talent.gravity.weight_arts#feather_body",
+       "tianxia.talent.gravity.weight_arts#light_body_flurry"
+      ],
+      "from_cl": 1
+     }
+    ]
    }
   },
   "version.gravity.fallen_star_scripture": {
@@ -4791,11 +5007,17 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "fbbf2708c7710ef30947180e1c80d2c33729a78b87b11e4e90d58c0de3935173",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
-    "brings": {
-     "tianxia.talent.gravity.weight_arts#falling_hammer": 1
-    }
+    "gives": [
+     {
+      "of": [
+       "tianxia.talent.gravity.weight_arts#falling_hammer",
+       "tianxia.talent.gravity.weight_arts_counters#reverse_gravity_step"
+      ],
+      "from_cl": 1
+     }
+    ]
    },
    "upgrades": [
     {
@@ -4839,12 +5061,18 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "bec2ec41cfcc40c671f584b1aa63d9a8f86b7fe8129aecac79b8d1df6f39bed9",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "without": [
      "GUARDIAN_BASE_CHALLENGE_PRACTICE",
      "GUARDIAN_BASE_PATROL_PRACTICE"
-    ]
+    ],
+    "repeats": {
+     "tianxia.talent.guardian.deep_reservoir_up_to_2": [
+      "tianxia.talent.guardian.deep_reservoir_up_to_2#second",
+      "tianxia.talent.guardian.deep_reservoir_up_to_2#third"
+     ]
+    }
    }
   },
   "version.guardian.without_delay_the_immediate_sentinel": {
@@ -5066,7 +5294,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a3605f0fac2be9cdbe2cd16559796d71f65ca8192379141551f26a9327600bbb",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.ice.shatter_bloom_ice_coffin#shatter_bloom": 5
@@ -5126,24 +5354,33 @@
       {
        "type": "damage_reroll"
       }
-     ]
+     ],
+     "change": {
+      "match": {
+       "type": "end_space"
+      },
+      "set": {
+       "adjacent_material": "ice"
+      }
+     }
     },
     {
      "of": [
       "ICE_BASE_CORE_FRACTURE_RESPONSES"
      ],
+     "change": {
+      "match": {
+       "type": "end_space"
+      },
+      "set": {
+       "adjacent_material": "ice"
+      }
+     },
      "by_label": {
       "Shatter Space": {
        "before": [
         {
          "type": "damage_reroll"
-        }
-       ],
-       "effects": [
-        {
-         "type": "end_space",
-         "area": "frost lattice",
-         "applies_to": "target"
         }
        ]
       }
@@ -5269,7 +5506,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "65adcd4c3437c48f41b111e4c67e254f44e65a6def0627bdd2da29d6d627ffa5",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -5281,18 +5518,6 @@
     ]
    },
    "upgrades": [
-    {
-     "of": [
-      "ICE_BASE_SHARD_NEEDLE",
-      "tianxia.talent.ice.shatter_bloom_ice_coffin",
-      "tianxia.talent.ice.shatter_bloom_ice_coffin#shatter_bloom",
-      "tianxia.talent.ice.thousand_facet_prison_crystal_weather_script_diamond_rime_body",
-      "tianxia.talent.ice.thousand_facet_prison_crystal_weather_script_diamond_rime_body#thousand_facet_prison"
-     ],
-     "aim": {
-      "requires_state": "near frost lattice|marked fracture mark|restrained"
-     }
-    },
     {
      "of": [
       "tianxia.talent.ice.ice_seals_the_door_action_1_cp"
@@ -5313,6 +5538,33 @@
       "duration": {
        "kind": "hours",
        "amount": 1
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.ice.world_fang_icefall_palace_walls_frozen_trajectory#world_fang_icefall",
+      "tianxia.talent.ice.world_fang_icefall_palace_walls_frozen_trajectory#frozen_trajectory_seal",
+      "tianxia.talent.ice.immortal_winter_crucible_glacial_architect_apex",
+      "ICE_BASE_SHARD_NEEDLE",
+      "tianxia.talent.ice.thousand_facet_prison_crystal_weather_script_diamond_rime_body#crystal_weather_script",
+      "tianxia.talent.ice.frost_sheathed_guard_bonus_action_30_ft_1_min_1_cp",
+      "tianxia.talent.ice.ice_domain_palace_of_written_winter_domain",
+      "tianxia.talent.ice.shatter_bloom_ice_coffin#shatter_bloom",
+      "TAL_ICE_THE_WORLD_BECOMES_A_SINGLE_CRYSTAL",
+      "tianxia.talent.ice.shatter_bloom_ice_coffin#ice_coffin",
+      "tianxia.talent.ice.thousand_facet_prison_crystal_weather_script_diamond_rime_body#thousand_facet_prison",
+      "ICE_BASE_CORE_FRACTURE_RESPONSES",
+      "tianxia.talent.ice.tactical_reactions_lattice_manipulation#frozen_river_reversal",
+      "tianxia.talent.ice.tactical_reactions_lattice_manipulation#ninefold_crack_calculation",
+      "tianxia.talent.ice.the_prison_is_the_blade"
+     ],
+     "rows": {
+      "damage": {
+       "target_select": {
+        "needs_target": "near frost lattice|marked Fracture Mark|grappled|restrained|trapped"
+       },
+       "damage_bonus_packet": true
       }
      }
     }
@@ -5341,7 +5593,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "9e2a4b5b5de6462eb898e79d8a5006bc6c429ef28670c47796384268dc8fbdcc",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "without": [
      "TAL_ILLUSION_CREATE_FIGMENT"
@@ -5350,7 +5602,8 @@
      {
       "of": [
        "tianxia.talent.illusion.illusory_disguise_action_60_ft_conc_10_min_1_cp",
-       "tianxia.talent.illusion.obscuring_glamer_action_60_ft_conc_1_min"
+       "tianxia.talent.illusion.obscuring_glamer_action_60_ft_conc_1_min",
+       "tianxia.talent.illusion.sensory_aura_tactical_illusions#veiled_illusion"
       ],
       "from_cl": 1
      }
@@ -5451,7 +5704,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b26f307addb6341f121a0f80361f50300aacad0e8beb841852d84cd029494186",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "without": [
      "IMBUEMENT_BASE_FRAY_MANDATE"
@@ -5625,7 +5878,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "114285417aea9e352f665e06a06d08da780f7dcb1e52973079f2f03514bd0668",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {}
   },
   "version.ink.blood_ink_heresy": {
@@ -5651,7 +5904,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "be9737d62e7a5688c8ba9daf835aaec82f7450f93896fba105a3870a8a369aa7",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {}
   },
   "version.iron_fist.soft_palm_scripture": {
@@ -5923,11 +6176,17 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b27a848de04b90324da6ad537eef6d1567ffecaf62bc9dd2c9040adcafbee7df",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
-    "brings": {
-     "tianxia.talent.jester.pratfall_exit_dancing_fool_pratfall#pratfall_exit": 1
-    }
+    "gives": [
+     {
+      "of": [
+       "tianxia.talent.jester.pratfall_exit_dancing_fool_pratfall#pratfall_exit",
+       "tianxia.talent.jester.pratfall_exit_dancing_fool_pratfall#dancing_fool"
+      ],
+      "from_cl": 1
+     }
+    ]
    },
    "upgrades": [
     {
@@ -6019,7 +6278,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b746be80d38e669d288b4ced6355439326e86d1985ce561f510cc1ca8ae0b00f",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -6097,6 +6356,31 @@
        "formula": "double_pb"
       }
      }
+    },
+    {
+     "of": [
+      "tianxia.talent.karma.court_of_cause_and_effect_karma_domain",
+      "tianxia.talent.karma.grace_exchange_oathcraft#debt_follows_the_hand",
+      "tianxia.talent.karma.chain_of_consequence_trial_of_the_ledger_judgment_writ#chain_of_consequence",
+      "tianxia.talent.karma.harm_returned_karmic_mirror_burden_of_deeds#debt_written_on_bone",
+      "tianxia.talent.karma.borrowed_tomorrow_mandate_of_heaven_no_lie_before_the_ledger#borrowed_tomorrow",
+      "tianxia.talent.karma.heavenly_retribution_ten_thousand_debts_return_to_source#ten_thousand_debts_return_to_source",
+      "tianxia.talent.karma.karma_sovereign_incarnation_court_arbiter_apex",
+      "tianxia.talent.karma.chain_of_consequence_trial_of_the_ledger_judgment_writ#judgment_writ",
+      "tianxia.talent.karma.ledger_seal_scripture_realm_evolution",
+      "tianxia.talent.karma.clean_hands_reaction_delayed_price_reaction_1_cp"
+     ],
+     "change": {
+      "match": {
+       "type": "mark",
+       "mark": "Debt Imprint"
+      },
+      "set": {
+       "target_select": {
+        "needs_target": "hurt_allies marked Red Thread"
+       }
+      }
+     }
     }
    ]
   },
@@ -6167,7 +6451,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "ecb658f7a2e59cc64f655aea2d623376e157b7bd5a825d3deb05c6affbbeaa88",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -6250,6 +6534,50 @@
         ]
        }
       ]
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.karma.court_of_cause_and_effect_karma_domain",
+      "tianxia.talent.karma.grace_exchange_oathcraft#debt_follows_the_hand",
+      "tianxia.talent.karma.chain_of_consequence_trial_of_the_ledger_judgment_writ#chain_of_consequence",
+      "tianxia.talent.karma.harm_returned_karmic_mirror_burden_of_deeds#debt_written_on_bone",
+      "tianxia.talent.karma.borrowed_tomorrow_mandate_of_heaven_no_lie_before_the_ledger#borrowed_tomorrow",
+      "tianxia.talent.karma.heavenly_retribution_ten_thousand_debts_return_to_source#ten_thousand_debts_return_to_source",
+      "tianxia.talent.karma.karma_sovereign_incarnation_court_arbiter_apex",
+      "tianxia.talent.karma.chain_of_consequence_trial_of_the_ledger_judgment_writ#judgment_writ",
+      "tianxia.talent.karma.ledger_seal_scripture_realm_evolution",
+      "tianxia.talent.karma.clean_hands_reaction_delayed_price_reaction_1_cp"
+     ],
+     "change": {
+      "match": {
+       "type": "mark",
+       "mark": "Debt Imprint"
+      },
+      "set": {
+       "target_select": {
+        "needs_target": "hurt_allies marked Red Thread"
+       }
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.karma.court_of_cause_and_effect_karma_domain",
+      "tianxia.talent.karma.karma_sovereign_incarnation_court_arbiter_apex",
+      "TAL_KARMA_RECORD_THE_DEED",
+      "tianxia.talent.karma.ledger_seal_scripture_realm_evolution"
+     ],
+     "change": {
+      "match": {
+       "type": "mark",
+       "mark": "Grace Imprint"
+      },
+      "set": {
+       "target_select": {
+        "needs_target": "self|marked Red Thread"
+       }
+      }
      }
     }
    ]
@@ -6628,7 +6956,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "beceb850baa258cb7ca8daf8993703ef4ced2be64979f80f3469f6a0c96d6a3a",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -6727,6 +7055,17 @@
       "set": {
        "mark_reach": null
       }
+     }
+    },
+    {
+     "of": [
+      "TAL_LIGHTNING_FIRST_CIRCUIT_METHOD",
+      "tianxia.talent.lightning.core_circuit_storm_techniques#lightning_prison_bars",
+      "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#thunder_arrow",
+      "tianxia.talent.lightning.thunderclap_palm_action_15_ft_cone_0_cp"
+     ],
+     "numbers": {
+      "save_dc": 2
      }
     }
    ]
@@ -7136,7 +7475,29 @@
    }
   },
   "version.metal.ore_root_mine": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "state",
+       "name": "ore_root_mine",
+       "label": "Ore-Root Mine",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "rule": {
+        "cost_plus": {
+         "amount": 1,
+         "aspect": "tianxia.aspect.metal",
+         "while": "not grounded|natural 0 water"
+        }
+       }
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -7158,7 +7519,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a3587dc902403f9f6617b3f4b6adda5a6582c6a3ead349dfd24e693539e10ea2",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -7211,7 +7572,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b4d8865870d95127580e97af315f5f012af659f22613de92d5db6d827f0f9597",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#staff_of_the_laughing_sage": 5
@@ -7266,6 +7627,23 @@
       "version.monkey_style.peach_thief"
      ],
      "needs": "wielding staff"
+    },
+    {
+     "of": [
+      "MONKEY_STYLE_BASE_OPENER",
+      "MONKEY_STYLE_BASE_FINISH"
+     ],
+     "change": {
+      "match": {
+       "type": "on_event",
+       "event": "own_hit"
+      },
+      "set": {
+       "with": [
+        "staff"
+       ]
+      }
+     }
     }
    ]
   },
@@ -7341,7 +7719,28 @@
    }
   },
   "version.monkey_style.laughing_sage": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "state",
+       "name": "laughing_sage",
+       "label": "Laughing Sage",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "rule": {
+        "hiding_denied": [
+         "visual_concealment",
+         "sound_reliance"
+        ]
+       }
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -7363,7 +7762,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "41c703c91e5eda14116cc3dbeab26ecc9944985ee9729742ff36cca778503d5f",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -7469,7 +7868,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "1654e3ae2ee85e2d83cceb8cd1ea746bf19e708e0db73c6dd0fb495d44274977",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -7555,7 +7954,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "7ef33496bf77103b24ac2ab11e2f3f5e07cf757db7984600ab603ee08d4be119",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.music.captivating_melody_action_30_ft_conc_1_min_1_cp"
@@ -7602,6 +8001,34 @@
        ]
       }
      }
+    },
+    {
+     "of": [
+      "tianxia.talent.music.core_concertos_heart_sound_palace#concerto_of_broken_breath",
+      "tianxia.talent.music.court_of_resonant_measure_domain",
+      "tianxia.talent.music.choruses_echoes_counter_harmonies#disruptive_harmony",
+      "tianxia.talent.music.dissonant_note_action_60_ft_1_cp",
+      "MUSIC_BASE_RESONANT_NOTE",
+      "tianxia.talent.music.choruses_echoes_counter_harmonies#spirit_calling_tune",
+      "tianxia.talent.music.symphony_of_heaven_and_earth_court_maestro_apex",
+      "tianxia.talent.music.song_of_the_forgotten_name_grand_harmonic_severance_rally",
+      "tianxia.talent.music.sovereign_compositions#soul_sundering_note",
+      "tianxia.talent.music.sovereign_compositions#immortal_funeral_bell",
+      "tianxia.talent.music.harmonic_meridian_opening_war_song#war_song"
+     ],
+     "change": {
+      "match": {
+       "type": "damage"
+      },
+      "set": {
+       "turn_bonus": {
+        "group": "war_drum",
+        "kind": "thunder",
+        "amount": "pb"
+       },
+       "damage_bonus_packet": true
+      }
+     }
     }
    ]
   },
@@ -7628,7 +8055,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "8f9cdc9a4114b9ce27f51f1b7b5658ddf18b50e785f9ca86cb910e9f89d92730",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -7740,7 +8167,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "ff4afc22f63dfc8cc97f69d3cda457eb0b2e8b1b2e45337a2cfdd00b398bd3d8",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -8031,16 +8458,188 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "e1d97b4bfa9561e1e23a366d072ca21f6b7f14b742ad2116369c513e2862073d",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
       "of": [
-       "tianxia.talent.poison.venomous_strike_1_turn_on_poison_coated_hit_1_cp"
+       "tianxia.talent.poison.poison_sense#toxin_poison",
+       "tianxia.talent.poison.poison_sense#toxin_acid",
+       "tianxia.talent.poison.poison_sense#toxin_necrotic",
+       "tianxia.talent.poison.poison_sense#toxin_psychic"
+      ],
+      "from_cl": 1
+     },
+     {
+      "of": [
+       "tianxia.talent.poison.venomous_strike_1_turn_on_poison_coated_hit_1_cp",
+       "tianxia.talent.poison.delayed_lingering_venom_body_arts#deepen_the_burden"
       ],
       "from_cl": 1
      }
-    ]
+    ],
+    "choices": {
+     "tianxia.talent.poison.poison_sense#toxin_poison": {
+      "name": "Signature toxin: Poison",
+      "upgrades": [
+       {
+        "of": [
+         "POISON_BASE_DELIVER_THE_DOSE",
+         "tianxia.talent.poison.coated_weapon_bonus_action_1_min_1_cp",
+         "tianxia.talent.poison.court_of_the_thousand_toxins_domain",
+         "tianxia.talent.poison.delayed_lingering_venom_body_arts#black_antidote_method",
+         "tianxia.talent.poison.delayed_lingering_venom_body_arts#delayed_dose",
+         "tianxia.talent.poison.poison_domain_court_of_the_thousand_toxins_cl_10",
+         "tianxia.talent.poison.poison_that_kills_the_dao",
+         "tianxia.talent.poison.sovereign_venom_arts#ten_thousand_poison_wind",
+         "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#toxic_cloud",
+         "tianxia.talent.poison.venom_sovereign_incarnation_apex_attrition#virulent_presence",
+         "tianxia.talent.poison.venomous_strike_1_turn_on_poison_coated_hit_1_cp"
+        ],
+        "damage": {
+         "types": [
+          "poison"
+         ]
+        }
+       },
+       {
+        "of": [
+         "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#soul_venom_method"
+        ],
+        "change": {
+         "match": {
+          "scope": "named"
+         },
+         "set": {
+          "damage_type": [
+           "poison"
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "tianxia.talent.poison.poison_sense#toxin_acid": {
+      "name": "Signature toxin: Acid",
+      "upgrades": [
+       {
+        "of": [
+         "POISON_BASE_DELIVER_THE_DOSE",
+         "tianxia.talent.poison.coated_weapon_bonus_action_1_min_1_cp",
+         "tianxia.talent.poison.court_of_the_thousand_toxins_domain",
+         "tianxia.talent.poison.delayed_lingering_venom_body_arts#black_antidote_method",
+         "tianxia.talent.poison.delayed_lingering_venom_body_arts#delayed_dose",
+         "tianxia.talent.poison.poison_domain_court_of_the_thousand_toxins_cl_10",
+         "tianxia.talent.poison.poison_that_kills_the_dao",
+         "tianxia.talent.poison.sovereign_venom_arts#ten_thousand_poison_wind",
+         "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#toxic_cloud",
+         "tianxia.talent.poison.venom_sovereign_incarnation_apex_attrition#virulent_presence",
+         "tianxia.talent.poison.venomous_strike_1_turn_on_poison_coated_hit_1_cp"
+        ],
+        "damage": {
+         "types": [
+          "acid"
+         ]
+        }
+       },
+       {
+        "of": [
+         "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#soul_venom_method"
+        ],
+        "change": {
+         "match": {
+          "scope": "named"
+         },
+         "set": {
+          "damage_type": [
+           "acid"
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "tianxia.talent.poison.poison_sense#toxin_necrotic": {
+      "name": "Toxin: Necrotic",
+      "upgrades": [
+       {
+        "of": [
+         "POISON_BASE_DELIVER_THE_DOSE",
+         "tianxia.talent.poison.coated_weapon_bonus_action_1_min_1_cp",
+         "tianxia.talent.poison.court_of_the_thousand_toxins_domain",
+         "tianxia.talent.poison.delayed_lingering_venom_body_arts#black_antidote_method",
+         "tianxia.talent.poison.delayed_lingering_venom_body_arts#delayed_dose",
+         "tianxia.talent.poison.poison_domain_court_of_the_thousand_toxins_cl_10",
+         "tianxia.talent.poison.poison_that_kills_the_dao",
+         "tianxia.talent.poison.sovereign_venom_arts#ten_thousand_poison_wind",
+         "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#toxic_cloud",
+         "tianxia.talent.poison.venom_sovereign_incarnation_apex_attrition#virulent_presence",
+         "tianxia.talent.poison.venomous_strike_1_turn_on_poison_coated_hit_1_cp"
+        ],
+        "damage": {
+         "types": [
+          "necrotic"
+         ]
+        }
+       },
+       {
+        "of": [
+         "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#soul_venom_method"
+        ],
+        "change": {
+         "match": {
+          "scope": "named"
+         },
+         "set": {
+          "damage_type": [
+           "necrotic"
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "tianxia.talent.poison.poison_sense#toxin_psychic": {
+      "name": "Toxin: Psychic",
+      "upgrades": [
+       {
+        "of": [
+         "POISON_BASE_DELIVER_THE_DOSE",
+         "tianxia.talent.poison.coated_weapon_bonus_action_1_min_1_cp",
+         "tianxia.talent.poison.court_of_the_thousand_toxins_domain",
+         "tianxia.talent.poison.delayed_lingering_venom_body_arts#black_antidote_method",
+         "tianxia.talent.poison.delayed_lingering_venom_body_arts#delayed_dose",
+         "tianxia.talent.poison.poison_domain_court_of_the_thousand_toxins_cl_10",
+         "tianxia.talent.poison.poison_that_kills_the_dao",
+         "tianxia.talent.poison.sovereign_venom_arts#ten_thousand_poison_wind",
+         "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#toxic_cloud",
+         "tianxia.talent.poison.venom_sovereign_incarnation_apex_attrition#virulent_presence",
+         "tianxia.talent.poison.venomous_strike_1_turn_on_poison_coated_hit_1_cp"
+        ],
+        "damage": {
+         "types": [
+          "psychic"
+         ]
+        }
+       },
+       {
+        "of": [
+         "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#soul_venom_method"
+        ],
+        "change": {
+         "match": {
+          "scope": "named"
+         },
+         "set": {
+          "damage_type": [
+           "psychic"
+          ]
+         }
+        }
+       }
+      ]
+     }
+    }
    }
   },
   "version.poison.merciful_toxicologist_scripture": {
@@ -8222,27 +8821,127 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a5fccf7f49e5259f6aa61fef42be89939dd1fa0a70abc07a0ef60f9e95a9c596",
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "version": {},
-   "upgrades": [
-    {
-     "of": [
-      "PRESSURE_POINTS_BASE_TOUCH_THE_POINT"
-     ],
-     "rows": {
-      "on_event": {
-       "of": [
-        "weapon"
-       ],
-       "melee": true,
-       "without": [
-        "heavy",
-        "chopping edge"
-       ]
-      }
+   "automation_coverage": "FULL",
+   "version": {
+    "gives": [
+     {
+      "of": [
+       "tianxia.talent.pressure_points.breath_catching_point#precise_dagger",
+       "tianxia.talent.pressure_points.breath_catching_point#precise_shortsword",
+       "tianxia.talent.pressure_points.breath_catching_point#precise_spear",
+       "tianxia.talent.pressure_points.breath_catching_point#precise_whip",
+       "tianxia.talent.pressure_points.breath_catching_point#precise_jian",
+       "tianxia.talent.pressure_points.breath_catching_point#precise_needle_ring"
+      ],
+      "from_cl": 1
+     }
+    ],
+    "choices": {
+     "tianxia.talent.pressure_points.breath_catching_point#precise_dagger": {
+      "name": "Precise weapon: Dagger",
+      "upgrades": [
+       {
+        "of": [
+         "PRESSURE_POINTS_BASE_TOUCH_THE_POINT"
+        ],
+        "rows": {
+         "on_event": {
+          "of": [
+           "melee:bi_shou"
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "tianxia.talent.pressure_points.breath_catching_point#precise_shortsword": {
+      "name": "Precise: Shortsword",
+      "upgrades": [
+       {
+        "of": [
+         "PRESSURE_POINTS_BASE_TOUCH_THE_POINT"
+        ],
+        "rows": {
+         "on_event": {
+          "of": [
+           "melee:duan_jian"
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "tianxia.talent.pressure_points.breath_catching_point#precise_spear": {
+      "name": "Precise weapon: Spear",
+      "upgrades": [
+       {
+        "of": [
+         "PRESSURE_POINTS_BASE_TOUCH_THE_POINT"
+        ],
+        "rows": {
+         "on_event": {
+          "of": [
+           "melee:spear"
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "tianxia.talent.pressure_points.breath_catching_point#precise_whip": {
+      "name": "Precise weapon: Whip",
+      "upgrades": [
+       {
+        "of": [
+         "PRESSURE_POINTS_BASE_TOUCH_THE_POINT"
+        ],
+        "rows": {
+         "on_event": {
+          "of": [
+           "melee:ruan_bian",
+           "melee:jie_bian"
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "tianxia.talent.pressure_points.breath_catching_point#precise_jian": {
+      "name": "Precise weapon: Jian",
+      "upgrades": [
+       {
+        "of": [
+         "PRESSURE_POINTS_BASE_TOUCH_THE_POINT"
+        ],
+        "rows": {
+         "on_event": {
+          "of": [
+           "melee:jian"
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "tianxia.talent.pressure_points.breath_catching_point#precise_needle_ring": {
+      "name": "Precise: Needle-Ring",
+      "upgrades": [
+       {
+        "of": [
+         "PRESSURE_POINTS_BASE_TOUCH_THE_POINT"
+        ],
+        "rows": {
+         "on_event": {
+          "of": [
+           "melee:emei_ci"
+          ]
+         }
+        }
+       }
+      ]
      }
     }
-   ]
+   }
   },
   "version.protection.limited_protection_aegis": {
    "effects": [],
@@ -8794,7 +9493,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b32121700396747f3823c9ae83d9b44c307cdffaa4e3801bca209106307597a4",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -8804,7 +9503,69 @@
       "from_cl": 1
      }
     ]
-   }
+   },
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.radiance.core_solar_exorcism_arts#heaven_reading_dawnbeam"
+     ],
+     "set": {
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 6
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.radiance.court_of_unshadowed_dawn_domain"
+     ],
+     "set": {
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 7
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.radiance.sovereign_dawn_arts#world_of_revealed_morning"
+     ],
+     "set": {
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 11
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.radiance.first_dawn_before_falsehood"
+     ],
+     "set": {
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 16
+        }
+       ]
+      ]
+     }
+    }
+   ]
   },
   "version.retribution.pugilist_scripture": {
    "effects": [],
@@ -8829,7 +9590,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a5505d49fe17e9fe600580ebf7dcc3908ccfc4cf5e21417988ec271b9225fc60",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -8839,7 +9600,25 @@
       "from_cl": 1
      }
     ]
-   }
+   },
+   "upgrades": [
+    {
+     "of": [
+      "RETRIBUTION_BASE_COUNTERSTRIKE"
+     ],
+     "change": {
+      "match": {
+       "strike_with": "weapon"
+      },
+      "set": {
+       "strike_with": "unarmed",
+       "attack_kind": "unarmed",
+       "unarmed_step_to": 12,
+       "mundane": false
+      }
+     }
+    }
+   ]
   },
   "version.sabers.single_cut_execution_scripture": {
    "effects": [
@@ -8990,6 +9769,17 @@
      "optional": true,
      "effects": [
       {
+       "type": "healing",
+       "flat": 1,
+       "applies_to": "target"
+      },
+      {
+       "type": "condition",
+       "condition": "incapacitated",
+       "applies_to": "target",
+       "duration": "until_removed"
+      },
+      {
        "type": "gain_resource",
        "applies_to": "self",
        "resource_id": "resource:named.edge_momentum",
@@ -9019,7 +9809,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "07bb1fefa8aaadd1c275c311de12c78e2dbb1c26c8f08678b3ca938a1496fd71",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#cruel_draw_cut",
@@ -9121,8 +9911,36 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "0cf228f079d2cffa7f515f4bff71c1ca2bf8e39f45e91f039b13da8f09d39356",
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "version": {}
+   "automation_coverage": "FULL",
+   "version": {},
+   "upgrades": [
+    {
+     "of": [
+      "TAL_SHADOW_SHADOW_STEP"
+     ],
+     "change": {
+      "match": {
+       "type": "teleport"
+      },
+      "set": {
+       "where": [
+        "shadowed",
+        "Shadow Anchor",
+        {
+         "beside": "any",
+         "within_ft": 5,
+         "state": [
+          "within 5",
+          "marked Shadow Mark",
+          "marked Shadow Anchor",
+          "low_light"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
   },
   "version.shield.passive_blocker": {
    "effects": [],
@@ -9247,7 +10065,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "bfc2f1aeaa87eade7b762820f5db35024e154947448f6d0d6576588b270ce9ed",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -9402,11 +10220,17 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "dbbc56a4005e5197326b52f0cd26a73d453cbc6c335ea10fe22a65e8ea2e5d61",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
-    "brings": {
-     "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#head_shot": 1
-    }
+    "gives": [
+     {
+      "of": [
+       "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#head_shot",
+       "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#deadly_shot"
+      ],
+      "from_cl": 1
+     }
+    ]
    },
    "upgrades": [
     {
@@ -9501,14 +10325,18 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b91ddd5b196d7490b19adea64b5690544f587415c7575b16a339398c08f9033b",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
       "of": [
-       "tianxia.talent.sniper.perfect_shot_bonus_action_expend_focus"
+       "tianxia.talent.sniper.perfect_shot_bonus_action_expend_focus",
+       "tianxia.talent.sniper.core_precision_arts#hundred_breath_wait"
       ],
-      "from_cl": 1
+      "from_cl": 1,
+      "minimum": {
+       "tianxia.talent.sniper.core_precision_arts#hundred_breath_wait": 11
+      }
      }
     ]
    },
@@ -9842,7 +10670,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "0cbc1a78998849008dccb1b80490ecd58166d445b640711d12eff3713debc2ed",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -9866,13 +10694,21 @@
       "tianxia.talent.source.vein_circuits_dragon_pins_anti_teleportation#mine_shelter_reflex",
       "tianxia.talent.source.vein_circuits_dragon_pins_anti_teleportation#source_circuit"
      ],
-     "needs": "grounded"
+     "needs": [
+      "grounded",
+      "natural 0 stone|natural 0 metal|on ground metal,stone"
+     ]
     },
     {
      "of": [
       "SOURCE_BASE_SOURCE_SEAL"
      ],
-     "plus_range_ft": 25
+     "plus_range_ft": 25,
+     "set": {
+      "area": {
+       "across": "stone"
+      }
+     }
     }
    ]
   },
@@ -10192,7 +11028,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "d9fedbc81a2acf686acf8f8aaec4d5dd6dfc6e0d410b300590098d7f21e631c5",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "never": [
      "TAL_SPEAR_COILING_SOFT_SPEAR"
@@ -10217,7 +11053,8 @@
        "amount": 2,
        "consume": "next",
        "scope": {
-        "weapon": true
+        "weapon": true,
+        "weapon_group": "spear"
        },
        "duration": "until_end_of_your_next_turn"
       }
@@ -10245,7 +11082,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "52e20be76737e789ddafb06906b173a539348db0ddf0da903745e45b6b42684b",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -10267,7 +11104,8 @@
        "applies_to": "self",
        "distance_ft": 5,
        "no_oa": true,
-       "label": "Circle the foe"
+       "label": "Circle the foe",
+       "beside_target": true
       }
      ]
     }
@@ -10395,7 +11233,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a2be51ba95a9ca2e16742d735fb9e5602ccfcf59c784cfc869b5732d85af2471",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -10405,7 +11243,10 @@
       "from_cl": 1
      }
     ]
-   }
+   },
+   "expression_needs": [
+    "not full of bond_strain"
+   ]
   },
   "version.stars.open_sky_reliance_scripture": {
    "effects": [],
@@ -10627,7 +11468,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "8e3017f99bf6d4c93255a4cbecd8e57c0a8fd9078dbd2d1c98bacba35f48680d",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.stars.comets_anchors_seven_star_steps#meteor_shower",
@@ -10638,7 +11479,9 @@
      {
       "of": [
        "tianxia.talent.stars.star_map_10_min_ritual_24_hours_1_cp",
-       "tianxia.talent.stars.starlight_ward_reaction_when_you_ally_within_30_ft_takes_damage_1_cp"
+       "tianxia.talent.stars.starlight_ward_reaction_when_you_ally_within_30_ft_takes_damage_1_cp",
+       "tianxia.talent.stars.comets_anchors_seven_star_steps#star_anchor",
+       "tianxia.talent.stars.comets_anchors_seven_star_steps#celestial_relay"
       ],
       "from_cl": 1
      }
@@ -10699,7 +11542,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "4fa3bfdf6970f0de2029cb584737c9938191ad568651a116e37eb9eb7378f6e2",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.sword.severing_flying_formations_sword_step#thousand_sword_formation",
@@ -10716,18 +11559,34 @@
    }
   },
   "version.sword.ten_thousand_sword_controller": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_summon",
+     "summon": "flying_sword",
+     "choose": "Shift a Flying Sword",
+     "required": true,
+     "uncommanded": true,
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "target",
+       "distance_ft": 10
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "reviewed_final"
+    "economy": "no_action",
+    "button": true,
+    "needs": [
+     "uncommanded flying_sword"
+    ]
    },
    "range": null,
    "area": null,
    "cost": [],
-   "use_limit": null,
+   "use_limit": "once_per_turn",
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -10738,7 +11597,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a3097953eb4c15ebee04b4bc55c820b44d084f9d853bc1399c38789fe807fac1",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.sword.sword_drawing_stance_hand_bonus_action"
@@ -10759,6 +11618,9 @@
      ],
      "plus_range_ft": 30
     }
+   ],
+   "needs": [
+    "uncommanded flying_sword"
    ]
   },
   "version.thread.needle_mender_scripture": {
@@ -10922,7 +11784,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "6d02aa98184fa40400e33ec17a8d9ddf2b1d83c5ea950971922c983fea02daa8",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "without": [
      "TRAP_BASE_SET_TRAP"
@@ -10930,7 +11792,27 @@
     "brings": {
      "tianxia.talent.trap.combat_rigging_launchers_chained_triggers#trap_wielder": 1
     }
-   }
+   },
+   "upgrades": [
+    {
+     "of": [
+      "TRAP_BASE_DART_MECHANISM",
+      "TRAP_BASE_TRIPWIRE",
+      "tianxia.talent.trap.flash_trap_snare",
+      "tianxia.talent.trap.noose_snare",
+      "tianxia.talent.trap.terrain_trap_snare",
+      "tianxia.talent.trap.net_dart_or_snare",
+      "tianxia.talent.trap.alarm_trap_snare",
+      "TRAP_BASE_ACTIVATION_TRAP",
+      "tianxia.talent.trap.thaumic_sink"
+     ],
+     "set": {
+      "area": {
+       "needs_foe": true
+      }
+     }
+    }
+   ]
   },
   "version.trap.focused_trapper_darts": {
    "effects": [],
@@ -11505,7 +12387,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "955379787f389f7f549409a4081bd3a0d5dcff6ef87d158e373e03a71bb186db",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#cultivated_overgrowth": 5
@@ -11516,9 +12398,15 @@
      "of": [
       "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#cultivated_overgrowth"
      ],
-     "set": {
-      "area": {
-       "size_ft": 25
+     "zone": {
+      "difficult": "all",
+      "profile": {
+       "grow_on_difficult": 5
+      }
+     },
+     "rows": {
+      "select_zone_terrain_enemies": {
+       "spare_ally": true
       }
      }
     }
@@ -11547,7 +12435,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "0b879a49682e21ef94d1681f5dd14b637207b81686009415735775499209de05",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -11565,6 +12453,67 @@
      ],
      "zone": {
       "own_ground": "self"
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.verdant_growth.sovereign_grove_arts#spring_after_calamity"
+     ],
+     "set": {
+      "area": {
+       "centered_on_self": false,
+       "shape": "sphere",
+       "size_ft": 30,
+       "across": {
+        "owned": [
+         "Living Claim",
+         "Cultivated Overgrowth",
+         "Grove Domain",
+         "Canopy of Ten Thousand Leaves"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#cultivated_overgrowth"
+     ],
+     "set": {
+      "area": {
+       "shape": "square",
+       "size_ft": 20,
+       "centered_on_self": false,
+       "across": {
+        "owned": [
+         "Living Claim",
+         "Cultivated Overgrowth",
+         "Grove Domain",
+         "Canopy of Ten Thousand Leaves"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.verdant_growth.core_botanical_mastery#canopy_of_ten_thousand_leaves"
+     ],
+     "set": {
+      "area": {
+       "centered_on_self": false,
+       "follows_owner": false,
+       "shape": "emanation",
+       "size_ft": 20,
+       "across": {
+        "owned": [
+         "Living Claim",
+         "Cultivated Overgrowth",
+         "Grove Domain",
+         "Canopy of Ten Thousand Leaves"
+        ]
+       }
+      }
      }
     }
    ]
@@ -11783,7 +12732,22 @@
    }
   },
   "version.warleader.quiet_strategist_scripture": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "optional": true,
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "resource_id": "resource:named.momentum_mark",
+       "flat": 1
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -11805,7 +12769,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "0c44efc31ac84acdc7c970c20d8d374abaff15e7d21e0fb5142bf11c8780586d",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.warleader.frightful_roar_shout_expend_focus",
@@ -11821,9 +12785,15 @@
     "without": [
      "WARLEADER_BASE_FIERCE_SHOUT"
     ],
-    "brings": {
-     "tianxia.talent.warleader.standards#verbal_commands": 1
-    }
+    "gives": [
+     {
+      "of": [
+       "tianxia.talent.warleader.standards#verbal_commands",
+       "tianxia.talent.warleader.standards#courier_s_dash"
+      ],
+      "from_cl": 1
+     }
+    ]
    }
   },
   "version.warleader.iron_banner_scripture": {
@@ -11863,12 +12833,34 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "fb92288a5753cd75c30fc53ed8f3984e9339111d60c08c00cd7983d93fa18cc9",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
-    "brings": {
-     "tianxia.talent.warleader.standards#shieldbrothers": 1
+    "gives": [
+     {
+      "of": [
+       "tianxia.talent.warleader.standards#shieldbrothers",
+       "tianxia.talent.warleader.standards#ironclad_line"
+      ],
+      "from_cl": 1
+     }
+    ]
+   },
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.warleader.standards#courier_s_dash",
+      "tianxia.talent.warleader.standards#shieldbrothers",
+      "tianxia.talent.warleader.standards#ironclad_line",
+      "tianxia.talent.warleader.standards#coordinated_reflexes",
+      "tianxia.talent.warleader.standards#fortifying_phalanx",
+      "tianxia.talent.warleader.standards#militant_will",
+      "WARLEADER_BASE_PRESS_THE_OPENING"
+     ],
+     "set": {
+      "aura_subject": "in_line"
+     }
     }
-   }
+   ]
   },
   "version.warleader.mercy_standard_scripture": {
    "effects": [],
@@ -11893,26 +12885,80 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "0b540bbf19d8d8fd5a0b33a89ee40e16a508ee4fd28c6664e0518285f3bd283a",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.warleader.frightful_roar_shout_expend_focus",
      "tianxia.talent.warleader.core_shouts_morale_miracles#thunder_banner_cry",
      "tianxia.talent.warleader.core_shouts_morale_miracles#darklands_cry"
     ],
-    "brings": {
-     "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#harangue": 1
+    "gives": [
+     {
+      "of": [
+       "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#harangue",
+       "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#rallying_speech"
+      ],
+      "from_cl": 1
+     }
+    ]
+   },
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#harangue"
+     ],
+     "change": {
+      "match": {
+       "type": "repeat_save"
+      },
+      "set": {
+       "on_removed": [
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "resource:named.momentum_mark",
+         "flat": 1
+        }
+       ]
+      }
+     }
     }
-   }
+   ]
   },
   "version.warleader.bannerbound_scripture": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "state",
+       "name": "bannerbound",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "rule": {
+        "aura_requires": {
+         "standard_": "displaying|revoiced"
+        },
+        "focus_items": [
+         "banner",
+         "drum",
+         "fan"
+        ]
+       }
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
-    "economy": "passive",
-    "trigger": null,
-    "requirement": null,
-    "source": "reviewed_final"
+    "economy": "action",
+    "needs": [
+     "warleader_standard",
+     "not displaying",
+     "not revoiced"
+    ]
    },
    "range": null,
    "area": null,
@@ -11925,10 +12971,22 @@
    },
    "target": null,
    "after": null,
-   "options": null,
+   "options": [
+    {
+     "label": "Re-voice the Standard",
+     "effects": [
+      {
+       "type": "state",
+       "name": "revoiced",
+       "applies_to": "self",
+       "duration": "until_removed"
+      }
+     ]
+    }
+   ],
    "min_cp_cost": null,
    "text_sha256": "81dee0851d308f7e0038f69a6220479cedfb1e8802c889a5ff4bb23b13ea8258",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.warleader.layered_orders_tactical_mastery#banner_signal_doctrine": 1
@@ -11941,7 +12999,30 @@
       "WARLEADER_BASE_MOMENTUM_MARKS#step",
       "WARLEADER_BASE_MOMENTUM_MARKS#strike"
      ],
-     "plus_range_ft": 10
+     "change": {
+      "match": {
+       "within_ft": 30
+      },
+      "set": {
+       "wider": [
+        [
+         "displaying",
+         40
+        ],
+        [
+         "court_of_moving_banners",
+         60
+        ],
+        [
+         [
+          "ten_thousand_banners",
+          "focused"
+         ],
+         120
+        ]
+       ]
+      }
+     }
     }
    ]
   },
@@ -12057,7 +13138,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "c17cc004512b378eb8d7e9aa320db04483b540fae0639428c33ffdb7ff5eea3a",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.water.core_oceanic_arts#tidal_wave",
@@ -12076,7 +13157,34 @@
     {
      "of": [
       "tianxia.talent.water.mist_veil_action_60_ft_15_ft_radius_conc_1_min_1_cp",
-      "tianxia.talent.water.still_surface_method_mist"
+      "tianxia.talent.water.still_surface_method_mist",
+      "ILLUSION_BASE_PLANT_FALSE_PREMISE",
+      "TAL_ILLUSION_APPLY_GLAMER",
+      "TAL_ILLUSION_MISDIRECTION_RESPONSES",
+      "TAL_ILLUSION_PHANTOM_STING",
+      "tianxia.talent.illusion.a_blade_in_every_empty_hand",
+      "tianxia.talent.illusion.borrowed_voice_action_60_ft_conc_10_min",
+      "tianxia.talent.illusion.false_double_reaction_1_cp",
+      "tianxia.talent.illusion.false_obstruction_action_60_ft_10_ft_cube_conc_1_min_1_cp",
+      "tianxia.talent.illusion.high_tier_glamers_control",
+      "tianxia.talent.illusion.high_tier_glamers_control#greater_invisibility",
+      "tianxia.talent.illusion.high_tier_glamers_control#substantial_phantasm",
+      "tianxia.talent.illusion.illusion_domain_court_of_false_premises_domain",
+      "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions",
+      "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#impossible_premise",
+      "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#world_of_false_premises",
+      "tianxia.talent.illusion.obscuring_glamer_action_60_ft_conc_1_min",
+      "tianxia.talent.illusion.phantom_prison_illusory_army_consensus_lie",
+      "tianxia.talent.illusion.phantom_prison_illusory_army_consensus_lie#consensus_lie",
+      "tianxia.talent.illusion.phantom_prison_illusory_army_consensus_lie#illusory_army",
+      "tianxia.talent.illusion.phantom_prison_illusory_army_consensus_lie#phantom_prison",
+      "tianxia.talent.illusion.potent_phantasm_phantasm",
+      "tianxia.talent.illusion.sensory_aura_tactical_illusions#control_figment",
+      "tianxia.talent.illusion.sensory_aura_tactical_illusions#premise_transfer_premise_chain",
+      "tianxia.talent.illusion.sovereign_illusion_incarnation_phantom_subterfuge_apex",
+      "tianxia.talent.illusion.the_one_false_premise_beneath_heaven_supreme_narrative_illusion",
+      "tianxia.talent.illusion.the_vanishing_exit",
+      "tianxia.talent.the_hidden_eye.sense_and_resist_scrying_30_ft"
      ],
      "numbers": {
       "save_dc": 2
@@ -12321,8 +13429,13 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "da306c00ba479289f77cb3eb78834b24286cc631a8a07f8b6fed26d6237c185a",
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "version": {},
+   "automation_coverage": "FULL",
+   "version": {
+    "never": [
+     "tianxia.talent.water.cleansing_water_action_30_ft_0_cp",
+     "tianxia.talent.water.living_current_water_pressure#restorative_waters"
+    ]
+   },
    "upgrades": [
     {
      "of": [
@@ -12375,9 +13488,17 @@
       "step": 0,
       "dice": 0,
       "types": [
-       "cold",
-       "slashing"
+       "cold"
       ]
+     },
+     "change": {
+      "match": {
+       "type": "damage"
+      },
+      "set": {
+       "split_with": "slashing",
+       "damage_bonus_packet": true
+      }
      }
     }
    ]
@@ -12405,7 +13526,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "d54d72fd572ab59dda0c0f045e9fa27e1ba6de3790e184026d6e046db0cf68b5",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -12425,6 +13546,43 @@
       "activation": {
        "economy": "bonus_action"
       }
+     },
+     "rows": {
+      "escape_option": {
+       "check_mode": "DISADVANTAGE",
+       "on_success": [
+        {
+         "type": "mark",
+         "mark": "Crossed Wax Seal",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_removed"
+         }
+        }
+       ]
+      },
+      "seal_object": {
+       "check_mode": "DISADVANTAGE",
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "forced_open"
+         ],
+         "who": "any",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Crossed Wax Seal",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_removed"
+           }
+          }
+         ]
+        }
+       ]
+      }
      }
     },
     {
@@ -12432,7 +13590,7 @@
       "WAX_BASE_KINDLE_WAX"
      ],
      "aim": {
-      "requires_state": "marked Impressed"
+      "requires_state": "marked Impressed|marked Crossed Wax Seal"
      }
     }
    ]
@@ -12713,7 +13871,41 @@
    ]
   },
   "version.wrestling.gentle_restraint_scripture": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "state",
+       "name": "gentle_restraint",
+       "applies_to": "self",
+       "duration": "until_removed",
+       "rule": {
+        "saves_against_it": "DISADVANTAGE",
+        "saves_against_of": [
+         "grapple",
+         "tianxia.talent.wrestling.last_chance_grapple_expend_focus",
+         "TAL_WRESTLING_THE_HOLD_HEAVEN_COULD_NOT_ESCAPE",
+         "tianxia.talent.wrestling.pin_action",
+         "tianxia.talent.wrestling.impale_opening_strike_tackle#impale",
+         "tianxia.talent.wrestling.twin_tie_up_action_expend_focus",
+         "tianxia.talent.wrestling.impale_opening_strike_tackle#opening_strike",
+         "tianxia.talent.wrestling.impale_opening_strike_tackle#tackle",
+         "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#clinch_reversal",
+         "tianxia.talent.wrestling.sovereign_throws_soul_seizing#world_pinning_clinch",
+         "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#earth_shattering_slam",
+         "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#capture_specialist",
+         "tianxia.talent.wrestling.catch_the_second_wrist",
+         "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#joint_locking_scripture"
+        ],
+        "rescue_mode": "ADVANTAGE"
+       }
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -12735,7 +13927,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a8ed23fed2072a7dbe506833e9537ee29f3dd025bbfbda96eaf7f5db359e86b6",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.wrestling.piledriver_expend_focus_on_unarmed_attack_vs_grappled_foe",
@@ -12754,10 +13946,50 @@
     "brings": {
      "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#capture_specialist": 7
     }
-   }
+   },
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#mountain_crashing_suplex",
+      "tianxia.talent.wrestling.court_of_the_closed_distance_domain",
+      "tianxia.talent.wrestling.sovereign_throws_soul_seizing#heaven_lifting_throw",
+      "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#hard_whip",
+      "tianxia.talent.wrestling.sovereign_throws_soul_seizing#soul_seizing_embrace",
+      "tianxia.talent.wrestling.sovereign_grappling_incarnation_sovereign_form",
+      "tianxia.talent.wrestling.the_wheel_keeps_turning"
+     ],
+     "instead": {
+      "match": {
+       "type": "damage"
+      },
+      "name": "Gentle Restraint",
+      "option": {
+       "label": "No damage",
+       "effects": []
+      }
+     }
+    }
+   ]
   },
   "version.wrestling.mountain_wrestling_scripture": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "condition_gained",
+     "by": "self",
+     "conditions": [
+      "grappled"
+     ],
+     "subject": [
+      "larger 2"
+     ],
+     "effects": [
+      {
+       "type": "cling"
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -12779,7 +14011,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "445fed0771ea934f9e14a2e582f05f677521378989211eea693292a369711e22",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.wrestling.twin_tie_up_action_expend_focus"
@@ -12832,7 +14064,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a715b5d9d6d291933cc54c69b72dfc1674ff775ce8f35bffeeb6f6a39a336539",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.wrestling.impale_opening_strike_tackle#opening_strike"
@@ -12840,10 +14072,45 @@
     "brings": {
      "tianxia.talent.wrestling.impale_opening_strike_tackle#impale": 1
     }
-   }
+   },
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#hammerlock",
+      "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#joint_locking_scripture"
+     ],
+     "options": [
+      {
+       "label": "Weapon Binding",
+       "economy": "no_action",
+       "target": {
+        "kind": "enemy",
+        "requires_state": "held with tianxia.talent.wrestling.impale_opening_strike_tackle#impale"
+       },
+       "effects": []
+      }
+     ]
+    }
+   ]
   },
   "version.yang.gentle_sun": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "mark_applied",
+     "by": "self",
+     "on": "ally",
+     "subject": "bloodied",
+     "mark": "Kindled Mark",
+     "effects": [
+      {
+       "type": "extend_mark",
+       "mark": "Kindled Mark",
+       "turns": 1
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -12865,7 +14132,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "c9f02abeffa5197940fadf4d819aed5a20b751e38d1c434c14539675edc25e04",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -12899,7 +14166,34 @@
    ]
   },
   "version.yang.revealing_noon": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "mark_applied",
+     "by": "self",
+     "mark": "Kindled Mark",
+     "effects": [
+      {
+       "type": "light",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      }
+     ]
+    },
+    {
+     "type": "on_event",
+     "event": "mark_applied",
+     "by": "self",
+     "mark": "Overkindled Mark",
+     "effects": [
+      {
+       "type": "light",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -12921,7 +14215,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "c9f02abeffa5197940fadf4d819aed5a20b751e38d1c434c14539675edc25e04",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -12935,14 +14229,16 @@
    "upgrades": [
     {
      "of": [
-      "TAL_YANG_OVERKINDLED_RESPONSES#overexpose"
+      "TAL_YANG_OVERKINDLED_RESPONSES#overexpose",
+      "TAL_YANG_OVERBRIGHT_TRAIL"
      ],
      "change": {
       "match": {
        "type": "exposed"
       },
       "set": {
-       "duration": "until_end_of_next_turn"
+       "duration": "until_end_of_next_turn",
+       "expires_on": "END_OF_SOURCE_NEXT_TURN"
       }
      }
     }
@@ -13037,11 +14333,44 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "c9f02abeffa5197940fadf4d819aed5a20b751e38d1c434c14539675edc25e04",
-   "automation_coverage": "CORE_WITH_RIDERS",
-   "version": {}
+   "automation_coverage": "FULL",
+   "version": {},
+   "upgrades": [
+    {
+     "of": [
+      "TAL_YANG_KINDLED_RESPONSES#complete_step",
+      "tianxia.talent.yang.summer_pressure_no_shelter_for_stagnation",
+      "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#unfinished_bloom",
+      "tianxia.talent.yang.core_noon_supremacy#life_refuses_closure",
+      "tianxia.talent.yang.sovereign_completion_arts#dawn_commands_the_fallen_breath",
+      "tianxia.talent.yang.core_noon_supremacy#the_action_becomes_more_real"
+     ],
+     "rows": {
+      "speed": {
+       "no_disengage": true
+      }
+     }
+    }
+   ]
   },
   "version.yin.preserving_yin_tradition": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "own_kill",
+     "by": "self",
+     "optional": true,
+     "effects": [
+      {
+       "type": "stabilize",
+       "applies_to": "target"
+      }
+     ],
+     "of": [
+      "YIN_BASE_WITHDRAWING_THREAD#withdrawing_thread"
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -13063,7 +14392,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "7e01e02005669953735cc69d33986769800dbdaf53e9dbbdadc7f1727a6a0480",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -13238,7 +14567,27 @@
    }
   },
   "version.beastmastery.gentle_herdkeeper": {
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "on_summon",
+       "summon": "tame",
+       "all": true,
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "double_pb"
+        }
+       ]
+      }
+     ]
+    }
+   ],
    "modifier": null,
    "activation": {
     "economy": "passive",
@@ -13260,7 +14609,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "df85842002cc52a7e05477af0c6409a37724575d9b5b9d02bd1422559a98ba01",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.beastmastery.beast_tamer_tamer_coercive",
@@ -13406,12 +14755,14 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "78057fc897802d3d36ad03512c7f8946ee693a0050389eb58fb21a35ad377da2",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
       "of": [
-       "tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet"
+       "tianxia.talent.death.orthodox_rites_utility#funerary_preservation",
+       "tianxia.talent.death.orthodox_rites_utility#quiet_burial",
+       "tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet#soul_funeral"
       ],
       "from_cl": 1
      }
@@ -13422,7 +14773,17 @@
      "tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue#grave_tax",
      "tianxia.talent.death.strategic_projects_nascent_soul#legion_of_the_restless_dead"
     ]
-   }
+   },
+   "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.death.throne_of_borrowed_bones_black_procession_road_soul_treasury"
+     ],
+     "set": {
+      "answers": []
+     }
+    }
+   ]
   },
   "version.earth.road_builder_scripture": {
    "effects": [],
@@ -13523,13 +14884,34 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "1207ac1b0e61a3be141743e6c24c71d95e741494ab250a8776fc6f81ba312cc8",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.equipment.robes_concealment_reactive_guard#reinforced_robes": 1
+    },
+    "equipment": {
+     "aspect": "tianxia.aspect.equipment",
+     "excludes_armor": [
+      "medium",
+      "heavy"
+     ]
     }
    },
    "upgrades": [
+    {
+     "of": [
+      "tianxia.talent.equipment.draw_the_laces_tight",
+      "tianxia.talent.equipment.shed_the_iron_scales"
+     ],
+     "change": {
+      "match": {
+       "needs": "armored"
+      },
+      "set": {
+       "needs": "not heavy_armor"
+      }
+     }
+    },
     {
      "of": [
       "EQUIPMENT_BASE_ARMAMENTS_TRAINING",
@@ -13576,6 +14958,29 @@
       "version.equipment.unarmored_robe_master"
      ],
      "needs": "not heavy_armor"
+    },
+    {
+     "of": [
+      "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul#soul_sealed_armor",
+      "tianxia.talent.equipment.mountain_pattern_shell_iron_rain_readiness_guard#iron_rain_readiness",
+      "tianxia.talent.equipment.lamellar_flow_guard",
+      "tianxia.talent.equipment.mirror_bright_armor_guard",
+      "tianxia.talent.equipment.walking_fortress_scripture_sovereign_battle_dress_form",
+      "tianxia.talent.equipment.circuit_armor_guard",
+      "tianxia.talent.equipment.black_armor_legion_scripture",
+      "tianxia.talent.equipment.robes_concealment_reactive_guard#helmet_discipline",
+      "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe#qi_conductive_lacing",
+      "tianxia.talent.equipment.forbidden_armaments_branches_carry_corruption_sect_consequences",
+      "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe#breath_aligned_armor"
+     ],
+     "change": {
+      "match": {
+       "requires_armor": true
+      },
+      "set": {
+       "requires_armor": false
+      }
+     }
     }
    ]
   },
@@ -13637,7 +15042,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "e559b7bedfe515cd469683933b23892e9d3815dcd32ab006ab8de98922e385c0",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -14168,7 +15573,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "df6c452cd12c7e0ac4a59e858a79dac98f9f17dec7424c9b6c00cc2d6ca18c5f",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -14178,7 +15583,23 @@
       "from_cl": 1
      }
     ]
-   }
+   },
+   "upgrades": [
+    {
+     "of": [
+      "PUPPETRY_BASE_PUPPET_STRIKE"
+     ],
+     "attack": {
+      "modes": [
+       {
+        "mode": "ADVANTAGE",
+        "self": "not puppet_theater",
+        "first_against": "hidden_thread"
+       }
+      ]
+     }
+    }
+   ]
   },
   "version.puppetry.corpse_puppet_scripture": {
    "effects": [],
@@ -14203,7 +15624,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "acfabb5edd5b401de295865f245139aff7ab20293619a6089c9fe23ba617b3a2",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.puppetry.sovereign_marionette_arts#forbidden_corpse_puppet_method": 15
@@ -14233,7 +15654,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a7b9f4b0092cd0b333fc6b7b492b6ea5292168ee704fab9b45623d178ae367f5",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -14261,6 +15682,38 @@
          "living"
         ]
        }
+      }
+     }
+    },
+    {
+     "of": [
+      "tianxia.talent.sand.dust_veil_bonus_action_0_cp"
+     ],
+     "change": {
+      "match": {
+       "type": "veil_zone"
+      },
+      "set": {
+       "triggers": [
+        {
+         "id": "version.sand.mercy_of_the_open_dune",
+         "name": "Dust Veil",
+         "on": [
+          "start"
+         ],
+         "who": "ally",
+         "effects": [
+          {
+           "type": "movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "chooser": "target",
+           "unwilling": false,
+           "no_opportunity_attacks": true
+          }
+         ]
+        }
+       ]
       }
      }
     }
@@ -14647,15 +16100,19 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "0b1ceedfcd8d381db5d33e5227fff2869950ef5afc44a2d1e9a892ef4aef71df",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
       "of": [
-       "tianxia.talent.spirit_companions.host_the_small_god"
+       "tianxia.talent.spirit_companions.host_the_small_god",
+       "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#spirit_ridden_weapon"
       ],
       "from_cl": 1
      }
+    ],
+    "without": [
+     "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE"
     ]
    }
   },
@@ -14682,12 +16139,13 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "8b7c04203f0a846a87cc7b3cfc9fc60f3295f0436bfac65778efb2f1bc44b8c6",
-   "automation_coverage": "CORE_WITH_RIDERS",
+   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
       "of": [
-       "tianxia.talent.spirit_companions.spirit_speech_vessel_mark"
+       "tianxia.talent.spirit_companions.spirit_speech_vessel_mark",
+       "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#true_name_mercy"
       ],
       "from_cl": 1
      }

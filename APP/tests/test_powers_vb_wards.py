@@ -153,9 +153,9 @@ def test_a_vessel_dies_in_its_owners_place():
     assert owner.active and owner.current_hp == 1 and owner.position == there and not vessel.active
 
 
-def test_small_soldiers_mark_who_starts_beside_them():
-    """"Near one of your own creatures" is a choice of targets that several puppet arts share."""
-    for foe_at, marked in (((3, 5), True), ((12, 12), False)):
+def test_small_soldiers_mark_who_starts_inside_them():
+    """A swarm threatens adjacent enemies but marks only its four occupied squares."""
+    for foe_at, marked in (((5, 7), True), ((3, 5), False), ((12, 12), False)):
         e, _, foe, _ = puppets._fight(PUPPET + "control_grapple_swarms#paper_soldier_battalion", foe=foe_at)
         puppets._turn_of(e, FOE)
         assert has(foe, "tension_mark") is marked

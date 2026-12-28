@@ -1236,6 +1236,13 @@
      ],
      "amount": 1,
      "minimum": 1
+    },
+    {
+     "kind": "support_bonus",
+     "aspect": "tianxia.aspect.radiance",
+     "pool": "resource:core.qi",
+     "once_group": "refined_dawn",
+     "formula": "key_ability_modifier"
     }
    ]
   },
@@ -1500,6 +1507,26 @@
       "tianxia.talent.ink.seals_scripts#soul_staining_ink"
      ]
     }
+   ],
+   "also": [
+    {
+     "block": "defense",
+     "defenses": [
+      {
+       "kind": "ignore_resistance",
+       "damage_types": [
+        "ALL"
+       ],
+       "innate_only": true,
+       "where": {
+        "aspects": [
+         "tianxia.aspect.ink"
+        ],
+        "subject": "spirit_body"
+       }
+      }
+     ]
+    }
    ]
   },
   "synergy.spirit.lightning": {
@@ -1517,6 +1544,27 @@
       "aspect:lightning"
      ],
      "concentration": true
+    }
+   ],
+   "also": [
+    {
+     "block": "defense",
+     "defenses": [
+      {
+       "kind": "ignore_resistance",
+       "damage_types": [
+        "ALL"
+       ],
+       "innate_only": true,
+       "split_type": "PSYCHIC",
+       "where": {
+        "aspects": [
+         "tianxia.aspect.lightning"
+        ],
+        "subject": "spirit_body"
+       }
+      }
+     ]
     }
    ]
   },
@@ -1589,6 +1637,96 @@
       "tianxia.talent.music.sovereign_compositions#soul_sundering_note",
       "tianxia.talent.music.symphony_of_heaven_and_earth_court_maestro_apex"
      ]
+    }
+   ],
+   "also": [
+    {
+     "block": "defense",
+     "defenses": [
+      {
+       "kind": "ignore_resistance",
+       "damage_types": [
+        "ALL"
+       ],
+       "innate_only": true,
+       "where": {
+        "aspects": [
+         "tianxia.aspect.music"
+        ],
+        "subject": "spirit_body"
+       }
+      }
+     ]
+    },
+    {
+     "block": "passive_traits",
+     "passive_traits": [
+      {
+       "kind": "through_silence",
+       "aspect": "tianxia.aspect.music"
+      }
+     ]
+    }
+   ]
+  },
+  "synergy.qi.axes": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "aspect_paid_reach",
+     "aspect": "tianxia.aspect.axes",
+     "pool": "resource:core.qi",
+     "ft": 15
+    }
+   ],
+   "also": [
+    {
+     "block": "magical_attacks",
+     "where": {
+      "aspects": [
+       "tianxia.aspect.axes"
+      ],
+      "self": "paid resource:core.qi"
+     }
+    }
+   ]
+  },
+  "synergy.spirit.fire": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ignore_resistance",
+     "damage_types": [
+      "ALL"
+     ],
+     "innate_only": true,
+     "where": {
+      "aspects": [
+       "tianxia.aspect.fire"
+      ],
+      "subject": "spirit_body"
+     }
+    }
+   ]
+  },
+  "synergy.spirit.sword": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ignore_resistance",
+     "damage_types": [
+      "ALL"
+     ],
+     "innate_only": true,
+     "where": {
+      "aspects": [
+       "tianxia.aspect.sword"
+      ],
+      "subject": "spirit_body"
+     }
     }
    ]
   },

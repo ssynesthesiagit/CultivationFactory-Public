@@ -38,6 +38,7 @@ def test_by_default_every_treasure_that_fits_is_attuned_in_order():
     result = attunement(_kit(sheet), [], None)
     assert result["attunable"] == ["treasure_armor", "wondrous.1", "wondrous.2", "wondrous.3"]  # the furnace needs none
     assert result["attuned"] == ["treasure_armor", "wondrous.1", "wondrous.2"] and result["used"] == 4 == ATTUNEMENT_SLOTS
+    assert attunement(_kit(sheet), [], None, sheet={"path_and_subpath": {"path_feature_record_ids": ["tianxia.subpath.qi.artifact_cultivator.feature.treasure_resonance"]}})["used"] == 5
     chosen = attunement(_kit(sheet), [], ["wondrous.3", "wondrous.2"])
     assert chosen["attuned"] == ["wondrous.2", "wondrous.3"] and chosen["used"] == 3
     assert attunement(_kit(sheet), [], [])["attuned"] == []

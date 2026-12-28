@@ -325,14 +325,14 @@ def provider_origin(provider) -> str:
 
 
 def declarations(info: dict[str, Any]) -> list[dict[str, Any]]:
-    """Read all owned state and provider grants from compile-time information."""
-    from .effect_rows import walk_effects
+    """State grants include those on options and while_active follow-up buttons."""
+    from .factory_compiler import _every_row
 
     out = []
     for key in info["owned_ids"]:
         mechanic = info["mechanics"].get(key) or {}
-        for row in walk_effects([*(mechanic.get("effects") or []), *(row for option in mechanic.get("options") or [] for row in option.get("effects") or [])]):
-            if isinstance(row, dict) and row.get("type") == "state" and row.get("free_use"):
+        for row in _every_row([mechanic.get(key) for key in ("effects", "options", "while_active")]):
+            if row.get("type") == "state" and row.get("free_use"):
                 # mechanic feeds the funding key; source_record is provenance. Equal here, but distinct fields.
                 every = [{"state": str(row["name"]), "mechanic": key, "source_record": key, "range_for": row.get("range_for") or {}, **spec, "origin": "state"}
                          for spec in row["free_use"]]

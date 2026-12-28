@@ -2760,46 +2760,54 @@
    "text_sha256": "842658b0026abdb5748b406448596914094688c195ac3b7e4ef51b52b5e95b94",
    "effects": [
     {
-     "type": "choose_effects",
-     "name": "Borrowed Treasure",
-     "count": 1,
-     "options": [
+     "type": "redirect_attack",
+     "onto": "another",
+     "within_ft": 10,
+     "contest": {
+      "options": [
+       {
+        "kind": "check",
+        "ability": "DEX",
+        "skill": "Sleight of Hand",
+        "label": "Sleight of Hand"
+       },
+       {
+        "kind": "weapon_attack",
+        "label": "Attack roll"
+       }
+      ]
+     },
+     "against": {
+      "options": [
+       {
+        "kind": "save",
+        "ability": "STR",
+        "label": "STR"
+       },
+       {
+        "kind": "save",
+        "ability": "DEX",
+        "label": "DEX"
+       }
+      ]
+     },
+     "otherwise": {
+      "type": "take_object",
+      "small": true
+     }
+    },
+    {
+     "type": "save",
+     "ability": "str_or_dex",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
       {
-       "label": "Hijack the swing",
-       "effects": [
-        {
-         "type": "save",
-         "ability": "str_or_dex",
-         "dc": "technique_save_dc",
-         "applies_to": "target",
-         "on_fail": [
-          {
-           "type": "redirect_miss",
-           "from_attacker_ft": 10
-          }
-         ],
-         "on_success": []
-        }
-       ]
-      },
-      {
-       "label": "Snatch an item",
-       "effects": [
-        {
-         "type": "save",
-         "ability": "str_or_dex",
-         "dc": "technique_save_dc",
-         "applies_to": "target",
-         "on_fail": [
-          {
-           "type": "take_object"
-          }
-         ],
-         "on_success": []
-        }
-       ]
+       "type": "take_object",
+       "small": true
       }
-     ]
+     ],
+     "on_success": []
     }
    ],
    "options": null,
@@ -2855,7 +2863,7 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#cloud_skipping_step": {
    "text_sha256": "df65a026e0ed8fb570f83181297961c77ec4f169c5b955eef67755d537537769",
@@ -3121,74 +3129,82 @@
    "text_sha256": "dec08f932c32e61175f53176cca6c2859ae931ca1bb26bea38f5ed9863524963",
    "effects": [
     {
-     "type": "attack",
-     "attack_kind": "weapon",
-     "count": 1,
-     "on_hit": [
-      {
-       "type": "damage",
-       "applies_to": "target",
-       "damage_types": [],
-       "dice_by_cl": [
-        [
-         1,
-         9,
-         4,
-         8
+     "type": "witnessed",
+     "range_ft": 60,
+     "strike": {
+      "type": "attack",
+      "attack_kind": "weapon",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [],
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          4,
+          8
+         ],
+         [
+          10,
+          40,
+          6,
+          8
+         ]
         ],
-        [
-         10,
-         40,
-         6,
-         8
-        ]
-       ],
-       "dice": {
-        "count": 4,
-        "sides": 8
+        "dice": {
+         "count": 4,
+         "sides": 8
+        },
+        "formula": "key_ability_modifier"
        },
-       "formula": "key_ability_modifier"
-      },
-      {
-       "type": "choose_effects",
-       "name": "Mirror-Monkey Technique",
-       "count": 1,
-       "result": "was hit",
-       "options": [
-        {
-         "label": "Push 10 ft",
-         "effects": [
-          {
-           "type": "forced_movement",
-           "applies_to": "target",
-           "direction": "away",
-           "distance_ft": 10
-          }
-         ]
-        },
-        {
-         "label": "Knock Prone",
-         "effects": [
-          {
-           "type": "condition",
-           "condition": "prone",
-           "applies_to": "target"
-          }
-         ]
-        },
-        {
-         "label": "Disarm",
-         "effects": [
-          {
-           "type": "condition",
-           "condition": "disarmed",
-           "applies_to": "target"
-          }
-         ]
-        }
-       ]
-      }
-     ]
+       {
+        "type": "choose_effects",
+        "name": "Mirror-Monkey Technique",
+        "count": 1,
+        "result": "was hit",
+        "options": [
+         {
+          "label": "Push 10 ft",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "direction": "away",
+            "distance_ft": 10
+           }
+          ],
+          "requires_kind": "forced_movement"
+         },
+         {
+          "label": "Knock Prone",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "prone",
+            "applies_to": "target"
+           }
+          ],
+          "requires_kind": "prone"
+         },
+         {
+          "label": "Disarm",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "disarmed",
+            "applies_to": "target"
+           }
+          ],
+          "requires_kind": "disarmed"
+         }
+        ]
+       }
+      ],
+      "strike_with": "weapon"
+     }
     }
    ],
    "options": null,
@@ -3197,16 +3213,17 @@
     "economy": "action",
     "trigger": null,
     "requirement": null,
-    "source": "printed_action_type"
+    "source": "printed_action_type",
+    "needs": [
+     "witnessed 60"
+    ],
+    "needs_target": [
+     "held reach"
+    ]
    },
    "range": {
     "kind": "reach",
-    "feet": 5,
-    "weapon_delivery": {
-     "kind": "any",
-     "family": null,
-     "special_attack": false
-    }
+    "feet": 5
    },
    "area": null,
    "cost": [
@@ -3231,8 +3248,10 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "target": {
+    "kind": "enemy"
+   },
+   "automation_coverage": "FULL"
   },
   "tianxia.talent.monkey_style.mischievous_feint_bonus_action": {
    "text_sha256": "756c18440c18e2f3f78889b1b7ee5e8a79f747719e0866fea0badd5226e5bcc3",

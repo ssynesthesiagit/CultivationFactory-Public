@@ -16,6 +16,9 @@ def melee(action):
 
 def maximum(engine, actor, action, *, base=None, opportunity=False, reaction=False):
     """Current attack range/reach in feet; None retains an unbounded base query."""
+    if action.parameters.get("needs_target") == ["held reach"]:
+        from .event_filters import widest
+        return widest(engine, actor, {"within_ft": "weapon_range"}, "within_ft")
     bound = action.parameters.get("range_from_action")
     if bound:
         # A harmless reach-based technique may use a particular held weapon's
@@ -51,8 +54,16 @@ def maximum(engine, actor, action, *, base=None, opportunity=False, reaction=Fal
             base = int(base) + sum(int(row.get('melee_plus_ft') or 0) for row in rows)
         elif int(base) > 5 and suits(typed, {'reach'}) and any('reach' in (row.get('weapon_loses') or ()) for row in rows):
             base = int(base) - 5
+        if rows and not opportunity and engine.state.current_actor_id == actor.entity_id and is_unarmed(action):
+            base += sum(row.get('unarmed_turn_ft', 0) for row in rows)
         if not opportunity and any(isinstance(e, dict) and e.get('shield_disc') for e in typed.get('effects') or []):
             base = int(base) + sum(int(row.get('shield_throw_ft') or 0) for row in rows)
+        if not opportunity and (paid_reach := list(_traits(engine, actor, 'aspect_paid_reach'))):
+            from .typed_reactions import _aspect
+
+            aspect = typed.get('aspect') or _aspect(typed.get('source')) or _aspect((typed.get('modifier') or {}).get('id'))
+            pools = {r for r, amt in (action.costs or ()) if amt > 0}
+            base = int(base) + sum(int(row['ft']) for row in paid_reach if row['aspect'] == aspect and row['pool'] in pools)
         if str(action.target_kind).startswith('HOSTILE'):  # "every other creature counts as 30 feet farther away from it"
             for row in rows:
                 if row.get('farther_ft') and not row.get('farther_from'):
@@ -71,6 +82,8 @@ def farther(engine, actor, base, typed):
     rows = condition_rules(actor, engine=engine)
     for row in rows:
         base = base * (row.get('ranged_percent') or 100) // 100
+        if typed.get('thrown_equipment'):
+            base *= row.get('thrown_times', 1)
     for more in (row['named_plus_ft'] for row in rows if row.get('named_plus_ft')):
         if more['of'] in (typed.get('source'), typed.get('option_of')) and (not more.get('while') or _in_state(engine, actor, actor, more['while'])):
             base += more['thrown'] if more.get('thrown') and 'bow' not in weapon_words(typed) else more['ft']

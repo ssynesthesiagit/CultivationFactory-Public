@@ -15,6 +15,7 @@ choice spec, imported lazily inside dynamic_choice). Import this module lazily, 
 modules, which import the engine.
 """
 from __future__ import annotations
+from . import mark_limits
 
 from types import SimpleNamespace
 from typing import Any, Callable
@@ -26,7 +27,7 @@ from . import (
     creature_types, creatures, critical_attacks as attack_modifiers, chosen_system, d20_rewrite, deeds, defense_conversion, dynamic_size, effect_cover,
     effect_choose_from, effect_cover as docket_walls, effect_eligibility, effect_eligibility as menus, effect_endings, falling, fight_setup,
     former_states, equipment_properties as ammunition, extra_targets, flight, gate2_engine, gate4_engine, granted_movement, held_moments,
-    information_results, joined_areas, kept_kinds, life_state, links, maximum_hp, light_sources, motion, mounts, movement_costs, movement_history,
+    information_results, joined_areas, kept_kinds, life_state, links, mark_limits, maximum_hp, light_sources, motion, mounts, movement_costs, movement_history,
     movement_steps, native_reactions, item_uses, object_interaction, object_placement, objects, on_hit_data, paid_relocation, path_numbers,
     penalty_instances, portals, posture, prepared_actions, prepared_attack, recipient_choices as rider_outcomes, recovery_admission, relations,
     resource_costs, roll_checkpoints, roll_modifiers, save_adjustments, save_context, senses, spatial_areas, speech, stealth, targeting,
@@ -75,6 +76,10 @@ def finish(ctx: Any) -> None:
                 continue
             inner = generic_reaction_context(ctx.engine, owner, ctx.engine.state.actors[data["target"]], {"feature_id": held.source_definition_id,
                                       "effects": data.get("effects") or [], "numbers": data.get("numbers") or {}}, ctx.intent)
+            if (redirected := ctx.damage_cache.get("redirected")) and redirected[2] is inner.target:
+                from .gate2_engine import dealt_since
+                inner.damage_cache.update(redirected=redirected, redirected_damage=dealt_since(
+                    ctx.engine, ctx.actor, inner.target, "INTENT_ACCEPTED", ctx.actor, source=ctx.source))
             run_effects(inner, data.get("effects") or [])
 
 
@@ -213,10 +218,16 @@ def if_dropped_by_attack(ctx: Any, row: dict[str, Any]) -> None:
 
 
 
-def piercing_area(ctx, row):
+def piercing_area(ctx, row, *, turn=None):
+    """``bends`` fresh lines from enemies struck (``turn_at`` requires a condition from this user).
+    ``turn_rule`` narrows it to a condition carrying this rule. ``bend_plus_ft`` adds to the unused length.
+    ``aim_mark`` instead aims each leg of ``behind_first`` at a new marked enemy until a barrier holds.
+    Each continuation shares the original save row and skips recipients already reached.
+    ``behind_first``: project this line beyond the target, striking only enemies and barriers."""
     from copy import deepcopy
     from . import typed_executor as te
     from .object_geometry import target_cells
+    from .object_rules import has_tag
     from .space import position
     from .target_knowledge import can_see
     from .effect_cover import WallSection
@@ -228,12 +239,32 @@ def piercing_area(ctx, row):
     from .action_geometry import point
     origin = point(engine, actor) if row.get('scoped_origin') is True else actor.position
     aim = ctx.damage_cache.get('_checkpoint_aim') or ctx.destination
+    area = row.get('behind_first') or ctx.typed.get('area') or {}
+    if row.get('behind_first'):
+        origin = ctx.target.position
+        aim = origin.model_copy(update={'x': 2 * origin.x - actor.position.x, 'y': 2 * origin.y - actor.position.y})
+    if mark := row.get('aim_mark'):
+        from .mark_limits import count
+        from .save_context import pick
+
+        save, struck = turn or (deepcopy(row['effects'][0]), {ctx.target.entity_id})
+        choices = {t.entity_id: t.display_name for t in engine.state.actors.values() if t.active and opposed(t, actor)
+                   and t.entity_id not in struck and count(engine, actor, t, mark) and engine._distance_actor_to_cell(t, origin) <= area['size_ft']}
+        chosen = pick(engine, actor, 'bend', ctx.action.display_name, list(choices), subject=ctx.target, labels=choices,
+                      preferred=list(choices)[:1], intent=ctx.intent) if choices else []
+        if not chosen:
+            return
+        aim = engine.state.actors[chosen[0]].position
+        area = {**area, 'size_ft': engine.grid.distance_ft(origin, aim)}
+        turn = origin, aim, save, struck
     if aim is None or aim == origin:
         return
-    area = ctx.typed.get('area') or {}
     if area.get('shape') != 'line':
         raise ValueError('piercing_area requires a line')
-    save = deepcopy(row['effects'][0])
+    if turn:
+        origin, aim, save, struck = turn
+    else:
+        save, struck = deepcopy(row['effects'][0]), set()
     damage = next(e for e in save['on_fail'] if e['type'] == 'damage')
     known = [t for t in ctx.targets if opposed(t, actor) and can_see(engine, actor, t)]
     kinds = [str(k).upper() for k in damage.get('damage_types') or []]
@@ -258,11 +289,15 @@ def piercing_area(ctx, row):
     shape = {**area, 'spreads': True}
     entries = []
     for creature in engine.state.actors.values():
+        if row.get('behind_first') and creature is ctx.target:
+            continue
         if creature.active and (row.get('all_creatures') is True or opposed(creature, actor)):
             cells = [position(p) for p in engine._actor_volume(creature) if te.in_area(engine, origin, aim, position(p), shape)]
             if cells:
                 entries.append((min(engine.grid.distance_ft(origin, p) for p in cells), 1, creature.entity_id, creature))
     for obj in engine.state.objects.values():
+        if row.get('behind_first') and not (has_tag(obj, 'barrier') or has_tag(obj, 'temporary_barrier') or has_tag(obj, 'wall')):
+            continue
         if not obj.destroyed and obj.current_hp is not None and obj.ac is not None:
             cells = [p for p in target_cells(engine, obj) if te.in_area(engine, origin, aim, p, shape)]
             if cells:
@@ -271,7 +306,9 @@ def piercing_area(ctx, row):
         entries.append((engine.grid.distance_ft(origin, wall.position), 0, wall.object_id, wall))
     ctx.damage_cache['_ordered_objects'] = True
     row, broken = dict(row), False
-    for _, kind, _, target in sorted(entries, key=lambda e: e[:3]):
+    for _, kind, key, target in sorted(entries, key=lambda e: e[:3]):
+        if key in struck:
+            continue
         if kind == 0:
             if target.destroyed or not isinstance(target, WallSection) and not area_reaches(engine, origin, aim, target, area):
                 continue
@@ -280,12 +317,13 @@ def piercing_area(ctx, row):
             # "stop" the line, or "hold" with its own defenses.
             held = row.get('equals') and maker is not None and (theirs := numbers_of(engine, maker)).get('cl', 0) >= ctx.numbers['cl'] \
                 and not cultivation_check(engine, actor, ctx.numbers, theirs['save_dc'], ctx.source)
+            struck.add(key)
             amount, damage_type = te.damage_roll(ctx, damage)
-            deal(engine, actor, target, [(amount, damage_type)], ctx.source, multiplier=int(row.get('object_multiplier') or 1),
+            result = deal(engine, actor, target, [(amount, damage_type)], ctx.source, multiplier=int(row.get('object_multiplier') or 1),
                  ignore_threshold=bool(row.get('ignore_threshold')) and not held, ignore_resistance=bool(row.get('ignore_resistance')) and not held)
-            if held and row['equals'] == 'stop':
+            if (mark and not result["destroyed"]) or (held and row['equals'] == 'stop'):
                 break
-            broken = broken or target.destroyed
+            broken = broken or result["destroyed"]
         elif target.active and any(te.in_area(engine, origin, aim, position(p), area) for p in engine._actor_volume(target)):
             # A singleton Context bounds recipient selection, not save scope.
             # Keep the row's explicit area recipient: defenses must see the
@@ -294,6 +332,35 @@ def piercing_area(ctx, row):
             te.run_effects(sub, [save])
             if broken and row.get('breach'):  # the first creature it strikes after breaking something
                 te.run_effects(sub, row.pop('breach'))
+            struck.add(key)
+            if mark:
+                if key == chosen[0]:
+                    if row['bends'] > 1:
+                        piercing_area(ctx.on_hit_context(target), {**row, 'bends': row['bends'] - 1}, turn=(save, struck))
+                    return
+                continue
+            if not row.get('bends') or not opposed(target, actor) or not can_see(engine, actor, target):
+                continue
+            if row.get('turn_at') and not any(c.source_actor_id == actor.entity_id and c.condition_id == te.CONDITION_PREFIX + row['turn_at']
+                                              and (not row.get('turn_rule') or row['turn_rule'] in c.data.get('rule', {})) for c in target.conditions.values()):
+                continue
+            from .needle import cell_id
+            from .save_context import pick
+
+            pivot = target.position
+            length = area['size_ft']
+            if extra := row.get('bend_plus_ft'):
+                length += extra - engine.grid.distance_ft(origin, pivot)
+            cells = {cell_id(p): p for p in engine.grid.cells_in_radius(pivot, length // engine.grid.square_size_ft) if p != pivot}
+            fresh = [cell_id(t.position) for t in engine.state.actors.values() if t.active and t.entity_id not in struck
+                     and opposed(t, actor) and cell_id(t.position) in cells and can_see(engine, actor, t)]
+            for choice in pick(engine, actor, 'bend', ctx.action.display_name, list(cells), subject=target,
+                               prompt=f'Turn the line at {target.display_name}? Choose a direction.', preferred=fresh[:1],
+                               automatic_options=fresh, intent=ctx.intent):
+                more = len(engine.state.actors) if row['bends'] == 'all' else row['bends'] - 1
+                piercing_area(replace(ctx, typed={**ctx.typed, 'area': {**area, 'size_ft': length}}), {**row, 'bends': more},
+                              turn=(pivot, cells[choice], save, struck))
+                return
 
 
 
@@ -358,6 +425,8 @@ def persist(ctx: Any, eff: dict[str, Any]) -> None:
     engine, actor = ctx.engine, ctx.actor
     named = eff.get("technique")  # one technique's name, or several
     copies = _copies(engine, actor, named if isinstance(named, list) else [str(named or "")])
+    if eff.get("zone_id"):
+        copies = [(iid, state) for iid, state in copies if state.zone_id == eff["zone_id"]]
     pool, cp = _pool(actor), _cost(engine, actor, eff)
     if not copies or cp and int(actor.resources.get(pool, 0)) < cp:
         ctx.rider(f"{eff.get('name')}: you are not concentrating on it, or cannot pay {cp} CP.")
@@ -372,7 +441,7 @@ def persist(ctx: Any, eff: dict[str, Any]) -> None:
         from .effect_endings import round_token
         expires = round_token(engine, int(eff["rounds"]))
     else:
-        expires = _expiry(engine, action, int(state.started_sequence))
+        expires = "UNTIL_REMOVED" if eff.get("until_released") else _expiry(engine, action, int(state.started_sequence))
     starts = concentration.copies(actor, source)
     mine = lambda row_id, row: concentration.owner_copy(concentration.made_at(row_id, row), starts) == int(state.started_sequence)  # noqa: E731
     # 1. Its area stays for its own duration.
@@ -448,8 +517,8 @@ def persisted(engine: Any, actor: Any, technique: str) -> list[tuple[str, Any]]:
 
 
 def chosen_weapon(ctx: Any, eff: dict[str, Any]) -> None:
-    """Run the row's effects for ONE weapon of the subject: its roll_modifier rows answer only rolls made with
-    that weapon, a condition row carries it as ``weapon``, and its lasting on-hit bonuses spend only on that weapon's hits. Asks when there are several.
+    """Run the row's effects for ONE weapon of the subject (or up to ``all`` held weapons): its roll_modifier rows answer only rolls made with
+    that weapon, a condition row carries it as ``weapon`` (and ``weapons`` when several), and its lasting on-hit bonuses spend only on that weapon's hits. Asks when there are several.
     A row may name weapon_words (the motion rows' field) to limit the choice to weapons whose names contain one, or ``held``: only
     what it holds, never its own body."""
     from .typed_executor import run_effects
@@ -462,15 +531,21 @@ def chosen_weapon(ctx: Any, eff: dict[str, Any]) -> None:
     ids = sorted(held, key=lambda key: (".natural." in key, key))
     if not ids:
         return
-    picked = ids if len(ids) == 1 else ask(
-        ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "CHOSEN_WEAPON", ctx.source, bearer.entity_id), ctx.actor,
-        CHOICE + "chosen_weapon", ids, labels={key: str(getattr(held[key], "display_name", None) or key) for key in ids},
-        name=ctx.action.display_name, preferred=ids[:1], target_id=bearer.entity_id,
-        prompt=f"{ctx.action.display_name}: choose the weapon of {bearer.display_name}.")
-    weapon = (picked or ids[:1])[0]
+    if eff.get("all"):
+        cap = len(ids) if eff["all"] is True else int(eff["all"])
+        weapons = ids[:cap]
+    else:
+        picked = ids if len(ids) == 1 else ask(
+            ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "CHOSEN_WEAPON", ctx.source, bearer.entity_id), ctx.actor,
+            CHOICE + "chosen_weapon", ids, labels={key: str(getattr(held[key], "display_name", None) or key) for key in ids},
+            name=ctx.action.display_name, preferred=ids[:1], target_id=bearer.entity_id,
+            prompt=f"{ctx.action.display_name}: choose the weapon of {bearer.display_name}.")
+        weapons = [(picked or ids[:1])[0]]
+    weapon = weapons[0]
+    extra = {"weapon": weapon, **({"weapons": weapons} if len(weapons) > 1 else {})}
     rows = [{**row, "scope": {**(row.get("scope") or {}), "weapon": weapon}} if row.get("type") == "roll_modifier"
-            else {**row, "condition_data": {**(row.get("condition_data") or {}), "weapon": weapon}} if row.get("type") == "condition"
-            else {**row, "weapon": weapon} if row.get("type") in ("ongoing", "state")
+            else {**row, "condition_data": {**(row.get("condition_data") or {}), **extra}} if row.get("type") == "condition"
+            else {**row, **extra} if row.get("type") in ("ongoing", "state")
             else dict(row) for row in eff.get("effects") or []]
     ctx.damage_cache["_on_hit_weapon_id"] = weapon  # read by typed_executor._register_on_hit
     try:
@@ -617,7 +692,7 @@ def _weapon_refused(engine: Any, actor: Any, weapon: Any) -> bool:
             or weapon_allowed(engine, actor, weapon, effect=attack) is False)
 
 
-def _weapon_targets(engine: Any, actor: Any, only: Any = None, *, melee: bool = False, unarmed: Any = False, chooser: Any = None, anyone: bool = False) -> dict[str, tuple[Any, Any]]:
+def _weapon_targets(engine: Any, actor: Any, only: Any = None, *, melee: bool = False, unarmed: Any = False, chooser: Any = None, anyone: bool = False, extra_ft: int = 0) -> dict[str, tuple[Any, Any]]:
     """Every (ready weapon, enemy it reaches and sees) pair the creature could attack with right now ("only": this enemy
     alone; "melee": no weapon that shoots or is thrown past its reach; "unarmed": with its Unarmed Strike, "too": with that or a weapon;
     "chooser": who makes it attack, with a weapon or unarmed, and whose enemies it is sent against; "anyone": at friends too)."""
@@ -634,7 +709,7 @@ def _weapon_targets(engine: Any, actor: Any, only: Any = None, *, melee: bool = 
             continue
         for other in engine.state.actors.values():
             if (other.active and other is not actor and (anyone or opposed(other, chooser or actor)) and only in (None, other)
-                    and distance(engine, actor, other) <= reach
+                    and distance(engine, actor, other) <= reach + extra_ft
                     and engine._line_of_sight_actor_to_actor(actor, other)):
                 pairs[f"{key}|{other.entity_id}"] = (weapon, other)
     return pairs
@@ -652,6 +727,7 @@ def granted_weapon_attack(ctx: Any, eff: dict[str, Any]) -> None:
     rolls, and "on_hit" is what a hit adds. "by": "target" makes the effect's target attack an enemy of the user, who chooses
     which; "nearest": it attacks the creature nearest to it, whoever that is. "floor_again": with the
     Dao Body's least damage although a hit had it this turn (combat/mythic.py at_least). "against": only creatures in this state (combat/event_filters.py).
+    "by": "protected" lets the protected ally attack. "add_distance" adds the gap to the chosen target to this attack’s reach.
     "uses_up": the mark or area the strike came from (e.g. a footprint).
     "from_state": spend the state's ``keep_place`` origin ("origin <state>"); after spending a ``mark``,
     the user can keep that place instead when another of the marks could have paid.
@@ -665,6 +741,10 @@ def granted_weapon_attack(ctx: Any, eff: dict[str, Any]) -> None:
     from .typed_reactions import can_react
 
     engine, unarmed = ctx.engine, eff.get("unarmed") or False
+    if place := eff.get('from_place'):
+        origin = {'id': ctx.source, 'label': ctx.action.display_name, 'position': place, 'fixed': 1}
+        with action_geometry.activate(engine, ctx.actor, ctx.source, origin, action=ctx.action):
+            return granted_weapon_attack(ctx, {**eff, 'from_place': None, 'origin': origin})
     if name := eff.get("from_state"):
         from .blessings import held
         from .save_context import pick
@@ -682,11 +762,25 @@ def granted_weapon_attack(ctx: Any, eff: dict[str, Any]) -> None:
             return granted_weapon_attack(ctx, {**eff, "from_state": None, "origin": origin})
     forced = bool(eff.get("commanded")) or eff.get("by") == "target"
     actor = nearest(engine, ctx.actor, eff["summon"], ctx.actor) if eff.get("summon") else ctx.target if forced else ctx.actor
+    if eff.get("by") == "protected":
+        actor = engine.state.actors[ctx.typed["protects"]]
     if eff.get("commanded") and not can_react(engine, actor):
         return
     only = engine.state.actors[ctx.damage_cache["_first_target"]] if eff.get("at") == "first" else ctx.target if eff.get("at") == "target" else None
-    pairs = _weapon_targets(engine, actor, only, melee=bool(eff.get("melee")), unarmed=unarmed,
+    if eff.get("at") == "attacker":  # the original attacker, even for a delayed consequence
+        only = engine.state.actors.get(ctx.typed.get("triggering_source_id"))
+        if not only or not only.active:
+            return
+    extra = engine._effect_distance(actor, only) if eff.get("add_distance") else 0
+    pairs = _weapon_targets(engine, actor, only, melee=bool(eff.get("melee")), unarmed=unarmed, extra_ft=extra,
                             chooser=ctx.actor if forced else None, anyone=bool(eff.get("nearest"))) if actor else {}
+    if eff.get("improvised") and only and engine._effect_distance(actor, only) <= 5:
+        weapon = next(a for a in engine.action_catalog.values() if a.owner_id == actor.entity_id and a.source_definition_id.endswith(".improvised.attack"))
+        pairs = {"improvised": (weapon, only)}
+    if eff.get("answering"):
+        from .weapon_delivery import own_strike
+        answer = own_strike(engine, actor, "off_hand")
+        pairs = {key: (answer, other) for key, (weapon, other) in pairs.items() if answer and answer.source_definition_id == weapon.source_definition_id + "#offhand" and other is ctx.target}
     if eff.get("family"):
         pairs = {key: pair for key, pair in pairs.items() if suits(pair[0].parameters["typed"], {eff["family"]})}
     if not pairs and forced:  # bare-handed: its Unarmed Strike
@@ -716,15 +810,28 @@ def granted_weapon_attack(ctx: Any, eff: dict[str, Any]) -> None:
     typed = {key: value for key, value in ((weapon.parameters or {}).get("typed") or {}).items() if key in (
         'weapon', 'numbers', 'source', 'duration', 'mundane', 'proficient', 'magic_bonus', 'aspect',
         'range_ft', 'long_range_ft', 'disadvantage')}
+    if extra:
+        attack["reach_ft"] = (weapon.reach_ft or 5) + extra
     typed.update({how: True for how in ('disadvantage', 'floor_again') if eff.get(how)})
+    if eff.get("includes"):
+        typed["included_hit"] = eff["includes"]
+    hits = []
+    if eff.get("on_granted_hit"):
+        attack["on_hit"] = [{"type": "damage", "weapon_damage": True}, {"type": "remember_hit", "hits": hits}]
     typed['effects'] = [attack]
     strike = replace(ctx, actor=actor, action=attack_action(engine, actor, weapon, weapon), targets=[enemy], target=enemy,
                      typed=typed, damage_cache={})
-    if eff.get("origin"):
-        with action_geometry.activate(engine, actor, strike.source, eff["origin"], action=strike.action):
+    origin = eff.get("origin")
+    if eff.get("uses_up"):
+        origin = {**action_geometry.record_for(engine, actor), "fixed": 1}
+    if origin:
+        with action_geometry.activate(engine, actor, strike.source, origin, action=strike.action):
             block_attack(strike, attack)
     else:
         block_attack(strike, attack)
+    if hits:
+        from .typed_executor import run_effects
+        run_effects(ctx.on_hit_context(engine.state.actors[hits[0]]), eff["on_granted_hit"])
     if eff.get("uses_up"):
         from .action_geometry import use_up
         use_up(engine, actor, ctx.source, eff["uses_up"])
@@ -795,6 +902,7 @@ def options(engine: Any, intent: Any, checkpoint: str, reactor_id: str, choice_i
 def run(ctx: Any, row: dict[str, Any]) -> None:
     """``effects`` for one of the prices in ``ways``. ``payer`` "target": that creature is asked; ``ways`` "act": one more of
     something its act has just cost; ``otherwise``: what happens when nothing is paid; ``unable``: when it has nothing to pay with.
+    ``limit`` once_per_scene shares a use across payments with the same ``talent``.
     ``if_any``: offered only while this amount is not 0 ("excess")."""
     from .typed_executor import run_effects
 
@@ -809,11 +917,18 @@ def run(ctx: Any, row: dict[str, Any]) -> None:
         return
     talent = str(row.get("talent") or ctx.source)
     limit = row.get("limit")
-    flag = f"paid_option_round:{talent}" if limit == "once_per_round" else f"paid_option_turn:{talent}"
-    current = ctx.engine.state.actors.get(ctx.engine.state.current_actor_id)
-    stamp = ctx.engine.state.round_number if limit == "once_per_round" else (
-        f"{ctx.engine.state.round_number}:{current.entity_id}:{current.turns_started}" if current else str(actor.turns_started))
-    if limit in ("once_per_turn", "once_per_round") and actor.turn_flags.get(flag) == stamp:
+    if limit == "once_per_scene":
+        from .typed_reactions import _once_key
+        flag, stamp = _once_key({"once": "scene", "feature_id": talent}), True
+    elif limit == "once_per_round":
+        flag, stamp = f"paid_option_round:{talent}", ctx.engine.state.round_number
+    elif limit == "once_per_turn":
+        current = ctx.engine.state.actors.get(ctx.engine.state.current_actor_id)
+        flag = f"paid_option_turn:{talent}"
+        stamp = f"{ctx.engine.state.round_number}:{current.entity_id}:{current.turns_started}" if current else str(actor.turns_started)
+    else:
+        flag = None
+    if flag and actor.turn_flags.get(flag) == stamp:
         return
     selected = next(iter(affordable))
     accepted = next((i for i in range(len(ctx.engine.events) - 1, -1, -1)
@@ -860,7 +975,7 @@ def run(ctx: Any, row: dict[str, Any]) -> None:
     way = affordable[selected]
     for part in way:
         ctx.engine._spend_resource(actor, part["resource_id"], int(part["amount"]), str(row.get("talent") or ctx.source))
-    if limit in ("once_per_turn", "once_per_round"):
+    if flag:
         actor.turn_flags[flag] = stamp
     run_effects(ctx, row.get("effects") or [])
 
@@ -898,9 +1013,33 @@ def recall_creatures(ctx: Any, row: dict[str, Any]) -> None:
     from .summons import _free_square_near, owned_by
 
     for one in owned_by(ctx.engine, ctx.actor.entity_id, row["of"]):
+        if "selected" in row and one.entity_id not in row["selected"]:
+            continue
         square = _free_square_near(ctx.engine, ctx.actor.position, ctx.engine.state.actors)
         if one.active and square is not None:
             teleport(ctx, one, square)
+
+
+def through_ground(ctx, row):
+    """Keep the part of the aimed shape connected to its origin across the named ground."""
+    from .action_geometry import point
+    from .event_filters import natural_ground
+
+    engine = ctx.engine
+    start = point(engine, ctx.actor)
+    cells = typed_executor.area_cells(engine, start, ctx.intent.destination, ctx.typed["area"])
+    added = {cell for zone in zones.typed_zones(engine) if row["area"].lower() in zones.ground_names(zone)
+             for cell in zone.affected_cells}
+    usable = {p for p in cells if p in added or natural_ground(engine, p, row["ground"])}
+    reached, todo = {start}, [start]
+    while todo:
+        cell = todo.pop()
+        near = {p for p in usable if engine.grid.distance_ft(cell, p) <= engine.grid.square_size_ft}
+        usable -= near
+        reached.update(near)
+        todo.extend(near)
+    ctx.damage_cache["_path_cells"] = reached
+    ctx.targets[:] = [t for t in ctx.targets if engine._footprint_intersects(t, reached)]
 
 
 def own_areas(engine: Any, actor: Any, eff: dict[str, Any]) -> list[Any]:
@@ -913,17 +1052,27 @@ def own_areas(engine: Any, actor: Any, eff: dict[str, Any]) -> list[Any]:
 
 
 def swap_places(ctx: Any, eff: dict[str, Any]) -> None:
-    """The user changes places with its target, or with its own nearest creature of the "summon" group. ``with``: "ally":
+    """The user changes places with its target, or with its own nearest creature of the "summon" group. ``with``: "target":
+    the target trades places with that summon instead. "ally":
     the target does, with a teammate within ``within_ft`` of it that the user picks; "own ally": with a creature of the user's side
     inside the user's area it stands in, each one once. ``area`` / ``area_source``: with one of the user's own areas (own_areas),
     which then stands where the user stood, or is gone (``ends``). ``from``: "$event": the user is walking
-    through its target, which goes to the space the user came from."""
+    through its target, which goes to the space the user came from. ``object``: the subject swaps with its bound object."""
     from .gate2_engine import AREA_QUESTION, _area_label, put_area
     from .save_context import pick
     from .summons import nearest
     from .typed_executor import effect_subjects, land, teleport_refused, teleport_subject
 
     me = ctx.actor
+    if name := eff.get("object"):
+        from .object_interaction import set_up
+
+        for holder in effect_subjects(ctx, eff, harmful=False):
+            for obj in set_up(ctx.engine, me, name, holder=holder.entity_id)[:1]:
+                if not teleport_refused(ctx, holder, obj.position):
+                    ctx.engine._update_object(obj.model_copy(update={"position": holder.position}), ctx.source, me.entity_id)
+                    land(ctx, holder, obj.position)
+        return
     if eff.get("area") or eff.get("area_source"):
         mine, here = {zone.zone_id: zone for zone in own_areas(ctx.engine, me, eff)}, me.position
         chosen = pick(ctx.engine, me, AREA_QUESTION + "swap", ctx.action.display_name, list(mine), subject=me, optional=False,
@@ -938,6 +1087,10 @@ def swap_places(ctx: Any, eff: dict[str, Any]) -> None:
         return
     if eff.get("with") == "second":  # both targets exchange places, neither is helping the other
         me, other = ctx.targets
+    elif eff.get("summon"):
+        other = nearest(ctx.engine, me, eff["summon"], me, eff.get("within_ft"))
+        if eff.get("with") == "target":
+            me = ctx.target
     elif eff.get("with"):
         from .needle import ask, checkpoint_id
         me = effect_subjects(ctx, eff, harmful=False)[0]
@@ -955,8 +1108,7 @@ def swap_places(ctx: Any, eff: dict[str, Any]) -> None:
         if other and eff["with"] == "own ally":
             gone.append(other.entity_id)
     else:
-        other = nearest(ctx.engine, me, eff["summon"], me, eff.get("within_ft")) if eff.get("summon") \
-        else next((who for who in effect_subjects(ctx, eff, harmful=False) if who is not me), None)
+        other = next((who for who in effect_subjects(ctx, eff, harmful=False) if who is not me), None)
     if other is None:
         return
     there, here = other.position, type(me.position).model_validate(eff["from"]) if eff.get("from") else me.position
@@ -982,38 +1134,106 @@ def raise_maximum_hp(ctx: Any, row: dict[str, Any]) -> None:
             "maximum_hp": creature.maximum_hp, "log": f"{creature.display_name}'s Hit Point maximum rises by {amount} to {creature.maximum_hp}."})
 
 
-def on_summon(ctx: Any, eff: dict[str, Any]) -> None:
-    """Runs the effects on the user's own nearest creature of the "summon" group ("your vessel absorbs PB damage"), or on "all"
-    of them, or on the one it picks ("choose": the question; it may pick none); ``ends``: that creature leaves the map ("defeated": at 0 HP).
-    ``act``: aim this special action at a foe immediately, for free, without a command.
-    ``in_command`` uses present creatures within command reach (range.command and state "with command <group>");
-    ``required`` disallows declining and ``for_target`` affects the original target with hp_of_<group> read from the pick.
-    ``change_form`` ("Repaint"): another of its family in its place at the same Hit Points and for the time left.
-    ``together`` (3): add the surviving creatures to the paired origins; its effects reach that many overlaps or more.
-    ``turn_from``: before saves each target may take one damage component as a type kept by one of its covering origins."""
+def change_form(ctx, eff):
+    """Replace a companion in place, keeping wounds, command and expiry."""
     from . import zones
     from .save_context import pick
     from .state_events import record_zone_update
-    from .summons import dismiss, in_command, nearest, owned_by, summon
-    from .typed_executor import run_effects
+    from .summons import nearest, owned_by, summon
+
+    if eff.get("by") == "owner":  # the summoner decides after this creature uses a form ability
+        ctx = replace(ctx, actor=ctx.engine.state.actors[ctx.actor.summon["owner"]])
+    one = nearest(ctx.engine, ctx.actor, eff["summon"], ctx.actor, eff.get("within_ft"))
+    if not one:
+        return
+    flag = "change_form:" + eff["summon"]
+    if eff.get("limit") and ctx.actor.turn_flags.get(flag) == ctx.engine.state.round_number:
+        return
+    forms = {row.summon["group"]: row for row in owned_by(ctx.engine, ctx.actor.entity_id, eff["summon"]) if not row.active}
+    for group in pick(ctx.engine, ctx.actor, "choice:summon", eff["name"], list(forms), subject=one,
+                      labels={key: row.display_name for key, row in forms.items()}):
+        for zone in zones.typed_zones(ctx.engine):
+            if zone.trigger_profile.get("anchor_id") == one.entity_id:  # what stands around it stays around the new form
+                zone.trigger_profile["anchor_id"] = forms[group].entity_id
+                record_zone_update(ctx.engine, zone)
+        if summon(ctx.engine, ctx.actor, group, ctx.source, beside=(one.position, 0), held_by=one.summon["source"]):
+            forms[group].current_hp = one.current_hp
+            forms[group].summon.update({key: one.summon[key] for key in ("expires_on", "duration_text", "commanded")})
+            if eff.get("limit"):
+                ctx.actor.turn_flags[flag] = ctx.engine.state.round_number
+            if eff.get("act"):
+                on_summon(ctx, {"summon": group, "act": eff["act"], "in_reach": True})
+
+
+def transfer_hp(ctx, row):
+    amount = min(ctx.target.current_hp, ctx.formula(row["limit"]))
+    recipient = ctx.engine.state.actors[ctx.damage_cache["_first_target"]]
+    typed_executor.run_effects(ctx.on_hit_context(recipient), [{"type": "healing", "applies_to": "target", "flat": amount}])
+    gate2_engine.lose_hp(ctx.engine, ctx.target, amount, ctx.source)
+    if not ctx.target.current_hp:
+        ctx.engine._defeat(ctx.target, ctx.source)
+
+
+def fly_to_mark(ctx, row):
+    engine, body = ctx.engine, ctx.target
+    used = ctx.damage_cache.setdefault("_different", [])
+    paths = granted_movement.routes(engine, body, body.fly_speed_ft, mode="fly")
+    land = {}
+    for foe in engine.state.actors.values():
+        if foe.active and foe not in used and opposed(foe, body) and typed_executor.bears_mark(foe, ctx.actor.entity_id, row["mark"]):
+            if engine._distance_actor_to_actor(body, foe) <= 5:
+                land[foe.entity_id] = None
+            elif cells := [cell for cell in paths if engine._distance_actor_to_cell(foe, cell) <= 5]:
+                land[foe.entity_id] = min(cells, key=lambda cell: paths[cell][1])
+    if land:
+        for key in save_context.pick(engine, ctx.actor, "choice:technique_at", ctx.action.display_name, list(land), subject=body,
+                        labels={key: engine.state.actors[key].display_name for key in land}):
+            if cell := land[key]:
+                granted_movement.resolve_path(engine, body, paths[cell][0], ctx.source, feet=body.fly_speed_ft, mode="fly")
+            used.append(engine.state.actors[key])
+            ctx.damage_cache["_first_target"] = key
+            typed_executor.run_effects(ctx, row["then"])
+
+
+def summon_act(ctx, row):
+    engine, body = ctx.engine, ctx.target
+    action = next(engine.action_catalog[k] for k in body.action_ids if k.endswith("." + row["act"]))
+    if row.get("at"):
+        aimed = [ctx.damage_cache["_first_target"]]
+    else:
+        foes = sorted((a for a in engine.state.actors.values() if a.active and opposed(a, body)), key=lambda a: engine._distance_actor_to_actor(body, a))
+        if row.get("in_reach"):
+            foes = [foe for foe in foes if engine._distance_actor_to_actor(body, foe) <= action.range_ft]
+            if not foes:
+                return
+        aimed = save_context.pick(engine, ctx.actor, "choice:technique_at", action.display_name, [a.entity_id for a in foes],
+                     subject=body, optional=False, labels={a.entity_id: a.display_name for a in foes})
+    for key in aimed:
+        foe = engine.state.actors[key]
+        start = foe.position if row.get("at") == "target" else body.position
+        borrowed_abilities.go_off(ctx.on_hit_context(foe, actor=body), action, borrowed_abilities._start(start), [foe], foe.position)
+
+
+def on_summon(ctx: Any, eff: dict[str, Any]) -> None:
+    """Runs the effects on the user's own nearest creature of the "summon" group ("your vessel absorbs PB damage"), or on "all"
+    of them, or on the one it picks ("choose": the question; it may pick none); ``ends``: that creature leaves the map ("defeated": at 0 HP).
+    ``act``: aim this special action at a foe immediately, for free, without a command; ``at: "target"`` acts through the original foe’s space against that foe.
+    ``in_command`` uses present creatures within command reach (range.command and state "with command <group>");
+    ``required`` disallows declining and ``for_target`` affects the original target with hp_of_<group> read from the pick.
+    ``together`` (3): add the surviving creatures to the paired origins; its effects reach that many overlaps or more.
+    ``turn_from``: before saves each target may take one damage component as a type kept by one of its covering origins."""
+    from .summons import dismiss, in_command, nearest, owned_by
 
     one = nearest(ctx.engine, ctx.actor, eff["summon"], ctx.actor, eff.get("within_ft"))
+    if eff.get("first"):
+        one = ctx.engine.state.actors[ctx.damage_cache["_first_target"]]
     every = {}
     if eff.get("all") or eff.get("choose"):
         pool = in_command(ctx.engine, ctx.actor, eff["summon"]) if eff.get("in_command") else owned_by(ctx.engine, ctx.actor.entity_id, eff["summon"])
-        every = {row.entity_id: row for row in pool if row.active}
-    if eff.get("change_form") and one:
-        forms = {row.summon["group"]: row for row in owned_by(ctx.engine, ctx.actor.entity_id, eff["summon"]) if not row.active}
-        for group in pick(ctx.engine, ctx.actor, "choice:summon", eff["change_form"], list(forms), subject=one,
-                          labels={key: row.display_name for key, row in forms.items()}):
-            for zone in zones.typed_zones(ctx.engine):
-                if zone.trigger_profile.get("anchor_id") == one.entity_id:  # what stands around it stays around the new form
-                    zone.trigger_profile["anchor_id"] = forms[group].entity_id
-                    record_zone_update(ctx.engine, zone)
-            if summon(ctx.engine, ctx.actor, group, ctx.source, beside=(one.position, 0), held_by=one.summon["source"]):
-                forms[group].current_hp = one.current_hp
-                forms[group].summon.update({key: one.summon[key] for key in ("expires_on", "duration_text", "commanded")})
-        return
+        every = {row.entity_id: row for row in pool if row.active and ("selected" not in eff or row.entity_id in eff["selected"])
+                 and not (eff.get("uncommanded") and row.summon["commanded"])
+                 and (not eff.get("within_ft") or
+                 ctx.engine._distance_actor_to_actor(ctx.actor, row) <= eff["within_ft"])}
     if eff.get("together"):
         from .event_filters import in_flight
 
@@ -1033,28 +1253,23 @@ def on_summon(ctx: Any, eff: dict[str, Any]) -> None:
             for victim in flight.targets:
                 labels = {key: f"{every[key].display_name} at {every[key].position.x},{every[key].position.y}: {kinds[key].title()}"
                           for key in covering[victim.entity_id] if key in kinds}
-                if labels and (chosen := pick(ctx.engine, ctx.actor, "origin", ctx.action.display_name, list(labels), labels=labels,
+                if labels and (chosen := save_context.pick(ctx.engine, ctx.actor, "origin", ctx.action.display_name, list(labels), labels=labels,
                                                subject=victim, trigger=f"Choose the damage origin for {victim.display_name}")):
                     flight.typed.setdefault("turned_by_target", {})[victim.entity_id] = kinds[chosen[0]]
         every = {key: ctx.engine.state.actors[key] for key in covering if len(covering[key]) >= eff["together"]}
     if eff.get("choose") and every:
-        every = {key: every[key] for key in pick(
+        every = {key: every[key] for key in save_context.pick(
             ctx.engine, ctx.actor, "choice:summon", ctx.action.display_name, list(every), subject=ctx.actor, preferred=[one.entity_id] if one and one.entity_id in every else [], optional=not eff.get("required"),
             labels={key: f"{row.display_name} at {row.position.x},{row.position.y}" for key, row in every.items()}, trigger=eff["choose"])}
     for creature in every.values() if eff.get("all") or eff.get("choose") else [one] if one else []:
         if eff.get("for_target"):
-            run_effects(replace(ctx, damage_cache={**ctx.damage_cache, "hp_of_" + eff["summon"]: creature.current_hp}), eff["for_target"])
-        run_effects(ctx.on_hit_context(creature), eff.get("effects") or [])
+            typed_executor.run_effects(replace(ctx, damage_cache={**ctx.damage_cache, "hp_of_" + eff["summon"]: creature.current_hp}), eff["for_target"])
+        picked = ctx.on_hit_context(creature)
+        if ctx.target:
+            picked.damage_cache["_first_target"] = ctx.target.entity_id
+        typed_executor.run_effects(picked, eff.get("effects") or [])
         if eff.get("act"):
-            from .borrowed_abilities import _start, go_off
-
-            action = next(ctx.engine.action_catalog[key] for key in creature.action_ids if key.endswith("." + eff["act"]))
-            foes = sorted((foe for foe in ctx.engine.state.actors.values() if foe.active and opposed(foe, creature)),
-                          key=lambda foe: ctx.engine._distance_actor_to_actor(creature, foe))
-            for key in pick(ctx.engine, ctx.actor, "choice:technique_at", action.display_name, [foe.entity_id for foe in foes],
-                            subject=creature, optional=False, labels={foe.entity_id: foe.display_name for foe in foes}):
-                foe = ctx.engine.state.actors[key]
-                go_off(ctx.on_hit_context(foe, actor=creature), action, _start(creature.position), [foe], foe.position)
+            summon_act(picked, eff)
         if eff.get("ends") == "defeated":
             ctx.engine._defeat(creature, ctx.source)
         elif eff.get("ends"):
@@ -1081,21 +1296,179 @@ def serve_as(ctx: Any, eff: dict[str, Any]) -> None:
     zones.reshape(engine, mine[chosen[0]], profile=role)
 
 
+def resize_ring(ctx, row):
+    zone, = action_geometry.here(ctx.engine, ctx.actor)
+    zone.trigger_profile.update(size_ft=row["size_ft"], size_delta_ft=0)
+    _recenter(ctx.engine, zone, action_geometry.point(ctx.engine, ctx.actor))
+    zone.affected_cells = zones._edge(ctx.engine, zone.affected_cells)
+    republish(ctx.engine, zone, ctx.source)
+    zones.sync_walls(ctx.engine)
+
+
+def awaken_area(ctx, row):
+    """Activate a dormant copy, keeping its original placement and payment."""
+    from .state_events import record_zone_update
+
+    zone = ctx.damage_cache["_delayed_zone"]
+    action = ctx.engine.action_catalog[zone.source_definition_id]
+    typed = action.parameters["typed"]
+    spec = typed["zone_spec"]
+    zone.created_round = ctx.engine.state.round_number
+    zone.duration_rounds = zones._duration_rounds(spec["duration"])
+    zone.trigger_profile = {**zone.trigger_profile, "profile": spec.get("profile", {}), "name": spec["name"],
+                            "inside": spec.get("inside", []), "triggers": spec.get("triggers", [])}
+    record_zone_update(ctx.engine, zone)
+    typed_executor.run_effects(replace(ctx, action=action, typed=typed, target=ctx.actor, targets=[ctx.actor]), row["then"])
+
+
+def divide_dice(ctx, row):
+    from .save_context import pick
+    from .typed_executor import block_attack, run_effects
+    engine, actor, targets = ctx.engine, ctx.actor, ctx.targets
+    if len(targets) != 2:
+        return
+    roll = engine.roller.raw_d20(actor_id=actor.entity_id, modifier=ctx.numbers["attack_bonus"], mode="ADVANTAGE", reason=f"ATTACK:{ctx.source}:1")
+    dice = list(roll.dice)
+    if any(engine.action_catalog[k].parameters.get("typed", {}).get("source") == row["of"] for k in actor.action_ids):
+        if reroll := pick(engine, actor, "reroll", ctx.action.display_name, ["0", "1"], labels={str(i): f"Reroll {d}" for i,d in enumerate(dice)}, subject=actor):
+            dice[int(reroll[0])] = engine.roller.raw_d20(actor_id=actor.entity_id, modifier=0, reason=roll.reason).natural_result
+    if pick(engine, actor, "assign", ctx.action.display_name, ["0", "1"], labels={str(i): f"{d} for {targets[0].display_name}" for i,d in enumerate(dice)}, subject=actor, optional=False) == ["1"]:
+        dice.reverse()
+    engine._record_roll(roll)
+    hits = []
+    for target, die in zip(targets, dice):
+        assigned = roll.model_copy(update={"natural_result": die, "total": die + roll.modifier, "dice": (die,), "mode": "NORMAL", "discarded": ()})
+        block_attack(ctx.on_hit_context(target), {**row["strike"], "turned": {"roll": assigned, "foes": []}, "on_hit": [*row["strike"]["on_hit"], {"type": "remember_hit", "hits": hits}]})
+    if len(hits) == 2:
+        options = {t["modifier"]["name"]: t["effects"][0]["on_hit"][1:] for k in actor.action_ids if (t := engine.action_catalog[k].parameters.get("typed") or {}).get("source") == row["of"] and t.get("modifier") and t["effects"][0].get("on_hit")}
+        for target in targets:
+            if options and (choice := pick(engine, actor, "distinct_hit", ctx.action.display_name, list(options), subject=target)):
+                run_effects(ctx.on_hit_context(target), options.pop(choice[0]))
+
+
+def take_displacement(ctx, row):
+    """The responder travels the prevented distance without provoking or opening a second defense."""
+    typed_executor._push(ctx, ctx.actor, row["distance_ft"], pull=False, heading=row["heading"], willing=True)
+
+
+def relay_area(ctx, row):
+    """Spend the origin; its occupants receive the effects from the other chosen area."""
+    from .action_geometry import activate, here, _area_origin
+    from .area_safety import end_area
+
+    engine, actor = ctx.engine, ctx.actor
+    source, = here(engine, actor)
+    from .area_safety import suppressed
+    others = [z for z in zones.owned(engine, actor, row["area"]) if z is not source and not suppressed(z)
+              and engine._distance_actor_to_cell(actor, z.center) <= row["within_ft"]]
+    labels = {z.zone_id: f"{z.trigger_profile['name']} at {z.center.x},{z.center.y}" for z in others}
+    key, = save_context.pick(engine, actor, "receiving_area", ctx.action.display_name, list(labels), subject=actor,
+                             labels=labels, optional=False, preferred=list(labels)[:1])
+    targets = [a for a in engine.state.actors.values() if a.active and zones._inside(engine, a, source)]
+    dest = engine.state.zones[key]
+    end_area(engine, source)
+    with activate(engine, actor, ctx.source, _area_origin(dest, None)):
+        typed_executor.run_effects(replace(ctx, targets=targets, target=None), row["effects"])
+
+
+def renew_area(ctx, row):
+    """Bind the areas changed by this cast to its new duration as one group."""
+    zone, = action_geometry.here(ctx.engine, ctx.actor)
+    profile = dict(row["profile"])
+    if ctx.typed["duration"].get("concentration"):
+        if ctx.actor.concentration.zone_id:
+            profile["with_area"] = ctx.actor.concentration.zone_id
+        else:
+            ctx.actor.concentration.zone_id = zone.zone_id
+            zone.concentration_link = True
+    zone.created_round = ctx.engine.state.round_number
+    zone.duration_rounds = zones._duration_rounds(ctx.typed["duration"])
+    zones.reshape(ctx.engine, zone, profile=profile)
+
+
+def combine_bursts(ctx, row):
+    """Spend any of the user's areas and creatures together. Choose a modifier per burst; resolve the common hit once."""
+    from . import summons, zones
+    from .gate2_engine import dealt_since
+    from .save_context import pick
+    from .typed_executor import run_effects
+
+    engine, owner = ctx.engine, ctx.actor
+    areas = {a.zone_id: a for a in zones.owned(engine, owner, row['area'])}
+    bodies = {b.entity_id: b for b in summons.owned_by(engine, owner.entity_id, row['summon'])}
+    labels = {**{k: z.trigger_profile['name'] for k, z in areas.items()}, **{k: b.display_name for k, b in bodies.items()}}
+    chosen = pick(engine, owner, 'bursts', ctx.action.display_name, list(labels), subject=owner, labels=labels,
+                  maximum=len(labels), preferred=list(labels), optional=False)
+    hits, riders = {}, []
+    for key in chosen:
+        area = areas.get(key)
+        center = area.center if area else bodies[key].position
+        options = {o['label']: o for o in row['options'] if not o.get('area') or o['area'] == labels[key]}
+        choice = pick(engine, owner, 'burst:' + key, labels[key], list(options), subject=owner, optional=False)
+        option = options[choice[0]]
+        nearby = [a for a in engine.state.actors.values() if a.active and opposed(a, owner)
+                  and engine._distance_actor_to_cell(a, center) <= option.get('radius_ft', row['radius_ft'])]
+        hits.update({a.entity_id: a for a in nearby})
+        if option.get('one_hit'):
+            riders.append((option, nearby))
+        if area:
+            if gifts := option.get('inside') or row.get('inside', {}).get(labels[key]):
+                for ally in list(engine.state.actors.values()):
+                    if ally.active and ally.team_id == owner.team_id and zones._inside(engine, ally, area):
+                        run_effects(ctx.on_hit_context(ally), gifts)
+            zones.remove(engine, area, 'USED')
+            if leaves := row.get('leaves', {}).get(labels[key]):
+                zones._create(ctx, leaves, center)
+        else:
+            summons.dismiss(engine, bodies[key], 'USED')
+    for enemy in hits.values():
+        run_effects(ctx.on_hit_context(enemy), row['effects'])
+    for option, nearby in riders:
+        targets = {a.entity_id: a.display_name for a in nearby if a.active and dealt_since(engine, owner, a, 'INTENT_ACCEPTED', owner, source=ctx.source)}
+        if targets:
+            chosen = pick(engine, owner, 'one_hit', option['label'], list(targets), subject=owner, labels=targets, optional=False)
+            run_effects(ctx.on_hit_context(hits[chosen[0]]), option['one_hit'])
+
+
+def replace_conditions(ctx, row):
+    """Release each enemy from the user's named condition of this ability, resolving one replacement on each."""
+    from .effect_endings import remove_instance
+    from .source_expressions import mechanic_at
+    from .typed_executor import run_effects
+
+    for enemy in list(ctx.engine.state.actors.values()):
+        if enemy.active and opposed(enemy, ctx.actor):
+            held = [iid for iid, c in enemy.conditions.items() if c.source_actor_id == ctx.actor.entity_id
+                    and c.condition_id == 'condition:typed.' + row['condition'] and mechanic_at(ctx.engine, c.source_definition_id) == row['of']]
+            if held:
+                for iid in held:
+                    remove_instance(ctx.engine, enemy, 'condition', iid, ctx.source)
+                run_effects(ctx.on_hit_context(enemy), row['effects'])
+
+
 def each_area(ctx: Any, eff: dict[str, Any]) -> None:
     """The effects once from each of the user's own areas of this name ("each Shield protects one creature within 5 feet");
     "here": only from the one that just struck. "count": at most this many areas (e.g. 3).
     "choose": pick up to count in range; "centre_object": give each a breakable center (e.g. a tree).
+    "trigger_effects": replace what each trigger does, preserving its timing and receipts.
+    "enclosing": start from the target inside a ring, with its original occupants as recipients.
+    "point_inside": pick the origin inside that area.
     "sequence_ft": choose from these and your space in order, up to e.g. 30 feet apart; "uses_up" spends each area used."""
-    from . import zones
     from .action_geometry import _area_origin, activate, here, record_for
     from .gate2_engine import AREA_QUESTION, _area_label
-    from .save_context import pick
-    from .typed_executor import run_effects
 
     areas = here(ctx.engine, ctx.actor) if eff["area"] == "here" else own_areas(ctx.engine, ctx.actor, eff)
+    if eff.get("persist_duration"):
+        areas = [z for z in areas if z.concentration_link]
+    if eff.get("flip"):
+        areas = [z for z in areas if z.trigger_profile.get("profile", {}).get("reversible")]
+    if eff.get("on_path"):
+        areas = [a for a in areas if a.center in ctx.damage_cache["_path_cells"]]
+    if eff.get("enclosing"):
+        areas = [area for area in areas if ctx.engine._distance_actor_to_cell(ctx.target, area.center) <= zones.spec_size_ft(area.trigger_profile)]
     if eff.get("choose"):
         labels = {area.zone_id: _area_label(area, ctx.actor) for area in areas}
-        chosen = pick(ctx.engine, ctx.actor, AREA_QUESTION + eff["area"], ctx.action.display_name, list(labels), subject=ctx.actor,
+        chosen = save_context.pick(ctx.engine, ctx.actor, AREA_QUESTION + eff["area"], ctx.action.display_name, list(labels), subject=ctx.actor,
                       labels=labels, maximum=eff["count"], preferred=list(labels)[:eff["count"]])
         areas = [ctx.engine.state.zones[key] for key in chosen]
     if gap := eff.get("sequence_ft"):
@@ -1109,7 +1482,7 @@ def each_area(ctx: Any, eff: dict[str, Any]) -> None:
             if index:
                 near = [k for k, cell in left.items() if ctx.engine.grid.distance_ft(previous, cell) <= gap]
                 labels = {k: ctx.actor.display_name if k == ctx.actor.entity_id else _area_label(ctx.engine.state.zones[k], ctx.actor) for k in near}
-                choice = pick(ctx.engine, ctx.actor, AREA_QUESTION + f"sequence:{index}", ctx.action.display_name, near,
+                choice = save_context.pick(ctx.engine, ctx.actor, AREA_QUESTION + f"sequence:{index}", ctx.action.display_name, near,
                               subject=ctx.actor, preferred=near[:1], labels=labels)
                 if not choice:
                     break
@@ -1118,13 +1491,50 @@ def each_area(ctx: Any, eff: dict[str, Any]) -> None:
             origin = None if key == ctx.actor.entity_id and previous == ctx.actor.position else {
                 "id": key, "position": previous.model_dump(), "fixed": 1}
         else:
+            zone = areas[index]
+            if duration := eff.get("persist_duration"):
+                rounds = zones._duration_rounds(duration)
+                from .concentration import technique_of
+                persist(ctx, {"technique": technique_of(ctx.engine, zone.source_definition_id), "zone_id": zone.zone_id, "rounds": rounds, "cp": 0})
+                zone.duration_rounds, zone.created_round = rounds, ctx.engine.state.round_number
+                republish(ctx.engine, zone, ctx.source)
+            if anchor := eff.get("relocate_to"):
+                others = {z.zone_id: z for z in zones.owned(ctx.engine, ctx.actor, anchor) if z is not zone}
+                if not others:
+                    continue
+                picked = save_context.pick(ctx.engine, ctx.actor, "relay", anchor, list(others), subject=ctx.actor, optional=False,
+                    preferred=list(others)[:1], labels={k: _area_label(z, ctx.actor) for k, z in others.items()})
+                if picked:
+                    zone.trigger_profile["return_center"] = [ctx.engine.state.round_number, zone.center.model_dump()]
+                    _recenter(ctx.engine, zone, others[picked[0]].center)
+                    republish(ctx.engine, zone, ctx.source)
+            if hp := eff.get("temporary_hp"):
+                zones.reshape(ctx.engine, zone, profile={"temporary_hp": max(hp, zone.trigger_profile.get("temporary_hp", 0))})
+            if eff.get("flip"):
+                from .factory_compiler import DIRECTION_FIELDS, REVERSE, _every_row
+                for part in _every_row(zone.trigger_profile):
+                    for field in DIRECTION_FIELDS:
+                        if part.get(field) in REVERSE:
+                            part[field] = REVERSE[part[field]]
+                zones.reshape(ctx.engine, zone, profile=zone.trigger_profile)
+                continue
             if obj := eff.get("centre_object"):
-                zones.reshape(ctx.engine, areas[index], profile={"centre_object": obj})
-            origin = _area_origin(areas[index], None)
-            if areas[index].trigger_profile.get("centre_object"):
+                zones.reshape(ctx.engine, zone, profile={"centre_object": obj})
+            if replacement := eff.get("trigger_effects"):
+                triggers = zone.trigger_profile["triggers"]
+                zones.reshape(ctx.engine, zone, profile={"triggers": [{**t, "effects": replacement} for t in triggers]})
+            origin = _area_origin(zone, None)
+            if eff.get("point_inside"):
+                spot = extra_targets._burst_center(ctx, {"name": ctx.action.display_name, "within_ft": eff["within_ft"]}, zone)
+                origin.update(position=spot.model_dump(), fixed=1)
+            if eff.get("enclosing"):
+                origin.update(position=ctx.target.position.model_dump(), fixed=1)
+                ctx = replace(ctx, targets=[a for a in ctx.engine.state.actors.values() if a.active and
+                              ctx.engine._distance_actor_to_cell(a, zone.center) <= zones.spec_size_ft(zone.trigger_profile)])
+            if zone.trigger_profile.get("centre_object"):
                 origin["fixed"] = 1
         with activate(ctx.engine, ctx.actor, ctx.source, origin, action=ctx.action):
-            run_effects(ctx, eff["effects"])
+            typed_executor.run_effects(ctx, eff["effects"])
         if eff.get("uses_up") and origin and origin["id"] != ctx.actor.entity_id:
             zones.remove(ctx.engine, ctx.engine.state.zones[origin["id"]], "USED")
 
@@ -1181,10 +1591,12 @@ def maximize(ctx: Any, row: dict[str, Any]) -> None:
 
 
 def on_doer(ctx: Any, row: dict[str, Any]) -> None:
-    """What an answer to an event does to whoever did it, beside what it does to the creature it happened to ("move that ally 5 feet")."""
+    """``attacker`` takes the damage source; otherwise answer whoever did it, beside what it does to the creature it happened to ("move that ally 5 feet")."""
     from .typed_executor import run_effects
 
-    run_effects(ctx.on_hit_context(ctx.engine.state.actors[ctx.engine._event_doer]), row["effects"])
+    key = ctx.typed.get("triggering_source_id") if row.get("attacker") else ctx.engine._event_doer
+    if key:
+        run_effects(ctx.on_hit_context(ctx.engine.state.actors[key]), row["effects"])
 
 
 def gain_initiative(ctx: Any, row: dict[str, Any]) -> None:
@@ -1399,10 +1811,11 @@ def alter_zone(ctx, row):
     from .source_expressions import cultivation_check_detail
 
     engine, actor = ctx.engine, ctx.actor
-    eligible = {z.zone_id: z for z in zones.typed_zones(engine) if z.duration_rounds and z.owner_id in engine.state.actors
+    eligible = {z.zone_id: z for z in zones.typed_zones(engine) if (z.owner_id == actor.entity_id and z.trigger_profile.get("name") == row["own"]
+                if row.get("own") else z.duration_rounds and z.owner_id in engine.state.actors
                 and z.trigger_profile.get("shape") in ("sphere", "square") and not any(z.trigger_profile.get(k)
                     for k in ("wall", "domain", "anchor_id", "follows_owner", "path", "seal", "map"))
-                and engine._distance_actor_to_cell(actor, z.center) <= 60}
+                and engine._distance_actor_to_cell(actor, z.center) <= 60)}
     if not eligible:
         ctx.rider("No movable area in reach.")
         return
@@ -1421,6 +1834,9 @@ def alter_zone(ctx, row):
         if not picked:
             return
         center = cells[picked[0]]
+    if row.get("own"):
+        _recenter(engine, zone, center)
+        return republish(engine, zone, ctx.source)
     from .area_safety import save_dc
     dc = save_dc(engine, zone)
     roll, success = cultivation_check_detail(engine, actor, ctx.numbers, dc, ctx.source, row["check"])
@@ -1443,6 +1859,26 @@ def move_zone(ctx: Any, eff: dict[str, Any]) -> None:
     aim = getattr(ctx.intent, "destination", None)
     name = str(eff.get("zone_name") or "Darkness")
     rows = movable(engine, ctx.actor, name)
+    if rows and eff.get("drift"):
+        from .gate2_engine import area_destinations
+        from .gate2_runtime_models import DiceSpec
+        from .save_context import pick
+        zone = rows[0]
+        cells, distances = area_destinations(engine, zone, eff["max_ft"])
+        choices = {f"{p.x},{p.y}": p for p in cells if distances[p] == eff["max_ft"]}
+        if ctx.actor.bonus_action_available and (steer := pick(engine, ctx.actor, "steer", f"Steer {name} (Bonus Action) or let it drift", list(choices), subject=ctx.actor, intent=ctx.intent)):
+            aim = choices[steer[0]]
+            ctx.actor.bonus_action_available = False
+        else:
+            roll = engine.roller.roll(DiceSpec(count=1, sides=8), actor_id=ctx.actor.entity_id, reason=f"DRIFT:{ctx.source}")
+            engine._record_roll(roll)
+            dx, dy = [(x, y) for x in (-1, 0, 1) for y in (-1, 0, 1) if x or y][roll.total - 1]
+            aim = zone.center
+            for _ in range(eff["max_ft"] // engine.grid.square_size_ft):
+                step = aim.model_copy(update={"x": aim.x + dx, "y": aim.y + dy})
+                if step not in cells:
+                    break
+                aim = step
     if aim is None or not rows:
         ctx.rider(f"No {name} of yours to move.")
         return
@@ -1482,8 +1918,8 @@ def free_feet(ctx: Any, eff: dict[str, Any]) -> None:
 
 
 def anchor_area(ctx: Any, eff: dict[str, Any]) -> None:
-    """One of the user's own areas of this name now rides with the user. ``release``: every area that rides with the target stays
-    where it is from now on instead, and so do the user's own areas made with the abilities ``of``. ``on_target``: it rides with the target. ``or_source`` + ``within_ft``: the user picks the center, itself or one of its areas of
+    """One of the user's own areas of this name now rides with the user. ``release`` (optional ``area``: only the user’s named areas): every area that rides with the target stays
+    where it is from now on instead, and so do the user's own areas made with the abilities ``of``. ``on_target``: it rides with the target; ``inside`` changes its interior rules. ``or_source`` + ``within_ft``: the user picks the center, itself or one of its areas of
     that ability in reach (its Domain Armament)."""
     from . import zones
     from .gate2_engine import _area_label
@@ -1509,7 +1945,7 @@ def anchor_area(ctx: Any, eff: dict[str, Any]) -> None:
     if eff.get("release"):
         from .source_expressions import mechanic_at
 
-        for zone in zones.typed_zones(engine):
+        for zone in zones.owned(engine, actor, eff["area"]) if eff.get("area") else zones.typed_zones(engine):
             if zone.owner_id == actor.entity_id and mechanic_at(engine, zone.source_definition_id) in eff.get("of", ()):
                 zones.reshape(engine, zone, profile={"follows_owner": False})
                 republish(engine, zone, ctx.source)
@@ -1528,6 +1964,8 @@ def anchor_area(ctx: Any, eff: dict[str, Any]) -> None:
         return
     zone = rows[picked[0]]
     zone.trigger_profile["anchor_id"] = bearer.entity_id
+    if eff.get("inside"):
+        zone.trigger_profile["inside"] = eff["inside"]
     _recenter(engine, zone, bearer.position)
     republish(engine, zone, ctx.source)
 
@@ -1559,6 +1997,17 @@ def end_space(ctx: Any, eff: dict[str, Any]) -> None:
         once_gate(ctx.engine, ctx.actor, "spaces_linger", "turn", spend=True)
         ended.duration_rounds = max(1, now + 1 - ended.created_round)
     else:
+        if material := eff.get("adjacent_material"):
+            from .save_context import pick
+            from .effect_cover import open_panel
+            pieces = [(z, z.center) for z in _spaces(ctx, eff) if z is not ended]
+            pieces.extend((z, cell) for z in zones.typed_zones(ctx.engine) if z.owner_id == ctx.actor.entity_id
+                          and (z.trigger_profile.get("wall") or {}).get("material") == material for cell in z.affected_cells)
+            choices = {f"{p.x},{p.y}": (z, p) for z, p in pieces if ctx.engine.grid.distance_ft(p, ended.center) == 5}
+            if choices:
+                for key in pick(ctx.engine, ctx.actor, "adjacent_space", ctx.action.display_name, list(choices), subject=who, optional=False):
+                    z, cell = choices[key]
+                    open_panel(ctx.engine, z, [cell])
         zones.remove(ctx.engine, ended, "SHATTERED")
 
 
@@ -1657,6 +2106,22 @@ def skill_check(ctx: Any, eff: dict[str, Any]) -> None:
     typed_executor.run_effects(ctx, [dict(row) for row in (by[0]["effects"] if by else eff.get("on_fail" if failed else "on_success") or [])])
 
 
+def pair_marks(ctx, row):
+    """Select two known Aspects for a secondary mark check, not a second spendable mark."""
+    from .factory_compiler import _every_row
+    families = {}
+    for action in ctx.engine.action_catalog.values():
+        typed = action.parameters.get("typed", {})
+        if action.owner_id == ctx.actor.entity_id and (aspect := typed.get("aspect")):
+            families.setdefault(aspect, set()).update(r["mark"] for r in _every_row(typed["effects"]) if r.get("type") == "mark")
+    families = {aspect: names for aspect, names in families.items() if names}
+    pair = save_context.pick(ctx.engine, ctx.actor, "aspect_pair", row["name"], list(families), subject=ctx.actor,
+                             labels={k: k.split(".")[-1] for k in families}, minimum=2, maximum=2, optional=False)
+    if pair:
+        typed_executor.state(ctx, {"name": "paired_marks", "applies_to": "self", "duration": "until_removed",
+                                   "rule": {"pair": {k: sorted(families[k]) for k in pair}}})
+
+
 def damage_cut(ctx: Any, eff: dict[str, Any]) -> None:
     """A "damage_modifier" inside an answer ("make an attack; on a hit, reduce the damage by ..."): that much comes off the
     damage being answered, or off what the answered attack is about to deal when it only just hit. One that stands on its own
@@ -1671,7 +2136,42 @@ def damage_cut(ctx: Any, eff: dict[str, Any]) -> None:
         engine._damage_cut = getattr(engine, "_damage_cut", 0) + amount
 
 
+def refine_asset(ctx, row):
+    from .save_context import pick
+    from .action_availability import system_of
+    engine, actor = ctx.engine, ctx.actor
+    actions = [engine.action_catalog[k] for k in actor.action_ids]
+    arms = [a for a in actions if system_of((a.parameters.get("typed") or {}).get("source", "")) == "domain_armament"]
+    assets = {a.entity_id: a for a in engine.state.actors.values() if a.active and a.summon and a.summon["owner"] == actor.entity_id and any(w in a.summon["group"] for w in ("puppet", "vessel"))}
+    if arms:
+        assets["Domain Armament"] = actor
+    if not assets:
+        assets = {a.display_name: actor for a in actions if any(w in a.display_name.lower() for w in ("talisman", "anchor"))}
+    if assets:
+        labels = {k: a.display_name if a is not actor else k for k, a in assets.items()}
+        name, = pick(engine, actor, "object_upgrade", "Refine an asset", list(assets), labels=labels, subject=actor, optional=False, intent=ctx.intent)
+        asset = assets[name]
+        affected = arms if asset is actor and arms else [a for a in engine.action_catalog.values() if a.owner_id == asset.entity_id and (asset is not actor or a.display_name == name)]
+        benefits = ["Movement", "Range"] if arms or asset is not actor else []
+        benefits += ["Hit Points", "First save"] if asset is not actor else []
+        benefit, = pick(engine, actor, "object_upgrade", labels[name], benefits + ["First cost", "Ignore suppression"], subject=asset, optional=False, intent=ctx.intent)
+        if benefit == "Hit Points":
+            asset.maximum_hp += 2 * actor.proficiency_bonus
+            asset.current_hp += 2 * actor.proficiency_bonus
+        elif benefit == "Movement" and asset is not actor:
+            asset.speed_ft += 10
+        for a in affected:
+            if benefit == "Range" and a.range_ft:
+                engine.action_catalog[a.source_definition_id] = a.model_copy(update={"range_ft": a.range_ft + 10})
+            if benefit == "Movement" and asset is actor:
+                for effect in a.parameters["typed"]["effects"]:
+                    if "moves_ft" in effect or effect["type"] == "move_typed_area":
+                        effect["moves_ft" if effect["type"] == "origin_choice" else "distance_ft"] += 10
+        asset.turn_flags["once_per_round:refinement"] = [benefit, [a.source_definition_id for a in affected]]
+
+
 EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
+    "refine_asset": refine_asset,
     "open_far_end": portals.open_far_end,
     "move_mouth": portals.move_mouth,
     "mend_object": object_placement.mend_object,
@@ -1707,6 +2207,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "ruin_backlash": lambda ctx, effect: unmaking.backlash(ctx.engine, ctx.actor, ctx.source),
     "end_areas": area_safety.end_areas,
     "repair": effect_cover.repair,
+    "promote_post": object_interaction.promote_post,
     "let_go": object_interaction.let_go,
     "restore_area": area_safety.restore_area,
     "periodic_damage_state": gate2_engine.periodic_damage_state,
@@ -1746,6 +2247,14 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "wall_clear": docket_walls.wall_clear,
     "wall_attack": docket_walls.wall_attack,
     "interpose": docket_walls.interpose,
+    "pair_event": effect_choose_from.pair_event,
+    "lend_choice": effect_choose_from.lend_choice,
+    "pass_choice": effect_choose_from.pass_choice,
+    "hold_for_turn": effect_choose_from.hold_for_turn,
+    "hold_choices": effect_choose_from.hold_for_turn,
+    "return_choices": effect_choose_from.return_choices,
+    "hops": extra_targets.hops,
+    "change_form": change_form,
     "choose_effects": effect_choose_from.choose_from,
     "chosen_weapon": chosen_weapon,
     "deny_effects": effect_eligibility.apply,
@@ -1764,6 +2273,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "exhaustion": typed_executor._apply_exhaustion_effect,
     "speed_based_step": movement_costs.speed_based_step,
     "standing_burden": movement_costs.standing_burden,
+    "shared_direction": movement_costs.shared_direction,
     "directed_forced_movement": movement_costs.directed_forced_movement,
     "general_flight": flight.grant_flight,
     "general_rider_step": granted_movement.step,
@@ -1843,6 +2353,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "delivered": delivered,
     "maximize": maximize,
     "on_doer": on_doer,
+    "pair_marks": pair_marks,
     "use_now": use_now,
     "gain_initiative": gain_initiative,
     "initiative_last": initiative_last,
@@ -1860,15 +2371,36 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "release": blessings.release,
     "spring_trap": traps.spring,
     "find_traps": traps.find,
+    "fit_trap": traps.fit,
+    "rearm_trap": traps.rearm,
     "rig_trap": traps.rig,
     "set_traps": traps.set_several,
     "copy_trap": traps.copy_beside,
+    "transfer_hp": transfer_hp,
+    "fly_to_mark": fly_to_mark,
+    "summon_act": summon_act,
+    "resize_ring": resize_ring,
+    "awaken_area": awaken_area,
+    "divide_dice": divide_dice,
+    "remember_hit": lambda ctx, row: row["hits"].append(ctx.target.entity_id),
+    "witnessed": borrowed_abilities.witnessed,
+    "commit_answer": lambda ctx, row: ctx.actor.turn_flags.update({"pair:committed": True}),
+    "take_displacement": take_displacement,
+    "relay_area": relay_area,
+    "renew_area": renew_area,
     "on_summon": on_summon,
     "serve_as": serve_as,
+    "through_ground": through_ground,
+    "connected_walls": effect_cover.connected_walls,
+    "rebuild_wall": effect_cover.rebuild_wall,
+    "move_marks": mark_limits.move_marks,
+    "combine_bursts": combine_bursts,
+    "replace_conditions": replace_conditions,
     "each_area": each_area,
     "sever_calls": sever_calls,
     "raise_maximum_hp": raise_maximum_hp,
     "spend_pool_scaled": resource_costs.spend_pool_scaled,
+    "extend_mark": mark_limits.extend_mark,
     "light": light_sources.light_effect,
     "put_out_lights": light_sources.put_out_lights,
     "printed_light_toggle": light_sources.state_light_toggle,
@@ -1896,6 +2428,10 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "rider_choose_area_recipients": rider_outcomes.choose_area_recipients,
     "rider_repeat_group": save_context.group,
     "rider_step": granted_movement.step,
+    "set_down": granted_movement.set_down,
+    "sweep_between": granted_movement.sweep_between,
+    "split_step": granted_movement.split_step,
+    "paired_benefit": effect_choose_from.paired_benefit,
     "ignore_speed_loss": motion.ignore_loss,
     "recall_creatures": recall_creatures,
     "resistance_next": on_hit_data.resistance_next,
@@ -1924,12 +2460,17 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "transfer_object": carry.transfer_object,
     "pick_object": theft.pick_object,
     "take_object": theft.take_object,
+    "attune": item_uses.attune,
     "suppress_item": item_uses.suppress_item,
     "strike_weapon": item_uses.strike_weapon,
     "steal_trait": borrowed_traits.steal_trait,
     "take_ability": borrowed_abilities.take_ability,
     "prepare_technique": borrowed_abilities.prepare,
+    "name_family": borrowed_abilities.name_family,
+    "chosen_loan": borrowed_abilities.chosen_loan,
+    "share_active": borrowed_abilities.share_active,
     "cast_technique": borrowed_abilities.cast_technique,
+    "ordered_casts": borrowed_abilities.ordered_casts,
     "release_technique": borrowed_abilities.release,
     "remember": former_states.remember,
     "go_back": former_states.go_back,

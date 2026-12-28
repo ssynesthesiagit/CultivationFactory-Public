@@ -225,6 +225,13 @@ def _borrowed(engine: Any, owner: Any, name: str) -> list[dict[str, Any]]:
             for zone in zones.owned(engine, owner, name)]
 
 
+def inside_ring(ring, at):
+    """Strictly inside the closed circuit, not on one of its edges."""
+    edges = list(zip(ring, ring[1:] + ring[:1]))
+    return all(_side(a.center, b.center, at) or not (min(a.center.x, b.center.x) <= at.x <= max(a.center.x, b.center.x)
+               and min(a.center.y, b.center.y) <= at.y <= max(a.center.y, b.center.y)) for a, b in edges) and _closes({a.zone_id: [b] for a, b in edges}, at)
+
+
 def change_facets(ctx: Any, row: dict[str, Any]) -> None:
     from . import zones
     from .effect_kinds import republish
@@ -232,6 +239,28 @@ def change_facets(ctx: Any, row: dict[str, Any]) -> None:
 
     engine, actor = ctx.engine, ctx.actor
     mine = {zone.zone_id: zone for zone in zones.owned(engine, actor, row["area"]) if zone.trigger_profile.get("facets")}
+    if eyes := row.get("eyes"):
+        from itertools import combinations
+        linked = _joined(engine, actor, row["area"])
+        pairs = {}
+        for a, b in combinations(zones.owned(engine, actor, eyes), 2):
+            others = [z for z in mine.values() if z not in (a, b)]
+            for n in range(len(others), 2, -1):
+                for subset in combinations(others, n):
+                    ring = sorted(subset, key=lambda z: math.atan2(z.center.y-a.center.y, z.center.x-a.center.x))
+                    if all(y in linked.get(x.zone_id, ()) for x, y in zip(ring, ring[1:]+ring[:1])) and all(inside_ring(ring, z.center) for z in (a,b)):
+                        pairs[f"{a.center.x},{a.center.y} and {b.center.x},{b.center.y}"] = (a, b, ring)
+                        break
+                else:
+                    continue
+                break
+        chosen = pick(engine, actor, "eyes", ctx.action.display_name, list(pairs), subject=actor) if pairs else []
+        if chosen:
+            a, b, ring = pairs[chosen[0]]
+            for z in mine.values():
+                zones.reshape(engine, z, profile={"eye": [p.zone_id for p in ring] if z in (a,b) else None,
+                    "replacements": [a.zone_id,b.zone_id] if z in ring else None})
+        return
     labels = {key: f"{zone.trigger_profile['name']} at {zone.center.x},{zone.center.y} ({', '.join(zone.trigger_profile['facets']['picked'])})"
               for key, zone in mine.items()}
     most = len(mine) if row.get("count") == "all" else 1

@@ -275,6 +275,27 @@ def loop_back(ctx, row: dict) -> None:
             free = [cell for cell in (here, *needle.free_cells(engine, target, engine.grid.distance_ft(start, here)))
                     if within is None or any(cell in cells for cells in within)]
             start = min(free, key=lambda cell: engine.grid.distance_ft(cell, goal), default=start)
+    if row.get("exits"):  # Instead of returning, emerge beside another of the user's areas.
+        from .save_context import pick
+        from .typed_executor import teleport_subject
+
+        occupied = engine._occupied_volumes_except(target.entity_id)
+        options = {f"{zone.zone_id}:{needle.cell_id(cell)}": (zone.center, cell)
+                   for zone in zones.owned(engine, ctx.actor, "|".join(row["exits"]))
+                   if not zones.crosses_threshold(engine, target, start, here, [zone])
+                   and engine.grid.distance_ft(here, zone.center) <= row["within_ft"]
+                   for cell in engine.grid.cells_in_radius(zone.center, 1) if cell != zone.center
+                   and engine.grid.volume_legal(cell, footprint=engine._footprint(target), occupied_cells=occupied)}
+        if options and (choice := pick(engine, ctx.actor, "choice:exit", ctx.action.display_name, list(options), subject=target,
+                                       labels={k: f"Exit by {p.x},{p.y} at {c.x},{c.y}" for k, (p, c) in options.items()})):
+            center, cell = options[choice[0]]
+            teleport_subject(ctx, target, cell, unwilling=True)
+            if target.position == cell:
+                opposite = center.model_copy(update={axis: 2 * getattr(center, axis) - getattr(cell, axis) for axis in ("x", "y")})
+                if row.get("follow_opposite") and pick(engine, ctx.actor, "choice:follow", row["follow_opposite"],
+                                                       [needle.cell_id(opposite)], subject=target):
+                    teleport_subject(ctx, ctx.actor, opposite)
+                return
     target.position = start
     zones.note(engine, ctx.source, target, f"The way loops {target.display_name} back to where it started.")
     zones.on_moved(engine, target, here, start, forced=True)

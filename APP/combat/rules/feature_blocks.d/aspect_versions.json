@@ -1,5 +1,10 @@
 {
  "features": {
+  "version.fire.wildfire_heart": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [{"kind": "technique_cheaper", "of": ["Overheat"], "amount": 1, "minimum": 0}]
+  },
   "version.athletics.pure_physical_discipline": {
    "block": "motion",
    "keeps_compiling": true,
@@ -132,7 +137,7 @@
     {
      "kind": "range_reach",
      "ft": 30,
-     "group": "bow"
+     "group": "bow+not dan_gong"
     }
    ],
    "also": [
@@ -145,8 +150,7 @@
        "amount": 2,
        "where": {
         "with": [
-         "bow",
-         "crossbow"
+         "bow+not dan_gong"
         ]
        }
       }
@@ -154,6 +158,7 @@
     }
    ]
   },
+  "version.trap.battle_trapper": {"block": "trap_rules", "immediate": true, "keeps_compiling": true},
   "version.barrage.mobile_fusillade": {
    "block": "motion",
    "keeps_compiling": true,
@@ -239,7 +244,8 @@
       "version.dark.meld_into_dark"
      ],
      "amount": 1,
-     "minimum": 0
+     "minimum": 0,
+     "once": "always"
     }
    ]
   },
@@ -382,6 +388,7 @@
    ]
   },
   "version.guardian.resilient_the_wall_without_a_name": {
+   "excess_pb": true,
    "block": "held_harm",
    "per_cl": 1,
    "keeps_compiling": true
@@ -481,13 +488,62 @@
      "then": {
       "always": [
        {
-        "type": "hp_cost",
-        "formula": "pb"
+        "type": "damage",
+        "applies_to": "self",
+        "formula": "pb",
+        "damage_types": [
+         "necrotic"
+        ],
+        "unreducible": true
        }
       ]
-     }
+     },
+     "shared": true
+    },
+    {
+     "name": "Blood-Ink Heresy",
+     "op": "advantage",
+     "who": "self",
+     "when": "before",
+     "limit": "round",
+     "of": [
+      "tianxia.talent.ink.combat_strokes_mobility#binding_script",
+      "tianxia.talent.ink.combat_strokes_mobility#hooked_character",
+      "tianxia.talent.ink.ink_domain",
+      "tianxia.talent.ink.ink_domain#ink_domain",
+      "tianxia.talent.ink.scripted_technique_ink_river_passage_name_testing_brush",
+      "tianxia.talent.ink.scripted_technique_ink_river_passage_name_testing_brush#name_testing_brush",
+      "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration",
+      "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#black_seal_edict",
+      "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#scripture_prison",
+      "tianxia.talent.ink.seals_scripts#soul_staining_ink",
+      "tianxia.talent.ink.thousand_brushstrokes_marked_origin_strokes",
+      "tianxia.talent.ink.thousand_brushstrokes_marked_origin_strokes#thousand_brushstrokes",
+      "tianxia.talent.ink.true_name_calligraphy",
+      "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures",
+      "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#heaven_sealing_writ",
+      "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#world_as_canvas"
+     ],
+     "then": {
+      "always": [
+       {
+        "type": "damage",
+        "applies_to": "self",
+        "formula": "pb",
+        "damage_types": [
+         "necrotic"
+        ],
+        "unreducible": true
+       }
+      ]
+     },
+     "shared": true,
+     "rolls": [
+      "attack"
+     ]
     }
-   ]
+   ],
+   "optional": true
   },
   "version.iron_fist.iron_wall_boxer": {
    "block": "natural_weapon",
@@ -628,7 +684,7 @@
      "op": "bonus",
      "who": "enemy",
      "aspect": "tianxia.aspect.metal",
-     "self": "grounded",
+     "self": ["grounded", "natural 0 stone|natural 0 earth"],
      "bonus": [
       2
      ]
@@ -713,6 +769,14 @@
    "abilities": [
     "STR",
     "DEX"
+   ],
+   "also": [
+    {
+     "block": "object_damage",
+     "on": "attack",
+     "weapon": "unarmed",
+     "multiplier": 2
+    }
    ]
   },
   "version.music.soloist": {
@@ -799,7 +863,7 @@
      "skills": [
       "stealth"
      ],
-     "self": "magical_darkness|inside darkness"
+     "self": "low_light|magical_darkness|inside darkness"
     }
    ]
   },
@@ -896,6 +960,13 @@
      "purposes": [
       "shove"
      ]
+    }
+   ],
+   "also": [
+    {
+     "block": "object_damage",
+     "on": "attack",
+     "mode": "ADVANTAGE"
     }
    ]
   },
@@ -1063,6 +1134,47 @@
      "minimum": 0
     }
    ]
+  },
+  "version.music.qin_heart": {
+   "block": "object_damage",
+   "on": "upgrade",
+   "aspect": "tianxia.aspect.music",
+   "exclude_damage": [
+    "THUNDER"
+   ],
+   "keeps_compiling": true
+  },
+  "version.sword.single_sword_scripture": {
+   "block": "defense",
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "abilities": [],
+     "against": [
+      "disarmed"
+     ]
+    }
+   ],
+   "keeps_compiling": true
+  },
+  "version.glass.mirror_bright_witness_scripture": {
+   "block": "reaction_economy",
+   "grant": "free",
+   "once_per_fight": true,
+   "covers": {
+    "features": [
+     "tianxia.talent.glass.mirror_bright_witness_reaction"
+    ]
+   }
+  },
+  "tianxia.talent.guardian.deep_reservoir_up_to_2#second": {
+   "block": "held_harm",
+   "per_cl": 1
+  },
+  "tianxia.talent.guardian.deep_reservoir_up_to_2#third": {
+   "block": "held_harm",
+   "per_cl": 1
   }
+
  }
 }

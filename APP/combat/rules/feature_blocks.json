@@ -1,6 +1,31 @@
 {
  "schema": "TianxiaFoundry.FeatureCombatBlocks.v1",
  "features": {
+  "insight.armament-formation-node": {"block": "passive_traits", "passive_traits": [{"kind": "formation_node"}]},
+  "insight.core-sheltering-scripture": {"block": "defense", "defenses": [{"kind": "save_advantage", "against": ["core_suppression"], "abilities": []}]},
+  "insight.secret-authority-contention": {"block": "passive_traits", "passive_traits": [{"kind": "authority_contest"}]},
+  "insight.empty-hand-twin-form": {
+   "block": "passive_traits",
+   "passive_traits": [
+    {
+     "kind": "twin_body_form",
+     "form": "$pick"
+    }
+   ]
+  },
+  "insight.legacy-efficient-formula": {
+   "block": "passive_traits",
+   "passive_traits": [
+    {
+     "kind": "technique_cheaper",
+     "of": ["dearest_forged"],
+     "amount": 1,
+     "minimum": 1,
+     "once": "always",
+     "nonstacking": true
+    }
+   ]
+  },
   "tianxia.path.body_refining.feature.iron_fist": {
    "block": "natural_weapon",
    "name": "Iron Fist",

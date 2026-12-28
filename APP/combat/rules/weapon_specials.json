@@ -263,6 +263,14 @@
     "chang_qiang",
     "gang_cha"
    ],
+   "flexible_spear": [
+    "qiang",
+    "duan_qiang",
+    "cha_hu_cha",
+    "duan_cha",
+    "gang_cha",
+    "sheng_biao"
+   ],
    "greatblade": [
     "zhan_ma_dao"
    ],

@@ -975,8 +975,7 @@ def reaction_teleport(ctx: Any, row: dict[str, Any]) -> bool:
                  name=name, prompt=f"{opening} {actor.display_name} may teleport up to {feet} feet to a square it can see (or stay where it is).")
     if not chosen:
         return False
-    moved = replace(ctx, destination=position_of(chosen[0]), hop_destination={}, hop_completed=set())  # asked for on its own: a hop of its own
-    if player_controls(ctx.engine, actor):
-        moved.hop_destination[hop_key(moved, feet)] = Destination(moved.destination, True)
-    run_effects(moved, [{"type": "teleport", "applies_to": "self", "distance_ft": feet, "evidence": row.get("evidence") or f"teleport up to {feet} feet"}])
+    # This hop has its own destination, even when its parent action aimed a landing burst.
+    run_effects(ctx, [{"type": "teleport", "applies_to": "self", "distance_ft": feet, "cell": position_of(chosen[0]),
+                       "evidence": row.get("evidence") or f"teleport up to {feet} feet"}])
     return True

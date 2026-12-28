@@ -104,7 +104,13 @@ _FIELDS = {
     "opportunity_reach": frozenset({"kind", "ft", "group"}),
     "turn_reach": frozenset({"kind", "ft", "group"}),  # its melee attacks with these weapons reach this much farther on its own turn
     "range_reach": frozenset({"kind", "ft", "group"}),  # its ranged attacks with these weapons have this much more range
+    "aspect_paid_reach": frozenset({"kind", "aspect", "pool", "ft"}),  # Aspect actions paid from pool reach this much farther
+    "through_silence": frozenset({"kind", "aspect"}),  # Aspect techniques ignore Silence and Deafened
+    "support_bonus": frozenset({"kind", "aspect", "pool", "once_group", "formula"}),  # once-per-turn bonus on Aspect damage reduction rolls
     "technique_cheaper": frozenset({"kind", "of", "amount", "minimum"}),  # one technique a turn costs less (cost_reductions.cheaper)
+    "authority_contest": frozenset({"kind"}),
+    "formation_node": frozenset({"kind"}),
+    "twin_body_form": frozenset({"kind", "form"}),  # chosen unarmed/natural attack counts in Twin Weapons pairs while a hand is free
     "effective_size": frozenset({"kind", "steps", "roles", "purposes"}),
     "grapple_escape_mode": frozenset({"kind", "mode", "checks", "saves"}),
     "movement_speed_grant": frozenset({"kind", "mode", "basis", "numerator", "denominator"}),

@@ -7388,7 +7388,30 @@
   },
   "tianxia.treasure.enchantment.talisman_launching_groove": {
    "text_sha256": "f390060ca2bfac6a1c641d5d3aa667d11edbc429079729359a24f6facbab2ec4",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "prepare_technique",
+       "name": "Loaded talisman",
+       "of": [
+        "tianxia.treasure.consumable.021.swift_step_talisman",
+        "tianxia.treasure.consumable.023.firebolt_talisman",
+        "tianxia.treasure.consumable.178.after_you_talisman",
+        "tianxia.treasure.consumable.179.talisman_of_exchanged_places",
+        "tianxia.treasure.consumable.025.water_breathing_talisman",
+        "tianxia.treasure.consumable.027.meridian_sealing_talisman"
+       ],
+       "economy": "ACTION",
+       "applies_to": "self",
+       "replaces_attack": true
+      }
+     ]
+    }
+   ],
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -7401,11 +7424,31 @@
    "use_limit": null,
    "duration": null,
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.enchantment.meridian_conducting_channels": {
    "text_sha256": "a94b447ec8b8b557fd4c0397d6f7296c879d7df560f2855e0ce188885c0d9b61",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "state",
+       "name": "conducting_channels",
+       "applies_to": "self",
+       "label": "Meridian-Conducting Channels",
+       "duration": "until_removed",
+       "rule": {
+        "channel_types": "$weapon_types",
+        "held_item": "$item"
+       }
+      }
+     ],
+     "channel_types": true
+    }
+   ],
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -7418,11 +7461,30 @@
    "use_limit": null,
    "duration": null,
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.enchantment.tribulation_tempered_growth": {
    "text_sha256": "cd4a5490e7a693beea30b29196121fb2360992096ee62912f7f84bf874e5999d",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Improve an enchantment",
+       "count": 1,
+       "options": []
+      }
+     ],
+     "improve_hits": {
+      "step": 2,
+      "movement": 5,
+      "range": 10
+     }
+    }
+   ],
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -7435,11 +7497,30 @@
    "use_limit": null,
    "duration": null,
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.enchantment.dao_vessel_foundation": {
    "text_sha256": "b83296d49ea128e761f408737d795b4a14082289f02ba67bb400007be4f5a4f4",
-   "effects": [],
+   "effects": [
+    {
+     "type": "on_event",
+     "event": "initiative",
+     "by": "self",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Improve an enchantment",
+       "count": 1,
+       "options": []
+      }
+     ],
+     "improve_hits": {
+      "die": 8,
+      "movement": 10,
+      "range": 30
+     }
+    }
+   ],
    "activation": {
     "economy": "passive",
     "trigger": null,
@@ -7452,7 +7533,7 @@
    "use_limit": null,
    "duration": null,
    "target": null,
-   "automation_coverage": "CORE_WITH_RIDERS"
+   "automation_coverage": "FULL"
   },
   "tianxia.treasure.enchantment.five_phase_cycling_inscription": {
    "text_sha256": "49421e817b854faff53a4c474d883a4298d49ffb69e6ef83859e1faa129b028b",

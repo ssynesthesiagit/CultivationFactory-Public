@@ -75,8 +75,8 @@ class RoofSurface:
 
 class RoofGeometry:
     """Pure queries over the battlefield's sealed horizontal surfaces."""
-    def __init__(self, rows=()):
-        surfaces = []
+    def __init__(self, rows=(), *, existing=()):
+        surfaces = list(existing)
         for index, row in enumerate(rows):
             height = row["height_ft"]
             if type(height) is not int or height <= 0:

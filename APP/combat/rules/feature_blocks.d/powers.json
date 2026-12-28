@@ -1,5 +1,38 @@
 {
  "features": {
+  "insight.heavy-armament-conduction": {
+   "block": "object_damage",
+   "on": "direct",
+   "carried_property": "heavy",
+   "once": "turn",
+   "costs": [
+    {
+     "resource_id": "resource:core.qi",
+     "amount": 1
+    }
+   ],
+   "label": "Heavy Conduction",
+   "hit_choices": {
+    "Ignore threshold": {
+     "ignore_threshold": true
+    },
+    "Ignore weapon resistance": {
+     "ignore_resistance": true
+    },
+    "Extra Force": {
+     "dice": {
+      "count": 2,
+      "sides": 8
+     },
+     "damage_types": [
+      "force"
+     ]
+    },
+    "Displace": {
+     "distance_ft": 5
+    }
+   }
+  },
   "TAL_FATE_TWIST_OF_FATE": {
    "block": "d20_rewrite",
    "rules": [

@@ -82,9 +82,11 @@ def seal_object(ctx, row):
     dc = formula(row.get('dc') or 'save_dc', ctx.numbers)
     zones.create(ctx, {'name': ctx.action.display_name, 'cells': tuple(target_cells(engine, obj)), 'size_ft': 5,
                        'duration': ctx.typed.get('duration'),
+                       'triggers': row.get('triggers'),
                        'seal': {'object': obj.object_id, 'dc': dc, 'force': list(row['force']),
                                 'strength_skill': row.get('strength_skill') or '', 'teleport_save': row.get('teleport_save') or '',
                                 'opposed': int(bool(row.get('opposed'))),
+                                'check_mode': row.get('check_mode'),
                                 'check': int(ctx.numbers['pb']) + int(ctx.numbers['key_mod'])}})
     note(engine, ctx.source, ctx.actor, f'{ctx.action.display_name}: {label(obj)} is sealed shut (DC {dc} to force).',
          targets=(obj.object_id,))
@@ -109,7 +111,10 @@ def force_seal(engine, actor, obj, way, source):
         ability, skill = ('STR', seal['strength_skill']) if way == 'strength' else ('DEX', FORCE['tools'])
         numbers = {'key_mod': ordinary_check_bonus(engine, actor, ability, skill) or 0}
         modes = check_modes(actor, ability, skill or None, engine=engine)
+    if seal.get("check_mode"):
+        modes = {*modes, seal["check_mode"]}
     if cultivation_check_detail(engine, actor, numbers, dc, source, FORCE[way], modes)[1]:
+        zones.fire_trigger(engine, zone, actor, 'forced_open')
         zones.remove(engine, zone, 'FORCED')
         if not seals(engine, obj):
             change_door(engine, actor, obj, True, source)
@@ -529,7 +534,7 @@ def _newest_instances(holder: Any, names: list[str], source: str, owner_id: str)
 def _newest_zone(engine: Any, source: str, owner_id: str) -> Any | None:
     zones = [zone for zone in engine.state.zones.values()
              if zone.active and zone.source_definition_id == source and zone.owner_id == owner_id]
-    return max(zones, key=lambda zone: (int(zone.created_round or 0), zone.zone_id)) if zones else None
+    return max(zones, key=lambda zone: int(zone.zone_id.rsplit(":", 1)[-1])) if zones else None
 
 
 def place(ctx: Any, spec: dict[str, Any], *, holder: Any = None, instance_ids: list[str] = (), zone_ids: list[str] = (),
@@ -585,7 +590,19 @@ def place(ctx: Any, spec: dict[str, Any], *, holder: Any = None, instance_ids: l
         record["consumable"] = 1
     if spec.get("native_lifecycle"):
         record["native_lifecycle"] = 1
-    if zone_ids and holder is None:
+    if spec.get("rides"):  # the condition keeps this moving enclosure up, not the other way around
+        record["area"] = record["zones"].pop()
+    from .source_compilation import has_trait
+    from .save_context import pick
+    anchor = "anchor" in f"{spec.get('kind')} {name}".lower().split()
+    if anchor and zone_ids and has_trait(engine, ctx.actor, "formation_node"):
+        arms = zones.owned(engine, ctx.actor, "domain armament")
+        if arms and pick(engine, ctx.actor, "object", name, ["Ride the Domain Armament"], subject=ctx.actor):
+            record["ride_zone"], position = arms[0].zone_id, arms[0].center
+            ac, hp = max(ac, numbers["save_dc"]), max(hp, 3 * numbers["cl"])
+    if spec.get("auxiliary"):
+        record["auxiliary"] = True
+    elif zone_ids and (holder is None or spec.get("rides")):
         record["rides"] = 1  # it stands in its area's middle square and goes where that goes
     if spec.get("holds"):
         record["holds"] = dict(spec["holds"])
@@ -602,7 +619,7 @@ def place(ctx: Any, spec: dict[str, Any], *, holder: Any = None, instance_ids: l
                              component={"name": name, "material": str(spec.get("material") or "magical"), "size": "medium",
                                         **({"cover": spec["cover"]} if "cover" in spec else {}),
                                         "blocks": bool(spec.get("blocks")), "structure": False, "resilient": False, "artifact": False,
-                                        "kind": "bound", "formation_anchor": "anchor" in f"{spec.get('kind')} {name}".lower().split(), "resist": sorted({str(k).upper() for k in spec.get("resist") or []}),
+                                        "kind": "bound", "formation_anchor": anchor, "resist": sorted({str(k).upper() for k in spec.get("resist") or []}),
                                         "vulnerable": sorted({str(k).upper() for k in spec.get("vulnerable") or []}), KEY: record})
     engine._update_object(obj, ctx.source, ctx.actor.entity_id)
     note(engine, ctx.source, ctx.actor, f"{name}: an object with AC {ac} and {hp} hit points. Any creature that can reach it "
@@ -683,8 +700,46 @@ def carried(engine: Any, zone: Any) -> None:
     follow_area(engine, zone)
     for obj in list(engine.state.objects.values()):
         record = bound(obj)
-        if record and record.get("rides") and zone.zone_id in record["zones"] and not obj.destroyed and obj.position != zone.center:
+        if record and record.get("rides") and (zone.zone_id == record["ride_zone"] if record.get("ride_zone") else zone.zone_id in record["zones"] or zone.zone_id == record.get("area")) and not obj.destroyed and obj.position != zone.center:
             engine._update_object(obj.model_copy(update={"position": zone.center}), record["source"], record["owner"])
+            if record.get("ride_zone"):
+                _anchor_moved(engine, obj, record)
+
+
+def _anchor_moved(engine, obj, record):
+    from . import zones, stealth, typed_executor as tx
+    from .effect_eligibility import once_gate
+    from .save_context import pick
+    from .typed_reactions import generic_reaction_context
+    owner = engine.state.actors[record["owner"]]
+    zones.follow_object(engine, engine.state.objects[obj.object_id])
+    if once_gate(engine, owner, "formation_node", "turn"):
+        return
+    area, options = engine.state.zones[record["zones"][0]], {}
+    for a in engine.state.actors.values():
+        if a.active and a.team_id == owner.team_id and zones._inside(engine, a, area):
+            options.update({verb + a.display_name: a for verb in ("Protect ", "Move ")})
+        if stealth.hidden(a) and a.position in zones._edge(engine, area.affected_cells):
+            options["Reveal " + a.display_name] = a
+    if area.trigger_profile.get("shape") == "line":
+        options["Extend line"] = owner
+    if not options or not (choice := pick(engine, owner, "object", "Moving anchor", list(options), subject=owner)):
+        return
+    once_gate(engine, owner, "formation_node", "turn", spend=True)
+    ally = options[choice[0]]
+    ctx = generic_reaction_context(engine, owner, ally, {"feature_id": record["source"], "numbers": record["numbers"]})
+    if choice[0].startswith("Protect"):
+        tx.block_ac_bonus(ctx, {"applies_to": "target", "amount": 1, "expires_on": "START_OF_SOURCE_NEXT_TURN"})
+    elif choice[0].startswith("Move"):
+        from .granted_movement import move_without_provoking
+        move_without_provoking(tx.replace(ctx, actor=ally), {"distance_ft": 5})
+    elif choice[0].startswith("Reveal"):
+        stealth.reveal(engine, ally, ctx.source, "At the formation edge")
+    else:
+        tx.state(ctx, {"name": "extended_line", "applies_to": "self", "expires_on": "START_OF_SOURCE_NEXT_TURN"})
+        area.trigger_profile["size_while"] = [["extended_line", "+5"]]
+        zones._resize(engine, area)
+
 
 
 def withstands(engine: Any, obj: Any, amount: int) -> int:
@@ -700,6 +755,38 @@ def withstands(engine: Any, obj: Any, amount: int) -> int:
     finally:
         engine._breaking = None
     return int(blow["amount"])
+
+
+def successors(engine, owner, name):
+    """Standing secondary posts of the very area whose named guard would break."""
+    obj = engine._breaking["object"]
+    if obj.component["name"] != name or bound(obj)["owner"] != owner.entity_id:
+        return []
+    return [post for zid in bound(obj)["zones"] for post in standing_posts(engine, zid) if bound(post).get("auxiliary")]
+
+
+def promote_post(ctx, row):
+    """One surviving post takes over the guard's duties, leaving the area itself untouched."""
+    from .save_context import pick
+    from .action_geometry import activate, _area_origin
+    from .typed_executor import run_effects
+
+    engine, owner = ctx.engine, ctx.actor
+    old = engine._breaking["object"]
+    posts = {p.object_id: p for p in successors(engine, owner, row["guard"])}
+    labels = {key: f"{p.component['name']} at {p.position.x},{p.position.y}" for key, p in posts.items()}
+    chosen, = pick(engine, owner, "successor", row["guard"], list(posts), subject=owner, labels=labels, optional=False)
+    post = posts[chosen]
+    hp = ctx.formula(row["hp"])
+    record = dict(bound(old))
+    record.pop("rides", None)
+    area = engine.state.zones[record["zones"][0]]
+    let_go(ctx, row)
+    engine._update_object(old.model_copy(update={"object_id": chosen, "position": post.position, "current_hp": hp,
+                          "maximum_hp": hp, "component": {**old.component, KEY: record}}), ctx.source, owner.entity_id)
+    ctx.damage_cache["_promoted"] = post.position
+    with activate(engine, owner, ctx.source, _area_origin(area, None)):
+        run_effects(ctx, row["then"])
 
 
 def let_go(ctx: Any, _row: dict[str, Any]) -> None:
@@ -734,7 +821,7 @@ def _end_guarded(engine: Any, obj: Any, record: dict[str, Any]) -> None:
             remove_instance(engine, holder, iid, SOURCE)
     for zone_id in record.get("zones") or []:
         zone = engine.state.zones.get(zone_id)
-        left, holds = len(standing_posts(engine, zone_id)), record.get("holds") or {"least": 1, "free": 0}
+        left, holds = sum(not bound(post).get("auxiliary") for post in standing_posts(engine, zone_id)), record.get("holds") or {"least": 1, "free": 0}
         if zone is not None and zone.active and left >= holds["least"]:
             note(engine, record.get("source") or SOURCE, owner or record.get("owner"), f"{name} is destroyed; {left} still hold the area.")
             if left < holds["free"] and not concentrating_on(owner, record["source"]):

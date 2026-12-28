@@ -537,6 +537,9 @@ def wall_candidates(engine: Any, actor: Any, candidate: Any, action: Any) -> boo
         return None if zones.wall_plan(actor) else False
     spec = (parameters.get("typed") or {}).get("zone_spec") or {}
     wall = spec.get("wall") or {}
+    if name := wall.get("release_prepared"):
+        from .borrowed_abilities import prepared_actions
+        return bool(prepared_actions(engine, actor, name))
     if wall.get("placement") == "doorway":
         return any(not obj.destroyed and obj.object_kind in ("door", "gate", "doorway") and obj.position == candidate.destination
                    for obj in engine.state.objects.values())
@@ -611,6 +614,9 @@ def _damage(engine: Any, zone: Any, section: Any, amount: int, source: str, kind
     from .state_events import record_zone_update
 
     amount = withstands(engine, zone, section, amount, source, kind)
+    if hp := zone.trigger_profile.get("temporary_hp"):
+        zone.trigger_profile["temporary_hp"] = max(0, hp - amount)
+        amount = max(0, amount - hp)
     row = stats(zone)
     squares = (section,) if row["scope"] == "wall" else panel(zone, section)
     key = f"{squares[0].x},{squares[0].y}"
@@ -633,6 +639,9 @@ def _damage(engine: Any, zone: Any, section: Any, amount: int, source: str, kind
             zone.trigger_profile = {**delayed, WALL_KEY: row["hp"]}
             record_zone_update(engine, zone)
             return
+    if left <= 0 and (field := (zone.trigger_profile.get('wall') or {}).get('object', {}).get('holds_in')):
+        if any(section in area.affected_cells for area in zones.owned(engine, engine.state.actors[zone.owner_id], field)):
+            row['layers'] = 1
     if left <= 0 and (zone.trigger_profile.get("held") or []).count(kept) < row["layers"]:
         left = row["reset_hp"]
         zone.trigger_profile = {**zone.trigger_profile, "held": [*(zone.trigger_profile.get("held") or []), kept],
@@ -780,6 +789,98 @@ def repairable(engine: Any, actor: Any, reach: int, of: str | None = None) -> di
                     and engine._distance_actor_to_cell(actor, obj.position) <= reach and not object_rules.has_tag(obj, "artifact"):
                 found[obj.object_id] = (obj, obj.maximum_hp - obj.current_hp, (obj.component or {}).get("name") or obj.object_kind)
     return found
+
+
+def connected_walls(ctx, row):
+    """Offer one command to a touching group. Move every square or none; repair each with one roll."""
+    from . import zones
+    from .needle import cell_id
+    from .save_context import pick
+    from .typed_amounts import effect_flat
+    from .typed_executor import _effect_dice, _roll
+
+    engine, owner = ctx.engine, ctx.actor
+    walls = zones.owned(engine, owner, '|'.join(row['areas']))
+    if row.get('within_ft'):
+        walls = [w for w in walls if any(engine._distance_actor_to_cell(owner, c) <= row['within_ft'] for c in w.affected_cells)]
+    labels = {w.zone_id: f"{w.trigger_profile['name']} at {w.center.x},{w.center.y}" for w in walls}
+    seed = pick(engine, owner, 'connected', ctx.action.display_name, list(labels), subject=owner, labels=labels,
+                preferred=list(labels)[:1], optional=True) if labels else []
+    if not seed:
+        if row.get('dice'):
+            repair(ctx, row)
+        return
+    group = [engine.state.zones[seed[0]]]
+    for wall in group:
+        group.extend(other for other in walls if other not in group and any(
+            engine.grid.distance_ft(a, b) <= engine.grid.square_size_ft for a in wall.affected_cells for b in other.affected_cells))
+    if row.get('dice'):
+        amount = _roll(ctx, ctx.dice(_effect_dice(ctx, row), flat=effect_flat(row, ctx.numbers), formula=row.get('formula')), 'HEALING')
+        for wall in group:
+            if stats(wall)['scope'] == 'wall':
+                mend(engine, wall, amount)
+            else:
+                zones.reshape(engine, wall, profile={SECTION_KEY: {k: max(0, n - amount) for k, n in standing(wall).items()}})
+        return
+    origin = group[0].center
+    old = {c for wall in group for c in wall.affected_cells}
+    ways = {}
+    for dest in engine.grid.cells_in_radius(origin, row['distance_ft'] // engine.grid.square_size_ft):
+        moved = {c: c.model_copy(update={'x': c.x + dest.x - origin.x, 'y': c.y + dest.y - origin.y}) for c in old}
+        if dest != origin and all(zones.free_square(engine, c) or c in old and not zones.occupied(engine, c) for c in moved.values()):
+            ways[cell_id(dest)] = moved
+    if ways and (chosen := pick(engine, owner, 'shift_group', ctx.action.display_name, list(ways), subject=owner,
+                                labels={k: f'Move together to {k}' for k in ways}, preferred=list(ways)[:1], optional=True)):
+        moved = ways[chosen[0]]
+        for wall in group:
+            hurt = standing(wall)
+            damage = {f'{moved[c].x},{moved[c].y}': hurt[key] for c in wall.affected_cells if (key := f'{c.x},{c.y}') in hurt}
+            keys = {f'{c.x},{c.y}': f'{moved[c].x},{moved[c].y}' for c in wall.affected_cells}
+            held = [keys.get(k, k) for k in wall.trigger_profile.get('held', ())]
+            zones.reshape(engine, wall, cells=[moved[c] for c in wall.affected_cells], profile={SECTION_KEY: damage, 'held': held})
+        zones.sync_walls(engine)
+
+
+def rebuild_wall(ctx, row):
+    """Raise the surviving panels in order, joined and within reach, keeping each panel's damage."""
+    from . import zones
+    from .needle import cell_id
+    from .save_context import pick
+    from .typed_executor import run_effects
+
+    engine, owner = ctx.engine, ctx.actor
+    zone = zones.owned(engine, owner, row['area'])[0]
+    cells = engine.grid.cells_in_radius(owner.position, row['within_ft'] // engine.grid.square_size_ft)
+    free = {c for c in cells if zones.free_square(engine, c) or c in zone.affected_cells}
+    layout, damage = [], {}
+    for start in zone.affected_cells:
+        old = panel(zone, start)
+        if old[0] != start:
+            continue
+        ways = {}
+        for cell in sorted(free, key=lambda c: (c.y, c.x)):
+            if layout and engine.grid.distance_ft(layout[-1], cell) != engine.grid.square_size_ft:
+                continue
+            for dx, dy in ((1, 0), (0, 1), (-1, 0), (0, -1)):
+                run = [cell.model_copy(update={'x': cell.x + dx * i, 'y': cell.y + dy * i}) for i in range(len(old))]
+                if free.issuperset(run):
+                    ways[cell_id(cell) + ':' + cell_id(run[-1])] = run
+        if not ways:
+            return
+        labels = {key: f'From {run[0].x},{run[0].y} to {run[-1].x},{run[-1].y}' for key, run in ways.items()}
+        choice = pick(engine, owner, 'panel:' + str(len(layout)), row['area'], list(ways), subject=owner, labels=labels, preferred=list(ways)[:1])
+        if not choice:
+            return
+        run = ways[choice[0]]
+        if taken := zone.trigger_profile.get(SECTION_KEY, {}).get(f'{start.x},{start.y}'):
+            damage[f'{run[0].x},{run[0].y}'] = taken
+        layout.extend(run)
+        free.difference_update(run)
+    zones.reshape(engine, zone, cells=layout, profile={SECTION_KEY: damage})
+    zones.sync_walls(engine)
+    for foe in list(engine.state.actors.values()):
+        if foe.active and opposed(foe, owner) and any(engine._distance_actor_to_cell(foe, c) <= row['beside_ft'] for c in layout):
+            run_effects(ctx.on_hit_context(foe), row['effects'])
 
 
 def repair(ctx: Any, eff: dict[str, Any]) -> None:

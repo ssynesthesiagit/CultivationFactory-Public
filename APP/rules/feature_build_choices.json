@@ -5266,22 +5266,6 @@
     },
     "options_of": "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE"
   },
-  "insight.field-refinement-doctrine": {
-    "source_id": "insight.field-refinement-doctrine",
-    "name": "Field Refinement Doctrine",
-    "options": [
-      {
-        "id": "movement",
-        "name": "Refined Domain Armament: moves 10 feet farther",
-        "grants": {}
-      },
-      {
-        "id": "range",
-        "name": "Refined Domain Armament: 10 feet more range",
-        "grants": {}
-      }
-    ]
-  },
   "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.nine_arts_curriculum": {
     "source_id": "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.nine_arts_curriculum",
     "name": "Prepared Curriculum Technique",
@@ -5442,5 +5426,87 @@
       "repeatable": true
     },
     "options_of": "TAL_QIWEAVING_UNWEAVE_PATTERN"
+  },
+  "insight.empty-hand-twin-form": {
+    "source_id": "insight.empty-hand-twin-form",
+    "name": "Empty-Hand Twin Form",
+    "options": [
+      {
+        "id": "unarmed_strike",
+        "name": "Unarmed Strike",
+        "grants": {}
+      },
+      {
+        "id": "iron_fist",
+        "name": "Iron Fist",
+        "grants": {}
+      },
+      {
+        "id": "iron_wall_boxer",
+        "name": "Iron Wall",
+        "grants": {}
+      },
+      {
+        "id": "beast_brother_ape",
+        "name": "Ape Fist",
+        "grants": {}
+      },
+      {
+        "id": "the_last_inch",
+        "name": "Spirit-Touch Unarmed Strike",
+        "grants": {}
+      }
+    ]
+  },
+  "insight.legacy-beast-tamers-bond": {
+    "source_id": "insight.legacy-beast-tamers-bond",
+    "name": "Beast Tamer’s Bond",
+    "options": [
+      {
+        "id": "str+int",
+        "name": "Strength and Intelligence",
+        "grants": {}
+      },
+      {
+        "id": "str+wis",
+        "name": "Strength and Wisdom",
+        "grants": {}
+      },
+      {
+        "id": "str+cha",
+        "name": "Strength and Charisma",
+        "grants": {}
+      },
+      {
+        "id": "dex+int",
+        "name": "Dexterity and Intelligence",
+        "grants": {}
+      },
+      {
+        "id": "dex+wis",
+        "name": "Dexterity and Wisdom",
+        "grants": {}
+      },
+      {
+        "id": "dex+cha",
+        "name": "Dexterity and Charisma",
+        "grants": {}
+      },
+      {
+        "id": "con+int",
+        "name": "Constitution and Intelligence",
+        "grants": {}
+      },
+      {
+        "id": "con+wis",
+        "name": "Constitution and Wisdom",
+        "grants": {}
+      },
+      {
+        "id": "con+cha",
+        "name": "Constitution and Charisma",
+        "grants": {}
+      }
+    ]
   }
 }

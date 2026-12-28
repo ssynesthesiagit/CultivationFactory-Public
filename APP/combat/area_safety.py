@@ -573,7 +573,8 @@ def seam_mode(engine: Any, actor: Any, zone: Any) -> tuple[str, ...]:
 def _open_to(engine: Any, actor: Any, row: dict[str, Any], cell: Any) -> list[Any]:
     """The areas on that square the row may choose: ``spares_secret`` no Secret one, ``others`` none of the user's own."""
     return [zone for zone in areas_at(engine, cell, row.get("excludes") or (), magical_only=bool(row.get("magical_only")))
-            if not (row.get("spares_secret") and _secret(engine, zone)) and not (row.get("others") and zone.owner_id == actor.entity_id)]
+            if not (row.get("spares_secret") and _secret(engine, zone)) and not (row.get("others") and zone.owner_id == actor.entity_id)
+            and (not row.get("bond") or engine.state.actors[zone.owner_id].team_id != actor.team_id)]
 
 
 def suppress_area(ctx: Any, row: dict[str, Any]) -> None:
@@ -587,11 +588,9 @@ def suppress_area(ctx: Any, row: dict[str, Any]) -> None:
         _cut_lane(ctx, row)
         return
     if row.get("by_damage"):  # the wall just struck (structure_damaged), by how hard: held down, or ended
-        from .unmaking import realm_index
-
         zone, amount = engine._struck
         cl = int((zone.trigger_profile.get("numbers") or {}).get("cl") or 1)
-        over = amount - row["by_damage"]["flat"] - row["by_damage"]["per_realm"] * (realm_index(cl) + 1)
+        over = effect_endings.by_damage_margin(ctx, row["by_damage"], amount, cl)
         if over >= row["by_damage"]["end_over"]:
             end_area(engine, zone)
             note(engine, ctx.source, actor, f"{actor.display_name} ends {_label(engine, zone)}.")
@@ -645,6 +644,8 @@ def suppress_area(ctx: Any, row: dict[str, Any]) -> None:
         row = {**row, then: _of_event(row.get(then) or [], {"area": str(zone.trigger_profile.get("name") or "").lower()})}
     ctx.damage_cache[key] = {"zone": zone.zone_id, "cells": None if cells is None else [[c.x, c.y] for c in cells]}
     check, maker = row.get("check"), engine.state.actors.get(zone.owner_id)
+    if bond := row.get("bond"):
+        return typed_executor.block_mark(ctx.on_hit_context(maker), {**bond, "pattern": zone.zone_id})
     gap = ctx.numbers["cl"] - numbers_of(engine, maker).get("cl", 0) if maker is not None else 0
     if check and check.get("ordinary_below_cl") and gap > 0 and not is_secret_inheritance(engine.action_catalog.get(zone.source_definition_id)):
         check = None  # an ordinary area of a lower Cultivation Level needs no roll
@@ -656,6 +657,9 @@ def suppress_area(ctx: Any, row: dict[str, Any]) -> None:
     if (check or {}).get("pattern"):
         dc = effect_endings.pattern_dc(engine, engine.action_catalog.get(zone.source_definition_id),
                                        int((zone.trigger_profile.get("numbers") or {}).get("cl") or 1), save_dc(engine, zone))
+        for held in maker.conditions.values():
+            if held.source_actor_id == actor.entity_id and held.data.get("pattern") == zone.zone_id:
+                check = {**check, "bonus": held.data["bonus"]}
         if effect_endings.beats_pattern(ctx, {**check, "area": sorted(ground_names(zone))}, dc):
             typed_executor.run_effects(ctx, [apply])
             effect_endings.unwoven(ctx, None, engine.state.actors.get(zone.owner_id), dc - 10)
@@ -941,6 +945,8 @@ def end_areas(ctx: Any, row: dict[str, Any]) -> None:
                 zone, cell = parts[key]
                 open_panel(ctx.engine, zone, panel(zone, cell))
             return
+        if row.get("anchored_to_target"):  # only the areas riding with this creature
+            mine = [zone for zone in mine if zone.trigger_profile.get("anchor_id") == ctx.target.entity_id]
         if row.get("under_target"):  # only what the target stands in
             mine = [zone for zone in mine if zones._inside(ctx.engine, ctx.target, zone)]
         if row.get("touching"):  # one of those the triggering creature stands in ("destroy that Stone")
@@ -1021,7 +1027,7 @@ def ai_only_against_foes(engine: Any, actor: Any, candidate: Any, action: Any) -
 
 
 def is_corpse(other):
-    return other.current_hp <= 0 and other.life_state not in ("DYING", "STABLE")
+    return other.current_hp <= 0 and other.life_state not in ("DYING", "STABLE") and not other.turn_flags.get("_round_body_spent")
 
 
 def held_down(engine, body):
@@ -1032,7 +1038,7 @@ def held_down(engine, body):
 def remains(engine, actor):
     """Corpses, creatures at 0 HP, undead and the actor's own creatures."""
     return [other for other in engine.state.actors.values() if other is not actor and (
-        other.current_hp <= 0 or other.active and (matches(other, ["undead"]) or (other.summon or {}).get("owner") == actor.entity_id))]
+        other.current_hp <= 0 and not other.turn_flags.get("_round_body_spent") or other.active and (matches(other, ["undead"]) or (other.summon or {}).get("owner") == actor.entity_id))]
 
 
 def beside_remains(engine, actor):
@@ -1047,6 +1053,21 @@ def on_own_ground(engine, actor, candidate, action):
     """An area printed as one of your own squares (``area.on_own``: the terrain or the area's name) is aimed only at such a square."""
     spec = ((getattr(action, "parameters", None) or {}).get("typed") or {}).get("area") or {}
     area = getattr(candidate, "area", None)
+    if spec.get("needs_foe") and area is not None and area.center is not None:
+        if not preview(engine, actor, action, area.center, foes_only=True)[0]:
+            return False
+    if spec.get("across") and area is not None and area.center is not None:
+        from .event_filters import natural_ground
+
+        # Ordinary touch range is retained; longer placements require a continuous surface.
+        path = engine.grid.ray_cells(actor.position, area.center)
+        if isinstance(spec["across"], dict):
+            covered = {(c.x, c.y) for zone in zones.owned(engine, actor, "|".join(spec["across"]["owned"])) for c in zone.affected_cells}
+            if actor.position.z or not set(path[1:]).issubset(covered):
+                return False
+        elif len(path) > 2 and (actor.position.z or not all(natural_ground(engine, actor.position.model_copy(update={"x": x, "y": y}),
+                                                                        spec["across"]) for x, y in path)):
+            return False
     if not spec.get("on_own") or area is None or area.center is None:
         return None
 
