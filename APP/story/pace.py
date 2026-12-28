@@ -39,6 +39,12 @@ SLEEPS = """You read what somebody in a story does next and answer one question:
     ("I sleep until the bell", "YES"), ("I ask her where I can sleep tonight", "NO"), ("I take the bunk by the wall and close my eyes, with my knife under the blanket", "YES"),
     ("I pretend to sleep and listen to the two of them", "NO"), ("I wait on the steps until it is light", "YES"), ("I give the boy my bed", "NO"), ("I put my bundle on the bunk and go down again", "NO"),
     ("I have had enough for today and go to bed", "YES"), ("I wait until the clerk is alone", "NO"), ("I tell him that I sleep badly", "NO")))
+SEEKS = """You read what somebody in a story does next and answer one question: do they go now to the other one, who is somewhere else in the same town, YES or NO?
+
+""" + "\n\n".join(f"The other one: {other}\nWhat they do: {does}\nAnswer: {answer}" for other, does, answer in (
+    ("Lin Hua", "I go and find Lin Hua", "YES"), ("Bao Ren", "I ask the porter where Bao Ren is", "NO"), ("Sun Ai", "I look for Sun Ai in the dormitory and sit down beside them", "YES"), ("Lin Hua", "I write to Lin Hua that I need help", "NO"),
+    ("Goro", "I tell the clerk what Goro said", "NO"), ("Bao Ren", "I run to Bao Ren as fast as I can and shout that they are coming", "YES"), ("Sun Ai", "I wait at the gate for Sun Ai", "NO"), ("Goro", "I wash the blood off at the well and think of Goro", "NO"),
+    ("Lin Hua", "I meet Lin Hua at the river", "YES"), ("Goro", "I follow the man who asked about Goro", "NO"), ("Bao Ren", "I challenge Bao Ren to a bout", "YES"), ("Sun Ai", "I ask Sun Ai to come along to the ferry", "YES")))
 SITS = re.compile(r"\b(meditat|cultivat|circulat|gather)\w*\b", re.I)
 MEDITATES = """You read what somebody in a story does next and answer one question: do they sit down now and cultivate or meditate, for an hour or longer, YES or NO?
 
@@ -134,6 +140,11 @@ def sleeps(scene, words: str, ask) -> tuple[str, str] | None:
     """Whether the player's own words end the day, as the button does. On a duty the night is part of the work."""
     if not scene.leads and NIGHT.search(words) and ask(SLEEPS, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES":
         return "sleep", ""
+
+
+def seeks(friend: dict, words: str, ask) -> bool:
+    """Whether the player's own words take them to another player's character, as the button does."""
+    return named(friend["name"], words) and ask(SEEKS, f"The other one: {friend['name']}\nWhat they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES"
 
 
 def meditates(scene, words: str, ask) -> tuple[str, str] | None:

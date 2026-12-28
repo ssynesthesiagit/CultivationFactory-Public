@@ -6,6 +6,7 @@ nothing depends on the model's memory. Most of that prompt is known before the p
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
 import copy
 import json
 import random
@@ -358,6 +359,15 @@ class Scene:
         """Whoever has taken on the errand that the party is out on. It takes everybody along."""
         return next((one for one in (self.actor, *self.players) if "errand" in one["data"]), None)
 
+    @contextmanager
+    def led(self):
+        """What belongs to the errand itself, its pay, its place and its end, is settled as if the turn were the one's who has taken it on."""
+        one, self.actor = self.actor, self.leads or self.actor
+        try:
+            yield self.actor
+        finally:
+            self.actor = one
+
     @property
     def far(self) -> int:
         """The level of the far place that they have gone to, if they have."""
@@ -512,7 +522,7 @@ class Scene:
             out.append("IF THE STORY GOES SOMEWHERE NEW, take one of these\n" + "\n".join(f"- {seed}" for seed in self.corners()))
         out.append("IF YOU NEED SOMEONE NEW, take one of these\n" + "\n".join(f"- {seed}" for seed in self.strangers()))
         if others := world.things("kind='player' AND state='' AND region=? AND id NOT IN (SELECT value FROM json_each(?))", self.party["region"], str(self.ids)):
-            out.append("PLAYED BY SOMEONE ELSE, elsewhere right now: " + ", ".join(one["name"] for one in others)
+            out.append("PLAYED BY SOMEONE ELSE, elsewhere right now: " + ", ".join(f"{one['name']} ({world.thing(one['place'])['name']})" for one in others)
                        + ". People may talk about them. They never appear, speak or act in this story.")
         if news := world.news(self.actor):
             out.append("NEWS OTHERS CAUSED, talked about here by now. Let someone mention it if it fits.\n"
@@ -615,7 +625,7 @@ class Scene:
     @property
     def stays(self) -> str:
         """Why nobody takes those who are here along on a journey of days: a friend is in the middle of something."""
-        friend = next((one for one in self.living if one is not self.actor and ("sale" in self.party["data"] or {"errand", *great.STEPS} & one["data"].keys())), None)
+        friend = next((one for one in self.living if one is not self.actor and ({"sale", "ring"} & self.party["data"].keys() or {"errand", *great.STEPS} & one["data"].keys())), None)
         return friend and f"{friend['name']} is in the middle of something here. The journey waits until that is over, or somebody goes on alone."
 
     @property
@@ -835,13 +845,15 @@ class Scene:
             marks.append({"type": "got", "text": f"{holder['name']} now carries: {item['name']}"})
 
     def on_gone(self, marks, name, why="", *_) -> None:
-        world = self.world
-        if self._who(name):
-            return  # a player character dies only by the dice
+        world, killed = self.world, re.search(r"dead|died|kill|slain|drown|execut", why.lower())
         spared = self.party["data"].get("unrecorded", {}).get("mercy") or ()
+        if played := self._who(name):  # a player character dies only by the dice, or by the hand of another player's who has beaten them
+            if killed and played["id"] in spared and played is not self.actor and not played["state"]:
+                self.dies(played, why)
+            return
         found = world.named(name, "person", near=self.place["id"]) or self._item(name)
         if found and found["state"] not in GONE and "uses" not in found["data"]:  # those the game counts by itself
-            dead = found["kind"] == "person" and re.search(r"dead|died|kill|slain|drown|execut", why.lower())
+            dead = found["kind"] == "person" and killed
             world.change(found["id"], why or "gone", state="dead" if dead else "gone", data={**found["data"], **({"lies": world.now + DAY} if dead else {})})
             if dead or found["holder"] in self.ids:
                 marks.append({"type": "gone", "text": f"{found['name']}: {why or 'gone'}"})
