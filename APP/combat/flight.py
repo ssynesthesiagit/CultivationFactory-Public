@@ -550,10 +550,10 @@ def step_allowed(engine, actor, previous, destination, *, mode="walk", observed=
         if occupied is None:
             occupied = (volume_geometry(engine, actor, observed=observed) if passage is None
                         else passage(volume_geometry))[0]
-        return movement_grid.volume_step_legal(previous, destination, footprint=engine._footprint(actor),
+        return movement_grid.volume_step_legal(previous, destination, footprint=engine._walking_footprint(actor),
                                                occupied_cells=occupied)
     occupied = (geometry(engine, actor, observed=observed) if passage is None else passage(geometry))[0]
-    return movement_grid.step_legal(previous, destination, footprint=engine._footprint(actor),
+    return movement_grid.step_legal(previous, destination, footprint=engine._walking_footprint(actor),
                                  occupied_cells=occupied)
 
 
@@ -620,7 +620,7 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
             extra_step_cost_ft=surcharge(engine, actor),
             occupied_cells=occupied, end_blocked_cells=end_blocked,
             difficult_cells=engine._hostile_difficult_cells(actor) | extra_difficult,
-            footprint=engine._footprint(actor),
+            footprint=engine._walking_footprint(actor),
             extra_step_multiplier=walking_extra(engine, actor),
             path_selector=path_selector, crossing=crossing,
             edge_surcharge=walk_edge_surcharge(engine, actor),

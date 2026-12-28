@@ -101,3 +101,22 @@ def test_charge_stops_in_reach_and_crosses_only_on_a_win():
         script(f.e, rolls + [4] * 10)
         use(f.e, 'Living Battering Ram', FOE)
         assert (f.me.position.x, f.me.position.y) == (end, 6)
+
+
+def test_emerging_starts_a_new_possession_past_the_expiry_checkpoint():
+    from tests.foundation_fight import ME, FOE
+    from tests.test_powers_path_qi import _turn
+    path = 'tianxia.subpath.qi.venomous_poison_cultivator.feature.'
+    f = Fight([path + name for name in ('a_kingdom_under_the_skin', 'venomous_incarnation',
+                                        'plague_of_one_hundred_meridians')], cl=33, qi=5)
+    f.ally.team_id = f.foe.team_id
+    f._give(ME, dict(type='state', name='venomous_incarnation', applies_to='target', duration='one_minute'))
+    for host in (f.foe, f.ally):
+        host.saving_throws = {'CON': -40}
+        for mark in ['Venom Stage'] * 3 + ['Furnace Venom Stage']:
+            f._give(host.entity_id, dict(type='mark', mark=mark, applies_to='target', stacking='PB', duration={'kind': 'one_minute'}))
+    f.me_uses('Venom Possession', FOE)
+    f.e.end_turn()
+    _turn(f, f.pool('qi'))
+    assert f.pool('qi') == 1 and [z.center for z in f.e.state.zones.values() if z.active] == [f.ally.position]
+    assert [a for a in (f.foe, f.ally) if any(c.condition_id.endswith('venom_host') for c in a.conditions.values())] == [f.ally]

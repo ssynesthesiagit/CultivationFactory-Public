@@ -947,6 +947,9 @@ class Gate2Engine:
             return shape(definition, current.transformed_size_category)
         return definition
 
+    def _walking_footprint(self, actor: ActorState) -> ActorFootprintDefinition | None:
+        return None if (actor.summon or {}).get("swarm") else self._footprint(actor)
+
     def _space(self, actor: ActorState, position: Position | None = None) -> tuple[ActorFootprintDefinition, Position]:
         """The shape of the space it takes up, and where that begins. In the saddle it is the mount's, up to the map's
         edge: a rider who goes where the mount cannot follow is out of the saddle (mounts._on_moved)."""
@@ -1905,7 +1908,7 @@ class Gate2Engine:
                 occupied_cells=occupied_cells,
                 difficult_cells=difficult,
                 end_blocked_cells=end_blocked,
-                footprint=self._footprint(actor),
+                footprint=self._walking_footprint(actor),
                 extra_step_multiplier=posture.walking_extra(self, actor),
                 path_selector=selector,
                 **({'edge_allowed': restriction} if restriction is not None else {}),
@@ -1943,6 +1946,9 @@ class Gate2Engine:
         routes = [(destination, route, False) for destination, route in reachable.items()]
         routes.extend((destination, route, True) for destination, route in alternatives)
         for destination, route, route_bound in routes:
+            if (actor.summon or {}).get("swarm") and not self.grid.volume_legal(
+                    destination, footprint=self._footprint(actor), occupied_cells=occupied_cells):
+                continue
             if intent is not None and destination != intent.destination:
                 continue
             path, cost = route[:2]
@@ -2519,7 +2525,9 @@ class Gate2Engine:
                             if not put_off(self, actor, candidate):
                                 placed = place(self, actor, action, candidate, intent)
                                 # paid first, like a Reaction: nobody answers its beginning with the points it cost
-                                completed = (self._pay_action(actor, action)
+                                with activate(self, actor, action.source_definition_id, placed[0].metadata.get("effect_origin")):
+                                    paid = self._pay_action(actor, action)
+                                completed = (paid
                                              and act_begins(self, actor, candidate.kind.value, _record(action)[0], action, candidate.source_definition_id)
                                              and self._resolve_action(actor, action, *placed) is not False)
                             if completed:
@@ -3562,13 +3570,13 @@ class Gate2Engine:
         from .deferred_damage import absorb, store
         if not unreducible:
             pending = absorb(self, target, pending)
-            for bond in target.conditions.values() if pending > 1 else ():
-                if bond.data.get("split_damage") and (partner := self.state.actors[bond.data["other_end"]]).active:
-                    share = pending // 2
-                    pending -= share
-                    self._commit_damage(partner, share, damage_type, bond.source_definition_id, source_actor_id, None,
-                                        reaction_depth=reaction_depth + 1, source_flags=("unreducible",))
-                    break
+        for bond in target.conditions.values() if pending > 1 else ():
+            if bond.source_definition_id != source_definition_id and bond.data.get("split_damage") and (partner := self.state.actors[bond.data["other_end"]]).active:
+                share = pending // 2
+                pending -= share
+                self._commit_damage(partner, share, damage_type, bond.source_definition_id, source_actor_id, None,
+                                    reaction_depth=reaction_depth + 1, source_flags=("unreducible",))
+                break
         pending = store(self, target, pending, source_definition_id, source_actor_id)
         # Typed substitutions see only what is left to lose now, after rescues, reductions and the bearer's own store.
         substituted = typed_reactions.on_damage_final(self, target, pending, damage_type,
@@ -4015,8 +4023,7 @@ class Gate2Engine:
                     for other in occupants:
                         if not set(self._actor_volume(other)) & actor_cells:
                             continue
-                        pair = self._shared_occupancy_pair(actor.entity_id, other.entity_id)
-                        if pair is None or not set(self._actor_volume(pair[0])) <= set(self._actor_volume(pair[1])):
+                        if self._shared_occupancy_pair(actor.entity_id, other.entity_id) is None:
                             raise ValueError("occupied footprint invariant")
                 occupied.update(actor_cells)
                 occupants.append(actor)
@@ -4864,8 +4871,9 @@ class Gate2Engine:
                                 for held in holder_now.conditions.values()):  # held still by the same ability
                 # "Repeats the saving throw at the end of each of its turns, ending the effect on a success."
                 self.resolve_repeat_save(holder_now, iid, c, repeat, checkpoint)
-        for _, target in self._actor_event_items():
-            for iid,c in self._event_items(target.conditions):
+        pending = [(t, self._event_items(t.conditions), self._event_items(t.modifiers)) for _, t in self._actor_event_items()]
+        for target, conditions, modifiers in pending:
+            for iid,c in conditions:
                 ends=(checkpoint=="START_OF_TURN" and c.expires_on=="START_OF_SOURCE_NEXT_TURN" and c.source_actor_id==actor_id) or (
                     checkpoint=="END_OF_TURN" and c.expires_on=="END_OF_HOLDER_NEXT_TURN" and target.entity_id==actor_id) or \
                     source_turn_over(c,target)
@@ -4878,7 +4886,7 @@ class Gate2Engine:
                     self._remove_condition_instance(target, iid, SYSTEM_EXPIRATION, actor_id=actor_id,
                         payload={"instance_id":iid,"condition_id":c.condition_id,"checkpoint":checkpoint},
                         expected=c, expiring=deadline_ends)
-            for mid,m in self._event_items(target.modifiers):
+            for mid,m in modifiers:
                 if (checkpoint=="START_OF_TURN" and m.expires_on=="START_OF_SOURCE_NEXT_TURN" and m.source_actor_id==actor_id) or (
                         checkpoint=="END_OF_TURN" and m.expires_on=="END_OF_HOLDER_NEXT_TURN" and target.entity_id==actor_id) or \
                         source_turn_over(m,target):

@@ -91,3 +91,14 @@ def test_enchantment_improvement_changes_only_the_chosen_push():
     script(f.e, [19, 4, 1, 3, 1, 1])
     use(f.e, 'Blade attack', FOE)
     assert f.e.grid.distance_ft(start, f.foe.position) == 15
+
+
+def test_cups_divide_even_unreducible_damage_only_once():
+    from tests.test_low_words import _ritual
+    f = _ritual('432.sworn_siblings_cups')
+    f.my_turn_ends()
+    for target in (f.me, f.ally):
+        before = len(f.e.events)
+        f.e._commit_damage(target, 12, 'FIRE', 'test', FOE, None, reaction_depth=0, source_flags=('unreducible',))
+        assert [e.payload['hp_damage'] for e in f.e.events[before:] if e.event_type == 'DAMAGE_COMMITTED'] == [6, 6]
+        f.next_round()
