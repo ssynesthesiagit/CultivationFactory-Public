@@ -197,11 +197,21 @@ def called(one: dict, words: str) -> tuple[str, dict | None]:
     return "", None
 
 
-def spend(one: dict, this: dict) -> list[dict]:
+def spend(scene, this: dict) -> list[dict]:
     """The qi that an art takes. Much of it at once goes through old injuries, and the last of a pool leaves the body exhausted."""
+    one, burdens = scene.actor, this.get("burdens", ())
     pool, spent = pays(one, this), one["data"].get("spent", {})
     one["data"]["spent"] = {**spent, pool: spent.get(pool, 0) + this["cost"]}
-    return [{"type": "coin", "text": f"−{this['cost']} {pool} for {this['name']}"}] + (scars.flares(one) if this["cost"] >= scars.MUCH else []) + ([] if left(one)[pool] else scars.emptied(one))
+    marks = [{"type": "coin", "text": f"−{this['cost']} {pool} for {this['name']}"}] + (scars.flares(one) if this["cost"] >= scars.MUCH else []) + ([] if left(one)[pool] else scars.emptied(one))
+    if "debt_created" in burdens:
+        scene.on_promise(marks, one["name"], f"For {this['name']} they owe Fate safe passage for the next lost traveller, without payment.")
+    if "fate_scar" in burdens and all(mark["from"] != "fate_scar" for mark in one["data"].get("marks", ())):  # it stays as it is, however often they bend fate
+        marks += scars.leave(one, "fate_scar", name="Fate Scar", kind="scar", path="any", touches=["Stealth"], flares="-", feels="A line across the palm shows where fate was bent.")
+    if "memory_offering" in burdens:
+        scene.world.db.execute("DELETE FROM heard WHERE who=?1 AND event=(SELECT max(event) FROM heard WHERE who=?1)", (one["id"],))
+    if "higher_authority_notice" in burdens:
+        scene.world.happened(f"A divine office took note of {one['name']} using {this['name']} at {scene.place['name']}.", place=scene.place["id"], region=scene.party["region"], about=[one["id"]])
+    return marks
 
 
 def taken(one: dict, before: list[dict]) -> str:
