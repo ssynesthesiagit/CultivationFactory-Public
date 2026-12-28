@@ -733,9 +733,7 @@ def opportunity_permitted_against(engine: Any, reactor: Any, mover: Any, *, uses
             absence_opportunity(engine, reactor, mover))):
         return False
 
-    if not motion.allows_opportunity_attack(engine, reactor, mover):
-        return False  # Silent Step: not while the mover is unseen by it
-    return True
+    return motion.allows_opportunity_attack(engine, reactor, mover)
 
 
 def wants_opportunity_attack(engine: Any, reactor: Any, mover: Any, *, ask: bool = True, consent_display: dict[str, Any] | None = None, intent: Any = None) -> bool:

@@ -16,7 +16,6 @@ rows existed has none, so it replays unchanged.
   terrain_immunity  named terrain exemptions and their owner and parts
   oa_disadvantage   opportunity attacks against it have Disadvantage
   no_oa             no opportunity attack against it while it moves in this ``gait`` (["fly"]); in any, without one
-  no_oa_unseen      no opportunity attack against it from a creature that can't see it (Silent Step)
   no_oa_marked      no opportunity attack against it from a creature bearing its "mark"
   regain_focus      taking one of these as its Action regains Martial Focus (Coordinated Movement: Dash, Disengage;
                     Gather the Current: Dodge, Disengage)
@@ -477,13 +476,8 @@ def allows_opportunity_attack(engine: Any, reactor: Any, mover: Any) -> bool:
         return False
     if any(bears_mark(reactor, mover.entity_id, row["mark"]) for row in _rows(engine, mover, "no_oa_marked")):
         return False
-    if senses.false_images(engine, reactor, mover):
-        return False
-    if not _rows(engine, mover, "no_oa_unseen"):
-        return True
-    from . import stealth
-
-    return stealth.sees(engine, reactor, mover)
+    # Only against a creature it can see.
+    return senses.perceives(engine, reactor, mover) and not senses.false_images(engine, reactor, mover)
 
 
 def focus_regain_source(rows: Any, resources: dict, economy: str, source_definition_id: str) -> str | None:
