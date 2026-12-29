@@ -21,7 +21,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Four-Season Reversal: Cold becomes Heat",
@@ -308,7 +307,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ],
@@ -399,7 +397,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Ground Game: it grappled you",
@@ -486,7 +483,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Slip and Strike: release and strike",
@@ -629,8 +625,7 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.wrestling.pin_action": {
    "text_sha256": "2213677cb19ee67a424e0f9ff7da8e339f662cb0b1497013ddb58902dab07143",
@@ -677,8 +672,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.wrestling.sovereign_throws_soul_seizing#heaven_lifting_throw": {
    "text_sha256": "e26375a265d690146e6cf0bdee4e086ea6bfbbf91f2d146b8a4f861a234213e1",
@@ -791,7 +785,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ],
@@ -866,8 +859,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#hard_whip": {
    "text_sha256": "409f782988269a88de9795a9445e5f010f00647b5261dbf2216833c60c4c76a5",
@@ -925,7 +917,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": null,
    "options": [
     {
@@ -998,7 +989,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "reach",
     "feet": 5
@@ -1074,7 +1064,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -1263,8 +1252,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.yang.yang_domain_court_of_unfinished_noon_domain": {
    "text_sha256": "86b956f4f2dd18eee5ab5214a06f623a6343445e73475d14d5d6ab30415bd19b",
@@ -1362,8 +1350,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.yang.sovereign_completion_arts#no_seal_holds_the_sun": {
    "text_sha256": "ad3f9873eaa6508f9e60b53a7d610f34df113f0490c779ef6348526baeee9469",
@@ -1453,7 +1440,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "target": {
     "kind": "any_creature",
     "text": "a creature bearing your Mark",
@@ -1566,7 +1552,6 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1650,8 +1635,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.yang.core_noon_supremacy#life_refuses_closure": {
    "text_sha256": "b8ea086b91f28606e8fa40f438e7373f332b10e62a1ee0b443202c49f4ae9a53",
@@ -1767,7 +1751,6 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
@@ -1884,7 +1867,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -2018,8 +2000,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.yang.sovereign_yang_incarnation_sovereign_form": {
    "text_sha256": "f7a4d77d9fe6bbd23491fbae898ffd9a3a98f7913a3a8340af0d102d687cf034",
@@ -2103,7 +2084,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

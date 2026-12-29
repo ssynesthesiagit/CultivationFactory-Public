@@ -82,8 +82,7 @@
     "amount": null,
     "concentration": false,
     "kind": "until_start_of_next_turn"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_DARK_PERSISTENT_MELD": {
    "text_sha256": "fb74ead8c6e8888c54001332343d7415b3fa96b91e14acab4081664285e3fa0b",
@@ -128,7 +127,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": null
   },
   "tianxia.talent.fire.hungry_flame_ignite_augment": {
@@ -228,8 +226,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.berserker.heaven_shaking_batter_exertion_ruin": {
    "text_sha256": "b1343c623a94f056a094cb6c8d5e716c88464bc29bb6eb7039ce27da6f3ec0d1",
@@ -409,8 +406,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.flowers.fragrant_mirage_layered_bouquet_traveling_garden#layered_bouquet": {
    "text_sha256": "2f8e674a3542478b7ad7c02b85d32d5f59d029778f29aba3966df41189d5af49",
@@ -440,8 +436,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#skewer": {
    "text_sha256": "991fd754f341d3e8a1dc8b15c026a75f3f750fea9d63de66edca38445ababff9",
@@ -475,8 +470,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.scoundrel.double_dip_expend_focus": {
    "text_sha256": "1fa79f51e65d3054f4fe219eeb64e15e87ba3d9d237e655ace74dceb0fa815c3",
@@ -598,8 +592,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#distracting_blades": {
    "text_sha256": "43e512018b486bb11a1bd4b450b2596868442a1c14f28d03a9da9e5af6953067",
@@ -625,8 +618,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#push_shot": {
    "text_sha256": "0f5531b0237441b997c0277018f7c2d1bdd22c483d05f83218ceff49331a239b",
@@ -695,8 +687,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#pinning_shot": {
    "text_sha256": "50c1e7360f1becf1cd54e7fa6e13ab42b6ae53c6d79f98e58b48a1addf6351b8",
@@ -853,8 +844,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.sniper.qi_line_sight_supernatural_trajectories#meridian_grazing_shot": {
    "text_sha256": "1ff9bd856da05c189fa29db4031d107658cd47d36d4d3696d6d40c1cd7b9205d",
@@ -954,8 +944,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.sniper.qi_line_sight_supernatural_trajectories#spirit_weighted_projectile": {
    "text_sha256": "328f50426d0b6d8ecacdce5101815d7ccba73bb155543e3594ba2b8e982287fa",

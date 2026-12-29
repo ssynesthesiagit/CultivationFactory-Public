@@ -875,7 +875,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "answers": [
     {
@@ -999,7 +998,6 @@
     "concentration": false,
     "kind": "hours"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "As a straight sword",

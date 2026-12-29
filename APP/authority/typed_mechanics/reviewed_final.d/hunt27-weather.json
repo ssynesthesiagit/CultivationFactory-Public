@@ -33,7 +33,6 @@
     "text": "One willing creature",
     "kind": "ally_or_self"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Wind",

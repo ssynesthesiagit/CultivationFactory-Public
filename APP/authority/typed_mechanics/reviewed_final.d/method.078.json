@@ -116,8 +116,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.078.great_circulation_the_water_boils": {
    "text_sha256": "7098ece4efa5787c7911828fec38d90c928727d6847c8b420eaa32624cf4b09f",
@@ -141,7 +140,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

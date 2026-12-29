@@ -875,6 +875,20 @@ def end_area(engine: Any, zone: Any, reason: str = "DISPELLED") -> None:
     zones.remove(engine, zone, reason)
 
 
+def resists_cleansing(ctx, row, item, maker):
+    from factory_authoring.treasure_catalog import authority
+    from .on_hit_data import roll_aspect
+
+    if not (dc := row.get("resist_grade")):
+        return False
+    action = ctx.engine.action_catalog.get(item.source_definition_id)
+    source = (action.parameters.get("typed") or {}).get("source") if action else None
+    grade = next((r["grade"] for group, field in (("wondrous", "treasure_id"), ("consumables", "consumable_id"))
+                  for r in authority()[group] if r[field] == source), None)
+    return grade == "Immortal" or grade == "Imperial" and roll_aspect(
+        replace(ctx, actor=maker), "Ability Check", dc, {"fixed": numbers_of(ctx.engine, maker)["key_mod"]}).total >= dc
+
+
 def _end_kinds(ctx: Any, row: dict[str, Any], cells: Any, withstood: Any = (), owner_id: str | None = None) -> list[str]:
     """End what ``row`` names on ``cells`` (only ``owner_id``'s, when given); the ids that withstood its check."""
     from .on_hit_data import roll_aspect
@@ -890,7 +904,7 @@ def _end_kinds(ctx: Any, row: dict[str, Any], cells: Any, withstood: Any = (), o
         owner = engine.state.actors.get(zone.owner_id)
         if row.get("hostile") and (owner is None or owner.team_id == ctx.actor.team_id):
             continue
-        if row.get("spares_secret") and _secret(engine, zone):
+        if resists_cleansing(ctx, row, zone, owner) or row.get("spares_secret") and _secret(engine, zone):
             continue
         dc = save_dc(engine, zone)
         if tiers:

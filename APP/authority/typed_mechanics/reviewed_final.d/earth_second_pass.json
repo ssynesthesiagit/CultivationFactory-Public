@@ -35,8 +35,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "50f451ad4a842dfcc5d53617532d638628b62d0d2e18e40efa940e01a102f985",
-   "automation_coverage": "FULL"
+   "text_sha256": "50f451ad4a842dfcc5d53617532d638628b62d0d2e18e40efa940e01a102f985"
   },
   "tianxia.talent.earth.landslide_argument_burden_the_flying_thing_burden": {
    "text_sha256": "a16a48997537c05507653876ad5d368469d5c8116113a7a65d05964224587251",
@@ -58,8 +57,7 @@
    "use_limit": null,
    "notes": [
     "Merged from sub-bullet rows (one key per pin card)."
-   ],
-   "automation_coverage": "FULL"
+   ]
   }
  }
 }

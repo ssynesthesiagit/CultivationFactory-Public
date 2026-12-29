@@ -55,7 +55,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.hundred_thread_fingers.catch_the_sleeve": {
@@ -105,8 +104,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.hundred_thread_fingers.up_by_the_collar": {
    "text_sha256": "287878a305ea2e933adb199b29ff174b6a066ff192d6d152b28a1a5808ddcc04",
@@ -150,8 +148,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.hundred_thread_fingers.refined_twist_the_strands": {
    "text_sha256": "748ebcaddf60730b5d9c49b6aaf83412666808e6f0c8efcca597848470afbc19",
@@ -175,7 +172,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -208,7 +204,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -329,8 +324,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.hundred_thread_fingers.full_spools": {
    "text_sha256": "a56b13f133cab343d1f56424317561adbcc80dc937d23c63c818542035aadf95",
@@ -353,8 +347,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.hundred_thread_fingers.spread_the_hurt": {
    "text_sha256": "82165018c94eb40f8b4fd167046a3e1a78cbfaac8ae5891d6d98b709352df7e9",
@@ -377,8 +370,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.hundred_thread_fingers.generate_taut_silk": {
    "text_sha256": "f464155f14d87ad52b84ea5ccc19c890483bebbd4c8da344bb1498837a08d1bf",
@@ -401,8 +393,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

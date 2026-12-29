@@ -59,8 +59,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.029.great_circulation_break_their_ranks": {
    "text_sha256": "9f2ebbcac2188d3ae58ddc007eff9e2526796aa947afee144f7cd3adf7eb546a",
@@ -84,7 +83,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

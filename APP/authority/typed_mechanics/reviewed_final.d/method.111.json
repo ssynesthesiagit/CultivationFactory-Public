@@ -87,8 +87,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.111.great_circulation_a_lamp_at_every_door": {
    "text_sha256": "c06e442f6588a1586f63ff0117beffdc106728b4228a5d9fa2c9a0711d81b38f",
@@ -153,8 +152,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

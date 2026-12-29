@@ -318,8 +318,7 @@
     "kind": "instant",
     "concentration": false
    },
-   "use_limit": null,
-   "automation_coverage": "FULL"
+   "use_limit": null
   }
  }
 }

@@ -85,7 +85,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60

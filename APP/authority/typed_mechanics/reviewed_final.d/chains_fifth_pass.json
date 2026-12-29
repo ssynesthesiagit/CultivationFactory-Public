@@ -42,7 +42,6 @@
    "text_sha256": "2b048c9fc07415f1b08ca00f93b7ab15f4d0e82efa8fe5c6cd7c34cf9840e9ab",
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

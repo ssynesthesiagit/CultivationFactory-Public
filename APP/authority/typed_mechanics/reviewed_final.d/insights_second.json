@@ -24,7 +24,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "7d96ee3a030956c30cf41be3ea6d6b42aa109d23eecbaea2b1e851eb7be8bca5",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -128,8 +127,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "976494852274387c6b09765d587808e36d19011b75f8e1599751b1dca60f64a7",
-   "automation_coverage": "FULL"
+   "text_sha256": "976494852274387c6b09765d587808e36d19011b75f8e1599751b1dca60f64a7"
   },
   "insight.cut-the-snare": {
    "effects": [],
@@ -222,8 +220,7 @@
     }
    ],
    "min_cp_cost": null,
-   "text_sha256": "3e0129d07246a990e85cd2ac81a26ff19878c7d31a7ec0081b9368b8faef68ba",
-   "automation_coverage": "FULL"
+   "text_sha256": "3e0129d07246a990e85cd2ac81a26ff19878c7d31a7ec0081b9368b8faef68ba"
   },
   "insight.dual-mandate-adept": {
    "effects": [],
@@ -248,7 +245,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "294c42a0602ef7783450450660a296c1341cc9ffb65fa9f7cc77bee3ab36fa2c",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

@@ -64,8 +64,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.041.great_circulation_double_the_wager": {
    "text_sha256": "bcb5d2656ff6dd1cbbc03d79c2cc4ac9ae910873ede24c30885b60bb9ce61f43",
@@ -89,7 +88,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

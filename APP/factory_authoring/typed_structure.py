@@ -596,8 +596,7 @@ def _reduces_forced_movement(row: Any, kind: str) -> bool:
 
 def movement_that_reduces_forced_movement(mechanic: dict[str, Any]) -> list[dict[str, Any]]:
     """Takes the ``movement`` rows that only reduce forced movement out of a mechanic's delivery surfaces (effects, one option, the
-    modifier, one modifier option), adds each one's printed words to its riders unless the same surface already types the reduction
-    as a forced_movement row or the riders already say it, and returns the rows taken out."""
+    modifier, one modifier option) and returns the rows taken out."""
     modifier = mechanic.get("modifier") if isinstance(mechanic.get("modifier"), dict) else {}
     surfaces = [mechanic, *(o for o in mechanic.get("options") or [] if isinstance(o, dict)), modifier,
                 *(o for o in modifier.get("options") or [] if isinstance(o, dict))]
@@ -610,14 +609,8 @@ def movement_that_reduces_forced_movement(mechanic: dict[str, Any]) -> list[dict
         wrong = {id(node.row): node.row for node in nodes if _reduces_forced_movement(node.row, "movement")}
         if not wrong:
             continue
-        typed = any(_reduces_forced_movement(node.row, "forced_movement") for node in nodes)
         surface["effects"] = _without(effects, wrong)
-        for row in wrong.values():
-            taken.append(row)
-            line = " ".join(str(row.get("evidence") or "").split())
-            riders = mechanic.setdefault("riders", [])
-            if not typed and line and not any(_words(line) in _words(rider) for rider in riders):
-                riders.append(line)
+        taken.extend(wrong.values())
     return taken
 
 
@@ -774,13 +767,12 @@ def _denies_bonus_actions(effect: dict[str, Any]) -> bool:
         and "bonus action" in evidence and "reaction" not in evidence
 
 
-def split_branch_menu(prior: list[Any], row: dict[str, Any], text: str, menu: dict[str, Any],
-                      riders: list[Any] | None = None) -> dict[str, Any] | None:
+def split_branch_menu(prior: list[Any], row: dict[str, Any], text: str, menu: dict[str, Any]) -> dict[str, Any] | None:
     """The one-effect-per-option split of a menu printed inside a save or attack outcome (``branch_menu``), or None when the
     earlier typing gives it no delivery to hang the choice on. ``prior`` is the ability's earlier-typed tree, in which the
     parser and the model put every bullet of the menu into the one outcome and so applied them together; ``row`` is the
     options proposal (tools/type_options.py). Returns ``{"effects": the tree with the menu's slot empty, "options": [{"label",
-    "effects", "riders"}], "riders": what is left shared}``, each option the whole tree the ability runs when it is picked --
+    "effects"}]}``, each option the whole tree the ability runs when it is picked --
     the delivery, the other outcome, and everything the ability does whichever is chosen, with only that option's own
     effects in the slot -- so a Successful Save's healing reduction or a top-level resistance stays on every option and the
     bullets are never run together.
@@ -907,16 +899,8 @@ def split_branch_menu(prior: list[Any], row: dict[str, Any], text: str, menu: di
     for option in accepted:
         copied, spot = copy.deepcopy((base, anchor))
         spot[branch] = [*(spot.get(branch) or []), *nest_saves(copy.deepcopy(option["own"]), text)]
-        options.append({"label": option["label"], "effects": dedupe(normalize_dice(copied)), "lines": option["lines"]})
-    # The record's lines about the menu's own bullets (and its "Choose one" header) are not shared by every option: each
-    # bullet is now its option's effects, or its own line above.
-    def restates(rider: Any) -> bool:
-        body = _plain(_LABELLED.sub("", str(rider)))
-        return _plain(rider) in region or (len(body) >= 8 and body in region)
-
-    shared = [rider for rider in riders or [] if _plain(rider) and not restates(rider)]
-    return {"effects": dedupe(normalize_dice(copy.deepcopy(base))), "riders": shared,
-            "options": [{"label": option["label"], "effects": option["effects"], "riders": [*shared, *option["lines"]]} for option in options]}
+        options.append({"label": option["label"], "effects": dedupe(normalize_dice(copied))})
+    return {"effects": dedupe(normalize_dice(copy.deepcopy(base))), "options": options}
 
 
 # ------------------------------------------------------------------ choose-one options

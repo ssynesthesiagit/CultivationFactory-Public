@@ -73,8 +73,7 @@
       "resource": "qi"
      }
     ]
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.dreams.world_of_dreams": {
    "text_sha256": "db7b7b8a8084c73ca60f2ef0e298eee43dd1f502d801572c950576b600728d31",
@@ -263,7 +262,6 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -304,7 +302,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ],
@@ -776,7 +773,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -901,7 +897,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1066,7 +1061,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "tags": [
     "Single-Target Martial Execution",
     "Nascent Soul"
@@ -1261,8 +1255,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "min_cl": 10,
-   "automation_coverage": "FULL"
+   "min_cl": 10
   },
   "tianxia.talent.iron_fist.sovereign_empty_hand_techniques#nine_bell_meridian_palm": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1386,7 +1379,6 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "bf9c514a891ef87146a84688156752f79e4a0c7a247f1a8ea3b58ee5126a670f",
-   "automation_coverage": "FULL",
    "range": {
     "kind": "reach",
     "feet": 5
@@ -1475,7 +1467,6 @@
     "kind": "instant"
    },
    "prerequisite": "CL 15+",
-   "automation_coverage": "FULL",
    "tags": [
     "Manhandle"
    ]
@@ -1541,7 +1532,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "state": null,
    "while_active": [
     {
@@ -1776,8 +1766,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.wrestling.core_clinch_supremacy#meridian_wrenching_lock": {
    "text_sha256": "295a90f7b530142bffc30d70877d2d323d68484d5dc8342fdb32df8ef6988a77",
@@ -1893,7 +1882,6 @@
     "kind": "instant"
    },
    "prerequisite": "Pin, CL 10+",
-   "automation_coverage": "FULL",
    "range": null,
    "options": [
     {
@@ -2035,8 +2023,7 @@
    },
    "target": {
     "text": "one visible/audible creature"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.jester.punchline_talents_reaction_on_fulfilled_proposition#excellent_idea": {
    "text_sha256": "03c9619a038bcd257c65a8c698e5b0a279a1161129d4be10b00be19dce302b76",
@@ -2163,8 +2150,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.jester.punchline_talents_reaction_on_fulfilled_proposition#honored_guest": {
    "text_sha256": "55473d1482a0f39ec861af55ec51c85c5a33deca50b040861e9e2264d2e6616f",
@@ -2189,8 +2175,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.jester.punchline_talents_reaction_on_fulfilled_proposition#applaud_the_master": {
    "text_sha256": "67315b8be9a89a82652d5fa7326f727053ccbea25f827a66ad5492d85f7c2875",
@@ -2314,7 +2299,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
@@ -2453,7 +2437,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
@@ -2585,7 +2568,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },

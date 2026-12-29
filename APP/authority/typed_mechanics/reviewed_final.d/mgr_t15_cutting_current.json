@@ -51,7 +51,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "free": true,
    "use_limit": null
   }

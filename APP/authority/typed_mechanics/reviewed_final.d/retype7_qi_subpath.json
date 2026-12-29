@@ -23,8 +23,7 @@
     "concentration": false
    },
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "tianxia.path.qi_cultivation.feature.subpath_feature": {
    "text_sha256": "c11eeeab42649099d996647d82914e256611294d8fdd155b07bf0dc5074c4b65",
@@ -48,8 +47,7 @@
     "concentration": false
    },
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   }
  }
 }

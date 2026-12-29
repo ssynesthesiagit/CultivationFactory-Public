@@ -91,8 +91,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.083.great_circulation_grandmother_takes_her_seat": {
    "text_sha256": "c4b0d3a4151b2ba09d321695e809148ed4b3202c20514ad73be7152460cffea3",
@@ -116,7 +115,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

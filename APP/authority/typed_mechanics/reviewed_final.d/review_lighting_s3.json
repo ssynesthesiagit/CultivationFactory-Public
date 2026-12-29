@@ -73,7 +73,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "once": "scene",
    "once_group": "tianxia.talent.yang.sovereign_completion_arts#the_action_cannot_stay_small",
    "range": {

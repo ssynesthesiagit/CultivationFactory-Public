@@ -57,8 +57,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.sound.muffle_footfall_bonus_action_30_ft_10_min_1_cp": {
    "text_sha256": "d25fe1061553bf0376115e9a2a13dbb1527784438787051e8cf18db44403f57d",
@@ -130,8 +129,7 @@
     "amount": 10,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.sound.sovereign_sound_cataclysms#ten_thousand_echoes_field": {
    "effects": [
@@ -241,7 +239,6 @@
    },
    "target": null,
    "text_sha256": "cedfd82cf7cc877b0d29bac2e3467753924807b5126a840c9b340c5315012b67",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Phantom Echoes",
@@ -438,7 +435,6 @@
    },
    "target": null,
    "text_sha256": "30c441b252e64d590a0c5c6da6a44282c141bd9da3e6131819fb038d7e3f15f6",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Silent Court",
@@ -795,7 +791,6 @@
    },
    "target": null,
    "text_sha256": "e0f95ebf4438627d6b9c38ddfaff26a11729cb229601072edf358d5ffd7b84cd",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1161,7 +1156,6 @@
    "target": null,
    "text_sha256": "6dc565df1ec24f47c1a4592b42e2159e9895484234b242eda8d22aae39e29f40",
    "min_cl": 17,
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1264,8 +1258,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "7e3e67609e3e5d22c00af50e8c8df52aad0383dbe5d6181497e94ca2bb799156",
-   "automation_coverage": "FULL"
+   "text_sha256": "7e3e67609e3e5d22c00af50e8c8df52aad0383dbe5d6181497e94ca2bb799156"
   },
   "tianxia.talent.sound.counter_chant_reaction_within_60_ft_when_foe_casts_verbal_spell_or_uses_voice_chant_2_cp": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1430,8 +1423,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#shatter_the_chant": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1549,8 +1541,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

@@ -85,8 +85,7 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "FIRE_TAL_INCINERATING_LANCE": {
    "text_sha256": "2a4aa521a3e8c65ba505132115055fa75525308afca829b9baf427dba6721d31",
@@ -232,7 +231,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "modifier": {
     "schema": "TianxiaFoundry.TypedModifier.v1",
     "targets": [

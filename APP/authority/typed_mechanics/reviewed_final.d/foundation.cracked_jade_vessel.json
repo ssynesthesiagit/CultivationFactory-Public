@@ -100,8 +100,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.cracked_jade_vessel.splinter_through": {
    "text_sha256": "4bb153a11613b0f0c797ec0ad35afa845ed173658b3ec30fc175d5bbe4dcfb80",
@@ -177,7 +176,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.cracked_jade_vessel.refined_a_wider_seam": {
@@ -202,7 +200,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -235,7 +232,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -335,8 +331,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.cracked_jade_vessel.thick_walls": {
    "text_sha256": "41268999f5a08f7be65b2d80c871c693d00ca72d564fc27cbaa067061e81b3d4",
@@ -359,8 +354,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.cracked_jade_vessel.generate_jade_bead": {
    "text_sha256": "98dfae39c5fdf027a82d37ff6bb22e5ed4fa44f67ef53aa199e4d915582e3805",
@@ -383,8 +377,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

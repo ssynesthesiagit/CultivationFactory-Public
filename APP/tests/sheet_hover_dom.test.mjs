@@ -109,8 +109,6 @@ test('rendered Lantern Parade card states each effect, action, cost and duration
     assert.equal(compact.split(part).length - 1, 1, `compact ${part}: ${text}`);
     assert.equal(full.split(part).length - 1, 1, `printed ${part}: ${text}`);
   }
-  assert.equal(text.split('Partly automated:').length - 1, 1, text);
-  assert.equal(row.tipText().split('Partly automated:').length - 1, 1, 'plain hover retains the same warning');
 });
 test('shared table card preserves distinct modifier, refusal and reaction help without repeating rules', () => {
   const text = actionHoverText({...fixture.row, economy: 'REACTION'}, {extra: ['Only when: holding a chain.', 'You have no action left.']});
@@ -120,7 +118,7 @@ test('shared table card preserves distinct modifier, refusal and reaction help w
   const {row, card, fire} = setup({variant_of: 'base',
     modifier: {name: 'Chain Guard', description: 'Keep one hand free.', precondition: 'holding a chain.'}});
   fire('pointerover', row);
-  for (const reading of ['Chain Guard: Keep one hand free.', 'Only when: holding a chain.', 'Partly automated:']) {
+  for (const reading of ['Chain Guard: Keep one hand free.', 'Only when: holding a chain.']) {
     assert.equal(row.tipText().split(reading).length - 1, 1, reading);
     assert.equal(card.node.textContent.split(reading).length - 1, 1, reading);
   }

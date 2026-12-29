@@ -88,8 +88,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "078732478c78dcaec0decd0ea2a83bdf616907bfccc1d635986cd8de4efd8937",
-   "automation_coverage": "FULL"
+   "text_sha256": "078732478c78dcaec0decd0ea2a83bdf616907bfccc1d635986cd8de4efd8937"
   },
   "insight.mountain-stance": {
    "text_sha256": "b8f7d6e431533dcad20a08840b75e0cbeda4b4dd9b953183d0fd6b87a9d298c6",
@@ -167,8 +166,7 @@
     "kind": "instant",
     "amount": null,
     "concentration": false
-   },
-   "automation_coverage": "FULL"
+   }
   }
  },
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1"

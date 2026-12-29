@@ -157,7 +157,6 @@
    },
    "target": null,
    "text_sha256": "984a54713632b667ed982890d9110402242aedcdf75c4eb92331bd9195ac9103",
-   "automation_coverage": "FULL",
    "tags": [
     "Domain",
     "Nascent Soul"
@@ -221,7 +220,6 @@
    },
    "target": null,
    "text_sha256": "a6a3eeeaae3ef877a01ba08599ac6f2f3225616110353039f8919fff65413b20",
-   "automation_coverage": "FULL",
    "name": "Bulwark *(Succor — Trigger: Protected ally targeted by attack)*"
   },
   "tianxia.talent.protection.buttress_action_300_ft_1_cp": {
@@ -297,7 +295,6 @@
     "text": "One Barrier Ward you created"
    },
    "text_sha256": "edc313cd5badade4fe849a3c4ae252a313218ad9ee7eb7fd1e826429ba2139fb",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Buttress: before the Barrier breaks",
@@ -429,7 +426,6 @@
    },
    "target": null,
    "text_sha256": "44ac6261830c7d288b87c3a1c6efb03b831aeecab4dc0e98d5dc107291c86459",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "use_limit": "once_per_long_rest",
@@ -634,7 +630,6 @@
    },
    "target": null,
    "text_sha256": "6b8d93a6541f577c9ea707441bcdf4a6768879f8c1e796279027c4124445db7e",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "The Wall That Remains: your Barrier would shatter",
@@ -844,7 +839,6 @@
     "text": "One creature within 5 feet of your active puppet vessel"
    },
    "text_sha256": "d3868f0660d9bb1ebedbd5d7398e3c1ef998a5ccecff88083f752b333d8150a7",
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Tug the Joint",
@@ -1074,8 +1068,7 @@
    "target": {
     "kind": "self"
    },
-   "text_sha256": "7d304a808de98400f5989828f424d29ae815fb8c1930a57af0d5764a796261c9",
-   "automation_coverage": "FULL"
+   "text_sha256": "7d304a808de98400f5989828f424d29ae815fb8c1930a57af0d5764a796261c9"
   },
   "tianxia.talent.puppetry.core_stagecraft_substitutions#borrowed_body_performance": {
    "effects": [
@@ -1111,8 +1104,7 @@
    "target": {
     "text": "a foe beside your vessel"
    },
-   "text_sha256": "ee971881b03e40834b522f6590ce1757cdc1a3c85be9492059e5bf14752959e7",
-   "automation_coverage": "FULL"
+   "text_sha256": "ee971881b03e40834b522f6590ce1757cdc1a3c85be9492059e5bf14752959e7"
   },
   "tianxia.talent.puppetry.core_stagecraft_substitutions#enemy_string_hook": {
    "effects": [
@@ -1171,7 +1163,6 @@
    },
    "target": null,
    "text_sha256": "78fa052ff9c75bf502e492123ebc117a499cf90ba1600e51a54f8d8f62cb0d1a",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Enemy String Hook",
@@ -1457,7 +1448,6 @@
    },
    "target": null,
    "text_sha256": "b265c2243962208ab2bbd9324d912098a417cd93aa700f24858bb3df73a11ca6",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1605,8 +1595,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "d547c9125f257950b5363909dba77c0a6bf53b92f8e4b5b903b4e9fb83381501",
-   "automation_coverage": "FULL"
+   "text_sha256": "d547c9125f257950b5363909dba77c0a6bf53b92f8e4b5b903b4e9fb83381501"
   },
   "tianxia.talent.puppetry.core_stagecraft_substitutions#iron_coffin_puppet_shell": {
    "effects": [
@@ -1643,8 +1632,7 @@
     "text": "A willing ally beside your vessel, or the one inside it"
    },
    "text_sha256": "53cc06cdeaf43924a88d510dc1b5ce24b8c8fddc849a8c1deb6be29e26d96249",
-   "prerequisite": "CL 10+",
-   "automation_coverage": "FULL"
+   "prerequisite": "CL 10+"
   },
   "tianxia.talent.puppetry.control_grapple_swarms#knot_the_knee": {
    "effects": [
@@ -1716,8 +1704,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "201b03b4f7223cbb4fa9f081a0039af199dae6d84a5089b353aa5c5b432df0ef",
-   "automation_coverage": "FULL"
+   "text_sha256": "201b03b4f7223cbb4fa9f081a0039af199dae6d84a5089b353aa5c5b432df0ef"
   },
   "tianxia.talent.puppetry.multi_vessel_control_ranged_marionettes#needle_rain_marionette": {
    "effects": [
@@ -1769,8 +1756,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "551c6ecb0961e0ce186e7b9d8a1a49dc2ff82b9f1cda25cfcc067aa6d18458da",
-   "automation_coverage": "FULL"
+   "text_sha256": "551c6ecb0961e0ce186e7b9d8a1a49dc2ff82b9f1cda25cfcc067aa6d18458da"
   },
   "tianxia.talent.puppetry.puppet_theater_domain": {
    "effects": [
@@ -1866,7 +1852,6 @@
    },
    "target": null,
    "text_sha256": "9c9bc520b0d39baf0a11485d76859a03df73cc07e20b2a8008a5a5051267f663",
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Second Vessel Strike",
@@ -1996,7 +1981,6 @@
    },
    "target": null,
    "text_sha256": "b87725377ed3b935fbb4de7ea762f425e82a0771936dc72321539ebdb5af59ac",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2365,7 +2349,6 @@
    },
    "target": null,
    "text_sha256": "072806f959e923a59a7e6caa103a35a8492f5c36685417a5cd664da0bc2a9671",
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Thousand-Puppet Strikes",
@@ -2472,7 +2455,6 @@
    },
    "target": null,
    "text_sha256": "b99b7e627995cf0850e410d7b86a308364139f4c6035837ca92b3d868b95b849",
-   "automation_coverage": "FULL",
    "tags": [
     "Spirit Awakening",
     "Nascent Soul"
@@ -2605,8 +2587,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "041127c2ab8e706c9ac7d30c4b54f2358fa8394f2a424e07ddeaa6710b690241",
-   "automation_coverage": "FULL"
+   "text_sha256": "041127c2ab8e706c9ac7d30c4b54f2358fa8394f2a424e07ddeaa6710b690241"
   }
  }
 }

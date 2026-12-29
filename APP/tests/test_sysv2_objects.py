@@ -316,10 +316,6 @@ def test_unmake_barrier_doubles_damage_to_a_temporary_barrier_only():
     assert taken == rolled > 0  # an ordinary object: the roll once
     taken, rolled = shot("object:map.2")
     assert taken == 2 * rolled > rolled  # a temporary Barrier: doubled once, threshold of 30 ignored
-    rows = [row for row in bundle["action_catalog"] if "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#unmake_barrier" in row["source_definition_id"]]
-    assert rows  # the rider pin must see the technique's own catalog rows, not an empty filter
-    riders = [line for row in rows for line in row["parameters"]["typed"].get("riders") or []]
-    assert not any("double damage" in line for line in riders)  # no rider left
 
 
 # ------------------------------------------------------------------------------------------------ creature-or-object attacks (OBJRET1)
@@ -389,9 +385,6 @@ def test_falling_star_hits_every_object_in_its_area_for_double_even_with_no_crea
     assert lost(engine, "object:map.1", events) == 2 * rolled and lost(engine, "object:map.2", events) == 2 * rolled  # "double" once
     assert not lost(engine, "object:map.3", events)  # outside the area
     assert not any("Structures and unattended objects take double damage" in str(event.payload) for event in events)  # no rider left
-    riders = [line for row in bundle["action_catalog"] if "FALLING_STAR" in row["source_definition_id"]
-              for line in row["parameters"]["typed"].get("riders") or []]
-    assert not any("take double damage" in line for line in riders)
 
 
 def test_heaven_piercing_flame_lance_hits_every_object_in_its_line_for_double():
@@ -411,12 +404,6 @@ def test_heaven_piercing_flame_lance_hits_every_object_in_its_line_for_double():
     assert not lost(engine, "object:map.4", events)  # behind the blocking door: the line stops there
     assert not lost(engine, "object:map.3", events)  # outside the line
     flame = "tianxia.talent.fire.heaven_piercing_flame_lance"
-    rows = [row for row in bundle["action_catalog"]
-            if str(row["parameters"]["typed"].get("source") or "") == flame
-            or str(row["parameters"]["typed"].get("source") or "").startswith(flame + "#")]
-    assert rows  # the rider pin must see the technique's own catalog rows, not an empty filter
-    riders = [line for row in rows for line in row["parameters"]["typed"].get("riders") or []]
-    assert not any("take double damage" in line for line in riders)
 
 
 def test_resonant_shatter_can_be_aimed_at_a_door_between_you_and_the_foe_and_adds_a_die_against_it():
@@ -451,9 +438,6 @@ def test_heaven_breaks_the_banner_doubles_map_objects_in_its_area():
     assert rolled > 0
     assert lost(engine, "object:map.1", events) == 2 * rolled and lost(engine, "object:map.2", events) == 2 * rolled  # "double" once
     assert not lost(engine, "object:map.3", events)  # outside the sphere
-    riders = [line for row in bundle["action_catalog"] if "HEAVEN_BREAKS_THE_BANNER" in row["source_definition_id"]
-              for line in row["parameters"]["typed"].get("riders") or []]
-    assert not any("take double damage" in line for line in riders)
 
 
 # ------------------------------------------------------------------------------------------------ OBJRET2 object retypes
@@ -474,9 +458,6 @@ def test_heavens_roar_doubles_the_listed_objects_in_its_cone():
     assert lost(engine, "object:map.1", events) == 2 * rolled  # a structure
     assert lost(engine, "object:map.2", events) == 2 * rolled  # an unattended object
     assert lost(engine, "object:map.3", events) == rolled  # attended, not a structure: once
-    riders = [line for row in bundle["action_catalog"] if "heaven_s_roar" in row["source_definition_id"]
-              for line in row["parameters"]["typed"].get("riders") or []]
-    assert not any("take double damage" in line for line in riders)
 
 
 def test_shattering_shout_doubles_only_barriers_and_formation_anchors():

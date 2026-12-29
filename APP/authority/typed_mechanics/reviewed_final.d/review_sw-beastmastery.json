@@ -111,7 +111,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -408,7 +407,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -692,7 +690,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -834,7 +831,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -898,7 +894,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Exertion"
    ]
@@ -981,8 +976,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.berserker.reaper_s_momentum_exertion": {
    "text_sha256": "547424d0a81ab0c412e7fffaa54f0cfeb55f22a034a3dc43915a4f18a830530b",
@@ -1052,8 +1046,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_BERSERKER_BLOODY_COUNTER": {
    "text_sha256": "54babf58fe5530faa3633e1297d8f4d9ece4033b7b9e4e4afa9f9d0a9d508548",
@@ -1125,7 +1118,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Bloody Counter: strike back",
@@ -1257,7 +1249,6 @@
     "text": "One creature bearing your Beauty Mark",
     "requires_mark": "Beauty Mark"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1341,8 +1332,7 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "min_cl": 10,
-   "automation_coverage": "FULL"
+   "min_cl": 10
   },
   "tianxia.talent.beastmastery.ten_thousand_beast_procession_tamer_sovereign_form": {
    "text_sha256": "a1a0f8ac61ae32437d4db8b5efe4530ae29644dff6708714955dc4634e802db9",
@@ -1477,7 +1467,6 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Tamer Sovereign Form",
     "Nascent Soul"
@@ -1684,7 +1673,6 @@
     "amount": 1
    },
    "text_sha256": "3923813586bf2265b53da0fad56dd51a34e07fc30d6fbd7971002a72f7ecaecf",
-   "automation_coverage": "FULL",
    "range": null,
    "area": {
     "centered_on_self": true,
@@ -1873,7 +1861,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Rider Bond Apex",
     "Nascent Soul"
@@ -1970,7 +1957,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "range": {
     "kind": "feet",
@@ -2000,7 +1986,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "range": null,
    "area": null,

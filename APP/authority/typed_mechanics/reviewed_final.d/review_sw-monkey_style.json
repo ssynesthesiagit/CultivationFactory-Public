@@ -97,7 +97,6 @@
    },
    "target": null,
    "text_sha256": "c0eb47f7cd730fee0798d5e9cff4791eb3c5227aaa199b0296a9c6a4a7e91368",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Court of the Laughing Sage: free Finish",
@@ -216,8 +215,7 @@
     "Not typed in this row: Monkey Catches the Moon (Reaction, 4 Stamina/CP) (authority/bible/02_aspects_of_the_dao/47_monkey_style.md:86).",
     "Not typed in this row: Heaven-Bridge Swing (Action or Capering Footwork add-on, 60 ft, 2 Stamina/CP) (authority/bible/02_aspects_of_the_dao/47_monkey_style.md:87).",
     "Not typed in this row: Laughing Theft of Timing (Reaction, 4 Stamina/CP) (authority/bible/02_aspects_of_the_dao/47_monkey_style.md:88)."
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.monkey_style.great_sage_equal_to_heaven_sovereign_form": {
    "effects": [
@@ -382,7 +380,6 @@
    },
    "target": null,
    "text_sha256": "28d3cf2996cd41e1daf620d4186fa5d16d36e20008a44eebc9e8e8e8a2c49e54",
-   "automation_coverage": "FULL",
    "tags": [
     "Sovereign Form",
     "Nascent Soul"
@@ -518,7 +515,6 @@
    },
    "target": null,
    "text_sha256": "3d0676561d560e613928b853f659788773b55fffbe70daeadcc344ff29d8f9ed",
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "state": "capering",
@@ -778,7 +774,6 @@
    },
    "target": null,
    "text_sha256": "fbfaf75f8d3518fd9e24d125fe5a99b023c83e52f12fbae8e2cbc8c3c487c0d0",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -836,8 +831,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "b09815d882f21ab4ad2abc34caf51f4a23c620c1fd8703269fd4f193972fba66",
-   "automation_coverage": "FULL"
+   "text_sha256": "b09815d882f21ab4ad2abc34caf51f4a23c620c1fd8703269fd4f193972fba66"
   },
   "tianxia.talent.monkey_style.staff_swing_step_link": {
    "effects": [],
@@ -906,8 +900,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "097b3a103476a77d676f14f3dd1f81c07570508e0ccb5f467ce9fcee9952d30b",
-   "automation_coverage": "FULL"
+   "text_sha256": "097b3a103476a77d676f14f3dd1f81c07570508e0ccb5f467ce9fcee9952d30b"
   },
   "tianxia.talent.monkey_style.sovereign_monkey_techniques#thousand_monkey_uprising": {
    "effects": [
@@ -1107,7 +1100,6 @@
    },
    "target": null,
    "text_sha256": "b6d509ff2828678f06352577171771474cedbc39ce4952fa74cb7a4bba07fd21",
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Shared Monkey Strikes",
@@ -1286,8 +1278,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "6943b49be3b769bfef324821f5cdd7259579012aaf04ec44ac7502c3b6888ea0",
-   "automation_coverage": "FULL"
+   "text_sha256": "6943b49be3b769bfef324821f5cdd7259579012aaf04ec44ac7502c3b6888ea0"
   },
   "tianxia.talent.music.choruses_echoes_counter_harmonies#healing_hymn": {
    "effects": [
@@ -1404,8 +1395,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "83890f0d6f33c000e9b922010d6b4cf3b45de9d71445f5cb93f241e24f5b706e",
-   "automation_coverage": "FULL"
+   "text_sha256": "83890f0d6f33c000e9b922010d6b4cf3b45de9d71445f5cb93f241e24f5b706e"
   },
   "tianxia.talent.music.sovereign_compositions#immortal_funeral_bell": {
    "effects": [
@@ -1545,7 +1535,6 @@
    },
    "target": null,
    "text_sha256": "08631c4234f60c03d2ebe3677735fc640d8a22b04b2f152a6a18c4d529d25564",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1613,8 +1602,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "b6ad51938472396e7ba08cf99d86242870719d952fe6560b6cea2a52da702cfb",
-   "automation_coverage": "FULL"
+   "text_sha256": "b6ad51938472396e7ba08cf99d86242870719d952fe6560b6cea2a52da702cfb"
   },
   "tianxia.talent.music.rhythmic_guard_reaction_when_ally_within_30_ft_is_hit_1_cp_or_expend_focus": {
    "effects": [],
@@ -1700,8 +1688,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "c6eca2f8a4075fcc2d2efca3406a78474e3a412cf9956ce20e33b5bc6f153260",
-   "automation_coverage": "FULL"
+   "text_sha256": "c6eca2f8a4075fcc2d2efca3406a78474e3a412cf9956ce20e33b5bc6f153260"
   },
   "tianxia.talent.music.choruses_echoes_counter_harmonies#shattering_chorus": {
    "effects": [],
@@ -2003,8 +1990,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "489bc0f5237b87b68835dcdb1058fc4b88950e9f1346848547b91d532c6626a1",
-   "automation_coverage": "FULL"
+   "text_sha256": "489bc0f5237b87b68835dcdb1058fc4b88950e9f1346848547b91d532c6626a1"
   },
   "POISON_BASE_APPRAISE_THE_VENOM": {
    "effects": [
@@ -2058,8 +2044,7 @@
     "kind": "any_creature"
    },
    "text_sha256": "66c3e60f330ec10460bada7f9e111bcb1118ea47169612de7f113501ffb1e4e3",
-   "decoded_rules_text_sha256": "39ee306edfffa683cad887972e68ed007986f760905ce0dd6318e1cf1a97eda8",
-   "automation_coverage": "FULL"
+   "decoded_rules_text_sha256": "39ee306edfffa683cad887972e68ed007986f760905ce0dd6318e1cf1a97eda8"
   },
   "tianxia.talent.poison.bitter_trace": {
    "effects": [],
@@ -2105,8 +2090,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "ee7795d5e345a0607590b9e90385ac2a2b4385aafe99ec1c9b49c37ae2c022f8",
-   "automation_coverage": "FULL"
+   "text_sha256": "ee7795d5e345a0607590b9e90385ac2a2b4385aafe99ec1c9b49c37ae2c022f8"
   },
   "tianxia.talent.poison.delayed_lingering_venom_body_arts#black_antidote_method": {
    "effects": [
@@ -2176,7 +2160,6 @@
    },
    "target": null,
    "text_sha256": "00f629326cc07bafb7003dbbecfba9ba73bd2527a7a55a3083cfbb577f160ad6",
-   "automation_coverage": "FULL",
    "free": true,
    "upgrades": [
     {
@@ -2369,8 +2352,7 @@
    "target": {
     "text": "One weapon, natural weapon, unarmed strike, or set of up to 10 pieces of ammunition"
    },
-   "text_sha256": "afc9fbac5f7a81808e8058bc5231670bb94e8dc5bd5ceed038e1ae46b80aa789",
-   "automation_coverage": "FULL"
+   "text_sha256": "afc9fbac5f7a81808e8058bc5231670bb94e8dc5bd5ceed038e1ae46b80aa789"
   },
   "tianxia.talent.poison.numbing_dose_1_cp_when_target_fails_save_vs_deliver_the_dose": {
    "effects": [
@@ -2421,7 +2403,6 @@
    },
    "target": null,
    "text_sha256": "217815537770a3a6346fe21d24c62538dca40d20f396177e923deff0377a7259",
-   "automation_coverage": "FULL",
    "free": true,
    "answers": [
     {
@@ -2543,7 +2524,6 @@
    },
    "target": null,
    "text_sha256": "29e71db92f8e9085f01fec2f5b288d55e1b138ca201895a422727f705d1de84d",
-   "automation_coverage": "FULL",
    "free": true,
    "answers": [
     {
@@ -2761,8 +2741,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "8a9fa8dc05f9c5f07b90f63f6ec7b1b2d786b13fa71bc125462ae60e76e822b0",
-   "automation_coverage": "FULL"
+   "text_sha256": "8a9fa8dc05f9c5f07b90f63f6ec7b1b2d786b13fa71bc125462ae60e76e822b0"
   },
   "tianxia.talent.poison.poison_domain_court_of_the_thousand_toxins_cl_10": {
    "effects": [
@@ -2900,8 +2879,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "864cfc57979337f8d0e9445a573d052aede9488e8397716695e597296649f288",
-   "automation_coverage": "FULL"
+   "text_sha256": "864cfc57979337f8d0e9445a573d052aede9488e8397716695e597296649f288"
   },
   "tianxia.talent.poison.sovereign_venom_arts#ten_thousand_poison_wind": {
    "effects": [
@@ -3045,7 +3023,6 @@
    },
    "target": null,
    "text_sha256": "283640f643eeaaa423999e9bc8da446d005814ecf0c88fae179f03df6e3f89a2",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -3159,7 +3136,6 @@
    "text_sha256": "812fc924f190d6644d6401c1bceecbb9b73c5672796f36bb7a75ca26d27551f5",
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL",
    "free": null
   },
   "tianxia.talent.poison.venom_sovereign_incarnation_apex_attrition": {
@@ -3183,8 +3159,7 @@
    },
    "target": null,
    "text_sha256": "ea3a74215d97c7057de2bbfe48caacb52a48d8dbbf7d8a0e817f4d99f8c1e561",
-   "name": "Venom-Sovereign Incarnation *(Apex Attrition — Grounded)*",
-   "automation_coverage": "FULL"
+   "name": "Venom-Sovereign Incarnation *(Apex Attrition — Grounded)*"
   }
  }
 }

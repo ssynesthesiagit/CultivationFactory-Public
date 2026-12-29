@@ -26,7 +26,7 @@ SOURCE = {"source_id": "source.test", "path": "authority/bible/02_aspects_of_the
 
 
 def _talent(tid: str, aspect: str, name: str) -> dict:
-    return {"talent_id": tid, "aspect_id": aspect, "display_name": name, "record_hash": "b" * 64, "source": SOURCE, "published_text": f"#### {name}\nPrinted effect of {name}."}
+    return {"talent_id": tid, "aspect_id": aspect, "display_name": name, "source": SOURCE, "published_text": f"#### {name}\nPrinted effect of {name}."}
 
 
 # A design the single-resolution policy accepts (character_creation/constructed_arts/forge_design.py design_issues): Crimson

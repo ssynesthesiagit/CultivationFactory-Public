@@ -80,7 +80,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -171,8 +170,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation#province_road_scripture": {
    "text_sha256": "65814e749e64e74a9ececcf0ced4ee0f4d624c7e074e0e690d0935cd876b78ca",
@@ -224,7 +222,6 @@
     "size_ft": 60,
     "width_ft": 10
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    }

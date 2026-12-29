@@ -49,7 +49,6 @@
    "use_limit": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -303,8 +302,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "d1c4520b1226143ccd326d56189c12d7cece6e0f24786bcb9e9ccd3423197360",
-   "automation_coverage": "FULL"
+   "text_sha256": "d1c4520b1226143ccd326d56189c12d7cece6e0f24786bcb9e9ccd3423197360"
   }
  }
 }

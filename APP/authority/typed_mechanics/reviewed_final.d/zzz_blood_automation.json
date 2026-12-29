@@ -38,7 +38,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "target": {
     "kind": "any_creature"
    }

@@ -58,8 +58,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.heavy_gold_body_v0_2C.heavy_gold_rebuke": {
    "text_sha256": "72c96bba072b9cad0a08b0fa3a72f694ceab3273601c983289783ae4c6bdebcb",
@@ -172,7 +171,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.heavy_gold_body_v0_2C.refuse_heaven_lock": {
@@ -204,8 +202,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.heavy_gold_body_v0_2C.refined_bright_blood_root": {
    "text_sha256": "1a188284a52b2f0214190c06694d68726c3c220c8f1a5b1875a8485d94ea0f81",
@@ -253,8 +250,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.heavy_gold_body_v0_2C.refined_pressure_becomes_method": {
    "text_sha256": "ba2078a055e7e765160fbb13f040af2346fd8b7424afc2fcfcbed41dd59ef350",
@@ -301,8 +297,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.heavy_gold_body_v0_2C.perfected_keel_deep_wake": {
    "text_sha256": "12f401f9a883974683238fb023a5afbd8e210d53655c4d8c8c49924bf337c8c5",
@@ -423,8 +418,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.heavy_gold_body_v0_2C.heavy_gold_frame": {
    "text_sha256": "d183b84d630824d3f8596757d0549016a467331b61815007413182a3e847dc4e",
@@ -447,8 +441,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.heavy_gold_body_v0_2C.generate_heavy_gold_pulse": {
    "text_sha256": "fee9dd7797431588a4cac062f0035f432ade5ca0edc0b7440a680214f861923c",
@@ -471,8 +464,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

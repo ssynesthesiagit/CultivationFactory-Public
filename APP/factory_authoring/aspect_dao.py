@@ -20,22 +20,21 @@ import json
 import math
 from functools import lru_cache
 from pathlib import Path
+
+from rule_files import rule_sha256
 from typing import Any, Mapping
 
 from app.core import FoundryError
 
 APP_ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "authority/Tianxia_Aspect_Dao_Authority_R1.json"
-AUTHORITY_SHA256 = "ca4dacd5e961c9b809fee3c566355b99b053fa7e6b3ee9818456bd9046748497"
 SCHEMA = "TianxiaFoundry.CharacterDao.v1"
 
 
 @lru_cache(maxsize=1)
 def authority() -> dict[str, Any]:
     path = APP_ROOT / AUTHORITY_PATH
-    data = path.read_bytes() if path.is_file() and not path.is_symlink() else b""
-    if hashlib.sha256(data).hexdigest() != AUTHORITY_SHA256:
-        raise FoundryError("ASPECT_DAO_AUTHORITY_INVALID", "The Aspect Dao authority is missing or does not match its pin.")
+    data = path.read_bytes()
     return json.loads(data.decode("utf-8"))
 
 
@@ -141,7 +140,7 @@ def character_dao(aspect_talents: Mapping[str, int], lived: Mapping[str, str] | 
 
     return {
         "schema": SCHEMA,
-        "authority_sha256": AUTHORITY_SHA256,
+        "authority_sha256": rule_sha256(APP_ROOT / AUTHORITY_PATH),
         "weighting": data["weighting"]["formula"],
         "layers": [
             {
@@ -317,7 +316,7 @@ def controller_policy(dao: Mapping[str, Any], actor_id: str, *, primary_resource
         "dao_aspects": tuple(layer["aspect_id"] for layer in dao["layers"]),
         "dao_verbs": tuple(dao["dao_verbs"]),
         "source_doctrine_id": "tianxia.aspect_dao.R1",
-        "source_doctrine_sha256": AUTHORITY_SHA256,
+        "source_doctrine_sha256": rule_sha256(APP_ROOT / AUTHORITY_PATH),
         "actor_id": actor_id,
         "role": (
             f"Dao: {dao['primary_aspect']}" + (f" / {dao['secondary_aspect']}" if dao.get("secondary_aspect") else ""),

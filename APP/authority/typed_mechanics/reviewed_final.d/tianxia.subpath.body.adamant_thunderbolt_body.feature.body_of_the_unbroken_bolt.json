@@ -70,8 +70,7 @@
    "subpath_id": "tianxia.subpath.body.adamant_thunderbolt_body",
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "db518c8a36f40acb45256d1371beee67c4785c3f428d6b802dde2d82c60928b9",
-   "automation_coverage": "FULL"
+   "text_sha256": "db518c8a36f40acb45256d1371beee67c4785c3f428d6b802dde2d82c60928b9"
   }
  }
 }

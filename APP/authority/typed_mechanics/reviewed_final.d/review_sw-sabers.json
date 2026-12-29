@@ -173,7 +173,6 @@
    },
    "target": null,
    "text_sha256": "9bd18f888009b0f30d440153b01b247aab6ba30f795a195ca922b3027ae8b4a6",
-   "automation_coverage": "FULL",
    "tags": [
     "Domain",
     "Sovereign Stance",
@@ -276,8 +275,7 @@
     "kind": "melee",
     "family": "saber",
     "special_attack": false
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#rider_s_passing_cut": {
    "effects": [
@@ -329,8 +327,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "ff1e71393493e8a8db8f3373b2df4c09a6169739735f86427c1e915c0a5d02a3",
-   "automation_coverage": "FULL"
+   "text_sha256": "ff1e71393493e8a8db8f3373b2df4c09a6169739735f86427c1e915c0a5d02a3"
   },
   "SAND_BASE_SCOURING_HAND": {
    "effects": [],
@@ -712,8 +709,7 @@
    "target": {
     "text": "The target; sand from yourself or any Sand Terrain/Source within 5 feet of the target"
    },
-   "text_sha256": "67e9288261a7c01d6e1fc1c91e62d8a50d92801334d4b9786f37319d8c859ddf",
-   "automation_coverage": "FULL"
+   "text_sha256": "67e9288261a7c01d6e1fc1c91e62d8a50d92801334d4b9786f37319d8c859ddf"
   },
   "tianxia.talent.sand.sovereign_desert_cataclysms#burial_of_the_nameless_army": {
    "effects": [
@@ -871,7 +867,6 @@
    },
    "target": null,
    "text_sha256": "f41b0901f1bd734e0978f0bf0d67f7b17c2fb6558c120141e94ee94f6ff1cbc3",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -941,7 +936,6 @@
    "target": null,
    "text_sha256": "b69e021dc36d9ddd7b7aef93ec61d8343b697a81fb4a6e58141d6c438997cfa4",
    "min_cl": 10,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Deepen the Dunes",
@@ -1193,7 +1187,6 @@
     "text": "One creature, object, area of water, water-based effect, plant mass, ooze, or fluid-bodied creature"
    },
    "text_sha256": "ad2e2dd6dd2ec14b7b6d2965fe4a49993f0dd3d5ca30767f5017a489494a9fee",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1284,8 +1277,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "1e3327df2df322d5fa9f0f328ecd4758791fb0b8a718341c58aeb0414c1321db",
-   "automation_coverage": "FULL"
+   "text_sha256": "1e3327df2df322d5fa9f0f328ecd4758791fb0b8a718341c58aeb0414c1321db"
   },
   "tianxia.talent.sand.core_dune_glass_arts#devouring_dune_mouth": {
    "effects": [
@@ -1421,7 +1413,6 @@
    },
    "target": null,
    "text_sha256": "85e4b45e635e7c55a2c0505ddde0041c21b6890504e9ca5be194c1662b8be03e",
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Compress the Dune",
@@ -1500,8 +1491,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "1c20187140912461f6e3e463733e2552604ed5381eb781b5eca71f204802be1d",
-   "automation_coverage": "FULL"
+   "text_sha256": "1c20187140912461f6e3e463733e2552604ed5381eb781b5eca71f204802be1d"
   },
   "tianxia.talent.sand.core_dune_glass_arts#dune_sea_advance": {
    "effects": [
@@ -1596,8 +1586,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "408f624fd348cd463c1b1b760f2bea9fb4efc00f933a7628e3b0ee03aa50165e",
-   "automation_coverage": "FULL"
+   "text_sha256": "408f624fd348cd463c1b1b760f2bea9fb4efc00f933a7628e3b0ee03aa50165e"
   },
   "tianxia.talent.sand.sand_step_dune_slide#dune_slide": {
    "effects": [
@@ -1656,8 +1645,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "75597c4af0cc8ec95268ea7535a02a36ea6ce4a2ad48beab873553a5e9c2d775",
-   "automation_coverage": "FULL"
+   "text_sha256": "75597c4af0cc8ec95268ea7535a02a36ea6ce4a2ad48beab873553a5e9c2d775"
   },
   "tianxia.talent.sand.core_dune_glass_arts#erosion_scripture": {
    "effects": [],
@@ -1769,8 +1757,7 @@
    "target": {
     "text": "Grind stone, armor, weapons, or Barriers"
    },
-   "text_sha256": "27b269601a4014dd330a75f4310edc0cffcbae749ea31026213fa7272ab2e136",
-   "automation_coverage": "FULL"
+   "text_sha256": "27b269601a4014dd330a75f4310edc0cffcbae749ea31026213fa7272ab2e136"
   },
   "tianxia.talent.sand.sovereign_desert_cataclysms#glass_desert_judgment": {
    "effects": [
@@ -1895,7 +1882,6 @@
    },
    "target": null,
    "text_sha256": "91a2184ac4f1ce003cd515c76db24e3712838c3124b172a17858437d55a38104",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1994,8 +1980,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "91ba2cb57afb340171be8bd5186a305fe6e3c885a03e57b9a6929a1324db9b89",
-   "automation_coverage": "FULL"
+   "text_sha256": "91ba2cb57afb340171be8bd5186a305fe6e3c885a03e57b9a6929a1324db9b89"
   },
   "tianxia.talent.sand.core_dune_glass_arts#sand_clone_decoy": {
    "effects": [
@@ -2037,7 +2022,6 @@
    },
    "target": null,
    "text_sha256": "6c34c82db7f8c57765f7dcd397051044ae55f366f7f633112f2bdd08d2788c77",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Sand Clone Decoy",
@@ -2166,8 +2150,7 @@
    "target": {
     "text": "One creature standing on Sand Terrain you control"
    },
-   "text_sha256": "87f121a25244aece24db7ee658abf6b48de953fa5c565b39c7509556a1c8e5d9",
-   "automation_coverage": "FULL"
+   "text_sha256": "87f121a25244aece24db7ee658abf6b48de953fa5c565b39c7509556a1c8e5d9"
   },
   "tianxia.talent.sand.glass_burial_mirage_arts#sand_needle_volley": {
    "min_cl": 5,
@@ -2311,8 +2294,7 @@
      "near 10 sand terrain"
     ]
    },
-   "text_sha256": "be791b737105a76e53c98141bddc15fcf175ef65ce8613bdfa7b56371aa3cff0",
-   "automation_coverage": "FULL"
+   "text_sha256": "be791b737105a76e53c98141bddc15fcf175ef65ce8613bdfa7b56371aa3cff0"
   },
   "tianxia.talent.sand.sand_sovereign_incarnation_desert_architect_apex": {
    "min_cl": 15,
@@ -2455,7 +2437,6 @@
    "target": null,
    "text_sha256": "ea7eb83a8697f261351f39f5d22d4b4c5ba67baf17fd9c5d04db2774e1970e21",
    "name": "Sand-Sovereign Incarnation *(Desert Architect Apex — Dune Burrower)*",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2686,7 +2667,6 @@
    "target": null,
    "text_sha256": "cac334e3b681871ccef42151c16c90a44de49d83d83767a48d35d20744e241e0",
    "min_cl": 17,
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -2769,8 +2749,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "191c0dc83b529ba079702460d558deeace241cd1e3aecc34f0e6d5e0c028b03e",
-   "automation_coverage": "FULL"
+   "text_sha256": "191c0dc83b529ba079702460d558deeace241cd1e3aecc34f0e6d5e0c028b03e"
   },
   "tianxia.talent.sand.sovereign_desert_cataclysms#thousand_mile_sandstorm_body": {
    "min_cl": 15,
@@ -2890,7 +2869,6 @@
    },
    "target": null,
    "text_sha256": "10bba821cd01725eb3f5c1e3d17a4ffdc3d50a6b1c64657cf5a29f82fa703e97",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -2917,8 +2895,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "32a2920b04e33535b2c42c735a8f16335e030130b99e0f362eabd03daac18f86",
-   "automation_coverage": "FULL"
+   "text_sha256": "32a2920b04e33535b2c42c735a8f16335e030130b99e0f362eabd03daac18f86"
   },
   "tianxia.talent.scoundrel.empty_sleeve_hand_quick_thievery#empty_sleeve_hand": {
    "effects": [],
@@ -2965,8 +2942,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "45c2ca08e473cdf3598f86457529ee6ce67787c23a7c9b95fde5e390102e764c",
-   "automation_coverage": "FULL"
+   "text_sha256": "45c2ca08e473cdf3598f86457529ee6ce67787c23a7c9b95fde5e390102e764c"
   },
   "tianxia.talent.scoundrel.sovereign_of_ten_thousand_empty_sleeves_sovereign_form": {
    "effects": [
@@ -3052,7 +3028,6 @@
    },
    "target": null,
    "text_sha256": "73277a0f2df1baa435507b714686de62052fcc2b1f3a375f41eb4a8df72cea11",
-   "automation_coverage": "FULL",
    "tags": [
     "Sovereign Form",
     "Nascent Soul"
@@ -3238,7 +3213,6 @@
    },
    "target": null,
    "text_sha256": "87b042f5df66c6e1f1e2f790863ac0f3b967867f24e26324f5ef1909b112800e",
-   "automation_coverage": "FULL",
    "tags": [
     "Battleline",
     "Nascent Soul"

@@ -63,8 +63,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.079.great_circulation_thunder_at_ear_height": {
    "text_sha256": "e500d0df2fffd4eb4862195628afeb7b0e2b2a4160a9a1599d65068e10dbb484",
@@ -88,7 +87,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

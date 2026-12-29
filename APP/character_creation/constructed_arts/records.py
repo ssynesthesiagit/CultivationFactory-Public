@@ -10,6 +10,7 @@ record hash still authenticates the stored bytes, including historical prose.
 from __future__ import annotations
 
 import hashlib
+from rule_files import rule_sha256
 import re
 from copy import deepcopy
 from pathlib import Path
@@ -759,33 +760,33 @@ def construct_starting_kit(
     if wielded:
         inputs["wielded"] = wielded
     if treasure_weapon:
-        from factory_authoring.treasure_weapons import AUTHORITY_SHA256 as TREASURE_AUTHORITY_SHA256
+        from factory_authoring.treasure_weapons import APP_ROOT, AUTHORITY_PATH
 
         inputs["treasure_weapon"] = {
             "chassis_id": treasure_weapon["chassis_id"],
             "material_id": treasure_weapon["material_id"],
             "enchantment_ids": list(treasure_weapon["enchantment_ids"]),
             "target_cl": int(treasure_weapon["target_cl"]),
-            "authority_sha256": TREASURE_AUTHORITY_SHA256,
+            "authority_sha256": rule_sha256(APP_ROOT / AUTHORITY_PATH),
         }
     if treasure_armor:
-        from factory_authoring.treasure_armor import AUTHORITY_SHA256 as ARMOR_AUTHORITY_SHA256
+        from factory_authoring.treasure_armor import APP_ROOT, AUTHORITY_PATH
 
         inputs["treasure_armor"] = {
             "chassis_id": treasure_armor["chassis_id"],
             "material_id": treasure_armor["material_id"],
             "enhancement_ids": list(treasure_armor["enhancement_ids"]),
             "target_cl": int(treasure_armor["target_cl"]),
-            "authority_sha256": ARMOR_AUTHORITY_SHA256,
+            "authority_sha256": rule_sha256(APP_ROOT / AUTHORITY_PATH),
         }
     if treasure_purchases:
-        from factory_authoring.treasure_catalog import AUTHORITY_SHA256 as CATALOG_AUTHORITY_SHA256
+        from factory_authoring.treasure_catalog import APP_ROOT, AUTHORITY_PATH
 
         inputs["treasure_purchases"] = {
             "wondrous_ids": list(treasure_purchases.get("wondrous_ids") or []),
             "consumable_ids": list(treasure_purchases.get("consumable_ids") or []),
             "target_cl": int(treasure_purchases["target_cl"]),
-            "authority_sha256": CATALOG_AUTHORITY_SHA256,
+            "authority_sha256": rule_sha256(APP_ROOT / AUTHORITY_PATH),
         }
     try:
         resolved = resolve_starting_kit(background_id, path_id, path_option=path_option, picks=inputs["picks"], seed=seed, purchases=inputs.get("purchases"), weapon_requirements=weapon_requirements, resolution_version=resolution_version)

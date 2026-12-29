@@ -52,8 +52,7 @@
    "after": null,
    "options": [],
    "min_cp_cost": null,
-   "text_sha256": "843fedb8db8a047b0949b512ba3f091375d4a9bd2d9096d4a3fd61b89f2fbda9",
-   "automation_coverage": "FULL"
+   "text_sha256": "843fedb8db8a047b0949b512ba3f091375d4a9bd2d9096d4a3fd61b89f2fbda9"
   },
   "insight.cloud-step-novice": {
    "effects": [
@@ -93,7 +92,6 @@
    "options": [],
    "min_cp_cost": null,
    "text_sha256": "da1753241b35e7787fed3dab1ea8c23dcbde37a689f9a7c19767649bec127efa",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

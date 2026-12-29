@@ -1900,8 +1900,7 @@ def _shape_button(row: dict[str, Any]) -> dict[str, Any]:
     return {
         "id": f"act:{row['source_definition_id']}", "label": row["display_name"], "group": "actions", "kind": "combat", "economy": "NONE",
         "combat": {"source_definition_id": row["source_definition_id"], "target_kind": "SELF"}, "roll": None,
-        "detail": {"cost": _cost_text(list((parameters.get("shape_costs") or {}).items())) or None, "damage": parameters.get("shape_summary") or None,
-                   "gm_riders": 1 if parameters.get("shape_partial") else 0},
+        "detail": {"cost": _cost_text(list((parameters.get("shape_costs") or {}).items())) or None, "damage": parameters.get("shape_summary") or None},
         "tags": ["shape"], "source": "auto",
         "description": engine_button_description(row),
         "variant_of": f"act:{parameters.get('shape_of')}",
@@ -1923,7 +1922,7 @@ def _augment_button(row: dict[str, Any], loadouts: dict[str, dict[str, Any]]) ->
     return {
         "id": f"act:{row['source_definition_id']}", "label": row["display_name"], "group": "actions", "kind": "combat", "economy": "NONE",
         "combat": {"source_definition_id": row["source_definition_id"], "target_kind": "SELF"}, "roll": None,
-        "detail": {"cost": _cost_text(costs) or None, "gm_riders": 0}, "tags": ["augment"], "source": "auto",
+        "detail": {"cost": _cost_text(costs) or None}, "tags": ["augment"], "source": "auto",
         "description": engine_button_description(row),
         "variant_of": f"act:{base}", "augment": True,
         # Same ability id as `.parent` on a Blossom picker: the sheet nests this row under its ability.
@@ -2370,13 +2369,6 @@ def collapse_weapon_copies(buttons: list[dict[str, Any]]) -> list[dict[str, Any]
     return buttons
 
 
-def _button_status(button: dict[str, Any]) -> str:
-    """How much of an ability its button runs: all of it, some of its lines, or none ("gm": it only spends)."""
-    if not (button.get("detail") or {}).get("gm_riders"):
-        return "action"
-    return "partial" if button["tags"] else "gm"
-
-
 def _button_rank(button: dict[str, Any], ready: list[str]) -> int:
     """The order every window shows: the weapon in hand, the character's own abilities, then what every creature can
     do. ``ready`` holds the weapons it starts a fight with in hand; the others must be drawn first."""
@@ -2416,7 +2408,7 @@ def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[s
                 group = next(g for g in parent["parameters"]["typed"]["attack_modifier_loadout"] if g["id"] == setting["modifier"])
                 shapes.append({"id": f"act:{row['source_definition_id']}", "label": setting["name"], "group": "actions", "kind": "combat",
                     "economy": "NONE", "combat": {"source_definition_id": row["source_definition_id"], "target_kind": "SELF"}, "roll": None,
-                    "detail": {"cost": " or ".join(price(p) for p in payment_choices(group).values()), "gm_riders": 0},
+                    "detail": {"cost": " or ".join(price(p) for p in payment_choices(group).values())},
                     "description": engine_button_description(row), "source": "auto", "tags": ["modifier"], "attack_modifier": True,
                     "variant_of": f"act:{setting['family']}", "parent": setting["family"],
                     "modifier": {"id": setting["modifier"], "name": setting["name"],
@@ -2439,7 +2431,7 @@ def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[s
         kinds = {effect.get("type") for effect in effects}
         attack = next((effect for effect in effects if effect.get("type") == "attack"), None)
         # What it does to each creature it reaches stands one level down when it begins with choosing them.
-        shown = [*effects[0]["effects"], *effects[1:]] if effects and effects[0].get("type") == "extra_targets" else effects
+        shown = [*effects[0].get("effects", []), *effects[1:]] if effects and effects[0].get("type") == "extra_targets" else effects
         save = next((effect for effect in shown if effect.get("type") == "save"), None)
         detail = {
             "to_hit": _signed(attack_to_hit(typed)) if attack else None,
@@ -2449,7 +2441,6 @@ def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[s
             "range": f"{row['range_ft']} ft{_measured_from(effects, names)}" if row.get("range_ft") else ("Self" if row.get("target_kind") == "SELF" else "Touch"),
             "area": _area_text(typed, cl),
             "cost": _cost_text(row.get("costs")) or None,
-            "gm_riders": len(typed.get("riders") or []),
         }
         group = "attacks" if attack else _economy_group(row.get("economy"))
         if (row.get("parameters") or {}).get("basic"):
@@ -2807,12 +2798,12 @@ def _authority_index() -> dict[str, dict[str, Any]]:
 
 @lru_cache(maxsize=None)
 def _authority_index_of(authority: Path) -> dict[str, dict[str, Any]]:
-    """record id -> {aspect_id, economy, coverage, printed text, what it adds to} from the typed-mechanics authority."""
+    """record id -> {aspect_id, economy, printed text, what it adds to} from the typed-mechanics authority."""
     # The full printed rules text (tools/build_typed_mechanics_authority.py), not the parser's untyped remainder.
     texts_path = authority.parent / "typed_mechanics" / "rules_text.json"
     texts = rule_json(texts_path) if texts_path.is_file() else {}
     return {key: {"name": row.get("name"), "kind": row.get("kind"), "aspect_id": row.get("aspect_id"),
-                  "economy": (row.get("activation") or {}).get("economy"), "coverage": row.get("coverage"),
+                  "economy": (row.get("activation") or {}).get("economy"),
                   "acts": any(row.get(key) for key in ("effects", "options", "modifier", "upgrades")),
                   "adds_to": [of for upgrade in row.get("upgrades") or [] for of in upgrade.get("of") or []],
                   "description": texts.get(key) or ("\n".join(str(line) for line in row.get("description") or [])
@@ -2829,7 +2820,8 @@ def _aspect_text_index() -> dict[str, dict[str, Any]]:
     is read here (display only; no character state).
     """
     from .factory_compiler import APP
-    document = rule_json(APP / "catalog_authority/cat3/generated/catalog_authority.v1.json")
+    from canonical_catalog.service import CanonicalCatalogAuthorityService
+    document = CanonicalCatalogAuthorityService(APP)._load()["document"]
     return {str(row["canonical_aspect_id"]): {"name": row.get("display_name"), "text": row.get("full_exact_source_text") or ""}
             for row in document["aspects"] if row.get("canonical_aspect_id")}
 
@@ -2837,7 +2829,7 @@ def _aspect_text_index() -> dict[str, dict[str, Any]]:
 ECONOMY_LABELS = {"action": "Action", "bonus_action": "Bonus action", "reaction": "Reaction", "passive": "Passive", "free": "Free"}
 
 
-INSIGHT_BOUNDARY_STATUS = {"automated": "auto", "partial": "partial", "manual": "gm", "build": "build"}
+INSIGHT_BOUNDARY_STATUS = {"automated": "auto", "manual": "info", "build": "build"}
 
 
 def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automated: set[str],
@@ -2845,18 +2837,10 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
                    texts: dict[str, str] = {}, realm_gifts: list[dict[str, str]] = [], core_powers: list[dict[str, str]] = [], skipped: dict[str, list[str]] = {}) -> dict[str, Any]:
     """Everything the character has, with its full rules text, grouped for reading and searching.
 
-    Each entry says how the table handles it: ``action`` (a button runs it through the engine;
-    ``partial`` when the GM adjudicates extra lines), ``auto`` (a passive or reaction the engine
-    applies by itself), ``build`` (a number or a choice the character already carries), ``gm`` (the
-    fight skips it) or ``info`` (not a combat rule). ``skipped``: what the compiler set aside, by why.
+    Each entry is an action button, automatic effect, character build choice or reference rule.
 
     ``numbers`` are the character's own, for the text of the techniques it forged.
-    ``insight_boundaries`` is the compiled per-Insight record (factory_compiler
-    ``diagnostics.insights``): what the fight applies by itself, what the Game Master
-    still rules, and one plain sentence saying which of those it is. An Insight
-    reaches it for every id the character owns, so an automated benefit, a partly
-    implemented one and one the fight skips no longer share one status. The
-    sentence is added as ``automation`` only for those entries. ``texts``: what the
+    ``insight_boundaries`` supplies the automation sentence per Insight. ``texts``: what the
     abilities the character made itself say of themselves, by id. ``realm_gifts``: what
     its Dao gives it from Cultivation Level 21 on (mythic.Dao.shown). ``core_powers``: what the Core it carries gives it.
     """
@@ -2871,7 +2855,7 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
     boundaries = insight_boundaries or {}
     sections = sheet.get("selected_record_sections") or {}
     index = _authority_index()
-    aside = {name.lower(): status for why, status in (("passive", "gm"), ("reaction", "gm"), *((one, one) for one in ("build", "outside", "definition", "table")))
+    aside = {name.lower(): status for why, status in (("passive", "info"), ("reaction", "info"), *((one, one) for one in ("build", "outside", "definition", "table")))
              for name in skipped.get(why) or []}
     by_record: dict[str, dict[str, Any]] = {}
     options_by_record: dict[str, list[dict[str, Any]]] = {}
@@ -2904,23 +2888,17 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
             # reads better than the placeholder the compiler could only guess.
             automation = automation.replace("This Insight", str(row["display_name"]), 1)
         if boundary.get("status") in INSIGHT_BOUNDARY_STATUS:
-            # The compiled boundary is the truth about this Insight: a manual
-            # Insight is a fight rule the table skips, not reference reading.
             status = INSIGHT_BOUNDARY_STATUS[boundary["status"]]
         elif not combat:
             status = "info"
         elif button:
-            status = _button_status(button)
+            status = "action"
         elif record_id in automated or kind in ("Version", "Realm gift"):
             status = "auto"
         elif told := aside.get(record_id) or aside.get(str(row.get("display_name") or "").lower()):
             status = told
-        elif info.get("coverage") == "FULL":
-            status = "auto" if info["acts"] else "build"
-        elif info.get("coverage") == "CORE_WITH_RIDERS" and info["acts"]:
-            status = "partial"
         else:
-            status = "gm"
+            status = "auto" if info.get("acts") else "build"
         one_line = str(row.get("one_line_description") or "").strip()
         name = clean(row.get("display_name") or record_id)
         return {
@@ -3071,12 +3049,12 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
         button = forged.get(item["name"])
         if button:
             item["button_id"] = button["id"]
-            item["status"] = _button_status(button)
+            item["status"] = "action"
     listed = {item["id"]: item for group in groups for part in [group, *(group.get("aspects") or [])] for item in part.get("entries") or []}
     for item in listed.values():
         if added := [listed[of]["name"] for of in dict.fromkeys(one.split("#")[0] for one in (index.get(item["id"]) or {}).get("adds_to") or []) if of in listed]:
             item.setdefault("automation", f"Adds to {', '.join(added)}.")
     return {"groups": [group for group in groups if group.get("entries") or group.get("aspects")],
-            "legend": {"action": "A button runs it through the rules engine", "partial": "The fight runs its main part; some extra lines aren't automated yet",
-                       "auto": "Always on / fires by itself; the engine applies it", "gm": "Not automated yet; the fight skips it",
+            "legend": {"action": "A button runs it through the rules engine",
+                       "auto": "Always on / fires by itself; the engine applies it",
                        "info": "Not a combat rule"}}

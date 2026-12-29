@@ -32,8 +32,7 @@
    "target": {
     "text": "a corpse, skull, or death echo"
    },
-   "preparation_time": "10 minutes",
-   "automation_coverage": "FULL"
+   "preparation_time": "10 minutes"
   },
   "DISEASE_BASE_DIAGNOSE_THE_SICKNESS": {
    "text_sha256": "2bcfc1a7fb33b5d147224bf186bd710c4fc4972689a77ad62a76f2dac6a724d9",
@@ -65,8 +64,7 @@
    },
    "target": {
     "kind": "any_creature"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "SHIELD_BASE_ACTIVE_DEFENSE": {
    "text_sha256": "c39093dfc4512f2b7ff335675fba9768e000426935ad72c2e759bacd01374ac5",
@@ -106,7 +104,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "after": "roll",
    "upgrades": [
     {
@@ -258,8 +255,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_DEATH_ROUSE_LESSER_DEAD": {
    "text_sha256": "a10435d50c824ba6dd7f84291d73823a49de08965ed4e65d2addbb53a81eb09c",
@@ -291,8 +287,7 @@
    "target": {
     "text": "One Common corpse or suitable set of remains"
    },
-   "preparation_time": "10 minutes",
-   "automation_coverage": "FULL"
+   "preparation_time": "10 minutes"
   },
   "tianxia.tradition.spirit.soul_warden_necromancer.feature.soul_harvest": {
    "text_sha256": "314aead9f27a6a1ca45a8b9e8d9eee45f7d75ce67065d3d7e7b15895818b222f",
@@ -338,7 +333,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Soul Fragment: recover Resonance",
@@ -528,8 +522,7 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.tradition.spirit.soul_warden_necromancer.feature.raise_specter": {
    "text_sha256": "2d34b8035830729bca04a2e8f802a670aad7e4f3b4108512a27d967a83ec10ff",
@@ -626,7 +619,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Specter: Guard the Threshold",
@@ -967,8 +959,7 @@
       "state": "corpse 10"
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.death.grave_chill_mark_for_the_grave_withering#grave_chill": {
    "modifier": null,
@@ -1072,8 +1063,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "TAL_DEATH_WITHERING_HAND": {
    "modifier": null,
@@ -1346,8 +1336,7 @@
      ],
      "on_miss": []
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "TAL_DAEMONIC_CULTIVATION_DEMON_SEED": {
    "text_sha256": "e06907b15f232e8ce702f23e885bcef916e456e4375d85519e301da5929d2ead",
@@ -1450,8 +1439,7 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.daemonic_cultivation.demon_skin_reinforcement_mutant_seed": {
    "text_sha256": "f38b7fbf5c16f4eec8d23bbf391a317773e21608b8e772ad1bf4bd76d6370c9c",
@@ -1545,8 +1533,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.daemonic_cultivation.heaven_spiting_recovery_hunger": {
    "effects": [
@@ -1623,7 +1610,6 @@
    },
    "target": null,
    "text_sha256": "5b77d0e58a20dff027b3388988845d558c06fbab8751a93f1b1b4529947ac1cd",
-   "automation_coverage": "FULL",
    "upgrades": null
   },
   "TAL_DAEMONIC_CULTIVATION_DEVOUR_ESSENCE": {
@@ -1813,7 +1799,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "state": "essence_ready",
@@ -1875,7 +1860,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "free": true,
    "upgrades": [
     {
@@ -2030,7 +2014,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": null,
    "upgrades": [
     {
@@ -2421,8 +2404,7 @@
     "amount": null,
     "concentration": false,
     "kind": "until_start_of_next_turn"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.warleader.breath_support": {
    "text_sha256": "6c33737fae3ce6cd364c855f3b2ce992da9d5d7f08a944323ad40c255b8aacd3",
@@ -2498,8 +2480,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.shield.catch_blade_deflect_counter": {
    "text_sha256": "ac237e375ce37ee515c7b3d7c96edc1744116fa473cf89c1d0ee10b1d125765d",
@@ -2579,7 +2560,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "free": true
   },
   "WARLEADER_BASE_SET_THE_STANDARD": {
@@ -2640,8 +2620,7 @@
    },
    "target": {
     "text": "You and Commanded allies"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.warleader.press_the_opening_standard_standard": {
    "text_sha256": "7067b39bf3726a80d76bc33127a5260f387ebe0d6ad019356414fb97ae4a9d47",
@@ -2659,8 +2638,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "WARLEADER_BASE_MOMENTUM_MARKS": {
    "text_sha256": "5a13cd3986da48ad3b94bab0c0602ead0c568c95b2b1f8885961d9c25602ff0f",
@@ -2676,8 +2654,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.body.bone_monarch.feature.marrow_regeneration": {
    "text_sha256": "4e308625e31056e8a1b5af60796454de1c7d53809d2ba776d4d7e8e6e8395040",
@@ -2795,8 +2772,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "DISEASE_BASE_SOW_THE_FEVER_SEED": {
    "modifier": null,
@@ -2889,8 +2865,7 @@
     }
    ],
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   }
  }
 }

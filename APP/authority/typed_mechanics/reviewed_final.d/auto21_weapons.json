@@ -19,8 +19,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.weapons.iron_against_iron": {
    "text_sha256": "ffc3cf0e7f8e0319f5df084a846d75e2d0be4cad4fb28788558c02ca3c9f256d",
@@ -71,8 +70,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.weapons.soft_weapon_discipline": {
    "text_sha256": "b9b618ee126477fca751e76a4a859f00c53b801dda2bf72f0f496b3279d88da4",
@@ -113,8 +111,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.weapons.foundation_arsenal_mastery#shifting_grip_scripture": {
    "text_sha256": "78ee7ddd8057fe287a22b01786b68df022abe59a8d83efa797b51b8175816ee4",
@@ -199,8 +196,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.weapons.core_formation_cl_10#weapon_breaking_retort": {
    "text_sha256": "8ca58137586366efb4290a2b2837880012b4a22676d382438a3f9f2b72b89540",
@@ -254,8 +250,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

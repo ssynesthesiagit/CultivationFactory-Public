@@ -119,13 +119,6 @@ def compile_insight_stage2_authority(raw: dict[str, Any], record_id: str) -> dic
         for row in prerequisite_values
         if isinstance(row, dict)
     ]
-    source_record_commitment = (
-        raw.get("source_record_commitment_sha256")
-        or raw.get("record_commitment_sha256")
-        or typed.get("source_record_commitment_sha256")
-        or typed.get("record_commitment_sha256")
-        or source_authority.get("source_record_sha256")
-    )
     return {
         "authority_complete": True,
         "allowed_kinds": ["cultivation_insight_acquisition"],
@@ -149,7 +142,6 @@ def compile_insight_stage2_authority(raw: dict[str, Any], record_id: str) -> dic
             "manual_runtime_boundary": "Acquisition and the typed ability-selection packet are executable authority; remaining Insight rules stay source-backed display/manual authority until a later execution gate.",
         },
         "source_authority": source_authority,
-        "source_record_commitment_sha256": source_record_commitment,
         "rule_id": f"cat3.{record_id}.cultivation-insight-acquisition.v1",
     }
 

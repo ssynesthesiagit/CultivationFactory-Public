@@ -218,7 +218,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Red Gate Charge",

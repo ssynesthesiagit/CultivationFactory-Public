@@ -52,8 +52,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.moon_mirror_still_water_v0_2B.reflected_opening": {
    "text_sha256": "6dcc23b2e8c73fd1421d56ef538fd3cc2c0395aeef99e7badaeabca302709d45",
@@ -119,7 +118,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.moon_mirror_still_water_v0_2B.still_lake_breath": {
@@ -181,8 +179,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.moon_mirror_still_water_v0_2B.refined_clear_moon_surface": {
    "text_sha256": "db1dfe952ee86d9e9773c9aa2215fc9ef5e39a46d2a18c36c99bcc4379fde955",
@@ -206,7 +203,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -276,7 +272,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -409,8 +404,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.moon_mirror_still_water_v0_2B.moon_mirror_soul_vessel": {
    "text_sha256": "f5aa250a01d4e9222b0b12553f020cd87f0ed7ca6fb2a7609f4d92f67168021b",
@@ -433,8 +427,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.moon_mirror_still_water_v0_2B.generate_mirror_stillness": {
    "text_sha256": "130327453c634b721d3fd3c8bee5828e9da1ac5be4285103603075ef1a7fe0a3",
@@ -457,8 +450,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

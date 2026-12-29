@@ -101,8 +101,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.054.great_circulation_the_floor_gives_way": {
    "text_sha256": "563b494759f120ffe9a97d99906adc878855cba4852f1aae4873ad0a70d351a3",
@@ -126,7 +125,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

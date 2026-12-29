@@ -109,8 +109,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "2a120f529cf5c1b734b40da88001cdcade02016700b5ee7015b088c1bd31cca8",
-   "automation_coverage": "FULL"
+   "text_sha256": "2a120f529cf5c1b734b40da88001cdcade02016700b5ee7015b088c1bd31cca8"
   },
   "TAL_LIGHTNING_ELECTRIC_FIST_METHOD": {
    "effects": [
@@ -307,8 +306,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "927ad6fa6f6166f756f65217c0e49b53fc6d19236c33c214421498a41dbf62b4",
-   "automation_coverage": "FULL"
+   "text_sha256": "927ad6fa6f6166f756f65217c0e49b53fc6d19236c33c214421498a41dbf62b4"
   },
   "tianxia.talent.lightning.core_circuit_storm_techniques#fivefold_thunder_circuit": {
    "effects": [],
@@ -600,8 +598,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "9fcf0a6cd7c1f01121af80cc4ef6d094956dcdbc8beaa95f53128ad6f917f106",
-   "automation_coverage": "FULL"
+   "text_sha256": "9fcf0a6cd7c1f01121af80cc4ef6d094956dcdbc8beaa95f53128ad6f917f106"
   },
   "tianxia.talent.lightning.lightning_god_body_flash_step#flash_step": {
    "effects": [
@@ -718,7 +715,6 @@
    },
    "target": null,
    "text_sha256": "29255611645fab755c88427058af10a7a249f3335a0683691ef9a57190ccbea8",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -926,7 +922,6 @@
     "text": "any non-Secret Formation, Ward, or Barrier"
    },
    "text_sha256": "342fb7e229da8c1f1de320764316ce9f5cd0237fbb7b73f5d90963332d4bc625",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1193,8 +1188,7 @@
    },
    "target": {
     "text": "a spirit or possessor"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.lightning.thunderclap_palm_action_15_ft_cone_0_cp": {
    "effects": [
@@ -1329,8 +1323,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "57d0bf07b3b919af9e9c24a1d59f93e4627aafb0a51706f8522179c8911c582d",
-   "automation_coverage": "FULL"
+   "text_sha256": "57d0bf07b3b919af9e9c24a1d59f93e4627aafb0a51706f8522179c8911c582d"
   },
   "tianxia.talent.lightning.core_circuit_storm_techniques#true_lightning_god_mantle": {
    "effects": [
@@ -1760,7 +1753,6 @@
    },
    "target": null,
    "text_sha256": "c700edc419b7988e505ee298821e1266a993466a27b2394cbc7a9a673194fee2",
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Erupt a Pillar",
@@ -1999,8 +1991,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.magma.volcanic_control_siege_arts#lava_wall": {
    "effects": [
@@ -2120,7 +2111,6 @@
    },
    "target": null,
    "text_sha256": "a4544235f634b503afcf7ceba0a5eca1c9b9a3873c79749a774573a3d89fd9fb",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2293,8 +2283,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.magma.core_volcanic_cataclysms#volcanic_eruption": {
    "effects": [
@@ -2485,8 +2474,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "ee42224055f4faa467bd52a4a340cfb126494421bf9feba985459e77dfa60ac6",
-   "automation_coverage": "FULL"
+   "text_sha256": "ee42224055f4faa467bd52a4a340cfb126494421bf9feba985459e77dfa60ac6"
   },
   "tianxia.talent.magma.sovereign_mantle_techniques#world_breaking_eruption": {
    "effects": [
@@ -2700,7 +2688,6 @@
    },
    "target": null,
    "text_sha256": "ba67f0f3b0ff3c7a350c00e387dfbb7013073bce3e23660096f2d2d6665165f5",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -2955,7 +2942,6 @@
    },
    "target": null,
    "text_sha256": "3611cacc52ff545d9cddf9f3fade99de03d14ef682259e35afa3c42447849563",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -2995,8 +2981,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "2a74bf2bd7131f912e482af08d3fcb40fa30315214f373d7f1f7e6c94403f474",
-   "automation_coverage": "FULL"
+   "text_sha256": "2a74bf2bd7131f912e482af08d3fcb40fa30315214f373d7f1f7e6c94403f474"
   },
   "tianxia.talent.magma.sovereign_mantle_techniques#mantle_dragon_emerges": {
    "effects": [
@@ -3034,7 +3019,6 @@
    },
    "target": null,
    "text_sha256": "546c046a7a6b5af860c6889d74f62ea6438722ba077164e93b3a6f1cbc39629d",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -3153,8 +3137,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "fcb8b17bcad8f35d730cf3ee52cabdb6ae1ae95f3c053395235707f034db46ea",
-   "automation_coverage": "FULL"
+   "text_sha256": "fcb8b17bcad8f35d730cf3ee52cabdb6ae1ae95f3c053395235707f034db46ea"
   },
   "tianxia.talent.magma.lava_spit_action_15_ft_cone_1_cp": {
    "effects": [
@@ -3295,8 +3278,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "2761ba0b2dd94a8c7626d0327b80162a8cf90b0c13770631dda7eafe7fab42d5",
-   "automation_coverage": "FULL"
+   "text_sha256": "2761ba0b2dd94a8c7626d0327b80162a8cf90b0c13770631dda7eafe7fab42d5"
   },
   "tianxia.talent.magma.lava_burst_magma_armor#magma_armor": {
    "effects": [
@@ -3539,8 +3521,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "c4a92a9de78d862cb234f7d42576f730d8ba6c499738d16152e230b8cc88b9a4",
-   "automation_coverage": "FULL"
+   "text_sha256": "c4a92a9de78d862cb234f7d42576f730d8ba6c499738d16152e230b8cc88b9a4"
   },
   "TAL_MAGMA_MAGMA_GLOB": {
    "effects": [
@@ -3680,8 +3661,7 @@
    "target": null,
    "text_sha256": "9b86067240553e58c64f50d8f1ecfe5e83d5934c92f0a4bcc6bfc74490eeeaf2",
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "tianxia.talent.magma.core_volcanic_cataclysms#magma_prison": {
    "effects": [
@@ -3778,8 +3758,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "f84b70a43b8c0bf8cbdcf80455d88b6f7ba11f2e40b7d3efa12c683ab50fca05",
-   "automation_coverage": "FULL"
+   "text_sha256": "f84b70a43b8c0bf8cbdcf80455d88b6f7ba11f2e40b7d3efa12c683ab50fca05"
   },
   "tianxia.talent.magma.volcanic_control_siege_arts#obsidian_cage": {
    "effects": [
@@ -3874,8 +3853,7 @@
      "not flying"
     ]
    },
-   "text_sha256": "c383bebfd3b29a12e37aa794191aa713767d4cac58e5f41f3b7678d713d171f0",
-   "automation_coverage": "FULL"
+   "text_sha256": "c383bebfd3b29a12e37aa794191aa713767d4cac58e5f41f3b7678d713d171f0"
   },
   "tianxia.talent.magma.core_volcanic_cataclysms#obsidian_rain": {
    "effects": [
@@ -3980,8 +3958,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "d39ec0bd34010f325bfce38e7d16855ba58d2c00336adb737d0273502fe0d3c2",
-   "automation_coverage": "FULL"
+   "text_sha256": "d39ec0bd34010f325bfce38e7d16855ba58d2c00336adb737d0273502fe0d3c2"
   },
   "tianxia.talent.magma.slag_grasp_1_cp_on_magma_hit_or_action_60_ft_for_1_cp_against_a_grounded_foe": {
    "effects": [
@@ -4063,7 +4040,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "activation": {
@@ -4295,8 +4271,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.metal.iron_bone_internal_method_hundred_needles_fan#iron_bone_internal_method": {
    "text_sha256": "880adaf38f61bd98088480815ea59906376c64128b2fb0cd5c9f0da4c396806d",
@@ -4391,8 +4366,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.metal.control_magnetism_resonance_arts#iron_filings_cloud": {
    "text_sha256": "6e8a4bb92cc5a4a3ec9b5e860d35e3fe6830a43dab2ef5d60de6b27eab204a11",
@@ -4561,8 +4535,7 @@
    },
    "target": {
     "text": "One creature or object"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.metal.core_metal_supremacy#white_tiger_severance": {
    "text_sha256": "1d683ff40c3eeab4572235d24f5c17a9e9e6752bf88132e578e608d628a0f363",
@@ -4649,8 +4622,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.metal.white_tiger_glance_bonus_action_30_ft_1_cp": {
    "effects": [
@@ -4717,8 +4689,7 @@
     "text": "One Bloodied enemy",
     "kind": "any_creature"
    },
-   "text_sha256": "e90450f69bc6177743bbb6f3ec0e9a49dac10bae372a221b6f4d3e5aa380efe3",
-   "automation_coverage": "FULL"
+   "text_sha256": "e90450f69bc6177743bbb6f3ec0e9a49dac10bae372a221b6f4d3e5aa380efe3"
   },
   "tianxia.talent.metal.sovereign_metal_techniques#white_tiger_killing_star": {
    "text_sha256": "b5b4524caebbffb84efbbf29498a4dedcd33eb13094418297201c61ba8fc782f",
@@ -4832,7 +4803,6 @@
    "target": {
     "text": "One creature you can see"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -4946,7 +4916,6 @@
    },
    "target": null,
    "text_sha256": "e491050978eae9418aef7d2c77cd9dc3acc6eebe8877690b17650bff2dffb15e",
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Blade Volleys",
@@ -5099,7 +5068,6 @@
    },
    "target": null,
    "text_sha256": "9c5ce9a0940b052fa9c8e44378278459aeec50c916d128d23cc592317a84c041",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

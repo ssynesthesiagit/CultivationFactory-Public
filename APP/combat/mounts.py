@@ -622,7 +622,7 @@ def mount_actions(info: dict[str, Any]) -> list[Any] | None:
         return ActionDefinition(
             source_definition_id=f"action:typed.{short}.mount.{key}", display_name=name, owner_id=actor_id, economy=economy,
             resolution_kind="TYPED", target_kind=kind, range_ft=reach,
-            parameters={"typed": {"effects": effects, "numbers": numbers, "duration": {"kind": "instant"}, "riders": [],
+            parameters={"typed": {"effects": effects, "numbers": numbers, "duration": {"kind": "instant"},
                                   "source": f"mounts.{key}"},
                         "expected_damage": 0, "player_only": True, "mount_role": role, **parameters})
 

@@ -90,8 +90,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.102.great_circulation_drop_the_brass_weight": {
    "text_sha256": "01fb63036e8a6a98520d1e560cb1217f083f7e13d622044ee9d8533c59b33135",
@@ -115,7 +114,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

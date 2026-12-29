@@ -54,8 +54,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.glass_heart_meridian_v0_2A.clear_heart_rebuke": {
    "text_sha256": "21ccd4e86ec86382bb8308f8a41a64f33c8cf198794befed1a8c53eff1b1a6b2",
@@ -126,7 +125,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.glass_heart_meridian_v0_2A.refined_beauty_without_lie": {
@@ -151,7 +149,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -194,7 +191,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -319,8 +315,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.glass_heart_meridian_v0_2A.glass_heart_reserve": {
    "text_sha256": "35443eb6c80d0ccb941400260be4285a59f41239509093eaed4f271861b8d26d",
@@ -343,8 +338,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.glass_heart_meridian_v0_2A.generate_glass_reflection": {
    "text_sha256": "1c5cb9a3d35d3e7dde2404f668b69d956501390aaf1ab06247011bd612775afd",
@@ -367,8 +361,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.glass_heart_meridian_v0_2A.transparent_witness": {
    "text_sha256": "5dc7371199d4e3cbf9471b05daf1de99cc9a9cbd532c17acea97565d00b165cd",
@@ -391,8 +384,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

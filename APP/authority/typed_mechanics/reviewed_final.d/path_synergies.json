@@ -54,8 +54,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "f039612b575d4893aca1c90878399e2bea2b569053c96bff3a6f6b18ca98f6c2",
-   "automation_coverage": "FULL"
+   "text_sha256": "f039612b575d4893aca1c90878399e2bea2b569053c96bff3a6f6b18ca98f6c2"
   },
   "synergy.body.ash": {
    "effects": [
@@ -102,8 +101,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "9e550fe4f38992f37460d685aff9c1e1a4e56de19826e70c56dfec7ae1aef181",
-   "automation_coverage": "FULL"
+   "text_sha256": "9e550fe4f38992f37460d685aff9c1e1a4e56de19826e70c56dfec7ae1aef181"
   },
   "synergy.body.athletics": {
    "effects": [
@@ -204,8 +202,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "1e4067fc6c11ff12796a9c82bf20c73b2f1e4427451488aa65f7094bdbc23208",
-   "automation_coverage": "FULL"
+   "text_sha256": "1e4067fc6c11ff12796a9c82bf20c73b2f1e4427451488aa65f7094bdbc23208"
   },
   "synergy.body.barrage": {
    "effects": [
@@ -262,8 +259,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "ae6361076bcf242d27215dd2df42db15af13dc72d68cf0a87c1d5edded25e1d9",
-   "automation_coverage": "FULL"
+   "text_sha256": "ae6361076bcf242d27215dd2df42db15af13dc72d68cf0a87c1d5edded25e1d9"
   },
   "synergy.body.beastmastery": {
    "effects": [
@@ -331,8 +327,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "5792cd42e2b1da38cc62da41e05460ca79e6cf3f45ee87e0c44550266aca9d0c",
-   "automation_coverage": "FULL"
+   "text_sha256": "5792cd42e2b1da38cc62da41e05460ca79e6cf3f45ee87e0c44550266aca9d0c"
   },
   "synergy.body.beauty": {
    "effects": [
@@ -376,8 +371,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "a37fc331dd3ba89a384bfea654c16bea8dd962e7a62ea1c1a3b85229e20884e3",
-   "automation_coverage": "FULL"
+   "text_sha256": "a37fc331dd3ba89a384bfea654c16bea8dd962e7a62ea1c1a3b85229e20884e3"
   },
   "synergy.body.berserker": {
    "effects": [
@@ -430,8 +424,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "e3b6cdca98af81e03192589fbd14a3c8aa1a5fe7d0c422559702b6b57de7c4bd",
-   "automation_coverage": "FULL"
+   "text_sha256": "e3b6cdca98af81e03192589fbd14a3c8aa1a5fe7d0c422559702b6b57de7c4bd"
   },
   "synergy.body.blood": {
    "effects": [
@@ -472,7 +465,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "41470e5c988157160c5912ae8264e11fa160b2d90651b0d1a30522b66ece789a",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -540,8 +532,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "bd74ab8ce7d0adb654789712c841f522c9948c6c12dcdfddef5f3101d7f80c1f",
-   "automation_coverage": "FULL"
+   "text_sha256": "bd74ab8ce7d0adb654789712c841f522c9948c6c12dcdfddef5f3101d7f80c1f"
   },
   "synergy.body.chains": {
    "effects": [
@@ -584,8 +575,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "2da8a6c3e1daa992932954372e70045a4a28ef71cd9c50d340c5e0dd32d840a4",
-   "automation_coverage": "FULL"
+   "text_sha256": "2da8a6c3e1daa992932954372e70045a4a28ef71cd9c50d340c5e0dd32d840a4"
   },
   "synergy.body.daemonic_cultivation": {
    "effects": [
@@ -626,8 +616,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "bcf9f51511bb2277641c7b49e7ed61f53f2df0b967dcc4c1cf7d2ac081d70ff1",
-   "automation_coverage": "FULL"
+   "text_sha256": "bcf9f51511bb2277641c7b49e7ed61f53f2df0b967dcc4c1cf7d2ac081d70ff1"
   },
   "synergy.body.dark": {
    "effects": [],
@@ -651,8 +640,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "cabd91d1b5c0f6e5ef9f51329343446d7c25a73cf12fab004ff9947346fb665b",
-   "automation_coverage": "FULL"
+   "text_sha256": "cabd91d1b5c0f6e5ef9f51329343446d7c25a73cf12fab004ff9947346fb665b"
   },
   "synergy.body.destruction": {
    "effects": [],
@@ -676,8 +664,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "097a19a7824770b386e81b9b3c43ea32cbe0669ea6581139343e207cd0157ba6",
-   "automation_coverage": "FULL"
+   "text_sha256": "097a19a7824770b386e81b9b3c43ea32cbe0669ea6581139343e207cd0157ba6"
   },
   "synergy.body.disease": {
    "effects": [
@@ -717,8 +704,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "3356bb047af19d00ac399c40993e0bf34fda679e4f732d0c181db460e9dee25c",
-   "automation_coverage": "FULL"
+   "text_sha256": "3356bb047af19d00ac399c40993e0bf34fda679e4f732d0c181db460e9dee25c"
   },
   "synergy.body.dreams": {
    "effects": [
@@ -761,8 +747,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "284e4ec6fbb81e55a7dc7c72a16f1d2d38a11c183bf365202e40921059314f35",
-   "automation_coverage": "FULL"
+   "text_sha256": "284e4ec6fbb81e55a7dc7c72a16f1d2d38a11c183bf365202e40921059314f35"
   },
   "synergy.body.drunken_style": {
    "effects": [
@@ -836,8 +821,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "833d0389905c4c8017a723cf57d284bc92d2159f25c67ddd1c94b4cf1de27689",
-   "automation_coverage": "FULL"
+   "text_sha256": "833d0389905c4c8017a723cf57d284bc92d2159f25c67ddd1c94b4cf1de27689"
   },
   "synergy.body.earth": {
    "effects": [],
@@ -862,7 +846,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "f4e8e6eb80569c08f0f3631d8cc0b08164a954151e90134957efa7710ce00121",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -895,7 +878,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "1db45f4bf0aed85a8bc77f806cea54ef7f3247af311e6c82fb176275610495c0",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -927,8 +909,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "1f6f3ae6c64b097f9ec4b3b484aec0f975af79f083ab2097bafac0f12e0bfed1",
-   "automation_coverage": "FULL"
+   "text_sha256": "1f6f3ae6c64b097f9ec4b3b484aec0f975af79f083ab2097bafac0f12e0bfed1"
   },
   "synergy.body.fire": {
    "effects": [
@@ -976,8 +957,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "a7051bf8abc3af191cc296ab02da821942609fd72b5194a40dd909e050e64779",
-   "automation_coverage": "FULL"
+   "text_sha256": "a7051bf8abc3af191cc296ab02da821942609fd72b5194a40dd909e050e64779"
   },
   "synergy.body.flowers": {
    "effects": [
@@ -1016,8 +996,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "c85e49cab8fd7882bab8a20d0882947f229e8605bc40be495bbe5127ca6466e0",
-   "automation_coverage": "FULL"
+   "text_sha256": "c85e49cab8fd7882bab8a20d0882947f229e8605bc40be495bbe5127ca6466e0"
   },
   "synergy.body.force": {
    "effects": [],
@@ -1041,8 +1020,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "af8d4ea8c39008f21759c5c4cb49e51e38be5a6ebb9c75f10fa060913dbe36d5",
-   "automation_coverage": "FULL"
+   "text_sha256": "af8d4ea8c39008f21759c5c4cb49e51e38be5a6ebb9c75f10fa060913dbe36d5"
   },
   "synergy.body.glass": {
    "effects": [
@@ -1103,7 +1081,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "4ea2ab10f6f72059689038ce110a2525ed5083bc30a858e12f8255d3eb44603c",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1207,8 +1184,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "36bcf4503262dc2c60320632f3fcd3d942dad5e1f19c8b80531a19b6efa7f352",
-   "automation_coverage": "FULL"
+   "text_sha256": "36bcf4503262dc2c60320632f3fcd3d942dad5e1f19c8b80531a19b6efa7f352"
   },
   "synergy.body.guardian": {
    "effects": [],
@@ -1232,8 +1208,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "db484c7edaca8bd54a8001d5739295de1bf0c532d053eb565de069fe23134560",
-   "automation_coverage": "FULL"
+   "text_sha256": "db484c7edaca8bd54a8001d5739295de1bf0c532d053eb565de069fe23134560"
   },
   "synergy.body.the_hidden_eye": {
    "effects": [
@@ -1285,8 +1260,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "e0b190ec6fe30415faa003786e48b2c26abb4bb841a587b0dfc5ea39f36c1377",
-   "automation_coverage": "FULL"
+   "text_sha256": "e0b190ec6fe30415faa003786e48b2c26abb4bb841a587b0dfc5ea39f36c1377"
   },
   "synergy.body.hunger": {
    "effects": [
@@ -1328,8 +1302,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "2e9ab6cb46f69d6807962aac2fc0f40dbcecbf42f321afd7d4354dee756112bc",
-   "automation_coverage": "FULL"
+   "text_sha256": "2e9ab6cb46f69d6807962aac2fc0f40dbcecbf42f321afd7d4354dee756112bc"
   },
   "synergy.body.ice": {
    "effects": [
@@ -1374,7 +1347,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "15e3387453cb3868ea8e9e3afcb2093c91efc40979c5622d830ddd413e80af5e",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1438,8 +1410,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "bb2f1280b55921a6b4ac06a78e4045c7446c3464ff2a178d901deb4a7b88f5a3",
-   "automation_coverage": "FULL"
+   "text_sha256": "bb2f1280b55921a6b4ac06a78e4045c7446c3464ff2a178d901deb4a7b88f5a3"
   },
   "synergy.body.imbuement": {
    "effects": [
@@ -1481,8 +1452,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "97270b444581f2e7c30d5641579de0ea82af0a87c6736a39971428ba2a1fb08e",
-   "automation_coverage": "FULL"
+   "text_sha256": "97270b444581f2e7c30d5641579de0ea82af0a87c6736a39971428ba2a1fb08e"
   },
   "synergy.body.iron_fist": {
    "effects": [
@@ -1569,7 +1539,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "ee5e433100d1dd83102a4a5b60b8c11efd16ed29588a8a2b5d1adddecf994fc9",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1639,8 +1608,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "caed7d0c08ce26fc076eea68bbde053ac7294b70cab3bf6d774fb187b642f4ae",
-   "automation_coverage": "FULL"
+   "text_sha256": "caed7d0c08ce26fc076eea68bbde053ac7294b70cab3bf6d774fb187b642f4ae"
   },
   "synergy.body.karma": {
    "effects": [
@@ -1684,8 +1652,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "5002f424a3a5272eef53fc814a07113836bcf2d8bd2cbff889ef376db2e15a49",
-   "automation_coverage": "FULL"
+   "text_sha256": "5002f424a3a5272eef53fc814a07113836bcf2d8bd2cbff889ef376db2e15a49"
   },
   "synergy.body.life": {
    "effects": [
@@ -1727,8 +1694,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "0611faffe75e7161f6b68413e8c4886bf613ce27774ce45c1ac1a9fb2dde5638",
-   "automation_coverage": "FULL"
+   "text_sha256": "0611faffe75e7161f6b68413e8c4886bf613ce27774ce45c1ac1a9fb2dde5638"
   },
   "synergy.body.lightning": {
    "effects": [
@@ -1768,8 +1734,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "374d7893b8e62adff896f79be44f9d8a7a5eb8b3cc2107288d1ff434c794e66f",
-   "automation_coverage": "FULL"
+   "text_sha256": "374d7893b8e62adff896f79be44f9d8a7a5eb8b3cc2107288d1ff434c794e66f"
   },
   "synergy.body.magma": {
    "effects": [
@@ -1814,8 +1779,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "ff16d861b8a45276cbbb83d1c902269aa50c63fec364d0249276a0f6864973d9",
-   "automation_coverage": "FULL"
+   "text_sha256": "ff16d861b8a45276cbbb83d1c902269aa50c63fec364d0249276a0f6864973d9"
   },
   "synergy.body.metal": {
    "effects": [],
@@ -1839,8 +1803,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "46b77d3d1632a6e9a7ce49d473757881ec5035a0e58ed85383148ee3503a5b9c",
-   "automation_coverage": "FULL"
+   "text_sha256": "46b77d3d1632a6e9a7ce49d473757881ec5035a0e58ed85383148ee3503a5b9c"
   },
   "synergy.body.monkey_style": {
    "effects": [
@@ -1890,8 +1853,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "2990b630ef5a2baccf5d6330e79459edfac66b89a4429fad101baef343640e91",
-   "automation_coverage": "FULL"
+   "text_sha256": "2990b630ef5a2baccf5d6330e79459edfac66b89a4429fad101baef343640e91"
   },
   "synergy.body.music": {
    "effects": [
@@ -1954,8 +1916,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "d7b8c22124c29c027fc7384449f5d0f3460b55ca4552ede61d0437f119aa9a89",
-   "automation_coverage": "FULL"
+   "text_sha256": "d7b8c22124c29c027fc7384449f5d0f3460b55ca4552ede61d0437f119aa9a89"
   },
   "synergy.body.the_piercing_needle": {
    "effects": [
@@ -2022,8 +1983,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "d4804952c0814d6606e6b6c56af2e86c4b3f75fabdb4c3d06bb354d30b4bdcfc",
-   "automation_coverage": "FULL"
+   "text_sha256": "d4804952c0814d6606e6b6c56af2e86c4b3f75fabdb4c3d06bb354d30b4bdcfc"
   },
   "synergy.body.poison": {
    "effects": [
@@ -2097,8 +2057,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "0b7f3674c49fea158a46303a1b7b2bed4b9d39150d6bb8c87839194964546e77",
-   "automation_coverage": "FULL"
+   "text_sha256": "0b7f3674c49fea158a46303a1b7b2bed4b9d39150d6bb8c87839194964546e77"
   },
   "synergy.body.pressure_points": {
    "effects": [],
@@ -2122,8 +2081,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "d0c180f1c1b7d2c70fb937e08aa2310c603a41acaf0ce94ee35419efe8f67551",
-   "automation_coverage": "FULL"
+   "text_sha256": "d0c180f1c1b7d2c70fb937e08aa2310c603a41acaf0ce94ee35419efe8f67551"
   },
   "synergy.body.protection": {
    "effects": [
@@ -2165,8 +2123,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "06ca6e6f7a0a6b1ebf160fb0eddce43551c3956b20ad461e25ae3147c12f2047",
-   "automation_coverage": "FULL"
+   "text_sha256": "06ca6e6f7a0a6b1ebf160fb0eddce43551c3956b20ad461e25ae3147c12f2047"
   },
   "synergy.body.puppetry": {
    "effects": [
@@ -2211,8 +2168,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "a63aec0f8c40f65100ba845f5257ff6c90f4bee03030d137bfcb11611357aeca",
-   "automation_coverage": "FULL"
+   "text_sha256": "a63aec0f8c40f65100ba845f5257ff6c90f4bee03030d137bfcb11611357aeca"
   },
   "synergy.body.radiance": {
    "effects": [],
@@ -2236,8 +2192,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "99a66601345f783b2d2f93a17db485e177abcf99aaf90d7043da56ae8150ed47",
-   "automation_coverage": "FULL"
+   "text_sha256": "99a66601345f783b2d2f93a17db485e177abcf99aaf90d7043da56ae8150ed47"
   },
   "synergy.body.retribution": {
    "effects": [
@@ -2286,8 +2241,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "2e40558264f05b06dc8c3c3d02febe2518d5710b1bf0a6954197bf6796b7595e",
-   "automation_coverage": "FULL"
+   "text_sha256": "2e40558264f05b06dc8c3c3d02febe2518d5710b1bf0a6954197bf6796b7595e"
   },
   "synergy.body.sabers": {
    "effects": [
@@ -2354,8 +2308,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "9c3944e4b9f6c619bf1a1cd63acc5826aac016b9da7191808ac75383298efd0f",
-   "automation_coverage": "FULL"
+   "text_sha256": "9c3944e4b9f6c619bf1a1cd63acc5826aac016b9da7191808ac75383298efd0f"
   },
   "synergy.body.sand": {
    "effects": [
@@ -2398,8 +2351,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "a0444dfdb3deb975c26eeb440af3d1ca71bd6589d9621dc31bf741714fafbabf",
-   "automation_coverage": "FULL"
+   "text_sha256": "a0444dfdb3deb975c26eeb440af3d1ca71bd6589d9621dc31bf741714fafbabf"
   },
   "synergy.body.scoundrel": {
    "effects": [
@@ -2484,8 +2436,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "ed10f4aaeb7363199729e3673700a7d1063dda540e5aab8225284c0ebeb6487b",
-   "automation_coverage": "FULL"
+   "text_sha256": "ed10f4aaeb7363199729e3673700a7d1063dda540e5aab8225284c0ebeb6487b"
   },
   "synergy.body.shadow": {
    "effects": [],
@@ -2510,7 +2461,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "49c98d5ec4d9a212507e019c71e2740992c8083ac93cecefbbf369b172ae85c0",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2551,7 +2501,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "992ffa8a825404d3682e369043d96de9c2b5359c7a13c5edba095f34f9de8e80",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2607,8 +2556,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "116c71d59bf3ca18329f149d62bd4a1d41838df314b40207503f7fc286e4f3dc",
-   "automation_coverage": "FULL"
+   "text_sha256": "116c71d59bf3ca18329f149d62bd4a1d41838df314b40207503f7fc286e4f3dc"
   },
   "synergy.body.sound": {
    "effects": [
@@ -2668,8 +2616,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "cbf333c23ad49711d5137c8806388c589f0ac620ac7ccb6b9b01c0b3947691d8",
-   "automation_coverage": "FULL"
+   "text_sha256": "cbf333c23ad49711d5137c8806388c589f0ac620ac7ccb6b9b01c0b3947691d8"
   },
   "synergy.body.source": {
    "effects": [],
@@ -2693,8 +2640,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "ec3ad4497033b5fc1cef114fd15e4661e18d850b553cfb07a2060636ffd0285f",
-   "automation_coverage": "FULL"
+   "text_sha256": "ec3ad4497033b5fc1cef114fd15e4661e18d850b553cfb07a2060636ffd0285f"
   },
   "synergy.body.space": {
    "effects": [
@@ -2775,7 +2721,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "9314d419aa428287b6342bc2b2cf884a67a584c97c739f64c9e3fb02790fbc01",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2845,8 +2790,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "e2df66f679af7bd58cb894b9faf82fcd0a839329acdfa6c75423eb14a82218c7",
-   "automation_coverage": "FULL"
+   "text_sha256": "e2df66f679af7bd58cb894b9faf82fcd0a839329acdfa6c75423eb14a82218c7"
   },
   "synergy.body.stars": {
    "effects": [],
@@ -2870,8 +2814,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "c6fcfdc0fc90d7dcfae120463b296345e802e4aa7a1bc9e574de6387973bf3fd",
-   "automation_coverage": "FULL"
+   "text_sha256": "c6fcfdc0fc90d7dcfae120463b296345e802e4aa7a1bc9e574de6387973bf3fd"
   },
   "synergy.body.sword": {
    "effects": [
@@ -2916,8 +2859,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "ea297ac0e38a70b775dced56076aef0b1941210405b33f7ea71f08c4cf869b90",
-   "automation_coverage": "FULL"
+   "text_sha256": "ea297ac0e38a70b775dced56076aef0b1941210405b33f7ea71f08c4cf869b90"
   },
   "synergy.body.talismans": {
    "effects": [
@@ -2958,8 +2900,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "80a048aafc18998c81a53f444c4ebc5bfb45f42d643614b7601fd00d55fe94a4",
-   "automation_coverage": "FULL"
+   "text_sha256": "80a048aafc18998c81a53f444c4ebc5bfb45f42d643614b7601fd00d55fe94a4"
   },
   "synergy.body.thread": {
    "effects": [],
@@ -2983,8 +2924,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "96f140dcfa2d554853a7d617954fd1e53f25de2f16c4776843b67e0828eefbdf",
-   "automation_coverage": "FULL"
+   "text_sha256": "96f140dcfa2d554853a7d617954fd1e53f25de2f16c4776843b67e0828eefbdf"
   },
   "synergy.body.verdant_growth": {
    "effects": [],
@@ -3009,7 +2949,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "3217b7558b6967f6aba3204980f6c9b8fc10aae70c0178f702d83031f32ee7fc",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3089,8 +3028,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "73635e2dec6abeabf4d257b61e8c63234a0a79eac9b6b97d80a93f66ad72c3b3",
-   "automation_coverage": "FULL"
+   "text_sha256": "73635e2dec6abeabf4d257b61e8c63234a0a79eac9b6b97d80a93f66ad72c3b3"
   },
   "synergy.body.warleader": {
    "effects": [],
@@ -3115,7 +3053,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "acb1fda29e43c8bb79c612176dfefdabd4f601a93db79966d4d0faf36ef0e2ee",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3155,8 +3092,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "8714fbac24c8d59c16aa4d76b298a2d19de7bdc81420582fe02c770aa7662a93",
-   "automation_coverage": "FULL"
+   "text_sha256": "8714fbac24c8d59c16aa4d76b298a2d19de7bdc81420582fe02c770aa7662a93"
   },
   "synergy.body.wax": {
    "effects": [],
@@ -3180,8 +3116,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "bd69b9ed89380f9b4d61b0b472104f768643f7072bc2d2a6697eac8acfe76770",
-   "automation_coverage": "FULL"
+   "text_sha256": "bd69b9ed89380f9b4d61b0b472104f768643f7072bc2d2a6697eac8acfe76770"
   },
   "synergy.body.weather": {
    "effects": [],
@@ -3206,7 +3141,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b80932f0f0fdf9bac64182ce91f047fd0c06a9e1efd92e7bd7cec89598118858",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3279,8 +3213,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "acc4da2e85602634d93c34a7fa7c96f2178144c86b452094e061076eaf77b50c",
-   "automation_coverage": "FULL"
+   "text_sha256": "acc4da2e85602634d93c34a7fa7c96f2178144c86b452094e061076eaf77b50c"
   },
   "synergy.body.yang": {
    "effects": [],
@@ -3305,7 +3238,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "1927519be855ca081b813aa3662a0c439296dacec3582072ea7a84fa7c4eed73",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3345,7 +3277,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "bdb2ba580bbf4643fd6fad31101eb80801c597a4743001f30728b72b05b86a1d",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3431,7 +3362,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "3f263767736b2dd6f166a01f537e6660edd7f6d598bcbe60605199a41fbdfb4f",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3501,8 +3431,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "d525507ae78d091228e63e2f6750d466f891788a1a6135dcb0ef08b97bfd800c",
-   "automation_coverage": "FULL"
+   "text_sha256": "d525507ae78d091228e63e2f6750d466f891788a1a6135dcb0ef08b97bfd800c"
   },
   "synergy.qi.athletics": {
    "effects": [
@@ -3591,8 +3520,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "d606cd8217ad9eef7870c846c830a994039f3bdd2a4d35162c5085d6f8441a49",
-   "automation_coverage": "FULL"
+   "text_sha256": "d606cd8217ad9eef7870c846c830a994039f3bdd2a4d35162c5085d6f8441a49"
   },
   "synergy.qi.axes": {
    "effects": [],
@@ -3616,8 +3544,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "acefd9662e6358bb411bac6a60279cb7864733fa0e838682cddbe1e813ddc532",
-   "automation_coverage": "FULL"
+   "text_sha256": "acefd9662e6358bb411bac6a60279cb7864733fa0e838682cddbe1e813ddc532"
   },
   "synergy.qi.barrage": {
    "effects": [
@@ -3716,7 +3643,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "18c3f90b35f6c1c5e4c718451afd12998b969ebbd7d1220d4b13c57b77600328",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3829,8 +3755,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "68b160bb3070129e1359535baeeeee7fa9cd409433499e2f5754c1139073e3e7",
-   "automation_coverage": "FULL"
+   "text_sha256": "68b160bb3070129e1359535baeeeee7fa9cd409433499e2f5754c1139073e3e7"
   },
   "synergy.qi.beauty": {
    "effects": [],
@@ -3855,7 +3780,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a1c9b6b50d9be070f616c5744361901f5c013204367e1c0ff98ce72865f55c78",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3945,7 +3869,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "492f5a419d1892f9fa107df4ae3161fefbe8085b7f0a010ce3d9bd6e1e84a16a",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -4035,8 +3958,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "e1521b8f6f60b8d5cf4dc0da8003965e65c6682e6350684a8e13ad672b1ba836",
-   "automation_coverage": "FULL"
+   "text_sha256": "e1521b8f6f60b8d5cf4dc0da8003965e65c6682e6350684a8e13ad672b1ba836"
   },
   "synergy.qi.blood": {
    "effects": [],
@@ -4061,7 +3983,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "2f4884bf4396d6cc5ba8edea15682b7e339fb7ae46f5f03428823250570d9ab9",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -4153,7 +4074,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "f2dc8d971a45d9e8d9bc4671e620dae1a6d6e63e092ddd36952fd0e9d96538d9",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -4186,7 +4106,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "45857a8dacd70c84856e01504782ae133877d27e224e98bee6aa21a3a64fa9cb",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -4294,7 +4213,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "eea2a731e5f30cc75daa1819efce1a5893c3d7a9fe686525c682086a8156f43a",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -4337,7 +4255,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "3d5f575e63b598e7f680750de66ed407f5051e49e57e93412741f8de2007ea8a",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -4390,8 +4307,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "d542cbbdf3cae7ddac9e43fc10bc0893c0d1e0233ea56eff87b32a9f9a4ef0a3",
-   "automation_coverage": "FULL"
+   "text_sha256": "d542cbbdf3cae7ddac9e43fc10bc0893c0d1e0233ea56eff87b32a9f9a4ef0a3"
   },
   "synergy.qi.destruction": {
    "effects": [],
@@ -4415,8 +4331,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "3fd194f2d44449306ae39def12ca2dcd1b27eb965e0beab99ae55b4feaefcaa1",
-   "automation_coverage": "FULL"
+   "text_sha256": "3fd194f2d44449306ae39def12ca2dcd1b27eb965e0beab99ae55b4feaefcaa1"
   },
   "synergy.qi.disease": {
    "effects": [
@@ -4480,8 +4395,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "d573711cf26e40d9afe26bc9ecfa547a99ec1a6a4fb2299529f27b34bae9b739",
-   "automation_coverage": "FULL"
+   "text_sha256": "d573711cf26e40d9afe26bc9ecfa547a99ec1a6a4fb2299529f27b34bae9b739"
   },
   "synergy.qi.dreams": {
    "effects": [],
@@ -4506,7 +4420,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "32998d71d392b6c6c4e7d851fdd3d022501c8ab36bdb0c7386803143ceaac5be",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -4711,8 +4624,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "5f588870ed87a065e7ca4bf16f35a5a33ed263e7c738ceb1ba8d3d7ba41d37ae",
-   "automation_coverage": "FULL"
+   "text_sha256": "5f588870ed87a065e7ca4bf16f35a5a33ed263e7c738ceb1ba8d3d7ba41d37ae"
   },
   "synergy.qi.equipment": {
    "effects": [],
@@ -4737,7 +4649,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "4430d10df29c0e7b5a561495d317125a1012cc7ee46cfcce6607777c799e7917",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -4804,7 +4715,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "4bd099f4fe81cfc66fff32e7ce8d76c47e105c6cecbc25baa654c083fe6f3e13",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -5063,8 +4973,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "5ec1ea32fb282baf54e86c69e65850f211ab9c74d2e547d732c29648cca117d2",
-   "automation_coverage": "FULL"
+   "text_sha256": "5ec1ea32fb282baf54e86c69e65850f211ab9c74d2e547d732c29648cca117d2"
   },
   "synergy.qi.flowers": {
    "effects": [],
@@ -5089,7 +4998,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "05000a594c192679f81ccf291890b0877fe92377e4315594dc42f4d1f0c822db",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -5141,7 +5049,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "574e2e63c9b6bcbc0b0851da0c5e0b3b593f3634ac066720e8910321bb31d812",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -5174,7 +5081,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "201d063a40925af22624036c92231f3382e5c861cb75f384e0a00ce2c1e77a8a",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -5277,7 +5183,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "1e558d0b88186b4e9709556dda5456fca36d8f4e97f522e367a57c6abfd86935",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -5321,7 +5226,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "696c4b044a1bda6376bf4507384ed25baa2265076e1b700484a68075bf22320e",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -5438,7 +5342,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "dcd80a0e7740ccb780a7e3fac8819e009febf11e8a51eecebbaae935f5511422",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -5481,7 +5384,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "906d0ad24ec8fc8b89d9ca993bdca490d3b642ce3d3b8cbe669633108e1ef92e",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -5539,7 +5441,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "20068dbb790db8f4e5cc0bdb7778cd14f31ecd51410591701453bdc34e84964b",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -5590,7 +5491,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "68a6dc9a64d0eaebc5d03c85f0307a4e5e1c7b80644d8c84b53215e9bcb6357c",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -5634,7 +5534,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "e7841c052ce264bfaeefd7cb73984b25eae037d65c46fe78afc9d277e36bdc42",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -5711,8 +5610,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "1661eb8146da76ae0cc03f18c696973d004d2a55063dd30bb73c39a89e2c8049",
-   "automation_coverage": "FULL"
+   "text_sha256": "1661eb8146da76ae0cc03f18c696973d004d2a55063dd30bb73c39a89e2c8049"
   },
   "synergy.qi.jester": {
    "effects": [
@@ -5981,8 +5879,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "23cb427a405847534f9e91f18c0f1762d67e9f1dfa9e9f65fa2665a4ff69724a",
-   "automation_coverage": "FULL"
+   "text_sha256": "23cb427a405847534f9e91f18c0f1762d67e9f1dfa9e9f65fa2665a4ff69724a"
   },
   "synergy.qi.karma": {
    "effects": [
@@ -6026,8 +5923,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "10f53caad70cf2f4981139d3823ec7baa06e6bda357098ee56571062095f113b",
-   "automation_coverage": "FULL"
+   "text_sha256": "10f53caad70cf2f4981139d3823ec7baa06e6bda357098ee56571062095f113b"
   },
   "synergy.qi.life": {
    "effects": [
@@ -6072,7 +5968,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "d5e955bcfa81809973ca7d28aed72131a1330d3950dad51d184d666c3846b188",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -6187,8 +6082,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "fc9a46879d050df4cefc2ec2a62b6769b191d8e3dcd3e27dde8ee74c94e0ce33",
-   "automation_coverage": "FULL"
+   "text_sha256": "fc9a46879d050df4cefc2ec2a62b6769b191d8e3dcd3e27dde8ee74c94e0ce33"
   },
   "synergy.qi.magma": {
    "effects": [
@@ -6232,8 +6126,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "1ec434968dac53c6ea35d33da9ee11dcd91d95cfaa7cfc9bd3d89129d9f5206f",
-   "automation_coverage": "FULL"
+   "text_sha256": "1ec434968dac53c6ea35d33da9ee11dcd91d95cfaa7cfc9bd3d89129d9f5206f"
   },
   "synergy.qi.metal": {
    "effects": [],
@@ -6258,7 +6151,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a925f5bf9e3ddb984b95e2939e925cd8a0bbd98a106b55d38a99a417dbe70a69",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -6298,7 +6190,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "3f74c6a876a03ca5d4092b113edbaa6ab904c9361895f694375370456073eb0b",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -6403,8 +6294,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "56a72f02914efa7d31f5a80fb52c39328ff5600f12fcdc6374af9a6792df25ac",
-   "automation_coverage": "FULL"
+   "text_sha256": "56a72f02914efa7d31f5a80fb52c39328ff5600f12fcdc6374af9a6792df25ac"
   },
   "synergy.qi.the_piercing_needle": {
    "effects": [],
@@ -6429,7 +6319,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a21757c8260e45d1fb7a8054de85e37306df4e3de24c6ac1c740c0964dc18ac9",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -6501,8 +6390,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "a3ffd74124c1339af0ef31f94e5edefe451fa4dfc9b75330b3341309d06dbbdf",
-   "automation_coverage": "FULL"
+   "text_sha256": "a3ffd74124c1339af0ef31f94e5edefe451fa4dfc9b75330b3341309d06dbbdf"
   },
   "synergy.qi.protection": {
    "effects": [],
@@ -6527,7 +6415,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "7a0011ff9dd0336c3fabaae5c6c47adba05aa4b05f62b29a46ca070c81617f0a",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -6584,8 +6471,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "fe01030cabd5f26a4b0bc81013659ab207b98f8001ccfe0fc53495a0dc3a428e",
-   "automation_coverage": "FULL"
+   "text_sha256": "fe01030cabd5f26a4b0bc81013659ab207b98f8001ccfe0fc53495a0dc3a428e"
   },
   "synergy.qi.radiance": {
    "effects": [
@@ -6653,8 +6539,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "9fe3d0a0fa45a54782584f6ac7dfdcc93eeb2e0e31283fc56639ccfd6297444d",
-   "automation_coverage": "FULL"
+   "text_sha256": "9fe3d0a0fa45a54782584f6ac7dfdcc93eeb2e0e31283fc56639ccfd6297444d"
   },
   "synergy.qi.retribution": {
    "effects": [
@@ -6722,7 +6607,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "5312fe3ba80c13b75849a4a35bd3344170e26f3bfa4f5b7f66e681e1e686fa87",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -6844,7 +6728,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "e5dfb1fe7244d07036f608b03dbf0a3886120e651250a6365df6af28410ca6a0",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -6903,7 +6786,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "e132740b64a901b47ecbc8045b3bfc11681958bf7a3720f27965bbb7ce5064b6",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -6937,7 +6819,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "3f05636be23a4ea32bb7ba68cef8d1ca00377062e141d3f4ddbca9907b2f7223",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -7048,7 +6929,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "3692efb3e041b2165cee94cf662c50f029b664dcdabde63a83b8f5b67d9e1f27",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -7108,8 +6988,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "29860dea6105518ad10fb4038407015f7c6b438924349810503ea5bd02cccbba",
-   "automation_coverage": "FULL"
+   "text_sha256": "29860dea6105518ad10fb4038407015f7c6b438924349810503ea5bd02cccbba"
   },
   "synergy.qi.space": {
    "effects": [],
@@ -7134,7 +7013,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "177831fe0b258f3d5a96dd3249294d48111b44e594af501e41f205c9a4e6e5dd",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -7189,7 +7067,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "fd0cfe0f16facd31fffbacdbfaa7bd3d21ad58fb5c3e6b1748fa68f4d944319b",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -7228,7 +7105,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "55208957803345f18bb0e38222ef726401d5cd97306cf9b63fefa26e89e86165",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -7261,7 +7137,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b73662017646fc02f7f24eaa8e251ed9c71e77cc57653e0aa7156e3025ba46cb",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -7301,8 +7176,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "36f2a366fe99d5db7522e2730d86b9567b36920085be3872b2bedc116c603055",
-   "automation_coverage": "FULL"
+   "text_sha256": "36f2a366fe99d5db7522e2730d86b9567b36920085be3872b2bedc116c603055"
   },
   "synergy.qi.unmaking": {
    "effects": [
@@ -7410,7 +7284,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "edf0341e420f32068e427e89f83de58323edc258094d80b1d1b09d5c757df98c",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -7507,7 +7380,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "950e80b3cbb345e97e652e354459d4ced95a8b7110788d32de89f6f71cc67978",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -7608,8 +7480,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "dd8dc7559a8af61e2e20f19f664a5dd8f252c9443673653311aafa63939e1e8e",
-   "automation_coverage": "FULL"
+   "text_sha256": "dd8dc7559a8af61e2e20f19f664a5dd8f252c9443673653311aafa63939e1e8e"
   },
   "synergy.qi.wax": {
    "effects": [],
@@ -7634,7 +7505,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "30ce876c2d7e011a256ae39d6eb209d2bc5a278a2c08b5bb4830051a057930a6",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -7678,8 +7548,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "4e68d266bf79073a84b526bb44ee41ea4c8486fcea78ea052468964e3b5bfb1f",
-   "automation_coverage": "FULL"
+   "text_sha256": "4e68d266bf79073a84b526bb44ee41ea4c8486fcea78ea052468964e3b5bfb1f"
   },
   "synergy.qi.wrestling": {
    "effects": [
@@ -7770,7 +7639,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "985eae0bbd1a8789431b23b1e9ce18a739579033b3f235fb6c2345fef26d4542",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -7812,8 +7680,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "74ae12a24d76d6c2a5feae2ea49bcbda96e2f950d39b5fb7bcaa9b200e0ddda1",
-   "automation_coverage": "FULL"
+   "text_sha256": "74ae12a24d76d6c2a5feae2ea49bcbda96e2f950d39b5fb7bcaa9b200e0ddda1"
   },
   "synergy.spirit.air": {
    "effects": [
@@ -7874,8 +7741,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "e57ff728454a30bc98e5c284e101babd973fc6ea2206205568dfb18da2c6c557",
-   "automation_coverage": "FULL"
+   "text_sha256": "e57ff728454a30bc98e5c284e101babd973fc6ea2206205568dfb18da2c6c557"
   },
   "synergy.spirit.ash": {
    "effects": [
@@ -7920,8 +7786,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "2cb1f1c2655f69dcf7c78c0d7cf1a4f523b771f30af13b40f1efccb2508609a1",
-   "automation_coverage": "FULL"
+   "text_sha256": "2cb1f1c2655f69dcf7c78c0d7cf1a4f523b771f30af13b40f1efccb2508609a1"
   },
   "synergy.spirit.athletics": {
    "effects": [
@@ -7969,8 +7834,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "7789295142c7e7531a30a72dcf14396c9a4abc2e4f41f3e9847c00fcba6ce9dc",
-   "automation_coverage": "FULL"
+   "text_sha256": "7789295142c7e7531a30a72dcf14396c9a4abc2e4f41f3e9847c00fcba6ce9dc"
   },
   "synergy.spirit.axes": {
    "effects": [],
@@ -7994,8 +7858,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "ad2c3976d5e02ce3769f0c78388987a2dd04eec3d74460c60195be957712c061",
-   "automation_coverage": "FULL"
+   "text_sha256": "ad2c3976d5e02ce3769f0c78388987a2dd04eec3d74460c60195be957712c061"
   },
   "synergy.spirit.barrage": {
    "effects": [
@@ -8043,8 +7906,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "4d8973ff5724bc05a8e54b60ed45a61c55c9a6ef1b909147b6521ec4b6b14795",
-   "automation_coverage": "FULL"
+   "text_sha256": "4d8973ff5724bc05a8e54b60ed45a61c55c9a6ef1b909147b6521ec4b6b14795"
   },
   "synergy.spirit.beastmastery": {
    "effects": [
@@ -8089,8 +7951,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "f18cfd0469796e0581814854cb8f8007f346d505846a41576c7f49cf8b2e2961",
-   "automation_coverage": "FULL"
+   "text_sha256": "f18cfd0469796e0581814854cb8f8007f346d505846a41576c7f49cf8b2e2961"
   },
   "synergy.spirit.beauty": {
    "effects": [
@@ -8134,8 +7995,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "70305986d31eb2051834aea9d0f0e024377de2a1a4f03ded037310e10329dd3a",
-   "automation_coverage": "FULL"
+   "text_sha256": "70305986d31eb2051834aea9d0f0e024377de2a1a4f03ded037310e10329dd3a"
   },
   "synergy.spirit.berserker": {
    "effects": [
@@ -8179,8 +8039,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "8ff941af41e75808da4cda46862fd90384d57459b5bb88df105deb2655598a96",
-   "automation_coverage": "FULL"
+   "text_sha256": "8ff941af41e75808da4cda46862fd90384d57459b5bb88df105deb2655598a96"
   },
   "synergy.spirit.brute": {
    "effects": [
@@ -8319,8 +8178,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "1ec975b21edb6110bc26b2befbe4cbbbf0e249fef58a20428bdc274827b2f004",
-   "automation_coverage": "FULL"
+   "text_sha256": "1ec975b21edb6110bc26b2befbe4cbbbf0e249fef58a20428bdc274827b2f004"
   },
   "synergy.spirit.dreams": {
    "effects": [
@@ -8366,8 +8224,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "dd9a27ee4f6a680f9fac0ebb014e308e6f95374b532eafad667dceaed14e51a3",
-   "automation_coverage": "FULL"
+   "text_sha256": "dd9a27ee4f6a680f9fac0ebb014e308e6f95374b532eafad667dceaed14e51a3"
   },
   "synergy.spirit.dual_wielding": {
    "effects": [
@@ -8470,8 +8327,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "809575a2bcc15866cd9cd06cdfd005c8b2d4dd27856b8fee5ba020cb189099c0",
-   "automation_coverage": "FULL"
+   "text_sha256": "809575a2bcc15866cd9cd06cdfd005c8b2d4dd27856b8fee5ba020cb189099c0"
   },
   "synergy.spirit.fate": {
    "effects": [
@@ -8512,7 +8368,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "672769c0c95c95ec665794b04957c51e3df705a9a63438108a74642085c385e5",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -8565,8 +8420,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "7eac633a7c4aa5336ec2348b11baa4d3b5e61857fa6fce22d23522cbfbf7fded",
-   "automation_coverage": "FULL"
+   "text_sha256": "7eac633a7c4aa5336ec2348b11baa4d3b5e61857fa6fce22d23522cbfbf7fded"
   },
   "synergy.spirit.flowers": {
    "effects": [
@@ -8626,8 +8480,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "c123b7b600129821b6385274db90a44dd6956ec4618d75090f922b948b190036",
-   "automation_coverage": "FULL"
+   "text_sha256": "c123b7b600129821b6385274db90a44dd6956ec4618d75090f922b948b190036"
   },
   "synergy.spirit.glass": {
    "effects": [
@@ -8689,8 +8542,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "27fab17a03cd0ce4227320ed98114e0c5b0d7caef8c1f283d81f50d583bec691",
-   "automation_coverage": "FULL"
+   "text_sha256": "27fab17a03cd0ce4227320ed98114e0c5b0d7caef8c1f283d81f50d583bec691"
   },
   "synergy.spirit.ink": {
    "effects": [],
@@ -8714,8 +8566,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "6d9ed64f4adb16e46334c46f4e80f8a9553f2c15df3e4166d21bdbed812b9a4b",
-   "automation_coverage": "FULL"
+   "text_sha256": "6d9ed64f4adb16e46334c46f4e80f8a9553f2c15df3e4166d21bdbed812b9a4b"
   },
   "synergy.spirit.jester": {
    "effects": [
@@ -8758,8 +8609,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "2f11b5992091cce0a1bf418d5bd9cbd736d1ec09ee2f4562b7e2f2a8787e0c12",
-   "automation_coverage": "FULL"
+   "text_sha256": "2f11b5992091cce0a1bf418d5bd9cbd736d1ec09ee2f4562b7e2f2a8787e0c12"
   },
   "synergy.spirit.karma": {
    "effects": [
@@ -8800,8 +8650,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "99c1967be83a866af1db14365fb2c596c09cdaff33d26e20d3577539ec960645",
-   "automation_coverage": "FULL"
+   "text_sha256": "99c1967be83a866af1db14365fb2c596c09cdaff33d26e20d3577539ec960645"
   },
   "synergy.spirit.life": {
    "effects": [],
@@ -8826,7 +8675,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "23e8f5d1601e0cac38a0b302ce324ca5137da0a7b7728ba40bef847961a355e3",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -8878,8 +8726,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "4bbd142e78e644472049773a678d83a0bbda6c09d5e258c09638244885b24885",
-   "automation_coverage": "FULL"
+   "text_sha256": "4bbd142e78e644472049773a678d83a0bbda6c09d5e258c09638244885b24885"
   },
   "synergy.spirit.magma": {
    "effects": [],
@@ -8903,8 +8750,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "0bf1917653e310aca65b45fe3623b917629fa2257fa57ff067e78725bc920df2",
-   "automation_coverage": "FULL"
+   "text_sha256": "0bf1917653e310aca65b45fe3623b917629fa2257fa57ff067e78725bc920df2"
   },
   "synergy.spirit.monkey_style": {
    "effects": [],
@@ -8929,7 +8775,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "54e1df450e9e322dc62c63919105be9a89978531406908d1bfce37fd9f63fe3d",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -9095,8 +8940,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "0b15ac7215e287311a836d4ed41dc9f6417d5dfea62a2a98ab42cd919ae17ee9",
-   "automation_coverage": "FULL"
+   "text_sha256": "0b15ac7215e287311a836d4ed41dc9f6417d5dfea62a2a98ab42cd919ae17ee9"
   },
   "synergy.spirit.sabers": {
    "effects": [
@@ -9171,8 +9015,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "a6020a172f102306be539c4c8fad76befc2db2132383a6a71b9848f936de2959",
-   "automation_coverage": "FULL"
+   "text_sha256": "a6020a172f102306be539c4c8fad76befc2db2132383a6a71b9848f936de2959"
   },
   "synergy.spirit.smoke": {
    "effects": [
@@ -9215,8 +9058,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "147837a8004eb40143730387f8764c83150c5a945fef614c60d7190f9577c8f6",
-   "automation_coverage": "FULL"
+   "text_sha256": "147837a8004eb40143730387f8764c83150c5a945fef614c60d7190f9577c8f6"
   },
   "synergy.spirit.sword": {
    "effects": [
@@ -9263,7 +9105,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b76aa4847f5601b4ddf8f3050fd564f02265bfb4255c20f446719d8839955b40",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -9340,8 +9181,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "87a76d95d13668a390310c1201d437d1d990fc904a5989746cbb7a5099c89ecd",
-   "automation_coverage": "FULL"
+   "text_sha256": "87a76d95d13668a390310c1201d437d1d990fc904a5989746cbb7a5099c89ecd"
   },
   "synergy.spirit.warleader": {
    "effects": [
@@ -9397,8 +9237,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "595229c542cac595ac43b18339ed5baa53bb9045eed2ba6316b3adfa01d47eb4",
-   "automation_coverage": "FULL"
+   "text_sha256": "595229c542cac595ac43b18339ed5baa53bb9045eed2ba6316b3adfa01d47eb4"
   },
   "synergy.spirit.wax": {
    "effects": [],
@@ -9422,8 +9261,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "c169738cc5877ff543eef80a6eb26ccf80f1f3131c4a07d1ce423e1df5c18372",
-   "automation_coverage": "FULL"
+   "text_sha256": "c169738cc5877ff543eef80a6eb26ccf80f1f3131c4a07d1ce423e1df5c18372"
   },
   "synergy.spirit.wrestling": {
    "effects": [
@@ -9466,8 +9304,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "eb6cf0c7d47e1c41290ab4a9baaa9f8b637ec738844274017a77b63f7798122b",
-   "automation_coverage": "FULL"
+   "text_sha256": "eb6cf0c7d47e1c41290ab4a9baaa9f8b637ec738844274017a77b63f7798122b"
   },
   "synergy.spirit.yin": {
    "effects": [
@@ -9511,8 +9348,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "06af574a18fd4772394938d5a0ed97d3673fc3085c3a42a794855035618589a1",
-   "automation_coverage": "FULL"
+   "text_sha256": "06af574a18fd4772394938d5a0ed97d3673fc3085c3a42a794855035618589a1"
   }
  }
 }

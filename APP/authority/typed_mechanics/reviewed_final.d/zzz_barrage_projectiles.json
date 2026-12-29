@@ -128,8 +128,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.barrage.hundred_arrow_passage_volley": {
    "text_sha256": "f58cf086afabe068cc7c1b688928f166895c3bc37f80affcd29f6f36c9c4cda0",
@@ -254,8 +253,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.barrage.ten_thousand_projectile_rain_volley": {
    "text_sha256": "5bf24dcfb13a62afde51361bf0195c6fe7c89074167dc17af1abf843c93462b3",
@@ -364,7 +362,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Volley",
     "Nascent Soul"
@@ -485,7 +482,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
@@ -716,8 +712,7 @@
     "kind": "minutes",
     "amount": 1,
     "concentration": true
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

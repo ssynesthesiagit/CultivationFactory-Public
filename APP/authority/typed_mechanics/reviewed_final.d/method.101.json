@@ -81,8 +81,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.101.great_circulation_draw_out_the_rivets": {
    "text_sha256": "d69745d685121558c497e204a5b52c6b51ccc8bd2a31748a0f2c52b64730d274",
@@ -106,7 +105,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

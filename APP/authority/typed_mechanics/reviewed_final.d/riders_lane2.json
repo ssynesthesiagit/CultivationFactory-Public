@@ -41,8 +41,7 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "65cc5a63a429989766034368ae4669f66672dd76e77f57deb8ae4a514b0f22f4",
-   "automation_coverage": "FULL"
+   "text_sha256": "65cc5a63a429989766034368ae4669f66672dd76e77f57deb8ae4a514b0f22f4"
   },
   "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#elbow_in_the_door": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -137,8 +136,7 @@
     ],
     "options": []
    },
-   "text_sha256": "7747a9ade26b460be5e4c3a75109d7805486895c97af143fb0673b894cdfd93e",
-   "automation_coverage": "FULL"
+   "text_sha256": "7747a9ade26b460be5e4c3a75109d7805486895c97af143fb0673b894cdfd93e"
   },
   "tianxia.talent.iron_fist.eight_gate_diagnosis_meridian_prereq_medicine_of_the_closed_gate_action_30_ft": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -226,8 +224,7 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "be3b1ee7df278dfa62ef9eb87f49b7809bac550d24117a52df3fe86c01e323d0",
-   "automation_coverage": "FULL"
+   "text_sha256": "be3b1ee7df278dfa62ef9eb87f49b7809bac550d24117a52df3fe86c01e323d0"
   },
   "tianxia.talent.iron_fist.tiger_crane_alternation_sequence": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -345,8 +342,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "3eb3f70c5236f332b63eab5810e69ce6a293a0bb41adcafee053839eea169e3a",
-   "automation_coverage": "FULL"
+   "text_sha256": "3eb3f70c5236f332b63eab5810e69ce6a293a0bb41adcafee053839eea169e3a"
   },
   "tianxia.talent.iron_fist.sovereign_empty_hand_techniques#world_tempering_body": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -402,7 +398,6 @@
    "structure_source": "model_v2",
    "text_sha256": "9f3307b03a92b73994a5656c8f91ada7b72e82903664a8c2cba2df39468c27ef",
    "prerequisite": "Bell-Tower Body, CL 15+",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "activation": {
@@ -573,8 +568,7 @@
      }
     ]
    },
-   "text_sha256": "b963a4dfc08e57f7dd7a6ac942d966d454032ed5756c27fce3e454ce784740e4",
-   "automation_coverage": "FULL"
+   "text_sha256": "b963a4dfc08e57f7dd7a6ac942d966d454032ed5756c27fce3e454ce784740e4"
   },
   "tianxia.talent.iron_fist.axe_kick_descent_form": {
    "text_sha256": "cb7b9a54bc40d2f4054603542d60be30ff7dbfa32d23af6b3710bd1bb157d44b",
@@ -687,7 +681,6 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Form"
    ]
@@ -729,8 +722,7 @@
     "amount": null,
     "concentration": false
    },
-   "prerequisite": "Body Conditioning, CL 10+",
-   "automation_coverage": "FULL"
+   "prerequisite": "Body Conditioning, CL 10+"
   },
   "tianxia.talent.iron_fist.body_conditioning_guard": {
    "text_sha256": "8a76dbb065661cf59d97a52065415707ca74f4562ee4f4fb33169ab9e98b8430",
@@ -793,8 +785,7 @@
     "kind": "instant",
     "amount": null,
     "concentration": false
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.iron_fist.iron_shirt_practice_unique": {
    "text_sha256": "0c98ec7814b721e5bb6af934c6922a2c8a90fa930a79c587698dafa5b27517ea",
@@ -920,8 +911,7 @@
     "kind": "instant",
     "amount": null,
     "concentration": false
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#sweeping_kick": {
    "effects": [
@@ -998,8 +988,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "21a9169410eeee1d956e9b00b83a03b138aa085fd4f30e191c9a44b032be284f",
-   "automation_coverage": "FULL"
+   "text_sha256": "21a9169410eeee1d956e9b00b83a03b138aa085fd4f30e191c9a44b032be284f"
   },
   "tianxia.talent.iron_fist.sovereign_iron_body_zenith_sovereign_iron_body_incarnation": {
    "text_sha256": "ca2e9337343ead061a3c7c21b820d17a6ca9a678e7ef81fa1b1737322770d418",
@@ -1130,7 +1119,6 @@
     "concentration": false
    },
    "name": "Sovereign Iron-Body Zenith *(Sovereign Iron-Body Incarnation — Grounded Martial Mastery)*",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1173,8 +1161,7 @@
     "amount": null,
     "concentration": false
    },
-   "free": true,
-   "automation_coverage": "FULL"
+   "free": true
   },
   "TAL_YANG_KINDLED_RESPONSES#complete_resolve": {
    "text_sha256": "030914f2cce6fe80fb13330d44deab3cdfce4a39742309935d1488da152649d6",
@@ -1242,8 +1229,7 @@
     "amount": null,
     "concentration": false
    },
-   "free": true,
-   "automation_coverage": "FULL"
+   "free": true
   },
   "TAL_YANG_OVERKINDLED_RESPONSES#overcommit_step": {
    "text_sha256": "3066991ce3527c6dfc554fa9b80483403d91daa7174776cac06b31ec611612c4",
@@ -1298,8 +1284,7 @@
     "amount": null,
     "concentration": false
    },
-   "free": true,
-   "automation_coverage": "FULL"
+   "free": true
   },
   "TAL_YANG_OVERKINDLED_RESPONSES#overgrown_recovery": {
    "text_sha256": "3066991ce3527c6dfc554fa9b80483403d91daa7174776cac06b31ec611612c4",
@@ -1336,8 +1321,7 @@
     "amount": null,
     "concentration": false
    },
-   "free": true,
-   "automation_coverage": "FULL"
+   "free": true
   },
   "TAL_YANG_OVERKINDLED_RESPONSES#overexpose": {
    "text_sha256": "3066991ce3527c6dfc554fa9b80483403d91daa7174776cac06b31ec611612c4",
@@ -1373,8 +1357,7 @@
     "amount": null,
     "concentration": false
    },
-   "free": true,
-   "automation_coverage": "FULL"
+   "free": true
   },
   "TAL_YANG_OVERKINDLED_RESPONSES#overstrain_technique": {
    "text_sha256": "3066991ce3527c6dfc554fa9b80483403d91daa7174776cac06b31ec611612c4",
@@ -1428,8 +1411,7 @@
     "amount": null,
     "concentration": false
    },
-   "free": true,
-   "automation_coverage": "FULL"
+   "free": true
   },
   "TAL_YANG_KINDLED_RESPONSES#complete_force": {
    "text_sha256": "030914f2cce6fe80fb13330d44deab3cdfce4a39742309935d1488da152649d6",
@@ -1503,7 +1485,6 @@
     "concentration": false
    },
    "free": true,
-   "automation_coverage": "FULL",
    "use_limit": "once_per_round",
    "once": "round",
    "once_group": "TAL_YANG_SPENDING_A_RISING_MARK"
@@ -1584,7 +1565,6 @@
     "concentration": false
    },
    "free": true,
-   "automation_coverage": "FULL",
    "after": null
   },
   "YIN_BASE_RECEIVE_OVEREXTENSION#receive_overextension": {
@@ -1652,8 +1632,7 @@
     "kind": "instant",
     "amount": null,
     "concentration": false
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

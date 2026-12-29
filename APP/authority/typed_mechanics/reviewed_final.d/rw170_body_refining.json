@@ -24,8 +24,7 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "tianxia.path.body_refining.feature.immortal_body": {
    "text_sha256": "6c956905d7e61cea79c3f9900f9bc5c822b4f95dc3a64cda187c68566d0bee63",
@@ -76,8 +75,7 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   }
  }
 }

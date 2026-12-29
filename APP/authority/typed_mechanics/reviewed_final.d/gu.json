@@ -782,8 +782,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.brute.muscular_surge_bonus_action_1_min_not_exhausted": {
    "text_sha256": "59a7f6afec00a5520ed8794c953a42036df1e4caeca91d4db161cbb6ff7a92fe",
@@ -826,8 +825,7 @@
    },
    "target": {
     "text": "Self"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.sand.sand_shell_bonus_action_1_min_1_cp": {
    "text_sha256": "d78d91ec0ba8bc86d4e6c24bf5c9730ac5c01c2e62c311e9cc6d61f0f4edfe81",
@@ -894,8 +892,7 @@
     "amount": 1,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.sand.glass_burial_mirage_arts#sand_coffin": {
    "text_sha256": "aee95285e5d5723df72c5a0e46ff20c9459964b4fa4a04eb99a3a524984080af",
@@ -970,8 +967,7 @@
    "target": {
     "text": "One Buried creature",
     "requires_condition": "buried"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#mountain_crashing_suplex": {
    "text_sha256": "a36b8f536a658bd4a6e9d3e3abb377baf3919eeb2b0adddedba3f8a80103385e",
@@ -1087,8 +1083,7 @@
     "text": "One creature Grappled by you",
     "requires_condition": "grappled"
    },
-   "prerequisite": "CL 7+",
-   "automation_coverage": "FULL"
+   "prerequisite": "CL 7+"
   },
   "tianxia.talent.brute.mountain_swing_throw_meridian_lever_reversal_terrain_trasher": {
    "text_sha256": "fa9039ae34761ee4ba3f1d7dff8edd0057c70c3826825a31ec7fbcda690c5321",
@@ -1176,7 +1171,6 @@
     "text": "a 10-ft section of stone wall, floor, door or mundane Barrier"
    },
    "prerequisite": "CL 10+",
-   "automation_coverage": "FULL",
    "notes": [
     "Not typed in this row: Terrain Trasher (Action, Expend Focus) (authority/bible/02_aspects_of_the_dao/12_brute.md:110)."
    ],
@@ -1735,7 +1729,6 @@
    "target": {
     "text": "One creature no more than one size larger than you"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Shove"
    ]
@@ -1772,7 +1765,6 @@
     "kind": "self",
     "text": "You, with one Essence Portion"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Common portion (DC 12)",
@@ -1921,7 +1913,6 @@
     "kind": "any_creature",
     "text": "One creature, corpse, meal, ingredient, beast core, spiritual dish, visible residue, or container you can perceive"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2005,7 +1996,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2154,7 +2144,6 @@
    "options": null,
    "modifier": null,
    "min_cl": 3,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Move Dust Cloud",
@@ -2365,8 +2354,7 @@
     "text": "One creature",
     "kind": "any_creature"
    },
-   "min_cl": 6,
-   "automation_coverage": "FULL"
+   "min_cl": 6
   },
   "tianxia.talent.berserker.shatter_earth_ruin": {
    "text_sha256": "e02d048da7b1139b1573dd5cead8bc91756eb16bf1784bdf71a9ccd25e36b66b",
@@ -2544,8 +2532,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "HUNGER_BASE_DIGESTIVE_MANTLE": {
    "text_sha256": "948b0b546a10abe2110a1fca78b7355433794ad9888f5012b1949d17678a0fc7",
@@ -4239,7 +4226,6 @@
    "target": {
     "text": "Self"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "state": "second_course",

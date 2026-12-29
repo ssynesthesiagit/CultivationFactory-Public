@@ -67,7 +67,6 @@
     "amount": 8,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "area": {
     "shape": "sphere",
     "size_ft": 15,
@@ -91,7 +90,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "answers": [
     {
@@ -295,7 +293,6 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -457,7 +454,6 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Folded Aid",

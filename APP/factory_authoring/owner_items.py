@@ -14,6 +14,8 @@ still being built.  The character sheet and the combat compiler read the list.
 
 from __future__ import annotations
 
+from rule_files import rule_sha256
+
 import datetime as _dt
 import json
 import threading
@@ -101,7 +103,7 @@ def make_weapon(*, chassis_id: str, grade: str, material_id: str, enchantment_id
         "enchantments": [{key: row[key] for key in ("enchantment_id", "name", "equivalent_bonus", "family", "text")} for row in enchantments],
         "total_enchantment_value": sum(row["equivalent_bonus"] for row in enchantments),
         "value_gt": data["grades"][grade]["appraisal_gt"],
-        "authority_sha256": weapon_rules.AUTHORITY_SHA256,
+        "authority_sha256": rule_sha256(weapon_rules.APP_ROOT / weapon_rules.AUTHORITY_PATH),
     }
 
 
@@ -135,7 +137,7 @@ def make_armour(*, chassis_id: str, grade: str, material_id: str, enhancement_id
         "enhancements": [{key: row[key] for key in ("enhancement_id", "name", "equivalent_bonus", "family", "text")} for row in enhancements],
         "total_enchantment_value": sum(row["equivalent_bonus"] for row in enhancements),
         "value_gt": data["grades"][grade]["appraisal_gt"],
-        "authority_sha256": armour_rules.AUTHORITY_SHA256,
+        "authority_sha256": rule_sha256(armour_rules.APP_ROOT / armour_rules.AUTHORITY_PATH),
     }
 
 

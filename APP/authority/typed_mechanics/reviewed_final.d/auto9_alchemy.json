@@ -98,7 +98,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "notes": [
     "Not typed in this row: Corrosive Distillate (authority/bible/02_aspects_of_the_dao/02_alchemy.md:72)."
    ],
@@ -281,8 +280,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

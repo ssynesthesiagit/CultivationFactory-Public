@@ -201,8 +201,7 @@
    },
    "subpath_id": "tianxia.subpath.body.adamant_thunderbolt_body",
    "structure_source": "model_v2",
-   "text_sha256": "f1038e5c939066361b9f074ed3fe95dd427feb632bfd82a1fd7f54459a579939",
-   "automation_coverage": "FULL"
+   "text_sha256": "f1038e5c939066361b9f074ed3fe95dd427feb632bfd82a1fd7f54459a579939"
   },
   "tianxia.subpath.body.black_thorn_demon_body.feature.crown_of_black_thorns": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -350,7 +349,6 @@
    "subpath_id": "tianxia.subpath.body.black_thorn_demon_body",
    "structure_source": "model_v2",
    "text_sha256": "0212b607298045ce35c062663cf1ad17c061d1abc6ad6ea71cdf4a8a9afbefb3",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -586,8 +584,7 @@
    },
    "subpath_id": "tianxia.subpath.body.bone_monarch",
    "structure_source": "reviewed",
-   "text_sha256": "51f59566f76137cad6d3288977dd3fdd9fc4abae42e1859f7a448b70266b6646",
-   "automation_coverage": "FULL"
+   "text_sha256": "51f59566f76137cad6d3288977dd3fdd9fc4abae42e1859f7a448b70266b6646"
   },
   "tianxia.subpath.body.bone_monarch.feature.sovereign_reconstruction": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -752,7 +749,6 @@
    "subpath_id": "tianxia.subpath.body.bone_monarch",
    "structure_source": "model_v2",
    "text_sha256": "9a290ec37825238d16b0bda06729ce4de3ed754edb7cc2d682397eda691e56da",
-   "automation_coverage": "FULL",
    "once": "scene"
   },
   "tianxia.subpath.body.bone_monarch.feature.unbroken_bones": {
@@ -810,8 +806,7 @@
    },
    "subpath_id": "tianxia.subpath.body.bone_monarch",
    "structure_source": "model_v2",
-   "text_sha256": "4b6dc8ef5dfb758f9bac23c0bf21c46ad279a7b8cfe67f4544da26b1004dfa21",
-   "automation_coverage": "FULL"
+   "text_sha256": "4b6dc8ef5dfb758f9bac23c0bf21c46ad279a7b8cfe67f4544da26b1004dfa21"
   },
   "tianxia.subpath.body.bone_monarch.feature.unbroken_bones#marrow_memory": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -859,8 +854,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "free": true,
-   "automation_coverage": "FULL"
+   "free": true
   },
   "tianxia.subpath.body.drunken_fist.feature.empty_cup": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -973,8 +967,7 @@
    },
    "subpath_id": "tianxia.subpath.body.drunken_fist",
    "structure_source": "model_v2",
-   "text_sha256": "44248daba44261a53aaa29645fb21d68e4b7775707ce6531284ab81a4cfb7d3a",
-   "automation_coverage": "FULL"
+   "text_sha256": "44248daba44261a53aaa29645fb21d68e4b7775707ce6531284ab81a4cfb7d3a"
   },
   "tianxia.subpath.body.drunken_fist.feature.falling_fist": {
    "after": "condition_applied",
@@ -1151,8 +1144,7 @@
    "subpath_id": "tianxia.subpath.body.drunken_fist",
    "structure_source": "model_v2",
    "options": null,
-   "text_sha256": "d862259d1775c30485c7e927ec800b4deb0e276dc52ecf1c84c4088587387c9c",
-   "automation_coverage": "FULL"
+   "text_sha256": "d862259d1775c30485c7e927ec800b4deb0e276dc52ecf1c84c4088587387c9c"
   },
   "tianxia.subpath.body.eight_gates_of_the_heaven_defying_body.feature.first_and_second_gates": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1269,7 +1261,6 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "5a7830c677f0000b0ce074c51bf9f6956ee14f3ba1fda5a50fcdb1b47a63ed22",
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Open 1 Gate",
@@ -4363,7 +4354,6 @@
    "structure_source": "model_v2",
    "text_sha256": "15ef591cb6c41320ab1b49bfbfe41fb11a54e682be503c1528fc34d8b96593cd",
    "modifier": null,
-   "automation_coverage": "FULL",
    "upgrades": null
   },
   "tianxia.subpath.body.eight_gates_of_the_heaven_defying_body.feature.fifth_gate_gate_of_thunder": {
@@ -4404,7 +4394,6 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "e4ca21702e0fd1dc34162d0bcbe2e628c981df2eaaaf4be40bbf1b6ae922717d",
-   "automation_coverage": "FULL",
    "upgrades": null
   },
   "tianxia.subpath.body.eight_gates_of_the_heaven_defying_body.feature.sixth_and_seventh_gates": {
@@ -4445,7 +4434,6 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "e7bd1cb8b5b728ba752fab607f4ec6585126a461474ab25f3389d53a56a0c7a0",
-   "automation_coverage": "FULL",
    "upgrades": null
   },
   "tianxia.subpath.body.eight_gates_of_the_heaven_defying_body.feature.eighth_gate_heaven_defying_gate": {
@@ -4486,7 +4474,6 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "66db8ee10e24cc8683d963de95b2fb3bd319c76cd293dda9dff091bd0f34291d",
-   "automation_coverage": "FULL",
    "upgrades": null
   },
   "tianxia.subpath.body.five_viscera_immortal_furnace.feature.five_viscera_circuit": {
@@ -4807,8 +4794,7 @@
    },
    "subpath_id": "tianxia.subpath.body.five_viscera_immortal_furnace",
    "structure_source": "model_v2",
-   "text_sha256": "d3a94cc927cdb5a5056bceef7bf557bffe0a4b11c2eb20164fa2ef112ed736a5",
-   "automation_coverage": "FULL"
+   "text_sha256": "d3a94cc927cdb5a5056bceef7bf557bffe0a4b11c2eb20164fa2ef112ed736a5"
   },
   "tianxia.subpath.body.five_viscera_immortal_furnace.feature.twin_furnace_circulation": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -4847,7 +4833,6 @@
    "subpath_id": "tianxia.subpath.body.five_viscera_immortal_furnace",
    "structure_source": "model_v2",
    "text_sha256": "59c9b3f9b54aaec4f830943c9aa0b34f9c206bb7ee4850b643480776fa847c94",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -5652,7 +5637,6 @@
    "subpath_id": "tianxia.subpath.body.five_viscera_immortal_furnace",
    "structure_source": "model_v2",
    "text_sha256": "5824344578b72085cb2d968c5c6fc75f2de7ffd1dde974ef16bb8ab96284292d",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -6076,7 +6060,6 @@
    "subpath_id": "tianxia.subpath.body.five_viscera_immortal_furnace",
    "structure_source": "model_v2",
    "text_sha256": "69122735cdf8a0bcc0be993306ea00e4ab6132c873ea3b8aa2123cb9bf6b6d76",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -6205,8 +6188,7 @@
      ]
     }
    ],
-   "text_sha256": "bc8db296b9fdafdc24225d6f01358bf52700298ef7cc3e67ea313b22f562df1d",
-   "automation_coverage": "FULL"
+   "text_sha256": "bc8db296b9fdafdc24225d6f01358bf52700298ef7cc3e67ea313b22f562df1d"
   },
   "tianxia.subpath.body.flesh_crucible.feature.titan_s_frame": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -6373,8 +6355,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "options": null,
-   "text_sha256": "d066f6fcadce0ce1116b2731532253e4b39885e6fdfd29091673f91038b94cee",
-   "automation_coverage": "FULL"
+   "text_sha256": "d066f6fcadce0ce1116b2731532253e4b39885e6fdfd29091673f91038b94cee"
   },
   "tianxia.subpath.body.flesh_crucible.feature.mountain_demon_might": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -6504,8 +6485,7 @@
    },
    "subpath_id": "tianxia.subpath.body.flesh_crucible",
    "structure_source": "model_v2",
-   "text_sha256": "83050d611696593ce301539081bbe6e15cbd4c4c787d089f9c123439252d5172",
-   "automation_coverage": "FULL"
+   "text_sha256": "83050d611696593ce301539081bbe6e15cbd4c4c787d089f9c123439252d5172"
   },
   "tianxia.subpath.body.flesh_crucible.feature.titanic_frame": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -6546,7 +6526,6 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "c300e737a83c007d3efafe368bccb235efeb2e88809855ca28d37a81b481a43e",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -6753,8 +6732,7 @@
    },
    "subpath_id": "tianxia.subpath.body.flesh_crucible",
    "structure_source": "model_v2",
-   "text_sha256": "945322f7be193d2c8586db14b52ee3d004cdaedc067b5ab23c39187207779813",
-   "automation_coverage": "FULL"
+   "text_sha256": "945322f7be193d2c8586db14b52ee3d004cdaedc067b5ab23c39187207779813"
   },
   "tianxia.subpath.body.flesh_crucible.feature.world_shaking_stomp": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -6904,8 +6882,7 @@
    },
    "subpath_id": "tianxia.subpath.body.flesh_crucible",
    "structure_source": "model_v2",
-   "text_sha256": "ea50780e08ec003d93209dcde7797998779e503c4cd99629700aeae91b3a225a",
-   "automation_coverage": "FULL"
+   "text_sha256": "ea50780e08ec003d93209dcde7797998779e503c4cd99629700aeae91b3a225a"
   },
   "tianxia.subpath.body.goruden.feature.golden_aura": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -7078,8 +7055,7 @@
    },
    "subpath_id": "tianxia.subpath.body.goruden",
    "structure_source": "model_v2",
-   "text_sha256": "cd67e00bcbed7a739041b170239d349dbf74071928465d1629e104f09ce5cd87",
-   "automation_coverage": "FULL"
+   "text_sha256": "cd67e00bcbed7a739041b170239d349dbf74071928465d1629e104f09ce5cd87"
   },
   "tianxia.subpath.body.goruden.feature.immortal_gold": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -7187,8 +7163,7 @@
    "subpath_id": "tianxia.subpath.body.goruden",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "2c23081fabe7c0f4c4febb6eee02ce4e7358d82ffd4e1643d7531ceab13c4249",
-   "automation_coverage": "FULL"
+   "text_sha256": "2c23081fabe7c0f4c4febb6eee02ce4e7358d82ffd4e1643d7531ceab13c4249"
   },
   "tianxia.subpath.body.heaven_answering_adaptive_body.feature.flesh_remembers_pain": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -7325,8 +7300,7 @@
    },
    "subpath_id": "tianxia.subpath.body.heaven_answering_adaptive_body",
    "structure_source": "model_v2",
-   "text_sha256": "d09e4d51e21149154745e81c0e338aff320bec177d0ac894c012d0f7e88f0345",
-   "automation_coverage": "FULL"
+   "text_sha256": "d09e4d51e21149154745e81c0e338aff320bec177d0ac894c012d0f7e88f0345"
   },
   "tianxia.subpath.body.heaven_answering_adaptive_body.feature.meridians_remember_affliction": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -7587,8 +7561,7 @@
    },
    "subpath_id": "tianxia.subpath.body.heaven_answering_adaptive_body",
    "structure_source": "model_v2",
-   "text_sha256": "364041f89006f423da686cec2e1489e18519ed646d66b6bebb43e6e953af0f02",
-   "automation_coverage": "FULL"
+   "text_sha256": "364041f89006f423da686cec2e1489e18519ed646d66b6bebb43e6e953af0f02"
   },
   "tianxia.subpath.body.heaven_answering_adaptive_body.feature.return_the_lesson": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -7728,8 +7701,7 @@
    "subpath_id": "tianxia.subpath.body.heaven_answering_adaptive_body",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "31942ce0ed2f3dd4f7fcdae272731950a5a1ce7f820b3645225f99e1e7781b04",
-   "automation_coverage": "FULL"
+   "text_sha256": "31942ce0ed2f3dd4f7fcdae272731950a5a1ce7f820b3645225f99e1e7781b04"
   },
   "tianxia.subpath.body.heaven_answering_adaptive_body.feature.ten_thousand_answers": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -7768,7 +7740,6 @@
    "subpath_id": "tianxia.subpath.body.heaven_answering_adaptive_body",
    "structure_source": "model_v2",
    "text_sha256": "8b8e2357f8dfb50023e085dbc566eebe40b35903f4a1d029be2669cde4428642",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -8355,8 +8326,7 @@
    "subpath_id": "tianxia.subpath.body.heaven_binding_chain_body",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "819fd3793df8486253aebc6923d97abfafbe3803e4d92749df26338e954f7fc7",
-   "automation_coverage": "FULL"
+   "text_sha256": "819fd3793df8486253aebc6923d97abfafbe3803e4d92749df26338e954f7fc7"
   },
   "tianxia.subpath.body.heaven_binding_chain_body.feature.drag_the_heavens": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -8623,8 +8593,7 @@
    "subpath_id": "tianxia.subpath.body.heaven_binding_chain_body",
    "structure_source": "model_v2",
    "options": null,
-   "text_sha256": "821aaaef2a6210d68fa5a6a70e211421eed8b44d3b5a815437e6676de4f305a4",
-   "automation_coverage": "FULL"
+   "text_sha256": "821aaaef2a6210d68fa5a6a70e211421eed8b44d3b5a815437e6676de4f305a4"
   },
   "tianxia.subpath.body.heaven_binding_chain_body.feature.guardian_chain": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -8709,7 +8678,6 @@
    "structure_source": "model_v2",
    "options": null,
    "text_sha256": "d1e22f2830b4233f08fe4c76132a6d602f73d2268c31b437b1ae843aae101ffd",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Anchor the Body",
@@ -8917,7 +8885,6 @@
    "subpath_id": "tianxia.subpath.body.heaven_binding_chain_body",
    "structure_source": "model_v2",
    "text_sha256": "96374bf4931b7c98be5f84b647269bf465d439c41be21b10c7c5793453465595",
-   "automation_coverage": "FULL",
    "answers": null
   },
   "tianxia.subpath.body.heaven_binding_chain_body.feature.thousand_link_meridian_network": {
@@ -9022,8 +8989,7 @@
    "subpath_id": "tianxia.subpath.body.heaven_binding_chain_body",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "2da02acfe00b6676a1992da413bb19122a1e4852deaa58d14de6ef3f49b1255e",
-   "automation_coverage": "FULL"
+   "text_sha256": "2da02acfe00b6676a1992da413bb19122a1e4852deaa58d14de6ef3f49b1255e"
   },
   "tianxia.subpath.body.heaven_devouring_maw_body.feature.swallow_hostile_power": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -9195,8 +9161,7 @@
    "subpath_id": "tianxia.subpath.body.heaven_devouring_maw_body",
    "structure_source": "model_v2",
    "options": null,
-   "text_sha256": "5bf2c0784d612b61e748c7fb4eb2ca9f29d4c689715aaa4f8165ba55c7a447aa",
-   "automation_coverage": "FULL"
+   "text_sha256": "5bf2c0784d612b61e748c7fb4eb2ca9f29d4c689715aaa4f8165ba55c7a447aa"
   },
   "tianxia.subpath.body.heaven_devouring_maw_body.feature.feast_upon_protection": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -9355,8 +9320,7 @@
    },
    "subpath_id": "tianxia.subpath.body.heaven_devouring_maw_body",
    "structure_source": "model_v2",
-   "text_sha256": "6a900f20498c725a8a209afddac1be71e9a29f1f76cf320487f9ff17160e744d",
-   "automation_coverage": "FULL"
+   "text_sha256": "6a900f20498c725a8a209afddac1be71e9a29f1f76cf320487f9ff17160e744d"
   },
   "tianxia.subpath.body.heaven_devouring_maw_body.feature.regurgitate_calamity": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -9718,8 +9682,7 @@
      "needs": "alike 3 resource:named.devoured_essence"
     }
    ],
-   "text_sha256": "1d3adff8ece4067713e2b8417c9d4f077993c94dd1bef556998bb1982b3209b4",
-   "automation_coverage": "FULL"
+   "text_sha256": "1d3adff8ece4067713e2b8417c9d4f077993c94dd1bef556998bb1982b3209b4"
   },
   "tianxia.subpath.body.heaven_devouring_maw_body.feature.swallow_the_technique": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -9864,8 +9827,7 @@
    },
    "subpath_id": "tianxia.subpath.body.heaven_devouring_maw_body",
    "structure_source": "model_v2",
-   "text_sha256": "a1456b5537d8dba2605903114c9ef44d22ce052bd7eda7a5bfa25ff62330f0c7",
-   "automation_coverage": "FULL"
+   "text_sha256": "a1456b5537d8dba2605903114c9ef44d22ce052bd7eda7a5bfa25ff62330f0c7"
   },
   "tianxia.subpath.body.heaven_devouring_maw_body.feature.devour_heaven_and_earth": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -10072,7 +10034,6 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "940eca187d09bc0f43c5792b7ab50c9b986910efc1295a8fcc994c71acd9e995",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -10259,8 +10220,7 @@
    "subpath_id": "tianxia.subpath.body.heaven_thunder_drum_body",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "14d1533d4a98f709938f244982788c3277d12b9c08209bc56f903cacf2b3bb9e",
-   "automation_coverage": "FULL"
+   "text_sha256": "14d1533d4a98f709938f244982788c3277d12b9c08209bc56f903cacf2b3bb9e"
   },
   "tianxia.subpath.body.heaven_thunder_drum_body.feature.counter_resonance": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -10371,8 +10331,7 @@
    },
    "subpath_id": "tianxia.subpath.body.heaven_thunder_drum_body",
    "structure_source": "model_v2",
-   "text_sha256": "6d13860e75a11e5059fb850dc0a63c182b9e5f0835bd71bbf2eccb27989432b6",
-   "automation_coverage": "FULL"
+   "text_sha256": "6d13860e75a11e5059fb850dc0a63c182b9e5f0835bd71bbf2eccb27989432b6"
   },
   "tianxia.subpath.body.heaven_thunder_drum_body.feature.heaven_drum_circulation": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -10434,8 +10393,7 @@
    "subpath_id": "tianxia.subpath.body.heaven_thunder_drum_body",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "91a6204752bab80d1e4fb0cc82f0146c2139ddad1fe93f28dd6a50d841006e8e",
-   "automation_coverage": "FULL"
+   "text_sha256": "91a6204752bab80d1e4fb0cc82f0146c2139ddad1fe93f28dd6a50d841006e8e"
   },
   "tianxia.subpath.body.heaven_thunder_drum_body.feature.internal_echo": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -10606,8 +10564,7 @@
    },
    "subpath_id": "tianxia.subpath.body.heaven_thunder_drum_body",
    "structure_source": "model_v2",
-   "text_sha256": "b4d984238b5cd667995d44608bd7542d9b9586ad227693d456fe3dc85c69f858",
-   "automation_coverage": "FULL"
+   "text_sha256": "b4d984238b5cd667995d44608bd7542d9b9586ad227693d456fe3dc85c69f858"
   },
   "tianxia.subpath.body.heaven_thunder_drum_body.feature.world_shaking_cadence": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -10747,8 +10704,7 @@
    },
    "subpath_id": "tianxia.subpath.body.heaven_thunder_drum_body",
    "structure_source": "model_v2",
-   "text_sha256": "cf76ad7397bca5e8593fa59565ac188602a994eb152f53f5bc8af1f1e17b8691",
-   "automation_coverage": "FULL"
+   "text_sha256": "cf76ad7397bca5e8593fa59565ac188602a994eb152f53f5bc8af1f1e17b8691"
   },
   "tianxia.subpath.body.hundred_beast_scripture.feature.beast_scripture_initiate": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -11013,7 +10969,6 @@
    "structure_source": "model_v2",
    "text_sha256": "fb92b78ecc6e7ed5416626f3d4d45036c35111a2600d210e6ffd5c0f6d3b6cde",
    "modifier": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -11521,8 +11476,7 @@
    "subpath_id": "tianxia.subpath.body.hundred_beast_scripture",
    "structure_source": "model_v2",
    "text_sha256": "a119f4d9439496508c209665aec4a309eca2156f5f640cbc7884daae2aa76342",
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   },
   "tianxia.subpath.body.hundred_beast_scripture.feature.chimera_meridian_network": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -13207,8 +13161,7 @@
    "subpath_id": "tianxia.subpath.body.hundred_beast_scripture",
    "structure_source": "model_v2",
    "text_sha256": "13d7f9cbf176dba00e8f4f2360b0da82132d3edf921988be1b1e76c92baa1df7",
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   },
   "tianxia.subpath.body.hundred_beast_scripture.feature.sovereign_of_ten_thousand_beasts": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -13617,8 +13570,7 @@
    "subpath_id": "tianxia.subpath.body.hundred_beast_scripture",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "93e6fcdc2778b4e4943f99171812e45961dfa05bf280f1146d06f559a1dad8db",
-   "automation_coverage": "FULL"
+   "text_sha256": "93e6fcdc2778b4e4943f99171812e45961dfa05bf280f1146d06f559a1dad8db"
   },
   "tianxia.subpath.body.hundred_hand_battle_mandala.feature.four_hand_sequence": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -13781,8 +13733,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "b5883dc85791fe3cf80b6d7d27ad28e30feb3f160addb7abc996cfd34de50416",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.hundred_hand_battle_mandala.feature.weapon_wheel_body": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -14128,8 +14079,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "8876e82bd28ee50325f9c2ce2fa312a686a802945faacfa407368cbf9e37029a",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.hundred_hand_battle_mandala.feature.eight_limb_battle_pattern": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -14472,8 +14422,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "040dfc4f684df4fd46565155d4786f07073b208678ee05e79c9e4458e9fe0ca3",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.hundred_hand_battle_mandala.feature.circle_of_uncounted_arms": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -14612,7 +14561,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "once_group": "circle_of_uncounted_arms",
    "one_a_turn": true,
    "answers": [
@@ -15154,8 +15102,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "options": null,
-   "text_sha256": "f578c7cd9435d3df5479ccd7d83f3d2f9b7e18f2bc7bda0de77e99f67ded1375",
-   "automation_coverage": "FULL"
+   "text_sha256": "f578c7cd9435d3df5479ccd7d83f3d2f9b7e18f2bc7bda0de77e99f67ded1375"
   },
   "tianxia.subpath.body.hundred_venom_body.feature.venom_furnace": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -15279,7 +15226,6 @@
    "modifier": null,
    "text_sha256": "9a23fe5673e44712dc7ea7c62e878889f30dc97a823f8288efb0bd1003fdfc7c",
    "options": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -15671,7 +15617,6 @@
    "modifier": null,
    "options": null,
    "text_sha256": "61afbd6e5d014fae44e8a32491f8786337a7e6303a5e619d341436f2722bf44a",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Swallow the Poison: delay Poisoned",
@@ -16117,8 +16062,7 @@
    "structure_source": "model_v2",
    "text_sha256": "b269def3b78ebfe3ea54191cb0352565abc366a4b72cf34ad8d1f7c75f47d0a1",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.hundred_venom_body.feature.myriad_venom_immortal": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -16168,8 +16112,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "c2963e51a1ce6875abca9de219f96367be0135f54e724d05fcb777f547f1948e",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.iron_shirt.feature.iron_shirt": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -16240,8 +16183,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "f62814f35b92818e556f26557dc8467a89864950dc7e9c16dc5b48c4b04b07e6",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.iron_shirt.feature.tempered_flesh": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -16281,8 +16223,7 @@
    "structure_source": "model_v2",
    "text_sha256": "2a935a305dfe099985684d3fe95a6de231e522b2838100d5770873522eef0e52",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.iron_shirt.feature.iron_wall": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -16382,8 +16323,7 @@
    "structure_source": "model_v2",
    "text_sha256": "b72fafc05add21661b7ade0a1e6311b65cca7386107828908d47ef2dd9f31608",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.iron_shirt.feature.invincible_iron": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -16470,8 +16410,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "c1b9418b6d11e43d95f83a37bfbe2bfea60ff7c1acc4842b84602a357336214c",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.jigoku.feature.hell_tempered": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -16554,8 +16493,7 @@
    "structure_source": "model_v2",
    "text_sha256": "8796e8f8a43e015463a15a4e6f04e8354722715543c1b18afd6c954024e8f31f",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.jigoku.feature.pain_eater": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -16694,8 +16632,7 @@
    "structure_source": "model_v2",
    "text_sha256": "f7d87693a1cf36eafd5f56763974bd5bd3b05ab93ec4fc4e257b9f8ba827ce35",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.jigoku.feature.flame_fist": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -16848,8 +16785,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "593e99192a42796b373fa8079de4275d7623a644ee940d1a08dcbfff68461460",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.jigoku.feature.hellwalker": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -16980,8 +16916,7 @@
    "structure_source": "model_v2",
    "text_sha256": "1b39b45f4b01009c96f8ca476f44ca1ea249d457fa5dfc6f0b7b65304c7ed15a",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.jigoku.feature.asura_s_rage": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -17177,8 +17112,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "d8d021a563b3a3c5e4745cda5d50b5d1b545a501fb77d1af2dff8a88e1447178",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.jujutsu.feature.redirect_force": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -17282,8 +17216,7 @@
    "structure_source": "model_v2",
    "options": null,
    "text_sha256": "255cd22bb58bb9ee44cdc0d65a081def7828b14fbcfd9540b12e70f3a7cd9740",
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   },
   "tianxia.subpath.body.jujutsu.feature.gentle_fist": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -17477,8 +17410,7 @@
    "structure_source": "model_v2",
    "text_sha256": "842141c366fe4a275bade8e46174bfed5a5dc39de140c3c0989d13b77c1d0ed7",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.jujutsu.feature.throw": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -17603,8 +17535,7 @@
    "structure_source": "model_v2",
    "text_sha256": "29476fe76500637ea5ffa41e89c086f70304b9de63ecfce5ec7364b3324b3240",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.jujutsu.feature.empty_body": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -17709,7 +17640,6 @@
    "modifier": null,
    "text_sha256": "344a72e37e32ad3d7e0a35ce128187e2b3cbfc958941a26b55d7999016d942bb",
    "options": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Empty Body: redirect the miss",
@@ -17785,8 +17715,7 @@
    "text_sha256": "8c4e6324a5b4391509e9163e510ad50c934fad7cd60cd91d32adbaabe71ab10a",
    "use_limit": null,
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.karate.feature.perfect_breath": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -17923,8 +17852,7 @@
    "text_sha256": "241c71a0f7d6c171b42ba34dacde0376d3304b685339314979046f74b0e3c6f6",
    "use_limit": null,
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.karate.feature.precision_strike": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -18093,8 +18021,7 @@
    "text_sha256": "23590d030c5a776e541af1092e61222265ee232b8857141263a8374282a2f947",
    "use_limit": null,
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.karate.feature.mushin": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -18185,8 +18112,7 @@
    "text_sha256": "6386c895124809caed3d1f43299d37973717593d1607d0903b22cea1e2af7d31",
    "use_limit": null,
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.karate.feature.isshun_sengeki": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -18353,7 +18279,6 @@
    "text_sha256": "5760306ee6d9044c0d8766d6aa4af30f6a1ca2c34ea8d10ec3dfbf75bc540af8",
    "options": null,
    "modifier": null,
-   "automation_coverage": "FULL",
    "range": null,
    "area": null
   },
@@ -18540,8 +18465,7 @@
    "structure_source": "model_v2",
    "text_sha256": "3959272dafe9ca1aff095214c7aa76e160f915d8c650d3658dfed3cfa5727556",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.kukishin.feature.phase_flesh": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -18638,8 +18562,7 @@
    "structure_source": "model_v2",
    "text_sha256": "316fbf70b60b6d1245015ad5390a6cfecbb0671dfbdef578edbfcc26433fe7da",
    "options": null,
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   },
   "tianxia.subpath.body.kukishin.feature.soul_severance": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -18752,8 +18675,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "2cde3fb41eaeec4b1db37b20cb4a9afd96799e2cc4fd5efba94c7d4f31ac9470",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.kukishin.feature.hollow_immortal": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -18901,8 +18823,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "9d673a640c97881dfc0811454110e8c2e39c20a6ed158160d2b6014334f2f02b",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.mantis_style.feature.mantis_hooks": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -19014,8 +18935,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "6cab1cfe47fce6cc6534bc596b1bb71681331f2745aed46669a475212fdde62c",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.mantis_style.feature.joint_lock": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -19109,8 +19029,7 @@
    "structure_source": "model_v2",
    "text_sha256": "e76ec4de9f6460b72fd48044e67bef2b1d64ff35d4c6668354376a8a80d5452e",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.mantis_style.feature.rapid_pincer": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -19177,8 +19096,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "51049778872f438a1a95608f176fb402d4c56e1fb58cf70b66d67ec0a92f8396",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.mantis_style.feature.eye_of_the_mantis": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -19285,8 +19203,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "5971a237f868e376dd6fc33fb70c42bc31a702d86813ae0006527681933c00a7",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.mantis_style.feature.death_of_a_thousand_cuts": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -19477,8 +19394,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "3119049eb6665517f3a37a565f907ef6a7a088bf47b9855abec8ebf9c0ecdcc5",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.nine_star_meridian_body.feature.star_lit_acupoints": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -19657,8 +19573,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "c5f739b52d58e6f23f31312808c5e668c84eeac0cbca0611ecd4863b1985c4f3",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.nine_star_meridian_body.feature.orbital_body": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -19754,8 +19669,7 @@
    "structure_source": "model_v2",
    "text_sha256": "0b394870021bf12572b847bd81858e0aa9f391a9b6a20ac6fe9af3adefa92cde",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.nine_star_meridian_body.feature.falling_star_descent": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -19874,8 +19788,7 @@
    "structure_source": "model_v2",
    "text_sha256": "08fd395085c288adb93706655a2d954e4500988e300df833ef6010bc0b3de5bb",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.nine_star_meridian_body.feature.constellation_circuit": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -20021,8 +19934,7 @@
    "structure_source": "model_v2",
    "text_sha256": "a86883df4f64775389cc6b546bde8d451503e7640d0a70396eb676c8233566b9",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.nine_star_meridian_body.feature.nine_star_incarnation": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -20255,8 +20167,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "4de008edbe81331f75d2d3c6667938be42d9cda58afd76bb18afebb709510df5",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.oni_blood.feature.oni_mask": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -20478,7 +20389,6 @@
    "modifier": null,
    "text_sha256": "661cd66514f527909afb578b7fc94e9a83273027a8a6f863c4c1319892f2727e",
    "options": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "End Oni Mask",
@@ -20577,8 +20487,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "b34cd9dcaba74190d49745f011d57a2cbb40fb18a129f8f153ba97d30b55e3c5",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.oni_blood.feature.demon_roar": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -20695,8 +20604,7 @@
    "structure_source": "model_v2",
    "text_sha256": "7ce945b6ed117ccf5d315d2e2df6b89bbeaaa53246149f41f58074360dc9c3fd",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.oni_blood.feature.oni_form": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -20879,8 +20787,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "44beb481cc4efd481a3862b1f5ba09daad6e7957c42cb52651cf4917ace6fc0a",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.oni_blood.feature.crimson_oni": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -21144,8 +21051,7 @@
    "structure_source": "model_v2",
    "text_sha256": "3c495be6cbd5e3b9c7a3414132f5966bba7f76f7adc0352efc0ebc1cb9502d33",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.phoenix_rebirth_body.feature.cinder_blood": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -21231,7 +21137,6 @@
    "text_sha256": "974a5da8e8d49acf44b2ffb048050bff320e34be57d13034500c8867adce679a",
    "modifier": null,
    "options": null,
-   "automation_coverage": "FULL",
    "upgrades": null
   },
   "tianxia.subpath.body.phoenix_rebirth_body.feature.flame_wing_rush": {
@@ -21303,7 +21208,6 @@
    "modifier": null,
    "text_sha256": "4dde4b3f1347c5678be35e6d835115d14d23c778bbe72d9c059cbe8f3b554517",
    "options": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -21437,8 +21341,7 @@
    },
    "subpath_id": "tianxia.subpath.body.phoenix_rebirth_body",
    "structure_source": "model_v2",
-   "text_sha256": "5463b02e1e3684a354b11ecd342c33df87e388859d5dec3efba6aea000f688d0",
-   "automation_coverage": "FULL"
+   "text_sha256": "5463b02e1e3684a354b11ecd342c33df87e388859d5dec3efba6aea000f688d0"
   },
   "tianxia.subpath.body.phoenix_rebirth_body.feature.furnace_without_fuel": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -21492,7 +21395,6 @@
     "effects": []
    },
    "text_sha256": "7a6a67942416f2193b0edc9e0aea91b317c3ab679434d3fca5611640e7f73602",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -21711,8 +21613,7 @@
    "structure_source": "model_v2",
    "text_sha256": "e00d1b418408c9c1e6f8ccd668a9e23196bfe306b586de5f5c65a4a9c1656d36",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.returning_heaven_momentum_body.feature.store_the_collision": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -21820,7 +21721,6 @@
    "options": null,
    "text_sha256": "b6d0ba798b1b0e9b49e2ce82a6b28aff3d8a776d1dddb595207b30fe1682ed7c",
    "modifier": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Store Movement",
@@ -21928,7 +21828,6 @@
    "modifier": null,
    "text_sha256": "47eeb98f3e65672ac419915efd69c466290e9f4bf1f13582ff990d3cbfe2f570",
    "options": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -22409,8 +22308,7 @@
    "structure_source": "model_v2",
    "text_sha256": "b05555636f163a9d9c050feef348b117495952415cab61c33f1fcfc65564317f",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.ryujin.feature.dragon_s_breath": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -22519,8 +22417,7 @@
    "structure_source": "model_v2",
    "text_sha256": "1088623ce4b9a47e12fe353349a22832cce18746ae91257fd51721c82f58cf0e",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.ryujin.feature.dragon_s_roar": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -22612,8 +22509,7 @@
    "structure_source": "model_v2",
    "text_sha256": "7f34d14317abeddbac08a661fd4cb1101a8edf4fcc4cf332aa36d3540fa44976",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.ryujin.feature.storm_step": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -22717,8 +22613,7 @@
    "structure_source": "model_v2",
    "text_sha256": "1dc7001a17bb578bf9fab8ed7a5d2a856f4974476a4cab45470a682bca2d26ab",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.ryujin.feature.ryujin_ascendant_form": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -22898,7 +22793,6 @@
    "modifier": null,
    "text_sha256": "b88adc94277751f1bd3612da47715dc5c566b00bb732eebffcfbf0c73d20f476",
    "options": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Dragon's Breath, Ascendant",
@@ -23251,7 +23145,6 @@
    "modifier": null,
    "text_sha256": "c90783124e74b0ad4e70db96abc9a717b6d4410e4c0929f94eccbb1bc29f5257",
    "options": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -25726,8 +25619,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "0922438e21c73c4e62f8ed9f12e5a406633d549a1d9b18fbc30e22c1f82aae70",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.seven_coiled_serpent_spine.feature.sixth_coil_crowned_serpent": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -25844,8 +25736,7 @@
    "structure_source": "model_v2",
    "text_sha256": "73454f92b852105e7b3b7bf70dfc4155b293a7b3ed27fb88b8879f62f384fa87",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.seven_coiled_serpent_spine.feature.seventh_coil_heaven_swallowing_serpent": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -25992,8 +25883,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "e33d846fd054455e67afcf80501b3d23b50d0d3175d73637f65c24e9257c1045",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.shinobi.feature.assassination": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -26410,8 +26300,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "2bc6728f1db7c6ba97da9c101480f0f6e7d44baab2cadcf3e2febbceefb71b5f",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.shinobi.feature.silent_step": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -26449,8 +26338,7 @@
    },
    "subpath_id": "tianxia.subpath.body.shinobi",
    "structure_source": "model_v2",
-   "text_sha256": "319dfda8d37580a73d7ac5c24e2f972d20b4f425a845cfe61a11f699668081c1",
-   "automation_coverage": "FULL"
+   "text_sha256": "319dfda8d37580a73d7ac5c24e2f972d20b4f425a845cfe61a11f699668081c1"
   },
   "tianxia.subpath.body.shinobi.feature.vanishing_flesh": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -26640,8 +26528,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "9fcb2f66ef892f0de2193b7bc4b8544993d65e149d6cc6a69e0ed2ad1cd70bc9",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.sky_treading_tendon_school.feature.thousand_mile_legs": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -26754,8 +26641,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "a0dd3c530d1e570ab16046135b4df686466490f9fec93ec51161e40b52a16419",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.sky_treading_tendon_school.feature.heaven_kicking_leg": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -26882,8 +26768,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "b5ee6cd74dff52a05524bcd73b998cab4064eee4a8f2288c1b02cc8e89bed5b3",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.sky_treading_tendon_school.feature.body_crosses_heaven": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -27019,8 +26904,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "e8c9141682596af207bb5403340ba6297f2fda8353097c8c99138a80ac2e848d",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.sky_treading_tendon_school.feature.pursuit_without_horizon": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -27093,8 +26977,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "6d81e557143c34f63bea4c1fde7a65803a0a3271c68292cb725a8caf39069072",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.still_water_draw_body.feature.drawn_from_stillness": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -27204,8 +27087,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "d689c261b4fdce2d4c7391a6700f144e58e5e8f4e4c628e7c466cb34f6867a66",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.still_water_draw_body.feature.moon_reflected_before_motion": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -27378,8 +27260,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "a35942acc374b961b822e05e2c63e458d6ff9ee16a5516c9146c7af8f60b03ac",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.still_water_draw_body.feature.empty_scabbard_step": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -27460,8 +27341,7 @@
    "structure_source": "model_v2",
    "text_sha256": "42e09930dfb6e61479dcc282df3c590b7a7bd4228976c17193798de029faf15c",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.still_water_draw_body.feature.heaven_divided_before_sound": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -27643,8 +27523,7 @@
    "structure_source": "model_v2",
    "text_sha256": "e179bbb14c65ad0f1f1fbfa2c3f8fa463ad428b3ccf04666f8c7030dbecaa3a1",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.stone_fist.feature.breaking_fist": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -27693,8 +27572,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "a71038047fbd1c3908b2a1a2846896492e38fe095e21a6fa4a24e5fd711a8a74",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.stone_fist.feature.overwhelming_blow": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -27909,8 +27787,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "e99883de3e53ac200173c91470fc0122e1b8f0e36e95d57f85fafeb7fd5787a0",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.stone_fist.feature.shattering_palm": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -28031,8 +27908,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "e6447043f319f68e420efed6437853e39d5d82453cea1e13c92c8d876fd52a9f",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.stone_fist.feature.heaven_cracking_blow": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -28150,8 +28026,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "2027675c2b0e2ce1a11dd7859218dd8b87eff2dd20d04b8ada197c5273585e8d",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.stone_fist.feature.earth_shattering_fist": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -28281,8 +28156,7 @@
    "structure_source": "model_v2",
    "text_sha256": "085de85ec48b6563bb9c2cbf77cb028546eb9c7c096e0fbb16335434ab0f226e",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.sumo.feature.ring_breaker": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -28460,8 +28334,7 @@
    "structure_source": "model_v2",
    "text_sha256": "7d40352b023382aacc7a1b30b408945d8e2d1f6fe270bf70940fa1200c2218c1",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.sumo.feature.immovable_god": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -28577,7 +28450,6 @@
    "modifier": null,
    "text_sha256": "cb82fd91fe8df52f83af52ddd9530f046a02bbbca43c09c39b90018d894c781e",
    "options": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -28629,8 +28501,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "79db6f07f08255137f4b2a9428b0321310d96e950642cd0df7d32871dd87f681",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.sun_piercing_bow_body.feature.bow_body": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -28676,8 +28547,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "8dd8065d8c37f37ddd736c389437a97951bd39883fe777df98a5b4793581b606",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.sun_piercing_bow_body.feature.meridian_overdraw": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -28853,8 +28723,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "05db083fa1fccd2fff642998d6bbb164c1be1c12144b4a3bbccfabcebd991f44",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.sun_piercing_bow_body.feature.sky_pinning_arrow": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -28958,8 +28827,7 @@
    "structure_source": "model_v2",
    "text_sha256": "ab78830d74df09ccc96bcb13a99e40a1ef37e96b47c9d330ef818e55bafde4a9",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.sun_piercing_bow_body.feature.star_piercing_shot": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -29083,7 +28951,6 @@
    "text_sha256": "1668652ec8cc648804143c96bba5e86c014fe8f485b46e63db503eb010b529ea",
    "modifier": null,
    "options": null,
-   "automation_coverage": "FULL",
    "ignores_cover": true
   },
   "tianxia.subpath.body.ten_thousand_parasite_vessel.feature.internal_brood": {
@@ -29235,7 +29102,6 @@
    "modifier": null,
    "text_sha256": "d91f8c0b6bcb3967615977b0699227cfe2ac7fd2e20bd0ecc1bfa1f8b92b2f2f",
    "options": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -29704,8 +29570,7 @@
    "structure_source": "model_v2",
    "text_sha256": "99390578c677087722fe85a92c20a4367cff96bfd01756bb88a80d30d6e0136b",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.ten_thousand_parasite_vessel.feature.parasite_sovereignty": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -29811,8 +29676,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "d756567e85cdca9f56fb44e68cae2094aa02faa70a9be9013571d1e267d190ca",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.ten_thousand_parasite_vessel.feature.brood_substitution": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -29884,8 +29748,7 @@
    "structure_source": "model_v2",
    "text_sha256": "795db8ca7f5911f3039bd71a86ced62ca426a3fd619fd57e055be2fb39e729f0",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.ten_thousand_parasite_vessel.feature.ten_thousand_worm_demon_body": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -29978,7 +29841,6 @@
    "text_sha256": "b7da62c0d58fd4a8f475954f58153d3db50d249957635d1c563297ccfc629143",
    "modifier": null,
    "options": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Brood Tide",
@@ -30199,7 +30061,6 @@
    "modifier": null,
    "text_sha256": "428c373d6a1951472a11abd1a9708b486a0a51d75d76e0e97c7a2cad8f623936",
    "options": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -31224,8 +31085,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "61809d83594ea5b022afffd60fbf70b9295d5d963c6fff204321b1c521a6e74b",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.thousand_eyed_calamity_body.feature.eye_beneath_the_skin": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -31305,8 +31165,7 @@
    "structure_source": "model_v2",
    "text_sha256": "aff50af4f15fdcf14e8b90ccde326cbc4b29063f3db6b2c68585fd70c4977640",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.thousand_eyed_calamity_body.feature.hundred_eyes_open": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -31458,8 +31317,7 @@
    "structure_source": "model_v2",
    "options": null,
    "text_sha256": "e8c2cda88b460cacba9a4f4a4151dd4b62d11bae31f8c70b6baeddcba6673d35",
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   },
   "tianxia.subpath.body.thousand_eyed_calamity_body.feature.thousand_eyed_revelation": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -31638,7 +31496,6 @@
    "text_sha256": "6a8214db6ecda7103e793bca60f6054534e73473544c745ce3ab843f15b18eb0",
    "modifier": null,
    "options": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Calamity Gaze",
@@ -31917,7 +31774,6 @@
    "text_sha256": "e1385ed1f0f0b27068ac4f42ee43c03870fb7e7ef15fc1d604d8f01120647ed3",
    "modifier": null,
    "options": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -32246,7 +32102,6 @@
    "modifier": null,
    "text_sha256": "6cac58ee086f262f92d16e454498caeca6364a39dc0183b42ec0b3e98238e407",
    "options": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -32528,7 +32383,6 @@
    "text_sha256": "bf6076e0042d49df801ffd34eaf35d745efdcc65bf8732c803e653d93e5b8a03",
    "modifier": null,
    "options": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Guardian at the Gate",
@@ -32615,7 +32469,6 @@
    "modifier": null,
    "text_sha256": "ef4f8b083fe6fc6e4e712540f80947f216633874cbce8a47e7c8a619ac2fb3b7",
    "options": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -32871,7 +32724,6 @@
    "text_sha256": "56a8feb05b95a55ed9a3a0754c52b215dab2a6611f9b0a06c05a252c4575923a",
    "modifier": null,
    "options": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -33102,7 +32954,6 @@
    "text_sha256": "de9c9bca502867441cb024c1ddc8d1b012eb3c1f06b8152ea148b920b1d5f8de",
    "modifier": null,
    "options": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -33298,8 +33149,7 @@
    "structure_source": "model_v2",
    "text_sha256": "9e85812a3cbaa4fb42d37e39861812c868b6ac4520d0043793dc34a63f46b26d",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.white_elephant_sovereign_body.feature.sovereign_frame": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -33392,8 +33242,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "1404c7f50c55aca31fb6030684f98d329f6496378bf9047914eee766883174c2",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.white_elephant_sovereign_body.feature.shelter_beneath_the_tusks": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -33511,8 +33360,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.white_elephant_sovereign_body.feature.the_body_remembers": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -33594,8 +33442,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "7e764dc1470a7ba749d5e7cb2a75eb5ac3aea74398525bf20733ee56f2d1a951",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.white_elephant_sovereign_body.feature.mountain_walking_sovereign": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -33703,7 +33550,6 @@
    "text_sha256": "2b49ead41642f4b7b7bbc590e0d2e775b93cd81383ee1075c59a97a542c13a14",
    "modifier": null,
    "options": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Return to Normal Size",
@@ -33956,7 +33802,6 @@
    "modifier": null,
    "text_sha256": "25ea70fb9f752893f551d9e592cd1881de73fb37a337632c6fd6a8c7ee3dcfb0",
    "options": null,
-   "automation_coverage": "FULL",
    "while_active": null
   },
   "tianxia.subpath.body.white_heron_crescent_body.feature.crescent_body_integration": {
@@ -34091,7 +33936,6 @@
    "modifier": null,
    "text_sha256": "f43cb57b736f04c0f26da1779e31c4a1004ad494bf85bd112bcc2b19924cc35c",
    "options": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -34471,8 +34315,7 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "dd1f99b16cbc548bcafadc3ca35058ce06f6701dc7f02646d0204f53ba212ca2",
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.white_heron_crescent_body.feature.one_legged_guard": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -34607,8 +34450,7 @@
    "structure_source": "model_v2",
    "options": null,
    "text_sha256": "c4ca8555ff93df3f6a290a26c79f81f85427e8e25ed8202b27a0e2c212eb8c09",
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   },
   "tianxia.subpath.body.white_heron_crescent_body.feature.moon_over_the_reed_sea": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -34806,8 +34648,7 @@
    "structure_source": "model_v2",
    "text_sha256": "c4ca907df18ce76b60bb513901728907248503bacbcc0cd344cda33bb58f282a",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.yamabushi.feature.avatar_of_the_mountain": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -34960,8 +34801,7 @@
    "structure_source": "model_v2",
    "text_sha256": "a21c933b0e443a3865da4219832b54394c21b2d3f802afa788c9aaa02cb0d31b",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   }
  }
 }

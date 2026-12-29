@@ -60,7 +60,6 @@
    },
    "target": null,
    "min_cl": 10,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Shatter the Outer Shell",
@@ -162,8 +161,7 @@
    },
    "target": null,
    "free": true,
-   "min_cl": 10,
-   "automation_coverage": "FULL"
+   "min_cl": 10
   },
   "tianxia.talent.glass.living_pane_sutra_spell_line_crack#spell_line_crack": {
    "text_sha256": "446b35d5b856911bf41cd83fcb6c11067e2d18d1454984b6451b91404db74dc4",
@@ -275,8 +273,7 @@
    },
    "target": null,
    "min_cp_cost": null,
-   "min_cl": 10,
-   "automation_coverage": "FULL"
+   "min_cl": 10
   }
  }
 }

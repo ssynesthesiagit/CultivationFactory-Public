@@ -1067,7 +1067,6 @@ def forge_request(sheet: dict[str, Any], design: dict[str, Any], talent_rows: It
             continue
         aspects[aspect_id] = record.get("owning_canonical_aspect_name") or aspect_id.split(".")[-1].replace("_", " ").title()
         row = {"talent_id": talent_id, "aspect_id": aspect_id, "display_name": record.get("display_name") or talent_id,
-                     "record_hash": str(record.get("record_commitment_sha256") or "")[:64],
                      "source": {"source_id": source.get("source_pack"), "path": source["source_path"], "anchor": source.get("source_anchor"),
                                 "source_hash": source["source_file_sha256"]},
                      "published_text": str(record.get("full_description") or "")[:4000]}

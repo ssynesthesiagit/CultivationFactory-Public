@@ -73,8 +73,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.055.great_circulation_lift_the_knees": {
    "text_sha256": "bad8b36972331dbefd98076873a77e9f58b0a314981eea63f7b41d40ac552aac",
@@ -98,7 +97,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

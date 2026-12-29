@@ -159,7 +159,6 @@
     "kind": "minutes"
    },
    "min_cl": 15,
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -333,8 +332,7 @@
     }
    ],
    "options": [],
-   "min_cl": 10,
-   "automation_coverage": "FULL"
+   "min_cl": 10
   },
   "tianxia.talent.ash.ash_clone": {
    "text_sha256": "82496e14c7d1823f49d1b655849bf03b72a8f5ea71c6981f969ec19c129478c2",
@@ -422,8 +420,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "min_cl": 10,
-   "automation_coverage": "FULL"
+   "min_cl": 10
   },
   "tianxia.talent.ash.ash_form": {
    "text_sha256": "4147c415f5143db993c0edc08ccdecb7beac55c7a312689696fee1370cdd30b3",
@@ -526,8 +523,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "min_cl": 5,
-   "automation_coverage": "FULL"
+   "min_cl": 5
   },
   "tianxia.talent.ash.ash_sovereign_incarnation": {
    "text_sha256": "4e9aceb68a3477c5a359135056810ffbc5f4c778a7255ddd6d64d8b582e48970",
@@ -666,7 +662,6 @@
     "kind": "minutes"
    },
    "min_cl": 15,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -753,8 +748,7 @@
     "concentration": false
    },
    "range": null,
-   "area": null,
-   "automation_coverage": "FULL"
+   "area": null
   }
  }
 }

@@ -32,7 +32,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "free": true,
    "options": [
     {
@@ -112,7 +111,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": "once_per_short_rest"
   },
   "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation#buried_foundation_remembers": {
@@ -133,7 +131,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

@@ -54,7 +54,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.thunder_swallowed_marrow.back_along_the_iron": {
@@ -112,8 +111,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.thunder_swallowed_marrow.draw_the_nail": {
    "text_sha256": "6cd97e4aa157956012ef0b968227535a22141d6e9dd4d469e77dba0216891803",
@@ -166,8 +164,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.thunder_swallowed_marrow.refined_a_longer_spark": {
    "text_sha256": "2a55346265896c73b1c3b695d8eae7e33491a9d9361989ab9960aaa6733c515a",
@@ -191,7 +188,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -244,7 +240,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -346,8 +341,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.thunder_swallowed_marrow.storm_in_the_shin": {
    "text_sha256": "40de12bed46d441703f47ae77417d114be2002796f6711e0d32e25381898b7fb",
@@ -370,8 +364,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.thunder_swallowed_marrow.generate_caught_bolt": {
    "text_sha256": "77e7220bc9b7eb6c089eeb9242756d984231ce19b31203e2a9274174831411dc",
@@ -394,8 +387,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

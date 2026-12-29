@@ -23,7 +23,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:214",
    "origin": "reviewed",
    "tags": [
@@ -53,7 +52,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:215",
    "origin": "reviewed",
    "tags": [
@@ -84,7 +82,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:92",
    "origin": "reviewed",
    "upgrades": [
@@ -184,7 +181,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:93",
    "origin": "reviewed",
    "upgrades": [
@@ -242,7 +238,6 @@
      "applies_to": "self"
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:181",
    "origin": "reviewed"
   },
@@ -336,7 +331,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:182",
    "origin": "reviewed"
   },
@@ -378,7 +372,6 @@
      }
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:79",
    "origin": "reviewed"
   },
@@ -399,7 +392,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:120",
    "origin": "reviewed",
    "options": null,
@@ -423,7 +415,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:121",
    "origin": "reviewed",
    "options": null,
@@ -447,7 +438,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:157",
    "origin": "reviewed",
    "options": null,
@@ -471,7 +461,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/02_alchemy.md:158",
    "origin": "reviewed",
    "options": null,
@@ -503,7 +492,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:92",
    "origin": "reviewed"
   },
@@ -545,7 +533,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:93",
    "origin": "reviewed"
   },
@@ -566,7 +553,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:75",
    "origin": "reviewed",
    "options": null,
@@ -649,7 +635,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/07_beastmastery.md:76",
    "origin": "reviewed",
    "options": null,
@@ -678,7 +663,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:173",
    "origin": "reviewed",
    "modifier": {
@@ -723,7 +707,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/08_beauty.md:174",
    "origin": "reviewed"
   },
@@ -781,7 +764,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:79",
    "origin": "reviewed",
    "answers": [
@@ -879,7 +861,6 @@
      "melee": true
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:82",
    "origin": "reviewed",
    "modifier": null,
@@ -948,7 +929,6 @@
      }
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:86",
    "origin": "reviewed",
    "free": true
@@ -975,7 +955,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:87",
    "origin": "reviewed",
    "upgrades": [
@@ -1054,7 +1033,6 @@
      }
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/09_berserker.md:88",
    "origin": "reviewed",
    "free": true
@@ -1103,7 +1081,6 @@
      "end": true
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:108",
    "origin": "reviewed",
    "upgrades": [
@@ -1210,7 +1187,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:109",
    "origin": "reviewed"
   },
@@ -1237,7 +1213,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:98",
    "origin": "reviewed",
    "upgrades": [
@@ -1357,7 +1332,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:99",
    "origin": "reviewed",
    "upgrades": [
@@ -1450,7 +1424,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:103",
    "origin": "reviewed"
   },
@@ -1500,7 +1473,6 @@
      }
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:104",
    "origin": "reviewed",
    "upgrades": [
@@ -1603,7 +1575,6 @@
      "while": "bell_hammer"
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:170",
    "origin": "reviewed",
    "upgrades": [
@@ -2092,7 +2063,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:171",
    "origin": "reviewed",
    "options": null,
@@ -2116,7 +2086,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:172",
    "origin": "reviewed",
    "options": null,
@@ -2140,7 +2109,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:117",
    "origin": "reviewed",
    "options": null,
@@ -2164,7 +2132,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:118",
    "origin": "reviewed",
    "options": null,
@@ -2233,7 +2200,6 @@
      "by": "self"
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:119",
    "origin": "reviewed"
   },
@@ -2267,7 +2233,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:146",
    "origin": "reviewed",
    "options": [
@@ -2373,7 +2338,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:147",
    "origin": "reviewed",
    "options": null,
@@ -2426,7 +2390,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:148",
    "origin": "reviewed",
    "upgrades": [
@@ -2476,7 +2439,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/10_blacksmith.md:149",
    "origin": "reviewed",
    "answers": [
@@ -2592,7 +2554,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:98",
    "origin": "reviewed"
   },
@@ -2626,7 +2587,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/11_blood.md:99",
    "origin": "reviewed"
   },
@@ -2652,7 +2612,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:76",
    "origin": "reviewed"
   },
@@ -2678,7 +2637,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md:102",
    "origin": "reviewed"
   },
@@ -2712,7 +2670,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:124",
    "origin": "reviewed"
   },
@@ -2776,7 +2733,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:107",
    "origin": "reviewed",
    "free": true
@@ -2834,7 +2790,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/17_destruction.md:107",
    "origin": "reviewed"
   },
@@ -2860,7 +2815,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:140",
    "origin": "reviewed"
   },
@@ -2914,7 +2868,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:141",
    "origin": "reviewed",
    "preparation_time": "1 hour"
@@ -2943,7 +2896,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:105",
    "origin": "reviewed",
    "upgrades": [
@@ -3109,7 +3061,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:106",
    "origin": "reviewed"
   },
@@ -3138,7 +3089,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:138",
    "origin": "reviewed"
   },
@@ -3167,7 +3117,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:139",
    "origin": "reviewed"
   },
@@ -3213,7 +3162,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:140",
    "origin": "reviewed"
   },
@@ -3286,7 +3234,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/20_drunken_style.md:141",
    "origin": "reviewed",
    "tags": [
@@ -3404,7 +3351,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/22_earth.md:133",
    "origin": "reviewed",
    "tags": [
@@ -3464,7 +3410,6 @@
      "cp": 0
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:121",
    "origin": "reviewed"
   },
@@ -3507,7 +3452,6 @@
      "origin": "reviewed"
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:122",
    "origin": "reviewed",
    "while_active": [
@@ -3583,7 +3527,6 @@
      "flat": 1
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/24_fate.md:123",
    "origin": "reviewed",
    "preparation_time": null,
@@ -3765,7 +3708,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/28_force.md:110",
    "origin": "reviewed"
   },
@@ -3791,7 +3733,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/29_formations.md:135",
    "origin": "reviewed"
   },
@@ -3817,7 +3758,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/29_formations.md:136",
    "origin": "reviewed"
   },
@@ -3843,7 +3783,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/29_formations.md:137",
    "origin": "reviewed"
   },
@@ -3869,7 +3808,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:110",
    "origin": "reviewed"
   },
@@ -3898,7 +3836,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:89",
    "origin": "reviewed",
    "upgrades": [
@@ -3967,7 +3904,6 @@
      }
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:89",
    "origin": "reviewed"
   },
@@ -4045,7 +3981,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/30_glass.md:127",
    "origin": "reviewed",
    "tags": [
@@ -4096,7 +4031,6 @@
      "choice_name": "who came with you, touching you"
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:121",
    "origin": "reviewed",
    "tags": [
@@ -4179,7 +4113,6 @@
      "on_miss": []
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/32_guardian.md:98",
    "origin": "reviewed",
    "free": true
@@ -4201,7 +4134,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:81",
    "origin": "reviewed",
    "options": null,
@@ -4225,7 +4157,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:82",
    "origin": "reviewed",
    "options": null,
@@ -4350,7 +4281,6 @@
      }
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:74",
    "origin": "reviewed"
   },
@@ -4448,7 +4378,6 @@
      "stance": "helpful"
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:75",
    "origin": "reviewed"
   },
@@ -4482,7 +4411,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:76",
    "origin": "reviewed"
   },
@@ -4519,7 +4447,6 @@
     "text": "One creature"
    },
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:95",
    "origin": "reviewed",
    "options": [
@@ -4689,7 +4616,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/38_imbuement.md:95",
    "origin": "reviewed"
   },
@@ -4739,7 +4665,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:99",
    "origin": "reviewed"
   },
@@ -4773,7 +4698,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:100",
    "origin": "reviewed"
   },
@@ -4807,7 +4731,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/39_ink.md:101",
    "origin": "reviewed",
    "options": [
@@ -4900,7 +4823,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:75",
    "origin": "reviewed"
   },
@@ -4926,7 +4848,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/41_jester.md:75",
    "origin": "reviewed"
   },
@@ -4995,7 +4916,6 @@
      }
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:76",
    "origin": "reviewed"
   },
@@ -5029,7 +4949,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:76",
    "origin": "reviewed"
   },
@@ -5063,7 +4982,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:97",
    "origin": "reviewed"
   },
@@ -5129,7 +5047,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/42_karma.md:97",
    "origin": "reviewed",
    "preparation_time": "10 minutes"
@@ -5156,7 +5073,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:106",
    "origin": "reviewed"
   },
@@ -5182,7 +5098,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/50_poison.md:107",
    "origin": "reviewed"
   },
@@ -5292,7 +5207,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:89",
    "origin": "reviewed",
    "upgrades": [
@@ -5368,7 +5282,6 @@
      }
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:91",
    "origin": "reviewed"
   },
@@ -5461,7 +5374,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:93",
    "origin": "reviewed"
   },
@@ -5570,7 +5482,6 @@
      "applies_to": "creatures_in_area"
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:94",
    "origin": "reviewed"
   },
@@ -5620,7 +5531,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/55_radiance.md:96",
    "origin": "reviewed"
   },
@@ -5641,7 +5551,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md:93",
    "origin": "reviewed",
    "options": null,
@@ -5665,7 +5574,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md:94",
    "origin": "reviewed",
    "options": null,
@@ -5689,7 +5597,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md:95",
    "origin": "reviewed",
    "options": null,
@@ -5713,7 +5620,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md:96",
    "origin": "reviewed",
    "options": null,
@@ -5737,7 +5643,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md:97",
    "origin": "reviewed",
    "options": null,
@@ -5761,7 +5666,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md:98",
    "origin": "reviewed",
    "options": null,
@@ -5785,7 +5689,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md:99",
    "origin": "reviewed",
    "options": null,
@@ -5837,7 +5740,6 @@
      "origin": "model_v2"
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:68",
    "origin": "reviewed"
   },
@@ -5875,7 +5777,6 @@
      "type": "summon"
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:69",
    "origin": "reviewed"
   },
@@ -5926,7 +5827,6 @@
      "advantage": "lower_realm"
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:70",
    "origin": "reviewed"
   },
@@ -5993,7 +5893,6 @@
      "origin": "model_v2"
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:71",
    "origin": "reviewed"
   },
@@ -6104,7 +6003,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:72",
    "origin": "reviewed"
   },
@@ -6203,7 +6101,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:73",
    "origin": "reviewed"
   },
@@ -6229,7 +6126,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:74",
    "origin": "reviewed",
    "modifier": {
@@ -6276,7 +6172,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:75",
    "origin": "reviewed"
   },
@@ -6321,7 +6216,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/65_sound.md:76",
    "origin": "reviewed",
    "modifier": {
@@ -6549,7 +6443,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:57",
    "origin": "reviewed"
   },
@@ -6613,7 +6506,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/68_spear.md:58",
    "origin": "reviewed"
   },
@@ -6737,7 +6629,6 @@
      "while": "avatar_hosting"
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:106",
    "origin": "reviewed",
    "tags": [
@@ -6771,7 +6662,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:110",
    "origin": "reviewed",
    "expression": {
@@ -6796,7 +6686,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:111",
    "origin": "reviewed",
    "options": null,
@@ -6823,7 +6712,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:112",
    "origin": "reviewed",
    "modifier": null,
@@ -6846,7 +6734,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:113",
    "origin": "reviewed",
    "options": null,
@@ -6870,7 +6757,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:114",
    "origin": "reviewed",
    "options": null,
@@ -6894,7 +6780,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:115",
    "origin": "reviewed",
    "options": null,
@@ -6918,7 +6803,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:116",
    "origin": "reviewed",
    "options": null,
@@ -7017,7 +6901,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:72",
    "origin": "reviewed"
   },
@@ -7137,7 +7020,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:73",
    "origin": "reviewed",
    "answers": [
@@ -7398,7 +7280,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:74",
    "origin": "reviewed",
    "while_active": [
@@ -7456,7 +7337,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:75",
    "origin": "reviewed"
   },
@@ -7562,7 +7442,6 @@
      "mode": "fly"
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:77",
    "origin": "reviewed"
   },
@@ -7652,7 +7531,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:78",
    "origin": "reviewed",
    "modifier": null
@@ -7687,7 +7565,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:79",
    "origin": "reviewed"
   },
@@ -7715,7 +7592,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:80",
    "origin": "reviewed",
    "modifier": null
@@ -7790,7 +7666,6 @@
      "on_success": []
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:95",
    "origin": "reviewed"
   },
@@ -7824,7 +7699,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:97",
    "origin": "reviewed"
   },
@@ -7853,7 +7727,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:160",
    "origin": "reviewed",
    "upgrades": [
@@ -8054,7 +7927,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:161",
    "origin": "reviewed",
    "upgrades": [
@@ -8209,7 +8081,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:162",
    "origin": "reviewed"
   },
@@ -8235,7 +8106,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:163",
    "origin": "reviewed"
   },
@@ -8261,7 +8131,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:215",
    "origin": "reviewed"
   },
@@ -8295,7 +8164,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:216",
    "origin": "reviewed"
   },
@@ -8321,7 +8189,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:217",
    "origin": "reviewed",
    "modifier": null,
@@ -8595,7 +8462,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:218",
    "origin": "reviewed"
   },
@@ -8664,7 +8530,6 @@
      "count": "1"
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:171",
    "origin": "reviewed"
   },
@@ -8690,7 +8555,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/80_wax.md:172",
    "origin": "reviewed"
   },
@@ -9005,7 +8869,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:86",
    "origin": "reviewed"
   },
@@ -9065,7 +8928,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:87",
    "origin": "reviewed",
    "answers": [
@@ -9214,7 +9076,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:88",
    "origin": "reviewed"
   },
@@ -9257,7 +9118,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:61",
    "origin": "reviewed",
    "pick_of": "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit#profile_specialist"
@@ -9287,7 +9147,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:63",
    "origin": "reviewed",
    "modifier": null
@@ -10039,7 +9898,6 @@
      "group": "fei_biao"
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:64",
    "origin": "reviewed",
    "modifier": null,
@@ -10314,7 +10172,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:63",
    "origin": "reviewed"
   },
@@ -10404,7 +10261,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:65",
    "origin": "reviewed"
   },
@@ -10482,7 +10338,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:67",
    "origin": "reviewed"
   },
@@ -10611,7 +10466,6 @@
      "by": "self"
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:68",
    "origin": "reviewed",
    "modifier": null
@@ -10640,7 +10494,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:69",
    "origin": "reviewed",
    "modifier": null
@@ -10731,7 +10584,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:70",
    "origin": "reviewed"
   },
@@ -10757,7 +10609,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/01_air.md:80",
    "origin": "reviewed"
   },
@@ -10778,7 +10629,6 @@
    "duration": null,
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md:80",
    "origin": "reviewed",
    "options": null,
@@ -10885,7 +10735,6 @@
      "name": "Court Between Breaths"
     }
    ],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/69_spirit_companions.md:109",
    "origin": "reviewed",
    "tags": [
@@ -10914,7 +10763,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/70_stars.md:98",
    "origin": "reviewed"
   },
@@ -10940,7 +10788,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/81_weapons.md:62",
    "origin": "reviewed"
   }

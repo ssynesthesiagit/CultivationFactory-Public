@@ -63,7 +63,7 @@ def test_creation_time_forging_accepts_authority_bound_base_abilities(tmp_path):
     poison = MECHANICS["POISON_BASE_DELIVER_THE_DOSE"]
     source_row = lambda effect: {
         "talent_id": effect["mechanic_id"], "aspect_id": effect["aspect_id"],
-        "display_name": effect["name"], "record_hash": effect["source"]["text_sha256"],
+        "display_name": effect["name"],
         "source": {"source_id": "typed_mechanics_authority", "path": effect["source"]["path"],
                    "source_hash": effect["source"]["text_sha256"]},
         "published_text": json.loads((TYPED_AUTHORITY.parent / "typed_mechanics" / "rules_text.json").read_bytes())[effect["mechanic_id"]],

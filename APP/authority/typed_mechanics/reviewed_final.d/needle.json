@@ -72,8 +72,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques": {
    "text_sha256": "df44f4aac7f39c970d1ba78ec7a6155d609468d155b773453fc72518b3937f74",
@@ -91,8 +90,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques#heart_stopping_reversal": {
    "text_sha256": "9b6daa1ee57a4188e91eb84d6f89caf4b14760ba0a9e2998c7eea6c870945120",
@@ -182,7 +180,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Guard",
     "Nascent Soul"
@@ -252,7 +249,6 @@
    "duration": {
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "reach",
     "feet": 5,
@@ -295,8 +291,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.the_piercing_needle.core_needle_arts#shadow_strike": {
    "text_sha256": "31ff84f8c81574ac2000adea3735ce02cdf4035d74cf39976261c0ae33917fd2",
@@ -341,7 +336,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Exploit"
    ]
@@ -392,7 +386,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Exploit"
    ]
@@ -435,8 +428,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#wide_open": {
    "text_sha256": "06f08c824d0f892dac96a0500602cf8c2d1fe147b25939158d66f4cdf6e5eb22",
@@ -458,8 +450,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.the_piercing_needle.zero_motion_duelist_zenith_sovereign_needle_incarnation": {
    "text_sha256": "12d4eea1a92e33beb0a848d0118c5169da47f1cb89542f62ee2e0032cebc8f5a",
@@ -575,7 +566,6 @@
     "kind": "minutes"
    },
    "name": "Zero-Motion Duelist Zenith *(Sovereign Needle Incarnation — Grounded Grandmaster)*",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]

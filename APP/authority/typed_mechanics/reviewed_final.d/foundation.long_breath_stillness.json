@@ -63,7 +63,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.long_breath_stillness.read_the_string": {
@@ -108,8 +107,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.long_breath_stillness.narrow_the_world": {
    "text_sha256": "53b6097697c1d6abeabee5250c207929ad7462f8cf60d033a32c6425be9f01c9",
@@ -176,8 +174,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.long_breath_stillness.refined_deep_draw": {
    "text_sha256": "e7fa4b7e764372843f5401657009841652d4c322369f7452025c186bdae5bbc9",
@@ -201,7 +198,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -233,7 +229,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -347,8 +342,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.long_breath_stillness.room_between_ribs": {
    "text_sha256": "128e592e56b991a0f4f75096775edaffd4d236ff708bb94bad24257d8804bc7e",
@@ -371,8 +365,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.long_breath_stillness.turn_edgewise": {
    "text_sha256": "38d32764a5ac4086aacbfcd736895311a4ca5c72d8dfd6ddc07b7baef71fadab",
@@ -395,8 +388,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.long_breath_stillness.generate_held_breath": {
    "text_sha256": "ab7d46acd569788617e9bcf1916cd028fa688f860bca118fb04dcb154967926d",
@@ -419,8 +411,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

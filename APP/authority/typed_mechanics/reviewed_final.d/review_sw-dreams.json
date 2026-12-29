@@ -149,8 +149,7 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "tianxia.talent.dreams.dream_prison_slumber": {
    "text_sha256": "5e3dc89f95fcaeacb075fd8346e13686fce3da291bbc0ad0e8ed08d6b944e409",
@@ -237,8 +236,7 @@
    "target": {
     "text": "One creature bearing your Dream Seed",
     "requires_mark": "Dream Seed"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.dreams.nightmare_chain_nightmare": {
    "text_sha256": "1a52dc6c5cbc121422a8620b6da6b38aea396ca2db2181f900ba0527f28ecd27",
@@ -394,8 +392,7 @@
    "target": {
     "text": "One creature bearing your Dream Seed",
     "requires_mark": "Dream Seed"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.dreams.nightmare_glimpse_nightmare": {
    "text_sha256": "5520965e44fb7106e4a750819a9e1d2534062ccdf60ed5d197e22b165d33366d",
@@ -529,8 +526,7 @@
     "requires_mark": "Dream Seed",
     "requires_condition": "drowsy",
     "text": "One Seeded or Drowsy foe"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.dreams.dream_beast": {
    "text_sha256": "658d8a2a756cf0b863ca8cc378d6d25550f70e4a211e551e4d33a029bd74f40b",
@@ -567,8 +563,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.dreams.dream_sovereign_incarnation_sovereign_form": {
    "text_sha256": "a9e45c64a3f2666b53181979f38e58a2762ecbdc3ddea844f4c5db2250e0c973",
@@ -668,7 +663,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -843,7 +837,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -978,7 +971,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Impossible Angle Counter",
@@ -1158,8 +1150,7 @@
     "Not typed in this row: Empty Cup Stance (authority/bible/02_aspects_of_the_dao/20_drunken_style.md:90).",
     "Not typed in this row: Drunken Monkey Theft of Balance (authority/bible/02_aspects_of_the_dao/20_drunken_style.md:91).",
     "Not typed in this row: Broken Gourd Recovery (1/SR, Expend Focus) (authority/bible/02_aspects_of_the_dao/20_drunken_style.md:92)."
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.drunken_style.afterimage_sway_laughing_qi_misdirection#laughing_qi_misdirection": {
    "text_sha256": "e8086297ebcc892bd5c6d30ead17231777e3fedef54e5c0b6c51f2ba467bb089",
@@ -1205,8 +1196,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.drunken_style.heaven_trips_over_you_strike_from_the_missing_step#strike_from_the_missing_step": {
    "text_sha256": "1ca7b435bf46b3f62c0e3e7de71a11043e8bf4094ece37ce5cb724f30b08af2b",
@@ -1328,7 +1318,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1438,8 +1427,7 @@
     "concentration": false
    },
    "target": null,
-   "min_cl": 10,
-   "automation_coverage": "FULL"
+   "min_cl": 10
   },
   "tianxia.talent.drunken_style.sovereign_chaos_step_grandmaster_martial_tempo_apex": {
    "text_sha256": "db9152c4b614c4a679d3826bc5f472eefd7c1ccbc9707c66b8319fd5e90c678a",
@@ -1559,7 +1547,6 @@
    "target": null,
    "min_cl": 15,
    "name": "Sovereign Chaos-Step Grandmaster *(Martial Tempo Apex — Grounded)*",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "activation": {
@@ -1604,8 +1591,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   }
  }
 }

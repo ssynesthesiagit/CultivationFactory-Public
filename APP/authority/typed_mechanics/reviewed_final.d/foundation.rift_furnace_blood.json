@@ -65,7 +65,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.rift_furnace_blood.slag_coat": {
@@ -113,8 +112,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.rift_furnace_blood.open_the_seam": {
    "text_sha256": "145d7a3a1271431854534d4a7a8ce5c4a345d329d50c60b405d8fabebaf17129",
@@ -181,8 +179,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.rift_furnace_blood.refined_thick_crust": {
    "text_sha256": "09753e50efde185eed72607c06d1af41ab4d7c32de06bd845f7a75dbab90c981",
@@ -206,7 +203,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -253,7 +249,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -348,8 +343,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.rift_furnace_blood.stone_crucible": {
    "text_sha256": "6aba359eb4bedacd4881217522cc4dad1db7a603a65a07dc04660373e1302246",
@@ -372,8 +366,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.rift_furnace_blood.generate_buried_heat": {
    "text_sha256": "6f9ee2f879d962ac238576bb9185235b1644343e23a27aad3a853d97b1070cea",
@@ -396,8 +389,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

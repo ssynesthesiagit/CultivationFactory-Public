@@ -24,8 +24,7 @@
    "options": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "text_sha256": "06f4701cc37929f7ab5cc3ca7decf6f401cf0db8775e87cc81902700975d29cd",
-   "automation_coverage": "FULL"
+   "text_sha256": "06f4701cc37929f7ab5cc3ca7decf6f401cf0db8775e87cc81902700975d29cd"
   },
   "insight.brush-armed-guard": {
    "effects": [
@@ -79,8 +78,7 @@
    "options": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "text_sha256": "4fb4ae8f3b34b7e2e9b30915fe9b58531ea9cdf1b97826aed385bd423c2dafef",
-   "automation_coverage": "FULL"
+   "text_sha256": "4fb4ae8f3b34b7e2e9b30915fe9b58531ea9cdf1b97826aed385bd423c2dafef"
   }
  }
 }

@@ -23,8 +23,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_SMOKE_CINDER_WISP": {
    "effects": [
@@ -132,8 +131,7 @@
    },
    "text_sha256": "7385e26cfdfe4c9095aa616177a9dc510754cd86559b4edb2b5e62848d8ee8e0",
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#black_lung_cloud": {
    "effects": [],
@@ -177,7 +175,6 @@
    },
    "target": null,
    "text_sha256": "22c5d905ad32df4f9e3c330a054fb85f75debb907bca7777302578e683621cfc",
-   "automation_coverage": "FULL",
    "trigger": null,
    "upgrades": [
     {
@@ -414,8 +411,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "48370828d6416ef74a20b855c3965f9e3d1540dd1d1e6a6b1c49e94b35070691",
-   "automation_coverage": "FULL"
+   "text_sha256": "48370828d6416ef74a20b855c3965f9e3d1540dd1d1e6a6b1c49e94b35070691"
   },
   "tianxia.talent.smoke.incense_body_of_the_vanishing_witness_subterfuge_mist_apex": {
    "effects": [
@@ -539,7 +535,6 @@
    },
    "target": null,
    "text_sha256": "06ae54b819e218a7660c679190634a3b9420289c22eea33722e475bf481d505b",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -650,7 +645,6 @@
    },
    "target": null,
    "text_sha256": "4870fe357fe80e1c7bb870fe5c8d9244e38b6f6979d8f287c6595307ce4ae46a",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -738,8 +732,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "6d71af73bc8b6d7da6555bd2a39476b8421ce51732786f5adf7a945f4c6cc939",
-   "automation_coverage": "FULL"
+   "text_sha256": "6d71af73bc8b6d7da6555bd2a39476b8421ce51732786f5adf7a945f4c6cc939"
   },
   "tianxia.talent.sniper.core_precision_arts#severing_the_flight_line": {
    "effects": [
@@ -814,8 +807,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "246c762879550cfaced56113a484483150494a926a103a6fc8258e33520e8c7c",
-   "automation_coverage": "FULL"
+   "text_sha256": "246c762879550cfaced56113a484483150494a926a103a6fc8258e33520e8c7c"
   },
   "tianxia.talent.sniper.sovereign_marksmanship#shot_that_silences_the_bell": {
    "effects": [
@@ -878,7 +870,6 @@
    },
    "target": null,
    "text_sha256": "a583f702e3e079029230255a6364dac054d3ecfef165d2ce67013f15f6b7e161",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1358,7 +1349,6 @@
     "kind": "ranged",
     "special_attack": false
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Line Through the Escape",
@@ -1479,8 +1469,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "73668525126239d7c88bdb960a301e52313327d8eafbaa7dd9a58e23aa714a05",
-   "automation_coverage": "FULL"
+   "text_sha256": "73668525126239d7c88bdb960a301e52313327d8eafbaa7dd9a58e23aa714a05"
   },
   "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#bell_that_breaks_the_formation": {
    "effects": [
@@ -1629,8 +1618,7 @@
    "target": {
     "text": "One fragile object, lock, bottle, bell, or brittle barrier section"
    },
-   "text_sha256": "2172422a9419cffec58479c0f7f97cff527ab9d91ff930383833560d550df1a7",
-   "automation_coverage": "FULL"
+   "text_sha256": "2172422a9419cffec58479c0f7f97cff527ab9d91ff930383833560d550df1a7"
   },
   "TAL_SOUND_RESONANT_NOTE": {
    "effects": [
@@ -1796,8 +1784,7 @@
     "kind": "enemy",
     "text": "One creature or object you can perceive"
    },
-   "text_sha256": "69527b08837a87098c5c3f3a81231038a72a17ecb7433483b5998fa4b13581bb",
-   "automation_coverage": "FULL"
+   "text_sha256": "69527b08837a87098c5c3f3a81231038a72a17ecb7433483b5998fa4b13581bb"
   },
   "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#resonant_shatter": {
    "effects": [],
@@ -2036,8 +2023,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "fc8089a813d48ef027fbeb74dfb84e1c1e93af17d54b157b2548a6fb25e3aa3c",
-   "automation_coverage": "FULL"
+   "text_sha256": "fc8089a813d48ef027fbeb74dfb84e1c1e93af17d54b157b2548a6fb25e3aa3c"
   },
   "tianxia.talent.sound.thundering_voice_action_15_ft_cone_1_cp": {
    "effects": [
@@ -2210,8 +2196,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "60edd184c7895844a7a6898996e77b89dc4d466b7b848ca2a1024c514d58d9d1",
-   "automation_coverage": "FULL"
+   "text_sha256": "60edd184c7895844a7a6898996e77b89dc4d466b7b848ca2a1024c514d58d9d1"
   },
   "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#sonic_cage": {
    "effects": [
@@ -2309,8 +2294,7 @@
     "text": "One creature bearing your Resonance",
     "requires_mark": "Resonance"
    },
-   "text_sha256": "29a07b11bc743425f9b92c5d86e1053b9f80d02584c08e260c3764700a41ab13",
-   "automation_coverage": "FULL"
+   "text_sha256": "29a07b11bc743425f9b92c5d86e1053b9f80d02584c08e260c3764700a41ab13"
   },
   "tianxia.talent.sound.sound_sovereign_incarnation_resonance_apex": {
    "effects": [
@@ -2441,7 +2425,6 @@
    "target": null,
    "text_sha256": "6178daa73ac8a9a765eac9008731ec91462d1b863fbf525fc2047d81abd7ce71",
    "name": "Sound-Sovereign Incarnation *(Resonance Apex — Grounded Bell)*",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2680,8 +2663,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "13c3deba5ce462ac3bfe2414cf60937be222b626e90820fa8fa0d2a8d9b80fd5",
-   "automation_coverage": "FULL"
+   "text_sha256": "13c3deba5ce462ac3bfe2414cf60937be222b626e90820fa8fa0d2a8d9b80fd5"
   },
   "tianxia.talent.sound.sovereign_sound_cataclysms#world_splitting_scream": {
    "effects": [
@@ -2810,7 +2792,6 @@
    },
    "target": null,
    "text_sha256": "55dbc43f8e072a028f8fb42e699656c3c2ccc4845d7011212e63e91e01c439ff",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]

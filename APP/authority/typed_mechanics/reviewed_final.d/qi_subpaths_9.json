@@ -75,7 +75,6 @@
     "kind": "instant",
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "target": {
     "text": "One Construct, structure or Barrier"
    },

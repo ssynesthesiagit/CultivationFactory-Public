@@ -127,8 +127,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.073.great_circulation_strike_the_clapper": {
    "text_sha256": "f1e83e05261e937c1278c1a662a6155042c0aae33e6a875c28a4a4129cd672f4",
@@ -152,7 +151,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

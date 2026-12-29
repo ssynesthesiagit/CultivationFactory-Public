@@ -21,8 +21,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "907dd8fc4fffaa767ef33f9e3bfae80d23a38c87cfed035be469ecc49c24c7cc",
-   "automation_coverage": "FULL"
+   "text_sha256": "907dd8fc4fffaa767ef33f9e3bfae80d23a38c87cfed035be469ecc49c24c7cc"
   }
  }
 }

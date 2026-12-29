@@ -118,8 +118,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.118.great_circulation_the_ground_goes_first": {
    "text_sha256": "f4ebada62b6aaf797f1eacb4f416ecc7900958f19882028a8e827162f19b8d5b",
@@ -143,7 +142,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

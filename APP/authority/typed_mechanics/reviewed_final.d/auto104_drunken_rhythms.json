@@ -41,7 +41,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "free": true
   },
   "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum#staggering_shove": {
@@ -62,8 +61,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats": {
    "text_sha256": "0ffed56f5f7a631ee1593905e97038905fa2c5bfdf271e914bce301f155d6062",
@@ -85,7 +83,6 @@
     "kind": "instant"
    },
    "min_cl": 10,
-   "automation_coverage": "FULL",
    "notes": [
     "Not typed in this row: Unreliable Center Stance (authority/bible/02_aspects_of_the_dao/20_drunken_style.md:116).",
     "Not typed in this row: Borrowed Misfortune (Reaction, 60 ft) (authority/bible/02_aspects_of_the_dao/20_drunken_style.md:117).",
@@ -125,7 +122,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -283,8 +279,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

@@ -47,7 +47,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Negate the hit",
@@ -222,8 +221,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.monkey_style.core_monkey_mastery#monkey_catches_the_moon": {
    "effects": [
@@ -287,8 +285,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_MONKEY_STYLE_IMPROVISED_MASTER": {
    "effects": [
@@ -346,8 +343,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

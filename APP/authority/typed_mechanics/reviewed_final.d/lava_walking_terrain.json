@@ -32,8 +32,7 @@
    "options": [],
    "min_cp_cost": null,
    "text_sha256": "b25492701bfd6a33790b892193bba6335b44175979999352c781710627aeb7e4",
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

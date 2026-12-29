@@ -19,8 +19,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "0374fc633c8ce2f3789035665404336bd8f5ad3f743f78e316a89fefcccda680",
-   "automation_coverage": "FULL"
+   "text_sha256": "0374fc633c8ce2f3789035665404336bd8f5ad3f743f78e316a89fefcccda680"
   },
   "insight.storm-eye-meditation": {
    "effects": [
@@ -75,8 +74,7 @@
    "options": [],
    "min_cp_cost": null,
    "text_sha256": "0391386b063d0f0d17577a2121b54d51c222d6a1c9170b51847a1e950380510a",
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "insight.solar-heart": {
    "effects": [
@@ -377,8 +375,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "356adcc53b126c8037071e8fbaeeddc1ace79873bfaaf2471ec6cabc4cbc04f6",
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "insight.reeling-immortal-adept": {
    "effects": [
@@ -424,8 +421,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "0827424fe7102620b88b0f3f0341477435a403c8694676360b77f41206557028",
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "insight.unyielding-grip": {
    "effects": [
@@ -468,8 +464,7 @@
    "options": [],
    "min_cp_cost": null,
    "text_sha256": "7f0760b04e9e6d3f484b9c13a3ef660d2b12d74a36d45ecaa60c9b30be642f98",
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "insight.wrestling-body-adept": {
    "effects": [
@@ -562,8 +557,7 @@
    "options": [],
    "min_cp_cost": null,
    "text_sha256": "09bb8bd50cc4275ea9d639884ff5350f455d9be1f11a5d057bb0d258a3895d61",
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "insight.quarantine-adept": {
    "effects": [],
@@ -602,7 +596,6 @@
    "min_cp_cost": null,
    "text_sha256": "517faaf099e37e56463779979da02ed5af6ab06a845cc343374b3cce7b3008df",
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -800,7 +793,6 @@
    "min_cp_cost": null,
    "text_sha256": "499ddf25da9b44bcf2359a29b2a082674fc17e759fa524f111585239c08fc3bd",
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

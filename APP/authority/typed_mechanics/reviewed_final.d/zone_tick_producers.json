@@ -169,7 +169,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "options": null,
    "range": {
     "kind": "self"
@@ -257,7 +256,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "pick_of": "tianxia.subpath.qi.shugenja.feature.elemental_prayer",
    "range": {
     "kind": "self"

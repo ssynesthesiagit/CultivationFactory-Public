@@ -4,7 +4,6 @@
   "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#overload_ward": {
    "text_sha256": "ae09f5ba24e6bacfd2549ffb40b485df0c7413fb7cf11b2d7517836a2438130a",
    "effects": [],
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 30
@@ -194,7 +193,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "reaction",
     "source": "reviewed_final",
@@ -237,7 +235,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "reaction",
     "source": "reviewed_final",
@@ -326,7 +323,6 @@
      "on_miss": []
     }
    ],
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -399,7 +395,6 @@
      "on_miss": []
     }
    ],
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -484,7 +479,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 30
@@ -524,7 +518,6 @@
      "expires_on": "END_OF_CURRENT_TURN"
     }
    ],
-   "automation_coverage": "FULL",
    "target": null
   },
   "tianxia.talent.the_piercing_needle.core_needle_arts#seven_star_piercing_line": {
@@ -563,8 +556,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques#needle_through_ten_thousand_shields": {
    "text_sha256": "eb3cbfaea74a2424748c3c5e71c392bcd3c439a6a294a3686afd1153fdbd888f",
@@ -607,7 +599,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "area": {
     "shape": "line",
     "size_ft": 90,
@@ -704,7 +695,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "reaction",
     "source": "reviewed_final",
@@ -787,7 +777,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -870,7 +859,6 @@
      }
     }
    ],
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1063,7 +1051,6 @@
      }
     }
    ],
-   "automation_coverage": "FULL",
    "area": {
     "shape": "emanation",
     "size_ft": 60
@@ -1141,7 +1128,6 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/54_qiweaving.md:116"
     }
    ],
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "reaction",
     "source": "reviewed_final",
@@ -1243,7 +1229,6 @@
      "exclude_self": true
     }
    ],
-   "automation_coverage": "FULL",
    "area": {
     "shape": "sphere",
     "size_ft": 60
@@ -1284,7 +1269,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -1382,7 +1366,6 @@
      "sight": false
     }
    ],
-   "automation_coverage": "FULL",
    "area": null,
    "range": {
     "kind": "feet",
@@ -1426,7 +1409,6 @@
      "lower_cl": true
     }
    ],
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 30
@@ -1552,7 +1534,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "tags": [
     "Asymmetrical Dao-Attrition Curse",
     "Nascent Soul"
@@ -1585,7 +1566,6 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:76"
     }
    ],
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60

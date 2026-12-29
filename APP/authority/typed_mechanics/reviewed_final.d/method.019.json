@@ -62,8 +62,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.019.great_circulation_tip_the_dipper": {
    "text_sha256": "fcf4b538e333ccf125ea594e96c8c8c82f6cdcff244acccfca537689ccb92dbd",
@@ -87,7 +86,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

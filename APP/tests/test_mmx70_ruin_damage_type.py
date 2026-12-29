@@ -153,7 +153,6 @@ def _typed(ability_id) -> dict:
     mechanic = _mechanics()[ability_id]
     return {
         "effects": mechanic["effects"],
-        "riders": mechanic.get("riders") or [],
         "numbers": {"cl": 15, "pb": 4, "save_dc": 99, "attack_bonus": 9, "key_mod": 4},  # 99: the target fails its save
         "duration": mechanic.get("duration") or {"kind": "instant"},
         "source": ability_id,

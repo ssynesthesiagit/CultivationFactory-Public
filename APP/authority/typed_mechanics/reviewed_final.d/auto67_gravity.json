@@ -134,7 +134,6 @@
     "concentration": false
    },
    "text_sha256": "78267f70946ac14781b7acf480bbcfca31110fb5a9a5460ee36006f961000fdf",
-   "automation_coverage": "FULL",
    "instead_of": "GRAVITY_BASE_WEIGHTED_STRIKE",
    "free": true,
    "once": "turn",
@@ -267,8 +266,7 @@
     "amount": null,
     "concentration": false,
     "kind": "until_end_of_turn"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.gravity.weight_arts#weight_borrowing_throw": {
    "text_sha256": "f69fd4f6ff2b0e08a650c1afe03ffe651775390d0aa60b9debf9eebcb4aa8ab4",
@@ -311,7 +309,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "free": true,
    "options": [
     {
@@ -393,7 +390,6 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Down is north",
@@ -995,8 +991,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "preparation_time": "1 minute.",
-   "automation_coverage": "FULL"
+   "preparation_time": "1 minute."
   },
   "tianxia.talent.gravity.field_arts#gravity_sense": {
    "text_sha256": "29b3cb52afc420da2bf303a9b823a4587550491ac3e622b855d16be01733ad0d",
@@ -1013,8 +1008,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.gravity.meteoric_descent_gravitic_armor_orbit_breaking_guard_weight_arts#meteoric_descent": {
    "text_sha256": "3b0d0b48f981f2c4ada2764a8b191a39244347bc8c1d879752c6a7514d3cc089",
@@ -1103,7 +1097,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "free": true
   }
  }

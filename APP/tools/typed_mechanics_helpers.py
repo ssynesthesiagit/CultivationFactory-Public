@@ -10,11 +10,11 @@ import hashlib
 import json
 import re
 from collections import defaultdict
+from functools import cache
 from pathlib import Path
 from typing import Any
 
 from factory_authoring.insight_sources import ORIGIN_KIND, ORIGIN_PREFIX, TREASURE_KIND, catalog_insight_sources
-from factory_authoring.rider_coverage import coverage as _coverage
 from factory_authoring.roll_targets import ROLL_TARGET_TYPES
 from combat.roll_mode_semantics import require_roll_target
 from non_aspect_authority.subpath_excerpts import BIBLE_ROOT, bible_file_sha, bible_index, bible_section_at_line, bible_sections, resolve_bible
@@ -35,13 +35,22 @@ _FINAL_FIELDS = ("effects", "options", "modifier", "activation", "range", "area"
                  "min_cl", "weapon_delivery")
 
 
-def _source(provenance: dict, text: str) -> dict:
-    return {
-        "path": provenance.get("source_path"),
-        "line": provenance.get("source_line"),
-        "file_sha256": provenance.get("source_file_sha256"),
-        "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
-    }
+@cache
+def _headings(path: str):
+    headings = defaultdict(list)
+    for number, line in enumerate(bible_index(BIBLE_ROOT).get_lines(path.removeprefix("authority/bible/")), 1):
+        label = re.split(r"\s+\*\(|:\*\*|\*\*:", line.strip())[0]
+        headings[label].append(number)
+    return headings
+
+
+def source_line(source: dict) -> int:
+    path = source.get("source_path") or source["path"]
+    return _headings(path)[source["heading"]][source.get("occurrence", 0)]
+
+
+def _source(provenance: dict) -> dict:
+    return {"path": provenance["source_path"], "line": source_line(provenance)}
 
 
 _DELIVERY_TYPES = {"attack", "save", "half_damage", "spend_resource"}
@@ -87,7 +96,6 @@ def split_reaction_menu(mechanic: dict, row: dict, text: str) -> None:
         area = option_area(option, mechanic)
         if area:
             option["area"] = area
-    mechanic["coverage"] = _coverage(mechanic, typed=True)
 
 
 def split_branch_menu_record(mechanic: dict, row: dict, text: str) -> None:
@@ -104,22 +112,20 @@ def split_branch_menu_record(mechanic: dict, row: dict, text: str) -> None:
     menu = branch_menu(text)
     if menu is None or has_choose_one_menu(text):
         return
-    split = split_branch_menu(mechanic["effects"], row, text, menu, mechanic.get("riders"))
+    split = split_branch_menu(mechanic["effects"], row, text, menu)
     if split is None:
         return
     usable_now = mechanic["activation"].get("economy") in ("action", "bonus_action")
     tidy = lambda effects: fix_misread_effects((mark_deferred if usable_now else list)(  # noqa: E731
         drop_cost_restatement(effects, mechanic.get("cost"))), adds_to_technique=False)
     mechanic["effects"] = tidy(split["effects"])
-    mechanic["options"] = [{"label": option["label"], "effects": tidy(option["effects"]), "riders": option["riders"]} for option in split["options"]]
-    mechanic["riders"] = split["riders"]
+    mechanic["options"] = [{"label": option["label"], "effects": tidy(option["effects"])} for option in split["options"]]
     for tree in [mechanic, *mechanic["options"]]:  # the printed CL table again
         apply_cl_scaling(tree, text)
     for option in mechanic["options"]:
         area = option_area(option, mechanic)
         if area:
             option["area"] = area
-    mechanic["coverage"] = _coverage(mechanic, typed=True)
 
 
 _OWN_TAGS = re.compile(r"\*\(([^()]*)\)\*")
@@ -153,16 +159,13 @@ def _gather_sources() -> list[dict]:
     catalog = json.loads(CATALOG.read_bytes())
     rows: list[dict] = []
     for row in catalog["talents"]:
-        text = row.get("full_exact_source_text")
-        if text:
-            rows.append({"id": row["canonical_talent_id"], "name": row["display_name"], "kind": "talent", "text": text,
-                         "aspect_id": row.get("owning_canonical_aspect_id"), "tags": list(row.get("tags") or []),
-                         "source": _source(row.get("source_provenance") or {}, text)})
+        text, source = _position_entry({"source": _source(row["source_provenance"])})
+        rows.append({"id": row["canonical_talent_id"], "name": row["display_name"], "kind": "talent", "text": text,
+                     "aspect_id": row.get("owning_canonical_aspect_id"), "tags": list(row.get("tags") or []), "source": source})
     for row in catalog["aspect_base_ability_authority"]:
-        text = row.get("effect") or ""
-        rows.append({"id": row["candidate_record_id"], "name": row["display_name"], "kind": "base_ability", "text": text,
-                     "aspect_id": row.get("mapped_canonical_aspect_id"), "source": _source(row.get("source_matrix_provenance") or {}, text)})
-    rows.extend(catalog_insight_sources(catalog))
+        rows.append({"id": row["candidate_record_id"], "name": row["display_name"], "kind": "base_ability", "text": "",
+                     "aspect_id": row.get("mapped_canonical_aspect_id"), "source": _source(row["source_matrix_provenance"])})
+    rows.extend(catalog_insight_sources(catalog, source_line))
     for heading, section in bible_sections("01_cultivators_handbook/14_origin_insights.md", level=3).items():
         name = re.sub(r"^\d+\.\s+", "", heading)
         rows.append({"id": ORIGIN_PREFIX + re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_"), "name": name, "kind": ORIGIN_KIND,
@@ -204,18 +207,7 @@ def _gather_sources() -> list[dict]:
     # Fragrance): their printed text from the compendium, with its path, line and hash.
     fixes = json.loads(BASE_ABILITY_SOURCES.read_text(encoding="utf-8")).get("abilities") or {} if BASE_ABILITY_SOURCES.is_file() else {}
     for record_id, fix in fixes.items():
-        # The printed text comes from the pinned Bible (the stored
-        # copy in this file was deleted); the fix row keeps only its locator.
-        resolved = _position_entry({"source": fix["source"]}) or resolve_bible(record_id, "")
-        if resolved is not None:
-            text, provenance = resolved
-            source = {"path": provenance["path"], "line": provenance["line"],
-                      "file_sha256": provenance["file_sha256"], "text_sha256": provenance["text_sha256"]}
-        else:
-            section = bible_section_at_line(fix["source"]["path"].removeprefix("authority/bible/"), fix["source"]["line"])
-            text = section.text
-            source = {**_source({"source_path": fix["source"]["path"], "source_line": section.line_start,
-                                  "source_file_sha256": fix["source"]["file_sha256"]}, text)}
+        text, source = _position_entry({"source": {**fix["source"], "line": source_line(fix["source"])}})
         fixed = {"id": record_id, "name": fix["name"], "kind": fix.get("kind", "base_ability"), "text": text, "aspect_id": fix.get("aspect_id"),
                  "source": source,
                  **{key: fix[key] for key in ("granted_with", "path_id") if fix.get(key)}}

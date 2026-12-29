@@ -76,8 +76,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.026.great_circulation_count_the_knuckles": {
    "text_sha256": "e8e14ce30980011bd2a5b157017b44bafbd28a43c240009441d849a00f77035e",
@@ -101,7 +100,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

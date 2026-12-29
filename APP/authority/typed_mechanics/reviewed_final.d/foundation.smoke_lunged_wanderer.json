@@ -64,7 +64,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.smoke_lunged_wanderer.out_the_back": {
@@ -111,8 +110,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.smoke_lunged_wanderer.refined_bottom_of_the_flue": {
    "text_sha256": "16fedf9ba986a056f3173d4a0f39e5b423cd9897dad5d05cf59e5b4319109db7",
@@ -136,7 +134,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -168,7 +165,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -279,8 +275,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.smoke_lunged_wanderer.kiln_legs": {
    "text_sha256": "6b6a0770b946761578156c3bc0c080492ab7e9007167eb74c9385eb93f8f2526",
@@ -303,8 +298,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.smoke_lunged_wanderer.generate_banked_smoke": {
    "text_sha256": "3d90f9148e667cd15e4fe02c1668dfcc4377e26148dcf2f0d5db60847dcd8b11",
@@ -327,8 +321,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

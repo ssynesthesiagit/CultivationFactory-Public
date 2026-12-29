@@ -86,8 +86,7 @@
    "target": {
     "text": "One creature with a Fracture Mark that is on or adjacent to one of your Lattice Spaces",
     "requires_mark": "Fracture Mark"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.ice.thousand_facet_prison_crystal_weather_script_diamond_rime_body#thousand_facet_prison": {
    "effects": [
@@ -172,8 +171,7 @@
     "text": "One creature with a Fracture Mark",
     "requires_mark": "Fracture Mark"
    },
-   "text_sha256": "b1a6bdd2f29bf389a86ea73da104be3abf274a12906fd51fbf901ccd2c195e37",
-   "automation_coverage": "FULL"
+   "text_sha256": "b1a6bdd2f29bf389a86ea73da104be3abf274a12906fd51fbf901ccd2c195e37"
   },
   "tianxia.talent.sand.core_dune_glass_arts#glass_prison": {
    "effects": [
@@ -299,8 +297,7 @@
     "text": "One Buried creature, or one on your Deep Sand",
     "requires_state": "buried|inside deep sand terrain"
    },
-   "text_sha256": "4260be51897e5c732c47cfd3a2fe1d500a4578ea4ba71d9ef43d5fbda3c794ed",
-   "automation_coverage": "FULL"
+   "text_sha256": "4260be51897e5c732c47cfd3a2fe1d500a4578ea4ba71d9ef43d5fbda3c794ed"
   },
   "LIFE_BASE_MEND_THE_PULSE": {
    "text_sha256": "eeb047261b776d6ccccf6cb33a696f2b4a194eaeb5e96583d141e11ed55bc836",
@@ -378,8 +375,7 @@
    },
    "target": {
     "text": "One living creature"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.life.esoteric_vitality": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -548,8 +544,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.radiance.dawnlit_rebuke_mark_reaction_1_cp": {
    "text_sha256": "1dbb0424bce09f6888b37336083b0635fdb2e4b0385757a832fab09f45bdee4f",
@@ -616,8 +611,7 @@
     "kind": "instant",
     "amount": null,
     "concentration": false
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.radiance.core_solar_exorcism_arts#sun_white_judgment_spear": {
    "effects": [
@@ -752,8 +746,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "025b831c92cf1da68ed1dbbb6d60c1dabb43c2f38d981a15961be14194985b1f",
-   "automation_coverage": "FULL"
+   "text_sha256": "025b831c92cf1da68ed1dbbb6d60c1dabb43c2f38d981a15961be14194985b1f"
   },
   "tianxia.talent.radiance.first_dawn_before_falsehood": {
    "text_sha256": "f61519c6e05a60946f771403234f20c197044d5cc1dee838f8285c8119a6b6d9",
@@ -946,7 +939,6 @@
     "kind": "minutes"
    },
    "min_cl": 17,
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1080,8 +1072,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "19328da6b4a5745b1c464dfdab2a35cfe12fa1085e05adec1cd54c49b67aade0",
-   "automation_coverage": "FULL"
+   "text_sha256": "19328da6b4a5745b1c464dfdab2a35cfe12fa1085e05adec1cd54c49b67aade0"
   },
   "tianxia.talent.ice.glacier_wall_frozen_meridian_bind_crystal_step#frozen_meridian_bind": {
    "text_sha256": "77b6f7f17fe25ea368d4736aa7e97f9400dde5b582b43f8964a705e2fd6e94e1",
@@ -1104,7 +1095,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1292,7 +1282,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1430,7 +1419,6 @@
      }
     }
    ],
-   "automation_coverage": "FULL",
    "provenance": {
     "method": "typed-mechanics-parser.v1"
    },
@@ -1592,8 +1580,7 @@
     "amount": null,
     "concentration": false,
     "kind": "until_start_of_next_turn"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.gravity.weight_arts#mountain_body": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1728,8 +1715,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "0bc0caf5bb17765352cbc2dce99f4365d6252c29afbbde5c7c3f139e8d779fae",
-   "automation_coverage": "FULL"
+   "text_sha256": "0bc0caf5bb17765352cbc2dce99f4365d6252c29afbbde5c7c3f139e8d779fae"
   },
   "tianxia.talent.gravity.moon_weight_incarnation_sovereign_form": {
    "text_sha256": "767f870fb52e1a8c4694f249f7a47f9be9583f7771a0f8537708b6757538fb33",
@@ -1885,7 +1871,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

@@ -17,7 +17,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "effects": [
     {
      "type": "on_event",

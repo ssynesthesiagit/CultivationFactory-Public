@@ -164,8 +164,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "FIRE_BASE_IGNITE": {
    "text_sha256": "d835f47f2eca98ffc3f84fdae1502c9fe4596f8655f9e7b86fccc1713a3ef96f",
@@ -636,8 +635,7 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "FIRE_TAL_BURNING_WEAPON": {
    "text_sha256": "88015cdc60430aa5253b5abb73be6b7016066e6ca34ec1d081975ca1bc9de19f",
@@ -730,8 +728,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "FIRE_TAL_CROWN_OF_INFERNO": {
    "effects": [
@@ -863,8 +860,7 @@
     "amount": 1,
     "concentration": true
    },
-   "text_sha256": "1f3f49036deba4c8b841ca1dfe70f9baae13125166a7b3946af0aad1af2976ac",
-   "automation_coverage": "FULL"
+   "text_sha256": "1f3f49036deba4c8b841ca1dfe70f9baae13125166a7b3946af0aad1af2976ac"
   },
   "FIRE_TAL_SCORCHING_RAY_ART": {
    "text_sha256": "e04ceda9ffe6e3cbf1b5a7f9e6bade91c531fada7ec04c24a4baa31b7cbd2271",
@@ -992,8 +988,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.fire.fire_sovereign_incarnation": {
    "text_sha256": "cc1994b1f7d4df0ef80d36d9adee6c281fbc308f1e9ae44ae7713494656e7b31",
@@ -1098,7 +1093,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1259,8 +1253,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.fire.firebird_avatar": {
    "text_sha256": "616feba8fbd6555bb28a92627bd3061305c5a3aa89c9f7284b631f09020ace61",
@@ -1346,8 +1339,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.fire.blazing_armor": {
    "effects": [
@@ -1463,8 +1455,7 @@
     "amount": 1,
     "concentration": true
    },
-   "text_sha256": "2c6dece361118355a51cb557c95fc7532a6f5642c3d36fc03c85a965a0054d98",
-   "automation_coverage": "FULL"
+   "text_sha256": "2c6dece361118355a51cb557c95fc7532a6f5642c3d36fc03c85a965a0054d98"
   },
   "tianxia.talent.fire.combustive_step": {
    "text_sha256": "aa71e20896a893719eb4723cba160533a7010679a3a203050085c5dfd6f6415a",
@@ -1529,8 +1520,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.fire.explosive_combustion_ignite_augment": {
    "text_sha256": "d8294c2d4058cd45ec8218907d14d5b88a51abc36f42aa465007d5c4dab42bc8",
@@ -1708,8 +1698,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.fire.searing_brand_ignite_augment": {
    "text_sha256": "141a858426746d78827c879ea23ef9a6687eddb9030717a366c8e3ebfc3530d3",
@@ -1800,8 +1789,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.fire.white_hot_focus_overheat_talent": {
    "text_sha256": "85ebbd713a341d6d0e2b6a7100945d0f9c5d2fc2b42ba1b4e5b9a50e5fd97198",
@@ -1954,7 +1942,6 @@
     "concentration": false,
     "kind": "until_end_of_turn"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    }
@@ -2195,7 +2182,6 @@
    },
    "target": null,
    "prerequisite": "CL 17+, Garden of Infinite Blossoms, hidden floral scripture",
-   "automation_coverage": "FULL",
    "tags": [
     "Life-and-Death Garden Miracle",
     "Nascent Soul"
@@ -2263,7 +2249,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "tags": [
     "Response"
    ]

@@ -64,7 +64,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.nine_red_gates_body_v0_2D.shoulder_gate": {
@@ -116,8 +115,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.nine_red_gates_body_v0_2D.red_gate_surge": {
    "text_sha256": "c866148abe8f2ab193a26763fea16dc6181b044b4d3b994bb19a0f0b34012635",
@@ -182,8 +180,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.nine_red_gates_body_v0_2D.refined_hard_blood": {
    "text_sha256": "3649269c84227839be0131764000f11b4e067ae843da0298478030fe0e47b240",
@@ -207,7 +204,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -249,7 +245,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -377,8 +372,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.nine_red_gates_body_v0_2D.red_gate_frame": {
    "text_sha256": "87d3c66a9572af8d6cc435c153a166e356c1b43ac443f54204db0c5719d61d21",
@@ -401,8 +395,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.nine_red_gates_body_v0_2D.generate_red_gate_pulse": {
    "text_sha256": "103838cb387ad9d081ac0ef789882f077d835ab378d3a18d0d4fec61e7df1d78",
@@ -425,8 +418,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

@@ -42,8 +42,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.twin_tide_heart.flood_stroke": {
    "text_sha256": "c8a5a7c7afdae2ae6f4820afb514883546ce7298de4d833414436eb78ba9a357",
@@ -100,7 +99,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.twin_tide_heart.give_with_the_ebb": {
@@ -155,8 +153,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.twin_tide_heart.change_banks": {
    "text_sha256": "81b80b52b92f6816737b2934085f2247726b5b53288eca3a560b029b478329e7",
@@ -248,8 +245,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.twin_tide_heart.refined_high_water": {
    "text_sha256": "69ee85c5b008112a38839036567a07d22c6b3b4163cb8b8a81763d187c3f3a9f",
@@ -273,7 +269,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -309,7 +304,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -406,8 +400,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.twin_tide_heart.two_deep_wells": {
    "text_sha256": "5f1b9e41bb4e497f33ae17605097c39e7f95545ba37c8e08f8b1131d4e079526",
@@ -430,8 +423,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.twin_tide_heart.generate_turning_tide": {
    "text_sha256": "1d9626f2e39944180fcd7fd11744292a34427878db022801752eb6c3130f80e6",
@@ -454,8 +446,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

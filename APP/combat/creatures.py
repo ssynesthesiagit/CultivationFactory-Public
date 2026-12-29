@@ -299,7 +299,7 @@ class _Body:
         self.numbers[key] = {**self.own, **({"attack_bonus": made["bonus"]} if made else {}), **self.dc(text)}
         self.records[key] = {
             "mechanic_id": key, "kind": "creature_ability", "name": name, "aspect_id": None, "activation": activation, "cost": cost,
-            "duration": {"kind": "instant", "amount": None, "concentration": False}, "riders": [], "coverage": "FULL", "text": text, "target": {"kind": "one_creature", "text": "One creature"},
+            "duration": {"kind": "instant", "amount": None, "concentration": False}, "text": text, "target": {"kind": "one_creature", "text": "One creature"},
             **parts, "effects": effects, "use_limit": use, **({"blocks": blocks} if blocks else {})}
 
 

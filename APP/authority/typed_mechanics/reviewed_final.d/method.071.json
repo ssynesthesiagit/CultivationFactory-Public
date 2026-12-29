@@ -72,8 +72,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.071.great_circulation_burn_through_paper": {
    "text_sha256": "909075f2d4901cac52e77c61bcef370185203b29ef60612b12c5b1da6fc4f00d",
@@ -97,7 +96,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

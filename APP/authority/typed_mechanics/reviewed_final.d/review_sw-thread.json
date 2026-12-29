@@ -101,8 +101,7 @@
     "kind": "instant",
     "amount": null,
     "concentration": false
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#silk_web_field": {
    "options": [
@@ -354,8 +353,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "d88a6842938c82b67abc902a144525a14f3f6426b12b718db6d786e32200a725",
-   "automation_coverage": "FULL"
+   "text_sha256": "d88a6842938c82b67abc902a144525a14f3f6426b12b718db6d786e32200a725"
   },
   "TAL_THREAD_THE_SINGLE_THREAD_THROUGH_HEAVEN": {
    "effects": [],
@@ -602,7 +600,6 @@
    },
    "target": null,
    "text_sha256": "59afb5957c4edc9224382fdbf2e739abbf4f938dc0212208e4a85f17f75a6da1",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -649,7 +646,6 @@
    },
    "target": null,
    "text_sha256": "91dcfc024a5f1d73165c386702da780ccce673cd7f7b97e45e5b1785154a7f20",
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Orbiting Weapon",
@@ -730,8 +726,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "min_cl": null,
-   "automation_coverage": "FULL"
+   "min_cl": null
   },
   "THREAD_BASE_LISTEN_THROUGH_TENSION": {
    "effects": [
@@ -787,8 +782,7 @@
     "requires_mark": "Thread Line",
     "kind": "any_creature"
    },
-   "text_sha256": "9ceb4d74b1c83e4b81b74bb212b51efc4096954e445f808c5be1a959cc9a6b6c",
-   "automation_coverage": "FULL"
+   "text_sha256": "9ceb4d74b1c83e4b81b74bb212b51efc4096954e445f808c5be1a959cc9a6b6c"
   },
   "tianxia.talent.thread.cutting_thread_passive_0_cp_mundane_1_cp_qi": {
    "text_sha256": "c928183c379e80159931bb1dc5bd16f834d634a06cd463cc2462413540a9fda4",
@@ -869,7 +863,6 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1363,7 +1356,6 @@
    "min_cp_cost": null,
    "weapon_delivery": null,
    "min_cl": null,
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1451,8 +1443,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "min_cl": null,
-   "automation_coverage": "FULL"
+   "min_cl": null
   },
   "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#puppet_line_correction": {
    "effects": [],
@@ -1474,8 +1465,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "42b156a8873bbf11742bfe0303d4e0cc43b28873d898eadb877a001e8be22ddf",
-   "automation_coverage": "FULL"
+   "text_sha256": "42b156a8873bbf11742bfe0303d4e0cc43b28873d898eadb877a001e8be22ddf"
   },
   "tianxia.talent.thread.sovereign_thread_arts#sever_the_battle_line": {
    "effects": [
@@ -1600,7 +1590,6 @@
     "text": "One of the two creatures"
    },
    "text_sha256": "276cb557836abce06d04992639b3bf922c80b4ace936d729a5dfc79c475a79c0",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1678,8 +1667,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "267caa1697781b8d669f7b69328a9df40a3084f7b2915bd87ca5bab9f58718d6",
-   "automation_coverage": "FULL"
+   "text_sha256": "267caa1697781b8d669f7b69328a9df40a3084f7b2915bd87ca5bab9f58718d6"
   },
   "tianxia.talent.thread.silk_step_bonus_action_0_cp_mundane_1_cp_qi": {
    "effects": [
@@ -1732,8 +1720,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "min_cl": null,
-   "automation_coverage": "FULL"
+   "min_cl": null
   },
   "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#soul_silk_thread": {
    "effects": [
@@ -1776,8 +1763,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "12077a77ab90cfff19e815345d2b3d5b06dbfae3c2236c724753c2b4472722af",
-   "automation_coverage": "FULL"
+   "text_sha256": "12077a77ab90cfff19e815345d2b3d5b06dbfae3c2236c724753c2b4472722af"
   },
   "tianxia.talent.thread.surgeon_s_stitch_action_touch_1_cp_or_focus": {
    "use_limit": null,
@@ -1839,8 +1825,7 @@
    "target": {
     "text": "One willing creature or yourself."
    },
-   "text_sha256": "677a23ed40b11b4b7f4d9423557dbd32eae9bf4530977f868786f543bf24f65d",
-   "automation_coverage": "FULL"
+   "text_sha256": "677a23ed40b11b4b7f4d9423557dbd32eae9bf4530977f868786f543bf24f65d"
   },
   "tianxia.talent.thread.ten_thousand_thread_domain_domain_sovereign_loom": {
    "effects": [
@@ -2066,7 +2051,6 @@
    },
    "target": null,
    "text_sha256": "e2de29324f4369bef227a9b70fc64cab62a74c296d57846c8b53711f10bc2196",
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Silk-Line Stride",
@@ -2186,8 +2170,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "055f6a755745a61f34b00c0ccd31ed636a56cf33e1621df459610627322e2844",
-   "automation_coverage": "FULL"
+   "text_sha256": "055f6a755745a61f34b00c0ccd31ed636a56cf33e1621df459610627322e2844"
   },
   "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#webbed_mirror_defense": {
    "effects": [
@@ -2312,8 +2295,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "6d3e2743089c1d82033ead0a446573dde718985f289bac6ce79c98a40f4a7fb2",
-   "automation_coverage": "FULL"
+   "text_sha256": "6d3e2743089c1d82033ead0a446573dde718985f289bac6ce79c98a40f4a7fb2"
   },
   "tianxia.talent.thread.weight_on_a_string_thread_the_weapon_unseen_hem": {
    "effects": [
@@ -2363,8 +2345,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "e0c15be4bdfa35d513b4a33248d60a73401891cbc17d41abd146cff9752d0a2b",
-   "automation_coverage": "FULL"
+   "text_sha256": "e0c15be4bdfa35d513b4a33248d60a73401891cbc17d41abd146cff9752d0a2b"
   },
   "tianxia.talent.trap.court_of_the_hidden_nail_domain": {
    "effects": [
@@ -2457,8 +2438,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "8b0617f4ac410d58a6f70b3c9aa4a36bd5472321d7d0e7200da91dc3323ef83c",
-   "automation_coverage": "FULL"
+   "text_sha256": "8b0617f4ac410d58a6f70b3c9aa4a36bd5472321d7d0e7200da91dc3323ef83c"
   },
   "tianxia.talent.unmaking.fifth_sixth_ruin_forms#fifth_ruin_form_domain_of_collapse": {
    "effects": [
@@ -2692,7 +2672,6 @@
    },
    "target": null,
    "text_sha256": "3faebf5d3c3184f9d8ca7db332bfda5ed2faec12a68daa98e5106751904d7785",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -2817,8 +2796,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "2ef62d4037e639a88b7249423294e7e81a77064d182685cdb8c3c66a3243d2b8",
-   "automation_coverage": "FULL"
+   "text_sha256": "2ef62d4037e639a88b7249423294e7e81a77064d182685cdb8c3c66a3243d2b8"
   },
   "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#hollow_the_armor": {
    "effects": [
@@ -2901,8 +2879,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "5301018ae5218cc4f740f9ee806f652f3706fc80a875aa0548711602d6b8c48d",
-   "automation_coverage": "FULL"
+   "text_sha256": "5301018ae5218cc4f740f9ee806f652f3706fc80a875aa0548711602d6b8c48d"
   },
   "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#ruin_wave": {
    "effects": [
@@ -3017,8 +2994,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "78cc81772a7a3ec8dcb3780c2b5a71c20cfb393bb078e493fe69426a0ea6087f",
-   "automation_coverage": "FULL"
+   "text_sha256": "78cc81772a7a3ec8dcb3780c2b5a71c20cfb393bb078e493fe69426a0ea6087f"
   },
   "tianxia.talent.unmaking.sovereign_ruin_arts#sever_the_mountain_s_memory": {
    "effects": [
@@ -3073,7 +3049,6 @@
     "text": "One gate, wall section, fortress barrier, bridge support, or mountain seal"
    },
    "text_sha256": "063821a9cec3404ce20c98efe565e78fd52854d50ffe3d21817c95fb84d73428",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -3193,8 +3168,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "fb3f579423e6b17d0551d78c849796dda222ad5fb43e8de393de090f33ba2c70",
-   "automation_coverage": "FULL"
+   "text_sha256": "fb3f579423e6b17d0551d78c849796dda222ad5fb43e8de393de090f33ba2c70"
   },
   "tianxia.talent.unmaking.fifth_sixth_ruin_forms#sixth_ruin_form_star_sundering_cut": {
    "effects": [
@@ -3311,7 +3285,6 @@
    },
    "target": null,
    "text_sha256": "191a225a22f9068f994e60ca46c95cf95d1cb8d01243413ab0b772118b79ac72",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -3439,8 +3412,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "f9b71f27f83686dd508a40ff85ceebc5728c6a40376d4ddc4d4b23f5ab883cb1",
-   "automation_coverage": "FULL"
+   "text_sha256": "f9b71f27f83686dd508a40ff85ceebc5728c6a40376d4ddc4d4b23f5ab883cb1"
   },
   "tianxia.talent.unmaking.sovereign_ruin_arts#unbody_the_false_vessel": {
    "effects": [
@@ -3523,7 +3495,6 @@
     "text": "One summon, puppet, clone, spirit projection, construct, or temporary body"
    },
    "text_sha256": "39021dec76b6299c0419a2786ba9b2ee0ab4d52fabc019bdd17f9c5967c402e2",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -3768,7 +3739,6 @@
     "text": "One creature, Barrier, Construct, Formation node, or vessel"
    },
    "text_sha256": "f5be9c06ff76e7f1f8bb6980ef2740c07911736804bde5ae62c4c494d455604b",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]

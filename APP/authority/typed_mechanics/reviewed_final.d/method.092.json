@@ -98,8 +98,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.092.great_circulation_the_river_runs_uphill": {
    "text_sha256": "a73d607ad2e947c17d7a552fbe97fe7148ae4cd21a511ffc9aad3e1185a289d5",
@@ -123,7 +122,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

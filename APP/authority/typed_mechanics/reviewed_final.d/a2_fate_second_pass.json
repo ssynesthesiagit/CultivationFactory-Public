@@ -86,7 +86,6 @@
    },
    "modifier": null,
    "options": [],
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Ledger Override: hunt the isolated",

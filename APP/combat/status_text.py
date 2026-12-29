@@ -379,8 +379,6 @@ def describe(engine: Any, holder: Any, row: dict[str, Any], data: dict[str, Any]
     if not handling:
         if native:
             handling = "The table applies the listed mechanical modifiers."
-        elif typed.get("riders") and not typed.get("effects"):
-            handling = "GM line: the table records this status; the GM applies its printed rule."
         elif mark:
             # Plain words, not engine wording (the hover must
             # read for a player who knows only basic D&D).

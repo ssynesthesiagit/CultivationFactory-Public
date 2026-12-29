@@ -36,7 +36,6 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "00ade05d689c2fd8e237e5b10364af7ca18f9074c3caecdd3ed2cf46434f5f96",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -118,7 +117,6 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "5b82ac84c2983d378ce373d515c01ef2f665b1cc8eaf79686f21fddfb529804c",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -197,7 +195,6 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "578905c19b79bf097559b4ee2fae406c89772c7574817f97e8d90ecabfac978a",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -283,8 +280,7 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "2e0768e46df38420afe0c12281688d827ac9bd44f8454a7ad7c17a704b7a726e",
-   "automation_coverage": "FULL"
+   "text_sha256": "2e0768e46df38420afe0c12281688d827ac9bd44f8454a7ad7c17a704b7a726e"
   }
  }
 }

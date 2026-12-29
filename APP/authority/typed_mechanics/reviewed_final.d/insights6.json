@@ -40,8 +40,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "5e847b93a9618fc8d5f184a5f364b3e0e1a498ff3a197be590254efc44cddcc7",
-   "automation_coverage": "FULL"
+   "text_sha256": "5e847b93a9618fc8d5f184a5f364b3e0e1a498ff3a197be590254efc44cddcc7"
   },
   "insight.meridian-economy": {
    "text_sha256": "609e477baa2d8118a84951f99434b9cc0c905b83992d3c26cf719e16b9e2d175",
@@ -80,8 +79,7 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "insight.meridian-pincer-method": {
    "text_sha256": "3d7649ba2b60fcf001d625bf0a25cbd22e911a9865e32e300a6431dd7177399d",
@@ -127,7 +125,6 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "insight.null-script-adept": {
@@ -149,7 +146,6 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -264,8 +260,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "b02b8db87b0b7d46d48854598a7c23e3e1fcde3ec71ef7ffc41c51da6545aebe",
-   "automation_coverage": "FULL"
+   "text_sha256": "b02b8db87b0b7d46d48854598a7c23e3e1fcde3ec71ef7ffc41c51da6545aebe"
   },
   "insight.logging-breath-body": {
    "effects": [
@@ -310,8 +305,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "818c57e52aa930426222315f81944d2bcaeaedad796c7865286ea8eea52a278f",
-   "automation_coverage": "FULL"
+   "text_sha256": "818c57e52aa930426222315f81944d2bcaeaedad796c7865286ea8eea52a278f"
   },
   "insight.mountain-forged-frame": {
    "effects": [
@@ -375,8 +369,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "a9c51674ffe62a46a8696847c3babc262caeee549389a07e1a7e0a310e9e6e70",
-   "automation_coverage": "FULL"
+   "text_sha256": "a9c51674ffe62a46a8696847c3babc262caeee549389a07e1a7e0a310e9e6e70"
   },
   "insight.nightmare-feaster": {
    "effects": [
@@ -417,8 +410,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "d30f8fe5d50bb5d9d066ad800ec0c7527d286b6bcc5d1e6d19585e28611dbf2d",
-   "automation_coverage": "FULL"
+   "text_sha256": "d30f8fe5d50bb5d9d066ad800ec0c7527d286b6bcc5d1e6d19585e28611dbf2d"
   },
   "insight.living-siege-engine": {
    "text_sha256": "d333fa64503ac41787ab3e92a567bd1a0d645b5a0f37d12cb80cada9360730db",
@@ -438,8 +430,7 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "insight.mirror-of-frozen-breath": {
    "text_sha256": "14f1ec49ada42e2bab9a221f94b46aedfcf93b85833da26e8f265267d92f3fc9",
@@ -463,7 +454,6 @@
    },
    "target": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:1481",
    "origin": "reviewed"
   }

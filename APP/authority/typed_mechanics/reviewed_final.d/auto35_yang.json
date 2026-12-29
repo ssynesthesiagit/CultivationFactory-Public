@@ -42,7 +42,6 @@
     "kind": "instant"
    },
    "free": null,
-   "automation_coverage": "FULL",
    "use_limit": null,
    "once": null,
    "once_group": null
@@ -101,7 +100,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
@@ -150,7 +148,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "subject_relation": "any",
    "options": [
     {

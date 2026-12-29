@@ -41,8 +41,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.031.great_circulation_shed_the_wind": {
    "text_sha256": "fba828ebf2cd39f86462b7e4dbef745e028a4dc7cf9b5f7bf60b3385bd489919",
@@ -66,7 +65,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

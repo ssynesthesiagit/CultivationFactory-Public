@@ -79,8 +79,7 @@
         "kind": "enemy"
       },
       "text_sha256": "9d4dfd631f3234e451684d9f64b57756d03cc2715a5dd6d589a1ca69a1c02de3",
-      "options": [],
-      "automation_coverage": "FULL"
+      "options": []
     }
   }
 }

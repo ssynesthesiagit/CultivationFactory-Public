@@ -313,8 +313,7 @@
     "amount": null,
     "concentration": false,
     "kind": "until_start_of_next_turn"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "AIR_BASE_WIND_LASH": {
    "text_sha256": "542db593a2d446a344e379d7815ff115d570b7391fd2b3f255f5d1162207b4c2",
@@ -808,8 +807,7 @@
    },
    "target": {
     "text": "One creature or object"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.air.wind_script_delivery_current_cl_5": {
    "text_sha256": "3d6813fed52ae5c616355b3ef145e0106e10ec0d5a8fed40dd49e5a106b2423d",
@@ -828,8 +826,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "prerequisite": "CL 5+",
-   "automation_coverage": "FULL"
+   "prerequisite": "CL 5+"
   },
   "tianxia.talent.air.cyclone_prison_storm": {
    "text_sha256": "a53e2ff02c5ff48a2882327543a5d2d56929c1f9c65fc154aa74467068bcb1aa",
@@ -1019,8 +1016,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.air.downburst_seal_storm": {
    "text_sha256": "43366e2573d698042f0aefc20252e65defa660a3a8ccafa4213145471f09be0e",
@@ -1131,8 +1127,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.air.heaven_splitting_gale_cutting_storm": {
    "text_sha256": "823be2a65de42a19dc5aa61bde19627ba6674871ad25662a5b152c463c0adfb3",
@@ -1282,7 +1277,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Cutting",
     "Storm",
@@ -1410,7 +1404,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1881,7 +1874,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "notes": [
     "Not typed in this row: Breath-Stealing (authority/bible/02_aspects_of_the_dao/01_air.md:127)."
    ]
@@ -1982,8 +1974,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.air.cloud_sleeve_guard_guard": {
    "text_sha256": "2193293e9fd56d259cef6ae778c1d4bd55e56a4e698776049458dcf3cc3e888b",
@@ -2044,7 +2035,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "activation": {
@@ -2091,7 +2081,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2290,8 +2279,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.air.wind_wall_guard_current": {
    "text_sha256": "1a09ad1bba4787690954b57df368023d5202d0080b0b02ff0a23d0917832ac18",
@@ -2408,8 +2396,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.air.updraft_gate_current_sky_step": {
    "area": {
@@ -2501,8 +2488,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.air.sky_road_wind_gate_geometry_current_sky_step#sky_road": {
    "text_sha256": "a8d912f85597ef6e4d032b885a3287a027defac11d493061efe8fd41f2ea5706",
@@ -2575,8 +2561,7 @@
     "amount": 10,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.air.storm_without_direction_storm": {
    "text_sha256": "6984b53ecd0b3c1e990a07cb6d209ac91eaab386216c9c0305daa757fb4acd51",
@@ -2708,7 +2693,6 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Wind law",
@@ -3469,8 +3453,7 @@
      ]
     }
    ],
-   "text_sha256": "cb28cc3441b093ad474dcbc2b3cf0d5b0d142187c727416d12bc5c8ede2994c8",
-   "automation_coverage": "FULL"
+   "text_sha256": "cb28cc3441b093ad474dcbc2b3cf0d5b0d142187c727416d12bc5c8ede2994c8"
   },
   "tianxia.talent.alchemy.choking_smoke_pellet_backdraft_fumes_volatile#backdraft_fumes": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3587,8 +3570,7 @@
    },
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
-   "text_sha256": "e2ddfa062e1a5921047808b4631a40f04990aee9a581567669433d9b27131c5f",
-   "automation_coverage": "FULL"
+   "text_sha256": "e2ddfa062e1a5921047808b4631a40f04990aee9a581567669433d9b27131c5f"
   },
   "tianxia.talent.alchemy.healing_pill_common_bonus_action": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3659,7 +3641,6 @@
    },
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
-   "automation_coverage": "FULL",
    "range": {
     "kind": "touch",
     "feet": 5
@@ -3772,8 +3753,7 @@
    },
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
-   "text_sha256": "05dd9c2af71b6eacd235bbfb171eea7b182306e2d4519c508804d4e71a40124c",
-   "automation_coverage": "FULL"
+   "text_sha256": "05dd9c2af71b6eacd235bbfb171eea7b182306e2d4519c508804d4e71a40124c"
   },
   "tianxia.talent.alchemy.world_within_the_furnace_sovereign_furnace": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3827,7 +3807,6 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "d4284608431af773ae4ef0fe88a2df2443c1d9174cb90114cfb922bba56ccf37",
-   "automation_coverage": "FULL",
    "prerequisite": "CL 15+",
    "options": [
     {
@@ -4321,8 +4300,7 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "tianxia.talent.ash.ash_ward": {
    "text_sha256": "90ad43a0187b3f62fc1fed84dae0de025c6e13478860379afa5a6e231866136c",
@@ -4417,8 +4395,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.ash.ashen_wasteland_ashfall_talent": {
    "area": {
@@ -4576,8 +4553,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "min_cl": 10,
-   "automation_coverage": "FULL"
+   "min_cl": 10
   },
   "tianxia.talent.ash.ashes_of_the_forgotten_age": {
    "text_sha256": "bf257e9e8b9af924846f964f4ec75428b1de6585a9e64d1794cf7255594531e6",
@@ -4808,7 +4784,6 @@
     "kind": "minutes"
    },
    "min_cl": 17,
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -4959,8 +4934,7 @@
    "target": {
     "text": "One creature"
    },
-   "min_cl": 10,
-   "automation_coverage": "FULL"
+   "min_cl": 10
   },
   "tianxia.talent.ash.ashen_step": {
    "text_sha256": "adaf81a5d32e020a6bcf620696a19249605e1d2ca14ef4127528e1eb282dae43",
@@ -4989,7 +4963,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Any space you can see",
@@ -5363,7 +5336,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]

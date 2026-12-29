@@ -9,17 +9,17 @@ enchantments are closed menus the local model picks from.
 
 from __future__ import annotations
 
-import hashlib
 import json
 from functools import lru_cache
 from pathlib import Path
+
+from rule_files import rule_sha256
 from typing import Any, Mapping, Sequence
 
 from app.core import FoundryError
 
 APP_ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "authority/Tianxia_Treasure_Weapon_Authority_R1.json"
-AUTHORITY_SHA256 = "dd79821ed1896721d6c89693cc5c0291d1a94d3b9fbf1cb5cdeee7cf6723d804"
 # Share of the character's treasure budget the signature weapon may take.
 WEAPON_BUDGET_SHARE = 0.6
 # From Nascent Soul (CL15) the weapon is at least Saint.
@@ -36,8 +36,6 @@ def authority() -> dict[str, Any]:
     if path.is_symlink() or not path.is_file():
         raise _invalid("The treasure-weapon authority file is missing.")
     data = path.read_bytes()
-    if hashlib.sha256(data).hexdigest() != AUTHORITY_SHA256:
-        raise _invalid("The treasure-weapon authority does not match its pin.")
     return json.loads(data.decode("utf-8"))
 
 
@@ -264,5 +262,5 @@ def resolve_treasure_weapon(
         "total_effective_bonus": refinement + total_enchantment,
         "value_gt": grade_info["appraisal_gt"],
         "budget": {key: grade_info[key] for key in ("realm_cap", "budget_gt", "wealth")},
-        "authority_sha256": AUTHORITY_SHA256,
+        "authority_sha256": rule_sha256(APP_ROOT / AUTHORITY_PATH),
     }

@@ -22,8 +22,7 @@
    "duration": null,
    "target": null,
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "HARVESTING_GATHERING_BASE_READ_THE_SIGN": {
    "text_sha256": "d5a93f808787e3b2d5412c935dcc50c7addc32f344032d1b5b8ef3de2d9d6a62",
@@ -144,7 +143,6 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -291,8 +289,7 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "tianxia.talent.harvesting_gathering.clean_sickle_method_root_left_alive_method": {
    "text_sha256": "1301018f74518ae8d86ca41d996adad8197e79aba274d75632d0bf7741f4f55a",
@@ -330,8 +327,7 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "tianxia.talent.harvesting_gathering.spirit_herb_appraisal_realm_evolution_jade_knife_clean_cut#quick_field_harvest": {
    "text_sha256": "3f9f101abf33434d2fbb57ed02ec79dc006b40abf9830f66f6c81385a3c09c1c",
@@ -354,8 +350,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "prerequisite": "CL 5+.",
-   "automation_coverage": "FULL"
+   "prerequisite": "CL 5+."
   },
   "tianxia.talent.harvesting_gathering.spirit_herb_appraisal_realm_evolution_jade_knife_clean_cut#jade_knife_clean_cut": {
    "text_sha256": "abac405f9b1883c55e2e7dbaed26ad2931a24891a7123daa837029d835331fe5",
@@ -403,8 +398,7 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "tianxia.talent.harvesting_gathering.rare_site_survey_realm_evolution_source_sparing_harvest#source_sparing_harvest": {
    "text_sha256": "badfe332903b4166b5cf596ffdb0c4f2bb9ca35052930c0038d38f65e8a75f8a",
@@ -427,8 +421,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "prerequisite": "CL 10+, Root-Left-Alive Method.",
-   "automation_coverage": "FULL"
+   "prerequisite": "CL 10+, Root-Left-Alive Method."
   },
   "tianxia.talent.harvesting_gathering.field_ledger_market_bundle": {
    "text_sha256": "0b8bac0ce6864cb6fcb798771f90f114e4574016eafb44751957a487dcc84c07",
@@ -491,8 +484,7 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "tianxia.talent.harvesting_gathering.beast_core_dressing_hazardous_harvest_spirit_sealing_wax#beast_core_dressing": {
    "text_sha256": "bf0cd6b2058ba1d5df995e743921bc4d7f8768b298d9687502f59c0933ada644",
@@ -562,8 +554,7 @@
    "duration": null,
    "target": null,
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "tianxia.talent.harvesting_gathering.beast_core_dressing_hazardous_harvest_spirit_sealing_wax#spirit_sealing_wax": {
    "text_sha256": "373d5f42ba73d70752eb725e9e0ec1e2d684811d1204d0f4077a3788d44781d9",
@@ -674,8 +665,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "9b66e7e9db2fef7bb619e8bd066691308dc30922e21692679abb592170220cb9",
-   "automation_coverage": "FULL"
+   "text_sha256": "9b66e7e9db2fef7bb619e8bd066691308dc30922e21692679abb592170220cb9"
   },
   "insight.sect-supply-officer": {
    "effects": [],
@@ -697,8 +687,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "d74b075cb37a1f639c9406d07a4bc230906ffdb90009bcc10387782eff0b2cf9",
-   "automation_coverage": "FULL"
+   "text_sha256": "d74b075cb37a1f639c9406d07a4bc230906ffdb90009bcc10387782eff0b2cf9"
   }
  }
 }

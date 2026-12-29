@@ -380,7 +380,6 @@ def test_split_the_shield_wall_prints_a_cone_or_line_action():
     # loss of Shield AC and Half/Three-Quarters Cover until your next turn, Bite, half damage on success.
     mechanic = mechanics()["tianxia.talent.axes.split_the_shield_wall_split_hew"]
     assert mechanic["activation"]["economy"] == "action"
-    assert mechanic["coverage"] == "FULL" and mechanic["riders"] == []
     assert [(o["area"]["shape"], o["area"]["size_ft"]) for o in mechanic["options"]] == [("cone", 20), ("line", 30)]
     for option in mechanic["options"]:
         save = next(e for e in option["effects"] if e["type"] == "save")

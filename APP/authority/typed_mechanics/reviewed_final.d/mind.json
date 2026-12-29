@@ -22,7 +22,6 @@
    "target": {
     "text": "One creature that can perceive you"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Beauty Mark and Captivated",
@@ -150,8 +149,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_SHADOW_SECOND_SILHOUETTE": {
    "effects": [],
@@ -249,7 +247,6 @@
     "kind": "special",
     "text": "See text"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -407,8 +404,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.unmaking.third_fourth_ruin_forms#fourth_ruin_form_black_vein_body": {
    "duration": {
@@ -517,8 +513,7 @@
     }
    ],
    "modifier": null,
-   "text_sha256": "d5563d23839c01115c0cf1f454e8ffd4c2761b70479c0ff510edc41a9cccf0eb",
-   "automation_coverage": "FULL"
+   "text_sha256": "d5563d23839c01115c0cf1f454e8ffd4c2761b70479c0ff510edc41a9cccf0eb"
   },
   "tianxia.talent.shadow.long_shadow_step_1_cp": {
    "text_sha256": "4db8d2d16efb69d0c789328a0722f7e3cb276ae000f132ab2d4d2e9828a51e56",
@@ -549,8 +544,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  },
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1"

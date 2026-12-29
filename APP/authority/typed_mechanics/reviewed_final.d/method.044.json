@@ -43,8 +43,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.044.great_circulation_white_on_the_lashes": {
    "text_sha256": "3b3cb843ddbb0d62197e6593ebcb761694cd7820ad0397415d12d48111b164df",
@@ -68,7 +67,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

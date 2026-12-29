@@ -98,7 +98,6 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "8fc686bcac03fe3aa0c102727ff983477707e2f42ae881a4c8db59d732bfb7c1",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

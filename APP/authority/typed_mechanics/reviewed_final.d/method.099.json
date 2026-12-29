@@ -88,8 +88,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.099.great_circulation_rain_on_both_shores": {
    "text_sha256": "69e5316408ab8eaf013caf2ade8f4544c4a92d760caa16aeeb3a143ee1d3118e",
@@ -113,7 +112,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

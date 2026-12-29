@@ -126,7 +126,6 @@ def normalize_forged_technique_request(request: Mapping[str, Any]) -> dict[str, 
             "talent_id": talent_id,
             "aspect_id": aspect_id,
             "display_name": _clean_text(row.get("display_name"), f"known_talents[{index}].display_name", maximum=_MAX_NAME),
-            "record_hash": _clean_text(row.get("record_hash"), f"known_talents[{index}].record_hash", maximum=64),
             "source": {
                 "source_id": source.get("source_id"),
                 "path": source["path"],
@@ -184,7 +183,6 @@ def _effect_row(talent: Mapping[str, Any], aspect: Mapping[str, Any]) -> dict[st
         "aspect_name": aspect["display_name"],
         "talent_id": talent["talent_id"],
         "talent_name": talent["display_name"],
-        "talent_record_hash": talent["record_hash"],
         "source": deepcopy(talent["source"]),
         "published_text": talent.get("published_text") or "",
     }

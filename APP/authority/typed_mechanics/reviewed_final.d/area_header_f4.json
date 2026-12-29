@@ -425,7 +425,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -540,7 +539,6 @@
     "amount": 1,
     "concentration": true
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1363,7 +1361,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "use_limit": null,
    "range": {
     "kind": "self"
@@ -4485,7 +4482,6 @@
     "amount": 365,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Contract Court",
@@ -5125,7 +5121,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "ignores_cover": true
   },
   "tianxia.subpath.qi.star_piercing_greatbow_cultivator.feature.fortress_piercing_shot": {
@@ -5254,7 +5249,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "ignores_cover": true
   },
   "tianxia.talent.ink.ink_domain#painted_law_of_the_scene": {
@@ -5275,7 +5269,6 @@
     "kind": "instant"
    },
    "min_cl": 15,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

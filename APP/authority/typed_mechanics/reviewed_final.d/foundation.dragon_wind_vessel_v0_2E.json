@@ -52,7 +52,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.dragon_wind_vessel_v0_2E.momentum_guard": {
@@ -100,8 +99,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.dragon_wind_vessel_v0_2E.momentum_step": {
    "text_sha256": "eb64f1a9bfb0b19be8e4017f76a0be40a161623d94f71e01aedb33ce2f74f2e6",
@@ -158,8 +156,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.dragon_wind_vessel_v0_2E.sky_marrow_conversion": {
    "text_sha256": "c6a197358e42678c0457bca2462b78106d7cadef3c20e2c9e33a38a8792a1e3b",
@@ -183,7 +180,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -222,7 +218,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -266,7 +261,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -318,7 +312,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -433,8 +426,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.dragon_wind_vessel_v0_2E.wind_opened_body": {
    "text_sha256": "12f8a2da0a8df17f30d803f43f7fafbffca385c817a377b86c2c2f101e83d6ee",
@@ -457,8 +449,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.dragon_wind_vessel_v0_2E.trailing_whiskers": {
    "text_sha256": "34f4e3e98ac36e5ee90b0691db43e9ac675c00879d864aa4bfa735b5c8f2f8c0",
@@ -481,8 +472,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.dragon_wind_vessel_v0_2E.generate_dragon_wind_momentum": {
    "text_sha256": "df30fede6407fd4c4fd9c690d812a5138729ee127272e6c6b220f72ffcb47305",
@@ -505,8 +495,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

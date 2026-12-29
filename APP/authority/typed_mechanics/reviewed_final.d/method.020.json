@@ -40,8 +40,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.020.great_circulation_sound_the_hour": {
    "text_sha256": "0d528c73a7b60249a20f8cda1aa4279b23b1473f5c9fc6e1bc7511ced8eb53ab",
@@ -100,7 +99,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

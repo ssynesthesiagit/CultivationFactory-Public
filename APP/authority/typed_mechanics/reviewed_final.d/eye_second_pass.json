@@ -15,7 +15,6 @@
    "compiled_by_plugin": null,
    "effects": [],
    "cost": [],
-   "automation_coverage": "FULL",
    "duration": {
     "amount": null,
     "concentration": false,
@@ -33,7 +32,6 @@
    },
    "effects": [],
    "cost": [],
-   "automation_coverage": "FULL",
    "duration": {
     "amount": null,
     "concentration": false,

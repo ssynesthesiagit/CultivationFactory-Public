@@ -43,7 +43,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "4443c2cef97ce2d7698a377963f3427c13a986af16c74529a5bfa01282fc7c99",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -163,7 +162,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "447c2d14a7fc5afba6bdc8ee02b79a695c08ef5c69351c380f9b0580f17d33ad",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.athletics.flash_step_motion"
@@ -231,7 +229,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "12ba51b01a7705e8bccdfab00c97679467341f1b306465afeeb32467a55af09b",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -336,7 +333,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a84f9e342cf46fe7a27adb67b604ee3abd6bdcad71c3cf492b45ae9913a41224",
-   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -396,7 +392,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "2671508560cc2ad4e86fce7f3f5a85206aca03172945588719a9d0abfd74a4d8",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -437,7 +432,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "9edf092ce097b8a36c32a8d4ff44319b4661931209ce8c6b16ea8b2e132ae532",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.force.compression_field_pressure_pin_force_wall",
@@ -487,7 +481,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "2ca2c09e8cd81abdbaacf9b84d5131b600af6f94202f9edbd355765e8ffb0531",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -607,7 +600,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "01a51d1517b032acf5dc7f2a8b6ffc7f85758ad644ae8bfd5511a0dc5f47915c",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -723,7 +715,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "c62137464f00efdd0d47eb68f35ad3ca4c534491452b67c372b648d74b5103de",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -785,7 +776,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "f460f8c21a464a76d668b7003a19816e863f508fb1b3a81bba8879fb4e934bc4",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -820,7 +810,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "6dcfe3730fffc538936cbd8b811029307f9ef4395a020b046bb7f5372ea104e6",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -875,7 +864,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "3f430dbd75b054639dec5a62dfec47c9a1b79f9d2f1c7dc521bbf831fdd93766",
-   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.athletics.polearm_vaulter_rope_swing_adept_unwilling_boost_technique#polearm_vaulter_rope_swing_adept": 1
@@ -905,7 +893,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "302c527c53be0e1e6a3595b22824ed8e49765cb4cf1ffd4613836687e571b56e",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -963,7 +950,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "698b923cbfc5039a395bdd48a3d187c828829c93c4a725cadc05557a6e482d58",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -1039,7 +1025,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "30e6fee8c3ad27e88b3113eb9a5c9192bd89af1ebf529f802fdd185ce9d0eeaf",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -1116,7 +1101,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "f016be606e6d6b60fd42c569eb021c3e283cc1935ac37ca63427bc8861742562",
-   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.barrage.blowback_barrage_mobile_barrage_blitz#mobile_barrage": 1
@@ -1216,7 +1200,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "5932488918c268ed725fec857f5d95dc23f3c59dc839ba79d40fbf4631b12479",
-   "automation_coverage": "FULL",
    "version": {
     "without": [
      "BEASTMASTERY_BASE_RIDER_PACKAGE#skillful_riding"
@@ -1254,7 +1237,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "e12b45a9022716c8ddb39a3e2979bc9021abd99c4298e9f609a4777bdcb1fe01",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -1359,7 +1341,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "e444164ed07f2aff8631f996a9095f2687966331b2a60b11cd4d9994a69f84a9",
-   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -1434,7 +1415,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "dc1808f327f3044dcf7765adc30222b404fab32d9fff72f0522d9f5ea5824da7",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "TAL_BERSERKER_BERSERK",
@@ -1581,7 +1561,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "ab043b197153fd6545c45bbc60764341aedf9ac0a98a93d120826efa251d101d",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "TAL_BERSERKER_BELL_RINGER",
@@ -1640,7 +1619,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "c1c680d7d6ca54b76b7f2c949ca228b833e1c4bff9de1b947ba726bbc4d2a225",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -1814,7 +1792,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "e81793c15bfee486ce49da9ad8cc9b8ff1de08456102f9948df7609074b5a83d",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.blacksmith.unmake_by_knowing_ring_test_the_artifact#dragon_bellows_method"
@@ -1862,7 +1839,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "7eab635aa9b110ccc341901b4f810a02b5edaf26fc40df86867807356986eae2",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.blood.blood_puppet_forbidden_thread",
@@ -1936,7 +1912,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a00a412e4378a32c0c3423f55b726c0da3076437c54c37125312d8660b5ab59b",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -1996,7 +1971,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "f24190e42ea9a5255fe2d9991d7918170440bf17ef1ebdca2eab4229a32fc588",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "TAL_BRUTE_ROBBERY"
@@ -2072,7 +2046,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "48913eeff1e625e378662f265253ea9c28f5b051f70fab36e8ba67ac8f92bb7c",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -2115,7 +2088,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "4328182162177d4656011fbcd8461b502a80cba46a7a451017167e6c5074e68c",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -2213,7 +2185,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "d07430d37ea61a2c0fe9e102a44cc72de31519e417e72ae76c20a638ee15e79b",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.chains.shackling_chain_tether_prison",
@@ -2296,7 +2267,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "8a34171f1e91d4513db46cc24b3ff253aafc21af0790e0d1d5d00f2adcaf2438",
-   "automation_coverage": "FULL",
    "version": {}
   },
   "version.daemonic_cultivation.blood_demon_scripture": {
@@ -2368,7 +2338,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "d27c51bf71efd4c938cac6a1472562b35cb37c0788cb5679897eac76e3f00bbe",
-   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -2425,7 +2394,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b38e5da9ab01781c619c4096bb4e202013d4a6deeaaf20058d84289a111a910a",
-   "automation_coverage": "FULL",
    "version": {}
   },
   "version.daemonic_cultivation.heavenly_demon_scripture": {
@@ -2451,7 +2419,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "d8be459490a209d40689fcfa3f7c092442c160fdfe3a9a9ed3be9c13d7704d17",
-   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -2571,7 +2538,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "de469c9d1213bd787b7e98f0abc780b6146676a5326974c11cbda2e286965fa9",
-   "automation_coverage": "FULL",
    "version": {
     "without": [
      "DARK_BASE_DARKNESS",
@@ -2638,7 +2604,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "2dd1375a66656d21a81c7392176132a70ca6ef676fe0d50ea51c36c1e275f564",
-   "automation_coverage": "FULL",
    "version": {}
   },
   "version.death.corpse_tethered_scripture": {
@@ -2664,7 +2629,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "4117875c9e44e31587cab1ca58c03f6942103edeae963c2f00749befc7b5db2d",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -2702,7 +2666,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "0fe8cd515630a0a1402201dcabb54222ac53e05e81575d194068839e0b2565b1",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.death.withering_field_corpse_explosion#corpse_explosion",
@@ -2767,7 +2730,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "85c59679414953aec48d5374f453442b2ded190587503181e338c812ad92422d",
-   "automation_coverage": "FULL",
    "version": {}
   },
   "version.death.bound_retinue_scripture": {
@@ -2793,7 +2755,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "f79b661cac36c6a7dc87388e39eea3f430e18b10e70cdd33eeffc9221d0dca5e",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -2875,7 +2836,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "ce27791d053d93b5c8bd7fbb3d86f39e34698720f895b370d8c950aeb39b8b5b",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -2924,7 +2884,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "01b1fabbc3e3a936dc61881b09321cc44c0af306d05c15295d2cfd2c4b063f8b",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.destruction.blast_types#withering_break",
@@ -2958,7 +2917,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "f2beb3f6b0d0cdb4992bba0c22202cf7668a3cb0ce2ff89f645b6da307c0774c",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -3017,7 +2975,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "774d986cab23c67699bba8a7a8d744a64f8140c74bde6080b455389bcdea2cd5",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.disease.plague_cloud_2_cp_on_outbreak_mode",
@@ -3114,7 +3071,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a72d07d01e7cf68c3c0efc61903881ad6c4db7a1118a20ed511d637f21210c0f",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.dreams.nightmare_glimpse_nightmare",
@@ -3204,7 +3160,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "9b3ac324d283a8402434ba6fdf2b9db211138e6915688c02eb95feec0e390b80",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -3253,7 +3208,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "6c7e5ac0d8d0147bea897a127debf748efbde21c9e5fea2af2ba9c81a8d4d067",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.drunken_style.accidental_weapon_sleeve_bowl_and_boot_improvised"
@@ -3380,7 +3334,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "2ecf859182be0851649a079a044de4c45b209611f882e5f1bed9998c2550d638",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -3475,7 +3428,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "5fe6b77c335f3fa2bf7f2048c27e84776cc292cd2f4f7df2918a63301872af37",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -3518,7 +3470,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "160585ab22116049e84b1e5f47b16f54a4b0d88d43b256c03b3785d0842f137a",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -3675,7 +3626,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "70f3af953d664f88a0a3b195e910fe705fdec7496f566888b816f875b29aac63",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -3751,7 +3701,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "234accdd2bc5808e1b99b8334f8f72a9cb909e7dc5743ffffb6fd77494d6ee7b",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.earth.landslide_argument_burden_the_flying_thing_burden#burden_the_flying_thing"
@@ -3868,7 +3817,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "d6b80b1b3bb50fbc57f9a57764421bcc912cb6f021a9949c87761aef27430874",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -3903,7 +3851,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "26de7541be0c6ad550402643c69f37a844756cfda76ec6ef1834ef055e1d37b7",
-   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.equipment.proficiencies_mobility#armor_training": 1,
@@ -4071,7 +4018,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "6fbda52bb46c19486bf17bacedb60322d6c52c2c68e824d6b4d6f50a91d59c37",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#empress_of_hidden_growth_auspice",
@@ -4148,7 +4094,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "87ea2ff8525280d1659b7b11526e35b2f8daf09cd4175d13340c0a2c315a14ef",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -4196,7 +4141,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "ff506a6e9b24aa131963a7cc3ec0bee89be47bd5c38fef10380f8ee91c7102ea",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -4260,7 +4204,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "c28f4bf03e8f4238973d3f0df51949b14cc36375af0b8be033c17ba058bfefae",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -4311,7 +4254,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "4091359318c4feccba24f69c9a18fae56f1fedfcb4d70556545a0fba02378e30",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.force.sundering_pressure_impact_augment_1_cp",
@@ -4388,7 +4330,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "223217666495f954a2eabe9d0d947620738e2dc60fbd8bcc76fd22bc0a235f93",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.destruction.blast_types",
@@ -4423,7 +4364,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "f677b018791e2207e7d9f70bd32da3f2657c453bb9cce440e0bcce20393fdfae",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -4459,7 +4399,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "d6450b21558162945fcd5496c0800264fa3107a9fa00647d0525e2dd51971876",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.dual_wielding.focusing_defense_guard"
@@ -4500,7 +4439,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "f8fcf4110767c143736dc5c56ed0f5bab06c2bf7ecea2b2234e38269b919f47b",
-   "automation_coverage": "FULL",
    "version": {
     "without": [
      "FORMATIONS_BASE_SET_ARRAY",
@@ -4620,7 +4558,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "cae37700fe6cb25f72217ce50c135c37911fce25fb4144a280c923d7ceba7efc",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -4667,7 +4604,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "6447cb3a54ea704974eabc4b4c1818a1a06e317f615e3c8a06f69d6af80221b9",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -4733,7 +4669,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "d5a38d5ed4e85f05cb94820df39d95ef13df25592163bf4ca0450af6e44c4d00",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -4768,7 +4703,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "22eb5151845a82126584302e7f89012606fc005c6ffefcc9569665794c336b61",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -4807,7 +4741,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "98d74ca93949b3d6d0f67435423181a4a0fdbfdd63f5d9260e3e6fafb89d5e1b",
-   "automation_coverage": "FULL",
    "version": {
     "without": [
      "FORMATIONS_BASE_SET_ARRAY",
@@ -4846,7 +4779,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "efb84cd6b65c39262e31aa9cf59ff39366f3926f60cdbed91657fc97d03b2e63",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.glass.raised_pane_scripture_projected_action_60_ft_conc_1_min_1_cp",
@@ -4900,7 +4832,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "65052b40bb0d89ec41d11d77b352583c751af9f648429c46f2efdec21f628d03",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -4952,7 +4883,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "f3ec2f58dd143e43c29b65e55cd33d1e75902ce37574524446f8a54ec9e2093f",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.gravity.world_crushing_pressure_event_horizon_prison_ten_thousand_weight_body#ten_thousand_weight_body"
@@ -5007,7 +4937,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "fbbf2708c7710ef30947180e1c80d2c33729a78b87b11e4e90d58c0de3935173",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -5061,7 +4990,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "bec2ec41cfcc40c671f584b1aa63d9a8f86b7fe8129aecac79b8d1df6f39bed9",
-   "automation_coverage": "FULL",
    "version": {
     "without": [
      "GUARDIAN_BASE_CHALLENGE_PRACTICE",
@@ -5098,7 +5026,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "46c73cd2851aa88dd9890df33722ec7b501f2b20273676f95bf20d9db276b9cf",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.guardian.deep_reservoir_up_to_2",
@@ -5183,7 +5110,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "ce325657f852c258c1c873bf0330df8a81d09ac504a31df2ad6ac7ddc05e171d",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze",
@@ -5231,7 +5157,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "3456f3e8920342da509bff98708a7343b892fa8680f29183b2885d1c7c3f1a74",
-   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.ice.glacier_wall_frozen_meridian_bind_crystal_step#glacier_wall": 5
@@ -5294,7 +5219,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a3605f0fac2be9cdbe2cd16559796d71f65ca8192379141551f26a9327600bbb",
-   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.ice.shatter_bloom_ice_coffin#shatter_bloom": 5
@@ -5427,7 +5351,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "fc7f6261c10984029f97bf66a2402cff92cf14a936db3960eb3f2e14393eaa26",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -5506,7 +5429,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "65adcd4c3437c48f41b111e4c67e254f44e65a6def0627bdd2da29d6d627ffa5",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -5593,7 +5515,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "9e2a4b5b5de6462eb898e79d8a5006bc6c429ef28670c47796384268dc8fbdcc",
-   "automation_coverage": "FULL",
    "version": {
     "without": [
      "TAL_ILLUSION_CREATE_FIGMENT"
@@ -5661,7 +5582,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "fa1487ca97677db029d8a3f153af9d6b00a2d8c8f93aaa0241b971e7cadff727",
-   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -5704,7 +5624,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b26f307addb6341f121a0f80361f50300aacad0e8beb841852d84cd029494186",
-   "automation_coverage": "FULL",
    "version": {
     "without": [
      "IMBUEMENT_BASE_FRAY_MANDATE"
@@ -5757,7 +5676,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "bac462bcdd4a6f7652c6309b3d5decdf060d68f56f78ae68b53891846296db0a",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -5790,7 +5708,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "388d985725a8b0878901a1e00d3c77bc34ad7f5cc3d7a10d103b602cb5b23b5e",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -5878,7 +5795,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "114285417aea9e352f665e06a06d08da780f7dcb1e52973079f2f03514bd0668",
-   "automation_coverage": "FULL",
    "version": {}
   },
   "version.ink.blood_ink_heresy": {
@@ -5904,7 +5820,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "be9737d62e7a5688c8ba9daf835aaec82f7450f93896fba105a3870a8a369aa7",
-   "automation_coverage": "FULL",
    "version": {}
   },
   "version.iron_fist.soft_palm_scripture": {
@@ -5930,7 +5845,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "d303b89c979e4e942a16b031cbcbd6157d0bec781d3911cd6506cc5f6ded560d",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -6040,7 +5954,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "3bf1b7385962c13bc0388f970ce3bcaabad5319f3fd16176920f6a8c1ffeb21f",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "TAL_IRON_FIST_BREATH_EXTENDED_STRIKE"
@@ -6086,7 +5999,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "d9ab2637a364e6425f0ba064de4b60a3fd972198a6be54efaf1c3d4296f16bd6",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#iron_elbow_clinch",
@@ -6130,7 +6042,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "bc20ef541cf42fd43efbd46e0f587c3a0532878aeaa554bef6ab2c7e438a4f8f",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.jester.grand_entrance_setup",
@@ -6176,7 +6087,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b27a848de04b90324da6ad537eef6d1567ffecaf62bc9dd2c9040adcafbee7df",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -6222,7 +6132,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "be4437d78621adcc8b6eeae5f71ed56de81f96919a6c4bdbe030647cbfc1456f",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -6278,7 +6187,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b746be80d38e669d288b4ced6355439326e86d1985ce561f510cc1ca8ae0b00f",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -6425,7 +6333,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "c3b33e08563e299dc6ba640f8aba98678a764aaf683f8e9a681a6c69b084a899",
-   "automation_coverage": "FULL",
    "version": {}
   },
   "version.karma.personal_ledger": {
@@ -6451,7 +6358,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "ecb658f7a2e59cc64f655aea2d623376e157b7bd5a825d3deb05c6affbbeaa88",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -6605,7 +6511,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "cf4b63e5849560c5741129313435f96e1939420884c473f79ecd5a89d0e14a92",
-   "automation_coverage": "FULL",
    "version": {
     "without": [
      "LIFE_BASE_PURIFY_THE_PULSE"
@@ -6712,7 +6617,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "212db460f4949732a3d5c3ec676a4903587118c5d83540be06a6cb1f2616bc68",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -6770,7 +6674,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "ea55a8ad83e5871085e0db8a014ca38d3d35d7840705be5efb22c88cb4ac73a9",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.life.purification_mastery_resuscitation#one_breath_resuscitation",
@@ -6831,7 +6734,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "76dbbf7c120a23acf1aa338410c7f5c6eae566403aa631770551a79767e9664b",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -6864,7 +6766,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "61028cc3608a97483bbc0200e4625a76aac0b5fdc5f9312f72043ec56a9f6069",
-   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -6956,7 +6857,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "45640566d166fa772e3954713b75c436b33c6100958eff452f725c61ba865b0a",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -7093,7 +6993,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "99dd966c45623a34460a76b5e6857e12aeb0e09dba603e2f41924f9608fcefda",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -7157,7 +7056,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "c671b66d80782ce159305b91693a14ac1a93c7d10f1dd735137bf9744aebd76e",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -7244,7 +7142,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "10c6dd45b2c1c2b25505dd55e12ebf0677d905ed8fcb87b234610aa7cff3ce1f",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -7301,7 +7198,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "c265843f909a3da58c8387e42a64fea27d223065bea3d96d2850e40b348bf56f",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.metal.sovereign_metal_techniques#mountain_ore_dictate",
@@ -7346,7 +7242,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "c5732d8406b97bf145f37cd37c86e30e09be573d292173e7af7aa0144293b2ed",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -7457,7 +7352,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "331fd433014cdab8e0148a64c9ada492be0defe1e619a6e1df643577faf8497b",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.metal.iron_skin_moment_reaction_when_hit_1_cp",
@@ -7519,7 +7413,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a3587dc902403f9f6617b3f4b6adda5a6582c6a3ead349dfd24e693539e10ea2",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -7572,7 +7465,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b4d8865870d95127580e97af315f5f012af659f22613de92d5db6d827f0f9597",
-   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#staff_of_the_laughing_sage": 5
@@ -7670,7 +7562,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "31172e62325e2fe14380df5eb4a942cee446c63ebeae559b272e7b4589c9e583",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.monkey_style.sovereign_monkey_techniques#heaven_uprooting_staff"
@@ -7708,7 +7599,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b9c69044ebfdedafb0df4b77a06231d1e3af4d5d3a223523f568d0dba70e8402",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.monkey_style.trickster_reversals_stances#drunken_monkey_stance"
@@ -7762,7 +7652,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "41c703c91e5eda14116cc3dbeab26ecc9944985ee9729742ff36cca778503d5f",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -7868,7 +7757,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "1654e3ae2ee85e2d83cceb8cd1ea746bf19e708e0db73c6dd0fb495d44274977",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -7954,7 +7842,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "cc47a291931639bbb3e2aa708d06baa18930ff2e115ae00ce94ae9a16a3f2701",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.music.captivating_melody_action_30_ft_conc_1_min_1_cp"
@@ -8055,7 +7942,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "8f9cdc9a4114b9ce27f51f1b7b5658ddf18b50e785f9ca86cb910e9f89d92730",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -8133,7 +8019,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "da21963b36ce64e62ab59e038cefadf29fcc83f5596d3ea9a863c23a4d0cbd69",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.music.rallying_song_bonus_action_1_cp_or_expend_focus",
@@ -8167,7 +8052,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "ff4afc22f63dfc8cc97f69d3cda457eb0b2e8b1b2e45337a2cfdd00b398bd3d8",
-   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -8293,7 +8177,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a669ff750bce072dba88b70f24fe9d173ab0e6d940832b3a893644f8bbafe4a2",
-   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.music.choruses_echoes_counter_harmonies#silence_breaking_note": 5
@@ -8323,7 +8206,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "ff29983c1a8f2e5a66629e4dd4a59eb55075546466218da49f8d5227a9ba1abb",
-   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -8423,7 +8305,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "8f4ae6e00181ea60d8a55540f27d1de4a20237e6c9bca5161d82905cc7f7b0d1",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -8458,7 +8339,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "e1d97b4bfa9561e1e23a366d072ca21f6b7f14b742ad2116369c513e2862073d",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -8665,7 +8545,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "302e55e1557edb767e6bfc5bc371b7eca26eb49659a38453b396b4913d92baf6",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#cultivation_severing_toxin",
@@ -8711,7 +8590,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "e78dce15935f0ae3a8ad76f547d460f45396944dd70eb323a7c26ea2449a5d17",
-   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.poison.delayed_lingering_venom_body_arts#delayed_dose": 1,
@@ -8789,7 +8667,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "5cadbcb184c09788dcf5990d9b4b09037cb2249ee3a7a9e13eff3f746f7927fc",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.pressure_points.counterpoints_diagnostics#pulse_diagnosis_gentle_release",
@@ -8821,7 +8698,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a5fccf7f49e5259f6aa61fef42be89939dd1fa0a70abc07a0ef60f9e95a9c596",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -8966,7 +8842,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "586481fa83b92114736ed4c6b5635c608b8b96ddf97b2af925ea8cb1330776b2",
-   "automation_coverage": "FULL",
    "version": {
     "without": [
      "PROTECTION_BASE_WARD",
@@ -8998,7 +8873,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "673b1b0b195fd1c466b950fc515f6bf4a85e3431eda62c82c9a442fa5417a66b",
-   "automation_coverage": "FULL",
    "version": {
     "without": [
      "PROTECTION_BASE_AEGIS",
@@ -9031,7 +8905,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "71697a3bad8cb0030aef95c7a5515963884c53b0308961204a7bdf193b1e4ec2",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.puppetry.multi_vessel_control_ranged_marionettes#two_body_control",
@@ -9086,7 +8959,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "894425bb15e1094670e8109c61bd156d92e360ca13062a6a0a63997ac8e62ba3",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.puppetry.sovereign_marionette_arts#forbidden_corpse_puppet_method"
@@ -9133,7 +9005,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a88a6a3f844187f891c206a394f00ec7179360e4bc22324b532aef1cfac99141",
-   "automation_coverage": "FULL",
    "version": {
     "without": [
      "TAL_QIWEAVING_TURBULENT_FIELD"
@@ -9176,7 +9047,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "dc77a8e634fbb7e546fb81953a2d051276b8aef9f91e0f04e4ad687416bf5245",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.qiweaving.draw_current_action_0_cp",
@@ -9296,7 +9166,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "99ec2af733d362d4862246f3aebf5a28e48ebaf0aa7cd97b763d2494ffb625f9",
-   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "TAL_QIWEAVING_TURBULENT_FIELD": 1
@@ -9344,7 +9213,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "adb25d9ad815cbce37466c369d949583aca392a5a8bf9a603e13b2b1ace4a8e5",
-   "automation_coverage": "FULL",
    "version": {
     "without": [
      "QIWEAVING_BASE_MINOR_QI_ARTS"
@@ -9377,7 +9245,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "0083530a59fee8ca420ca047e767696f564f8fc69b798fec109498374c0a5c1a",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -9422,7 +9289,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "e83972dd8de80c2e44c3d0a7be87ee1e6c4ac1efc414476bf5af91fe3891a62d",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -9493,7 +9359,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b32121700396747f3823c9ae83d9b44c307cdffaa4e3801bca209106307597a4",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -9590,7 +9455,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a5505d49fe17e9fe600580ebf7dcc3908ccfc4cf5e21417988ec271b9225fc60",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -9683,7 +9547,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "209ec3d040e88917b31887d80fb1e9015d487264dbcdbfb7aa7ba67a32fbe701",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#circle_cleaving_saber",
@@ -9715,7 +9578,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b0d23b8a2f703258ffeae2b5793fa3447c444e751f44672d7a45debd7a5b8a7b",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -9809,7 +9671,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "07bb1fefa8aaadd1c275c311de12c78e2dbb1c26c8f08678b3ca938a1496fd71",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#cruel_draw_cut",
@@ -9843,7 +9704,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "df29650aab77af8db4bdd78d45acf7175c51512797e28bd73076cfdbd073d4fb",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -9911,7 +9771,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "0cf228f079d2cffa7f515f4bff71c1ca2bf8e39f45e91f039b13da8f09d39356",
-   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -9965,7 +9824,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "54eaf474894365c8106ec68ff9abb04d78e6a5fe71ddf0295db4697a2df5e070",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.shield.catch_blade_deflect_counter",
@@ -10022,7 +9880,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b1a112123dcb8ee71a57cab4adab4c1747199c898a84f4f028d9b6b34d4f938b",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -10065,7 +9922,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "bfc2f1aeaa87eade7b762820f5db35024e154947448f6d0d6576588b270ce9ed",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -10100,7 +9956,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "26e4ae75332c33418c3e7f24eb119afdb4a38222c196dfc93118489248fd1716",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.smoke.soot_marked_witness_smoke_response_bonus_action_120_ft",
@@ -10154,7 +10009,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "400e6d961113ce52ee0a2ca92aa4326c074e1909ad00577e3c9fb1a94f7f0bfb",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -10220,7 +10074,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "dbbc56a4005e5197326b52f0cd26a73d453cbc6c335ea10fe22a65e8ea2e5d61",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -10281,7 +10134,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "3b2c62c4f60fa30e2ff6c6ba6499a00deb652e30b6056efcd5cc1b969b256d4d",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.sniper.sovereign_marksmanship#phasic_shot"
@@ -10325,7 +10177,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b91ddd5b196d7490b19adea64b5690544f587415c7575b16a339398c08f9033b",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -10372,7 +10223,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "5e6cca68fc18c391fa248cc0e8ad94500b02a1c8a7b6b8e4a385432775087f9c",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#bouncing_shot"
@@ -10423,7 +10273,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "5df54d1224d063f8621f8f35c007c28679f28988d78eab97973649c0934ec6bb",
-   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -10477,7 +10326,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "0f35a16e182fe6377a658fd92f13c9fd58c66358cc050769f4cf00950fedd37c",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#thousand_pace_call",
@@ -10555,7 +10403,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "fe08bd080c84aa576615a597dbefbaa504207fa356f08ae348c217c559142f69",
-   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -10610,7 +10457,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "c726b1d8860a94e60b30504507d6f2459ecdc2607d4fc30c9cfc3ecf12aa020e",
-   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -10670,7 +10516,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "0cbc1a78998849008dccb1b80490ecd58166d445b640711d12eff3713debc2ed",
-   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -10735,7 +10580,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "1189c0c5b81b10df0517d6b169ee814a8e3da63f99a0a627bb0821f11b644b3c",
-   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -10790,7 +10634,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "246c707985901c0aa4015a42b14897eafb7c1708d14c0a9ef55a613cd4894b8f",
-   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -10861,7 +10704,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "274f9e70f7d307a25cfa7b13f9372b365ceb735a537ddce3e7f2e883acadf3ef",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.space.sovereign_dimensional_arts#anchor_gate",
@@ -10949,7 +10791,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "ee45599ce72fa22f9184e2ea45a9f6f0cade5e87e654fb076fedecb5a99759ad",
-   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -11028,7 +10869,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "d9fedbc81a2acf686acf8f8aaec4d5dd6dfc6e0d410b300590098d7f21e631c5",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "TAL_SPEAR_COILING_SOFT_SPEAR"
@@ -11082,7 +10922,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "52e20be76737e789ddafb06906b173a539348db0ddf0da903745e45b6b42684b",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -11153,7 +10992,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "7302a849b28e56e2ae405a92594162dafbc28e66a1649c144f58570c3ef31d06",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -11233,7 +11071,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "133b7aade16681d16f9caf58974d347c13447fa48371bf71ea35a2433d05a07c",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -11271,7 +11108,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "4e4574226430b17970f71eafb7f9f7d127a88d7fc1ff94b815116f75a3265879",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -11381,7 +11217,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "31e178236141970bd3e7468289b0f7cef3dba14da0389f97c0d70b9ee23e984e",
-   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -11468,7 +11303,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "8e3017f99bf6d4c93255a4cbecd8e57c0a8fd9078dbd2d1c98bacba35f48680d",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.stars.comets_anchors_seven_star_steps#meteor_shower",
@@ -11542,7 +11376,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "4fa3bfdf6970f0de2029cb584737c9938191ad568651a116e37eb9eb7378f6e2",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.sword.severing_flying_formations_sword_step#thousand_sword_formation",
@@ -11597,7 +11430,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a3097953eb4c15ebee04b4bc55c820b44d084f9d853bc1399c38789fe807fac1",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.sword.sword_drawing_stance_hand_bonus_action"
@@ -11646,7 +11478,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "11de326a11938555c9b8fb1b26d3ab4ff773778033743ccf38c5afd534bb7cc5",
-   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -11728,7 +11559,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a6d7779b6301900b56e004970de57abd52992a6c520d95fe3550186085534180",
-   "automation_coverage": "FULL",
    "version": {}
   },
   "version.thread.red_thread_oath_scripture": {
@@ -11754,7 +11584,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "56a2903a317ca3410691f23cb5c23d84a7e63538a02ddd019cd244050c6397da",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.thread.sovereign_thread_arts#borrowed_limb_scripture"
@@ -11784,7 +11613,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "6d02aa98184fa40400e33ec17a8d9ddf2b1d83c5ea950971922c983fea02daa8",
-   "automation_coverage": "FULL",
    "version": {
     "without": [
      "TRAP_BASE_SET_TRAP"
@@ -11837,7 +11665,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "1c9a61b93c4b0b8d795d702cbf90d8c3c54a2b629cd61a82b7f931bb18e4db9e",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.trap.alarm_trap_snare",
@@ -11883,7 +11710,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "1c9a61b93c4b0b8d795d702cbf90d8c3c54a2b629cd61a82b7f931bb18e4db9e",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "TAL_TRAP_AIMED_SHOT",
@@ -11926,7 +11752,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "d9d0d6cf271b71c743a87f69e2324758cc2472f0359cb53b9722f677b0fcd0ad",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -11992,7 +11817,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "c2acd5eeb618c87bccd7a490b6980728d01cc128ad4f2a5ddabfcbfaf1c26fed",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -12027,7 +11851,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "ce853dcec5645c803ef0c8cad1a7f4397ef99e8da79deeafdaaaf189e124ce5f",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -12124,7 +11947,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a345804722784ee32aeb3795db90e5878cdf7ad42bc1b3114e50390e2609efec",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -12180,7 +12002,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "8b7d316be394d232f36c8f47e9418042b20d67b5a68e94e15c5862ffff8245d6",
-   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -12218,7 +12039,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "27cb889e040e95efec542ca9b3c1ab29e08060e6c94f567a45d5bcbc02aa6e3e",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -12279,7 +12099,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "574babb5cc3f86640bc6307c8ba91f88e7269dcae7d5c8bc0049058d17e2e70d",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -12326,7 +12145,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "17241c3bdbfa9fb31a5f4522fe1012aeba4c769cf3510cd0ca2c7ba557507737",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -12387,7 +12205,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "955379787f389f7f549409a4081bd3a0d5dcff6ef87d158e373e03a71bb186db",
-   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#cultivated_overgrowth": 5
@@ -12435,7 +12252,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "0b879a49682e21ef94d1681f5dd14b637207b81686009415735775499209de05",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -12541,7 +12357,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "56ddcf9aa962e0525df3a5d4fa094bf8fea710caf265ddf7a0b3a6222089e8b2",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -12645,7 +12460,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "68320940dbfcb718bd0f0b1ca365faf40bc47c0faba1cd5e059b9ac98e604c41",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -12716,7 +12530,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "35af7205782da96cdfdced099f86946fbeee85c1f1470e5720ab16d55358d571",
-   "automation_coverage": "FULL",
    "version": {
     "without": [
      "WARLEADER_BASE_SET_THE_STANDARD"
@@ -12769,7 +12582,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "0c44efc31ac84acdc7c970c20d8d374abaff15e7d21e0fb5142bf11c8780586d",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.warleader.frightful_roar_shout_expend_focus",
@@ -12833,7 +12645,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "fb92288a5753cd75c30fc53ed8f3984e9339111d60c08c00cd7983d93fa18cc9",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -12885,7 +12696,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "0b540bbf19d8d8fd5a0b33a89ee40e16a508ee4fd28c6664e0518285f3bd283a",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.warleader.frightful_roar_shout_expend_focus",
@@ -12986,7 +12796,6 @@
    ],
    "min_cp_cost": null,
    "text_sha256": "81dee0851d308f7e0038f69a6220479cedfb1e8802c889a5ff4bb23b13ea8258",
-   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.warleader.layered_orders_tactical_mastery#banner_signal_doctrine": 1
@@ -13085,7 +12894,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "5315195036d27e0e6fd4e2ba69e7b7c485468c3067f10afd2bd3ed830800603d",
-   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -13138,7 +12946,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "c17cc004512b378eb8d7e9aa320db04483b540fae0639428c33ffdb7ff5eea3a",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.water.core_oceanic_arts#tidal_wave",
@@ -13248,7 +13055,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "aa55bd7dc507fa2206456647a8758791d55c64e8cd0374dff1cde3b78a362a27",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.water.cleansing_water_action_30_ft_0_cp",
@@ -13281,7 +13087,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "840b721cef35995f9af1451398f8c8d35b19205d3239eb7c4f76e2f5f27e5ff4",
-   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -13370,7 +13175,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "ac0404fa665cac91a99474acc444e68eeefa287c53bd85ac4e04cb8e0ef602b0",
-   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.water.living_current_water_pressure#water_shield": 5
@@ -13429,7 +13233,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "da306c00ba479289f77cb3eb78834b24286cc631a8a07f8b6fed26d6237c185a",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.water.cleansing_water_action_30_ft_0_cp",
@@ -13526,7 +13329,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "d54d72fd572ab59dda0c0f045e9fa27e1ba6de3790e184026d6e046db0cf68b5",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -13618,7 +13420,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "56c5d625853a788c77b44c6fb6c07a725fa5ea5f76ca426c75a7fc46b140fe3a",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -13701,7 +13502,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "0b63ce075ef11a1f3a1410381061db89e895faeb274c111b98ef592a73db7e78",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.weather.foundation_weather_field_storm_birth#storm_birth",
@@ -13761,7 +13561,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "4d713a71c0bbc9c353e1433a995aaff4a448bc1fb7d7be88172b4d93be4fccac",
-   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.weather.foundation_weather_field_storm_birth#foundation_weather_field": 5
@@ -13853,7 +13652,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "fd14c2fed4c0ffb2a1c15873938d9ae772780c445b861b0cb7fa7bd0c462255d",
-   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -13927,7 +13725,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a8ed23fed2072a7dbe506833e9537ee29f3dd025bbfbda96eaf7f5db359e86b6",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.wrestling.piledriver_expend_focus_on_unarmed_attack_vs_grappled_foe",
@@ -14011,7 +13808,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "445fed0771ea934f9e14a2e582f05f677521378989211eea693292a369711e22",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.wrestling.twin_tie_up_action_expend_focus"
@@ -14064,7 +13860,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a715b5d9d6d291933cc54c69b72dfc1674ff775ce8f35bffeeb6f6a39a336539",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.wrestling.impale_opening_strike_tackle#opening_strike"
@@ -14132,7 +13927,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "31a54c469e60ed69842be7cbd47c205183d87c04bba35f14ab30af007d7e3f88",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -14215,7 +14009,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "31a54c469e60ed69842be7cbd47c205183d87c04bba35f14ab30af007d7e3f88",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -14267,7 +14060,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "31a54c469e60ed69842be7cbd47c205183d87c04bba35f14ab30af007d7e3f88",
-   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#unfinished_bloom": 5
@@ -14333,7 +14125,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "31a54c469e60ed69842be7cbd47c205183d87c04bba35f14ab30af007d7e3f88",
-   "automation_coverage": "FULL",
    "version": {},
    "upgrades": [
     {
@@ -14392,7 +14183,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "7e01e02005669953735cc69d33986769800dbdaf53e9dbbdadc7f1727a6a0480",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -14528,7 +14318,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "17d36c664e04c8d352a0fdb073fb14f0e7fc39770bba402feb08c4281754cbb9",
-   "automation_coverage": "FULL",
    "version": {}
   },
   "version.beastmastery.monster_tamer": {
@@ -14554,7 +14343,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "c38bb35f7b40f44a86f4d8e2426632b7aef40bb4fb5043a1f9ffabb7d4d154f6",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -14609,7 +14397,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "df85842002cc52a7e05477af0c6409a37724575d9b5b9d02bd1422559a98ba01",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.beastmastery.beast_tamer_tamer_coercive",
@@ -14650,7 +14437,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "d10b19a51d0e66367a71cec917a13b8af088eb69ae5659527126329c028e8510",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -14685,7 +14471,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "6d58d1a96f4c3f7e0c09afd37f9f8934e4d1839c11c92e81c57370a9242e802c",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -14720,7 +14505,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "51f677b1fe913572a5d8f0065d35e8e6edbf3bde939c014b3f25b62ea5bcdcbe",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -14755,7 +14539,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "78057fc897802d3d36ad03512c7f8946ee693a0050389eb58fb21a35ad377da2",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -14808,7 +14591,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "12a24fa728663c570e10e4b2b44fdd0bad1351e8e0bcb0b72b96a771739060a2",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -14843,7 +14625,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "17772f2846e5a3fab0f98702c1bbc3b7340bfca357b58a0c2e940e103b66173d",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -14884,7 +14665,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "1207ac1b0e61a3be141743e6c24c71d95e741494ab250a8776fc6f81ba312cc8",
-   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.equipment.robes_concealment_reactive_guard#reinforced_robes": 1
@@ -15007,7 +14787,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a1409fa494ded2f269abc3acbcee65c895bd264a2289fd8dd6105763e676dff6",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -15042,7 +14821,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "e559b7bedfe515cd469683933b23892e9d3815dcd32ab006ab8de98922e385c0",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -15077,7 +14855,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "2b9f4cd2c2ca227330e61245e13750632e3489e54c0888e3b4a5a4e89a92d359",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -15115,7 +14892,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "5b988bd64f6c34862fe83ed45febb7f13212b373c94a7b802a93380bea01d23c",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -15153,7 +14929,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "4d77a2b29f7b537ef00aa3cdc41dbe79f6f01f9ea9f2d507a86442450d1d1a1d",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -15194,7 +14969,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "8697f02b214cd350c08c6ab76bef1c75aba0a7af4ea3b06f080939c7dfefd866",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -15235,7 +15009,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "728e808eaf37116f473cf26e37a40a182eb85db8dec22465eb6008a7d297d14c",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -15273,7 +15046,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b5bec6115e2b284dcd513159631e48bb5784073eedbbea101109082c4b07dbfb",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -15314,7 +15086,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "8f29999a2a05fc635d4ff7efbf84113bc6052eea526d15c5fe5ca828dba83f1d",
-   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.ice.glacier_wall_frozen_meridian_bind_crystal_step#rime_mirror_surface": 5
@@ -15344,7 +15115,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "2df28d4337fd5172bc7bbacfc58513596bd8546bf9ad0c7a7e809fc1e2c3f992",
-   "automation_coverage": "FULL",
    "version": {
     "without": [
      "TAL_ILLUSION_PHANTOM_STING"
@@ -15436,7 +15206,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a5f2d7dd2be21e93297245f1e63859e2c08f5aa416073f2e4247be33fb5f3fbc",
-   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.illusion.sensory_aura_tactical_illusions#greater_illusion": 1
@@ -15466,7 +15235,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "23e73fa9c0b93cfe1f000cfe008622094d432b0ba19509a197f801a29e01e8cd",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -15499,7 +15267,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "8ed2100f06cd5dbf1c8ed01ac044c8c90fa5e2dbd084cd45db7a18647cc0b2b5",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.jester.ridiculous_weapon",
@@ -15538,7 +15305,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "6fc80d1e853fe8234a3d699cb8c6509f13feb991755b7fc22235551437d9681a",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -15573,7 +15339,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "df6c452cd12c7e0ac4a59e858a79dac98f9f17dec7424c9b6c00cc2d6ca18c5f",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -15624,7 +15389,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "acfabb5edd5b401de295865f245139aff7ab20293619a6089c9fe23ba617b3a2",
-   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.puppetry.sovereign_marionette_arts#forbidden_corpse_puppet_method": 15
@@ -15654,7 +15418,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a7b9f4b0092cd0b333fc6b7b492b6ea5292168ee704fab9b45623d178ae367f5",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -15742,7 +15505,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "eaa781acebe905141ae2b8d65a49495912a388812c5f4e9f84c37405d65f61a7",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -15777,7 +15539,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "68bdf19569b5ba8c86c3f934de68208bcccd5a60f12d0da91d56beb45dce4dc9",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -15815,7 +15576,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "ed9c9d868b888494bba5065f5f1272ab8d9afbcb4e199448d674d833f588cd7d",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -15850,7 +15610,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "0868fb820aa8839dd8d0219bd060a26f3667c2f5090146c37fac0e1d893ea89d",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -15885,7 +15644,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "0ac93451c34894b2be417501b6688820cc980eab451acb6e5ee2f7c885b363bd",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -15920,7 +15678,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "fec10f6a6043994764c4e450572066b868fbf45e4de9244ea73ea74cbbb6a589",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -15955,7 +15712,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "2d3ae8f7d624a13c821035d939de45f5c0b23157c1b362cf2cc83df72511d3c3",
-   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#funeral_incense_boundary": 1
@@ -15985,7 +15741,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "f212b484ccce0e78f98e8ec035350e2756a4e8101741bc25d6f714224222fab6",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -16023,7 +15778,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "6ba74da1d0417d0316285aea8324cc9cae705a91f74d93277472b73f871673db",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.spirit_companions.painful_binding_seal_restricted"
@@ -16062,7 +15816,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "26a22337813ac819205cafcd74fa8cf61a0f271cd26399e4f8fd5e6c708023fc",
-   "automation_coverage": "FULL",
    "version": {
     "never": [
      "tianxia.talent.spirit_companions.covenant_spirit"
@@ -16100,7 +15853,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "0b1ceedfcd8d381db5d33e5227fff2869950ef5afc44a2d1e9a892ef4aef71df",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -16139,7 +15891,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "8b7c04203f0a846a87cc7b3cfc9fc60f3295f0436bfac65778efb2f1bc44b8c6",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -16178,7 +15929,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "d31aba1e05a0a980919a20def68b9d2501784696d933f2df62608fef3a752b59",
-   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#shrine_anchor": 1
@@ -16208,7 +15958,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "5557dabe6cb1f5c1961b45006f42fe1658084888267efc8822cca529fd7e8473",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -16243,7 +15992,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "0086e5f897953a51048d70c0b7f94c9dc68ddbd97bdb580ed494b40fcb6fba50",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -16278,7 +16026,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "33b57d3e01b2127c863e5a63a6faad7b3f9e72471fb3ea5cf01659fcc7553e68",
-   "automation_coverage": "FULL",
    "version": {
     "without": [
      "TALISMANS_BASE_EMERGENCY_STROKE"
@@ -16311,7 +16058,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "dc2d27d6fecb3dbc8d524b21e4c240f13403305230f5ed3a5dde75acc1d0fe49",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -16346,7 +16092,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "6cfc2a1bd3eff84f3302874af6eeb2a89723f8ba68752791a4b4c4cbd521131b",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -16381,7 +16126,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "c879f366f67789650549185130274511293f9b15632467adaed326b8117db8f6",
-   "automation_coverage": "FULL",
    "version": {
     "gives": [
      {
@@ -16416,7 +16160,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "d4952bfb49240aff41c6e329a1c8c13245d2943125393089e5233473699fea1c",
-   "automation_coverage": "FULL",
    "version": {
     "brings": {
      "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#grave_quiet_archivist": 1

@@ -136,8 +136,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.glass.walking_pane_body_lens_of_stored_pressure_refraction_of_the_obvious_blow#refraction_of_the_obvious_blow": {
    "text_sha256": "2357fcd41fc8fa9d16f0f2bf47f99b71b8d39ba04d7dbfef983feb40e475ce08",
@@ -157,7 +156,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Refraction of the Obvious Blow",
@@ -289,8 +287,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.glass.palace_lens_array_break_the_proud_weapon_ten_angle_refraction_testimony#ten_angle_refraction": {
    "text_sha256": "b89180fe7ccf88aaea07a44d298c05b39e3bfad0816e12e841e934a711f9fcc7",
@@ -344,8 +341,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.glass.projected_panes_mobility_study#projected_panes": {
    "text_sha256": "b745f8dc4c28dc26760cd787e68ed2ad729774b3284579f582838b9fb771ba87",
@@ -363,8 +359,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

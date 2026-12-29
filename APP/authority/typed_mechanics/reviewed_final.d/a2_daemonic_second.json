@@ -247,7 +247,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "c9402cf4c2d7951ea403a7b1514bbb268e3a8dac3d4b1c4279c25fe2099a021a",
-   "automation_coverage": "FULL",
    "free": null,
    "upgrades": [
     {

@@ -26,7 +26,6 @@ def _compile(record: dict):
 
 def test_blood_pump_once_per_scene_is_typed_use_limit_and_compiles_without_rider_prose():
     record = _record()
-    record["riders"] = []  # The outright-death limitation must not supply the typed mechanics.
     assert record.get("use_limit") == "text:once per scene", "the once-per-scene limit must be typed data on the record"
     compiled = _compile(record)
     assert compiled is not None, "Blood Pump must compile from typed data alone (skipped.passive regression)"

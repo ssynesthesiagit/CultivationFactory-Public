@@ -68,7 +68,7 @@ export function resourceText(row, abilities = []) {
     core ? "Spend this pool on abilities that list its cost."
       : genericCP ? "This label does not identify the paying Path pool. Ask the GM which of Qi, Stamina or Resonance pays before spending it; recovery depends on that Path."
       : "This counter changes only as its abilities specify. Use it for the abilities that name it. Rest and cultivation-session recovery happen outside this fight.",
-    examples.length ? "Printed examples below apply only if you have the named ability. They do not grant it or make every part automatic." : "",
+    examples.length ? "Printed examples below apply only if you have the named ability. They do not grant it." : "",
     spending.length ? `Your sheet's listed costs:\n${spending.join("\n")}` : "",
     details, fallback].filter(Boolean).join("\n\n");
 }

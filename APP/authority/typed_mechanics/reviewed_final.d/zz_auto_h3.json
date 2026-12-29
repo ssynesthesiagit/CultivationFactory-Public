@@ -75,7 +75,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "name": "Sovereign Shield-Soul Bastion *(Absolute Defense Apex — Grounded)*",
    "upgrades": [
     {
@@ -197,7 +196,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "free": true,
    "options": [
     {
@@ -311,7 +309,6 @@
     "concentration": false,
     "kind": "until_start_of_next_turn"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "North",
@@ -514,7 +511,6 @@
     "amount": 1,
     "concentration": true
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -577,8 +573,7 @@
    },
    "target": {
     "text": "One living creature"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "BLOOD_BASE_COAGULATE": {
    "text_sha256": "837013bc2b6ae4d75b77ce4cd3790a394e88ac6f91347aacb72b7ad0599ff292",
@@ -721,8 +716,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.life.resurrection_world_womb_restoration_soul_lamp_continuity#yellow_spring_refusal_seal": {
    "text_sha256": "d84eaf04e1b293aebf982f6b91199c23fb4994bcb9ba3caad259b91c1280a449",
@@ -771,7 +765,6 @@
     "kind": "special",
     "text": "Until the target finishes a long rest"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -813,8 +806,7 @@
    },
    "target": {
     "text": "One creature that died within the last round"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.pressure_points.sovereign_meridian_techniques#return_the_broken_pulse": {
    "text_sha256": "45939b7c6a0ab7bb145cc5cc33071ae004e63599f22405a08651b81b77c3f719",
@@ -856,7 +848,6 @@
    "target": {
     "text": "One creature that died within the last round"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Diagnostic",
     "Nascent Soul"
@@ -910,8 +901,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.warleader.core_shouts_morale_miracles#recall_spirit": {
    "text_sha256": "6e25b1aec8e2239d170a0b25bcaefb612cd0196e31aa0637c1e7482e0ca8ef87",

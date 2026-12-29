@@ -13,10 +13,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/01_air.md",
-    "line": 7,
-    "file_sha256": "aa815c4e8e0656a77f6ecf1e68d1af4083993b59d6a18dbcb91b0eeb6ea77cb1",
     "body_refining_variant": {
-     "line": 245,
      "variant_id": "tianxia.brvariant.air.bellows-body",
      "heading": "Body Refining - Bellows Body"
     }
@@ -37,10 +34,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/02_alchemy.md",
-    "line": 7,
-    "file_sha256": "8a51662d91fb22136524f65e6f56aa761babdd4a918751ab879e8b3b64eccbc8",
     "body_refining_variant": {
-     "line": 203,
      "variant_id": "tianxia.brvariant.alchemy.body-as-cauldron",
      "heading": "Body Refining - Body as Cauldron"
     }
@@ -61,10 +55,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/03_ash.md",
-    "line": 7,
-    "file_sha256": "2fab6c4ed16c796c2c2ff3ebe4cfd0bca3720ae7f16c3af33025a78d73d0fc65",
     "body_refining_variant": {
-     "line": 275,
      "variant_id": "tianxia.brvariant.ash.ashen-body",
      "heading": "Body Refining - Ashen Body"
     }
@@ -84,10 +75,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/04_athletics.md",
-    "line": 7,
-    "file_sha256": "5b4f73c43cc8e2e40fdb63f42451684b9ef294094d2d6917c2b9dfeeed364b94",
     "body_refining_variant": {
-     "line": 177,
      "variant_id": "tianxia.brvariant.athletics.tempered-motion",
      "heading": "Body Refining - Tempered Motion"
     }
@@ -107,10 +95,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/05_axes.md",
-    "line": 7,
-    "file_sha256": "e4c3ebd5a84f6ae458324fb9362cf2dc8972452b28687d50353dd600c3f016ef",
     "body_refining_variant": {
-     "line": 217,
      "variant_id": "tianxia.brvariant.axes.bone-axe-body",
      "heading": "Body Refining - Bone-Axe Body"
     }
@@ -130,10 +115,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/06_barrage.md",
-    "line": 7,
-    "file_sha256": "927b5e658a1947e9e89f73ec60cf44ca276a3417bde1bbd97aefd79c6310c084",
     "body_refining_variant": {
-     "line": 177,
      "variant_id": "tianxia.brvariant.barrage.iron-rain-body",
      "heading": "Body Refining - Iron-Rain Body"
     }
@@ -153,10 +135,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
-    "line": 7,
-    "file_sha256": "3dbe3ad90ccf037a0392d66c442a5a0fd9b919c69935e7b7a8fee5bad4017603",
     "body_refining_variant": {
-     "line": 174,
      "variant_id": "tianxia.brvariant.beastmastery.iron-saddle-body",
      "heading": "Body Refining - Iron-Saddle Body"
     }
@@ -177,10 +156,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/08_beauty.md",
-    "line": 7,
-    "file_sha256": "9f7517c64c6a2298ccae93d8e5b80369657b0e066389a2c5df72db937a5f67e7",
     "body_refining_variant": {
-     "line": 206,
      "variant_id": "tianxia.brvariant.beauty.perfected-bearing",
      "heading": "Body Refining - Perfected Bearing"
     }
@@ -200,10 +176,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/09_berserker.md",
-    "line": 7,
-    "file_sha256": "961162c1a07abb0e8e74136f348b3d6356859c44d83b0763783c559da536d95d",
     "body_refining_variant": {
-     "line": 162,
      "variant_id": "tianxia.brvariant.berserker.unbreakable-frame",
      "heading": "Body Refining - Unbreakable Frame"
     }
@@ -223,10 +196,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/10_blacksmith.md",
-    "line": 7,
-    "file_sha256": "5426895ca6a6b628369369e2bd3d55e4040eb190006da1c15f6acb0edce6259a",
     "body_refining_variant": {
-     "line": 197,
      "variant_id": "tianxia.brvariant.blacksmith.furnace-body-hammer-bone",
      "heading": "Body Refining - Furnace Body Hammer Bone"
     }
@@ -246,10 +216,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/11_blood.md",
-    "line": 7,
-    "file_sha256": "cf782396c4765b14a3a74a0388bc468ff658d70cf2e80f741c6cf5b0d1df02ba",
     "body_refining_variant": {
-     "line": 171,
      "variant_id": "tianxia.brvariant.blood.iron-blood",
      "heading": "Body Refining - Iron Blood"
     }
@@ -269,10 +236,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/12_brute.md",
-    "line": 7,
-    "file_sha256": "0f41972981ec75f87e23fc7b4cf5e982333acee1a13065498f73d80b0631fd8a",
     "body_refining_variant": {
-     "line": 160,
      "variant_id": "tianxia.brvariant.brute.mountain-rooted-frame",
      "heading": "Body Refining - Mountain-Rooted Frame"
     }
@@ -292,10 +256,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/13_chains.md",
-    "line": 7,
-    "file_sha256": "5d8c504250d9701212cc9e67e251048f1b2ee50b44a1039bdf18bb93b18df6dd",
     "body_refining_variant": {
-     "line": 178,
      "variant_id": "tianxia.brvariant.chains.iron-chain-body",
      "heading": "Body Refining - Iron-Chain Body"
     }
@@ -314,10 +275,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md",
-    "line": 7,
-    "file_sha256": "103a52c1b0cd63ae446e773d2131aaa606b88974fc27a838a461971ce419e206",
     "body_refining_variant": {
-     "line": 177,
      "variant_id": "tianxia.brvariant.daemonic_cultivation.demon-body-furnace",
      "heading": "Body Refining - Demon Body Furnace"
     }
@@ -338,10 +296,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/15_dark.md",
-    "line": 7,
-    "file_sha256": "319e52c806856f7692b2cf653c8f7440bb807d7f44190107c49eaa402f1409e2",
     "body_refining_variant": {
-     "line": 171,
      "variant_id": "tianxia.brvariant.dark.night-bound-body",
      "heading": "Body Refining - Night-Bound Body"
     }
@@ -362,10 +317,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/16_death.md",
-    "line": 7,
-    "file_sha256": "35c4d063bd78bb4f5718e4ffd336553d2b0e854bfdb858d0c0a71f005eb16547",
     "body_refining_variant": {
-     "line": 181,
      "variant_id": "tianxia.brvariant.death.corpse-tempered-body",
      "heading": "Body Refining - Corpse-Tempered Body"
     }
@@ -385,10 +337,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/17_destruction.md",
-    "line": 7,
-    "file_sha256": "23ab5cad6088dc49061057db1a5fe570b39a21fcfb1bc168aeccc43ebd01cb87",
     "body_refining_variant": {
-     "line": 155,
      "variant_id": "tianxia.brvariant.destruction.ruin-impact-frame",
      "heading": "Body Refining - Ruin-Impact Frame"
     }
@@ -409,10 +358,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/18_disease.md",
-    "line": 7,
-    "file_sha256": "926f3598717baabe9b28a68b4ec0b33b692c2844b18c105a65944e559f1f710f",
     "body_refining_variant": {
-     "line": 154,
      "variant_id": "tianxia.brvariant.disease.plague-bearing-body",
      "heading": "Body Refining - Plague-Bearing Body"
     }
@@ -433,10 +379,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
-    "line": 7,
-    "file_sha256": "98cf814cf24f9608e6838eadc3b0246d890ae342c977c3d8307204a9f69608a4",
     "body_refining_variant": {
-     "line": 167,
      "variant_id": "tianxia.brvariant.dreams.lucid-dream-body",
      "heading": "Body Refining - Lucid-Dream Body"
     }
@@ -456,10 +399,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/20_drunken_style.md",
-    "line": 7,
-    "file_sha256": "23fd90993d018b398ee7b43832b9768260b4555c2379ba808bc43438d001b0f8",
     "body_refining_variant": {
-     "line": 166,
      "variant_id": "tianxia.brvariant.drunken_style.loose-body-unbroken-root",
      "heading": "Body Refining - Loose Body, Unbroken Root"
     }
@@ -479,10 +419,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/21_dual_wielding.md",
-    "line": 7,
-    "file_sha256": "5ef2316a534b45b65d66e72f8c32ada716f999bc9da3c440f9d101f4081996ed",
     "body_refining_variant": {
-     "line": 140,
      "variant_id": "tianxia.brvariant.dual_wielding.split-meridian-coordination",
      "heading": "Body Refining - Split-Meridian Coordination"
     }
@@ -502,10 +439,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/22_earth.md",
-    "line": 7,
-    "file_sha256": "c86286d884826865e5b2f85cd1aae12128de3db11293dc1784013505e22a180c",
     "body_refining_variant": {
-     "line": 162,
      "variant_id": "tianxia.brvariant.earth.mountain-body-method",
      "heading": "Body Refining - Mountain Body Method"
     }
@@ -525,10 +459,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/23_equipment.md",
-    "line": 7,
-    "file_sha256": "e3cf27363ab2a2b81868d030b2c3b68ba84fc3ecb3164d75d9317b52dfee2ab8",
     "body_refining_variant": {
-     "line": 135,
      "variant_id": "tianxia.brvariant.equipment.armor-as-burden-training",
      "heading": "Body Refining - Armor as Burden Training"
     }
@@ -549,10 +480,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/24_fate.md",
-    "line": 7,
-    "file_sha256": "d4c9292699dbf4ce9b46e64f166a045df13415ef2da00a85f1c3475661264cbe",
     "body_refining_variant": {
-     "line": 170,
      "variant_id": "tianxia.brvariant.fate.fortune-tempered-body",
      "heading": "Body Refining - Fortune-Tempered Body"
     }
@@ -572,10 +500,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/25_fire.md",
-    "line": 7,
-    "file_sha256": "31ec1012a37d2897f97c4488212a6c478c30d8c246b38ac6afcdedd80a7207c7",
     "body_refining_variant": {
-     "line": 252,
      "variant_id": "tianxia.brvariant.fire.furnace-body",
      "heading": "Body Refining - Furnace Body"
     }
@@ -595,10 +520,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/26_flowers.md",
-    "line": 7,
-    "file_sha256": "5dd128d82908e5eb8f1ec8c2c25157808037646b2e912b7355fd940beb90e794",
     "body_refining_variant": {
-     "line": 150,
      "variant_id": "tianxia.brvariant.flowers.blooming-body",
      "heading": "Body Refining - Blooming Body"
     }
@@ -618,10 +540,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/27_flowing_river.md",
-    "line": 7,
-    "file_sha256": "fb4ab392c6a6c2a88c3d3d5efc9b15be300ef141a6ebc44fcc35eb4b150e4b80",
     "body_refining_variant": {
-     "line": 140,
      "variant_id": "tianxia.brvariant.flowing_river.iron-reed-body",
      "heading": "Body Refining - Iron Reed Body"
     }
@@ -642,10 +561,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/28_force.md",
-    "line": 7,
-    "file_sha256": "f9cdffa5b66ba30ace121ca735a396334e1bfacb97dda8fb065c06f10b9f94ed",
     "body_refining_variant": {
-     "line": 153,
      "variant_id": "tianxia.brvariant.force.force-tempered-body",
      "heading": "Body Refining - Force-Tempered Body"
     }
@@ -665,10 +581,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
-    "line": 7,
-    "file_sha256": "3461f4be10120d093bb2c476fa43c165ef795ef9339c3eae4a81a6af2e0bfb10",
     "body_refining_variant": {
-     "line": 177,
      "variant_id": "tianxia.brvariant.formations.array-eye-body",
      "heading": "Body Refining - Array Eye Body"
     }
@@ -687,10 +600,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/30_glass.md",
-    "line": 7,
-    "file_sha256": "d346d2e97d0440fc900855752e3e7769ffc41fb2f9697a273260d9c8a5334d01",
     "body_refining_variant": {
-     "line": 152,
      "variant_id": "tianxia.brvariant.glass.glass-bone-body",
      "heading": "Body Refining - Glass-Bone Body"
     }
@@ -710,10 +620,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/31_gravity.md",
-    "line": 7,
-    "file_sha256": "3874a3e87e57e6d368337f75fd774f87a2eebe1e9a335a24850b2a8bd41e3028",
     "body_refining_variant": {
-     "line": 146,
      "variant_id": "tianxia.brvariant.gravity.mountain-bearing-frame",
      "heading": "Body Refining - Mountain-Bearing Frame"
     }
@@ -733,10 +640,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
-    "line": 7,
-    "file_sha256": "c62f76b5ef7b37abfbccd7e57c43575b325bb2559915a70f13028f2777dba4fd",
     "body_refining_variant": {
-     "line": 144,
      "variant_id": "tianxia.brvariant.guardian.adamant-frame",
      "heading": "Body Refining - Adamant Frame"
     }
@@ -755,10 +659,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
-    "line": 7,
-    "file_sha256": "240a0b4184d197b7180b409564edd4e482de9c2c3d3ecd8f8619ce06753938ed",
     "body_refining_variant": {
-     "line": 149,
      "variant_id": "tianxia.brvariant.harvesting_gathering.hard-hand-gatherer",
      "heading": "Body Refining - Hard-Hand Gatherer"
     }
@@ -777,10 +678,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
-    "line": 7,
-    "file_sha256": "a2d97fb8c7890fdf24f0c725b8b7f008e20b96ea210581346a4ba24e94526eb8",
     "body_refining_variant": {
-     "line": 179,
      "variant_id": "tianxia.brvariant.the_hidden_eye.predator-s-still-blood-discipline",
      "heading": "Body Refining - Predator's Still-Blood Discipline"
     }
@@ -800,10 +698,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/35_hunger.md",
-    "line": 7,
-    "file_sha256": "60e87bf3cd82d89cc97c20e9f8f25daaf26b01de330e4fc960d92832b9ee07d3",
     "body_refining_variant": {
-     "line": 137,
      "variant_id": "tianxia.brvariant.hunger.stomach-furnace-body",
      "heading": "Body Refining - Stomach Furnace Body"
     }
@@ -824,10 +719,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/36_ice.md",
-    "line": 7,
-    "file_sha256": "2252635764a96f4a1eabc00bca41c4d7036d893b02f836f9cdb5a2f70238149a",
     "body_refining_variant": {
-     "line": 147,
      "variant_id": "tianxia.brvariant.ice.cold-marrow-body",
      "heading": "Body Refining - Cold-Marrow Body"
     }
@@ -848,10 +740,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/37_illusion.md",
-    "line": 7,
-    "file_sha256": "a8203bf366e71f87eca2a48d114c14a0b982d78bf5edf0615a6f0acddefdea27",
     "body_refining_variant": {
-     "line": 154,
      "variant_id": "tianxia.brvariant.illusion.mirage-body",
      "heading": "Body Refining - Mirage Body"
     }
@@ -872,10 +761,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
-    "line": 7,
-    "file_sha256": "1de81d61d122906c65fc81c858cbf82d20cccd26ed0a6984fa3ee82bf7cfef94",
     "body_refining_variant": {
-     "line": 147,
      "variant_id": "tianxia.brvariant.imbuement.vessel-body-imbuement",
      "heading": "Body Refining - Vessel-Body Imbuement"
     }
@@ -896,10 +782,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/39_ink.md",
-    "line": 7,
-    "file_sha256": "cdcd5e87a13526543b0868a8b8c832170858dd494d34e124b0c60a2df5043521",
     "body_refining_variant": {
-     "line": 146,
      "variant_id": "tianxia.brvariant.ink.inked-body",
      "heading": "Body Refining - Inked Body"
     }
@@ -919,10 +802,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/40_iron_fist.md",
-    "line": 7,
-    "file_sha256": "5093e84f2f248f64b73f69f6a0df0c598ce0120b317f5636207643d2c5f67e9a",
     "body_refining_variant": {
-     "line": 172,
      "variant_id": "tianxia.brvariant.iron_fist.iron-body-scripture",
      "heading": "Body Refining - Iron Body Scripture"
     }
@@ -942,10 +822,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/41_jester.md",
-    "line": 7,
-    "file_sha256": "3adc7245f83c5c380dcaeb99b1ff2eecee95a6916038d2c729e2bbec7e1c3567",
     "body_refining_variant": {
-     "line": 140,
      "variant_id": "tianxia.brvariant.jester.acrobat-of-the-crooked-step",
      "heading": "Body Refining - Acrobat of the Crooked Step"
     }
@@ -966,10 +843,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/42_karma.md",
-    "line": 7,
-    "file_sha256": "d984ffdfb5f897c6f28a21fcc0a4df88e8fd8c5a0e89da5405ada266ee000044",
     "body_refining_variant": {
-     "line": 149,
      "variant_id": "tianxia.brvariant.karma.karmic-body",
      "heading": "Body Refining - Karmic Body"
     }
@@ -989,10 +863,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/43_life.md",
-    "line": 7,
-    "file_sha256": "1086e60b508c2e375d575a4ab3fbc37b1b9f44dc08572d0d156b817bba5c6579",
     "body_refining_variant": {
-     "line": 149,
      "variant_id": "tianxia.brvariant.life.vitality-refining-body",
      "heading": "Body Refining - Vitality-Refining Body"
     }
@@ -1012,10 +883,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/44_lightning.md",
-    "line": 7,
-    "file_sha256": "27f60adbbf6c32858666b6ab81a103c738a51d581793478164138bc7d417bc98",
     "body_refining_variant": {
-     "line": 162,
      "variant_id": "tianxia.brvariant.lightning.nerve-thunder-body",
      "heading": "Body Refining - Nerve Thunder Body"
     }
@@ -1035,10 +903,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/45_magma.md",
-    "line": 7,
-    "file_sha256": "ef9a609e679b93386e7480b89bc694f187b3b62cdf9b049f4013e60efe04afc4",
     "body_refining_variant": {
-     "line": 141,
      "variant_id": "tianxia.brvariant.magma.volcanic-body",
      "heading": "Body Refining - Volcanic Body"
     }
@@ -1059,10 +924,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/46_metal.md",
-    "line": 7,
-    "file_sha256": "8f4e55e1a131865fc71e0f910ed992bc25053bc122c37bb3d5ee9b90158a3d82",
     "body_refining_variant": {
-     "line": 141,
      "variant_id": "tianxia.brvariant.metal.iron-marrow-body",
      "heading": "Body Refining - Iron Marrow Body"
     }
@@ -1082,10 +944,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/47_monkey_style.md",
-    "line": 7,
-    "file_sha256": "3c10ad32e67f0b8f95c157fc1f7aaba13cc42580ffc9e76075a96fda54bfef75",
     "body_refining_variant": {
-     "line": 137,
      "variant_id": "tianxia.brvariant.monkey_style.iron-ape-frame",
      "heading": "Body Refining - Iron Ape Frame"
     }
@@ -1105,10 +964,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/48_music.md",
-    "line": 7,
-    "file_sha256": "3792c309ba4064b72731f6fa8f261d63c3ff4668f39713acee62eda4d602b3a9",
     "body_refining_variant": {
-     "line": 144,
      "variant_id": "tianxia.brvariant.music.battle-cadence-body",
      "heading": "Body Refining - Battle Cadence Body"
     }
@@ -1127,10 +983,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md",
-    "line": 7,
-    "file_sha256": "a58d7a45462992aedd14db2e06c02d23d388f10064926bd2bc924793178db306",
     "body_refining_variant": {
-     "line": 163,
      "variant_id": "tianxia.brvariant.the_piercing_needle.tendon-reading-footwork",
      "heading": "Body Refining - Tendon-Reading Footwork"
     }
@@ -1151,10 +1004,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/50_poison.md",
-    "line": 7,
-    "file_sha256": "b3a68cd9bb1eb8788041ef768614a6a82aa94e074a65ce37514d0ff4a5f9c088",
     "body_refining_variant": {
-     "line": 152,
      "variant_id": "tianxia.brvariant.poison.venom-body",
      "heading": "Body Refining - Venom Body"
     }
@@ -1173,9 +1023,7 @@
    ],
    "conditional": {},
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/51_pressure_points.md",
-    "line": 7,
-    "file_sha256": "02b26c7fbec0328ad3ac254b04082e3ddd3478bbe25c028e34102e90f491d016"
+    "path": "authority/bible/02_aspects_of_the_dao/51_pressure_points.md"
    },
    "type": "Martial Precision Aspect (Acupuncture Gates, Nerve Locks, Meridian Seals, Interrupts & Pulse-Reading)",
    "power": false
@@ -1193,10 +1041,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/52_protection.md",
-    "line": 7,
-    "file_sha256": "6a2145601c275536c305faacff7ef03fdf4f4712f9bb9dcfd64ba33e0c863735",
     "body_refining_variant": {
-     "line": 135,
      "variant_id": "tianxia.brvariant.protection.living-bulwark-body",
      "heading": "Body Refining - Living Bulwark Body"
     }
@@ -1216,10 +1061,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/53_puppetry.md",
-    "line": 7,
-    "file_sha256": "5021f66f59f84bed3a16e9194b2a4d8889996e581970b3a8cff8441e9ad5706b",
     "body_refining_variant": {
-     "line": 155,
      "variant_id": "tianxia.brvariant.puppetry.muscle-thread-body",
      "heading": "Body Refining - Muscle-Thread Body"
     }
@@ -1239,9 +1081,7 @@
     "tianxia.path.body_refining": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md",
-    "line": 7,
-    "file_sha256": "1278ade87ce65d6a6228fb1f444a96671d457a6a566acd9fc043b72b110df1c9"
+    "path": "authority/bible/02_aspects_of_the_dao/54_qiweaving.md"
    },
    "type": "Meta-Cultivation Power Aspect (Dispelling, Countering, Qi Bonds, Technique Modulation, Multi-Aspect Harmonics & Wild-Qi Control)",
    "power": true
@@ -1258,10 +1098,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/55_radiance.md",
-    "line": 7,
-    "file_sha256": "46317b593c38b146778028da5605221596dba7aa4421d5f7b3bcab2c3f5b96d9",
     "body_refining_variant": {
-     "line": 144,
      "variant_id": "tianxia.brvariant.radiance.diamond-light-body",
      "heading": "Body Refining - Diamond Light Body"
     }
@@ -1281,10 +1118,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/56_retribution.md",
-    "line": 7,
-    "file_sha256": "6e1c1281bbdab7ae6c6dc70a4774adfc82b379dbfd6183e17ba18773de2c9c75",
     "body_refining_variant": {
-     "line": 117,
      "variant_id": "tianxia.brvariant.retribution.rooted-answer-scripture",
      "heading": "Body Refining - Rooted Answer Scripture"
     }
@@ -1304,10 +1138,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/57_sabers.md",
-    "line": 7,
-    "file_sha256": "9d8f32609beb8ca977aa87195c53d7886a30fcd8c9209ce960e8cd7925e2edea",
     "body_refining_variant": {
-     "line": 125,
      "variant_id": "tianxia.brvariant.sabers.shoulder-and-bone-dao",
      "heading": "Body Refining - Heavy Dao Body"
     }
@@ -1327,10 +1158,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/58_sand.md",
-    "line": 7,
-    "file_sha256": "f7fee5d9832ac16933a87803f6260b54be888b81b73be856024e7ed9f96aa196",
     "body_refining_variant": {
-     "line": 141,
      "variant_id": "tianxia.brvariant.sand.desert-hardened-frame",
      "heading": "Body Refining - Desert-Hardened Frame"
     }
@@ -1350,10 +1178,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/59_scoundrel.md",
-    "line": 7,
-    "file_sha256": "d7c967ba5a358fe7356fe76f7a7cc8d3fd35f2f23fdf620e3c64c41d6ee1a3c2",
     "body_refining_variant": {
-     "line": 139,
      "variant_id": "tianxia.brvariant.scoundrel.street-hardened-body",
      "heading": "Body Refining - Street-Hardened Body"
     }
@@ -1372,10 +1197,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md",
-    "line": 7,
-    "file_sha256": "875d773e1333e505b920f0ee6e1f7cdb12fe9be5add386632be2f8534caf6e65",
     "body_refining_variant": {
-     "line": 125,
      "variant_id": "tianxia.brvariant.sect_stewardship.labor-tempering",
      "heading": "Body Refining - Labor Tempering"
     }
@@ -1396,10 +1218,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/61_shadow.md",
-    "line": 7,
-    "file_sha256": "586184e89255ad927eb7b9a7c417dda333558dc5cb7852be613d3442dfe95bb9",
     "body_refining_variant": {
-     "line": 136,
      "variant_id": "tianxia.brvariant.shadow.shadow-bound-body",
      "heading": "Body Refining - Shadow-Bound Body"
     }
@@ -1419,10 +1238,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/62_shield.md",
-    "line": 7,
-    "file_sha256": "20e34615733ab9aa639ee9c303f75225945dac9cfd9895feee5df0b155653288",
     "body_refining_variant": {
-     "line": 143,
      "variant_id": "tianxia.brvariant.shield.iron-rim-body",
      "heading": "Body Refining - Iron-Rim Body"
     }
@@ -1442,10 +1258,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/63_smoke.md",
-    "line": 7,
-    "file_sha256": "3644640a3dcd98ecfe1e768f6c1a8ccbe49c76640fbdee06a8652c6c13b8f032",
     "body_refining_variant": {
-     "line": 145,
      "variant_id": "tianxia.brvariant.smoke.smoke-lung-body",
      "heading": "Body Refining - Smoke-Lung Body"
     }
@@ -1465,10 +1278,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/64_sniper.md",
-    "line": 7,
-    "file_sha256": "073f5dfdaa218ebd7b7d9b2a8fe4f757a037334d2aa3d9924ed9794eddb6511d",
     "body_refining_variant": {
-     "line": 148,
      "variant_id": "tianxia.brvariant.sniper.bone-still-archer",
      "heading": "Body Refining - Bone-Still Archer"
     }
@@ -1489,10 +1299,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/65_sound.md",
-    "line": 7,
-    "file_sha256": "1f64a152ab9fc1554e786d26b490883221828cc91e6424bab4c131053b3ae128",
     "body_refining_variant": {
-     "line": 144,
      "variant_id": "tianxia.brvariant.sound.bell-bone-circulation",
      "heading": "Body Refining - Bell-Bone Circulation"
     }
@@ -1512,10 +1319,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/66_source.md",
-    "line": 7,
-    "file_sha256": "563cf006790ca520e9ba1d059b22b09ddbf19a2e8eb813830c1318bf24ab48aa",
     "body_refining_variant": {
-     "line": 142,
      "variant_id": "tianxia.brvariant.source.stone-bone-source-body",
      "heading": "Body Refining - Stone-Bone Source Body"
     }
@@ -1536,10 +1340,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/67_space.md",
-    "line": 7,
-    "file_sha256": "1f4af0ebe9280c7f7056af7613bf9ebb17ba10164ea8d5a97dee0910088b9ae3",
     "body_refining_variant": {
-     "line": 146,
      "variant_id": "tianxia.brvariant.space.spatial-meridian-body",
      "heading": "Body Refining - Spatial Meridian Body"
     }
@@ -1559,10 +1360,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/68_spear.md",
-    "line": 7,
-    "file_sha256": "e084b41f40ffb336c1bc0f185bd6da6d373a6f02b846649e345ce18a31176797",
     "body_refining_variant": {
-     "line": 127,
      "variant_id": "tianxia.brvariant.spear.spear-body-circulation",
      "heading": "Body Refining - Spear-Body Circulation"
     }
@@ -1581,9 +1379,7 @@
     "tianxia.path.qi_cultivation": true
    },
    "evidence": {
-    "path": "authority/bible/02_aspects_of_the_dao/69_spirit_companions.md",
-    "line": 7,
-    "file_sha256": "fc12ef4b768c9a78705c3c56ab8c18f96bcbdb8d1bd2ac90ec305596d2092044"
+    "path": "authority/bible/02_aspects_of_the_dao/69_spirit_companions.md"
    },
    "type": "Spirit-Bonding & Patronage Power Aspect (Covenant Spirits, Hosting Vessels, Binding Seals, Spirit Natures & Avatar Hosting)",
    "power": true
@@ -1601,10 +1397,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/70_stars.md",
-    "line": 7,
-    "file_sha256": "a5b5cac7f15821d1f213af9bfe5a297eb5201aa2109db6c82264a0ea7e8e9ad5",
     "body_refining_variant": {
-     "line": 149,
      "variant_id": "tianxia.brvariant.stars.star-blooded-body",
      "heading": "Body Refining - Star-Blooded Body"
     }
@@ -1624,10 +1417,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/71_sword.md",
-    "line": 7,
-    "file_sha256": "9825d3bea4679611d16047e113c92c16d517fd28095b4e9f211df5e073e74242",
     "body_refining_variant": {
-     "line": 134,
      "variant_id": "tianxia.brvariant.sword.iron-sword-body",
      "heading": "Body Refining - Iron Sword Body"
     }
@@ -1648,10 +1438,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/72_talismans.md",
-    "line": 7,
-    "file_sha256": "4d765b88db936dc4a283c9713f16be26b519b169c15b05df2cb7e1d8b87c94b4",
     "body_refining_variant": {
-     "line": 142,
      "variant_id": "tianxia.brvariant.talismans.talisman-body-variant",
      "heading": "Body Refining - Talisman Body Variant"
     }
@@ -1670,10 +1457,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/73_thread.md",
-    "line": 7,
-    "file_sha256": "afe15c429a4724786799c30ae1277ae2256ca189102f1b11d840a30727bb6f96",
     "body_refining_variant": {
-     "line": 135,
      "variant_id": "tianxia.brvariant.thread.tendon-silk-body",
      "heading": "Body Refining - Tendon-Silk Body"
     }
@@ -1693,10 +1477,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/74_trap.md",
-    "line": 7,
-    "file_sha256": "87f687df7517f92e1d93abdb861386d66d7c2c2916ee5ab8ecabf6b0ab86c945",
     "body_refining_variant": {
-     "line": 131,
      "variant_id": "tianxia.brvariant.trap.muscle-memory-rigging",
      "heading": "Body Refining - Muscle-Memory Rigging"
     }
@@ -1716,10 +1497,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/75_unmaking.md",
-    "line": 7,
-    "file_sha256": "39a01c15aefce2d4702793d338dd40af81a126a374fb7e27a4e531894741f5e1",
     "body_refining_variant": {
-     "line": 142,
      "variant_id": "tianxia.brvariant.unmaking.black-vein-tempering",
      "heading": "Body Refining - Black Vein Tempering"
     }
@@ -1739,10 +1517,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
-    "line": 7,
-    "file_sha256": "e6c2e55f7ec524ec998970fb035f5667bddc9ad238b2ead3232640e76df2a15f",
     "body_refining_variant": {
-     "line": 141,
      "variant_id": "tianxia.brvariant.verdant_growth.bark-bone-graft",
      "heading": "Body Refining - Bark-Bone Graft"
     }
@@ -1763,10 +1538,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/77_void.md",
-    "line": 7,
-    "file_sha256": "3442ac6fcfa2d16b13e703330237c96d27a2bf7d39af41042798d50b8e598b00",
     "body_refining_variant": {
-     "line": 139,
      "variant_id": "tianxia.brvariant.void.hollow-meridian-body",
      "heading": "Body Refining - Hollow-Meridian Body"
     }
@@ -1786,10 +1558,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/78_warleader.md",
-    "line": 7,
-    "file_sha256": "847d27e2166db4313742ef40d36d96d6528c9b932baa6a477fa4cb2c8dd670e8",
     "body_refining_variant": {
-     "line": 137,
      "variant_id": "tianxia.brvariant.warleader.frontline-banner-body",
      "heading": "Body Refining - Frontline Banner Body"
     }
@@ -1810,10 +1579,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/79_water.md",
-    "line": 7,
-    "file_sha256": "3189694606ae64be0237829eef02029c241365cb0e37a20eb19d85bfadd11593",
     "body_refining_variant": {
-     "line": 146,
      "variant_id": "tianxia.brvariant.water.tidal-body",
      "heading": "Body Refining - Tidal Body"
     }
@@ -1834,10 +1600,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/80_wax.md",
-    "line": 7,
-    "file_sha256": "9d6ed114a7150064d8a35dc7c96bca359402049e246145dbf188e12718030a6c",
     "body_refining_variant": {
-     "line": 290,
      "variant_id": "tianxia.brvariant.wax.wax-tempered-body",
      "heading": "Body Refining - Wax-Tempered Body"
     }
@@ -1857,10 +1620,7 @@
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/81_weapons.md",
-    "line": 7,
-    "file_sha256": "862688990b072e0f448d79b18a4f6cb03e0d37e11657db6caccb1f778da56c86",
     "body_refining_variant": {
-     "line": 138,
      "variant_id": "tianxia.brvariant.weapons.weapon-as-limb",
      "heading": "Body Refining - Grip, Bone, Weight"
     }
@@ -1880,10 +1640,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/82_weather.md",
-    "line": 7,
-    "file_sha256": "86a1ea0d382d0cb088dd23e6b991edc01f3961fc01679ffe7dd930c76aec802c",
     "body_refining_variant": {
-     "line": 130,
      "variant_id": "tianxia.brvariant.weather.weathered-body-method",
      "heading": "Body Refining - Weathered Body Method"
     }
@@ -1903,10 +1660,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/83_wrestling.md",
-    "line": 7,
-    "file_sha256": "3d66c093df0459962720ec431bb4a83239295556d06215bc29536ecec55f6c50",
     "body_refining_variant": {
-     "line": 130,
      "variant_id": "tianxia.brvariant.wrestling.iron-clinch-body",
      "heading": "Body Refining - Iron-Clinch Body"
     }
@@ -1927,10 +1681,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/84_yang.md",
-    "line": 7,
-    "file_sha256": "c6ecbe63be3e6cd197bd7c07d0821216cdd504ec20002ea9bdc7cacd09ceeda3",
     "body_refining_variant": {
-     "line": 131,
      "variant_id": "tianxia.brvariant.yang.overfull-vessel-body",
      "heading": "Body Refining - Overfull Vessel Body"
     }
@@ -1951,10 +1702,7 @@
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/85_yin.md",
-    "line": 7,
-    "file_sha256": "71fb5bd663f8aacf8db41b9420c51ce98382b6eb1ea1d130618648caee4a4783",
     "body_refining_variant": {
-     "line": 134,
      "variant_id": "tianxia.brvariant.yin.still-vessel-body",
      "heading": "Body Refining - Still Vessel Body"
     }

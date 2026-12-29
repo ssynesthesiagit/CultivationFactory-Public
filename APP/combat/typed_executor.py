@@ -7,11 +7,10 @@ walks them and hands each effect to the building block registered for its
 type in ``BLOCKS``.  A new kind of effect is one new block here.  What a
 condition does, how durations map and default targeting live in
 ``combat/rules/typed_conditions.json``, which is re-read when it changes.
-Anything the typed data cannot express is shown to the GM as a rider event.
 
 ``parameters["typed"]``::
 
-    {"effects": [...], "riders": [...], "numbers": {"pb", "save_dc", "attack_bonus", "key_mod", "cl"},
+    {"effects": [...], "numbers": {"pb", "save_dc", "attack_bonus", "key_mod", "cl"},
      "weapon": {"damage": {"count", "sides", "modifier"}, "damage_type"} | null,
      "duration": {...}, "area": {...} | null, "range_ft": int | null}
 """
@@ -8388,7 +8387,7 @@ _CHANGES = {"CONDITION_APPLIED", "MODIFIER_APPLIED", "ZONE_CREATED", "SUMMON_CRE
 
 
 def _mark_lasting_ability(ctx: Context, first_event: int) -> None:
-    """An ability that lasts but does nothing in a fight leaves a marker on its user for as long as it lasts, with its text on hover."""
+    """An ability that lasts but does nothing in a fight leaves a marker on its user for as long as it lasts."""
     duration = ctx.typed.get("duration") or {}
     if ctx.typed.get("effects") or str(duration.get("kind") or "instant") in ("instant", "") or not ctx.actor.active:
         return  # only an ability the fight runs nothing for
@@ -8400,7 +8399,7 @@ def _mark_lasting_ability(ctx: Context, first_event: int) -> None:
     amount, kind = duration.get("amount"), str(duration.get("kind"))
     span = f"{amount} {kind.rstrip('s')}{'s' if amount not in (None, 1) else ''}" if amount else kind.replace("_", " ")
     ctx.engine._apply_condition(ctx.actor, ACTIVE_ABILITY, ctx.source, ctx.actor.entity_id, expires_on=expires,
-                                data={"label": f"{ctx.action.display_name} ({span})", "reading": " / ".join(ctx.typed.get("riders") or [])[:900] or None})
+                                data={"label": f"{ctx.action.display_name} ({span})"})
 
 
 def activation_reactions(ctx: Context) -> bool:
@@ -8977,7 +8976,7 @@ def escape_action(engine):
         display_name="Escape source restraint", owner_id="*", economy=EconomyKind.ACTION,
         resolution_kind="TYPED", target_kind="SELF", parameters={"typed": {
             "effects": [{"type": "escape_source_restraint"}], "numbers": {},
-            "duration": {"kind": "instant"}, "riders": []}, "expected_damage": 0,
+            "duration": {"kind": "instant"}}, "expected_damage": 0,
             "source_restraint_escape": True})
 
 

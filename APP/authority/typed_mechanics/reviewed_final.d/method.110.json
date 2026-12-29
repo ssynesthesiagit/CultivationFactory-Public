@@ -104,8 +104,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.110.great_circulation_hunt_between_heartbeats": {
    "text_sha256": "6c055eb9eb9254f08c265ac38fccdd95787908de2f30a4613f5c6fc6d7fd6626",
@@ -129,7 +128,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

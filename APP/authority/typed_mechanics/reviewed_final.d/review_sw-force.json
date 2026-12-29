@@ -71,8 +71,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "45202ae9d8341001db023ee8c7b03d9e14121ef16b7c22f5b44081ffb231c0ab",
-   "automation_coverage": "FULL"
+   "text_sha256": "45202ae9d8341001db023ee8c7b03d9e14121ef16b7c22f5b44081ffb231c0ab"
   },
   "tianxia.talent.force.compression_field_pressure_pin_force_wall#compression_field": {
    "effects": [
@@ -171,8 +170,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "e74025bde4f4d236fb976efc6171cdb0fa7ee65678ef49a882930f5e58d4c7dd",
-   "automation_coverage": "FULL"
+   "text_sha256": "e74025bde4f4d236fb976efc6171cdb0fa7ee65678ef49a882930f5e58d4c7dd"
   },
   "TAL_FORCE_COUNTERPRESSURE": {
    "effects": [],
@@ -321,8 +319,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "5c0d4d74aa094df523f8b44cdf6cb8541b3c844939da71b25269c69bfdff51c0",
-   "automation_coverage": "FULL"
+   "text_sha256": "5c0d4d74aa094df523f8b44cdf6cb8541b3c844939da71b25269c69bfdff51c0"
   },
   "tianxia.talent.force.court_of_the_answering_world_force_domain": {
    "effects": [
@@ -525,7 +522,6 @@
    },
    "target": null,
    "text_sha256": "f21d0841b4134e7cfb023b13dd7f1679c544fbbadcb86a3bb4bc82eca5cf38f6",
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Pressure Step in the Court",
@@ -647,8 +643,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "243d847a17963b38d9093c3c6c2913547b009787611e44aa03f5db01309e1d0c",
-   "automation_coverage": "FULL"
+   "text_sha256": "243d847a17963b38d9093c3c6c2913547b009787611e44aa03f5db01309e1d0c"
   },
   "tianxia.talent.force.ground_answering_palm_cascading_collision_impact#ground_answering_palm": {
    "effects": [
@@ -888,8 +883,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "74606cccb4692213c7ed8ac3fa61eccb14a2c0359e2f9a6f305bb5be0947ab50",
-   "automation_coverage": "FULL"
+   "text_sha256": "74606cccb4692213c7ed8ac3fa61eccb14a2c0359e2f9a6f305bb5be0947ab50"
   },
   "tianxia.talent.force.hammerfall_impact_augment_1_cp": {
    "effects": [],
@@ -983,8 +977,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "b3d2d544baa5e1d05c9fffcad09012e56a4bc3a051cfba3da1ee32f42000a21d",
-   "automation_coverage": "FULL"
+   "text_sha256": "b3d2d544baa5e1d05c9fffcad09012e56a4bc3a051cfba3da1ee32f42000a21d"
   },
   "TAL_FORCE_IMPACT": {
    "effects": [],
@@ -1184,8 +1177,7 @@
    "target": null,
    "text_sha256": "b1d06216a8721055d0afcb79e242f184ea667d3dfb4d54b236cf4c7bbf922879",
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "tianxia.talent.force.invisible_mountain_rampart_of_still_air_meridian_of_impact#invisible_mountain": {
    "effects": [
@@ -1334,8 +1326,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "b44f9414a69376fe2ce2454872105d98bc869860f834a1820da455f6d63c0fae",
-   "automation_coverage": "FULL"
+   "text_sha256": "b44f9414a69376fe2ce2454872105d98bc869860f834a1820da455f6d63c0fae"
   },
   "tianxia.talent.force.barriers_counters_movement#momentary_rampart": {
    "effects": [
@@ -1411,8 +1402,7 @@
     "kind": "until_start_of_next_turn"
    },
    "target": null,
-   "text_sha256": "730cbefe0af1d3333995122be0ba673e46babe922c8e48ddf3a5eedb96f93bb7",
-   "automation_coverage": "FULL"
+   "text_sha256": "730cbefe0af1d3333995122be0ba673e46babe922c8e48ddf3a5eedb96f93bb7"
   },
   "tianxia.talent.force.invisible_mountain_rampart_of_still_air_meridian_of_impact#rampart_of_still_air": {
    "effects": [
@@ -1488,8 +1478,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "d8b003cd515e32a640a84420045afeebca7ad37cc9f6c47a3d1baec68e3a3eec",
-   "automation_coverage": "FULL"
+   "text_sha256": "d8b003cd515e32a640a84420045afeebca7ad37cc9f6c47a3d1baec68e3a3eec"
   },
   "tianxia.talent.force.heaven_crushing_palm_unanswerable_rampart_ten_thousand_rebounds#unanswerable_rampart": {
    "effects": [
@@ -1568,7 +1557,6 @@
    },
    "target": null,
    "text_sha256": "63635d4ea868aa879d0c220c593058474b892fc17681fc12f7e479c1df80de21",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1690,7 +1678,6 @@
    "duration": null,
    "target": null,
    "text_sha256": "01037cc38469077225a4263227ead76a412b4f14c1703a1f6fd1a35168e76b88",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1740,8 +1727,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "3a467bc8089110838f374f4d53c50f8cda9896464290408b0f7edf2177bf215b",
-   "automation_coverage": "FULL"
+   "text_sha256": "3a467bc8089110838f374f4d53c50f8cda9896464290408b0f7edf2177bf215b"
   },
   "TAL_FORCE_SET_ANCHOR": {
    "effects": [],
@@ -1808,8 +1794,7 @@
    "target": {
     "text": "a willing creature, unattended object, or 5-ft surface"
    },
-   "text_sha256": "b7a3d5033025f1d09b55b25b4e8acdf6dcb93b4e53a50795fd2d2f803f0560e3",
-   "automation_coverage": "FULL"
+   "text_sha256": "b7a3d5033025f1d09b55b25b4e8acdf6dcb93b4e53a50795fd2d2f803f0560e3"
   },
   "TAL_FORCE_DISMISS_ANCHOR#pressure_anchor": {
    "effects": [],
@@ -1961,7 +1946,6 @@
    },
    "target": null,
    "text_sha256": "daba754b1cb48cc866321496a15bd5b44a5bf4787887c8d33ba5665c93dbb73b",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2312,7 +2296,6 @@
    },
    "target": null,
    "text_sha256": "e4fb4b1952fc6c4852920eef7c624fb75ae6d138058d63a7b7308e4b95ccd37e",
-   "automation_coverage": "FULL",
    "min_cl": 12
   },
   "tianxia.talent.glass.contact_pane_action_touch_conc_1_min_1_cp": {
@@ -2408,7 +2391,6 @@
    },
    "target": null,
    "text_sha256": "65cf9d306774cba11147c30a31f2d282c6e93d5f5784e8df4a4d0c4c0de613df",
-   "automation_coverage": "FULL",
    "answers": []
   },
   "tianxia.talent.glass.glass_domain_court_of_visible_faults_glass_domain": {
@@ -2533,8 +2515,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "f8b1a5ce1abfc56ac6156bf5c0ee6fde6f6e63885da9993d3af7cb03a1998e30",
-   "automation_coverage": "FULL"
+   "text_sha256": "f8b1a5ce1abfc56ac6156bf5c0ee6fde6f6e63885da9993d3af7cb03a1998e30"
   },
   "tianxia.talent.glass.projected_panes_mobility_study#glass_road": {
    "effects": [
@@ -2631,8 +2612,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "7f63f5e417c558c5f772449445e1668afe42b52bca06cb99f28b3d29f2b7fd8b",
-   "automation_coverage": "FULL"
+   "text_sha256": "7f63f5e417c558c5f772449445e1668afe42b52bca06cb99f28b3d29f2b7fd8b"
   },
   "tianxia.talent.glass.incarnation_of_the_transparent_fault_mirror_architect_apex": {
    "effects": [
@@ -2779,7 +2759,6 @@
    },
    "target": null,
    "text_sha256": "78bf4a027fc1dd04db56f7379ac37a9567c2868d776391e1d4c99f64e00987bb",
-   "automation_coverage": "FULL",
    "name": "Incarnation of the Transparent Fault *(Mirror Architect Apex — Grounded)*",
    "upgrades": [
     {
@@ -3031,8 +3010,7 @@
    "target": {
     "text": "One creature you can see through a Glass Surface"
    },
-   "text_sha256": "a174f91e679e55ca80e26988968fd1f7e5b112f0c9f1dff04d6161b88e616091",
-   "automation_coverage": "FULL"
+   "text_sha256": "a174f91e679e55ca80e26988968fd1f7e5b112f0c9f1dff04d6161b88e616091"
   },
   "tianxia.talent.glass.polished_warning_reaction": {
    "effects": [
@@ -3080,8 +3058,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "6c4aa8c9c0e724ba90ff495fad2207e09bda4148e25184fb9707d9ccfa409cb8",
-   "automation_coverage": "FULL"
+   "text_sha256": "6c4aa8c9c0e724ba90ff495fad2207e09bda4148e25184fb9707d9ccfa409cb8"
   },
   "tianxia.talent.glass.thousand_pane_palace_flaw_within_the_golden_technique_glass_coffin#thousand_pane_palace": {
    "effects": [
@@ -3163,7 +3140,6 @@
    },
    "target": null,
    "text_sha256": "0d4e206902de918b8ec317f30344e53863c1dffaefb7ab722bcec11f90a4244c",
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Shatter the Palace",
@@ -3306,7 +3282,6 @@
    },
    "target": null,
    "text_sha256": "4dc1063274af8ed973220645968feef1349c2e6f84b674fb3da72221e4bcd5ec",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3371,8 +3346,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "53d845ea3bd717a84041f81aa1771143278444bc0468a3721590e43205e1605d",
-   "automation_coverage": "FULL"
+   "text_sha256": "53d845ea3bd717a84041f81aa1771143278444bc0468a3721590e43205e1605d"
   },
   "tianxia.talent.glass.raised_pane_scripture_projected_action_60_ft_conc_1_min_1_cp": {
    "effects": [],
@@ -3410,8 +3384,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "ac25f760c0201d8993c326ecbdd72ccead2d53f43e0c953b2c5ccc4c21bdf24f",
-   "automation_coverage": "FULL"
+   "text_sha256": "ac25f760c0201d8993c326ecbdd72ccead2d53f43e0c953b2c5ccc4c21bdf24f"
   },
   "tianxia.talent.force.sundering_pressure_impact_augment_1_cp": {
    "effects": [],
@@ -3474,8 +3447,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "476acbcf39888aaee65b6af5fbc6b58ef9b979db8c301910c38601f93f8014ec",
-   "automation_coverage": "FULL"
+   "text_sha256": "476acbcf39888aaee65b6af5fbc6b58ef9b979db8c301910c38601f93f8014ec"
   }
  }
 }

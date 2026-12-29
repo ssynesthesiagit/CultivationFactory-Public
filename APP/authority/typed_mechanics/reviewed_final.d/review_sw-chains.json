@@ -126,8 +126,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.chains.chain_clone": {
    "text_sha256": "1e0ac29569330aff22735e8a47d093afeb7956adde6661675ae4b7ec21f19846",
@@ -160,8 +159,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.chains.twin_tether_chain_gang_method_tether_prison#chain_gang_method": {
    "text_sha256": "1ae28d92fb8100ee4b0620ad5b7e74addf71766917796fd3da0219939cf00c89",
@@ -257,8 +255,7 @@
    },
    "target": {
     "kind": "any_creature"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.chains.chain_warden_incarnation_chain_sovereign_incarnation": {
    "text_sha256": "2cbad0d958343dc60160bf18faf3daf769f26a195b6d14ee0fa4721721781fd7",
@@ -467,7 +464,6 @@
    "target": {
     "text": "Self"
    },
-   "automation_coverage": "FULL",
    "name": "Chain-Warden Incarnation *(Chain-Sovereign Incarnation — Grounded Anchor Apex)*",
    "upgrades": [
     {
@@ -618,8 +614,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.chains.chains_domain_court_of_the_ten_thousand_links_chains_domain": {
    "text_sha256": "359020a74fa3c265263296f9626a522293dca26e783be0460ed81c276065e2b0",
@@ -836,8 +831,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.chains.drag_down_the_flying_crane_lock_the_weapon_hand#drag_down_the_flying_crane": {
    "text_sha256": "8a6d49ef73ed81a0ab004278c940ddbbf949eed4ef4499b5eb5bfdba88b4370d",
@@ -924,8 +918,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.chains.grappling_chain_chain_counter_lash#grappling_chain": {
    "text_sha256": "5253105a3922d73cce529bf84e8d0e8c4f976f8ddc478c6cde7c6ef179c3a9c1",
@@ -1082,8 +1075,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#heavenly_anchor": {
    "text_sha256": "03ddd181f19968d4b62d2dd3ae8a345ed5970ce7d272f560a45b7aa37a6f0234",
@@ -1173,8 +1165,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.chains.iron_link_guard_hooked_step#hooked_step": {
    "text_sha256": "50593a5876eff799a7a75bb8574155b3f9c0db0868fbbfa4ec432bba7ecd24a9",
@@ -1328,8 +1319,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.chains.pulling_chain_restraining_hook_tether_lash#restraining_hook": {
    "text_sha256": "24fa8e91f776995dcb53fdd4c1102133f29fc4f34b87dd52d835a5e90ea6fccc",
@@ -1394,8 +1384,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.chains.chain_utility_mastery#weighted_links": {
    "text_sha256": "0300aaf6cf7eb8d94352690618bb8d2fafcc6afc5a5fb058271feeaf30225963",
@@ -1462,8 +1451,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.chains.world_bound_in_chains_heaven_dragging_chain#world_bound_in_chains": {
    "text_sha256": "13ad99910bc9b824ae593cdc840ba66a390fb5b99943c593ab391d38e275cc3e",
@@ -1614,7 +1602,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1796,7 +1783,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "tags": [
     "Sovereign Form",
     "Nascent Soul"
@@ -1943,7 +1929,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "activation": {
@@ -2181,7 +2166,6 @@
     "concentration": false
    },
    "text_sha256": "db2af2418d9a288e3e889501ccec8df16145aefe09fbb0fc8010b7f0a9b4ef50",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -2312,8 +2296,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.daemonic_cultivation.steal_the_enemy_s_heaven_ten_thousand_demon_sutra#steal_the_enemy_s_heaven": {
    "text_sha256": "66206009cbdcffb8441d8c81446728da9b3ba2b46f5e42413abd72859554e646",
@@ -2433,7 +2416,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -2540,8 +2522,7 @@
    },
    "target": {
     "text": "Self"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_DARK_NIGHT_THAT_SWALLOWS_THE_LANTERN": {
    "text_sha256": "c56bbf88eec73b48f12eff4ece82550bb245137ab90db3b8d7ff7a7f0cda3da7",
@@ -2748,7 +2729,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -2786,7 +2766,6 @@
     "kind": "instant"
    },
    "effects": [],
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Reduce forced movement by 25 feet",
@@ -2996,7 +2975,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Chain the Falling Star",

@@ -65,7 +65,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.echo_bell_skull.swallow_the_clapper": {
@@ -121,8 +120,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.echo_bell_skull.knock_twice": {
    "text_sha256": "d2068e1fb849c3b0600a7bd0b38ab1d855c025f61d5f0a039b4f748a6aee7156",
@@ -192,8 +190,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.echo_bell_skull.refined_find_the_hollow": {
    "text_sha256": "77cdc1ad6f6b0523b4f4b9001828ab45d96c93c9fd7ebed55284881a2329b8f8",
@@ -217,7 +214,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -255,7 +251,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -353,8 +348,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.echo_bell_skull.bronze_lip": {
    "text_sha256": "79da4ae38ecf24bde3602a1abbc2ea2a9614851d4853522c61f9f4e4bbfb30af",
@@ -377,8 +371,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.echo_bell_skull.generate_kept_note": {
    "text_sha256": "818f711e9bdba6c3c560ef080fbfbf4051a950efb26cee2afd098a0b35fdf2e8",
@@ -401,8 +394,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

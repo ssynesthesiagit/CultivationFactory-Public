@@ -20,8 +20,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "c57a0a53dc8c788b6b06218542e4e625b44ecc6bfad9b5adccc4d08a4bf39d61",
-   "automation_coverage": "FULL"
+   "text_sha256": "c57a0a53dc8c788b6b06218542e4e625b44ecc6bfad9b5adccc4d08a4bf39d61"
   },
   "insight.loaded-destiny": {
    "effects": [
@@ -62,8 +61,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "c356bbd41da2d8d916ba9b8b28956d8d6c86dd4c5852b63cfc304fcffb3e2925",
-   "automation_coverage": "FULL"
+   "text_sha256": "c356bbd41da2d8d916ba9b8b28956d8d6c86dd4c5852b63cfc304fcffb3e2925"
   },
   "insight.gambler-s-instinct": {
    "effects": [],
@@ -83,8 +81,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "90ba212bc30a3e842e0b30ea3e883c40f5b939c546e2c8846dffe02e4d114366",
-   "automation_coverage": "FULL"
+   "text_sha256": "90ba212bc30a3e842e0b30ea3e883c40f5b939c546e2c8846dffe02e4d114366"
   },
   "insight.mandate-bearing-voice": {
    "effects": [],
@@ -107,7 +104,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "f6a6748722e087302f6f4ebf5173607fec120dae42e75c48b60952b1c1ae3ac3",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -237,8 +233,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "b414dd24757673f60b92a48bcb865a8eda536600e26da2b1807952110106c6f6",
-   "automation_coverage": "FULL"
+   "text_sha256": "b414dd24757673f60b92a48bcb865a8eda536600e26da2b1807952110106c6f6"
   }
  }
 }

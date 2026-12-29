@@ -60,8 +60,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "FLOWERS_BASE_FRAGRANCE": {
    "text_sha256": "176a7b7d393ca5e4d41624466b832cc7d2d935abf256036d92195e8cfc26147f",
@@ -86,8 +85,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_FLOWERS_LINGERING_FRAGRANCE": {
    "text_sha256": "6ceb95c0f6e3168f3b9673ecbe62520d5a899c2f55c02203e9b1c44a535385f0",
@@ -119,8 +117,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_FLOWERS_FRAGRANT_VEIL": {
    "text_sha256": "8a5dc898e7e8d388c8e2bcf5734f229fb083c8f54acffee44f406dc6e831cdd0",
@@ -159,8 +156,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

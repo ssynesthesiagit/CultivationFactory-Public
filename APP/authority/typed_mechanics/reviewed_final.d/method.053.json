@@ -73,8 +73,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.053.great_circulation_through_the_tang": {
    "text_sha256": "0951e4846b59800932db1b8fc8127e81e5e1f01a4b82aa8e76edd9cb68c73038",
@@ -98,7 +97,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

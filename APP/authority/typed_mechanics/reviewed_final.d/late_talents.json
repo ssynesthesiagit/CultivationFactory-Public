@@ -21,8 +21,7 @@
    "range": {
     "kind": "self"
    },
-   "cost": [],
-   "automation_coverage": "FULL"
+   "cost": []
   },
   "tianxia.talent.qiweaving.foundation_weave_arts#open_circuit": {
    "text_sha256": "a0f22d651613c973e81d5129135b2d2eda83e3db41ed3aabac559035ec3381ed",
@@ -54,8 +53,7 @@
     "kind": "minutes",
     "amount": 1,
     "concentration": true
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#advisory_researcher": {
    "text_sha256": "8b3bc389303b6eb70fab7dcb4ac85b308f96e098b4efb806c024f1b88204474e",
@@ -106,8 +104,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.the_hidden_eye.advisory_stalker_prereq_cooperative_stealth": {
    "text_sha256": "514c241d7c03c4a85cd02ab077f1fdb260a21f3d25ca55660f8d8b3618439a6a",
@@ -135,8 +132,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.air.horizon_with_no_ground": {
    "text_sha256": "bf45f46a629f7006eb678042557a55c1333ef1789acdeafbba6d8df4b6a1adaa",
@@ -258,8 +254,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.air.the_sky_keeps_its_breath": {
    "text_sha256": "07cd7eee620be2377c96f139ca457501e22c5623f9d78027f82a8e68b2658065",
@@ -331,8 +326,7 @@
      "no_opportunity_attacks": true
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.alchemy.catch_the_bitter_fraction": {
    "text_sha256": "b9ad24303bf0283aadb9eab0d7b54883416890570b659057509901a0b0bfe71d",
@@ -418,8 +412,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.alchemy.three_mouths_of_the_furnace": {
    "text_sha256": "8c9cdd049d4a187a5fd7187a13cdd460428a23e0d1faf9057a47f137b4384d2e",
@@ -523,8 +516,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.ash.an_empty_shape_in_the_soot": {
    "text_sha256": "e90e0befa217d78f2c3484553967e78c75d492c42984dfe318ca62d16585329a",
@@ -602,8 +594,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.ash.every_grave_calls_its_own": {
    "text_sha256": "6533bc70511fa09233820c7b6e28d391d867a6cbae91df495abdc7b6592b307d",
@@ -695,8 +686,7 @@
      "prefer": "all"
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.athletics.heel_above_the_crown": {
    "text_sha256": "5a7d0ec0f7a8ead201e7e1192657ef0854e0a6908502451fc992c2ac7a6eb211",
@@ -775,8 +765,7 @@
      "mode": "jump"
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.athletics.shoulder_to_shoulder": {
    "text_sha256": "46f9ab68a8fd3f810bad4e937f91f27ea7363389ea12b05241b808533511e52e",
@@ -832,8 +821,7 @@
      "range_from_user": false
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.axes.a_single_grain_through_many_trunks": {
    "text_sha256": "2af246c1fc73e5114a61efe72185893877da143a853c35517489105be1127764",
@@ -1019,8 +1007,7 @@
     }
    ],
    "options": [],
-   "replaces_attack": 1,
-   "automation_coverage": "FULL"
+   "replaces_attack": 1
   },
   "tianxia.talent.axes.turn_the_buried_edge": {
    "text_sha256": "15d78616160836f8ed034530fb8ddbb629bfc4f0884b8679f24cb02915f9c926",
@@ -1073,8 +1060,7 @@
      "applies_to": "target"
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.barrage.a_quiver_of_near_misses": {
    "text_sha256": "3d351b6b781ad3f2df867dc22df8ba98776aa06bb7344765d38df510e23a7452",
@@ -1178,8 +1164,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.barrage.two_ranks_one_bow": {
    "text_sha256": "0bcd49fad0baf7542b0b53e04bc05eab097f5aa9bc3c1bb2d0ea2b32a2b46c95",
@@ -1231,8 +1216,7 @@
       "from": "target"
      }
     ]
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.beastmastery.run_the_quarry_between_you": {
    "text_sha256": "d55a13446c17e3064e4839a28edff2b9a9dbb9dc3bf1b01b59bddb9bcdfac87c",
@@ -1352,8 +1336,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.beastmastery.the_smallest_fang": {
    "text_sha256": "fd1819410d74a82fbf4a70b208fd18db9d6f3b54195feb004ebc73d068c5417a",
@@ -1445,8 +1428,7 @@
      "duration": "one_minute"
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.beauty.the_cost_of_a_second_glance": {
    "text_sha256": "1fef16265b6690490e063d66e1da05ab81527dbd8a2019d4d350ba501003318e",
@@ -1540,8 +1522,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.beauty.the_unnoticed_guest": {
    "text_sha256": "e203a234729d4df14d1f89f860f58d5a3113453ba22718fc41869630fffffda6",
@@ -1672,8 +1653,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.berserker.blood_runs_hotter_in_company": {
    "text_sha256": "6c4781d6c3acb017f544d7edf6c6f170b0910ffb88de8fc157f363fda97158ae",
@@ -1757,8 +1737,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.berserker.fight_on_the_wrong_foot": {
    "text_sha256": "0c135063a0e18a1f8be5599373b564515cb0af9ff35e0573db357491cbfcccfe",
@@ -1868,8 +1847,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.blacksmith.strike_while_the_plate_rings": {
    "text_sha256": "8102a6082f1a01eb4f910452a4dbafb4421387a4555095ef5518c741c35e0360",
@@ -1971,8 +1949,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.blacksmith.the_sword_draws_its_master": {
    "text_sha256": "3b3c2e07078813be9566c119f1ffbb5bc83c06c46ece93fb3cf087a98a44a2d2",
@@ -2051,8 +2028,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.blood.one_heart_beats_for_all": {
    "text_sha256": "01cd093cfaa2ad8d852b67e48bee5c0d1b5fde231c8b2527fd888a92cf22f438",
@@ -2140,8 +2116,7 @@
      }
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.blood.the_price_in_red": {
    "text_sha256": "8458af329bbf42d2f66e2994f2214e234d9b3151371a33cc4ca58154d6856e6d",
@@ -2251,8 +2226,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.brute.catch_the_falling_mountain": {
    "text_sha256": "8f7fc3cda0a29416039bc1197c5cde94874e427e53000f804f89f0eb758b4076",
@@ -2373,8 +2347,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.brute.the_wall_hits_back": {
    "text_sha256": "7f0b1a6fed774d8ede4ecb3bc3faf63ea5525df439f7d54b7b0b8a725e7f7929",
@@ -2443,8 +2416,7 @@
      "into": "surface"
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.chains.take_up_the_slack": {
    "text_sha256": "cb401b507652273ca7435afac43a43475301eafc5e121e808f73dbff8d240d4b",
@@ -2512,8 +2484,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.chains.the_last_link_holds": {
    "text_sha256": "c3085bb9bc3610291af7efc97859413b016a0a05247d5216d1a393509676a572",
@@ -2599,8 +2570,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.daemonic_cultivation.a_mouth_behind_the_wound": {
    "text_sha256": "501da3a19ac12e147fc4274f0d53ca6562c89c74e17db654cbeee5a02279b535",
@@ -2655,8 +2625,7 @@
      }
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.daemonic_cultivation.the_seed_finds_another_host": {
    "text_sha256": "ebeedd18ca214781a28b5114eaa9ad00349c22f4715594c39f42de3a1eeaeaf8",
@@ -2750,8 +2719,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.dark.fold_the_night_shut": {
    "text_sha256": "2cffb7bdff8afdf62232d6c2910a403ac3af37779bbfcce704bd338376542730",
@@ -2848,8 +2816,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.dark.night_worn_in_layers": {
    "text_sha256": "46333873c8b60fc66b6030034ce4cf71591f8aa5299daf42c1fadf059b791d15",
@@ -2908,8 +2875,7 @@
       ]
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.death.a_grave_at_every_heel": {
    "text_sha256": "30e1006ec63e04088df3d80fa730b4d120289677b33645dc81056c5844fd8ba7",
@@ -2997,8 +2963,7 @@
      "each": true
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.death.the_pallbearer_s_burden": {
    "text_sha256": "f1045184c3380c81695ef0938273f02930dbe3b78e582e178510e8ada9a2ccc4",
@@ -3065,8 +3030,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.destruction.hollow_calamity": {
    "text_sha256": "d52514699ede2ceb552a8654fcf7fa6b79004d55f8e4e5d86618f15d61910574",
@@ -3110,8 +3074,7 @@
     "target_requires": {
      "has_area": true
     }
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.destruction.the_ruin_underfoot": {
    "text_sha256": "5e0ee28d9b97e7434d72fe28491496976ef608fd53a1b91a70fe9cd878c8a4ef",
@@ -3184,8 +3147,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.disease.draw_the_fever_down": {
    "text_sha256": "399115e697c391572a0140ef5d7f78063a5425628d48498214047f66d7fd4594",
@@ -3272,8 +3234,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.disease.the_fever_breaks_at_midnight": {
    "text_sha256": "66abf70044d7a1c6d2a98134e30a39b745357cc10ead722bcbc1e7a2585e4130",
@@ -3370,8 +3331,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.dreams.a_dream_too_light_to_break": {
    "text_sha256": "b6f7daec6488d5f4b56c083685f14e753bf1a56aae335d9ba1062acbc6753bf7",
@@ -3470,8 +3430,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.dreams.what_wakes_beside_you": {
    "text_sha256": "9f8f01d0f1bad3b331e92da8fa0a3a47f4aee47ddd1f63223f294cb837e9ea78",
@@ -3606,8 +3565,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.drunken_style.leave_the_door_wide_open": {
    "text_sha256": "d3d072f56bb7015e12c13ca9db445f03916736e26e4adf434d079221f3cd69a1",
@@ -3718,8 +3676,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.drunken_style.the_blow_that_missed_by_a_mile": {
    "text_sha256": "f957ce556019a413b9a3dfa765803c8b202dbaf242264f06d7b94877de9176e7",
@@ -3850,8 +3807,7 @@
       ]
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.dual_wielding.keep_one_hand_in_reserve": {
    "text_sha256": "225badf25f64ac8c898304ec9553bb4c38ccd9c493da83010bd2e024bed202e1",
@@ -3952,8 +3908,7 @@
      ],
      "free": true
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.dual_wielding.the_answer_comes_first": {
    "text_sha256": "ef750d24abcddfd151c53d2e01a5375cb1836604e59f3553c6bcf4e8593f28c3",
@@ -4053,8 +4008,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.earth.the_ridge_remains": {
    "text_sha256": "da88ac1f1c5e9ddb6b209f4c16fb43ad6bcc92f8aff41e3449bb0266cf4de1c6",
@@ -4155,8 +4109,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.earth.turn_the_mountain_over": {
    "text_sha256": "e17f6057a6eedf416a09fc8153d0651897bdd7a2076810fa1f6cf49907b13e7c",
@@ -4276,8 +4229,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.equipment.draw_the_laces_tight": {
    "text_sha256": "cfd4a4e5133ad96c2185b7e40cfcaafef9bb9abda5e761c4a509f79fd985094a",
@@ -4356,8 +4308,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.equipment.shed_the_iron_scales": {
    "text_sha256": "fec702541c70000ea91c8f58adc041e8c4249b4b4ef9404663cd37f454dfd23b",
@@ -4442,8 +4393,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.fate.heaven_takes_notice": {
    "text_sha256": "934091af53b3e114d0f1840bdfa4bf29716c04d47753013e463f0c4c3da4551e",
@@ -4545,8 +4495,7 @@
      "foe_is": "as_target"
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.fate.the_other_face_of_the_coin": {
    "text_sha256": "5e838170df19ffd7e1d1f9e34e2f8ebc913304180128851b0de91d7d42d26b7f",
@@ -4731,8 +4680,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.fire.draw_the_wildfire_home": {
    "text_sha256": "37b2001eeeb6a8f089e47a6c8fc275f9cf3d159ac5e9d0fa1d3c490ae7859294",
@@ -4857,8 +4805,7 @@
      "requires_state": "your effect burning"
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.fire.pass_the_coal": {
    "text_sha256": "15ccd0a5c5091b9f427e5037ec0dbd117ae61b47b92c765c694b3af4631c5c09",
@@ -4950,8 +4897,7 @@
      "lent_to": "passed_coal",
      "free": true
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.flowers.a_thorn_for_the_picking": {
    "text_sha256": "2e79943899f95f98c6fda5e549c38dbf202f08995138f9de4d02471f7b5e2191",
@@ -5071,8 +5017,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.flowers.the_garden_changes_places": {
    "text_sha256": "022dff368e1c7af1b7fbfc155065dc934bebe8b525ff05716a966fd04c36014a",
@@ -5156,8 +5101,7 @@
      "prefer": "all"
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.flowing_river.a_river_has_two_banks": {
    "text_sha256": "72d3d717564894c7e6af42f65784be1ddc1bcd5303dac522f80d25f746a28453",
@@ -5286,8 +5230,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.flowing_river.yield_before_contact": {
    "text_sha256": "dfe5ec896ea3e2d6687934fd681c4fd81a4b414f6f4e8e322a53c401db0802c0",
@@ -5347,8 +5290,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.force.brace_from_both_ends": {
    "text_sha256": "35184520be2c583ca00fbe52a1c48390e2e334b3c4f82b73f0f7e2a9c4c6af82",
@@ -5432,8 +5374,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.force.the_distance_between_palms": {
    "text_sha256": "42fcbf732db159f7d00cf512f144dff7d8458240cf71458b3f5be9a8d68d29f4",
@@ -5551,8 +5492,7 @@
      "endpoints_ft": 120
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.formations.a_gate_where_the_eye_was": {
    "text_sha256": "67b65ecabd0a4b9fa0895f9caebd328696574b2f8af940002f4a5c6bbed757d6",
@@ -5637,8 +5577,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.formations.the_diagram_eats_its_border": {
    "text_sha256": "37bf3c598637b4b0302f55657680663711ce670238b510644fcf7b875b6df15f",
@@ -5803,8 +5742,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.glass.a_thousand_pieces_still_fit": {
    "text_sha256": "b060540b4bf12433cdcf0bb1b193c49849a085cdc5d0d63242b92b8dd7a1ee73",
@@ -5853,8 +5791,7 @@
      }
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.glass.cut_along_the_crack": {
    "text_sha256": "6c4c29e650bb1e8d5cf31e4b0c87eaeb661131b89368b4d6ec145872653853e5",
@@ -5946,8 +5883,7 @@
       ]
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.gravity.counterweight": {
    "text_sha256": "a71335f0912efc7684cf0a84ce6e4c8301fff38f6bcc967a33aa0e0c05ccc2ec",
@@ -6020,8 +5956,7 @@
      "includes": "GRAVITY_BASE_WEIGHTED_STRIKE"
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.gravity.two_bodies_one_orbit": {
    "text_sha256": "a142c9bc1358a94392f3071ef77209591e7940c084154cf7600b7fc58eacd81d",
@@ -6126,8 +6061,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.guardian.a_debt_paid_in_shelter": {
    "text_sha256": "c125b186832cca93e56e928d232c995699f9e74defee85c660ad019f84de1042",
@@ -6220,8 +6154,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.guardian.the_gate_marches_out": {
    "text_sha256": "d6b74324b9237056b9132b3060cd793e293308c3e5a7ff690b21c7a59f73337c",
@@ -6353,8 +6286,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.harvesting_gathering.cut_at_full_ripeness": {
    "text_sha256": "9777dff62b649b98c3e26f3611c18e83c44a9e32aae65004a47afe7a81dfd9c3",
@@ -6454,8 +6386,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.harvesting_gathering.keep_the_root_alive": {
    "text_sha256": "2a6a15a9cf17fce6b22404a85d02debf7c4c57af9f59fe55a16f19c710754364",
@@ -6603,8 +6534,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.hunger.an_empty_bowl_has_room": {
    "text_sha256": "2dde49a106cd7f30934d69bfbe4a8666761e2dcda12e8c6409834470ab503ef6",
@@ -6699,8 +6629,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.hunger.the_last_course_bites": {
    "text_sha256": "5b44d51e89a3df810dee13b73d0a6d7b2cef776b82786032c2598eb2d69ed11d",
@@ -6888,8 +6817,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.ice.the_prison_is_the_blade": {
    "text_sha256": "43fc9747d23c9d339520c777b63c31e676c50fff3dd816f4b237f75904007bb5",
@@ -7010,8 +6938,7 @@
      }
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.ice.where_the_ice_gives_way": {
    "text_sha256": "e880bc302ee50a63614d0cc1c390a079094e4974a5831c5e4c7aae027aeecc7e",
@@ -7104,8 +7031,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.illusion.a_blade_in_every_empty_hand": {
    "text_sha256": "e161aae5757cc7cab035ee1f6fa56ffc0fccf91e460089950f35d0e91f9933e6",
@@ -7181,8 +7107,7 @@
      "chooser": "actor"
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.illusion.the_vanishing_exit": {
    "text_sha256": "225851908b6f5d80178c7502bb4a05a898bad3a05f7add8997d1627874e5583e",
@@ -7267,8 +7192,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.imbuement.a_vessel_can_hold_only_so_much": {
    "text_sha256": "1323bb664228b7f5a867eb7342a10816360df04a6b5a70853373f5a4f8c097b8",
@@ -7368,8 +7292,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.imbuement.the_reverse_inscription": {
    "text_sha256": "1c80feca147179fd0ff9bd9f2499c1a6f625e1cfcf88b221f83865b86afb5193",
@@ -7459,8 +7382,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.ink.a_scroll_cut_down_the_middle": {
    "text_sha256": "79c0641edf2d1591ad96e42f30d4cda5f665b772c34518d5edf8220c0dfd9d75",
@@ -7563,8 +7485,7 @@
      }
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.ink.draw_the_beast_back_in": {
    "text_sha256": "c918e01ee2151840bd55b16b7c1626ee11e7695cff0fb549b27a5ab666a0c60c",
@@ -7627,8 +7548,7 @@
      }
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.iron_fist.close_the_gate_behind_the_fist": {
    "text_sha256": "d5f19ee7363f8e992c0b328b0b8afdd8dff9c91e4d5ebdd5124b11de0cf06792",
@@ -7697,8 +7617,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.iron_fist.three_knocks_one_answer": {
    "text_sha256": "4c4f919c65059f02cb532c9896b6546b116adc3386cbc1e2e441fb8ee7f6a410",
@@ -7811,8 +7730,7 @@
     }
    ],
    "options": [],
-   "replaces_attack": 1,
-   "automation_coverage": "FULL"
+   "replaces_attack": 1
   },
   "tianxia.talent.jester.a_joke_that_takes_a_moment": {
    "text_sha256": "27696e735f5f81bc8da1010d39fccdbb677f52a9b51c26fb97155c959d777d43",
@@ -8012,8 +7930,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.jester.the_understudy": {
    "text_sha256": "654ee2dc4d8503b9ed1de7390d5caa7b1bfa7afa25132ce982c8bd6f480e6421",
@@ -8092,8 +8009,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.karma.a_kindness_passed_along": {
    "text_sha256": "378b723c253dc678c7f7436af72119f72abee956ce4d5df7fc0ac324ec27a9f9",
@@ -8177,8 +8093,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.karma.both_sides_of_the_ledger": {
    "text_sha256": "b8525b94173775c9d913008b43ab069b540932b377cf8be0c8b718f121ee64bb",
@@ -8325,8 +8240,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.life.the_physician_strikes_through_the_wound": {
    "text_sha256": "061923119f1b2b3123a9879201d07ec62a40f371b0c67e00176491611e5ad990",
@@ -8429,8 +8343,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.life.the_pulse_under_the_scar": {
    "text_sha256": "b5c05af6c847b7357726dcf49177308d60341b7ac88a68de8795f9147371a006",
@@ -8505,8 +8418,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.lightning.catch_the_loose_end": {
    "text_sha256": "05b4335fb003111524d1418c6e581a61e7ab7a42c8a64b7c39d01221a9905a58",
@@ -8596,8 +8508,7 @@
       ]
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.lightning.storm_in_the_nerves": {
    "text_sha256": "1f647e0046c72676c24f06fdee025bd7196fe9b0909577e8d7a3693f3f9da9a0",
@@ -8682,8 +8593,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.magma.blackglass_lifeboat": {
    "text_sha256": "3cba7f4f865f7458a3a666a382cfa5aa7bd022749c495ca865c96eb7d466b2b6",
@@ -8788,8 +8698,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.magma.break_the_caldera_lid": {
    "text_sha256": "43dd1c30bb2c0b55bc8c42c9003217ac1fa56b0e43d57ebb4da96004ad095ef5",
@@ -8883,8 +8792,7 @@
      "duration": "one_minute"
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.metal.needle_becomes_the_north_pole": {
    "text_sha256": "78ccd8f920d06c58b4b9d1c440951b45abe164123f58102eb9a88ffffa7c4a22",
@@ -8990,8 +8898,7 @@
       ]
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.metal.the_tiger_rings_the_bell": {
    "text_sha256": "fe1602104c425f8e426bd20c14339382378427ad7df2aaf489638b50739bd968",
@@ -9087,8 +8994,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.monkey_style.miss_by_a_tail": {
    "text_sha256": "b98f5495e515be9a3605d8a0030a17025edfe62328628d8f4db3007dfc590c73",
@@ -9160,8 +9066,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.monkey_style.which_one_stole_the_peach": {
    "text_sha256": "9b1186a3e4de76f10591683c6c76722bd61b7c63561f61009dfdf63c28fa1e82",
@@ -9256,8 +9161,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.music.pass_the_opening_phrase": {
    "text_sha256": "420fcfa10330268b6a939f92b9e10dc5288910584eba1ccb18d53b5c862e35d9",
@@ -9364,8 +9268,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.music.the_last_beat_is_yours": {
    "text_sha256": "aface02908ec844d685bfb00429e33f66a4b49a0860955d95ab76df3d515da55",
@@ -9472,8 +9375,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.poison.a_cure_in_every_drop": {
    "text_sha256": "1f2e7652eb6347f9152fe138abe5bfe03d90bded4302e9fe876a44b1efcb2f2a",
@@ -9618,8 +9520,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.poison.the_second_dose_is_air": {
    "text_sha256": "a97939f84f211ca2d90649df1e01464c328ede75b03d09c8f7e83ce19267174a",
@@ -9754,8 +9655,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.pressure_points.open_the_returning_gate": {
    "text_sha256": "a967d98de7492081a9490f8568c8d172c8e25175560ae2e2fee784ee2efe9000",
@@ -9854,8 +9754,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.pressure_points.read_with_the_other_hand": {
    "text_sha256": "a0f54d5dc6543aadf1fbb6039d1a260deba63a1748798a8a26e795cdd53f0f07",
@@ -9985,8 +9884,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.protection.spend_the_wall": {
    "text_sha256": "aff2f3c4d1240335631976985942d3a8b72ff7f26eae59c4e250509bcd59035e",
@@ -10027,8 +9925,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.protection.turn_the_ward_inside_out": {
    "text_sha256": "04e300600e3fbcbe9711a2b8a5dc163223d58bf19d9edf1927aa947d6ebb0eca",
@@ -10136,8 +10033,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.puppetry.reel_in_the_dancer": {
    "text_sha256": "80c190a10474a8b84f68119b9692b800f8125161f18f936fc67c331012414697",
@@ -10283,8 +10179,7 @@
       "requires_mark": "Reel In the Dancer"
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.puppetry.the_understudy_takes_the_stage": {
    "text_sha256": "305af7593d040530e2351d3f5a9d87bbd2ee02966e8387891da99f69a9a9c256",
@@ -10385,8 +10280,7 @@
      "while_grant": true
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.qiweaving.a_spool_of_loose_qi": {
    "text_sha256": "c12c3c27cc279ec5270629d2af7a405b9357b56e300317005f70cfe3036ee469",
@@ -10465,8 +10359,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.qiweaving.turbulence_in_a_single_thread": {
    "text_sha256": "523bdba3ec22f174fb3fb75df4740a8250a691799d42a4dde539057f8bcc807c",
@@ -10549,8 +10442,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.radiance.shelter_behind_the_sun": {
    "text_sha256": "ebf2e4aa22202ba8930acb2cc0bffc71a1bce35f9fffe05c3222110e103915b8",
@@ -10644,8 +10536,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.radiance.the_longest_shadow_at_noon": {
    "text_sha256": "61392b9b7b7b8262f9a514aeb2612896aef13658087f3f5e9bfd05412768091d",
@@ -10727,8 +10618,7 @@
      "range_ft": 0
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.retribution.collect_the_unspent_blow": {
    "text_sha256": "7dd54f45b6f21554b0f1115f712da15ff234e36a125cf5df5f0df1d53ec76a37",
@@ -10797,8 +10687,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.retribution.stand_in_my_guard": {
    "text_sha256": "cbbf1ad8f8d8af474092a2936c7f6e70b86cffb5df0969296da31bc50ee9a18f",
@@ -10914,8 +10803,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.sabers.the_crescent_comes_home": {
    "text_sha256": "e18359f886e49cccc65849036af336c973a057ccb80a102cc1e7f1f65d0ccdec",
@@ -11047,8 +10935,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.sabers.wrap_the_whole_line": {
    "text_sha256": "88577aaec4ecd6ac01ef27a0b6a9f8dc3b25be699f678ce6f79b11f528153402",
@@ -11171,8 +11058,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.sand.sand_out_of_glass": {
    "text_sha256": "a5a179e7ecaa7d1f39f000a18fec1a8949951beea37b9ed7e462d32f03d94958",
@@ -11282,8 +11168,7 @@
     }
    ],
    "options": [],
-   "reaction_target": "subject",
-   "automation_coverage": "FULL"
+   "reaction_target": "subject"
   },
   "tianxia.talent.sand.the_dune_turns_over": {
    "text_sha256": "94e3b0475ceee80befe5b0bda63019bc8d26a9f8dbd72961bacf9518c28cf5b0",
@@ -11346,8 +11231,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.scoundrel.hide_in_the_opening": {
    "text_sha256": "4d0fedd3a1ecb7999b313f3db339a50489f15ab0657da86b44aafcbee4dadd78",
@@ -11431,8 +11315,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.scoundrel.nothing_up_either_sleeve": {
    "text_sha256": "001f68f7ab96dd7a685274e296215099efdbff20743a4eb3f5735cd4b66429f7",
@@ -11541,8 +11424,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.sect_stewardship.a_place_on_the_medicine_roster": {
    "text_sha256": "3fccc9504ff39caec9fc3d0595937d15a3b22237374017009891ccbfb08dee0a",
@@ -11616,8 +11498,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.sect_stewardship.the_stores_belong_to_the_line": {
    "text_sha256": "4c299f61c438b697079b228b26c82ef62dfb9d78be3cb73957f90bc48b924bbe",
@@ -11682,8 +11563,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.shadow.hiding_under_one_skin": {
    "text_sha256": "d4369c4a13b3cc91cea83bebd188f3dda89da79e0664d9a5dd6bced5a695e739",
@@ -11798,8 +11678,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.shadow.leave_the_shadow_standing": {
    "text_sha256": "de40c30fbc56778087587272b1f330a0a1c73fed6af384340e780ba18e72a37c",
@@ -11912,8 +11791,7 @@
       ]
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.shield.behind_the_returning_rim": {
    "text_sha256": "cc0d570669b7d135fbae37f895c3aece1b963df05233e1cfce10c26b1ffba727",
@@ -11981,8 +11859,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.shield.the_shield_face_closes": {
    "text_sha256": "99652350a4b9b88b45312e60eb0bf814e2c92b5c9487db29739f181463105d1f",
@@ -12068,8 +11945,7 @@
      "within_ft": 5
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.smoke.a_veil_on_every_shoulder": {
    "text_sha256": "67d1d9a601a1550c169ca5ee534037f0bf8427b290afe570aeeaf2c59517613b",
@@ -12112,8 +11988,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.smoke.draw_the_cinders_in": {
    "text_sha256": "a54b8b7f6afadd0ac4ab791be4f00dd2c7295204fd545a098b37f7158a8beefd",
@@ -12210,8 +12085,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.sniper.shoot_the_clasp": {
    "text_sha256": "6dc04fff2e55d28de30cfffb9d6cef089f238dbb3d58a7beecb30643bd7f32e7",
@@ -12275,8 +12149,7 @@
    "options": [],
    "after": "condition_applied",
    "reaction_target": "causer",
-   "range_scale": "ranged",
-   "automation_coverage": "FULL"
+   "range_scale": "ranged"
   },
   "tianxia.talent.sniper.two_targets_in_one_sight": {
    "text_sha256": "294dac74749e493c8054db23083a5a3839a0d663ba532e26467502d966a35bcb",
@@ -12347,8 +12220,7 @@
      "fewest": 2
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.sound.a_bell_for_the_wounded": {
    "text_sha256": "83fbd88c7f845fb1a2c778226643c52b21461f1920c4a69054ee1dd7590784d8",
@@ -12406,8 +12278,7 @@
      }
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.sound.the_quiet_breaks_outward": {
    "text_sha256": "a630df95aba62b1d0aefabe7f1f72a411884d417676ee35859a3aceafc035578",
@@ -12565,8 +12436,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.source.the_mountain_in_a_pebble": {
    "text_sha256": "a0a25722b39378dea7d6c659e1d1c3a56af161d33fc90241f6891debfa67d394",
@@ -12662,8 +12532,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.source.wake_the_jade_fault": {
    "text_sha256": "2f317a7723f3f0899787fd90b69035a10b61d8696d0771a51407f2259be8a228",
@@ -12763,8 +12632,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.space.fold_the_blade_in_half": {
    "text_sha256": "f787ece841a0a58610d250543f3d012173faa7bfcc40ab6d021e6a5124efb08e",
@@ -12835,8 +12703,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.space.leave_the_door_ajar": {
    "text_sha256": "3b5aec8c5c7f1daeecb3f54ee2a9f755f7b8873eb86b100e0d247beac4114a96",
@@ -12947,8 +12814,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.spear.a_line_between_two_hearts": {
    "text_sha256": "cae8669c3519c318c54de5af44729a8fa8f6f83ef93ef1811686bbf8dba81e0c",
@@ -13049,8 +12915,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.spear.the_butt_of_the_spear": {
    "text_sha256": "21badc237c9e9b32ae327b755736529e1e01127b50b7fc9137f1cfd46558018a",
@@ -13118,8 +12983,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.spirit_companions.an_offering_of_breath": {
    "text_sha256": "10f99549487f8236db5cae968b1f2436753ec005f077cdf05638a9b645417eaf",
@@ -13172,8 +13036,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.spirit_companions.the_spirit_chooses_a_champion": {
    "text_sha256": "5f5d30117b3a1ff010af613ef110c5f9eb9766c0c5acf30de3e0a298697766a0",
@@ -13289,8 +13152,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.stars.return_to_orbit": {
    "text_sha256": "e76244d15261d5d5eaebc3c8fd1d8f90d8d1419381ea0b790be2a6d28984dccb",
@@ -13393,8 +13255,7 @@
       ]
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.stars.the_missing_star": {
    "text_sha256": "e76e1406fdccc5f945cac2839447d4a114fb72e7877159b7683b2d3fcc31b238",
@@ -13606,8 +13467,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.sword.sheathe_the_whole_formation": {
    "text_sha256": "ee7276c04288f2c31963b12d798f918675ffbcfbf35530a865fe08bdedd3b7e3",
@@ -13689,8 +13549,7 @@
       }
      ]
     }
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.sword.the_sword_stays_behind": {
    "text_sha256": "13979bf1d24675a645d5d98a86c3e975e28988a1867a13bee1a310434cca8691",
@@ -13753,8 +13612,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.talismans.the_last_stroke_is_a_door": {
    "text_sha256": "6b69bc833030e316f6e6f6c0c959a68fa0774a6cb1d4094d7c301037dcf3fcc2",
@@ -13827,8 +13685,7 @@
      "difficult": "hostile"
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.talismans.the_other_side_of_the_paper": {
    "text_sha256": "c46eccf8c4dde3865abb28cf4f5db17d0e4987f8f16a557bbee6535400940927",
@@ -13879,8 +13736,7 @@
      "paid": true
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.the_hidden_eye.a_warning_without_a_sound": {
    "text_sha256": "ebb9452b305fb3717ecb8a5dc85d66190a5ee6e38d08f9ce05d9e682f1d4340f",
@@ -13969,8 +13825,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.the_hidden_eye.strike_between_breaths": {
    "text_sha256": "ab76ce1efc8443eed754f28dffd6330ba7129caa5aca5f85bc4e4cecb42f229f",
@@ -14084,8 +13939,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.the_piercing_needle.a_second_heartbeat": {
    "text_sha256": "ddd4dc84394eff0ebca92f6ba08d98e46c680b92c5099717e456bab172ed4408",
@@ -14164,8 +14018,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.the_piercing_needle.offer_the_wrist": {
    "text_sha256": "e563a28df283dfe8eff03c1c70ddf30ab1339845750025a28062c55354a65b88",
@@ -14256,8 +14109,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.thread.the_running_stitch": {
    "text_sha256": "2e2213b68136bcbff4ac0a8bf8df122f7af9f6ac1ca211346a4c0a792c725e7f",
@@ -14333,8 +14185,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.thread.wind_the_spool_backward": {
    "text_sha256": "4fd8cb1855adc4702f7787231e8b822375432fc0cfbb84773cbbbe2efd213c2b",
@@ -14470,8 +14321,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.trap.every_dart_has_a_string": {
    "text_sha256": "76050453f746e551da2033bf5ddfd4859b981e57bcbdcf17a8741f286f7bf47d",
@@ -14564,8 +14414,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.trap.springboard_catch": {
    "text_sha256": "fb1a3df8468c2e93b0c3899f1a1960b943e1292fc6c78477bf78715cb1a1dc3d",
@@ -14612,8 +14461,7 @@
      "this_save": "escape_area"
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.unmaking.let_the_black_vein_burst": {
    "text_sha256": "f8d26bb92145bb84ebbcbcb1b258e98fb004d5f7ec96b32489f73ead66af68b0",
@@ -14690,8 +14538,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.unmaking.pay_with_the_hilt": {
    "text_sha256": "b305ee3968543d3580824a9c57b2a8093d78aba677d6322da86689d57e8af89f",
@@ -14757,8 +14604,7 @@
      }
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.verdant_growth.fruit_on_the_thorn": {
    "text_sha256": "8ee86709ffdc4b00fa6f6a25f6f2dc7b00c76b8e559a5660f48722b913eedba9",
@@ -14843,8 +14689,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.verdant_growth.walk_old_orchard": {
    "text_sha256": "b39e97898621783501e4cf20b04a40ff18066faced34ad0d3c2eef6efb10c139",
@@ -14998,8 +14843,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.void.the_empty_place_in_a_ward": {
    "text_sha256": "a4c0867ac03d2665484259993ad71895ee531b312b31c750d14027e27c4bf9b4",
@@ -15063,8 +14907,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.void.the_price_of_zero": {
    "text_sha256": "9b77014ec3cc2904871253d8ca8891d20e29dc31e25b3c4fa1154761c2021dd5",
@@ -15154,8 +14997,7 @@
      "cost_most": 0
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.warleader.close_ranks_on_the_wounded": {
    "text_sha256": "d2f9013e4d31344dfcfe36a55291227a8e27f167832a1a1465b62c43b44f1c4a",
@@ -15211,8 +15053,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.warleader.drive_the_wedge": {
    "text_sha256": "c97b773137219c82f68a5669a09975173a78dc2061b0bb287b0d4981b1360bd0",
@@ -15336,8 +15177,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.water.an_ocean_in_a_sleeve": {
    "text_sha256": "4b512aea4bc90210a39f4649ba88ef27ded015d3c010be4a5dbb69a5110ac257",
@@ -15571,8 +15411,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.water.two_banks_one_river": {
    "text_sha256": "784af01c33510489d97db548fffa248b1d03a227e3675bccffb54e3d8f3a9105",
@@ -15657,8 +15496,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.wax.a_mold_for_the_wound": {
    "text_sha256": "0db13ae046ea496a043493437b4ff1f6c226940c0cd8720ddf8423eadfa797ac",
@@ -15741,8 +15579,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.wax.the_effigy_holds_the_wick": {
    "text_sha256": "670f47d00aec46cc92877080229288c6162e1732f7a9f55bde0bf156a6cf7ec6",
@@ -15819,8 +15656,7 @@
      "condition": "state.wax_effigy"
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.weapons.the_armory_opens_outward": {
    "text_sha256": "271b638a2dbddecad5cf13bcc7fa9a31d79cd0385a23a028bdd64f21fa657097",
@@ -15923,8 +15759,7 @@
      "lent_to": "marked Open Armory",
      "guard_party": "Open Armory"
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.weapons.the_tool_you_put_away": {
    "text_sha256": "c2a816cc1b155fe053efce624405300cd5079376c46166b931cef3fdf5817f4f",
@@ -15981,8 +15816,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.weather.spend_the_season": {
    "text_sha256": "217448bf0a671fc04e8f06cec99911f06abcb9807baf157e3aa2c0791ccc271c",
@@ -16376,8 +16210,7 @@
      ],
      "needs": "foe 180 severity 2 thunder weather"
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.weather.wear_the_passing_storm": {
    "text_sha256": "999e9969a1e88b9fa2d8f930a38bbac459ffc227f554c591e5128ec1effe252b",
@@ -16993,8 +16826,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.wrestling.catch_the_second_wrist": {
    "text_sha256": "4e1ac649a4fdc1f0efd3468864cc45b784398d868aef0e0c08c6fd54140c3eed",
@@ -17108,8 +16940,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.wrestling.the_wheel_keeps_turning": {
    "text_sha256": "0624c1051cf5eeeef0b195ee73c14acc40e62ea870c059a5a4cb3845f6ea53d6",
@@ -17241,8 +17072,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.yang.heat_passes_from_hand_to_hand": {
    "text_sha256": "bd9f4800fddb60e4ce796a3b21d363b1a024caee62e1073d822bf4169bbad576",
@@ -17340,8 +17170,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.yang.noon_without_end": {
    "text_sha256": "7ac09e624a401008d68b894fc3d8d0a04b4303c6c4a842bbdc45c3e53cb6dbaa",
@@ -17461,8 +17290,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.yin.one_breath_short_of_winter": {
    "text_sha256": "7d6b800f6972240599788c171c8dc81eb12cc16e77f4b3f0fbd2c78ac3103d04",
@@ -17587,8 +17415,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.yin.the_moon_keeps_what_it_takes": {
    "text_sha256": "e180f1b47fa528b0ea5d4c4ffaa55603c5d773c36567cac39fdea9424247cb39",
@@ -17658,8 +17485,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   }
  }
 }

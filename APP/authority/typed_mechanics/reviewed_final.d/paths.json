@@ -100,8 +100,7 @@
     "amount": null,
     "concentration": false,
     "kind": "until_start_of_next_turn"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.body.black_thorn_demon_body.feature.calamity_briar_incarnation": {
    "text_sha256": "57fbcdd2c969ed2d7637d68d81353bf8e18718043e7c6cae0cd3bb9d10c203ea",
@@ -229,7 +228,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Forest of Impalement",
@@ -509,8 +507,7 @@
    "subpath_id": "tianxia.subpath.body.bojutsu",
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.body.bojutsu.feature.sweeping_strike": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -635,8 +632,7 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "61cdefd64d6e62e0df2ad86d33dfd436ef996f0124bb1f52c737815303471ab7",
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   },
   "tianxia.subpath.body.drunken_fist.feature.staggering_blow": {
    "text_sha256": "5790412bb0a7a8717907b471d80f7043d065d51f13d576c2c8d1edab1683d8e6",
@@ -746,8 +742,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.body.thousand_fold_steel_body.feature.body_beyond_the_hammer": {
    "text_sha256": "e31ef9971acee4459b02e584288172150e0fa1fa0e6ff70d5a14ce759c289a6a",
@@ -859,7 +854,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1029,8 +1023,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.black_sea_leviathan_womb.feature.abyssal_maw": {
    "text_sha256": "0f65feb87c7ddc1066f39f864a58d7db14d053eaaad568816013045364a70850",
@@ -1508,7 +1501,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Swallow the Current",
@@ -1709,7 +1701,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
@@ -2233,7 +2224,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
@@ -2571,7 +2561,6 @@
     "kind": "instant",
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "answers": null,
    "upgrades": [
@@ -3634,7 +3623,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Heart Opening",
@@ -4103,7 +4091,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "answers": null
   },
   "tianxia.tradition.spirit.unwritten_footprint.feature.concept_of_the_missing_footstep": {
@@ -4480,7 +4467,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Empty Space Assassination: weapon",
@@ -4747,8 +4733,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.subpath.body.goruden.feature.golden_sheen": {
    "text_sha256": "009e1edf33d0413a50a22cafa121399bf8ff7d767d33b80447684a5c477a44a1",
@@ -4777,8 +4762,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.body.goruden.feature.gilded_bones": {
    "activation": {
@@ -4855,8 +4839,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.body.goruden.feature.radiant_fist": {
    "text_sha256": "aaab5b4ace06e1ac250635a6ce9734eb7df3cf08c1700de2a714921dc775fa5e",
@@ -4964,8 +4947,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.artifact_cultivator.feature.artifact_surge": {
    "text_sha256": "254a602fb42a178b9bd479e19aca80e47e7c364e3bcbd1d5bb2bd0e3d67f3688",
@@ -4995,7 +4977,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "per_item": {
     "options": [
      {
@@ -5275,7 +5256,6 @@
     "kind": "instant"
    },
    "after": "roll",
-   "automation_coverage": "FULL",
    "once_group": "qi_mirror"
   },
   "tianxia.subpath.qi.mirror_cultivator.feature.reflective_skin": {
@@ -5374,8 +5354,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.mirror_cultivator.feature.hall_of_mirrors": {
    "text_sha256": "ecc831a22f0884fffa129f76a642285f0c4d6ab06fa94bc4d111dcf6725ad262",
@@ -5671,7 +5650,6 @@
      }
     ]
    ],
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
@@ -5969,8 +5947,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.mirror_speaker.feature.borrowed_reflection": {
    "text_sha256": "c14b5d33ba937588899ac8a9b92f036e34840593fa03c449a5945902b2ce1fbb",
@@ -6106,7 +6083,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Move the Reflection Double",
@@ -6684,7 +6660,6 @@
     "kind": "instant",
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "conducts": [
     {
@@ -6963,8 +6938,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.body.returning_heaven_momentum_body.feature.gather_and_return": {
    "text_sha256": "18c663ba9cca13d290cb1980e78d63380bbddd5366b8dfa30939df3df1ce1bfe",
@@ -7180,8 +7154,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.divination_cultivator.feature.predictive_step": {
    "text_sha256": "afb75019767e2bbee369a6a38236e5d3f5c9a14133e76c9bcb19e96b0aa17aab",
@@ -7200,7 +7173,6 @@
      "no_opportunity_attacks": true
     }
    ],
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Warn Another",

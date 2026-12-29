@@ -318,7 +318,6 @@
     "kind": "instant"
    },
    "min_cl": 15,
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1050,7 +1049,6 @@
      }
     ]
    ],
-   "automation_coverage": "FULL",
    "options": null,
    "modifier": null
   },
@@ -1161,7 +1159,6 @@
     ]
    ],
    "use_limit": "text:once per scene",
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
@@ -1414,7 +1411,6 @@
     "kind": "instant",
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "preparation_time": null,
    "range": {
     "kind": "self"

@@ -88,8 +88,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "305edf62f4ff12abe640fc9e0b3116fc546069af75ae3303d69018a25de7cc95",
-   "automation_coverage": "FULL"
+   "text_sha256": "305edf62f4ff12abe640fc9e0b3116fc546069af75ae3303d69018a25de7cc95"
   },
   "tianxia.talent.poison.poison_sense": {
    "effects": [],
@@ -108,8 +107,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "c37d7a4c096d269bdbbbce33070ec96e9993f7f362f879bbd64e9a79d86bcf0a",
-   "automation_coverage": "FULL"
+   "text_sha256": "c37d7a4c096d269bdbbbce33070ec96e9993f7f362f879bbd64e9a79d86bcf0a"
   }
  }
 }

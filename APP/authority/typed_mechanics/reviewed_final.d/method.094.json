@@ -179,8 +179,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.094.great_circulation_a_year_across_the_valley": {
    "text_sha256": "45b4193483e411a55d79207b7663c94eec94098e23f97b182a62721d8fc8f8c3",
@@ -204,7 +203,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

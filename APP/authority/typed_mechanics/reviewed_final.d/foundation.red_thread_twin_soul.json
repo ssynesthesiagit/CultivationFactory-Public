@@ -40,8 +40,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.red_thread_twin_soul.my_hands": {
    "text_sha256": "9c70d422dff386ac7dad4713a0bfcbe4d7e627be31fc61100278b6f84d0005d1",
@@ -98,7 +97,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.red_thread_twin_soul.your_watch": {
@@ -160,8 +158,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.red_thread_twin_soul.take_my_place": {
    "text_sha256": "f3be5d7b89d9b4e6aa75e28a7b8b6fda7bf609147f1e477f377d0232989bb86f",
@@ -233,8 +230,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.red_thread_twin_soul.refined_knotted_twice": {
    "text_sha256": "7563236c0dbfd45b7e373070b71acb2eb88edd87fe68d44b220524a9a1ce2916",
@@ -258,7 +254,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -291,7 +286,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -387,8 +381,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.red_thread_twin_soul.room_for_two": {
    "text_sha256": "7c8a145f0f258abb1fa6334cdc430e19c886d9d83433eb09ab55cf1ed9fcdfda",
@@ -411,8 +404,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.red_thread_twin_soul.shared_warmth": {
    "text_sha256": "ecd1c9d9902a404890dc1284b2deb6b422e730bce7769880b37fa0bd347a2356",
@@ -435,8 +427,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.red_thread_twin_soul.generate_answering_tug": {
    "text_sha256": "29788972114a0d4da58c88f274fc506a0823ccad004a9d21d80d2060665031fe",
@@ -459,8 +450,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

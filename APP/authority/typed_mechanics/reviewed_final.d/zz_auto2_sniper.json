@@ -54,7 +54,6 @@
    },
    "target": null,
    "text_sha256": "1db88bed97412d21d37931991bdc27b30f26845db45a95e636696ae822522c1d",
-   "automation_coverage": "FULL",
    "tags": [
     "Snipe"
    ]
@@ -155,8 +154,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "5ac3937be17c2f68b562aad90c2a51af645839a45cf90eb4262d81bd62faa0ea",
-   "automation_coverage": "FULL"
+   "text_sha256": "5ac3937be17c2f68b562aad90c2a51af645839a45cf90eb4262d81bd62faa0ea"
   },
   "tianxia.talent.sniper.qi_line_sight_supernatural_trajectories#breath_held_shot": {
    "effects": [],
@@ -241,8 +239,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "c34d39e577adea6ceba79fcf89527b2ced80b346e50b8fbc42c1fd69bd0b4688",
-   "automation_coverage": "FULL"
+   "text_sha256": "c34d39e577adea6ceba79fcf89527b2ced80b346e50b8fbc42c1fd69bd0b4688"
   }
  }
 }

@@ -850,7 +850,7 @@ def _end_guarded(engine: Any, obj: Any, record: dict[str, Any]) -> None:
     action = engine.action_catalog.get(record.get("source") or "")
     held = holder or owner  # an object that holds nobody (it carries an area): its rows are its owner's
     if rows and action is not None and held is not None and held.active and owner is not None:
-        typed = {"numbers": dict(record.get("numbers") or {}), "source": record.get("source"), "effects": rows, "riders": []}
+        typed = {"numbers": dict(record.get("numbers") or {}), "source": record.get("source"), "effects": rows}
         ctx = typed_executor.Context(engine, owner, action, getattr(engine, "_active_intent", None), typed, [held], held)
         typed_executor.run_effects(ctx, rows)
 

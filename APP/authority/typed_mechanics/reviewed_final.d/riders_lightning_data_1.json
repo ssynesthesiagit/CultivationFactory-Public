@@ -115,7 +115,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "free": true,
    "options": [
     {
@@ -297,7 +296,6 @@
   },
   "tianxia.talent.lightning.core_circuit_storm_techniques#formation_splitting_bolt": {
    "text_sha256": "f86fcd9c3ba404612f1eb816438589c90c4dee05dc6a026a56a502d4aa271edf",
-   "automation_coverage": "FULL",
    "effects": [
     {
      "type": "save",

@@ -142,7 +142,7 @@ def test_a_joined_header_record_reaches_the_tooltip_as_two_lines():
     split is visible there; engine_button_description is what the service hands the browser and flattens them,
     so the words are checked there.  Both must be free of the joined word and the old promise."""
     for record, cost in (("EARTH_BASE_SET_FOUNDATION", "**Cost:** 0 CP"), ("ICE_BASE_CRYSTALLIZE_PATH", None)):
-        row = {"parameters": {"typed": {"forged_from": record}}}
+        row = {"parameters": {"typed": {"source": record}}}
         compiled = tabletop._compiled_description(row)
         assert compiled, f"{record} has no compiled description at all"
         assert "NoneConcentration" not in compiled, f"{record} still runs together: {compiled[:200]!r}"
@@ -155,7 +155,7 @@ def test_a_joined_header_record_reaches_the_tooltip_as_two_lines():
         served = tabletop.engine_button_description(row)
         assert served, f"{record} has no service description at all"
         assert "NoneConcentration" not in served, served[:200]
-        assert "Action. Range: 60 ft." in served and "Duration: 1 minute" in served, served[:260]
+        assert "Action: Action\nRange: 60 ft" in served and "Duration: 1 minute" in served, served[:260]
         assert "no action or resource" not in served.casefold(), served[:200]
 
 

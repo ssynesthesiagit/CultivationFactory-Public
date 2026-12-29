@@ -71,8 +71,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.spear.charges_nets_spear_light#penetrating_rainbow": {
    "text_sha256": "8730ee0c40dc5eb7a7b8bd8e6da42ffdf2459a109b7d966e698cccef2df14a5b",
@@ -182,8 +181,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.spear.core_piercing_supremacy#meteor_net_spear_art": {
    "text_sha256": "e61f2c86b2a5d7d76071257a49bae1324aa56df3204ddfb88abf738d02a19aad",
@@ -347,8 +345,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "SPEAR_BASE_SPEAR_TRAINING": {
    "text_sha256": "51146dfbe212bcf0ef4c51992f72ba1f0ff1afa3c2fb269e18b2f72276b9bc11",
@@ -365,8 +362,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

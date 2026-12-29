@@ -33,8 +33,7 @@
     "trigger": null
    },
    "cost": [],
-   "rarity": "Common.",
-   "automation_coverage": "FULL"
+   "rarity": "Common."
   },
   "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#warding_talisman": {
    "text_sha256": "03b9c4fef6d4020e4ecc1aa0ea8773ffe0075976bfa9a1f072f79fb237f0157a",
@@ -274,8 +273,7 @@
       "amount": 1
      }
     ]
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.music.choruses_echoes_counter_harmonies#silence_breaking_note": {
    "text_sha256": "27b46ba24aed8d110d0a3127feaaaa3bfdef37988dd405dc3e3164ac43b27049",
@@ -346,7 +344,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Silence-Breaking Note",
@@ -597,7 +594,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5

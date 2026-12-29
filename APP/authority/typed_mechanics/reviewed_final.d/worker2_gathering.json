@@ -36,7 +36,6 @@
    "text_sha256": "b1a1cc2eec2a05d0279d4991b607554af32758e7c79db8e3eae4f3cecdeda203",
    "typing_status": "auto99_reviewed",
    "use_limit": null,
-   "automation_coverage": "FULL",
    "options": null,
    "after": null
   },
@@ -76,7 +75,6 @@
    "text_sha256": "4f56e8cdbdddc1c3d2e26d127ab1330c0d98d2db75304c42f3186ba799cc5135",
    "typing_status": "model_v2_unchecked",
    "use_limit": null,
-   "automation_coverage": "FULL",
    "options": null,
    "after": null
   },
@@ -169,8 +167,7 @@
    "target": null,
    "text_sha256": "565184f6a3b8f50558c0a8cd1ac2e8208d42ed3e4ffd6c8316fa69c2c082ebc2",
    "typing_status": "auto99_reviewed",
-   "use_limit": null,
-   "automation_coverage": "FULL"
+   "use_limit": null
   },
   "tianxia.talent.harvesting_gathering.beast_core_dressing_hazardous_harvest_spirit_sealing_wax#hazardous_harvest": {
    "activation": {
@@ -224,7 +221,6 @@
    "text_sha256": "cec7a037baa3e3aa6a62102c42e4d896d5c5fbba8143b88b7419b38257cb69f4",
    "typing_status": "auto99_reviewed",
    "use_limit": null,
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Resist Acid",

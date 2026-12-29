@@ -59,8 +59,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.ash_born_remnant_core_v0_2B.ash_remnant_strike": {
    "text_sha256": "9121d2728aa0f121d840034bddcc4c6a76e42de9a5ef0a5c42341f61b805d2f8",
@@ -128,7 +127,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.ash_born_remnant_core_v0_2B.survivor_cinder_breath": {
@@ -189,8 +187,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.ash_born_remnant_core_v0_2B.refined_smothering_remnant": {
    "text_sha256": "0fc15bebb6e53b8ce468387e7582b4371dc0165b11244774df2324af3925a17a",
@@ -214,7 +211,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -282,8 +278,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.ash_born_remnant_core_v0_2B.perfected_true_ash_remnant_sovereignty": {
    "text_sha256": "8a83154e0f5b21e48f9ece9a3fd0f7f8f449b504a4a6f97154c26c27152db7f2",
@@ -389,8 +384,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.ash_born_remnant_core_v0_2B.remnant_core_reserve": {
    "text_sha256": "a9037a582d05d20ca692cca94242bea5a2749572eaf2dca5d27e63a410d1ecf6",
@@ -413,8 +407,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.ash_born_remnant_core_v0_2B.generate_remnant_cinder": {
    "text_sha256": "abd04e2dc789baf26f8d5132c3135ee7c1ecd72cf916dc376f67bb21e74bf7e8",
@@ -437,8 +430,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

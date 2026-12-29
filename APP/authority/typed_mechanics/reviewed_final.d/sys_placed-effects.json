@@ -25,7 +25,6 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -188,7 +187,6 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -239,7 +237,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -335,7 +332,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -443,8 +439,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_TRAP_DEADLY_DART": {
    "text_sha256": "09a49c891b384277f32012bbf38def39c85b6a2a3ffbc0d38b1e07445c002a2b",
@@ -464,7 +459,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -567,7 +561,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    }
@@ -658,7 +651,6 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -762,7 +754,6 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -812,7 +803,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -929,7 +919,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    }
@@ -959,7 +948,6 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Set it",
@@ -1110,8 +1098,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.trap.combat_rigging_launchers_chained_triggers#trap_wielder": {
    "text_sha256": "5ecd7da42ec9d2f1e155a7ffa6f5d22fd206eec051b9398db296f0311840e195",
@@ -1131,7 +1118,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1161,8 +1147,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.trap.net_dart_or_snare": {
    "text_sha256": "d8f183a1722934b6959a9b3164b958191f6fabd829fcbc9c561065aa0fec909b",
@@ -1239,7 +1224,6 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -1296,7 +1280,6 @@
    "target": {
     "text": "a willing creature, object, or space"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "On a willing creature",
@@ -1395,7 +1378,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
@@ -1417,8 +1399,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_FLOWERS_MEDICINAL_BLOSSOM": {
    "text_sha256": "1e757c1e4283e152b9d984193b4f1e050543dd4e8fbfe7361f02e88958491f91",
@@ -1437,7 +1418,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1675,7 +1655,6 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "range": {
     "feet": 60,
     "kind": "feet"
@@ -1853,7 +1832,6 @@
     "kind": "feet",
     "feet": 60
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Detonate now",
@@ -2135,8 +2113,7 @@
     "amount": 8,
     "concentration": false,
     "kind": "hours"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.flowers.spirit_lotus_blossom": {
    "text_sha256": "60dec56e610ad5b8dc1edb29f26d11345fa35d986cc55f7f9100ab127d4a3bb3",
@@ -2170,7 +2147,6 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
@@ -2302,8 +2278,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.flowers.flower_of_false_death_corpse_blooming_flower_blossoms": {
    "text_sha256": "930ba912667f99a76930e9260134da40006d150ab8bec0fa5afe8ab1f201a37c",
@@ -2363,7 +2338,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Flower of False Death",
@@ -2586,7 +2560,6 @@
    "target": {
     "text": "One suitable puppet vessel"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Raise the Vessel",
@@ -2812,7 +2785,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Puppet Strike: Needle Body",
@@ -2920,8 +2892,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.puppetry.long_silk_thread_thread_projected": {
    "text_sha256": "8ff9b205813bb12a02a618abfc05189ab92e5e8f853ae37fdbd45ebc212dd1c1",
@@ -2939,8 +2910,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.puppetry.multi_vessel_control_ranged_marionettes#substitute_harm_body": {
    "text_sha256": "bd14403fbf770df51483010bd73acc586c31dc05df23c1c282c5322f7a3ff866",
@@ -3024,8 +2994,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.puppetry.core_stagecraft_substitutions#core_stagecraft": {
    "text_sha256": "49be8fe9a529461ec6fb75f8f95876804a0f59db39fa093fccac67d8d8472775",
@@ -3058,8 +3027,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "TAL_ILLUSION_CREATE_FIGMENT": {
    "text_sha256": "082bcb0a2ff367cdad69bebce323e5a36f2d42cc92c00c308e0c35c76595cca3",
@@ -3156,8 +3124,7 @@
     "amount": 10,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.illusion.sensory_aura_tactical_illusions#control_figment": {
    "text_sha256": "c683d22c06f9853080a392d8e44bee25f71a2bd32430680c23233e6c4e15d274",
@@ -3199,7 +3166,6 @@
     "kind": "instant"
    },
    "target": null,
-   "automation_coverage": "FULL",
    "area": {
     "shape": "cube",
     "size_ft": 5,
@@ -3373,8 +3339,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_ILLUSION_MISDIRECTION_RESPONSES": {
    "text_sha256": "c56d25f338bbcdaf0bb599a43b1c33c7699108398a924424ec2e8cc06372e91f",
@@ -3484,7 +3449,6 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "free": true,
    "answers": [
     {
@@ -3679,7 +3643,6 @@
     "concentration": false,
     "kind": "hours"
    },
-   "automation_coverage": "FULL",
    "area": {
     "shape": "sphere",
     "size_ft": 15
@@ -4253,8 +4216,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.banner_cultivator.feature.advancing_standard": {
    "text_sha256": "cc8122b64a9880e7124987760d05fd60758bc1d0f54492702a2409858926b413",
@@ -4382,7 +4344,6 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "area": null,
    "while_active": [
     {
@@ -4540,7 +4501,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -5167,7 +5127,6 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "area": null,
    "upgrades": [
     {
@@ -5248,7 +5207,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -5320,7 +5278,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "area": {
     "shape": "cube",
     "size_ft": 5,
@@ -5382,8 +5339,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.trap.core_rigging_arts#interlocking_lattice": {
    "text_sha256": "e427ab4a8a7433bd00c7a6c82fb302fbcbc4f3a6abe3a27618c569b310a1f67e",
@@ -5402,8 +5358,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

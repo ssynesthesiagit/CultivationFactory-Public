@@ -41,8 +41,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.equipment.robes_concealment_reactive_guard#reinforced_robes": {
    "text_sha256": "d16d967be1fac241b9cfbd5d2aea5fb5d637ce245029178bf6f13bac39d263c8",
@@ -77,8 +76,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.equipment.robes_concealment_reactive_guard#hidden_plates": {
    "text_sha256": "03719fa1415afb071f1fda6f19f0b2138729ebcd2496ef50e78bdebe41878883",
@@ -98,8 +96,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.equipment.proficiencies_mobility#quick_harness": {
    "text_sha256": "9a071b82bbcffd41e0f54eddcff1b17960a44431aaae7727bdc4be7b25a0c6a7",
@@ -119,8 +116,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.equipment.proficiencies_mobility#sleep_in_armor": {
    "text_sha256": "a35a8658f1668366d1a9c2c06ce6d6da90a7f3a739cbc2639e5f7d32b5d34ab0",
@@ -140,8 +136,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.equipment.instant_harness_underplate_channels#instant_harness": {
    "text_sha256": "726076711677c2efd93aa0b5a965af7ea8efbbe27d27856daf7ee55ce1ecf83f",
@@ -173,7 +168,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -206,8 +200,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.equipment.proficiencies_mobility#shield_training": {
    "text_sha256": "ddc4f45c7908eaf42d904b2b37d2e5190797064a8f323973a7a2de30d562b2bc",
@@ -227,8 +220,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   }
  }
 }

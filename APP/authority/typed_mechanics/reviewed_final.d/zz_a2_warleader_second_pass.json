@@ -59,7 +59,6 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "min_cl": 7
   },
   "insight.standard-bearer-adept": {
@@ -140,7 +139,6 @@
    "options": [],
    "min_cp_cost": null,
    "text_sha256": "d4ca51525b9a15960fdfbf95bbadd7f8321e38754d3965426f4c2983d12fda57",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -225,7 +223,6 @@
    "options": [],
    "min_cp_cost": null,
    "text_sha256": "8c75f0dde79715b3473521235a981270ce2cd8e237785b4b64b113fcf377bb21",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -326,7 +323,6 @@
    "options": [],
    "min_cp_cost": null,
    "text_sha256": "23fe5517f2371072325669546535004e6ae3fc6b67ddb92e0c8444b349c75e94",
-   "automation_coverage": "FULL",
    "free": true
   }
  }

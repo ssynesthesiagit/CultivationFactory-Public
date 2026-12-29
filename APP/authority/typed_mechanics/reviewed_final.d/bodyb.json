@@ -18,7 +18,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
@@ -130,7 +129,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "reach",
     "feet": 5
@@ -154,8 +152,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.athletics.scale_foe_close_quarters_technique": {
    "text_sha256": "51cf05515651b8f64f65547738c1e3713424840cb8a89a4887127eafa5d5ec3e",
@@ -173,8 +170,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "notes": [],
-   "automation_coverage": "FULL"
+   "notes": []
   },
   "tianxia.talent.athletics.wall_stunt_sure_grip_technique": {
    "text_sha256": "bb146659f1757a3eddf81425c4c8bf7bb83c859700164f1272e4b605f13dcab8",
@@ -215,7 +211,6 @@
    "notes": [
     "Not typed in this row: Wall Stunt (authority/bible/02_aspects_of_the_dao/04_athletics.md:61)."
    ],
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -339,7 +334,6 @@
     "kind": "instant"
    },
    "min_cl": 17,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "The Step Taken Before Intention: out of the area",
@@ -472,8 +466,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "min_cl": 10,
-   "automation_coverage": "FULL"
+   "min_cl": 10
   },
   "tianxia.talent.athletics.polearm_vaulter_rope_swing_adept_unwilling_boost_technique#unwilling_boost": {
    "text_sha256": "5fed51a21b8d609c2d8dc7e6abd800eb9811bc30f3b9c97b185038db1d643103",
@@ -526,7 +519,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Unwilling Boost",
@@ -590,8 +582,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.athletics.dizzying_tumble_sudden_flank_motion#sudden_flank": {
    "text_sha256": "0fdb4ce47b60ded7f31a7a65a7b4abb5e4f5b92ee058bdc0b55594e8f97f2aea",
@@ -635,8 +626,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.flowing_river.circular_throw_return_the_grip_response#circular_throw": {
    "text_sha256": "82aa858415f3f980068519114d8593067b8c5b71afa8c53d4f5d6851edd1a847",
@@ -705,8 +695,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.flowing_river.draw_past_redirection": {
    "text_sha256": "cd1067a9bd746e94f4f994205996eb705bf160689c4b69d4a2c75659d52a77e9",
@@ -752,7 +741,6 @@
     ]
    },
    "effects": [],
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -792,7 +780,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    }
@@ -814,7 +801,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -920,7 +906,6 @@
     ]
    },
    "effects": [],
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -955,7 +940,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1056,8 +1040,7 @@
    },
    "text_sha256": "8cd922cc823b171e218c27d74da6e337841b46ea36b27944a2598fceddccfd1d",
    "modifier": null,
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.flowing_river.circular_throw_return_the_grip_response#return_the_grip": {
    "text_sha256": "c4703bdde872987e3e9712da689b0a8b08f7fe820008890ff8f6fda34d6ee212",
@@ -1140,8 +1123,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_FLOWING_RIVER_TURN_THE_FOOT": {
    "text_sha256": "d233c53df47b1167b840e538259f2a01bba9d460f6bcf4bb50a6528a8f6a7c7f",
@@ -1233,8 +1215,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.flowing_river.soft_body_hard_floor_current_carries_the_ally_river_crossing_two_currents#soft_body_hard_floor": {
    "effects": [
@@ -1302,8 +1283,7 @@
     "amount": null,
     "concentration": false
    },
-   "text_sha256": "f00d499530dceaf3b93f3b88791b3777772d695e04e3896460b823bcc74c914c",
-   "automation_coverage": "FULL"
+   "text_sha256": "f00d499530dceaf3b93f3b88791b3777772d695e04e3896460b823bcc74c914c"
   },
   "tianxia.talent.music.battle_cadence_while_keeping_the_measure_0_cp": {
    "effects": [
@@ -1365,7 +1345,6 @@
    },
    "target": null,
    "text_sha256": "06311c1380c7243c7ea728327a4d7e44c12005441b59d2cacc83aa55ea3619d6",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1452,8 +1431,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "requires_hearing": false,
-   "automation_coverage": "FULL"
+   "requires_hearing": false
   },
   "tianxia.talent.music.core_concertos_heart_sound_palace#bell_that_reveals_false_notes": {
    "text_sha256": "afd250b379c4ed913f877e5d2975c74437319bb9dfa931657c8e7e607ee1f7ae",
@@ -1530,8 +1508,7 @@
     "centered_on_self": true,
     "shape": "emanation",
     "size_ft": 60
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.music.captivating_melody_action_30_ft_conc_1_min_1_cp": {
    "effects": [],
@@ -1634,8 +1611,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "a4496791ceeb8fbf8105defdf879ef746909b520111d34a7fa8c35d787de8c23",
-   "automation_coverage": "FULL"
+   "text_sha256": "a4496791ceeb8fbf8105defdf879ef746909b520111d34a7fa8c35d787de8c23"
   },
   "tianxia.talent.music.core_concertos_heart_sound_palace#concerto_of_broken_breath": {
    "effects": [
@@ -1719,8 +1695,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "a5c0fd6b2fbd8281ea43bccf532be069c8292e7c7b5b28f9d93455773f03d8a5",
-   "automation_coverage": "FULL"
+   "text_sha256": "a5c0fd6b2fbd8281ea43bccf532be069c8292e7c7b5b28f9d93455773f03d8a5"
   },
   "tianxia.talent.music.court_of_resonant_measure_domain": {
    "text_sha256": "7f6cf7bd4b757067793faaaf3fee7bfba1dc70216aeefcb8c268c955b48f9a26",
@@ -1823,8 +1798,7 @@
     "shape": "emanation",
     "size_ft": 40,
     "centered_on_self": true
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.music.choruses_echoes_counter_harmonies#disruptive_harmony": {
    "effects": [
@@ -1925,8 +1899,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "05ab29927438ed96ecc0c899a8a8541662510b7be3675869a5b60dc1867576a6",
-   "automation_coverage": "FULL"
+   "text_sha256": "05ab29927438ed96ecc0c899a8a8541662510b7be3675869a5b60dc1867576a6"
   },
   "tianxia.talent.music.dissonant_note_action_60_ft_1_cp": {
    "text_sha256": "0f8c2275946c53a073d72439631f69994ab568a062787fc5b7392309ecd17c2c",
@@ -2016,8 +1989,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.music.choruses_echoes_counter_harmonies#echo_performer": {
    "text_sha256": "dc87486542e9ad1ec47dfc97618393e0b704feaead6dddb5ce4f78201d248835",
@@ -2045,7 +2017,6 @@
     "feet": 60,
     "kind": "feet"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2125,8 +2096,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.music.mocking_rhythm_reaction_when_enemy_within_60_ft_misses_or_fails_a_check_1_cp": {
    "text_sha256": "aa36183e511524f4027d3685184709a23327c579802c6149bd30152fa16351b4",
@@ -2194,8 +2164,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "MUSIC_BASE_OPENING_PHRASE": {
    "text_sha256": "14dc7ec2033b49184b2f9bb65ce0d0530aa0ee84be0acee4a221cd833d94dbf6",
@@ -2263,8 +2232,7 @@
    },
    "target": {
     "text": "One ally within 30 feet"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "MUSIC_BASE_RESONANT_NOTE": {
    "text_sha256": "b3be9064fc5ebb08185ad9f47ed22194eb6a551f52359acf7a7da551c249e832",
@@ -2375,8 +2343,7 @@
    },
    "target": {
     "text": "one creature"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.music.choruses_echoes_counter_harmonies#spirit_calling_tune": {
    "effects": [
@@ -2448,8 +2415,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "95bbc24f57d137e274997d1864cfb46a1f1762e7ebf9d386bdd67e7cf3a56144",
-   "automation_coverage": "FULL"
+   "text_sha256": "95bbc24f57d137e274997d1864cfb46a1f1762e7ebf9d386bdd67e7cf3a56144"
   },
   "tianxia.talent.music.symphony_of_heaven_and_earth_court_maestro_apex": {
    "effects": [
@@ -2650,7 +2616,6 @@
    "target": null,
    "text_sha256": "30c29f16f00d0b7664b0f229606b08406474d28f066ef08adc1389f07caad8af",
    "name": "Symphony of Heaven and Earth *(Court Maestro Apex — Grounded)*",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2731,7 +2696,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2792,8 +2756,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

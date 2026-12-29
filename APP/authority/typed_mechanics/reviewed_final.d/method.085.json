@@ -153,8 +153,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.085.great_circulation_two_courts_agree": {
    "text_sha256": "698480eb32e759c01a6f88b1f5a4b1c8f20cd932793b58e9e28466a9fbdc7717",
@@ -178,7 +177,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

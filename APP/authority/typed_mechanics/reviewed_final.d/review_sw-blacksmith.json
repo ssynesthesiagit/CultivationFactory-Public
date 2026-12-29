@@ -57,8 +57,7 @@
    },
    "target": {
     "kind": "any_creature"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "BLACKSMITH_BASE_SET_THE_WORKPIECE": {
    "text_sha256": "b29e105c9177a1e3d4a518dbe06a043ae3a9a2b04839f89e47f6ddc1468e4ed2",
@@ -105,8 +104,7 @@
    },
    "target": {
     "kind": "any_creature"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.blacksmith.furnace_court_of_the_thousandfold_temper_domain": {
    "text_sha256": "54f91dc56bcb8afa72a50c549e54a9ba358434ca681119efe12a20c35731190f",
@@ -273,8 +271,7 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.blacksmith.incarnation_of_the_living_forge_craft_engine_apex": {
    "text_sha256": "fd177831e901d835bcb7fbb0f7cde29e66456698f41171f1798ff89d41cfe5c6",
@@ -419,7 +416,6 @@
     "kind": "minutes"
    },
    "name": "Incarnation of the Living Forge *(Craft Engine Apex — Grounded Master)*",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -634,7 +630,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "name": "Blood Emperor Incarnation *(Vital-Tide Apex — Blood-Step)*",
    "upgrades": [
     {
@@ -816,8 +811,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.blood.crimson_wave": {
    "area": {
@@ -925,8 +919,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.blood.heartblood_rebirth_bloodline_ascension#heartblood_rebirth": {
    "text_sha256": "1fbcad6fa77e875d462639a20c7d0abcc8ba7335b0607a541d697fd204b0b336",
@@ -1037,7 +1030,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1176,7 +1168,6 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1315,7 +1306,6 @@
     "kind": "instant"
    },
    "prerequisite": "Mountain-Swing Throw, CL 15+",
-   "automation_coverage": "FULL",
    "range": {
     "kind": "reach",
     "feet": 5
@@ -1696,7 +1686,6 @@
     "kind": "instant"
    },
    "prerequisite": "CL 17+, Court of the Moving Mountain, mountain-moving scripture",
-   "automation_coverage": "FULL",
    "area": null,
    "tags": [
     "Nascent Soul"
@@ -1812,7 +1801,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2006,7 +1994,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Shove"
    ]
@@ -2066,7 +2053,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "target": {
     "text": "a touched living ally",
     "kind": "ally"
@@ -2095,7 +2081,6 @@
    ],
    "options": [],
    "modifier": null,
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -2183,8 +2168,7 @@
    },
    "target": {
     "kind": "enemy"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

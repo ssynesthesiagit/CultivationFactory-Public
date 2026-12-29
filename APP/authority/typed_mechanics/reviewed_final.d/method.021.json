@@ -112,8 +112,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.021.great_circulation_bring_up_the_night": {
    "text_sha256": "a1e093c107474a8438c5e03863ef97375e3fb581cd6f9d5d53384f73aac9b6df",
@@ -137,7 +136,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

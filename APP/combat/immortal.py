@@ -767,7 +767,7 @@ def mechanic_for(design: dict[str, Any], mechanics: dict[str, Any], who: dict[st
     limit = f"once_per_{once}" if once else source.get("use_limit")
     return {**{name: value for name, value in source.items() if name not in NOT_ITS_OWN}, "mechanic_id": key, "kind": "immortal_art", "name": design["name"],
             "activation": activation, "cost": [[{"resource": "cp", "amount": sums["cp"], "amount_formula": None}, *other_costs]], "range": reach, "area": area, "target": target,
-            "duration": duration, "use_limit": limit, "effects": _brief(effects) if "short" in of_burdens else effects, "options": [], "riders": [], "coverage": "FULL",
+            "duration": duration, "use_limit": limit, "effects": _brief(effects) if "short" in of_burdens else effects, "options": [],
             "text": told(design, source, who), "immortal_from": source["mechanic_id"]}
 
 

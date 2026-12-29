@@ -49,8 +49,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.space.sovereign_dimensional_arts#exile_beyond_the_horizon": {
    "text_sha256": "4ce4a89107e9bf817a659502331025b5d9a09513eaa10266c443f14f92bdcc3e",
@@ -120,7 +119,6 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Forbidden",
     "Nascent Soul"

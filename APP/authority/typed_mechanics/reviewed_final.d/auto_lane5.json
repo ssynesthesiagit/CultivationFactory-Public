@@ -36,7 +36,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Manhandle"
    ]
@@ -75,8 +74,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_BERSERKER_JUGGERNAUT": {
    "text_sha256": "db364bdb775e9bc413017bf2f3bb810e39155037608917b92311a722072bb311",
@@ -120,8 +118,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul#soul_sealed_armor": {
    "text_sha256": "0816d0e380d7c5db9a389ca3b4764486f45dae9f711440d5b3fa714c29e28aac",
@@ -152,8 +149,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#soul_venom_method": {
    "text_sha256": "3a9fd562b0fc409773904b3c1019f7d4da846b1b5cb0ba5ba842e3cd1f4f3611",
@@ -216,7 +212,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -258,7 +253,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -425,7 +419,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "free": true
   },
   "tianxia.talent.lightning.grounding_breath_reaction_0_cp": {
@@ -461,8 +454,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.the_piercing_needle.guard_thrust_arts#needle_catching_reversal": {
    "text_sha256": "422c7704e467c1d95cfde7296d6ecbf9cfd7a1ee02964df7db1158f7649f3bd9",
@@ -514,7 +506,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

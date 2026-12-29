@@ -75,11 +75,15 @@ def talent_id(talents: list[dict], name: str) -> str:
         title = re.sub(r"\s*\([^)]*\)\s*$", "", row["display_name"])
         return {_key(title), *(_key(part) for part in re.split(r"\s*(?:/|·|,|&| and )\s*", title))}
 
+    def printed(row):
+        from tools.typed_mechanics_helpers import _position_entry, _source
+        return _position_entry({"source": _source(row["source_provenance"])})[0]
+
     def bold(row):
-        return {_key(part) for part in re.findall(r"\*\*([^*]+?)\*\*", row["full_exact_source_text"])}
+        return {_key(part) for part in re.findall(r"\*\*([^*]+?)\*\*", printed(row))}
 
     for test in (lambda row: wanted in names(row), lambda row: wanted in bold(row),
-                 lambda row: f" {wanted} " in f" {_key(row['full_exact_source_text'])} "):
+                 lambda row: f" {wanted} " in f" {_key(printed(row))} "):
         found = [row["canonical_talent_id"] for row in talents if test(row)]
         if found:
             if len(found) > 1:
@@ -154,6 +158,11 @@ def build() -> tuple[list[dict], list[dict]]:
 
 
 def main() -> None:
+    bible = APP / "authority/bible"
+    pin = bible / "PIN.txt"
+    files = sorted(path for path in bible.rglob("*") if path.suffix in (".md", ".py"))
+    listing = "".join(f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(bible)}\n" for path in files)
+    pin.write_text(pin.read_text().splitlines()[0] + "\n" + listing)
     backgrounds, routes = build()
     BACKGROUNDS.write_bytes(canonical(
         {"backgrounds": backgrounds, "count": len(backgrounds), "schema": "Tianxia.BackgroundCoreCatalog.v1"}))
@@ -161,7 +170,7 @@ def main() -> None:
         document = json.loads(path.read_text())
         document[key] = routes
         document["counts"]["background_only_routes"] = len(routes)
-        path.write_bytes(canonical(commit(document, "registry_commitment_sha256")))
+        path.write_bytes(canonical(document if path == CATALOG else commit(document, "registry_commitment_sha256")))
     print(f"backgrounds {len(backgrounds)}, background Talent routes {len(routes)}")
 
 

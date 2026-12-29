@@ -161,8 +161,7 @@
         ]
       },
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:74",
-      "origin": "reviewed",
-      "automation_coverage": "FULL"
+      "origin": "reviewed"
     },
     "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#unfinished_bloom": {
       "text_sha256": "df412e02c4ed3b4204f742a004ea18c9c44338a995da5ee426d658008d924be7",
@@ -320,7 +319,6 @@
       "effects": [],
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:76",
       "origin": "reviewed",
-      "automation_coverage": "FULL",
       "modifier": {
         "targets": [
           "Overexpose"
@@ -457,7 +455,6 @@
       "modifier": null,
       "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:77",
       "origin": "reviewed",
-      "automation_coverage": "FULL",
       "upgrades": [
         {
           "of": [

@@ -56,7 +56,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.snare_keepers_patience.catch_the_hem": {
@@ -110,8 +109,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.snare_keepers_patience.leave_a_loop": {
    "text_sha256": "b4a8a46f930b4247bab7241678c16980dbd9e57fe092f4e40c90181e0ec949bb",
@@ -194,8 +192,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.snare_keepers_patience.refined_barbed_peg": {
    "text_sha256": "5a81d41f7f9b7ed1ac41ba69929c2d91dfedd7de520143c1ac698d191ed3c91b",
@@ -219,7 +216,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -251,7 +247,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -354,8 +349,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.snare_keepers_patience.patient_soles": {
    "text_sha256": "d375d6abafbd36c61b2a8c6413e9354f0d752f42dc154c32db01c85779894513",
@@ -378,8 +372,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.snare_keepers_patience.know_the_gaps": {
    "text_sha256": "2ffbdc030d6bef9933b85d8c5f98a327fe8a7336eb76e544aa2503d810a44227",
@@ -402,8 +395,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.snare_keepers_patience.generate_taut_line": {
    "text_sha256": "204122994c676f1dcae0883aa3d711659a4e82e55d047a2197b3925292479147",
@@ -426,8 +418,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

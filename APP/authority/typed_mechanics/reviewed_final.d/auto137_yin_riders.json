@@ -17,8 +17,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.yin.moonlit_preservation_10_min_ritual_touch_2_cp": {
    "text_sha256": "4a099bd579cefa13c9f9cd5d9178f0f2b44b81fd3a03b88b9c29015ebc6d4690",
@@ -47,8 +46,7 @@
     "concentration": false,
     "kind": "hours"
    },
-   "preparation_time": "10 minutes",
-   "automation_coverage": "FULL"
+   "preparation_time": "10 minutes"
   },
   "tianxia.talent.yin.sovereign_stillness_arts#no_dawn_repeats_itself": {
    "text_sha256": "66cf121222d0576b50af9f5c02648a3d608371b1b6798e8fc31cdbd9da8a22e1",
@@ -105,7 +103,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "free": true,
    "range": {
     "kind": "feet",
@@ -186,7 +183,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
@@ -284,8 +280,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.yin.sovereign_stillness_arts#the_still_corpse_remembers": {
    "text_sha256": "47b7a8a920c16501acafafb8e03ac50050cfb59bf35593a7f2f628b37b0b6c3b",

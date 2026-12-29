@@ -184,8 +184,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.wax.sculpted_implements_smoke_wick": {
    "text_sha256": "f3bbd7b77521d8d3bc9e3ec56ab68eb8098806aef1318517f616383cfb72ef0f",
@@ -206,7 +205,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "area": null,
    "upgrades": [
     {
@@ -651,7 +649,6 @@
    },
    "target": null,
    "text_sha256": "1d2b55d19319a88c3eb12f2c4633a1d654ac9a12af61e0b29a05af7c84d4435a",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -805,7 +802,6 @@
    },
    "target": null,
    "text_sha256": "6300d40be6e52cd73a8f2c8d747758a7ef840f7e13cba9a41c5a859376be6391",
-   "automation_coverage": "FULL",
    "free": true
   },
   "tianxia.talent.smoke.core_incense_smothering_arts#cinder_without_flame": {
@@ -831,7 +827,6 @@
    },
    "target": null,
    "text_sha256": "b06f0c5a98517712fa7c6ee9a6e70f22772e02bb17437d781656f1786cc07c97",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1001,8 +996,7 @@
    "target": {
     "text": "Yourself or one ally inside your Smoke Veil"
    },
-   "text_sha256": "00b930e9ac2ee073dc5557ec00bc25389b78f75b2e89d5c4d2c217d80e008113",
-   "automation_coverage": "FULL"
+   "text_sha256": "00b930e9ac2ee073dc5557ec00bc25389b78f75b2e89d5c4d2c217d80e008113"
   },
   "tianxia.talent.smoke.core_incense_smothering_arts#censer_court_method": {
    "effects": [],
@@ -1026,7 +1020,6 @@
    },
    "target": null,
    "text_sha256": "791ca5c2a0d118bbeec78abf40b6795e48abf0aaa4cd730843ab71f8fba75781",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1119,7 +1112,6 @@
    },
    "target": null,
    "text_sha256": "1e33f9b95cc390c878ed78ddfe0fa589166f07884f5b197f3d5c0d9739402451",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

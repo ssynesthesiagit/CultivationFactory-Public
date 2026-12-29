@@ -4,7 +4,6 @@
  "mechanics": {
   "tianxia.talent.monkey_style.seventy_two_earthly_transformations": {
    "text_sha256": "6ffed568332499300bf74c102968f351aee542f59258bcab9d19b4fac6408385",
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -1163,7 +1162,6 @@
   },
   "tianxia.talent.monkey_style.core_monkey_mastery#hundred_handed_trickster": {
    "text_sha256": "a66b3414aed8bd49d1630ca404e3eb5220079eb9ac51463e810939bd6b2e5e31",
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -1292,7 +1290,6 @@
   },
   "tianxia.talent.monkey_style.tail_qi_hook_link": {
    "text_sha256": "2ec65cac22b241105b3d9dc3abdfe5b0cf6a469b643101b397d6318186820c8f",
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "linked_modifier",
     "trigger": "as part of your movement or attack",

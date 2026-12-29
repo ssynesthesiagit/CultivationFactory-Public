@@ -24,7 +24,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "5883785b1c914ea9454a7ec427553d547e09b1edbc90d1af7df897c821f3a9cd",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

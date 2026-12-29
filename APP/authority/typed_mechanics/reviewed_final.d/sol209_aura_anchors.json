@@ -488,7 +488,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },

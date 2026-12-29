@@ -45,8 +45,7 @@
     "kind": "instant",
     "amount": null,
     "concentration": false
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.fate.words_action_30_ft_unique#open_close_word": {
    "text_sha256": "1e89f9903010d062e6d0a5097674a79ece1b8f37f07cdb98b601ccb36c566a94",
@@ -75,7 +74,6 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Shut its eyes",
@@ -176,7 +174,6 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "activation": {
@@ -289,8 +286,7 @@
     "kind": "instant",
     "amount": null,
     "concentration": false
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates#seal_the_crossing_gate": {
    "text_sha256": "4b15187d8ec2e2a1e31e3aa46334300ddc39f4f03dbddeb9cbd476866a14731d",
@@ -354,7 +350,6 @@
     "amount": 1,
     "concentration": true
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -516,8 +511,7 @@
     "kind": "minutes",
     "amount": 1,
     "concentration": true
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.sword.sovereign_sword_arts#one_sword_ten_thousand_cuts": {
    "text_sha256": "aae86719cd6793a4a4540e9c5259f29fbcf26c392609bd70f982071aa6beb2a7",
@@ -558,7 +552,6 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Within reach",
@@ -911,8 +904,7 @@
     "kind": "instant",
     "amount": null,
     "concentration": false
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.imbuement.animate_minor_vessel_action_30_ft_conc_10_min_2_cp": {
    "text_sha256": "98659581fcf0f65570398e09cb215b6e1fea7740326f94662ea4ae48836000ec",
@@ -940,8 +932,7 @@
     "kind": "minutes",
     "amount": 10,
     "concentration": true
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "STARS_BASE_DRAW_THE_STAR_LINE": {
    "text_sha256": "51326ea9c120edae50dd0ba3e2e21cc57002efc6911e8bcf48a914557492f8c5",
@@ -982,8 +973,7 @@
     "kind": "instant",
     "amount": null,
     "concentration": false
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "STARS_BASE_MARK_THE_DISTANT_STAR": {
    "text_sha256": "fd0fc79d8a510b4eb44c2a5e676acba5d2756341fd883e0a5926b7f8af91d578",
@@ -1040,8 +1030,7 @@
     "kind": "minutes",
     "amount": 1,
     "concentration": false
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.water.living_current_water_pressure#pressure_lance": {
    "text_sha256": "fdd63e7c481f69c7a912da845d930699a7daec845f27d51165c1c0004ba5c10d",
@@ -1126,8 +1115,7 @@
     "kind": "instant",
     "amount": null,
     "concentration": false
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.water.sovereign_oceanic_cataclysms#erode_the_mountain_s_name": {
    "text_sha256": "379a76aff238931c1661e434c4cf1c85602e695852105fc5073d8544e9167ed7",
@@ -1212,7 +1200,6 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1264,7 +1251,6 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Thousand-Chimney Escape: failed Dexterity save",
@@ -1531,7 +1517,6 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1623,8 +1608,7 @@
     "kind": "instant",
     "amount": null,
     "concentration": false
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.harvesting_gathering.heavenly_material_recognition_sovereign_clean_cut_realm_evolutions#sovereign_harvester_s_focus": {
    "text_sha256": "5686fc992b06f9c0f5cdc174b40f0d4d7f83e3fe4e3ce3d7f37b0d8e9b18bcbf",
@@ -1729,7 +1713,6 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Realm Evolutions",
     "Nascent Soul"
@@ -1811,7 +1794,6 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

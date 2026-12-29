@@ -21,8 +21,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.white_crane_cloud_step_v0_2B.generate_crane_breath": {
    "text_sha256": "a7ffa775e345f3ef59c245488175bb31395129fbf6ffddcde377eb61123bd488",
@@ -45,8 +44,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.white_crane_cloud_step_v0_2B.cloud_step_deflection": {
    "text_sha256": "58a2d583ee742a2b4cf7a67e6d79149b0169e98199ab8bc9fc22c0b9a9b43061",
@@ -105,8 +103,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.white_crane_cloud_step_v0_2B.crane_wing_cut": {
    "text_sha256": "dc3b1dd42d2fd6391cfdb91e543c63e23e0240a8df4fb24b61d1144447a30d4c",
@@ -164,7 +161,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.white_crane_cloud_step_v0_2B.light_body_recovery": {
@@ -231,8 +227,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.white_crane_cloud_step_v0_2B.refined_open_cloud_knees": {
    "text_sha256": "fc731d2db322156ecf5bad05eb893356605e4664e62621a7c9874868dcf05d8b",
@@ -255,8 +250,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.white_crane_cloud_step_v0_2B.refined_wings_remember_ground": {
    "text_sha256": "ea544c1a27b2e4584c23f5a0aafcf460ca0be70771cbc581aec8f24246e4f8f1",
@@ -280,7 +274,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -394,8 +387,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

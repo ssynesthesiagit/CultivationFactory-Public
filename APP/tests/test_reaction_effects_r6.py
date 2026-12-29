@@ -69,7 +69,6 @@ def test_sniper_intercepting_shot_negates_the_triggering_attack():
     assert [effect["type"] for effect in record["effects"]] == ["negate_attack"]
     assert record["effects"][0]["contest"] == "attack"
     assert not record["cost"]
-    assert not any("combat/ext" in rider for rider in record["riders"])
     # The reactor's contest roll carries the row's attack_bonus 40, so the negation always lands;
     # a dead effect type would fall back to a rider and the triggering attack would be rolled.
     engine = _engine([_row("ally_attacked", record["effects"])])

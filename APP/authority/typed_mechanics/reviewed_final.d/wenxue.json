@@ -60,8 +60,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#circle_cleaving_saber": {
    "text_sha256": "c3304a6ac60f9359feb94f93fa3138d824d02841612916e9bcce654ddadb95d8",
@@ -143,8 +142,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.sabers.red_trail_pursuit_pursuit_reaction_when_a_foe_you_hit_this_round_moves_away_0_cp": {
    "text_sha256": "d67f3bb7056af22bf8403c8183314b3670336f8cc84d0adeaf3d863d6f6a3bb0",
@@ -208,8 +206,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.sabers.wrap_the_head_return_the_edge_parry_reaction_when_melee_attack_misses_you_or_is_reduced_by_guard_cutting_parry_1_momentum": {
    "text_sha256": "05c4c55737550cc1326078bab8bead683efc248051f52935b9b23a3c3c611f60",
@@ -266,8 +263,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.sabers.guard_cutting_parry_parry_reaction_when_hit_in_melee_0_cp": {
    "text_sha256": "2cc257c982cb1e8ee33c9896fa684fa05f68d63443571eb8a5b563fddfb1fd6a",
@@ -377,7 +373,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Guard-Cutting Parry: step off the miss",
@@ -507,7 +502,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 30
@@ -599,14 +593,12 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "SABERS_BASE_SABER_LINE_METHOD": {
    "text_sha256": "0fdb27b4aefb21ff009c690d328312216c5bc12bbdfd9806d730fa5339b843af",
    "modifier": null,
    "effects": [],
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "passive",
     "requirement": null,
@@ -830,7 +822,6 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "options": null,
    "use_limit": null
   },
@@ -878,7 +869,6 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "use_limit": null
   },
   "tianxia.talent.radiance.foundation_exorcism_dawn_arts#daybreak_seal": {
@@ -951,8 +941,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.radiance.core_solar_exorcism_arts#dawn_cleansing_wave": {
    "text_sha256": "f18baaa0ab7e704ab05114785324b72f1d316fe1754c206b873c2abd5b1cb93c",
@@ -1050,8 +1039,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.radiance.foundation_exorcism_dawn_arts": {
    "text_sha256": "341223fe062a91b23ba3d1aef5239fee3dbc75c32014783c94984aa1cc51689d",
@@ -1170,8 +1158,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "min_cl": 5,
-   "automation_coverage": "FULL"
+   "min_cl": 5
   },
   "tianxia.talent.radiance.core_solar_exorcism_arts#scour_the_unclean": {
    "text_sha256": "58f8df175c5c02be6e5c5cc29b0775417148bfb325cdc639a458bf25cab6ff90",
@@ -1266,7 +1253,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self",
     "feet": 0
@@ -1366,8 +1352,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.radiance.mercy_of_morning_ward_bonus_action_30_ft_1_cp": {
    "effects": [
@@ -1423,8 +1408,7 @@
     "kind": "ally_or_self",
     "text": "One ally"
    },
-   "text_sha256": "c7045ebf9a66bc8095ce0bb538b585a9d7a94489bd121e5d2d2680bdfeac383e",
-   "automation_coverage": "FULL"
+   "text_sha256": "c7045ebf9a66bc8095ce0bb538b585a9d7a94489bd121e5d2d2680bdfeac383e"
   },
   "tianxia.talent.radiance.dawnmark_scripture_purifying_radiance#dawnmark_scripture": {
    "text_sha256": "8e2ef9a28cbeaaf5a4f1374c69812cf3790d90455c860ad4e701abf28564e291",
@@ -1555,8 +1539,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.radiance.dawn_ward_ward_reaction_when_you_or_ally_within_30_ft_is_hit_1_cp": {
    "text_sha256": "bcab50cbcd09fe2b4798883d61bab11709876f3f0fd29e2e9446be9e5333c3cb",
@@ -1637,8 +1620,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.radiance.foundation_exorcism_dawn_arts#consecrated_boundary": {
    "effects": [
@@ -1717,8 +1699,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "7b6a1d477f1f88696240c108135b3a61072093f20375ee87c31fa69edf5911f2",
-   "automation_coverage": "FULL"
+   "text_sha256": "7b6a1d477f1f88696240c108135b3a61072093f20375ee87c31fa69edf5911f2"
   },
   "tianxia.talent.radiance.foundation_exorcism_dawn_arts#mirror_of_clean_dawn": {
    "text_sha256": "f10ede1b7f2888d2494742e86d28b6caebfd4196bb23f4915aab1d872b98ea1c",
@@ -1765,8 +1746,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

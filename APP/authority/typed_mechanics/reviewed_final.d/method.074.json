@@ -40,8 +40,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.074.great_circulation_share_the_roof": {
    "text_sha256": "b03b586c925b65a419980b1a6b33f0afa748cff159424303b8d76acda63a32e5",
@@ -65,7 +64,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

@@ -1858,7 +1858,7 @@ def _run_trigger(engine: Any, zone: ZoneState, creature: ActorState, trigger: di
     if owner is None:
         return
     typed = {"effects": copy.deepcopy(trigger.get("effects") or []), "numbers": dict(zone.trigger_profile.get("numbers") or {}),
-             "weapon": None, "duration": {"kind": "instant"}, "riders": [], "source": trigger.get("id") or zone.source_definition_id,
+             "weapon": None, "duration": {"kind": "instant"}, "source": trigger.get("id") or zone.source_definition_id,
              "_area_centre": (zone.center.x, zone.center.y)}  # "pulled 10 feet toward the center" (typed_executor._push)
     from .area_safety import weakened
     weakened(engine, zone, typed["effects"])
@@ -3448,7 +3448,7 @@ def actions(info: dict[str, Any]) -> list[Any] | None:
         name, area = option["label"], mechanic["name"]
         cost = option["cost"][0][0]["amount"]
         typed = {"effects": option["effects"], "numbers": dict(info["numbers"]),
-                 "duration": {"kind": "instant"}, "riders": [], "coverage": "FULL", "source": f"{KEY}:{record}"}
+                 "duration": {"kind": "instant"}, "source": f"{KEY}:{record}"}
         made.append(ActionDefinition(
             source_definition_id=f"action:typed.{info['short']}.{KEY}.{record}", display_name=f"{name} ({cost} CP)",
             owner_id=info["actor_id"], economy=EconomyKind.NONE, resolution_kind="TYPED", target_kind="SELF",
@@ -3738,7 +3738,7 @@ def context(engine: Any, owner: Any, source: str, numbers: dict[str, Any], targe
     from .typed_executor import Context
 
     targets = list(targets)
-    typed = {"effects": [], "numbers": dict(numbers), "weapon": None, "duration": {"kind": "instant"}, "riders": [], "source": source}
+    typed = {"effects": [], "numbers": dict(numbers), "weapon": None, "duration": {"kind": "instant"}, "source": source}
     return Context(engine, owner, action or engine.action_catalog.get(source), getattr(engine, "_active_intent", None), typed, targets,
                    targets[0] if len(targets) == 1 else None, {})
 

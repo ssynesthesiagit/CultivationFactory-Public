@@ -57,8 +57,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.verdant_returning_spring_v0_2B.verdant_mercy_bloom": {
    "text_sha256": "c889f1b34474d567ca4685b29f28d40997e84cd09966ad6f52575510c3dbd3b4",
@@ -109,7 +108,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.verdant_returning_spring_v0_2B.spring_renewal_pulse": {
@@ -194,8 +192,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.verdant_returning_spring_v0_2B.refined_moonspring_root": {
    "text_sha256": "6d2288908ae2a65f75e629df51656f1c19947ad70685ced8d1941ac45c6b2a8d",
@@ -219,7 +216,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -292,7 +288,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -410,8 +405,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.verdant_returning_spring_v0_2B.verdant_spring_vessel": {
    "text_sha256": "c2f79f4e68738d0b1a2a35a1a832cf46e7d60c906ff6b6504863ea1875434ddb",
@@ -434,8 +428,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.verdant_returning_spring_v0_2B.generate_spring_dew": {
    "text_sha256": "73b3b1528b65e611715c825a3320e752c08861c2a42ba4f997e21f9e021d3a53",
@@ -458,8 +451,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

@@ -77,8 +77,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.049.great_circulation_the_second_cough": {
    "text_sha256": "e06e5a766b932e65636b04e1a20a373c6942e2a96814834a2fbe1d2405bd8795",
@@ -102,7 +101,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

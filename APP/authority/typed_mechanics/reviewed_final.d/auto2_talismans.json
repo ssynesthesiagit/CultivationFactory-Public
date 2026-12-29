@@ -5,7 +5,6 @@
   "tianxia.talent.talismans.talisman_affinity_repeatable": {
    "text_sha256": "707f9466f5885b011ab3ac0920e0145338ed6a1c5db5fdec649d51fd614170cd",
    "effects": [],
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "passive",
     "modifies": null,

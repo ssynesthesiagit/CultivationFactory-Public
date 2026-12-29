@@ -91,7 +91,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "same_use": "tianxia.talent.space.void_between_worlds"
   },
   "tianxia.talent.space.void_between_worlds#vanish_between_worlds": {
@@ -151,7 +150,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "same_use": "tianxia.talent.space.void_between_worlds"
   },
   "tianxia.talent.space.sovereign_dimensional_arts#spatial_maze": {
@@ -213,7 +211,6 @@
      }
     }
    ],
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -240,8 +237,7 @@
    },
    "target": null,
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:59",
-   "effects": [],
-   "automation_coverage": "FULL"
+   "effects": []
   },
   "tianxia.talent.magma.core_volcanic_cataclysms#mantle_breach": {
    "text_sha256": "c1b46b7efa9054cdefc2582638871f2a1c273bbff3b0ad0903604edd171f2e0a",
@@ -278,7 +274,6 @@
    "target": null,
    "evidence": "APP/authority/bible/02_aspects_of_the_dao/45_magma.md:86",
    "effects": [],
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Fissure",
@@ -497,8 +492,7 @@
       "amount": 1
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.wax.the_last_candle_refuses_to_forget_the_departed_domain_preservation_miracle": {
    "text_sha256": "e52d14bdbf2cf7bbef52faef0b912dc8806696f67b53c767fa36b6c8b84cc0ba",
@@ -653,7 +647,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -754,7 +747,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "modifier": null,
    "upgrades": [
     {
@@ -873,8 +865,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.the_hidden_eye.sovereign_awareness_stalker_evolutions#phantom_erasure": {
    "text_sha256": "0ba9ea1a8a25da13d5341a70079c141318e44e8a964cf1936f32b513aba6f407",
@@ -956,7 +947,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1024,8 +1014,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   }
  }
 }

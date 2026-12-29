@@ -40,7 +40,6 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "options": null,
    "use_limit": null
   },
@@ -98,7 +97,6 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "options": null,
    "use_limit": null
   },
@@ -195,7 +193,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -344,7 +341,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Court of Falling Stars: free shot",
@@ -406,7 +402,6 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "options": null,
    "use_limit": null
   },
@@ -469,8 +464,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

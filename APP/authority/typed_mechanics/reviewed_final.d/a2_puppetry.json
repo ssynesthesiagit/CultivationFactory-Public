@@ -66,8 +66,7 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "insight.severed-thread-recovery": {
    "effects": [
@@ -115,8 +114,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "44effca7154d8e97ff21783c6fd7914b7d22b4c4a3856f419fecf93520401cb1",
-   "automation_coverage": "FULL"
+   "text_sha256": "44effca7154d8e97ff21783c6fd7914b7d22b4c4a3856f419fecf93520401cb1"
   }
  }
 }

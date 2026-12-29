@@ -59,8 +59,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.076.great_circulation_bring_the_beach_back": {
    "text_sha256": "23b3eeddf878fb9052c90fb24a6c1de9c7533195f72255ff40717f60cb5df14d",
@@ -84,7 +83,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

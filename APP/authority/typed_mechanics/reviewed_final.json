@@ -157,8 +157,7 @@
     "amount": null,
     "concentration": false,
     "kind": "until_start_of_next_turn"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_VOID_VOID_NEEDLE": {
    "text_sha256": "3b956bdfb25857e31ed7e96f88751927dc42c69ccfbd042029b1ad317b731138",
@@ -365,8 +364,7 @@
     "text": "One creature, object, or temporary Barrier"
    },
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "tianxia.talent.unmaking.first_second_ruin_forms#second_ruin_form_black_palm_vessel": {
    "text_sha256": "a10b4a17872e03d8a4dbce5780e0b83f6cf58a54754ddd3eeaf04d6f901865d6",
@@ -444,8 +442,7 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.unmaking.first_second_ruin_forms#first_ruin_form_external_vessel_mandate": {
    "text_sha256": "62665fc7af2db02fd8bde8c270134a6b899216cdbe65a87ba419f9cc4f2a444f",
@@ -514,8 +511,7 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_UNMAKING_UNBOUND_TRACE": {
    "activation": {
@@ -614,7 +610,6 @@
    "duration": {
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 30
@@ -637,8 +632,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.unmaking.core_unraveling_execution#crack_the_name_of_the_tool": {
    "text_sha256": "d728e2014664cc7cfa88b0edf87559d0e69d82e2bf94c03f48b5a6a89a3fcc40",
@@ -752,8 +746,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.iron_fist.counter_palm_reaction_expend_focus": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -832,8 +825,7 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "4befc8650499cb6d6738d78a47f18656dff89c84f5e8af48c10c053be2d82ceb",
-   "reviewed_by": "Codex 2026-09-29; RIDERRET17 2026-12-10: iron_bell_on_hit retyped to the Bell-Ringing Body Shot on_event declaration (cause counter_palm)",
-   "automation_coverage": "FULL"
+   "reviewed_by": "Codex 2026-09-29; RIDERRET17 2026-12-10: iron_bell_on_hit retyped to the Bell-Ringing Body Shot on_event declaration (cause counter_palm)"
   }
  }
 }

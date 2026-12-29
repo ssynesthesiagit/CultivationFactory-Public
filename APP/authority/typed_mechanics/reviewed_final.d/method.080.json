@@ -68,8 +68,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.080.great_circulation_eat_the_coals": {
    "text_sha256": "f9b62db48946e42567b7e6e4da57568cf158d5144ba776def076d42a4e4cad73",
@@ -93,7 +92,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

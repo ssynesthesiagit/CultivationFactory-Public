@@ -13,7 +13,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -86,8 +85,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "min_cl": 5,
-   "automation_coverage": "FULL"
+   "min_cl": 5
   },
   "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#broken_gourd_recovery": {
    "text_sha256": "b3cabcbbcde3713d7fd93ca4090a68e973bc7148498b85ccda549ecd1f265eeb",
@@ -154,7 +152,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "reach",
     "feet": 5
@@ -303,7 +300,6 @@
     "kind": "instant"
    },
    "min_cl": 5,
-   "automation_coverage": "FULL",
    "notes": [
     "Not typed in this row: Stumble Through Blades (authority/bible/02_aspects_of_the_dao/20_drunken_style.md:85)."
    ],
@@ -547,8 +543,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

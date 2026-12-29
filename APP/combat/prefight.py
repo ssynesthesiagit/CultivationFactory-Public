@@ -36,7 +36,7 @@ def _long(duration: dict[str, Any] | None) -> bool:
 
 def is_rite(mechanic: dict[str, Any]) -> bool:
     """A rite that does something and lasts 10 minutes or longer: the only time to cast it is before the fight."""
-    return mechanic.get("coverage") in ("FULL", "CORE_WITH_RIDERS") and bool(mechanic.get("effects") or mechanic.get("options")) and _long(mechanic.get("duration"))
+    return bool(mechanic.get("effects") or mechanic.get("options")) and _long(mechanic.get("duration"))
 
 
 def _walk(effects: Any):

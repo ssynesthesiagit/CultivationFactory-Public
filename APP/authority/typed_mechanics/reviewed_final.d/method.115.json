@@ -104,8 +104,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.115.great_circulation_the_chain_comes_home": {
    "text_sha256": "41cbb9cff6bb978dbd01ceca5c76f5f3904a1b9556184789596c0ad82b5a23a3",
@@ -156,8 +155,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

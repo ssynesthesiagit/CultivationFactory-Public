@@ -5,9 +5,7 @@ import {layoutText} from "./presentation.js?v=mmx104r2";
 
 const STATUS = {
   action: ["Button", "A button runs it through the rules engine."],
-  partial: ["Partly automated", "The fight runs its main part; some extra lines are not automated yet."],
   auto: ["Automatic", "Always on, or happens by itself; the engine applies it."],
-  gm: ["Not automated yet", "The fight skips it for now."],
   build: ["Part of the character", "Already counted in the character and its other abilities; it has no button of its own."],
   outside: ["Outside fights", "Rituals and other uses away from the table’s fights."],
   definition: ["Rules definition", "A term other abilities use; nothing of its own to run."],
@@ -48,7 +46,7 @@ export function initAbilities({h, $, press, sheet, view, ...page}) {
       others.push(item); byName.set(words(item.name), item);
     };
     const drop = /\.(mark_caps|opportunity_attack)$/; // a counter of the engine, and a button of its own
-    for (const [key, mark] of [["automated_passives", "auto"], ["automated_reactions", "auto"], ["gm_passives", "gm"], ["gm_reactions", "gm"],
+    for (const [key, mark] of [["automated_passives", "auto"], ["automated_reactions", "auto"], ["gm_passives", "info"], ["gm_reactions", "info"],
       ["build_features", "build"], ["outside_fights", "outside"], ["definitions", "definition"], ["table_limits", "table"]]) {
       for (const id of (features[key] || []).filter(id => !drop.test(id))) add(id, mark);
     }
@@ -56,9 +54,9 @@ export function initAbilities({h, $, press, sheet, view, ...page}) {
       const item = byId.get(row.id) || byName.get(words(row.name));
       if (!item) continue;
       const waiting = row.not_automated_targets || [];
-      item.status = row.status === "applied" ? "auto" : waiting.length ? "gm" : item.status;
+      item.status = row.status === "applied" ? "auto" : waiting.length ? "info" : item.status;
       item.changes = row.applied?.length ? `Always part of ${row.applied.join(", ")}.` : row.status === "applied" ? `A choice under ${(row.targets || []).join(", ")}.`
-        : waiting.length ? `Changes ${waiting.join(", ")} (not automated yet).` : row.targets?.length ? "You do not have the ability it changes." : "";
+        : waiting.length ? `Changes ${waiting.join(", ")}.` : row.targets?.length ? "You do not have the ability it changes." : "";
     }
     // A lasting choice reads in the ability's own name line.
     for (const row of choices.made) if (byId.has(row.id)) byId.get(row.id).picked = row.picked;

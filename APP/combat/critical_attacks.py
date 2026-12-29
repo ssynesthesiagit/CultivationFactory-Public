@@ -450,7 +450,7 @@ def settings(actions: list[Any]) -> list[Any]:
                     added.append(ActionDefinition(source_definition_id=f"{stem}.{field}.{value}", display_name=f"{group['name']}: {label}",
                         owner_id=action.owner_id, economy=EconomyKind.NONE, resolution_kind="TYPED", target_kind="SELF",
                         parameters={"typed": {"effects": [{"type": "attack_modifier_setting", **spec}], "numbers": typed.get("numbers") or {},
-                                              "duration": {"kind": "instant"}, "riders": []},
+                                              "duration": {"kind": "instant"}},
                                     "attack_modifier_setting": spec, "setting_only": True, "player_only": True,
                                     **({"requires_held_weapon": action.parameters["requires_held_weapon"]}
                                        if action.parameters.get("requires_held_weapon") else {}),

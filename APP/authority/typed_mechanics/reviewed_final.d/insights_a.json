@@ -40,8 +40,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "02c425feedfae0f1f050ae16a76a2cac53688c468dce07fceefb4d34742d689d",
-   "prerequisite": "Alchemy or Body Refining, CL8+",
-   "automation_coverage": "FULL"
+   "prerequisite": "Alchemy or Body Refining, CL8+"
   },
   "insight.body-of-thorns-and-spores": {
    "effects": [
@@ -100,8 +99,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b6de81a9e22b9d3405a9ff816071489683ac76bb7adbe34de189637af6d01697",
-   "prerequisite": "Body Refining, Way of the Harvest, CL4+",
-   "automation_coverage": "FULL"
+   "prerequisite": "Body Refining, Way of the Harvest, CL4+"
   },
   "insight.bone-tempering-insight": {
    "effects": [
@@ -142,8 +140,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "67861019bf2c1c78df8d7a0dda46e8acde768a2714dc611243ca2caaa3bc8050",
-   "prerequisite": "Bones Aspect, CL 4+",
-   "automation_coverage": "FULL"
+   "prerequisite": "Bones Aspect, CL 4+"
   },
   "insight.cold-star-heart": {
    "effects": [],
@@ -167,8 +164,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "65e578321bb0b28feb22159e2e0b428c05b4431acbf1e00e6fc54347842cfeef",
-   "automation_coverage": "FULL"
+   "text_sha256": "65e578321bb0b28feb22159e2e0b428c05b4431acbf1e00e6fc54347842cfeef"
   },
   "insight.fall-seven-ways": {
    "effects": [
@@ -226,8 +222,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "84cafc056c7a8dc14604f67ef43f476aaaee6080a2181879d66dac3536b011b7",
-   "automation_coverage": "FULL"
+   "text_sha256": "84cafc056c7a8dc14604f67ef43f476aaaee6080a2181879d66dac3536b011b7"
   },
   "insight.frozen-golden-core": {
    "effects": [
@@ -321,8 +316,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "8cee31dc5ec38d5a7c5e3a1a6a878350e8eab7794cfbbd6817a1b9dbad9d02e4",
-   "automation_coverage": "FULL"
+   "text_sha256": "8cee31dc5ec38d5a7c5e3a1a6a878350e8eab7794cfbbd6817a1b9dbad9d02e4"
   },
   "insight.furnace-core-survivor": {
    "effects": [
@@ -401,8 +395,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "9c919fab68e8110843ff0a7de145f4996d48109cac48d984db20bdd0330abf42",
-   "automation_coverage": "FULL"
+   "text_sha256": "9c919fab68e8110843ff0a7de145f4996d48109cac48d984db20bdd0330abf42"
   },
   "insight.furnace-heart-discipline": {
    "effects": [
@@ -435,8 +428,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "73f85af65f9e9dbf0c604ffa0cf23d7a5c7cfb8fd58f25f7f2f9194797df73eb",
-   "automation_coverage": "FULL"
+   "text_sha256": "73f85af65f9e9dbf0c604ffa0cf23d7a5c7cfb8fd58f25f7f2f9194797df73eb"
   },
   "insight.furnace-tyrant-s-stomach": {
    "effects": [
@@ -481,7 +473,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "f20dbef2405e864e4b0209a7b21f18db2a7f359adbbbe1aeb856e3dd6f3a85b3",
-   "automation_coverage": "FULL",
    "free": true
   }
  }

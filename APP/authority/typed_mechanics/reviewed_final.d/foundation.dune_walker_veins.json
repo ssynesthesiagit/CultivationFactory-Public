@@ -65,7 +65,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.dune_walker_veins.give_at_the_ribs": {
@@ -120,8 +119,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.dune_walker_veins.leave_a_hollow": {
    "text_sha256": "34ecd8ccb18bb51907dd803e9d16b311e00feb2784b1c9c868a05214e77d583b",
@@ -199,8 +197,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.dune_walker_veins.refined_packed_weight": {
    "text_sha256": "2bc3aca2bd46e211ff96fb48df31edec8eb0982d4e0dddbbac5b2d3ad1e769ea",
@@ -224,7 +221,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -257,7 +253,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -367,8 +362,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.dune_walker_veins.running_grain": {
    "text_sha256": "b7a9149cf1f82e08b1b1826d0d47c63f92d94085b93857fad9a31ff0ebcf3e16",
@@ -391,8 +385,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.dune_walker_veins.walk_the_crest": {
    "text_sha256": "1fae5f081351c4387b35cc1448fe703d85ed5ab6f9b448920c77ad5cd5dbdac6",
@@ -415,8 +408,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.dune_walker_veins.generate_loose_sand": {
    "text_sha256": "d6c7269807a0c1741be3d09eccdee9246dbd2d7228f2981fb3c6e2ca494aa6db",
@@ -439,8 +431,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

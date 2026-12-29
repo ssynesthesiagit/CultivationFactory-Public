@@ -85,8 +85,7 @@
      }
     ],
     "extra_cp": 4
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.pressure_points.grip_severing_point": {
    "text_sha256": "e94962f2e8a9acfbb12a215d0914c207553d8b74bb6de17ce9a116f12e5398f4",
@@ -143,7 +142,6 @@
     "concentration": false
    },
    "cost": null,
-   "automation_coverage": "FULL",
    "offered_as": [
     "Point"
    ]
@@ -197,7 +195,6 @@
     "concentration": false,
     "kind": "until_start_of_next_turn"
    },
-   "automation_coverage": "FULL",
    "offered_as": [
     "Seal"
    ]
@@ -282,8 +279,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.pressure_points.foundation_points_seals_counterpoints#qi_needle_tap": {
    "text_sha256": "c3a874993d1e60d9fa3752b89a2be31cfdeccc5f2152f2776bf089286593b395",
@@ -331,7 +327,6 @@
    ],
    "modifier": null,
    "cost": null,
-   "automation_coverage": "FULL",
    "offered_as": [
     "Point"
    ]
@@ -564,8 +559,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "e1cfd27ce551b5d3f478eb3166db3a2d329790ebbe1cc0d5cf3bc2167797dc79",
-   "automation_coverage": "FULL"
+   "text_sha256": "e1cfd27ce551b5d3f478eb3166db3a2d329790ebbe1cc0d5cf3bc2167797dc79"
   },
   "tianxia.talent.beastmastery.mass_tame_permanent_control_tamer_coercive#permanent_control": {
    "text_sha256": "7e8f9ab4436f355a3033cfb5987381170024b4777bfd6525741f70feb2bc5d5c",
@@ -582,7 +576,6 @@
    "duration": null,
    "target": null,
    "preparation_time": "8 hours",
-   "automation_coverage": "FULL",
    "options": null,
    "modifier": null,
    "range": null,
@@ -638,8 +631,7 @@
     "concentration": false,
     "kind": "special",
     "text": "Until the end of your current turn"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.tradition.spirit.last_inch_palm.feature.nothing_crosses_unanswered": {
    "text_sha256": "d81efae397a1e273244ded7f8ba08295290a4df1cb41206a8a02c2a41ecb0611",
@@ -1140,8 +1132,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.last_inch_palm.feature.palm_across_emptiness": {
    "text_sha256": "1caaab477688dd38cd37c68acfa49159f9bed43d8e213b8bc36290f39c402f7d",
@@ -1452,8 +1443,7 @@
    },
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.talent.lightning.flash_reveal_bonus_action_0_cp": {
    "text_sha256": "3575bb9ca010d79770290152bb2dbc6fbb153af54e17014209f859a845b3db51",
@@ -1501,8 +1491,7 @@
     "size_ft": 20,
     "shape": "sphere",
     "centered_on_self": true
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.pressure_points.seal_talents_consume_1_point_on_target#grip_seal": {
    "text_sha256": "1da3c97fa1b6fa13d2d14642e32dc1d08cc5d38ab8cb2deead123ad21843013f",
@@ -1558,7 +1547,6 @@
     "kind": "special",
     "text": "Until the end of the target's next turn"
    },
-   "automation_coverage": "FULL",
    "offered_as": [
     "Seal"
    ]

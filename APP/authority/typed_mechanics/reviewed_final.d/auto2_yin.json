@@ -64,7 +64,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": "once_per_round",
    "range": {
     "kind": "feet",

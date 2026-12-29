@@ -79,8 +79,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.108.great_circulation_a_spring_for_every_grave": {
    "text_sha256": "bdaeab8204817a508b62c7416835d68441a2c6b129474fa6d8057a772d954073",
@@ -104,7 +103,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

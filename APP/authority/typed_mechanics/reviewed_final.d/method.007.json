@@ -71,8 +71,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.007.great_circulation_fold_the_iron": {
    "text_sha256": "aa878d39d867488a325a68a1966cc0ad0f8ec94ca7e9c8278c641f0ba4efacd0",
@@ -96,7 +95,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

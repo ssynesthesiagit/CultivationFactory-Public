@@ -210,15 +210,11 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
         # the Base Form's default half damage. Other forms discard save branches.
         return None
     hits, ability, half = base["effects"], base["ability"], base["half"]
-    riders: list[str] = []  # "Choose one effect from an Aspect base ability or talent": not the talent's other riders
     text: list[str] = []  # Base Form delivery is typed below; its printed cell is Bible ch. 9 prose, not stored here
 
     # Secondary Aspect Effects: what they do joins the technique, their damage too.
     for secondary in technique.get("secondary_aspect_effects") or []:
-        mechanic = mechanics.get(str(secondary.get("talent_id") or ""))
-        if not mechanic:
-            riders.append(f"{secondary.get('talent_name') or 'Secondary effect'} (GM)")
-            continue
+        mechanic = mechanics[secondary["talent_id"]]
         extra = payload(mechanic)
         if extra.get('rejected') or extra.get('success'):
             return None  # Dropping a selected secondary silently also misrepresents the technique.
@@ -388,8 +384,6 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
                     "amount": duration.get("amount") or 1}
     if any(row.get("duration") == "concentration" for row in _walk(effects)) and not duration.get("concentration"):
         duration = {"kind": "minutes", "amount": 1, "concentration": True}  # what holds while you concentrate asks it of you here too
-    riders += [f"{row.get('display_name')} (GM)" for key, known in (("augment", "augments"), ("drawback", "drawbacks"))
-               for row in technique.get(known) or [] if row.get(f"{key}_id") not in table[known]]
     if form.get("follows"):
         text.append("It moves with you.")
     economy = str(technique.get("action_type") or "action").lower().replace(" ", "_")
@@ -404,7 +398,7 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
         "activation": {"economy": economy if economy in ("action", "bonus_action", "reaction") else "action", "trigger": trigger},
         "cost": [[{"resource": "cp", "amount": cp["final"], "amount_formula": None}]],
         "range": reach, "area": area, "target": {"kind": "ally_or_self"} if delivery == "ward" else None, "duration": duration, "effects": effects, "options": [],
-        "riders": riders, "description": text, "typing_status": "forged", "coverage": "CORE" if riders else "FULL",
+        "description": text,
         "forged_from": primary_id, "base_form": form_id,
         "joins_aspects": any((mechanics.get(str(row.get("talent_id") or "")) or {}).get("aspect_id") not in (None, primary.get("aspect_id"))
                              for row in technique.get("secondary_aspect_effects") or []),

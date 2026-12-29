@@ -27,7 +27,6 @@
    "target": {
     "kind": "self"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5

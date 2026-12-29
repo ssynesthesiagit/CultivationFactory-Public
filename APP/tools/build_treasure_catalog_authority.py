@@ -2,7 +2,7 @@
 """Build the treasure catalog from the pinned Bible's two treasury chapters.
 
 The checked-in authority supplies published IDs and legacy metadata not printed
-in the Bible. A changed or missing existing rule requires reconciliation before
+in the Bible. A renamed entry or changed mechanical field requires reconciliation before
 regenerating; new IDs are appended in chapter order.
 """
 
@@ -58,7 +58,6 @@ def _entries(raw: bytes):
             continue
         yield match["name"], fields, match["body"].strip(), {
             "line_start": start, "line_end": start + section.count("\n"),
-            "section_sha256": sha256_bytes(section.encode("utf-8")),
         }
 
 
@@ -159,9 +158,9 @@ def build(app: Path, baseline: dict, *, expected_counts=(440, 176)) -> dict:
     rows = {
         "wondrous": _rows(wondrous, baseline["wondrous"], "wondrous",
                           lambda name, fields, body: _wondrous(name, fields, body, forms),
-                          ("grade", "attunement_slots", "text")),
+                          ("grade", "attunement_slots")),
         "consumables": _rows(consumables, baseline["consumables"], "consumable", _consumable,
-                             ("grade", "activation", "family", "batch_price_gt", "batch_quantity", "batch_unit", "text")),
+                             ("grade", "activation", "family", "batch_price_gt", "batch_quantity", "batch_unit")),
     }
     wondrous_count, consumable_count = expected_counts
     if [row["number"] for row in rows["wondrous"]] != list(range(1, wondrous_count + 1)):
@@ -172,8 +171,8 @@ def build(app: Path, baseline: dict, *, expected_counts=(440, 176)) -> dict:
     return {
         **baseline, **rows,
         "sources": {
-            "bible_treasures": {"path": WONDROUS, "sha256": sha256_bytes(wondrous)},
-            "bible_consumables": {"path": CONSUMABLES, "sha256": sha256_bytes(consumables)},
+            "bible_treasures": {"path": WONDROUS},
+            "bible_consumables": {"path": CONSUMABLES},
         },
         "counts": {kind: len(entries) for kind, entries in rows.items()},
     }

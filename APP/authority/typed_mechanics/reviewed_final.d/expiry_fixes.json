@@ -99,7 +99,6 @@
    "target": {
     "text": "one creature"
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Ten-Thousand Arrow Reversal",
@@ -300,8 +299,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "dc57eed86972662069de4482faf7bb6bd6246ee229d397757073057ee757df6d",
-   "automation_coverage": "FULL"
+   "text_sha256": "dc57eed86972662069de4482faf7bb6bd6246ee229d397757073057ee757df6d"
   },
   "tianxia.talent.metal.sovereign_metal_techniques#bell_of_shattered_weapons": {
    "text_sha256": "9c793ba1a7386276c7bb8569f39433a1d2b554cb7192b6266c183060b2e6c687",
@@ -379,7 +377,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -478,7 +475,6 @@
    "target": {
     "text": "One creature"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -564,7 +560,6 @@
     "kind": "any_creature"
    },
    "text_sha256": "b3861ae8fb93060f40ebe6af6d7e67b521ef96b55f9b18a343eb4923f61d4fd7",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -698,7 +693,6 @@
     "kind": "instant"
    },
    "prerequisite": "CL 17+, Court of the Closed Distance, World-Pinning Clinch, hidden restraint scripture",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -719,8 +713,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.jester.mocking_heaven_s_decree_the_whole_court_laughs_ten_thousand_masks#the_whole_court_laughs": {
    "effects": [
@@ -824,7 +817,6 @@
    },
    "target": null,
    "text_sha256": "d42cd4da869ca12bf22b7ccee580aeaa5aa7a76e955982d296b1619e909bbf9a",
-   "automation_coverage": "FULL",
    "answers": null,
    "tags": [
     "Nascent Soul"
@@ -1265,7 +1257,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1344,7 +1335,6 @@
    },
    "target": null,
    "text_sha256": "abce3a96d24ee0344fa8eeb9fa8e508295dde7edc5ba77fa85ff31087eaa9dda",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1519,8 +1509,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.imbuement.the_edict_that_names_the_world_again_world_law_artifice_miracle": {
    "text_sha256": "0b842b7da9bfc5777e5f03d83a88efdfe34b76db830f89a17e9b9a2ceedcf65e",
@@ -2172,7 +2161,6 @@
     "size_ft": 120
    },
    "prerequisite": "CL 17+, Sovereign of the True Name of Things, naming scripture",
-   "automation_coverage": "FULL",
    "tags": [
     "World-Law Artifice Miracle",
     "Nascent Soul"
@@ -2393,7 +2381,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "reaction_target": "causer"
   },
   "tianxia.subpath.body.hundred_beast_scripture.feature.beast_king_s_technique": {
@@ -2681,8 +2668,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.magma.furnace_step_bonus_action_1_cp": {
    "text_sha256": "bba425645e51c573fb5cd966a9a391c85ba5cd52fef5d772fe113f7bbfa2e1a1",
@@ -2731,8 +2717,7 @@
     "kind": "rounds",
     "amount": 1,
     "concentration": false
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.body.sky_treading_tendon_school.feature.tread_the_empty_sky": {
    "activation": {
@@ -2785,7 +2770,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": "once_per_turn",
    "range": {
     "kind": "self"
@@ -2882,7 +2866,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Kingfisher: sever the teleport",
@@ -3119,8 +3102,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.sword.sword_drawing_stance_hand_bonus_action": {
    "target": null,
@@ -3210,8 +3192,7 @@
     }
    ],
    "text_sha256": "41642dd0f812581ba55870624dffb5f60dc632748543758685ed77d20f7774f4",
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   }
  }
 }

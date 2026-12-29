@@ -54,8 +54,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "4f371059f394c8090dde5a2b0558fbf88800a3cde9b61378846f44af5859415b",
-   "automation_coverage": "FULL"
+   "text_sha256": "4f371059f394c8090dde5a2b0558fbf88800a3cde9b61378846f44af5859415b"
   },
   "insight.body-like-water": {
    "effects": [
@@ -118,8 +117,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "a6ea4636197c21c6fa1c738a991027e0ba40703e988c736a496e91d238c52491",
-   "automation_coverage": "FULL"
+   "text_sha256": "a6ea4636197c21c6fa1c738a991027e0ba40703e988c736a496e91d238c52491"
   }
  }
 }

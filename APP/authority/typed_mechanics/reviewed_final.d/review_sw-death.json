@@ -129,8 +129,7 @@
     }
    ],
    "options": null,
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   },
   "tianxia.talent.death.withering_field_corpse_explosion#corpse_explosion": {
    "text_sha256": "39687d8d7432745be6291f9c8b0e1e701c348c24b965500ff7ffba2015a37420",
@@ -290,8 +289,7 @@
      }
     }
    ],
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   },
   "tianxia.talent.death.court_of_the_ninth_grave_death_domain": {
    "text_sha256": "dde03bdcab1fa72c4ec7e92d1995d1c4ffe9272c38b33c3f664b74febbaab5ae",
@@ -444,8 +442,7 @@
      ]
     }
    ],
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   },
   "tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#deathly_passage": {
    "text_sha256": "05e7804acfd5b9a4ba765785ccf80d44b9db36bf307bf3cec0886e61d4c42c56",
@@ -486,8 +483,7 @@
     }
    ],
    "options": null,
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   },
   "tianxia.talent.death.death_sovereign_incarnation_sovereign_form": {
    "text_sha256": "d21b64d4dd2b97255b5cb2d0bc3cb029c12d35b687fa9a8a1eb36e8a6bd9e98b",
@@ -683,7 +679,6 @@
    ],
    "options": null,
    "modifier": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -734,8 +729,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
-   "automation_coverage": "FULL"
+   "effects": []
   },
   "tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue#grave_tax": {
    "text_sha256": "1abd216fe081b5428595459a99a9c20aca883027f74eb9d6fa000254c6201647",
@@ -849,8 +843,7 @@
     }
    ],
    "options": null,
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   },
   "tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet#mortality_seal": {
    "text_sha256": "f0d558961db03699edc7cb931677a951f54fda87f32dae00a51ff9370c5ab49c",
@@ -931,8 +924,7 @@
     }
    ],
    "options": null,
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   },
   "TAL_DEATH_NO_RETURN_EDICT": {
    "text_sha256": "358c7d7f80e28a07bd29584a580c856c98196590a6874ac36e02f4b0616f82c2",
@@ -1024,7 +1016,6 @@
    ],
    "options": null,
    "modifier": null,
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1235,7 +1226,6 @@
     }
    ],
    "modifier": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Soul Treasury",
@@ -1397,8 +1387,7 @@
     }
    ],
    "options": null,
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   },
   "tianxia.talent.destruction.heaven_cracking_release_world_ending_line#world_ending_line": {
    "text_sha256": "288aadc221c0b8e7c33d768eea00ce18192ca69a861c6427bc4147c85bc501e6",
@@ -1483,8 +1472,7 @@
       }
      }
     ]
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.disease.contaminated_wound_trigger_hit_with_weapon_or_fever_seed_1_turn_1_cp": {
    "text_sha256": "d2f8da2becb464e5bc7e104a68475e01128ae092f00a2abe898f9849c0a3bbc5",
@@ -1589,7 +1577,6 @@
    ],
    "options": null,
    "modifier": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "tianxia.talent.disease.malaise_symptom_1_cp_on_fever_seed_hit": {
@@ -1726,8 +1713,7 @@
       "origin": "parser"
      }
     ]
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.disease.plague_sovereign_incarnation_attrition_apex": {
    "text_sha256": "a9958b7728915c1f45a4f15c93d16e75323195150462bee144f2c7d2ad8c0f0d",
@@ -1882,7 +1868,6 @@
    "modifier": null,
    "min_cl": 15,
    "name": "Plague-Sovereign Incarnation *(Attrition Apex — Grounded Miasma)*",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2046,8 +2031,7 @@
      ]
     }
    ],
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   },
   "tianxia.talent.disease.quarantine_ward_2_cp_on_containment_mode": {
    "text_sha256": "383e02e300aff7e549267b5eca2406fe01708e0322001a67996457e0254ebd1e",
@@ -2113,7 +2097,6 @@
     ]
    },
    "min_cl": 5,
-   "automation_coverage": "FULL",
    "trigger": null,
    "upgrades": []
   },
@@ -2184,8 +2167,7 @@
      ]
     ]
    },
-   "min_cl": 5,
-   "automation_coverage": "FULL"
+   "min_cl": 5
   },
   "tianxia.talent.disease.narrow_quarantine": {
    "text_sha256": "94d760d8d2d6065fa9e54b379d69451de1a82eedb0b84071aef884224b1241b4",
@@ -2225,8 +2207,7 @@
      "kind": "until_end_of_your_next_turn",
      "concentration": false
     }
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

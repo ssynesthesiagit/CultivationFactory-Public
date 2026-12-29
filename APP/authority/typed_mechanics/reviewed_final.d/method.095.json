@@ -79,8 +79,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.095.great_circulation_lift_the_ridge": {
    "text_sha256": "e7c0de6a59086be5791b720748e4912c23df6e3efac9751dc3ed417f0502740a",
@@ -104,7 +103,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

@@ -57,7 +57,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "target": {
     "kind": "any_creature"
    }
@@ -88,8 +87,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#purifying_talisman": {
    "text_sha256": "8a0b50095bcaee7870b7a7d35dc13631ea1a6c6747286807e95a01afce2f0b81",
@@ -167,8 +165,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.talismans.elemental_talisman_repeatable": {
    "text_sha256": "5463febe2f2bd1c2e9337f25d700269c93706b2ec4169d9f5be8283c042cdaeb",
@@ -187,7 +184,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -273,7 +269,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -332,7 +327,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -433,7 +427,6 @@
     "kind": "instant"
    },
    "preparation_time": "10 minutes",
-   "automation_coverage": "FULL",
    "target": {},
    "options": [
     {
@@ -733,8 +726,7 @@
    },
    "target": {
     "text": "one visible talisman, seal, inscription, ward tag, formula page, or written Qi mark"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.talismans.seal_breaker_s_eye": {
    "text_sha256": "2fcc801404f473e15df0cf0b5c65f6e05667e13929acac6c6200728868915e26",
@@ -797,8 +789,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

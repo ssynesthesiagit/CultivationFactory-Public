@@ -67,8 +67,7 @@
     }
    ],
    "modifier": null,
-   "cost": [],
-   "automation_coverage": "FULL"
+   "cost": []
   },
   "tianxia.talent.destruction.blast_types#crushing_break": {
    "text_sha256": "b3405d8b818360209f1bdff4fc3ecfdb11888d7ffc01c9f5981ab2721de97511",
@@ -133,8 +132,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.destruction.blast_types#fracturing_break": {
    "text_sha256": "c0fea2b50f6c89060b0e9c4819a56638902d74978f8202aa40922d2a5b8316dd",
@@ -218,8 +216,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.destruction.blast_types#staggering_break": {
    "text_sha256": "4077424636974245791099a80038eaccb4995141a8219b4d3ef993fb4324c445",
@@ -237,7 +234,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "modifier": {
     "targets": [
      "Destructive Blast",
@@ -314,7 +310,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "modifier": {
     "targets": [
      "Destructive Blast",
@@ -392,7 +387,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -501,7 +495,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -593,8 +586,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.destruction.blast_type_refinements#break_the_guard": {
    "text_sha256": "ab864881817863279e74bd2446a04cdb79519c3ac2f7e1f64f0f60e4bdd0cce4",
@@ -614,7 +606,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -887,7 +878,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "One ray",
@@ -1236,8 +1226,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.destruction.blast_shapes#ruin_crossing_step": {
    "text_sha256": "3d3f4df4c916ea147be5269dbaa55ae74ae7e698dfcca38c053a2fac7c658cb9",
@@ -1336,7 +1325,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "10-foot line",
@@ -1558,7 +1546,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 30
@@ -1775,7 +1762,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Burst",
@@ -2193,8 +2179,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.destruction.persistent_blast_shapes#wandering_calamity": {
    "options": null,
@@ -2293,7 +2278,6 @@
      "duration": "concentration"
     }
    ],
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "state": "wandering_calamity",
@@ -2399,7 +2383,6 @@
      }
     ]
    ],
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "state": "calamity_mantle",
@@ -2553,7 +2536,6 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "state": "holds_ruin_tether",
@@ -2610,8 +2592,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.destruction.blast_shapes#ruin_tempered_armament": {
    "text_sha256": "075e7d1027f4d6ac36619ff72d898a82c9a25174277195c86f2633a66495ab32",
@@ -2725,8 +2706,7 @@
     "kind": "minutes",
     "amount": 1,
     "concentration": true
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.destruction.blast_shapes#returning_calamity": {
    "text_sha256": "271642fe6ea0d159982bcfb5afc468accb9bc7c33acdf47cc7877f7ad4c7d2b2",
@@ -2807,8 +2787,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

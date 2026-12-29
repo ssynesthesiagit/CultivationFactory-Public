@@ -80,8 +80,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.084.great_circulation_meet_your_own_eyes": {
    "text_sha256": "413f66d7cfc96b6199a6cb5165a0b11cdfd9b261eacc0b635c795441ccbc83ce",
@@ -105,7 +104,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

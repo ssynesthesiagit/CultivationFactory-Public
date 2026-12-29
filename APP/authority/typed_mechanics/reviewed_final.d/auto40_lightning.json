@@ -45,8 +45,7 @@
      },
      "expires_on": "END_OF_CURRENT_TURN"
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   }
  }
 }

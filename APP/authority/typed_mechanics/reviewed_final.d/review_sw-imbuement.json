@@ -106,8 +106,7 @@
    "target": {
     "text": "a hostile creature, construct, or worn item"
    },
-   "text_sha256": "6c3c5f72e6462c3858166f94011223698112d19123c7827f358c1d55e8bbc305",
-   "automation_coverage": "FULL"
+   "text_sha256": "6c3c5f72e6462c3858166f94011223698112d19123c7827f358c1d55e8bbc305"
   },
   "tianxia.talent.imbuement.twin_fray_2_cp": {
    "effects": [],
@@ -131,7 +130,6 @@
    },
    "target": null,
    "text_sha256": "f62b62db8576bedda7cfb911fcdd41cc4d1fac894646dcb961a63bd098f4b63b",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -259,7 +257,6 @@
    },
    "target": null,
    "text_sha256": "4538fa40b75fbfd8102ec28c6618a0e67c899934632f78d64a871f85ea3f55cb",
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Court: free Mandate",
@@ -458,7 +455,6 @@
     "text": "One creature in each of the ten 10-foot cubes; more creatures standing together share a cube."
    },
    "text_sha256": "e3adde33912ac3b2c4eda4e70c45c09d19f430eea43ed84c32cea4a5f233bd43",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -581,7 +577,6 @@
     "text": "One creature wearing, wielding, or carrying imbued, magical, spiritual, or artifact-like equipment"
    },
    "text_sha256": "990a725bb4c61107688327bb9709e8a39ce1faaf05b5c0fb99b217bfbf269ae5",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -664,7 +659,6 @@
    },
    "target": null,
    "text_sha256": "da394c8a96b84cb37067a2acf86d2a7935d499ab53d15e0a80a4f253eb25a1b2",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -953,8 +947,7 @@
    "target": {
     "text": "One creature or object you can see."
    },
-   "text_sha256": "a9a7bd6e2a0fc3304d2992cd076663987f097ef990eb34d1e713de1c77e28f3d",
-   "automation_coverage": "FULL"
+   "text_sha256": "a9a7bd6e2a0fc3304d2992cd076663987f097ef990eb34d1e713de1c77e28f3d"
   },
   "tianxia.talent.ink.combat_strokes_mobility#brushstroke_shield": {
    "effects": [
@@ -1049,8 +1042,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "5da0c536e4dfe07671428e5386e0997bcc611f7f56641b6337c7bf7fdbb2198e",
-   "automation_coverage": "FULL"
+   "text_sha256": "5da0c536e4dfe07671428e5386e0997bcc611f7f56641b6337c7bf7fdbb2198e"
   },
   "tianxia.talent.ink.combat_strokes_mobility#ink_cloud": {
    "effects": [],
@@ -1172,8 +1164,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "744c90d1a34ffc2d37c3a0d5c7cfb7e412cbde966313028100be0ad71e75f494",
-   "automation_coverage": "FULL"
+   "text_sha256": "744c90d1a34ffc2d37c3a0d5c7cfb7e412cbde966313028100be0ad71e75f494"
   },
   "tianxia.talent.ink.ink_domain#ink_domain": {
    "effects": [
@@ -1294,8 +1285,7 @@
    },
    "target": null,
    "text_sha256": "308619320e15974fee687dfda834559357fd8edb324d8bf52b37b0ad83a9157a",
-   "min_cl": 10,
-   "automation_coverage": "FULL"
+   "min_cl": 10
   },
   "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#ink_doppelganger": {
    "effects": [],
@@ -1331,7 +1321,6 @@
     "text": "A visible creature."
    },
    "text_sha256": "e51598a3fcb8ac7053c8cb05d517aee7c43dca3af59813c20bad21957f28a347",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1644,8 +1633,7 @@
    },
    "target": null,
    "text_sha256": "82a4b593e9da5f471b6f54933a0db539e006c1a824f2895cf6c31a4d43d72a7f",
-   "min_cl": 5,
-   "automation_coverage": "FULL"
+   "min_cl": 5
   },
   "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#heaven_sealing_writ": {
    "effects": [
@@ -1722,7 +1710,6 @@
     "requires_mark": "Ink Mark"
    },
    "text_sha256": "f9d4a2bdb7f986c410a2f774e3798ac2a50bb9001e466827c02cd26cd117dc20",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1822,8 +1809,7 @@
     "text": "One creature you can see."
    },
    "text_sha256": "60e873d80b5454e3b05717b7e51be32771808588990d05dd2250cb6a44da4f84",
-   "min_cl": 10,
-   "automation_coverage": "FULL"
+   "min_cl": 10
   },
   "TAL_IRON_FIST_BREATH_EXTENDED_STRIKE": {
    "effects": [
@@ -1874,7 +1860,6 @@
     "count": 1
    },
    "text_sha256": "a1a5c3de19ad64ffb9d76316666464915ecfde0468acbc92cecf0b88b619dac1",
-   "automation_coverage": "FULL",
    "act_name": "Breath-Extended Unarmed Strike",
    "replaces_attack": 1,
    "upgrades": [
@@ -1998,8 +1983,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "30b418fe53ff48d107968fd765e85aa374e377f7eb6653f071ee2fa9180a51b7",
-   "automation_coverage": "FULL"
+   "text_sha256": "30b418fe53ff48d107968fd765e85aa374e377f7eb6653f071ee2fa9180a51b7"
   },
   "tianxia.talent.iron_fist.one_inch_heavenquake_action_touch_15_ft_cone_behind_target_expend_focus_or_3_cp": {
    "effects": [
@@ -2165,8 +2149,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "c55fc0dc6bc095306aabb6526de9f8ddb7a6cd003fc010a08ce14aa797a55d85",
-   "automation_coverage": "FULL"
+   "text_sha256": "c55fc0dc6bc095306aabb6526de9f8ddb7a6cd003fc010a08ce14aa797a55d85"
   },
   "tianxia.talent.iron_fist.sovereign_empty_hand_techniques#palm_that_moves_the_empty_bell": {
    "effects": [
@@ -2254,7 +2237,6 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "4c896e5c5857fb0ecd3ebbf954674e48969b2830270c9a0e171d4226fdcdc98f",
-   "automation_coverage": "FULL",
    "through_solid": true,
    "tags": [
     "Nascent Soul"
@@ -2357,8 +2339,7 @@
    },
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
-   "text_sha256": "6f70c0a6398a4f5b8ca686543f3c7d2b1c383a5f339bddddaa971a9b6b9c7d87",
-   "automation_coverage": "FULL"
+   "text_sha256": "6f70c0a6398a4f5b8ca686543f3c7d2b1c383a5f339bddddaa971a9b6b9c7d87"
   },
   "tianxia.talent.iron_fist.sky_shattering_axe_kick_form_prereq_axe_kick_descent_action_expend_focus": {
    "effects": [
@@ -2475,8 +2456,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "ded2d0adfe46e4c8768968f8a011ba4da4e47bcb97c198b74a8c609f299bfaf7",
-   "automation_coverage": "FULL"
+   "text_sha256": "ded2d0adfe46e4c8768968f8a011ba4da4e47bcb97c198b74a8c609f299bfaf7"
   },
   "TAL_IRON_FIST_THOUSAND_HAND_WAR_BODY": {
    "effects": [
@@ -2574,8 +2554,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "b703f45756b66ef32254b1791841425a23336ae88999603434861cddbdfca30d",
-   "automation_coverage": "FULL"
+   "text_sha256": "b703f45756b66ef32254b1791841425a23336ae88999603434861cddbdfca30d"
   },
   "tianxia.talent.imbuement.paired_mandate_families#elemental_mantle": {
    "effects": [],
@@ -2598,7 +2577,6 @@
    },
    "target": null,
    "text_sha256": "a841c2ea06a98e1806b6a5b32def67411d1df0c6c9d23cbd34592f9ba8b65bd2",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2836,7 +2814,6 @@
    },
    "target": null,
    "text_sha256": "e14f39617fd0bd3dd9a98a5cb4bc636246440c020f15784ade13143c3bd292ee",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2893,7 +2870,6 @@
    },
    "target": null,
    "text_sha256": "2e27d722f464cca41060b7ee6f29c74a02dc910b78e5cc06d2fa9ab62951bab5",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2994,7 +2970,6 @@
    "target": null,
    "free": true,
    "min_cl": 10,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

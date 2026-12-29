@@ -70,7 +70,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "range": {
     "kind": "feet",
@@ -94,7 +93,6 @@
    "modifier": null,
    "cost": null,
    "duration": null,
-   "automation_coverage": "FULL",
    "options": null,
    "range": null,
    "area": null,
@@ -116,7 +114,6 @@
    "modifier": null,
    "cost": null,
    "duration": null,
-   "automation_coverage": "FULL",
    "options": null,
    "range": null,
    "area": null,
@@ -156,7 +153,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "range": null,
    "area": null,
@@ -223,7 +219,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "range": null,
    "area": null,
@@ -273,7 +268,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "area": null,
    "modifier": null
@@ -319,8 +313,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

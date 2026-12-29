@@ -148,8 +148,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.121.great_circulation_the_sea_walks_inland": {
    "text_sha256": "db84ae3cb148db85092eecaf1dbbc7d9b2d02ee692895bf355d7d333dfcab540",
@@ -173,7 +172,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

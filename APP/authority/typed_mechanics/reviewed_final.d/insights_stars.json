@@ -57,8 +57,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "0c259bb995142c76adc17a8ff6955c581045b272999d7aecab084a0a5d96577e",
-   "automation_coverage": "FULL"
+   "text_sha256": "0c259bb995142c76adc17a8ff6955c581045b272999d7aecab084a0a5d96577e"
   },
   "insight.seven-star-battle-rhythm": {
    "effects": [
@@ -126,8 +125,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "d3d1df1c242f7152071dacedc0cd2d242593630ad88d55f9cc8761a44796198d",
-   "automation_coverage": "FULL"
+   "text_sha256": "d3d1df1c242f7152071dacedc0cd2d242593630ad88d55f9cc8761a44796198d"
   }
  }
 }

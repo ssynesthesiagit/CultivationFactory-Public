@@ -500,7 +500,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Grand Convergence Pulse",
@@ -892,8 +891,7 @@
     "amount": null,
     "concentration": false
    },
-   "effects": [],
-   "automation_coverage": "FULL"
+   "effects": []
   },
   "TAL_LIGHTNING_FIRST_CIRCUIT_METHOD": {
    "text_sha256": "3ea45a235a98febae322ef984eac3ed116af82dc38c7de72a2605bcbc3ac0f64",
@@ -1122,7 +1120,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "upgrades": [],
    "answers": [
     {

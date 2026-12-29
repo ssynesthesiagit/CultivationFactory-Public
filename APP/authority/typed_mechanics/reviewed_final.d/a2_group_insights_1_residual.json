@@ -111,8 +111,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "0bb81478d7e3991f0480dd2c8816f056f1f6d3e91722599c646f02f09a28064b",
-   "prerequisite": "Body Refining, CL8+",
-   "automation_coverage": "FULL"
+   "prerequisite": "Body Refining, CL8+"
   },
   "insight.ancestral-bloodline-awakening": {
    "effects": [
@@ -184,7 +183,6 @@
    "min_cp_cost": null,
    "text_sha256": "a967d3a05886c01e046850672952c14be43de9b97c96ebfe89c68c7035ac5f7b",
    "prerequisite": "A recorded bloodline source gained through discovered heritage, absorbed ancestral essence, bloodline event, or another explicit Source Rule",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -472,7 +470,6 @@
    "min_cp_cost": null,
    "text_sha256": "a847749cda91f65d2dbc219205ce6bc9f98334ff6db2b5e7111b03a689f159a2",
    "prerequisite": "Qi Cultivation, CL16+",
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Borrowed Golden Core Reservoir",
@@ -632,8 +629,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "d60bf34b0ff68f042ff1daa5eb051a680d53d99bbcf44ae4795d04b502bda2f0",
-   "prerequisite": "Corpse Servant, CL 8+",
-   "automation_coverage": "FULL"
+   "prerequisite": "Corpse Servant, CL 8+"
   },
   "insight.battle-musician": {
    "effects": [
@@ -684,7 +680,6 @@
    "min_cp_cost": null,
    "text_sha256": "4a944ca345ec23c0644a93b18ffe010055cbe7d916f6c91b53b4b115e6f9c961",
    "prerequisite": "Body Refining, Way of Music, CL4+",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -775,7 +770,6 @@
    "min_cp_cost": null,
    "text_sha256": "596d6d868cb5ab67abd477cbdb63a855d4f06ad804bcfed52a9f20a6b4eaa13f",
    "prerequisite": "Body Refining, Way of Gravity, CL8+",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

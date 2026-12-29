@@ -97,7 +97,11 @@ def insight_text(record: dict[str, Any]) -> str:
     if text:
         return text
     source = record["source_reference"]
-    row = (ROOT / source["path"]).read_text(encoding="utf-8").splitlines()[source["line"] - 1]
+    from bible_sections import STORE_PATH, section_store
+    chapter = section_store(STORE_PATH)[source["path"]]["1"]["text"]
+    name = record["display_name"]
+    labels = (f"- **{name}**", f"- **{name} (", f"- **Cultivation Insights:** *{name}*")
+    row = next(line for line in chapter.splitlines() if line.startswith(labels))
     return re.split(r":\*+ ", row, maxsplit=1)[1]
 
 

@@ -52,7 +52,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.beast_echo_marrow_v0_2A.marrow_pack_guard": {
@@ -100,8 +99,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.beast_echo_marrow_v0_2A.companion_echo": {
    "text_sha256": "10d0149ea8d76d3b3546e87a49a1dbffb4ea37dcb842cc5cd4165b64975c39f7",
@@ -125,7 +123,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -166,7 +163,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -274,8 +270,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.beast_echo_marrow_v0_2A.beast_marrow_frame": {
    "text_sha256": "a7aa0dbed36df02212484018c4aeaca361000c425a0a7fd8f797cd62eaae1148",
@@ -298,8 +293,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.beast_echo_marrow_v0_2A.generate_pack_echo": {
    "text_sha256": "3c49f0eeced1e21c7eaeaff78b92362702b973dcf1d188cf3cae0f8f894eedbe",
@@ -322,8 +316,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.beast_echo_marrow_v0_2A.beast_sense_witness": {
    "text_sha256": "11dada6769ec282e1b4fdf5b2d0e7715a333cd6dd166d35725b31ee5fb57179d",
@@ -346,8 +339,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

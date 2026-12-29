@@ -45,7 +45,6 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Manhandle"
    ]
@@ -101,8 +100,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   }
  }
 }
