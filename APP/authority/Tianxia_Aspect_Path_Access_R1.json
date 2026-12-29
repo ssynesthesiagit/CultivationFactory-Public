@@ -1013,7 +1013,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/44_lightning.md",
     "line": 7,
-    "file_sha256": "01fdf0adebe63180f9420985201ee27c2b658b32f92ac15c88c7adb09c2db5f2",
+    "file_sha256": "27f60adbbf6c32858666b6ab81a103c738a51d581793478164138bc7d417bc98",
     "body_refining_variant": {
      "line": 162,
      "variant_id": "tianxia.brvariant.lightning.nerve-thunder-body",
@@ -1106,7 +1106,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/48_music.md",
     "line": 7,
-    "file_sha256": "25691d16aeecaddd591293c430d5e6ff2b59181689a2746fba54d1deab4eafff",
+    "file_sha256": "3792c309ba4064b72731f6fa8f261d63c3ff4668f39713acee62eda4d602b3a9",
     "body_refining_variant": {
      "line": 144,
      "variant_id": "tianxia.brvariant.music.battle-cadence-body",
@@ -1583,7 +1583,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/69_spirit_companions.md",
     "line": 7,
-    "file_sha256": "9252c7bbdac2c3aa7f88752d7425c092e6b2b2ad547ddad05cf3ddeaef2134cc"
+    "file_sha256": "fc12ef4b768c9a78705c3c56ab8c18f96bcbdb8d1bd2ac90ec305596d2092044"
    },
    "type": "Spirit-Bonding & Patronage Power Aspect (Covenant Spirits, Hosting Vessels, Binding Seals, Spirit Natures & Avatar Hosting)",
    "power": true
@@ -1928,7 +1928,7 @@
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/84_yang.md",
     "line": 7,
-    "file_sha256": "e72669f2c4d98ad5b6a377e1e4d09a2aa5c8175f7fd342d2929b3208cefda160",
+    "file_sha256": "c6ecbe63be3e6cd197bd7c07d0821216cdd504ec20002ea9bdc7cacd09ceeda3",
     "body_refining_variant": {
      "line": 131,
      "variant_id": "tianxia.brvariant.yang.overfull-vessel-body",

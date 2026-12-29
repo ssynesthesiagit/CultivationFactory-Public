@@ -46782,7 +46782,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "c53bbac1360d0e7605d2fc47e201aef129e878b45927f78f8ccbfbb30f8de6fa",
+   "text_sha256": "81ff4b4e2ee84822d5ef1119768d5ffcb42bc39bc0c4891215a1e4ed4e682449",
    "automation_coverage": "FULL"
   },
   "insight.legacy-formation-breaker": {
@@ -199622,7 +199622,7 @@
    "charges": 5
   },
   "tianxia.treasure.wondrous.173.sect_guardian_heaven_bell": {
-   "text_sha256": "0a92f1486c765b40bb0f7b025c48585bfaeae4b65c5ea8a2b10d4b6340d67227",
+   "text_sha256": "32ad10d407b9a8c80193cb2331c40e1caf6853759aeab5d58db0299de2ceda74",
    "effects": [
     {
      "type": "on_event",
@@ -199778,7 +199778,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.treasure.wondrous.178.ocean_subduing_sovereign_pearl": {
-   "text_sha256": "5723a90fd5b8325554ddc10631437fde709b9230878b07831ae0b93e275a510f",
+   "text_sha256": "d37cac760406a4576dcd9d748d1d1af6f9f968939f043cfcf67cdfa3ebb9b331",
    "effects": [
     {
      "type": "on_event",
@@ -210191,7 +210191,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "af5a6f981537386f60f2e9df319ff4179ed9b9ebae503f3c2593a281191dbb67",
+   "text_sha256": "4f27d4f97c5d75e743f8f961c09dc5c3347c25fa64fffd078ad8c5b45938ce7a",
    "automation_coverage": "FULL"
   },
   "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks": {
@@ -211381,7 +211381,7 @@
    "typing_status": "reviewed_final"
   },
   "insight.legacy-efficient-formula": {
-   "text_sha256": "bc565f1093af7a2311e1e5ec6f0500e9933d3a0c742ce97500fe5d8e331c5e4f",
+   "text_sha256": "01e1ae7d13b734919b391725a883ae44b522ebfb6ff3f1a7c240d57626acb89c",
    "effects": [],
    "modifier": null,
    "activation": {
@@ -211431,7 +211431,7 @@
    "automation_coverage": "FULL"
   },
   "insight.armament-formation-node": {
-   "text_sha256": "3bf1ad384ff577a32c9fd628cbc0d68bb12da708d7d6c8ef75339a3fe96cb202",
+   "text_sha256": "69c34c4660bfd5eb8d625549e99830a0572c51395c818ead36f40aab8f0fab72",
    "effects": [],
    "modifier": null,
    "activation": {

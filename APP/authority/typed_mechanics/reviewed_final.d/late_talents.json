@@ -11989,7 +11989,10 @@
    "activation": {
     "economy": "action",
     "trigger": null,
-    "source": "reviewed_final"
+    "source": "reviewed_final",
+    "needs": [
+     "shielded"
+    ]
    },
    "cost": [
     [
@@ -12066,7 +12069,6 @@
     }
    ],
    "options": [],
-   "user_requires_state": "shielded",
    "automation_coverage": "FULL"
   },
   "tianxia.talent.smoke.a_veil_on_every_shoulder": {

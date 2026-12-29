@@ -1885,7 +1885,7 @@ Your Domain Armament may serve as one movable Formation Anchor.
 
 When used as an Anchor:
 
-- It uses the better of its item durability or `AC equal to your Cultivation Save DC` and `Hit Points equal to 3 × your CL`.
+- It uses the better of its own AC and Hit Points, or `AC equal to your Cultivation Save DC` and `Hit Points equal to 3 × your CL`.
 - It may move normally unless the Formation expressly requires a fixed Anchor.
 - Moving it repositions only effects that the Formation permits to move.
 - If it is suppressed, restrained, or forced out of legal range, the anchored portion is suppressed.
@@ -1894,9 +1894,9 @@ When used as an Anchor:
 Once per turn after moving the Anchor, gain one of the following until the start of your next turn:
 
 - +1 AC for one ally inside the Formation.
-- Move one willing creature in the Formation 5 feet.
+- Move one willing ally inside the Formation 5 feet.
 - Extend one Formation line by 5 feet.
-- Reveal one creature touching a Formation boundary.
+- Reveal one hidden creature touching a Formation boundary.
 
 ---
 
@@ -2106,7 +2106,7 @@ Choose one benefit lasting until the end of the next scene:
 - Allow it to ignore the first ordinary suppression effect whose Source CL is lower than yours.
 - Reduce the Qi cost of its first activation by 1, minimum 1.
 
-An object or asset may hold one Field Refinement.
+An object or asset may hold one Field Refinement. When Initiative is rolled, choose which eligible target holds your Field Refinement (your Domain Armament, or one vessel or puppet you control on the field; without either, a talisman or anchor technique) and which of the six benefits above applies (Advantage on the first saving throw applies to a vessel).
 
 ---
 
@@ -2408,7 +2408,7 @@ An effect whose Source CL is lower than yours cannot learn your exact location t
 
 **Ability Increase (Level Selection):** Increase your Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
 
-When one of your Secret effects directly contests another Secret, artifact, Immortal, or conceptual authority, add your Proficiency Bonus to the first Cultivation Check you make in that contest.
+When one of your Secret effects directly contests another Secret, artifact, Immortal, or conceptual authority, add your Proficiency Bonus to the first Cultivation Check you make in that contest (once per turn; against multiple opposing effects, contest the longest-lasting one).
 
 If the check still fails, choose one concession instead of total failure when logically possible:
 
@@ -2418,7 +2418,7 @@ If the check still fails, choose one concession instead of total failure when lo
 - Learn the opposing authority's exact Source CL and one recovery condition.
 - Move 10 feet without provoking Opportunity Attacks before the consequence resolves.
 
-A concession cannot negate a price already willingly paid or recreate something conceptually erased.
+In combat, choose from reducing the opposing effect's duration by one round, moving 10 feet without provoking Opportunity Attacks, or learning the opposing authority's exact Source CL. A concession cannot negate a price already willingly paid or recreate something conceptually erased.
 
 ---
 
@@ -2998,7 +2998,7 @@ Reduce its cultivation points cost by 1, to a minimum of 1.
 
 You may select Efficient Formula more than once.
 
-Each time, choose a different Forged Technique.
+Each time, choose a different Forged Technique. When not assigned individually, taking Efficient Formula *N* times reduces the cost of your *N* highest-cost Forged Techniques by 1 CP each (minimum 1).
 
 Record the chosen technique. This reduction does not stack with another cost reduction on the same activation unless a Source Rule expressly permits it.
 

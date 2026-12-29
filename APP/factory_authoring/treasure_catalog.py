@@ -20,7 +20,7 @@ from app.core import FoundryError
 
 APP_ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "authority/Tianxia_Treasure_Catalog_Authority_R1.json"
-AUTHORITY_SHA256 = "26bcf7e9aeeb88a2ca751839de81accc51ac11f5c6f992ef56a9971c61fa3d64"
+AUTHORITY_SHA256 = "7b7639866c3fe8c574fc080b7981ab1a2bae9c6d4df5c5b6a63c963d0426ce90"
 CONSUMABLE_SHARE = 0.1
 ATTUNEMENT_SLOTS = 4
 MAX_WONDROUS = 4
