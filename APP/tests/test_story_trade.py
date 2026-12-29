@@ -506,6 +506,7 @@ def test_a_robber_wins_the_load_sells_it_and_is_hunted(play, monkeypatch):
     town = next(town for town in ("Xiazhou", "Changping") if town != item["data"]["stolen"])
     with monkeypatch.context() as calm:
         calm.setattr(mind, "toward", lambda *_: 1)  # nobody they meet on the way there comes at them
+        calm.setattr(days, "needed", lambda *_: True)  # and the hunter lives through the days until then
         play.act(who, "The town.", "TIME | 1 minute", kind="travel", text=town)
     before = scene().actor["data"]["coin"]
     play.act(who, "Silver.", "TIME | 1 minute", text=f"Fence {item['name']}")
