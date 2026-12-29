@@ -292,7 +292,7 @@ def act(scene, marks, chosen):
     data, title, keeper, roll = one["data"], lib["title"], _keeper(lib), None
     if action in (choices := _entry(scene, lib)):
         if action == "ask":
-            roll = mortal.staked(mortal.check(one, lib["skill"], _leave(lib)), f"for leave to read at {title}")
+            roll = mortal.staked(scene.check(lib["skill"], _leave(lib)), f"for leave to read at {title}")
             if not roll["passed"]:
                 data.setdefault("refused_at", {})[title] = world.now
                 return roll, f"({keeper} refused them. No second try today.)"

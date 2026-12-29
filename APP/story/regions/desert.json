@@ -22,7 +22,7 @@
   "law": "Bring both bearers back, even if the load must wait.",
   "power": "qi in dry earth, sound, ash and bones that remember a grievance, strong enough in trained hands to stop a file of the dead",
   "money": "Ten copper cash make one silver tael. Ten silver taels make one gold tael. A family gets by on five copper a day. At a poor well ask what a skin of water buys before showing silver.",
-  "speech": ["Well speech"], "learned": "Canal dialect",
+  "script": "Grave script", "speech": ["Well speech"], "learned": "Canal dialect",
   "manners": ["Offer a drink before asking a name.", "Wait for the owner to draw first.", "Speak to a living keeper before touching a dead carrier.", "Let a pair of bearers through together."],
   "quirks": ["counts cups before sitting down", "takes the wax out of one ear to listen", "tests a floor with the heel", "ties a spare sandal to the belt", "offers the shady seat first", "sits facing the nearest patch of glass", "takes the bells off a pack before dark", "checks a stranger's wrists for rope burns"],
   "wants": ["is trying to buy a sister's last mile", "needs a witness at White Bench", "wants a second bearer for the way home", "would sell a house for a place on the next northbound train", "wants to find out who owns the bucket today", "has a body to identify before dusk", "needs a loan before the next cut of a stone", "hopes to bring a lost camel back before its owner wakes"],

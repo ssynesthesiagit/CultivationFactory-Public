@@ -3,7 +3,7 @@ from functools import lru_cache
 from random import Random
 import re
 
-from . import atlas, country, mortal, roads
+from . import atlas, country, mortal, roads, tongues
 
 SECRET = "For you alone, until they learn to read it: {name}. {meaning} Who can teach them: {teacher}"
 LESSON = "{name}. {who} {wanted} People say: {told} What the signs mean: {signs} The trail ends at {last}."
@@ -86,7 +86,7 @@ def observe(scene, marks, one):
             if one["site"] in places:
                 continue
             places.append(one["site"])
-            if not seen.get("read") and len(places) >= 3:
+            if not seen.get("read") and len(places) >= (1 if tongues.known(hero).get(mortal.region(land)["script"], 0) >= 60 else 3):
                 skill = max(("History", "Investigation"), key=lambda name: mortal.able(hero, name)[2])
                 roll = mortal.staked(mortal.check(hero, skill, 10 + min(10, age["start"] // 500)), "to read the old stones")
                 marks.append({"type": "done", "text": f"{hero['name']}: {roll['text']}"})
@@ -118,6 +118,9 @@ def page(scene, one):
         see, meaning = age["signs"][layer["sign"]]
         read = known(scene.actor, one["land"], layer["key"])
         out.append(f"{see} " + (f"{scene.actor['name']} recognises {age['name']}. {meaning} These signs lead to {age['last']}." if read else SECRET.format(**age, meaning=meaning)))
+    script = mortal.region(one["land"])["script"]
+    if out and scene.actor["data"]["region"] != one["land"] and tongues.known(scene.actor).get(script, 0) >= 60:
+        out.append(f"They can read {script}. One sign here: {Random(str(one['site'])).choice(tongues.pages()[script]['Words'])}.")
     return " ".join(out)
 
 

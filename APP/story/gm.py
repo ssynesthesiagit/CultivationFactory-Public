@@ -13,7 +13,7 @@ import json
 import random
 import re
 
-from . import ages, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, country, courses, crossing, danger, dao, days, doors, families, fight, forbidden, forming, great, groves, halls, heaven, heights, herbs, inns, insight, journal, lanes, libraries, manuals, meets, mind, mortal, mysteries, pace, peoples, powers, purse, roads, roots, scars, sect, signs, souls, spirits, springs, standing, stones, tales, tangles, treasures, vast, veins, walking, walls
+from . import ages, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, country, courses, crossing, danger, dao, days, doors, families, fight, forbidden, forming, great, groves, halls, heaven, heights, herbs, inns, insight, journal, lanes, libraries, manuals, meets, mind, mortal, mysteries, pace, peoples, powers, purse, roads, roots, scars, sect, signs, souls, spirits, springs, standing, stones, tales, tangles, tongues, treasures, vast, veins, walking, walls
 from .world import COUNT, DAY, DEEP, GONE, HOUR, World, clock_label, named, plain, recaps, tale, without
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -157,7 +157,6 @@ gap ::= " " | "\\n\\n\"""" + ONE
 JOINED = """root ::= {me} " " one (" " one)? "\\n\\n" one " {there}" text+ [.!?] (" " one)?""" + ONE  # who comes in, and whom they see there, both by name
 ME = "You are {name}, {age}, from {home}."  # stands in the shape word for word: left to the model, home and family now and then ran into each other
 HAPPENS = """root ::= one (gap one){3,8}\ngap ::= " " | "\\n\\n\"""" + ONE
-TONGUE = 60 * DAY  # after so long among them, a stranger speaks as people do in a land
 CALLED = re.compile(r"\b(young( master| miss)?|(junior |senior )?(brother|sister)|disciple)\b")  # what others put before a player's name
 PLEDGE = re.compile(r"\b(promis\w*|swear|sworn|vow\w*|oath|(?:my|your) word|owes?|i'll (?:pay|bring|be back|have|return)|by (?:dawn|noon|dusk|tonight|tomorrow))\b", re.I)
 MONEY = re.compile(r"\b(coins?|coppers?|silver|taels?|cash|purse|money|CC|ST|GT|pay|pays|paid|payments?|prices?|wages?|fees?|tolls?|buys?|bought|sells?|sold|brib\w*|bets?|merit)\b", re.I)
@@ -359,6 +358,7 @@ class Scene:
         self.living = [one for one in self.players if one["state"] != "dead"]
         self.actor = next((one for one in self.players if one["id"] == actor_id), (self.living or self.players)[0])
         self.place = world.thing(self.party["place"])
+        self.listening, self.speech = world.now, self.land["speech"][0]
         self.lines = self._lines()
         self.away = (world.now - self.party["data"].get("last", world.now)) // DAY  # the days that others have lived through since this character's last passage
         self.back = world.now // purse.SEASON if self.away and "unrecorded" not in self.party["data"] else 0  # the season they are played again in
@@ -524,9 +524,8 @@ class Scene:
             out.append(f"once of the {data['was']}, and out of it for good")
         out += halls.known(self.world, one) + caves.known(self.world, one)
         out += [f"on the path of {path}. {self.land['paths'][path]}" for path in one["body"]["paths"] if path in self.land["paths"]]
-        if home["speech"] != self.land["speech"]:
-            learned = {*self.land["speech"]} & {*data["trained"]} or self.world.now - data.get("came", 0) > TONGUE
-            out.append(f"a stranger here, from {home['name']}, " + ("who has learned to speak as people do in this land" if learned else "who follows most of what is said here and answers in broken sentences, which people hear before they hear anything else"))
+        if home["speech"] != self.land["speech"] and tongues.known(one).get(self.land["speech"][0], 0) < tongues.STEPS[3]:
+            out.append(f"a stranger here, from {home['name']}")
         return out
 
     def goods(self, one: dict, fully: bool = True) -> str:
@@ -609,6 +608,8 @@ class Scene:
         if others := world.things("kind='player' AND state='' AND region=? AND id NOT IN (SELECT value FROM json_each(?))", self.party["region"], str(self.ids)):
             out.append("PLAYED BY SOMEONE ELSE, elsewhere right now: " + ", ".join(f"{one['name']} ({world.thing(one['place'])['name']})" for one in others)
                        + ". People may talk about them. They never appear, speak or act in this story.")
+        if language := tongues.page(self):
+            out.append(language)
         if news := self.news():
             out.append("NEWS OTHERS CAUSED, talked about here by now. Let someone mention it if it fits.\n"
                        + "\n".join(f"- {row['id']}: {courses.news(self, row)} ({ago(world.now - row['at'])}, {world.thing(row['place'])['name']})" for row in news))
@@ -765,6 +766,8 @@ class Scene:
         return not self.city and self.world.town(self.place["id"]) not in self.homes[ends]
 
     def news(self, limit: int = 2) -> list[dict]:
+        if not tongues.follows(self):
+            return []
         town, school = cities.roots(self, cities.here(self))
         towns = [town, school] if school else [town]
         if site := self.world.thing(town)["data"].get("site"):
@@ -862,6 +865,7 @@ class Scene:
 
     def keep(self, due: bool = False) -> None:
         """Write the characters and the party back as they stand now. A season that is over is ``due`` once the game itself has let the time pass: in the middle of a matter the player still reckons with what they have been told."""
+        tongues.elapsed(self)
         for one in self.living:
             purse.season(self, one, due)
         for one in self.players:
@@ -890,6 +894,9 @@ class Scene:
         self.party["data"]["last"] = until
         for one in self.living * nights:
             mortal.rest(one, True)
+
+    def check(self, skill, dc, edge="", target=None, words=""):
+        return mortal.check(self.actor, skill, dc + tongues.harder(self, skill, target, words), edge)
 
     def wound(self, one: dict, dice: str) -> str:
         """Hurt a character. Returns how it left them. It counts once the turn is saved."""
@@ -1236,4 +1243,4 @@ class Scene:
 
     def on_heard(self, marks, number, *_) -> None:
         if found := re.search(r"\d+", number):
-            self.world.db.executemany("INSERT OR IGNORE INTO heard SELECT ?, id FROM event WHERE id=?", [(one, int(found[0])) for one in self.ids])
+            self.world.db.executemany("INSERT OR IGNORE INTO heard SELECT ?, id FROM event WHERE id=?", [(one["id"], int(found[0])) for one in self.living if tongues.follows(self.beside(one["id"]))])

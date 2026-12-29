@@ -161,6 +161,7 @@ def test_the_great_cities_fit_together(play, monkeypatch):
 
 
 def test_a_life_in_hakata(play, monkeypatch):
+    monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
     who, world = disciple(play, land="yamato/kagemori", coin=1500)
     land, city = mortal.region("yamato"), cities.get("yamato", "Hakata")
     scene = lambda: gm.Scene(world, who["party"], who["player"])

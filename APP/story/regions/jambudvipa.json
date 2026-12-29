@@ -21,7 +21,7 @@
     "gate": "20 | 1 | one for each of its nine gates, and they are not on speaking terms | Whoever has broken their word today puts it right aloud, under the arch, before they pass. The fourth gate is shut at dusk already, and people do not care to say why. | It calls from the fields in voices that one knows, and asks to be let in because it is cold. In the morning neat footprints stand before the gates in a queue.",
     "works": "they rowed, carried a rich pilgrim's bed after him and washed pots in every inn on the way"
   },
-  "speech": ["Jambu speech"],
+  "script": "Old Sutra script", "speech": ["Jambu speech"],
   "learned": "Canal dialect",
   "sect": "Unfinished Temple",
   "order": "temple",

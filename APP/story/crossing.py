@@ -7,14 +7,13 @@ What the way is like stands in ``regions/*.json`` under "crossings", and what pe
 """
 from __future__ import annotations
 
-from . import atlas, cargo, forbidden, great, groves, lanes, meets, mortal, pace, powers, roads, springs, standing, veins, walking, walls, wilds
+from . import atlas, cargo, forbidden, great, groves, lanes, meets, mortal, pace, powers, roads, springs, standing, tongues, veins, walking, walls, wilds
 from .world import DAY, HOUR, clock_label, listed
 
 ELSEWHERE = "THE OTHER LANDS: {ways}. Whoever wants to go says so, and then the game takes them there."
 GOES = """({who} {goes} {leaves}, {by}: {days} days on the way. {fare} It is {when} when they arrive. Tell the passage first, in three or four sentences: {about} One thing from it close up: {sight} \
 Then, in a paragraph of its own, where they arrive: {place}. {looks} {eyes} {hand})"""
 FIRST = """{name} has never been in {land}. Show it as somebody from {home} sees, hears and smells it for the first time, and say in plain words what each strange thing is, and what the people there mean by it."""
-FOREIGN = " They hear at the first word that {name} comes from another land, and treat them so."
 TRAVELS = """({who} {goes} from {leaves} to {place}, {by}: {days} on the way. {how} It is {when} when they arrive. Tell the way first, in two or three sentences, with one thing from it close up: {sight}. \
 Then, in a paragraph of its own, where they arrive and what strikes a stranger there first: {place}. {looks} {eyes} {hand})"""
 CITIES = "OTHER TOWNS that people here speak of{paces}: {names}. Nobody gets there within a passage. Whoever wants to go says so, and then the game takes them there. {map}"
@@ -175,17 +174,18 @@ def go(scene, marks: list[dict], title: str) -> str:
     world, one, way, leaves = scene.world, scene.actor, every(scene)[title], scene.land
     far = _days(scene, way)
     scene.party["region"], land = way["to"], mortal.region(way["to"])
+    if "ship" in way["by"] or "boat" in way["by"]:
+        scene.speech = tongues.SEA
     scene.passes((world.now // DAY + far) * DAY + 9 * HOUR)
     for each in scene.living:
-        data = each["data"]
-        data.pop("stone", None)
-        data["came"] = world.now
+        each["data"].pop("stone", None)
     fare = _pays(scene, marks, atlas.FARE * far, way["work"])
     who, start, home = listed(scene.living), world.named(land["start"], "place"), mortal.region(one["data"]["region"])
     been = world.one("SELECT 1 FROM knows WHERE who=? AND thing=?", one["id"], start["id"])
     world.happened(f"{who} left for {land['name']}.", place=scene.place["id"], region=leaves["key"], reach="town", about=scene.ids, at=world.now - far * DAY)
     scene.party["data"]["ashore"] = scene.lines[-1]["id"]
     scene.on_go(marks, start["name"])
+    tongues.elapsed(scene)
     world.happened(f"{who} arrived from {leaves['name']}.", place=start["id"], region=land["key"], reach="town", about=scene.ids)
     if "desert" in (leaves["key"], land["key"]):
         fare += f" The fare includes {far} skins of water per traveller, a skin each day, counted out under guard at the wells."
@@ -199,7 +199,8 @@ def go(scene, marks: list[dict], title: str) -> str:
         hand = pace.HAND.format(matter=more["text"], name=one["name"], record=f"{one['name']} has never seen them before: {new}")
     return GOES.format(who=who, goes="leave" if len(scene.living) > 1 else "leaves", leaves=leaves["name"], by=way["by"], days=far, when=clock_label(world.now), about=way["about"], sight=mortal.chance.choice(way["sights"]),
                        fare=fare, place=start["name"], looks=start["about"],
-                       eyes=(walls.AGAIN if been else FIRST + FOREIGN * (home["speech"] != land["speech"])).format(name=one["name"], land=land["name"], home=home["name"]), hand=hand)
+                       eyes=(walls.AGAIN if been else FIRST).format(name=one["name"], land=land["name"], home=home["name"]) +
+                       f" People hear at the first word that {one['name']} comes from abroad." * (not tongues.spirit(one) and tongues.known(one).get(land["speech"][0], 0) < 240), hand=hand)
 
 
 def turn(scene, marks, town, leaves, way, text, rule, peril=False):

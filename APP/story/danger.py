@@ -117,7 +117,7 @@ def rolled(scene, kind: list, threat: dict | None = None, does: str = "") -> tup
             ours, theirs = bool(lanes.guide(scene, road)), bool(lanes.knows(foe, scene.land["key"], road))
             if ours != theirs:
                 edge = "advantage" if ours else "disadvantage"
-    roll = mortal.staked(mortal.check(one, skill, hard(scene, skill, ease, foe, far), edge), stake)
+    roll = mortal.staked(scene.check(skill, hard(scene, skill, ease, foe, far), edge, foe, f"{does} {stake}"), stake)
     if roll["passed"]:
         if breaks:
             roll |= (came := beasts.broken(scene)) | {"text": roll["text"] + came["text"]}

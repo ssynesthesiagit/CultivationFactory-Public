@@ -435,7 +435,7 @@ def answer(scene, marks, how):
     roll, pay, result = None, how == "Pay", "No"
     if how in ("Bargain", "Trick", "Run"):
         skill = {"Bargain": "Persuasion", "Trick": "Deception", "Run": "Athletics"}[how]
-        roll = mortal.staked(mortal.check(one, skill, roads.hard(row["level"], one)), how)
+        roll = mortal.staked(scene.check(skill, roads.hard(row["level"], one)), how)
         if roll["passed"] and how == "Bargain":
             pay, cost = True, max(1, cost // 2)
         elif roll["passed"]:

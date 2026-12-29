@@ -13,7 +13,7 @@ import re
 
 from combat import aspect_versions
 from creation.ways import HOW
-from . import arts, atlas, courses, dao, families, libraries, manuals, masterworks, mortal, standing
+from . import arts, atlas, courses, dao, families, libraries, manuals, masterworks, mortal, standing, tongues
 from .world import DAY, clock_label, listed
 
 ASKS = re.compile(r"\b(hear|heard|se(?:e|en)|saw|tell|told|news|talk|rumou?rs?|gossip|stor(?:y|ies)|arts?|techniques?|books?|reading|library|house|manuals?)\b", re.I)
@@ -57,7 +57,7 @@ def _awake(scene) -> list[dict]:
 
 def _talk(scene) -> str:
     """One art for the town today, usually of a familiar Way. Once heard, it gives way to no other until tomorrow."""
-    if scene.out:
+    if scene.out or not tongues.follows(scene):
         return ""
     town = scene.city.get("title", scene.land["map"]["town"])
     dice = random.Random(f"{scene.world.reign} {town} {scene.world.now // DAY}")
@@ -85,6 +85,8 @@ def page(scene) -> str:
 
 def asks(scene, words: str) -> str:
     """The talk of the day, when the player's words turn to what people have seen and heard, and the texts that there are, when they ask for one."""
+    if not tongues.follows(scene):
+        return ""
     talk = TOLD.format(name=scene.actor["name"], talk=talk) if ASKS.search(words) and (talk := page(scene)) else ""
     scene.texts = _kept(scene, words) if TEXTS.search(words) else {}
     rows = "\n".join(f"- {_subject(key)['name']}, of the {_subject(key)['of']}: {_does(key)} It stands in {lib['title']}, {lib['town']}." for key, lib in scene.texts.items())
@@ -132,6 +134,8 @@ def hears(scene, prose: str) -> list[dict]:
     texts = [key for key in scene.texts if _subject(key)["name"] in prose]
     named.update(texts)
     for one in _awake(scene):
+        if not tongues.follows(scene.beside(one["id"])):
+            continue
         new = named - arts.held(one) - one["body"]["met"].keys()
         for key in new:
             scene.world.bodies.meets(one, key, "heard", scene.place["name"])
@@ -275,7 +279,7 @@ def seek(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
         scene.on_time(marks, "1 hour")
         prompt = ASKED
     else:
-        roll = mortal.staked(mortal.check(one, manuals.best(one, manuals.SEEKS), _rare(key)), f"to find a manual on {what}")
+        roll = mortal.staked(scene.check(manuals.best(one, manuals.SEEKS), _rare(key), words="ask around"), f"to find a manual on {what}")
         scene.on_time(marks, "3 hours")
         prompt = SOUGHT
     came = "Nobody here can tell them today."

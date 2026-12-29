@@ -21,7 +21,7 @@
     "by": "on horseback, from tent to tent",
     "works": "they drove somebody's sheep along with them, and milked whatever stood still"
   },
-  "speech": ["Steppe speech"],
+  "script": "Grave script", "speech": ["Steppe speech"],
   "learned": "Canal dialect",
   "sect": "City That Walks",
   "order": "host",
