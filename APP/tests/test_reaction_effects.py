@@ -310,3 +310,15 @@ def test_guard_step_waits_for_the_final_miss(replacement):
         total=14, natural=15, effective_ac=13, **later)
     assert hit is (replacement != "none")
     assert ((reactor.position.x, reactor.position.y) != before) is (replacement == "none")
+
+
+def test_guard_leaves_no_damage_for_a_shell_plate():
+    from tests.foundation_fight import Fight
+
+    shell = {"foundation_id": "emerald_scarab_shell", "stage": "Awakened",
+             "resource": {"name": "Shell Plate", "resource_id": "foundation.resource.emerald_scarab_shell",
+                          "maximum": 3, "current": 3, "initial_current": 3}}
+    f = Fight(["tianxia.path.body_refining.feature.stamina_guard", "foundation.emerald_scarab_shell.cast_a_plate"],
+              primary="Stamina", stamina=6, foundation=shell)
+    f.foe_hits(1)
+    assert f.pool("stamina") == 5 and f.me.resources["resource:foundation.shell_plate"] == 3

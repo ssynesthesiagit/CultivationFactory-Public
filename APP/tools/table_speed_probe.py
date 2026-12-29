@@ -265,7 +265,8 @@ def measure(tmp_path):
                 # A real player movement, issued from the compact menu's native quote.
                 menu = table.state(mid)["menu"]
                 move = next(m for m in menu["moves"] if m.get("path") and len(m["path"]) >= 2)
-                payload = {"candidate_id": move["candidate_id"], "decision_id": menu["decision_id"],
+                payload = {"source": "system:combat.movement", "destination": move["destination"],
+                           "candidate_id": move["candidate_id"], "decision_id": menu["decision_id"],
                            "state_version": menu["state_version"], "after": state["last_sequence"], "reactions": []}
                 result, row = request(mid, "act", payload, profiled)
                 assert result["status"] == "COMMITTED", result
@@ -288,7 +289,7 @@ def measure(tmp_path):
                 case["idle_changed_stamps"] = {k: {"before": before.get(k), "after": after.get(k)}
                                                for k in case["idle_changed_files"]}
                 menu = table.state(mid)["menu"]
-                result, _ = request(mid, "act", {"candidate_id": menu["end_turn"],
+                result, _ = request(mid, "act", {"source": "system:combat.turn", "candidate_id": menu["end_turn"],
                     "decision_id": menu["decision_id"], "state_version": menu["state_version"],
                     "after": state["last_sequence"], "reactions": []})
                 assert result["status"] == "COMMITTED", result

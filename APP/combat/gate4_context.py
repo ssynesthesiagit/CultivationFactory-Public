@@ -117,26 +117,23 @@ def build_decision_context(
     controller choice, journal and turn-end path; it invents no action and never
     applies to reaction/choice windows or a nonempty menu.
 
-    One read-only decision pass (read_queries.candidate_pass) spans the whole
-    context: candidate generation, the filters below, the flight annotations and
-    the placement previews. A caller that already opened the pass for this same
-    state (CombatService's AI step and player menu) joins it instead of paying
-    for a second one, and callers outside Gate 5 (gate4_cli, gate4_runner,
-    ai_lookahead, menu_rank, placement_menu, replay recovery) now get a pass of
-    their own. Nothing survives the context and execution is unchanged.
+    Generation and ranking share a read-only pass for this state and view.
     """
-    from .read_queries import candidate_pass
-    # One read-only pass over this exact state. A pass the caller already opened
-    # (an AI step, a player menu) is joined, so the whole decision shares its
-    # declared invariant answers; nothing here survives the context.
+    from .read_queries import candidate_pass, invariant_query
     with candidate_pass(engine):
-        return _decision_context(
-            engine, policy, recent_event_limit=recent_event_limit,
-            no_progress_signals=no_progress_signals, for_ai=for_ai,
-            own_profile=own_profile, ai_veto=ai_veto,
-            include_item_actions=include_item_actions,
-            prepared_candidates=prepared_candidates, known_actors=known_actors,
-            placement_previews=placement_previews)
+        def build():
+            return _decision_context(
+                engine, policy, recent_event_limit=recent_event_limit,
+                no_progress_signals=no_progress_signals, for_ai=for_ai,
+                own_profile=own_profile, ai_veto=ai_veto,
+                include_item_actions=include_item_actions,
+                prepared_candidates=prepared_candidates, known_actors=known_actors,
+                placement_previews=placement_previews)
+        if not (for_ai and placement_previews and prepared_candidates is not None):
+            return build()
+        key = ('placement_context', id(policy), id(prepared_candidates), id(known_actors),
+               recent_event_limit, no_progress_signals, own_profile, ai_veto, include_item_actions)
+        return invariant_query(engine, key, build, refs=(policy, prepared_candidates, known_actors))
 
 
 def _decision_context(

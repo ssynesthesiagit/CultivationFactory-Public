@@ -200,3 +200,23 @@ def test_prices_are_paid_only_as_printed():
     assert not [c for c in f.me.conditions.values() if c.condition_id == "condition:typed.restrained"]
     f.e._apply_condition(f.me, "condition:typed.restrained", "y", FOE, expires_on="UNTIL_REMOVED", data={"dc": 10})
     assert not offered(f, "Cut the Snare: Dexterity Check")
+
+
+def test_reach_from_two_expressions():
+    from combat.attack_reach import _rows
+
+    rule = {"type": "path_passive", "kind": "reach_bonus", "feet": 20}
+    ids = ["first::stretch", "second::stretch", "first::stretch+quick"]
+    assert _rows({key: {"effects": [rule]} for key in ids}, ids) == [("stretch", rule)]
+
+
+def test_drag_after_quarry_escapes():
+    from combat.granted_movement import reposition
+    from combat.typed_executor import Context
+
+    f = Fight([])
+    place(f.foe, f.ally.position.x + 4, f.ally.position.y)
+    ctx = Context(f.e, f.me, next(iter(f.e.action_catalog.values())), None, {}, [f.ally], target=f.ally)
+    ctx.damage_cache["_first_target"] = FOE
+    reposition(ctx, {"type": "movement", "applies_to": "target", "distance_ft": 60, "carry_first": True})
+    assert not ctx.hop_completed

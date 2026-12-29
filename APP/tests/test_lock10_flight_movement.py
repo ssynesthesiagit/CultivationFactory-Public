@@ -169,3 +169,11 @@ def test_lazy_flight_prices_match_all_native_destinations_and_modes():
     assert {(x, y, z, cost, mode) for x, y, z, cost, mode, *_ in rows} == {
         (c.destination.x, c.destination.y, c.destination.z, c.movement_cost_ft,
          c.metadata.get('movement_mode', 'walk')) for c in native}
+
+
+def test_slowing_beyond_walking_speed(monkeypatch):
+    e = duel([])
+    actor = e.state.actors[ME]
+    actor.speed_ft = 5
+    monkeypatch.setattr(motion, "speed_bonus", lambda engine, who: -10)
+    assert e._effective_speed(actor) == 0

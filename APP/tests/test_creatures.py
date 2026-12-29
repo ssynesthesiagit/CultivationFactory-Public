@@ -211,3 +211,17 @@ def test_give_strength_needs_a_hit_point_to_give(monkeypatch):
     for hp in (2, 1):
         e.state.actors[h1.ME].current_hp = hp
         assert any(c.display_name == 'Give Strength' for c in e.legal_candidates()) == (hp > 1)
+
+
+def test_cover_cuts_the_shared_roll_before_saves():
+    from combat.typed_executor import Context, _save_each
+    from tests.foundation_fight import Fight, ME, FOE
+
+    f = Fight([])
+    intent = f.e._active_intent = f._intent(FOE, ME)
+    ctx = Context(f.e, f.foe, next(iter(f.e.action_catalog.values())), intent,
+                  {"reaction_damage_cuts": {ME: 8}}, [f.me, f.ally])
+    damage = {"type": "damage", "applies_to": "target", "flat": 20, "damage_types": ["force"]}
+    h1.script(f.e, [19, 19])
+    _save_each(ctx, {"ability": "dex", "dc": 5, "on_fail": [damage], "on_success": [{"type": "half_damage"}]}, ctx.targets)
+    assert [who.maximum_hp - who.current_hp for who in ctx.targets] == [6, 10]

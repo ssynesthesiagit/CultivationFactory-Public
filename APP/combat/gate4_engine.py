@@ -107,277 +107,123 @@ class Gate4ControllerEngine(Gate2Engine):
         with candidate_pass(self), exhaustive():
             return self._generate_legal_candidates(sources=frozenset(sources))
 
+    def _bind_engine(self):
+        super()._bind_engine()
+        from .gate2_runtime_models import EconomyKind
+
+        # A continuing permission to spend a Bonus Action is a turn choice.
+        self._hide_grants = set()
+        permissions = set()
+        for owner, rows in self.typed_passive_rows.items():
+            for index, row in enumerate(rows):
+                if row["block"] != "on_event" or row.get("event") != "turn_start" or not row.get("while"):
+                    continue
+                effects = row.get("effects") or ()
+                if len(effects) == 1 and effects[0].get("type") == "hide" and effects[0].get("spends") == "bonus_action":
+                    rows[index] = {**row, "block": "bonus_hide"}
+                    self._hide_grants.add(owner)
+                    permissions.add(effects[0].get("inside", ""))
+        self._hide_actions = {}
+        for inside in sorted(permissions):
+            for basic in tuple(self.action_catalog.values()):
+                params = basic.parameters
+                if params.get("stealth") != "hide" or not params.get("basic") or basic.economy != EconomyKind.ACTION:
+                    continue
+                source = f"{basic.source_definition_id}.bonus.{inside}"
+                self._hide_actions[basic.owner_id, inside] = source
+                typed = params["typed"]
+                effect = {**typed["effects"][0], "inside": inside}
+                self.action_catalog[source] = basic.model_copy(update={
+                    "source_definition_id": source, "display_name": f"{basic.display_name} (Bonus Action)",
+                    "economy": EconomyKind.BONUS_ACTION, "parameters": {**params, "hide_inside": inside,
+                    "typed": {**typed, "effects": [effect]}}})
+
+    def _bonus_hides(self, actor):
+        if not self._hide_grants or not actor.bonus_action_available:
+            return ()
+        event = {"kind": "turn_start", "actor": actor, "subject": actor}
+        return tuple(sorted({source
+            for owner in self._hide_grants if self.state.actors[owner].active
+            for row in typed_reactions._rows(self, owner, "bonus_hide")
+            if typed_reactions._on_event_matches(self, self.state.actors[owner], row, event)
+            if (source := self._hide_actions.get((actor.entity_id, row["effects"][0].get("inside", ""))))}))
+
     def _generate_legal_candidates(self, intent=None, *, sources=None):
         """Apply the native loadout/terrain/veto rules to fresh targeted queries."""
-        from .action_legality import vetoed
-
-        from . import loadout
-        from .zones import breachable, sync_walls
+        from . import loadout, motion
+        from .action_legality import action_vetoed, deny
+        from .zones import sync_walls
 
         sync_walls(self)
-        # Only the augment combination each fighter has chosen (combat/loadout.py): the others stay out of the list the
-        # engine builds, so many augments don't multiply the squares an area ability is offered at.
-        narrowed = {}
-        from .action_legality import deny, plugin_denial
-        for actor in self.state.actors.values():
-            drop = loadout.hidden(self, actor)
-            if drop:
-                for source in drop:
-                    deny(source, 'LOADOUT', 'This version is not in your chosen set of ability improvements; use the selected version or change your selection.')
-                narrowed[actor.entity_id] = actor.action_ids
-                actor.action_ids = tuple(action_id for action_id in actor.action_ids if action_id not in drop)
-        from . import motion
-
+        actor = self.deciding_actor()
+        if actor is None:
+            return ()
+        drop = loadout.hidden(self, actor)
+        for source in drop:
+            deny(source, 'LOADOUT', 'This version is not in your chosen set of ability improvements; use the selected version or change your selection.')
+        original = actor.action_ids
+        offered = tuple(source for source in original if source not in drop) + self._bonus_hides(actor)
         try:
-            with motion.terrain_for(self, self.state.actors.get(self.state.current_actor_id or "")):  # Unimpeded Positioning
+            if offered != original:
+                actor.action_ids = offered
+            with motion.terrain_for(self, self.state.actors.get(self.state.current_actor_id or "")):
                 out = super()._generate_legal_candidates(intent, sources=sources)
         finally:
-            for actor_id, action_ids in narrowed.items():
-                self.state.actors[actor_id].action_ids = action_ids
-        # "Force through the wall" / "Work the Puzzle Wall" only beside a wall the fighter may try; "Drop" what it holds,
-        # "Pick up" what it dropped within 5 feet (combat/carry.py).
-        # Hide only when no enemy can see it; Search only while an enemy is hidden (combat/stealth.py); a talent choice for
-        # an area only when it can pay for it (combat/zones.py _shaped).
-        # Ask each action's actor-and-ability vetoes once and pass the answer
-        # through the same per-row predicate the click check uses.
-        from .action_legality import action_vetoed
+            if offered != original:
+                actor.action_ids = original
+
         keep = []
         checked = None
-        blocked = False
         for candidate in out:
-            key = (candidate.actor_id, candidate.source_definition_id)
-            if key != checked:
-                checked = key
-                owner = self.state.actors.get(candidate.actor_id)
-                blocked = action_vetoed(self, owner, self.action_catalog.get(candidate.source_definition_id)) if owner is not None else False
-            if self._candidate_survives_gate4_filters(candidate, action_blocked=blocked):
+            source = candidate.source_definition_id
+            if source != checked:
+                checked = source
+                action = self.action_catalog.get(source)
+                blocked = action_vetoed(self, actor, action)
+                probed = (action and action.resolution_kind == "TYPED" and action.target_kind == "CELL"
+                          and action.parameters.get("any_cell")) or (candidate.metadata.get("teleport")
+                          and self._uses_landing_picker(actor, action))
+            if self._candidate_survives_gate4_filters(candidate, action_blocked=blocked, probed=probed):
                 keep.append(candidate)
         from .destination_labels import distinguish_teleport_heights
         return distinguish_teleport_heights(keep)
 
-    def _candidate_survives_gate4_filters(self, candidate, *, action_blocked=None) -> bool:
-        """Whether one generated row survives this engine's post-generation filters.
-
-        This is the one per-row predicate behind the full menu
-        (``_generate_legal_candidates`` above) and the single-candidate click
-        check (``candidate_for_click``): the plug-in vetoes (combat/action_legality.vetoed,
-        which includes the ``supports_grips`` hand gates) plus the hide/search,
-        shape-payment, wall and item-carry refusals. Each test reads only this
-        row, the actor it belongs to and the unchanged state, in the same order
-        and with the same refusal recordings as the menu loop. Lazy discovery
-        headers (``lazy_action``) are not issued choices and always survive;
-        placement roots (``placement_picker``) skip the veto pass exactly as
-        the menu loop skips it. Loadout narrowing happened before generation
-        and is not re-applied here: a row this engine generated already
-        reflects it. ``action_blocked`` is the menu loop's once-per-action
-        ``action_vetoed`` answer for this row's actor and source; the click
-        check omits it and ``vetoed`` asks every rule for that one row.
-        """
+    def _candidate_survives_gate4_filters(self, candidate, *, action_blocked=None, probed=False):
+        """Discovery headers defer validation. Concrete square probes ran their own vetoes."""
         from .action_legality import deny, plugin_denial, vetoed
         from . import carry, stealth
         from .zones import breachable
 
         if candidate.metadata.get('lazy_action'):
-            # An action header has no selected target/origin. Candidate
-            # vetoes run on its exact native expansion, never this offer.
             return True
-        # The engine rules that narrow what a fighter may do now (combat/action_legality.vetoed).
-        if not candidate.metadata.get('placement_picker') and (actor_ := self.state.actors.get(candidate.actor_id)) is not None and \
-                vetoed(self, actor_, candidate, self.action_catalog.get(candidate.source_definition_id), action_blocked=action_blocked):
-            plugin_denial('candidate_unavailability', self, actor_, self.action_catalog.get(candidate.source_definition_id), candidate, stage=2)
+        actor = self.state.actors[candidate.actor_id]
+        action = self.action_catalog.get(candidate.source_definition_id)
+        parameters = action.parameters if action else {}
+        if not probed and not candidate.metadata.get('placement_picker') and vetoed(self, actor, candidate, action, action_blocked=action_blocked):
+            plugin_denial('candidate_unavailability', self, actor, action, candidate, stage=2)
             return False
-        parameters = getattr(self.action_catalog.get(candidate.source_definition_id), "parameters", None) or {}
         wanted, item, sneak, shape = (parameters.get("requires_wall"), parameters.get("item_action"), parameters.get("stealth"),
                                       parameters.get("shape_costs"))
-        actor = self.state.actors.get(candidate.actor_id) if (wanted or item or sneak or shape) else None
-        if sneak == "hide" and (actor is None or not stealth.can_hide(self, actor, parameters.get("hide_inside"))):
+        if sneak == "hide" and not stealth.can_hide(self, actor, parameters.get("hide_inside")):
             deny(candidate.source_definition_id, 'HIDE', 'You cannot hide here while an enemy can see you.', stage=2)
             return False
-        if sneak == "search" and (actor is None or not stealth.can_search(self, actor)):
+        if sneak == "search" and not stealth.can_search(self, actor):
             deny(candidate.source_definition_id, 'SEARCH', 'There is no hidden enemy you can search for now.', stage=2)
             return False
-        if shape and (actor is None or any(actor.resources.get(resource, 0) < int(amount) for resource, amount in shape.items())):
+        if shape and any(actor.resources.get(resource, 0) < int(amount) for resource, amount in shape.items()):
             from .action_legality import cannot_pay
-            if actor is not None:
-                cannot_pay(self, actor, candidate.source_definition_id, shape, stage=2)
+            cannot_pay(self, actor, candidate.source_definition_id, shape, stage=2)
             return False
-        if wanted and (actor is None or breachable(self, actor, wanted) is None):
+        if wanted and breachable(self, actor, wanted) is None:
             deny(candidate.source_definition_id, 'WALL', 'There is no suitable wall within reach to work on.', stage=2)
             return False
-        if item == "drop" and (actor is None or not carry.can_drop(self, actor, parameters.get("item_key"))):
+        if item == "drop" and not carry.can_drop(self, actor, parameters.get("item_key")):
             deny(candidate.source_definition_id, 'DROP', 'You cannot drop worn armour or items you are not carrying.', stage=2)
             return False
-        if item == "pickup" and (actor is None or not carry.can_pick_up(self, actor, parameters.get("item_key"))):
+        if item == "pickup" and not carry.can_pick_up(self, actor, parameters.get("item_key")):
             deny(candidate.source_definition_id, 'PICKUP', 'This item is not available for you to pick up here.', stage=2)
             return False
         return True
-
-    def candidate_for_click(self, candidate_id: str, *, decision_id: str | None = None,
-                            state_version: int | None = None, actor_id: str | None = None,
-                            target_ids: tuple[str, ...] | None = None,
-                            destination: Any = None):
-        """The one generated row for a clicked candidate id, or None when it is not legal now.
-
-        The click-time twin of ``candidates_for_intent``'s per-intent binding,
-        sharing its narrowing order. Generation is pruned first by the
-        intent's own identity hints (targetless rows, the pending and setup
-        lists), then by placement roots for the sources whose identity
-        matches, then movement endpoints, then one non-CELL source at a time
-        with concrete rows and an early exit, and finally exact-cell identity
-        binding for concrete CELL rows (composed actions, expanded cells,
-        legacy exact-cell ids). Every pass runs through
-        ``_generate_legal_candidates`` (with ``lazy_menu.query(False)`` and,
-        for concrete rows, ``placement_menu.exhaustive()``), so an outer
-        ``placement_menu.query()`` or lazy-menu scope can never hide concrete
-        rows and every row found has survived the same post-generation filters
-        the full menu applies (``_candidate_survives_gate4_filters``); the
-        direct movement pass applies that predicate itself. The row must also
-        match the quoted decision, state version, actor, targets and
-        destination exactly when the caller quotes them. Native endpoint MOVE
-        ids omit the path; the caller keeps its route rules.
-        """
-        from . import lazy_menu, loadout, motion, movement_menu, placement_menu
-        from .gate2_runtime_models import ActionIntent
-
-        def matches(row) -> bool:
-            return (row.candidate_id == candidate_id
-                    and (decision_id is None or row.decision_id == decision_id)
-                    and (state_version is None or row.state_version == state_version)
-                    and (actor_id is None or row.actor_id == actor_id)
-                    and (target_ids is None or tuple(row.target_ids) == tuple(target_ids))
-                    and (destination is None or row.destination == destination))
-
-        actor = self.deciding_actor()
-        if actor is None:
-            return None
-        if ((decision_id is not None and decision_id != self.decision_id(actor))
-                or (state_version is not None and state_version != self.state.state_version)
-                or (actor_id is not None and actor_id != actor.entity_id)):
-            return None
-        hint = ActionIntent(intent_id='intent:click', candidate_id=candidate_id,
-                            decision_id=decision_id or '', state_version=state_version or 0,
-                            actor_id=actor_id or actor.entity_id, target_ids=tuple(target_ids or ()),
-                            destination=destination)
-        with candidate_pass(self), lazy_menu.query(False):
-            # Identity-pruned generation: targetless rows and the whole pending
-            # or setup list (those generators ignore the hint, as in
-            # candidates_for_intent).
-            for row in self._generate_legal_candidates(hint):
-                if matches(row):
-                    return row
-            if (self.state.setup_tasks or self.state.pending_resolution is not None
-                    or not actor.active or actor.life_state in ("DYING", "STABLE")):
-                return None
-            # Placement roots bind through their source, under the placeholder query.
-            for row in self._placement_root_candidates(hint, actor, accept=matches):
-                return row
-            from .typed_executor import condition_rules
-            hidden = loadout.hidden(self, actor)
-            own = set(actor.action_ids)
-            sources = ([] if any(row.get("no_actions") for row in condition_rules(actor))
-                       else [s for s in self.action_sources(actor) if not (s in hidden and s in own)])
-            non_cell = [s for s in sources if self.action_catalog[s].target_kind != 'CELL']
-            cell = [s for s in sources if self.action_catalog[s].target_kind == 'CELL']
-            # One source at a time, concrete rows, stopping at the hit.
-            # Exhaustive so an outer placement_menu.query() never collapses a
-            # concrete row into a placeholder; non-CELL sources run first so
-            # clicks on attacks, self-actions and system actions never scan a
-            # map grid.
-            with placement_menu.exhaustive():
-                for source in non_cell:
-                    for row in self._generate_legal_candidates(sources=frozenset((source,))):
-                        if matches(row):
-                            return row
-            # Movement endpoints: the clicked destination is not quoted on this
-            # path, so every reachable endpoint is laid out; asked last, an ability never waits for it.
-            with motion.terrain_for(self, self.state.actors.get(self.state.current_actor_id or "")), \
-                    movement_menu.suspend():
-                move_rows = self._movement_candidates(actor, intent=hint if destination is not None else None)
-            for row in move_rows:
-                if matches(row) and self._candidate_survives_gate4_filters(row):
-                    return row
-            if cell and candidate_id.startswith('candidate:') and (target_ids is None or tuple(target_ids) == ()):
-                return self._cell_candidate_for_click(actor, cell, hint, matches)
-        return None
-
-    def _cell_candidate_for_click(self, actor, sources, hint, matches):
-        """Bind one concrete CELL candidate by its identity hash, then validate that square natively.
-
-        A table click carries ``candidate_id`` without a destination, so Step 1's
-        intent hint cannot match a concrete CELL row (composed actions, expanded
-        cells, or legacy exact-cell ids). Matching the pure identity hash over
-        each in-range cell locates the single ``(source, destination)`` pair
-        without running area geometry, sight or vetoes across the rest of the
-        map; that one square then runs through ``_generate_legal_candidates``
-        under ``placement_menu.exhaustive()``. Wall actions whose tactical AI
-        metadata ranks squares against each other regenerate that single wall
-        source exhaustively instead.
-        """
-        from . import placement_menu
-        from .canonical import canonical_sha256
-        from .gate2_runtime_models import EconomyKind
-        from .target_knowledge import actors_for
-
-        digest = hint.candidate_id.removeprefix('candidate:')
-        levels = None
-        width, height = self.grid.width, self.grid.height
-        square_ft = self.grid.square_size_ft
-        matched = None
-        for source in sources:
-            action = self.action_catalog[source]
-            if action.economy == EconomyKind.REACTION:
-                continue
-            if action.economy == EconomyKind.ACTION and not actor.action_available:
-                continue
-            if action.economy == EconomyKind.BONUS_ACTION and not actor.bonus_action_available:
-                continue
-            kind = CandidateKind.ACTION if action.economy == EconomyKind.ACTION else CandidateKind.BONUS_ACTION
-            any_cell = action.resolution_kind == 'TYPED' and bool((action.parameters or {}).get('any_cell'))
-            reach = max(0, int(action.range_ft or 0) // square_ft)
-            for _ in self._origin_scopes(actor, action):
-                if any_cell:
-                    fp = self._actor_cells(actor)
-                    xs = range(max(0, min(p[0] for p in fp) - reach), min(width, max(p[0] for p in fp) + reach + 1))
-                    ys = range(max(0, min(p[1] for p in fp) - reach), min(height, max(p[1] for p in fp) + reach + 1))
-                    zs = (0,)
-                else:
-                    if levels is None:
-                        levels = sorted({0, actor.position.z} | {other.position.z for other in actors_for(self, actor)})
-                    volume = self._effect_volume(actor)
-                    xs = range(max(0, min(p[0] for p in volume) - reach), min(width, max(p[0] for p in volume) + reach + 1))
-                    ys = range(max(0, min(p[1] for p in volume) - reach), min(height, max(p[1] for p in volume) + reach + 1))
-                    zs = levels
-                identity = self._candidate_identity(kind, actor, source, (), None)
-                for z in zs:
-                    for y in ys:
-                        for x in xs:
-                            identity['destination'] = {'x': x, 'y': y, 'z': z} if z else {'x': x, 'y': y}
-                            if canonical_sha256(identity)[:24] == digest:
-                                matched = (source, action, Position(x=x, y=y, z=z))
-                                break
-                        if matched is not None:
-                            break
-                    if matched is not None:
-                        break
-                if matched is not None:
-                    break
-            if matched is not None:
-                break
-        if matched is None:
-            return None
-        source, action, pos = matched
-        is_wall = (action.resolution_kind == 'TYPED'
-                   and bool((((action.parameters or {}).get('typed') or {}).get('zone_spec') or {}).get('wall')))
-        with placement_menu.exhaustive():
-            if is_wall:
-                rows = self._generate_legal_candidates(sources=frozenset((source,)))
-            else:
-                cell_hint = hint.model_copy(update={'destination': pos})
-                rows = self._generate_legal_candidates(cell_hint, sources=frozenset((source,)))
-        for row in rows:
-            if matches(row):
-                return row
-        return None
 
     def _effective_speed(self, actor):
         from .speed_contributions import effective_speed
@@ -437,108 +283,87 @@ class Gate4ControllerEngine(Gate2Engine):
         aura = aura_cover(self, actor, target)
         return bonus if aura is None else max(bonus, int(aura))
 
+    def _uses_landing_picker(self, actor, action):
+        from .candidate_knowledge import active
+        from .paid_relocation import player_controls, self_teleport_action
+        return active(self) or (player_controls(self, actor) and self_teleport_action(action))
+
     def _action_candidates(self, actor, action, *, intent=None):
         from . import lazy_menu, motion
-        if (intent is None and lazy_menu.active(self)
-                and not (action.resolution_kind == 'TYPED' and action.target_kind == 'CELL'
-                         and (action.parameters or {}).get('any_cell'))):
-            return super()._action_candidates(actor, action)
-        if action.resolution_kind == "TYPED" and action.target_kind == "CELL" and (action.parameters or {}).get("any_cell"):
-            return self._any_cell_candidates(actor, action, intent=intent)
-        # Teleport uses the native self candidate as a template. CELL wall
-        # queries can score one explicit placement without rebuilding a menu.
-        typed = (action.parameters or {}).get('typed') or {}
+        from .candidate_knowledge import active as observed
+        from .paid_relocation import anchor_denial, destinations, landing_cells, self_teleport_action, teleport_requirement
         from .typed_executor import teleport_reach
-        fallback = intent is not None and (
-            action.resolution_kind == 'TYPED' and teleport_reach(self, actor, action) is not None)
-        if fallback and intent is not None:
-            from .action_geometry import activate, origins
-            with activate(self, actor, action.source_definition_id, None):
-                choices = [None, *origins(self, actor, action)]
-            matches = False
-            for origin in choices:
-                with activate(self, actor, action.source_definition_id, origin):
-                    matches |= any(self._identity_matches(intent, kind, actor, action.source_definition_id)
-                                   for kind in (CandidateKind.ACTION, CandidateKind.BONUS_ACTION))
-            if not matches:
-                return []
-        out = super()._action_candidates(actor, action, intent=None if fallback else intent)
-        if out and action.resolution_kind == "TYPED" and ((action.parameters or {}).get("typed") or {}).get("zone_spec", {}).get("wall"):
-            from . import effect_cover as docket_walls
 
-            out = docket_walls.tactical(self, actor, action, out)  # where the built-in AI would raise a wall (docket 2026-09-28)
-        reach = teleport_reach(self, actor, action) if out and action.resolution_kind == "TYPED" else None
+        if action.resolution_kind == "TYPED" and action.target_kind == "CELL" and action.parameters.get("any_cell"):
+            return self._any_cell_candidates(actor, action, intent=intent)
+        out = super()._action_candidates(actor, action, intent=intent)
+        if not out or action.resolution_kind != "TYPED" or (intent is None and lazy_menu.active(self)):
+            return out
+        typed = action.parameters.get("typed") or {}
+        if typed.get("zone_spec", {}).get("wall"):
+            from .effect_cover import tactical
+            out = tactical(self, actor, action, out)
+        reach = teleport_reach(self, actor, action) if out else None
         if reach is None:
             return out
-        # A self-teleport (owner 2026-09-28, Empty Step) is aimed at an unoccupied square the user can see within reach.
-        base = out[0]
-        from .candidate_knowledge import active as knowledge_query
-        if knowledge_query(self):
-            # AI uses the same legal landings as the player's picker. Keep the
-            # historical enumeration below for canonical/save-bound menus.
-            # landings(), not destinations(): this method's caller applies candidate_allowed once to each offer below.
-            from .paid_relocation import anchor_denial, landing_cells, landings, teleport_requirement, self_teleport_action
-            if not self_teleport_action(action):
-                return []  # Shared placement flags are not self teleports.
-            from .zones import hazard_test
-            cells = landings(self, actor, reach, action=action,
-                                 where=teleport_requirement(action.parameters.get('typed') or {}))
-            if not cells and landing_cells(self, actor, action) is not None:
-                return anchor_denial(self, actor, action, base)
-            hazard = hazard_test(self, actor, movement_mode="teleport")
-            return [self._candidate(base.kind, actor, action.source_definition_id,
-                                    f'{action.display_name} to {pos.x},{pos.y}',
-                                    target_ids=(actor.entity_id,), destination=pos, option_ids=base.option_ids,
-                                    metadata={'expected_damage': 0, 'teleport': True,
-                                              **({'hazard_exposure': True} if hazard and hazard(pos) else {})}) for pos in cells]
-
-        typed_ = (action.parameters or {}).get("typed") or {}
-        where = typed_.get("teleport_where") or next((row.get("where") for row in typed_.get("effects") or []
-                                                      if isinstance(row, dict) and row.get("type") == "teleport" and row.get("where")), None)
-        if where == "darkness" and not motion.obscured(self, actor):
-            from .action_legality import deny
+        base, where = out[0], teleport_requirement(typed)
+        from .action_legality import deny
+        if not observed(self) and where == "darkness" and not motion.obscured(self, actor):
             return deny(action.source_definition_id, 'DARKNESS', 'You must be standing in darkness to use this movement.')
-        from .candidate_knowledge import active as observed_query
-        occupied = self._occupied_volumes_except(actor.entity_id, observed=observed_query(self))
-        footprint = self._footprint(actor)
-        # Height-aware (owner 2026-10-13, A2R23): on a finite-height map this
-        # loop ADDS the elevated standing levels to the legal destinations, not
-        # only the ground floor. They are the same real landings the shared
-        # picker (combat/paid_relocation.destinations) offers, so a
-        # save-bound or canonical menu gains those elevated choices too.
-        # Never drop a level to make the list shorter (no truncation rule).
-        levels = range(self.grid.altitude_ceiling_z + 1) if self.grid.finite_heights else (0,)
-        from .falling import can_stand
-        from .paid_relocation import anchor_denial, landing_cells
-        anchors = landing_cells(self, actor, action)
+        hazard = None
+        if self._uses_landing_picker(actor, action):
+            from .zones import hazard_test
+            if not self_teleport_action(action):
+                return []
+            cells = destinations(self, actor, reach, action=action, where=where)
+            if not cells:
+                return anchor_denial(self, actor, action, base)
+            if observed(self):
+                hazard = hazard_test(self, actor, movement_mode="teleport")
+            else:
+                cells.sort(key=lambda p: (p.z, p.y, p.x))
+        else:
+            from .read_queries import invariant_query
+            anchors = landing_cells(self, actor, action)
+            dark = where == "darkness"
+            key = ("native_landings", id(actor), actor.position, reach, anchors, dark)
+            cells = invariant_query(self, key, lambda: self._native_landings(actor, reach, anchors, dark), refs=(actor,))
+            if not cells:
+                if anchors is not None:
+                    return anchor_denial(self, actor, action, base)
+                return deny(action.source_definition_id, 'TELEPORT_DESTINATION', 'There is no unoccupied destination within range that meets this movement’s destination rules.')
+        return [self._candidate(base.kind, actor, action.source_definition_id,
+                                f"{action.display_name} to {pos.x},{pos.y}",
+                                target_ids=(actor.entity_id,), destination=pos, option_ids=base.option_ids,
+                                metadata={"expected_damage": 0, "teleport": True,
+                                          **({"hazard_exposure": True} if hazard and hazard(pos) else {})})
+                for pos in cells if intent is None or intent.destination is None or (pos.x, pos.y) == (intent.destination.x, intent.destination.y)]
+
+    def _native_landings(self, actor, reach, anchors, dark):
+        """Canonical reach starts at the whole body. Keep its altitude-first order."""
+        from . import motion
+        from .falling import can_stand, remains_aloft
+        from .paid_relocation import standing_levels
+        levels = standing_levels(self)
+        occupied = self._occupied_volumes_except(actor.entity_id)
+        footprint, aloft = self._footprint(actor), remains_aloft(self, actor)
         if anchors is None:
             spots = ((x, y, z) for z in levels for y in range(self.grid.height) for x in range(self.grid.width))
-        else:  # a printed anchor rule: walk only its cells, in the same (z, y, x) order
+        else:
             spots = sorted((c for c in anchors if c[2] in levels and 0 <= c[1] < self.grid.height and 0 <= c[0] < self.grid.width),
                            key=lambda c: (c[2], c[1], c[0]))
-        squares = []
+        cells = []
         for x, y, z in spots:
             pos = Position(x=x, y=y, z=z)
-            if (pos == actor.position or self._distance_actor_to_cell(actor, pos) > reach
-                    or not self.grid.volume_legal(pos, footprint=footprint, occupied_cells=occupied)
-                    or not can_stand(self, actor, pos)
-                    or (where == "darkness" and not motion.obscured_at(self, pos))):
-                continue
-            if not self._line_of_sight_actor_to_cell(actor, pos):
-                continue
-            squares.append(self._candidate(base.kind, actor, action.source_definition_id, f"{action.display_name} to {x},{y}",
-                                           target_ids=(actor.entity_id,), destination=pos, option_ids=base.option_ids,
-                                           metadata={"expected_damage": 0, "teleport": True}))
-        if not squares and anchors is not None:
-            return anchor_denial(self, actor, action, base)
-        if not squares:
-            from .action_legality import deny
-            return deny(action.source_definition_id, 'TELEPORT_DESTINATION', 'There is no unoccupied destination within range that meets this movement’s destination rules.')
-        return squares
+            if (pos != actor.position and self._distance_actor_to_cell(actor, pos) <= reach
+                    and self.grid.volume_legal(pos, footprint=footprint, occupied_cells=occupied)
+                    and can_stand(self, actor, pos, aloft) and (not dark or motion.obscured_at(self, pos))
+                    and self._line_of_sight_actor_to_cell(actor, pos)):
+                cells.append(pos)
+        return cells
 
     def _any_cell_candidates(self, actor, action, *, intent=None):
-        """A typed ability aimed at any square in range and sight, creature or not (Rolling Blackout moves a Darkness
-        there); a plug-in narrows the squares (combat/ext candidate_allowed)."""
+        """Probe a square before making its label, choices and identity."""
         from . import lazy_menu
         from .gate2_runtime_models import CandidateKind, EconomyKind
 
@@ -556,30 +381,42 @@ class Gate4ControllerEngine(Gate2Engine):
         kind = CandidateKind.ACTION if action.economy == EconomyKind.ACTION else CandidateKind.BONUS_ACTION
         if intent is None and lazy_menu.active(self):
             return [lazy_menu.header(self, actor, action, kind)]
-        from .action_legality import action_vetoed
-        from .candidate_knowledge import active as knowledge_query, aim_allowed
-        if intent is None and knowledge_query(self) and action_vetoed(self, actor, action):
-            return []  # refused whatever it is aimed at: the computer looks at no square for it
+        from .action_legality import action_vetoed, plugin_denial, vetoed
+        from .candidate_knowledge import aim_allowed
+        from .placement_menu import _bounds, _QUERY, _SQUARES, representative, squares
+        from types import SimpleNamespace
+
+        source = action.source_definition_id
+        if intent is not None and not self._identity_matches(intent, kind, actor, source):
+            return []
+        blocked = action_vetoed(self, actor, action)
+        metadata = ({"expected_damage": 0, "hostiles_in_area": 0, "empty_area": True}
+                    if action.parameters.get("ai_empty_area_filter", True) else {})
+        probe = SimpleNamespace(kind=kind, actor_id=actor.entity_id, source_definition_id=source,
+                                target_ids=(), area=None, option_ids=(), metadata=metadata)
+        if intent is None and _SQUARES.get() is None:
+            xs, ys = _bounds(self.grid, self._actor_volume(actor), action)
+            points = (Position(x=x, y=y) for y in ys for x in xs)
+        else:
+            points = squares(self.grid, intent, (0,))
         out = []
-        from .placement_menu import axes
-        xs, ys, _ = axes(self.grid, intent, (0,))
-        for y in ys:
-            for x in xs:
-                pos = Position(x=x, y=y)
-                if intent is not None and (pos != intent.destination or not self._identity_matches(intent, kind, actor, action.source_definition_id)):
-                    continue
-                if self._distance_actor_to_cell(actor, pos) <= int(action.range_ft or 0) and self._line_of_sight_actor_to_cell(actor, pos):
-                    if not aim_allowed(self, actor, pos):
-                        continue
-                    # Non-area cell actions may opt out of the AI-only empty-area marker.
-                    metadata = ({"expected_damage": 0, "hostiles_in_area": 0, "empty_area": True}
-                                if action.parameters.get("ai_empty_area_filter", True) else {})
-                    out.append(self._candidate(kind, actor, action.source_definition_id, f"{action.display_name} at {x},{y}", destination=pos,
-                                               metadata=metadata))
-                    from .placement_menu import representative
-                    root = representative(self, actor, action, out[-1], intent=intent)
-                    if root is not None:
-                        return [root]
+        picker = intent is None and _QUERY.get()
+        for pos in points:
+            if (self._distance_actor_to_cell(actor, pos) > int(action.range_ft or 0)
+                    or not self._line_of_sight_actor_to_cell(actor, pos) or not aim_allowed(self, actor, pos)):
+                continue
+            probe.destination = pos
+            if picker:
+                root = representative(self, actor, action, probe)
+                if root is not None and root is not probe:
+                    return [root]
+            elif not vetoed(self, actor, probe, action, action_blocked=blocked):
+                out.append(self._candidate(kind, actor, source, f"{action.display_name} at {pos.x},{pos.y}",
+                                           destination=pos, metadata=metadata))
+                continue
+            plugin_denial('candidate_unavailability', self, actor, action, probe, stage=2)
+            if blocked or (picker and root is probe):
+                break
         return out
 
     def set_reaction_provider(self, provider: ReactionProvider | None) -> None:

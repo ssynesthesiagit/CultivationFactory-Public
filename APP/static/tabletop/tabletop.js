@@ -1846,6 +1846,7 @@ function mapPickCells(choice) {
   // Offered option IDs are the answer authority. Display metadata must never
   // hide an offered square (including on an older stored prompt).
   const squares = spatial.map(option => option.cell);
+  for (const rows of altitudes.values()) rows.sort((a, b) => (a.cell.z || 0) - (b.cell.z || 0));
   return {options, altitudes, cells: (squares || []).filter(cell => options.has(`${cell.x},${cell.y}`))};
 }
 
@@ -2227,6 +2228,8 @@ function targetChoiceAt(cell) {
     && (app.state?.objects || []).find(row => objectOn(row, cell.x, cell.y) && targeting.byTarget.has(row.id));
   if (object) return {object};
   const options = areas.length ? areas : destinations;
+  const height = option => (option.area?.center || option.destination).z || 0;
+  options.sort((a, b) => height(a) - height(b));
   return options.length ? {options, area: Boolean(areas.length)} : null;
 }
 

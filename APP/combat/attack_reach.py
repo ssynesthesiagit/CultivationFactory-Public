@@ -125,7 +125,10 @@ def _rows(mechanics: dict[str, Any], owned: list[str]) -> list[tuple[str, dict[s
     for mid in owned:
         for row in (mechanics.get(mid) or {}).get("effects") or []:
             if isinstance(row, dict) and row.get("type") == "path_passive" and row.get("kind") == KIND:
-                out.append((mid, row))
+                # Several expressions can teach the same reach increase.
+                item = (mid.rpartition("::")[2].partition("+")[0], row)
+                if item not in out:
+                    out.append(item)
     return out
 
 

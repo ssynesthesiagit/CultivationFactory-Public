@@ -2400,18 +2400,8 @@ class Gate2Engine:
         identity = self._candidate_identity(kind, actor, source, intent.target_ids, intent.destination)
         return intent.candidate_id == f"candidate:{canonical_sha256(identity)[:24]}"
 
-    def _placement_root_candidates(self, intent, actor, *, accept=None) -> tuple[LegalCandidate, ...]:
-        """Placement-picker root rows whose identity binds the intent to a source.
-
-        Shared by candidates_for_intent (exact persistence/recovery binding)
-        and Gate4ControllerEngine.candidate_for_click (the click-time twin):
-        both match _identity_matches over action_sources in every origin
-        scope, then regenerate those sources under the placeholder query. Roots
-        are generated only for a targetless intent. accept filters the rows
-        (the click path quotes decision, version, actor and destination; the
-        intent path defaults to its own candidate id); only rows the native
-        generator marked as placement pickers are returned.
-        """
+    def _placement_root_candidates(self, intent, actor) -> tuple[LegalCandidate, ...]:
+        """Match the intent to a placement source in every possible origin scope."""
         if actor is None or intent.destination is not None:
             return ()
         matched_sources = frozenset(
@@ -2422,10 +2412,9 @@ class Gate2Engine:
         if not matched_sources:
             return ()
         from .placement_menu import query
-        keep = accept or (lambda row: row.candidate_id == intent.candidate_id)
         with query():
             return tuple(row for row in self._generate_legal_candidates(sources=matched_sources)
-                         if row.metadata.get('placement_picker') and keep(row))
+                         if row.metadata.get('placement_picker') and row.candidate_id == intent.candidate_id)
 
     @contextmanager
     def _reuse_legal_candidates(self, candidates):

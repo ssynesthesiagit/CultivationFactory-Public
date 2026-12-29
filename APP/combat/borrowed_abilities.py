@@ -114,7 +114,7 @@ def take_ability(ctx: Any, eff: dict[str, Any]) -> None:
 
 def techniques(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
     """The techniques of its own that this row lets the actor set aside: Qi ones of up to ``max_cp``, or (``realms``) a base
-    ability or a talent of those realms, whatever it costs. ``resource_id``: only those paid for from this pool. A trap’s ``holds`` has no effect type."""
+    Cultivation Attack or a talent of those realms, whatever it costs. ``resource_id``: only those paid for from this pool. A trap’s ``holds`` has no effect type."""
     from .event_filters import _names
     from .factory_compiler import _every_row
     from .observer_information import is_secret_inheritance
@@ -144,6 +144,10 @@ def techniques(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
             record = authority_mechanics().get(str(typed.get("source") or "")) or {}
             if not record.get("aspect_id") or _realm(record) not in row["realms"]:
                 continue
+            if record["kind"] == "base_ability":
+                from .typed_reactions import _source_attack_kinds
+                if not any(kind.startswith("cultivation") for kind in _source_attack_kinds(typed)):
+                    continue
         elif not (typed.get("qi_powered") or costs.get(QI) or row.get("resource_id") or row.get("type") == "cast_technique") or not row.get("any") and costs.get(QI, 0) > row["max_cp"]:
             continue
         if typed.get("weapon") and not (row.get("any") and typed.get("source") in authority_mechanics()) or action.parameters.get("basic") or not typed.get("effects") or not (typed.get("aspect") or row.get("any")) \

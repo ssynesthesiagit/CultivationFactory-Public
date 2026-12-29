@@ -1,71 +1,9 @@
-"""Source-effective passive compilation for native mixed-attainment characters.
-
-Used by factory_compiler for the passive-trait compiler below
-(``_compile_passive_traits``). It is a pure
-transform with the entire ownership set, so prerequisites and combinations are
-never hidden. Numeric variants run
-only at character compilation, never during combat or menu enumeration.
-
-The passive-trait rows it appends, and the runtime queries that read them
-(forced movement, standing cost, effective size, climb capabilities, escape
-modes), live below in this module.
-"""
+"""Compile passive traits at their source levels and read them during play."""
 from collections.abc import Mapping
 from copy import deepcopy
 from typing import Any, Iterator
 from .typed_executor import is_active_typed_condition
 from .event_filters import _in_state
-
-
-def compile_passives(rows, info, numbers_by_source):
-    """Seal each feature's rows using its own numbers, preserving default rows.
-
-    Existing pure hooks need not understand a new numeric-map API. Evaluate one
-    isolated variant per distinct nondefault number set, then take only that
-    variant's source-owned rows. The default pass controls unrelated/source-less
-    rows. Preserve default order and retain newly admitted variant-only rows.
-    """
-    # _compile_passive_traits always returns a row list (never None).
-    variants = []
-    for source, numbers in numbers_by_source.items():
-        if numbers == info["numbers"]:
-            continue
-        group = next((group for group in variants if group[0] == numbers), None)
-        if group is None:
-            group = (numbers, set())
-            variants.append(group)
-        group[1].add(source)
-    if not variants:
-        return _compile_passive_traits(rows, info)
-
-    defaults = _compile_passive_traits(deepcopy(rows), deepcopy(info))
-    replacements = {}
-    for numbers, sources in variants:
-        variant_info = deepcopy(info)
-        variant_info["numbers"] = dict(numbers)
-        compiled = _compile_passive_traits(deepcopy(rows), variant_info)
-        for source in sorted(sources):
-            replacements[source] = [row for row in compiled if row.get("feature_id") == source]
-
-    # Replace in place rather than grouping all rows of a source together:
-    # different providers can append interleaved rows whose priority matters.
-    last = {row.get("feature_id"): index for index, row in enumerate(defaults)}
-    remaining = {source: iter(replacement) for source, replacement in replacements.items()}
-    result = []
-    for index, row in enumerate(defaults):
-        source = row.get("feature_id")
-        if source not in replacements:
-            result.append(row)
-            continue
-        replacement = next(remaining[source], None)
-        if replacement is not None:
-            result.append(replacement)
-        if index == last[source]:
-            result.extend(remaining[source])
-    for source, replacement in remaining.items():
-        if source not in last:
-            result.extend(replacement)
-    return result
 
 
 # Passive traits: source-agnostic,
@@ -206,13 +144,8 @@ def _validated_trait(value: Any, feature_id: str) -> dict[str, Any]:
     return value
 
 
-def _compile_passive_traits(passives: list[dict[str, Any]], info: dict[str, Any]) -> list[dict[str, Any]]:
-    """Append copied traits for reviewed owned IDs without mutating either input.
-
-    The compiler supplies source/hash-gated ``owned_ids``. ``numbers`` is part
-    of the shared context, but these traits accept literal typed numbers
-    only. A malformed owned spec raises through the strict transform.
-    """
+def compile_passives(passives, info, numbers_by_source):
+    """Append traits once in ownership order. Only their level gates vary by source."""
     if not isinstance(passives, list):
         raise ValueError("compile_passives requires a passive-row list")
     owned_ids = info.get("owned_ids", [])
@@ -235,16 +168,17 @@ def _compile_passive_traits(passives: list[dict[str, Any]], info: dict[str, Any]
             specs = fill(specs, picked)
         traits = [trait for spec in specs for trait in spec["passive_traits"]]
         seen: set[tuple[str | None, ...]] = set()
+        level = numbers_by_source.get(feature_id, info["numbers"])["cl"]
         for value in traits:
             trait = _validated_trait(value, feature_id)
             one = (trait["kind"], str(trait.get("self")), trait.get("mode"), trait.get("from_cl"), *trait.get("purposes", ()))
             if one in seen:
                 raise ValueError(f"Invalid passive traits for {feature_id}: repeated kind {trait['kind']}")
             seen.add(one)
-            if trait.get("from_cl", 0) > info["numbers"]["cl"]:
+            if trait.get("from_cl", 0) > level:
                 continue
             if "hover_from_cl" in trait:
-                trait = {**trait, "hover": trait["hover_from_cl"] <= info["numbers"]["cl"]}
+                trait = {**trait, "hover": trait["hover_from_cl"] <= level}
             requires = trait.get("requires_owned_ids") or []
             if not set(requires).issubset(set(owned_ids)):
                 continue  # a prerequisite clause, checked once here from the owned set

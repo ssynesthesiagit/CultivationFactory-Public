@@ -2345,7 +2345,7 @@ def _spend_generic(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
         _run_generic_effects(engine, actor, actor, row, row["pay_effects"])
     if not row.get("free"):
         return _notify_reaction_committed(engine, actor, row)
-    if any(cost_dict(cost).get("amount") for cost in row.get("costs") or []):
+    if not row.get("while_incapacitated") and any(cost_dict(cost).get("amount") for cost in row.get("costs") or []):
         from .activation_payments import reaction_completed
         return reaction_completed(engine, actor, row["feature_id"], consumes_reaction=False)
     return True
@@ -4285,6 +4285,8 @@ def _generic_damage_responses(engine: Any, target: Any, attacker: Any | None, pe
     once-per limit) -- a paid answer no longer silences a free one. (pending, fired)."""
     fired, reacted = False, free_only
     for row in _ordered_generic_rows(engine, target.entity_id, "damaged", attacker):
+        if not pending:
+            break
         with _row_guard(engine, target, attacker, row):
             if (reacted and not row.get("free")) or not _can_trigger(engine, target, row) or not _generic_affordable(engine, target, row):
                 continue
@@ -4446,6 +4448,8 @@ def _damage_window(engine: Any, target: Any, pending: int, reaction_depth: int, 
                     _run_generic_effects(engine, target, zero_attacker, row, held["effects"])
     from .pending_damage import prepare
     prepare(engine, pending, getattr(engine, '_active_intent', None))
+    if not pending:
+        return 0
     attacker = engine.state.actors.get(source_actor_id) if source_actor_id else None
     damage_info = {"ranged": None, "pending": pending}
     for row in _rows(engine, target.entity_id, "damage_reduction"):
@@ -4742,7 +4746,8 @@ def on_save(engine: Any, target: Any, ability: str, dc: int, roll: Any, source_i
         flag = f"typed_rescue_round:{row['feature_id']}"
         reaction = row["reaction"] and not (row.get("shared") and owner.turn_flags.get(flag) != engine.state.round_number)
         from .needle import incapacitated
-        if row.get("spare") and incapacitated(owner):
+        while_incapacitated = (row.get("spare") or row.get("success") and not reaction) and incapacitated(owner)
+        if while_incapacitated:
             reaction = False
         if reaction and not _can_react(engine, owner, row):
             continue
@@ -4777,7 +4782,7 @@ def on_save(engine: Any, target: Any, ability: str, dc: int, roll: Any, source_i
                 spend_reaction(engine, owner, row, notify=False)
             else:
                 owner.turn_flags[flag] = engine.state.round_number
-            if row["cost"] and not reaction_completed(engine, owner, row["feature_id"], consumes_reaction=reaction):
+            if row["cost"] and not while_incapacitated and not reaction_completed(engine, owner, row["feature_id"], consumes_reaction=reaction):
                 continue
             if reaction:
                 _notify_reaction_committed(engine, owner, row)
@@ -5235,6 +5240,13 @@ def _offer_technique_reaction(engine: Any, reactor: Any, actor: Any, kind: str, 
             penalty = sum(_generic_amount(engine, reactor, row, e) for e in penalty_effects)
             save_bonus = sum(_generic_amount(engine, reactor, row, e) for e in save_bonus_effects)
             ac_amount = sum(_ac_amount(engine, reactor, row, e) for e in ac_effects)
+            screen = next((e for e in effects if e.get("behind_ft")), None)
+            if screen:
+                from .stealth import sees
+                from .mythic import KEY
+                if not _technique_types(used) or not sees(engine, reactor, actor) or used["source"].startswith(KEY):
+                    continue
+                handled.append(screen)
             cover = next((e for e in effects if e.get("cover_hits")), None)
             if cover:
                 from .kept_kinds import kept
@@ -5256,6 +5268,14 @@ def _offer_technique_reaction(engine: Any, reactor: Any, actor: Any, kind: str, 
                 if not _spend_generic(engine, reactor, row):
                     continue
                 spend_reaction(engine, reactor, row)
+                if screen:
+                    cut = _generic_amount(engine, reactor, row, screen)
+                    cells = set(engine._actor_cells(reactor))
+                    cuts = used.setdefault("reaction_damage_cuts", {})
+                    for target in pending["context"].targets:
+                        if target is reactor or (engine._distance_actor_to_actor(reactor, target) <= screen["behind_ft"]
+                                and cells.intersection(engine.grid.ray_cells(actor.position, target.position)[1:-1])):
+                            cuts[target.entity_id] = cuts.get(target.entity_id, 0) + cut
                 if cover:
                     from .kept_kinds import spent
                     kind_hit = matches[0].upper()
@@ -5291,6 +5311,7 @@ def _offer_technique_reaction(engine: Any, reactor: Any, actor: Any, kind: str, 
                 _run_generic_effects(engine, reactor, actor, row, rest, intent)
                 engine._append_event("REACTION_RESOLVED", row["feature_id"], actor_id=reactor.entity_id, target_ids=(actor.entity_id,),
                                      payload={"checkpoint": "TECHNIQUE_DECLARED", "kind": kind, "attack_penalty": penalty,
+                                              **({"reduction": cut} if screen else {}),
                                               "save_bonus": save_bonus, "ac_bonus": ac_amount, "disadvantage": disadvantage})
                 reacted = reacted or not row.get("free")  # one Reaction to a technique; free responses still answer it
 

@@ -2799,6 +2799,17 @@ def _draw_saves(ctx, effect, subjects, ability, dc, fail_branch, success_branch,
                 run_effects(replace(ctx, target=subject, targets=[subject]), instead["effects"])
                 continue
         fail_effects = fail_branch
+        if cut := ctx.typed.get("reaction_damage_cuts", {}).pop(subject.entity_id, 0):
+            # Only this recipient's share of the common roll changes, before its save and riders.
+            from .damage_cache import effect_cache_key
+            packet = next((r for r in fail_branch if r["type"] == "damage"), None)
+            if packet:
+                amount, kind = damage_roll(ctx, packet)
+                if amount <= cut:
+                    continue
+                reduced = dict(packet)
+                ctx.damage_cache[effect_cache_key(ctx.damage_cache, reduced)] = (amount - cut, kind)
+                fail_effects = [reduced if r is packet else r for r in fail_branch]
         if effect.get("augment_save"):
             from .pulses import augment
             fail_effects = augment(ctx, subject, fail_branch)

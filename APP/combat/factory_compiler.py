@@ -2807,7 +2807,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
 
     from .source_compilation import compile_passives
     blocks["passives"] = compile_passives(blocks["passives"],
-        {"owned_ids": ids, "numbers": numbers, "owner_sheet": owner_sheet, "mechanics": mechanics}, subpath_numbers)
+        {"owned_ids": ids, "numbers": numbers, "mechanics": mechanics}, subpath_numbers)
     always_on_ac, armor_choice_ac = armour.sheet_ac_bonuses(owner_sheet, kit, mods, blocks["passives"])
     # Features that print "your Armor Class equals ..." state an alternate calculation, not a bonus (owner
     # amendment R1), so they are resolved here and handed to armour.armor_class to choose between instead of
