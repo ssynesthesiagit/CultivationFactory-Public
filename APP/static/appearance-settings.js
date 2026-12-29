@@ -1,8 +1,8 @@
 /* Settings > Appearance.
  *
- * Changes apply to the whole page at once as a live preview; "Save appearance" keeps them on this
- * device (window.TianxiaAppearance from /static/appearance-boot.js does the storing and applying).
- * "Undo changes" returns to the last saved look. Text that becomes hard to read (below the WCAG
+ * Every change is shown and kept on this device at once (window.TianxiaAppearance from
+ * /static/appearance-boot.js does the storing and applying), so the other pages open in it too.
+ * Text that becomes hard to read (below the WCAG
  * 4.5:1 contrast ratio) is listed under the preview in plain words.
  */
 (function () {
@@ -13,8 +13,6 @@
 
   var MIN_CONTRAST = 4.5;
   var draft = A.load();
-  var saved = JSON.stringify(draft);
-  var failed = null;  // the look the browser last refused to store (storage full or blocked)
 
   var cards = Array.prototype.slice.call(screen.querySelectorAll(".style-card"));
   var pickers = Array.prototype.slice.call(screen.querySelectorAll("input[data-colour]"));
@@ -23,8 +21,6 @@
   var motionBox = document.getElementById("appearanceReduceMotion");
   var contrastBox = document.getElementById("appearanceContrast");
   var saveState = document.getElementById("appearanceSaveState");
-  var saveButton = document.getElementById("appearanceSave");
-  var undoButton = document.getElementById("appearanceUndo");
 
   // What each checked pair means to a player.
   var PAIRS = [
@@ -65,16 +61,6 @@
     sizeSelect.value = draft.textSize;
     motionBox.checked = draft.reduceMotion;
     renderContrast();
-    var dirty = JSON.stringify(draft) !== saved;
-    var stored = null;
-    try { stored = localStorage.getItem(A.KEY); } catch (e) { /* storage blocked */ }
-    var refused = dirty && failed === JSON.stringify(draft);
-    saveState.textContent = refused
-      ? "Couldn't save on this device: the browser refused to store it (its storage may be full or blocked). You see this look only until you leave or reload this page; other tabs and your next visit still use the saved look."
-      : dirty ? "Not saved yet: other tabs and your next visit still use the saved look."
-      : (stored ? "Saved on this device." : "Using the default style (Night Lacquer). Nothing saved yet.");
-    saveState.classList.toggle("is-dirty", dirty);
-    undoButton.disabled = !dirty;
   }
 
   function renderContrast() {
@@ -106,6 +92,8 @@
 
   function update(change) {
     change(draft);
+    saveState.textContent = A.store(draft) ? "Saved on this device."
+      : "Couldn't save on this device: the browser refused to store it (its storage may be full or blocked). You see this look only until you leave this page.";
     draft = A.apply(draft);
     render();
   }
@@ -134,22 +122,10 @@
   fontSelect.addEventListener("change", function () { update(function (d) { d.headingFont = fontSelect.value; }); });
   sizeSelect.addEventListener("change", function () { update(function (d) { d.textSize = sizeSelect.value; }); });
   motionBox.addEventListener("change", function () { update(function (d) { d.reduceMotion = motionBox.checked; }); });
-  saveButton.addEventListener("click", function () {
-    draft = A.clean(draft);
-    if (A.store(draft)) { saved = JSON.stringify(draft); failed = null; }
-    else failed = JSON.stringify(draft);
-    draft = A.apply(draft);
-    render();
-  });
-  undoButton.addEventListener("click", function () {
-    draft = A.apply(A.load());
-    render();
-  });
   // Saved from another tab (for example the table's style picker): show it here.
   window.addEventListener("storage", function (event) {
     if (event.key !== A.KEY) return;
     draft = A.load();
-    saved = JSON.stringify(draft);
     render();
   });
 
