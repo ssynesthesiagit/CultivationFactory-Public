@@ -52,7 +52,7 @@ def taken(world) -> set[str]:
 def alone(scene) -> dict[str, dict]:
     """Those of them that the character knows of, nobody has come through, and nobody is in."""
     knows = {row["name"] for row in scene.world.rows("SELECT name FROM thing WHERE kind='place' AND id IN (SELECT thing FROM knows WHERE who=?)", scene.actor["id"])}
-    return {title: road for title, road in found(scene).items() if title in knows - taken(scene.world) and "shut" not in road}
+    return {title: road for title, road in found(scene).items() if title in knows - taken(scene.world) and "shut" not in road and "welcome" not in road}
 
 
 def shut(road: dict, one: dict) -> bool:
@@ -133,6 +133,8 @@ def there(world, region: str, road: dict) -> dict:
         settle(world, road["house"])
     powers.sits(world, region, road["title"])
     place = kept(world, region, road["title"], road["about"], road.get("keeper"), {"level": road["level"]})
+    if "breath" in road and "welcome" not in road:
+        world.change(place["data"]["keeper"], place=None)  # the host is at the bottom, not at the mouth
     if "house" not in road:
         settle_city(world, region, road["title"])
     return place

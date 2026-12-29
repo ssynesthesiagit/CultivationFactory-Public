@@ -42,7 +42,7 @@ RULES = "It is ruled by the {house}, {kind}, and at their head stands {head}, {r
 def read(region: str, kind: str) -> dict[str, dict]:
     """The roads, cities and places on no map of a land."""
     file = mortal.REGIONS / f"{region}_{kind}.md"
-    return {} if kind == "deep" and not file.exists() else _read(file.read_text(encoding="utf-8"))
+    return {} if kind in ("deep", "springs") and not file.exists() else _read(file.read_text(encoding="utf-8"))
 
 
 def _read(text: str) -> dict[str, dict]:
@@ -54,6 +54,8 @@ def _read(text: str) -> dict[str, dict]:
         notes = dict(line.split(": ", 1) for line in more if line and not line.startswith("- "))
         one = {"title": title, "level": int(level), "by": by, "keeper": keeper, "about": about, "lines": [line[2:] for line in more if line.startswith("- ")], "gate": notes.get("Gate", ""), "grounds": notes.get("Grounds", "")}
         out[title] = one | ({"at": [*map(float, spot[0].split())]} if spot else {"teaches": notes["Left there"]})
+        if "Breath" in notes:
+            out[title].update(breath=notes["Breath"].split(" | "), peace=notes["Peace"], grows=notes["Grows"], found=notes["Found"])
         if rooms:
             out[title].update(whose=notes["Who"], rule=notes["Rule"], rooms=[])
             for room in rooms:

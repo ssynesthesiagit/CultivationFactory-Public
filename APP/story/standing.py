@@ -14,7 +14,7 @@ import re
 
 from combat import realm_bands
 
-from . import arts, atlas, bands, beasts, book, caves, cores, dao, days, families, forming, heights, herbs, hidden, insight, manuals, meets, mind, mortal, realm, roads, scars, sect, signs, treasures, trial
+from . import arts, atlas, bands, beasts, book, caves, cores, dao, days, families, forming, groves, heights, herbs, hidden, insight, manuals, meets, mind, mortal, realm, roads, scars, sect, signs, springs, treasures, trial
 from .world import DAY, HOUR, clock_label, listed
 
 PASSAGES, SPOILT = 4, 2  # how long an errand is, and the failed rolls that spoil it
@@ -404,7 +404,7 @@ def take(scene, marks: list[dict], title: str) -> str:
     kind = _terms(scene, errand, hired)
     town = world.town(world.named(back, "place")["id"])
     if road := "at" in errand:
-        far, by, how = atlas.sets_out(scene, marks, errand, foot, 2) if atlas.away(scene, errand) else (0, "", "")
+        far, by, how = atlas.sets_out(scene, marks, errand, foot, 1 if "breath" in errand else 2) if atlas.away(scene, errand) else (0, "", "")
         place = roads.there(world, scene.land["key"], errand)
         scene.passes(world.now + far * DAY)
     if "waits" in errand and not far and not (sits := world.thing(errand["waits"]))["state"]:
@@ -547,6 +547,8 @@ def _ends(scene, on: dict, name: str, stumbles: int) -> tuple[str, str]:
     if won and deep:  # it is where they are by now, and nobody has to write it down as something new
         with scene.world.saving():
             scene.world.change(on["find"], holder=scene.place["id"])
+    if won and "breath" in errand:
+        return springs.FIRST.format(all=listed(scene.living), name=name, teaches=errand["teaches"], what=treasures.told([scene.world.thing(on["find"])])) + springs.room(errand), ""
     end = kind["won" if won else "lost"].format(**kind | {"name": name, "pay": _worth(kind, errand)} | ({"teaches": errand["teaches"], "what": treasures.told([scene.world.thing(on["find"])])} if deep else {}))
     if "pay" not in kind and not far and "back" not in errand:
         return THEN.format(end=end), ""
@@ -614,8 +616,8 @@ def after(scene, called: list[list[str]], stumbles: int, fell: bool, look: bool 
         return marks
     del data["errand"]
     _part(world, on)
-    world.set("clock", max(world.now, on["until"]) + back)
     done = not left and _done(scene, on)
+    world.set("clock", max(world.now, on["until"]) + (0 if done and "breath" in errand else back))
     if "level" in on:
         return marks + _home(scene, errand, done, on)
     if "own" in errand:
@@ -670,9 +672,12 @@ def alone(scene, one: dict) -> None:
 def _home(scene, road: dict, done: bool, on: dict) -> list[dict]:
     """Back from a far place, with whatever they have found there."""
     one, marks = scene.actor, []
-    scene.on_go(marks, on["back"])
-    for each in scene.living if on["days"] else ():
-        mortal.rest(each, True)
+    if done and "breath" in road:
+        springs.receive(scene, road)
+    else:
+        scene.on_go(marks, on["back"])
+        for each in scene.living if on["days"] else ():
+            mortal.rest(each, True)
     if not done:
         if "beast" in road:
             scene.world.change(road["beast"], place=None)
@@ -685,9 +690,11 @@ def _home(scene, road: dict, done: bool, on: dict) -> list[dict]:
     if "teaches" in road:
         scene.hand(marks, scene.world.thing(on["find"]), one)
         one["data"]["lesson"] = road["teaches"]  # the next practice takes a day (arts.practise)
-        roads.marked(scene, road, shut=one["name"])
-        scene.world.note(roads.there(scene.world, scene.land["key"], road)["id"], roads.SHUT.format(name=one["name"]))
-    scene.world.happened(f"{one['name']} has been to {road['title']} and has come back.", place=scene.place["id"], region=scene.party["region"], reach="region", about=scene.ids)
+        if "breath" not in road:
+            roads.marked(scene, road, shut=one["name"])
+            scene.world.note(roads.there(scene.world, scene.land["key"], road)["id"], roads.SHUT.format(name=one["name"]))
+    if "breath" not in road:
+        scene.world.happened(f"{one['name']} has been to {road['title']} and has come back.", place=scene.place["id"], region=scene.party["region"], reach="region", about=scene.ids)
     return [*marks, {"type": "got", "text": f"Came through {road['title']}"}, *(mark for each in scene.living for mark in gain(each, roads.WORTH * road["level"]))]
 
 
@@ -970,7 +977,17 @@ def left(one: dict) -> int:
 
 def _quiet(scene) -> bool:
     """Whether somebody can sit here for hours without looking up: at home, or in a town."""
-    return home(scene) or bool(scene.city)
+    return home(scene) or bool(scene.city) or bool(springs.here(scene))
+
+
+def hour(scene, one: dict, chamber: bool = False, grove: bool = False) -> int:
+    """What this place gives this cultivator in an hour."""
+    if spring := springs.here(scene):
+        path = spring["breath"][0]
+        twice = one["id"] in spring["welcome"] and (path == "any" or any(name.lower().split()[0] == path for name in one["body"]["paths"]))
+    else:
+        twice = chamber or grove or home(scene) and caves.held(scene.world, scene.actor)
+    return one["body"]["level"] * (2 if twice else 1)
 
 
 def called(scene, chosen: str, ask) -> str:
@@ -979,7 +996,7 @@ def called(scene, chosen: str, ask) -> str:
     return insight.named(scene.actor, key, min(int(hours), left(scene.actor)), dao.every()[dao.leads(scene.actor)]["nature"], ask)
 
 
-def cultivate(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
+def cultivate(scene, marks: list[dict], chosen: str, answer: str = "") -> tuple[dict | None, str]:
     """Hours of gathering qi, up to ten between two nights. Each brings attainment, twice as much in a room of one's own or in a chamber that is paid for, and two bring the qi back that was spent.
     Whoever goes with them sits as long. ``chosen``: the name of the insight that may come of it, the hours, what they turn over meanwhile, and "chamber" for whoever pays for one."""
     one, kind, world = scene.actor, of(scene), scene.world
@@ -1003,6 +1020,7 @@ def cultivate(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
         sits = f"sat down in a room of their own, {cave}"
     if where == "chamber" or cave:
         scene.on_go(marks, kind["chamber"] if where == "chamber" else cave)
+    gift = groves.use(scene, marks, answer) if answer else ""
     scene.on_time(marks, many(hours))
     back = ""
     for each in scene.living:
@@ -1010,12 +1028,12 @@ def cultivate(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
             if mortal.sits(each, long) and each is one:
                 back = f" All of their {' and '.join(one['body']['pools'])} is back."
                 marks.append({"type": "heal", "text": f"All of your {' and '.join(one['body']['pools'])} is back"})
-            marks += gain(each, long * each["body"]["level"] * (2 if where == "chamber" or cave else 1))
+            marks += gain(each, long * hour(scene, each, where == "chamber", bool(gift) and each is one))
     roll, over = None, ""
     if this := insight.turned(one, key):
         roll, got, over = insight.dawns(one, this, hours, name)
         marks += got
-    return roll, CULTIVATES.format(name=one["name"], where=sits, hours=many(hours), back=back, when=clock_label(world.now), nature=dao.every()[dao.leads(one)]["nature"], over=over)
+    return roll, CULTIVATES.format(name=one["name"], where=sits, hours=many(hours), back=back, when=clock_label(world.now), nature=dao.every()[dao.leads(one)]["nature"], over=over) + (f" ({gift})" if gift else "")
 
 
 def sits(scene) -> dict | None:
@@ -1024,7 +1042,7 @@ def sits(scene) -> dict | None:
     if not one["body"]["pools"]:
         return None
     kind, here = of(scene), home(scene)
-    return {"left": left(one), "hour": one["body"]["level"], "cave": here and caves.held(scene.world, one), "chamber": here and kind.get("chamber"), "watch": 0 if _quiet(scene) else WATCH,
+    return {"left": left(one), "hour": hour(scene, one), "grove": groves.sits(scene), "cave": here and caves.held(scene.world, one), "chamber": here and kind.get("chamber"), "watch": 0 if _quiet(scene) else WATCH,
             "back": not one["data"].get("filled"), "bonus": mortal.able(one, "Cultivation")[2], "mulls": insight.view(one)}
 
 

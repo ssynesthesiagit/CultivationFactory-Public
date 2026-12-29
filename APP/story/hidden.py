@@ -3,7 +3,7 @@
 Nobody speaks of them, and nobody can set out for one. Somebody stumbles on one, on the long way from one town to another (crossing.py) or, once
 in a great while, around the corner from where they are (pace.py). Which of them it is has nothing to do with who finds it, so most are far beyond
 whoever does. What one sees at the mouth says as much, and nothing else does. From then on it lies in this world, for whoever knows of it, and is
-gone into like a far place (roads.py), until somebody comes through it. One in three is a fold (folds.py). Of the rest, one in four goes room by room (``regions/*_deep.md``),
+gone into like a far place (roads.py), until somebody comes through it. One in three is a fold (folds.py). Of the rest, one in four goes room by room (``regions/*_deep.md`` and ``*_springs.md``),
 and the others are in ``regions/*_hidden.md``.
 """
 from __future__ import annotations
@@ -44,7 +44,7 @@ def new(scene) -> dict:
     land = scene.land["key"]
     one = falls(folds.OFTEN) and folds.new(scene)
     if not one and falls(DEEP):
-        places = atlas.read(land, "deep")
+        places = atlas.read(land, "deep") | atlas.read(land, "springs")
         if free := sorted(places.keys() - scene.world.setting("found", {}).keys()):
             one = places[scene.world.fresh.unheard(free) or mortal.chance.choice(free)]
     one = one or scene.world.fresh.take(land, "hidden")
@@ -55,7 +55,7 @@ def mouth(scene, one: dict) -> str:
     return (folds.MOUTH if "entry" in one else MOUTH).format(**one, name=scene.actor["name"])
 
 
-def lies(scene, one: dict, at: list, near: bool = False) -> None:
+def lies(scene, one: dict, at: list, near: bool = False) -> int:
     """It is in the world from now on, on this spot of the map, or right beside where they are."""
     world, land, (name, looks) = scene.world, scene.land["key"], one["who"].split(", ", 1)
     place = roads.there(world, land, one)["id"]
@@ -63,6 +63,7 @@ def lies(scene, one: dict, at: list, near: bool = False) -> None:
         world.change(place, place=world.town(scene.place["id"]))
     waits = world.add("person", name, SAT.format(looks=f"{looks.rstrip('.')}.", title=one["title"]), place=place, region=land, data={"level": standing.levels(scene, 1)[0]})
     world.set("found", world.setting("found", {}) | {one["title"]: {**one, "land": land, "at": at, "waits": waits}})
+    return place
 
 
 def corner(scene) -> tuple[str, dict, dict] | None:

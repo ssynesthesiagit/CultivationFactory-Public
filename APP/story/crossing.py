@@ -7,7 +7,7 @@ What the way is like stands in ``regions/*.json`` under "crossings", and what pe
 """
 from __future__ import annotations
 
-from . import atlas, great, meets, mortal, pace, powers, roads, standing, walls, wilds
+from . import atlas, great, groves, meets, mortal, pace, powers, roads, springs, standing, walls, wilds
 from .world import DAY, HOUR, clock_label, listed
 
 ELSEWHERE = "THE OTHER LANDS: {ways}. Whoever wants to go says so, and then the game takes them there."
@@ -58,6 +58,14 @@ def _lands(scene) -> str:
     return "" if scene.leads or not (ways := every(scene)) else ELSEWHERE.format(ways="; ".join(f"{mortal.region(way['to'])['name']}, {_worth(scene, way)}, {way['by']}" for way in ways.values()))
 
 
+def _visits(scene):
+    """Places they can go straight to, without undertaking an errand."""
+    if not standing.of(scene) or scene.leads:
+        return {}
+    return {name: one for name, one in springs.known(scene).items() if name != scene.place["name"] and springs.open_to(scene, one)} | {
+        name: one for name, one in groves.known(scene).items() if name != scene.place["name"] and groves.walk(scene, one)}
+
+
 def meant(scene, words: str) -> dict:
     """What the player's own words can mean, for standing.meant. Whoever does not say that they walk rides, if there is money for it."""
     if great.busy(scene) or scene.stays:
@@ -65,7 +73,7 @@ def meant(scene, words: str) -> dict:
     home = lambda title: " home" * (title == scene.land["map"]["town"])
     lands = {title: (way, mortal.region(way["to"])) for title, way in every(scene).items()}  # called by its whole name: silver is money, and a ladder leads to every loft
     return {title: ("cross", f"{land['name']} {land['native']} {SAILS}", _worth(scene, way)) for title, (way, land) in lands.items() if any(roads.called(name, words) for name in (land["name"], land["native"], *SAILS.split()))} | {
-        title + atlas.walks(words): ("travel", title + home(title), atlas.long(atlas.away(scene, one))) for title, one in (_towns(scene) | wilds.camps(scene)).items() if any(roads.called(name, words) for name in (title, home(title)))}
+        title + atlas.walks(words): ("travel", title + home(title), atlas.long(atlas.away(scene, one))) for title, one in (_towns(scene) | wilds.camps(scene) | _visits(scene)).items() if any(roads.called(name, words) for name in (title, home(title)))}
 
 
 def view(scene) -> list[dict]:
@@ -80,7 +88,7 @@ def cities(scene) -> list[dict]:
     home = atlas.seats(scene.land["key"])[sheet["town"]] | {"by": atlas.where(scene).get("by", "")}
     visited = {home["title"], atlas.here(scene).get("title"), *one.get("been", [])}
     camp = lambda town: {"moves": atlas.SEASON - scene.world.now // DAY % atlas.SEASON, "stops": [atlas.stands(town["at"], season * atlas.SEASON * DAY) for season in range(atlas.YEAR)]}
-    return meets.cards(scene, wilds.cards(scene, [{**{key: town[key] for key in ("title", "about", "by", "days", "walk", "fare", "poor")}, "at": (at := atlas.stands(town["at"], scene.world.now)), "house": "house" in town and {key: town[key] for key in ("sect", "order", "size", "known")}, "been": (been := town["title"] in visited), "here": at == now, "camp": town["grounds"] and camp(town), "power": powers.card(scene.world, scene.land["key"], town["title"], been), "gate": walls.told(scene, town)}
+    return meets.cards(scene, wilds.cards(scene, [{**{key: town[key] for key in ("title", "about", "by", "days", "walk", "fare", "poor")}, "at": (at := atlas.stands(town["at"], scene.world.now)), "house": "house" in town and {key: town[key] for key in ("sect", "order", "size", "known")}, "been": (been := town["title"] in visited), "here": at == now and not scene.place["data"].get("spring"), "camp": town["grounds"] and camp(town), "power": powers.card(scene.world, scene.land["key"], town["title"], been), "gate": walls.told(scene, town)}
             for town in (home | atlas.told(scene, home), *atlas.known(scene, atlas.cities(scene.land["house"])))]))
 
 
@@ -96,14 +104,22 @@ def _pays(scene, marks: list[dict], fare: int, works: str) -> str:
 def travels(scene, marks: list[dict], title: str) -> str:
     """Take everybody in the party to another city of this land, or home. Returns what the game master is told."""
     title, way = atlas.how(title)
-    world, one, land, town, leaves = scene.world, scene.actor, scene.land, (_towns(scene) | wilds.camps(scene))[title], atlas.where(scene)
-    who, back = listed(scene.living), town["at"] == land["map"]["home"]
+    world, one, land, leaves = scene.world, scene.actor, scene.land, atlas.where(scene)
+    if not (town := (_towns(scene) | wilds.camps(scene) | _visits(scene)).get(title)):
+        return ""
+    if "gift" in town:
+        return groves.arrive(scene, marks, town, groves.walk(scene, town))
+    who, back = listed(scene.living), title == land["map"]["town"]
     town = town | {"by": (leaves if back else land["map"] if leaves else town)["by"]}
     fare = atlas.passage(atlas.away(scene, town), way)[1]
     goes = atlas.WALKS if any(each["data"]["coin"] < fare for each in scene.living) else way
     if met := wilds.meets(scene, marks, town, leaves.get("title") or land["map"]["town"], goes):
         return met
     far, by, how = atlas.sets_out(scene, marks, town, way)
+    if "welcome" in town:
+        if far:
+            scene.passes(world.now + far * DAY)
+        return springs.visit(scene, marks, town, far, by, how)
     if "band" in town:
         scene.passes(world.now + far * DAY)
         return wilds.arrives(scene, marks, town, far, by, how)

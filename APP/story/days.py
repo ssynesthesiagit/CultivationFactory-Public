@@ -149,13 +149,22 @@ def _signs(world: World, land: dict, day: int) -> None:
     """Every few days the next sign of something that is secretly true. A few secrets at a time show themselves to the end before others begin."""
     if mortal.chance.random() >= SIGNS:
         return
+    if text := sign(world, land):
+        world.happened(text, place=world.named(land["start"], "place")["id"], region=land["key"], reach="region", at=day * DAY)
+
+
+def sign(world: World, land: dict, town: str = "") -> str:
+    """The next sign, as news or for somebody looking at just one town."""
     truths, shown = " ".join(world.setting("truths").values()), world.setting("signs") or {}
     left = {answer: signs[shown.get(answer, [0])[0]:] for answer, signs in book.signs(land["key"]).items() if answer in truths}
+    if town and town != land["map"]["town"]:
+        left = {answer: signs for answer, signs in left.items() if town in answer or signs and town in signs[0]}
     begun, new = ([answer for answer, signs in left.items() if signs and (answer in shown) == known] for known in (True, False))
     if among := begun if len(begun) >= AT_ONCE else begun + new:
         answer = mortal.chance.choice(among)
-        world.happened(left[answer][0], place=world.named(land["start"], "place")["id"], region=land["key"], reach="region", at=day * DAY)
         world.set("signs", shown | {answer: [shown.get(answer, [0])[0] + 1]})
+        return left[answer][0]
+    return ""
 
 
 def _meeting(world: World, land: dict, at: int) -> None:
