@@ -12,7 +12,7 @@ import json
 import random
 import re
 
-from . import arts, atlas, bands, beasts, bets, book, calling, caves, cities, cores, crossing, danger, dao, days, doors, families, fight, forming, great, groves, halls, heights, herbs, insight, journal, manuals, meets, mind, mortal, mysteries, peoples, powers, roads, roots, scars, sect, signs, souls, spirits, springs, standing, stones, tales, treasures, walls
+from . import arts, atlas, bands, beasts, bets, book, calling, caves, cities, cores, courses, crossing, danger, dao, days, doors, families, fight, forbidden, forming, great, groves, halls, heights, herbs, insight, journal, manuals, meets, mind, mortal, mysteries, peoples, powers, roads, roots, scars, sect, signs, souls, spirits, springs, standing, stones, tales, treasures, walls
 from .world import COUNT, DAY, DEEP, GONE, HOUR, World, clock_label, named, plain, recaps, tale, without
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -577,7 +577,7 @@ class Scene:
                        + ". People may talk about them. They never appear, speak or act in this story.")
         if news := self.news():
             out.append("NEWS OTHERS CAUSED, talked about here by now. Let someone mention it if it fits.\n"
-                       + "\n".join(f"- {row['id']}: {row['text']} ({ago(world.now - row['at'])}, {world.thing(row['place'])['name']})" for row in news))
+                       + "\n".join(f"- {row['id']}: {courses.news(self, row)} ({ago(world.now - row['at'])}, {world.thing(row['place'])['name']})" for row in news))
 
         out.append("RECORDS\n\nTHE CHARACTER ACTING\n" + self.sheet(self.actor))
         out += ["ALSO IN THE PARTY, played by someone else\n" + self.sheet(one) for one in self.living if one["id"] != self.actor["id"]]
@@ -625,6 +625,8 @@ class Scene:
         shown, pages = self.shown
         out = [self.person(one, True, meaning) for one in self.apart if named(one["name"], action)] + self._ways(action, meaning, shown) + [f"- {text}" for text in self._older(action, meaning, shown)] + list(self.pages([ref for ref in self.asked(action, meaning) if ref not in pages], MORE).values())
         out += families.asked(self, action)
+        out += courses.here(self, action)
+        out.append(forbidden.page(self, self.last + " " + action))
         return "MORE RECORDS AND PAGES THAT MAY MATTER NOW\n" + "\n".join(out) + "\n\n" if out else ""
 
     def _ways(self, action: str, meaning, shown: set[int]) -> list[str]:
@@ -799,7 +801,10 @@ class Scene:
             if "project" in one["data"]:
                 self.world.bodies.bears(one, treasures.among(self.items(one["id"])))
         for one in (*self.players, self.party):
-            self.world.change(one["id"], data=one["data"], place=self.place["id"], region=self.party["region"])
+            if one["state"] == "dead" and "entered" in one["data"]:
+                self.world.change(one["id"], data=one["data"])
+            else:
+                self.world.change(one["id"], data=one["data"], place=self.place["id"], region=self.party["region"])
         for one in self.world.things("kind='person' AND state='' AND json_extract(data,'$.bound') IN (SELECT value FROM json_each(?))", str(self.ids)):  # a bonded spirit is where its friend is
             self.world.change(one["id"], place=self.place["id"], region=self.party["region"])
 
@@ -831,14 +836,15 @@ class Scene:
         found = self._known(name, "place")
         if found and found["data"].get("spring") and (name not in springs.known(self) or not springs.open_to(self, springs.known(self)[name])):
             return
-        if not walls.lets(self, marks, world.thing(world.town(found["id"]))["name"] if found else inside):
+        heard = found and found["kind"] == "rumour"  # nobody has said yet where it lies
+        if not walls.lets(self, marks, world.thing(world.town(found["id"]))["name"] if found and not heard else inside):
             return
-        if not found:
+        if not found or heard:
+            around, towns = world.town(self.place["id"]), atlas.towns(self.land["key"])
             parent = self._known(inside, "place") if inside else None
-            if not parent and inside:
-                parent = world.thing(world.add("place", inside, region=self.party["region"]))
-            parent_id = parent["id"] if parent else world.town(self.place["id"])
-            found = world.thing(world.add("place", name, about, place=parent_id, region=self.party["region"]))
+            if inside and (not parent or parent["kind"] == "rumour"):
+                parent = {"id": self._lies(parent, inside, "", None if inside in towns else around)}
+            found = world.thing(self._lies(found, name, about, None if name in towns else parent["id"] if parent else around))
             treasures.perhaps(world, treasures.LIES, int(not self.city and world.town(found["id"]) != world.town(world.named(self.land["start"], "place")["id"])), found["id"], self.party["region"])  # what lies about in a town is mortal
         elif about and not found["about"]:
             world.change(found["id"], about=about)
@@ -852,6 +858,13 @@ class Scene:
             for one in self.living:
                 one["data"]["been"] = list({*one["data"].get("been", []), town["title"]})
         world.learns(self.ids, found["id"])
+
+    def _lies(self, heard: dict | None, name: str, about: str, where: int | None) -> int:
+        """A new place, or one only heard of until now. Without the place that it lies in, whoever goes there would be back at home on the map."""
+        if not heard:
+            return self.world.add("place", name, about, place=where, region=self.party["region"])
+        self.world.change(heard["id"], about=about or heard["about"], place=where)
+        return heard["id"]
 
     def _known(self, name: str, kind: str) -> dict | None:
         """The record of this kind with this name; something only heard of until now becomes one."""
@@ -1078,6 +1091,7 @@ class Scene:
         self.world.change(one["id"], f"Died: {what}", state="dead", place=self.place["id"])
         self.world.happened(f"{one['name']} died at {self.place['name']}: {what}.", place=self.place["id"], region=self.party["region"],
                             reach="town", about=[*self.ids, *(person["id"] for person in self.people())])
+        forbidden.lost(self, one)
         standing.alone(self, one)
 
     def on_heal(self, marks, who, *_) -> None:

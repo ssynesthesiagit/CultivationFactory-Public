@@ -285,6 +285,8 @@ def cards_of_camps(scene) -> list[dict]:
     out = []
     for name, camp in camps(scene).items():
         crew = bands.every(scene.land["key"])[camp["band"]]
+        if crew.get("rim"):
+            continue
         boss = scene.world.thing(bands.heads(scene.world, camp["band"])["boss"])
         work = standing.camp(scene, crew) if boss else []
         out.append(camp | atlas.told(scene, camp) | {"here": name == atlas.where(scene).get("title"), "boss": boss and boss["name"], "jobs": [{key: job[key] for key in ("title", "about")} for job in work]})

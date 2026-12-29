@@ -11,20 +11,23 @@ from .world import DAY, HOUR, clock_label, listed
 LAW = "{title}, {by}. {see} What it does: {does} What it asks: {asks} Who keeps it: {keeps}"
 HERE = "This holds for everybody alike. Show it in what happens. Tell only what they can see or find out. {limit}"
 ARRIVE = "({who} walked {by} to {title}. It took {took}. It is {when}. Show the place close up, and whoever keeps it if they are there. {met})"
-JUDGE = """Do they use the place in the way that works? NO if they merely ask or look, or do not do what works. GIVEN if they do it and give what it asks. If they take without giving, answer TAKEN | a short name for the mark in their body | how it begins to feel, from the example of the price.
+JUDGE = """Do they use the place in the way that works? NO if they merely ask or look, or do not do what works. GIVEN if they do it and give what it asks. What stands in the passage before counts too: whose thing it is, where it came from, what was shown to them. If they take without giving, answer TAKEN | a short name for the mark in their body | how it begins to feel, from the example of the price.
 
 Does: Sit under the mill wheel to cultivate twice as fast.
 Asks: Oil the axle. A boy who left it dry still hears it squeak.
+Before: The wheel turns slowly and squeaks. Nobody is about.
 Deed: I sit under the wheel gathering qi for two hours.
 Answer: TAKEN | The Dry Axle | A squeak in the ear at every turn of the wheel.
 
 Does: The well mends a limb put in it.
 Asks: Give a copper first. A miser lost a finger.
-Deed: I drop a copper into the water and dip my bad foot in.
+Before: "Copper first," the widow says, and holds one out on her palm. "Then the foot."
+Deed: I do as she says.
 Answer: GIVEN
 
 Does: Drink to hear the truth.
 Asks: Leave a ribbon.
+Before: An old man is tying a ribbon to the pump.
 Deed: I ask the old man whether he has ever drunk here.
 Answer: NO"""
 ANSWER = 'root ::= "NO" | "GIVEN" | "TAKEN | " cell " | " cell\ncell ::= [^|\\n]+'
@@ -124,7 +127,7 @@ def judge(scene, words, ask, sits=False):
     one = here(scene)
     if not one or one["gift"] == "odd" or (one["gift"] == "sits") != sits or _used(scene, one):
         return ""
-    answer = ask(JUDGE, f"Does: {one['does']}\nAsks: {one['asks']}\nDeed: {words}\nAnswer:", ANSWER)
+    answer = ask(JUDGE, f"Does: {one['does']}\nAsks: {one['asks']}\nBefore: {scene.last[-600:]}\nDeed: {words}\nAnswer:", ANSWER)
     return answer if answer != "NO" else ""
 
 

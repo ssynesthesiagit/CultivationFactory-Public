@@ -15,12 +15,14 @@ PAGE = """THE CAMP OF {title}, {kind}. {they} Their law: {law}
 {heads}{secret}"""
 BREWS = "{boss} and {second} have come to words before the whole crew. {now} They want to know which side {name} is on."
 BOUT = "({name} calls {boss} out before all of {title}. They agree to one bout until one of them goes down. Whoever wins leads the crew. {fight})"
-LEFT = "({name} has left {title} for good. Tell how the others hear of it and what they make of it.{enemy})"
+LEFT = "({name} has left {title}. Tell how the others hear of it and what they make of it.{enemy})"
 
 
 @lru_cache(maxsize=None)
 def every(land: str) -> dict[str, dict]:
+    from . import forbidden
     out = {}
+    edges = {one["clan"]: one["at"] for one in forbidden.every(land).values() if "opens" not in one}
     for block in re.split(r"^## ", (mortal.REGIONS / f"{land}_bands.md").read_text(encoding="utf-8"), flags=re.M)[1:]:
         head, *work = block.split("### ")
         title, what, *lines = head.strip().splitlines()
@@ -31,9 +33,9 @@ def every(land: str) -> dict[str, dict]:
         for name, (where, about), wrongs in houses.blocks("## " + "## ".join(work)):
             place, hours, danger = where.split(" | ")
             jobs[name] = {"title": name, "place": place, "hours": int(hours), "danger": int(danger), "about": about, "wrongs": wrongs, "who": ""}
-        at = atlas.beside(land, atlas.towns(land)[town]["at"], Random(title), (40, 160))
+        at = edges.get(title) or atlas.beside(land, atlas.towns(land)[town]["at"], Random(title), (40, 160))
         out[title] = one | {"title": title, "kind": kind, "force": how == "force", "town": town, "country": country, "levels": list(map(int, levels.split())), "level": int(level),
-                            "path": {"body": "Body Refining", "qi": "Qi Cultivation", "spirit": "Spirit Awakening"}[path], "at": at, "jobs": jobs}
+                            "rim": title in edges, "path": {"body": "Body Refining", "qi": "Qi Cultivation", "spirit": "Spirit Awakening"}[path], "at": at, "jobs": jobs}
     return out
 
 
@@ -85,6 +87,14 @@ def page(scene) -> str:
     return PAGE.format(**crew, heads="\n".join(lines), secret=f"\nSecret: {crew['now']}" if not row.get("told") and row["second"] == row["deputy"] and row["second"] else "")
 
 
+def takes(scene, title: str) -> bool:
+    """Nobody is tried twice within a few days, nor by a boss who hates them."""
+    from . import fight
+    world, one = scene.world, scene.actor
+    boss = heads(world, title)["boss"]
+    return bool(boss) and one["data"].get("tried", {}).get(title, 0) <= world.now and world.bond(boss, one["id"]) > fight.HATE
+
+
 def test(scene, crew: dict) -> dict:
     title = crew["title"]
     return {"title": f"Join {title}", "own": "crew", "what": title, "place": crew["camp"].partition(" | ")[0], "danger": 2, "hours": 4, "who": "",
@@ -105,6 +115,7 @@ def mate(scene, title: str, joining: bool) -> dict:
 def leaves(scene, marks: list[dict], _="") -> str:
     world, one = scene.world, scene.actor
     title = one["data"].pop("crew")["title"]
+    one["data"].setdefault("tried", {})[title] = world.now + AGAIN * DAY
     lost(world, one["id"])
     row, enemy = heads(world, title), ""
     if every(row["land"])[title]["force"] and (boss := world.thing(row["boss"])):
@@ -168,18 +179,19 @@ def brews(scene) -> dict | None:
             return {"crew": has["title"], "text": BREWS.format(name=scene.actor["name"], now=crew["now"], **{rank: scene.world.thing(row[rank])["name"] for rank in ("boss", "second")})}
 
 
+def rival(scene, title: str) -> dict | None:
+    """The boss, for their second to call out. One who is played has to be there."""
+    row = heads(scene.world, title)
+    if row["second"] == scene.actor["id"] and row["boss"]:
+        boss = scene.world.thing(row["boss"])
+        return boss if boss["kind"] == "person" else next((each for each in scene.living if each["id"] == boss["id"]), None)
+
+
 def challenge(scene, marks, _) -> str:
     from . import fight
-    one, world = scene.actor, scene.world
-    title = of(one)
-    row = heads(world, title)
-    if row["second"] != one["id"] or not (crew := here(scene)) or crew["title"] != title:
+    one, title = scene.actor, of(scene.actor)
+    if not (crew := here(scene)) or crew["title"] != title or not (boss := rival(scene, title)):
         return ""
-    boss = world.thing(row["boss"])
-    if boss["kind"] == "player":
-        boss = next((each for each in scene.living if each["id"] == boss["id"]), None)
-        if not boss:
-            return ""
     told = fight.begins(scene, [[one], [boss]], "bout", True)
     if now := scene.party["data"].get("fight"):
         now["crew"] = title
@@ -238,7 +250,7 @@ def view(scene) -> dict | None:
         if ahead == "second" and (old := scene.world.thing(row["second"])):
             next_ += f" You must reach level {old['data']['level']}." if old["kind"] == "person" else f" {old['name']} holds the place."
     elif rank == "second":
-        next_ = "Call the boss out before the crew. Win one bout and you lead."
+        next_ = "Call the boss out before the crew. Win one bout and you lead." if rival(scene, has["title"]) else f"{scene.world.thing(row['boss'])['name']} leads, and has to be here to be called out."
     else:
         next_ = "You have a tenth of the crew's earnings every week."
-    return has | {"share": SHARES[rank], "next": next_}
+    return has | {"share": SHARES[rank], "next": next_, "rival": rank == "second" and bool(rival(scene, has["title"]))}

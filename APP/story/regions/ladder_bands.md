@@ -1009,3 +1009,171 @@ The riders will buy the greys back for light duty if they can manage a hundred s
 - Ke can lend strength through a rein and has tied six long cords under the stair.
 - The tea buyer wants his money back first and has brought the magistrate's runners.
 - The hands have sold the rails for fodder and the outside edge drops straight into the ditch.
+
+## The Mitten Kin
+snow gatherers | word | Muzhai | snow | 0 5 | 13 body
+Boss: Niu Suying | A round woman of 62 darns gloves over a goose egg. | Her brother died baring his hands to help a doe. She has bought every scrap of his diary except the last.
+Second: Niu Pingshi | A tall man of 29 has white fingertips and a singing voice that carries across the valley. | He found his father's last page. It shows how to call the deer into the garrison's slaughter pens.
+They: Three walkers in veils inspect each other's cuffs against the light before stepping off the path.
+Camp: The Thumb Houses | Felt huts stand in pairs with a small drying shed between them. Children who have never seen Muzhai build its palisade out of knitting pins. Their grandparents sing the names of the dead to time a turn at the drying rack.
+Known: Muzhai drove their grandparents out for sheltering deserters. Every burn ward buys their snow. They have carried it as far as the plain without losing a spoonful.
+Road: A gatherer holds a veil up to the sun and points to a pinhole. {who} asks {name} to sew it shut for a pot of salve. The gatherer's fingers have gone stiff and the last party leaves before the shadow reaches the firs.
+In: The kin lend {name} a needle, wool and a coat with six rents. Mend them and carry a tray of loose snow up the first slope without drawing a single flake through the coat.
+Law: Half the earnings buy grain and wool. The rest goes by days worked, including days nursing the sick. Check a companion's veil before your own and leave the hinds alone. Offenders tend the burn tents without pay until the next thaw.
+Now: The garrison wants the firs for a hunting reserve. Pingshi offers to give them the herd in return for the huts. Suying has called the gatherers together to decide whether to burn the pens tonight.
+### The Missing Thumb
+under the first fir | 2 | 1
+Our fastest picker left a thumb off her mitten to feel which comb was ripe. Now she's stuck to the fork by a ball of snow. Take a warm pot and melt her free. She'll give you the first comb.
+- Her whole weight hangs from the mitten. Her partner has gone for rope and will come back too late.
+- A scout has cut through the fork to make a trap for deer. He offers his ladder for silence.
+- The picker can slip her hand free but refuses to leave the comb she needs to buy her medicine.
+### A Cold Delivery
+at the palisade ditch | 4 | 1
+The charcoal shed burnt down last night. The surgeon wants loose snow before his patients wake. Carry these three combs round the guard post and bring back the wool he owes us. Keep enough for a coat.
+- The surgeon has been arrested for treating exiles. His assistant will pay in blankets from the ward.
+- A guard has a scalded arm and demands a whole comb to let the other two through.
+- One comb holds packed ice. The packer kept the loose snow for her husband's burns.
+### The Missing Deer Note
+above the slaughter pens | 5 | 2
+The soldiers have learnt most of our herd call from a shepherd. Listen from the firs while they practise and come back singing exactly where they go wrong. We'll teach you the low note that scatters a herd.
+- The shepherd sings the last verse correctly when the soldiers leave because his own hind is missing.
+- A soldier recognises the listener's footprints and follows them to find the huts.
+- The captain has brought a tame stag to answer. Its call draws wild bucks into the pens.
+### A Name for Drying
+on the lower snow lip | 6 | 2
+Our drying song lacks a verse because two sisters went down together and only one coat came back. Find the other coat under the lip and read the name stitched inside. Their mother offers a pair of hide boots for certainty.
+- The coat lies across a split in the snow and covers the only firm branch.
+- Both coats bear the elder sister's name. A letter in the lining explains why the younger borrowed it.
+- A glass deer is shedding its winter coat on the spot and will charge anyone smelling of wool.
+### Salt Through the Stakes
+where the firs meet the pens | 8 | 3
+The soldiers shut the gates at dawn and drive the deer against sharpened stakes. Pull out the corner stakes tonight and lay a path of salt through the gap. For every hind that escapes we'll pay a silver piece.
+- The captain has offered the same silver to a gatherer to put the stakes back.
+- A wounded stag blocks the gap and lowers its head at the sound of boots.
+- Meltwater has washed out the ground beyond the corner. The deer will run straight over the lip.
+
+## The Odd Sleeves
+flax dressers | word | Lingjiao | open | 1 6 | 11 qi
+Boss: Duan Fusheng | A square man of 54 wears a yellow left sleeve and a green right one. | His mother cut the commander's tent. He has hidden her stamp because possession of it proves she supplied both sides.
+Second: Duan Xicao | A woman of 34 with close curls sorts loose fibres by rolling them against her cheek. | She has promised the commander's widow a sample from every bolt in exchange for pardons for the whole clan.
+They: Two pickers in felt gaiters hold a blue strip of cotton against every bundle on a mule.
+Camp: The Felt Township | Round huts of beaten wool stand in the lee of the wall. Children born here know Lingjiao from a stitched picture. At dusk the oldest dressers sing the roll of the deserters who died in the first furrow.
+Known: The garrison still hangs their likenesses at the gate. They can dress a company from a hundred separate bolts and trace every sleeve back to its loom.
+Road: A pair of pickers have recognised the army stamp on a bale. {who} offers {name} good felt in exchange for a hand getting it off the mule. The driver wants to take it straight through the field to the besieged camp.
+In: They give {name} a page of the muster roll and a heap of scraps. Match each stamp to its company and dress two guards so a knife through either coat leaves the other whole.
+Law: Each picker keeps one hank in three. The rest feeds the huts and buys ransom for captured kin. Never sell matching pieces to comrades. Never mend a banner. Anyone who does goes to the wall to ransom the next captive alone.
+Now: The commander's widow plans to fence the flax beds once she has the samples. Xicao trusts her seal. Fusheng wants to move the huts before her surveyors arrive, and the old dressers have buried the rolls.
+### The Cuff Test
+at the first row of sticks | 2 | 1
+A merchant offers winter wool for our flax. We think he's selling woven scraps beaten flat to pass for felt. Borrow his sample and prick it against the blue cuffs inside the field. Bring back the truth for a fleece.
+- The merchant's sample is sound. His apprentice hides the false felt under the mule's saddle.
+- A sentry wears one of the matching cuffs and mistakes the prick for a bird bite.
+- Rain has washed the blue out of the right row. The dyer knows it by the smell.
+### The Bill Gatherers
+along the irrigation ditch | 4 | 2
+Our last bone needle split this morning. Bring back three sound bills from the red shanks that died in the frost. Leave the nests alone or we'll lose the birds that keep mice off the flax. Keep the third needle.
+- A hungry widow has boiled the carcasses for broth and offers the bills for a sack of barley.
+- One bird is still breathing. Its mate will follow whoever picks it up.
+- Soldiers crouch in the ditch waiting for a deserter who promised to meet his wife here.
+### A Coat Apiece
+at the breach in the wall | 5 | 2
+Seven recruits have been issued coats cut from one bolt. They'll march into the field at dusk. Get them into our seven odd coats before the sergeant comes back from supper. Their families have put up a month's pay.
+- The sergeant has sewn each recruit's pay into the lining to keep them from running.
+- One recruit is a spy who wants a single arrow to kill all seven.
+- The spare coats bear the colours of a company condemned for desertion. The recruits recognise them.
+### The Flax Boundary
+beside the outer furrow | 7 | 2
+The widow's surveyors are planting posts through our best beds. Find the stone under the roots where the old commander granted our mothers the harvest for life. Take a rubbing before they bury it. We'll give you a share till winter.
+- One mother still lives and will come to the stone if someone carries her chair.
+- The surveyors have hired a cutter to change the grant. His fresh strokes still hold dust.
+- The stone props up a nest full of eggs. Moving it brings both red shanks down.
+### The Deserters' Bedding
+below the arrow slits | 9 | 3
+The garrison has hung our dead men's quilts out for archery practice. Half our elders still sleep under matching scraps. Get the quilts outside the field before the archers muster. Whoever brings them home gets the pick of our shield flax.
+- The archers have orders to practise early because a relief company is due at noon.
+- An elder has come to burn the quilts and cannot get a flame to catch in the draught.
+- A young guard sleeps in the folds after a double watch. He offers the patrol route for a fresh quilt.
+
+## The Shell Widows
+pearl divers | word | Shuangjing | water | 0 6 | 16 spirit
+Boss: Fei Rongye | A woman of 71 with a translucent scalp wears a crab claw over each thumb. | Her spirit mother lives in the innermost street. She has spent thirty years buying brass for an air pipe to it.
+Second: Fei Zhenpu | A thickset man of 42 spits chalk into a folded leaf before speaking. | His wife died laying the first length of pipe. He has sold the next length to buy the divers a winter ashore.
+They: Two divers carry an upturned basket between them and a third taps the shell underneath for cracks.
+Camp: The Keels of Mourning | The half-spirits sleep under overturned boats on the beach. Their children draw the streets of Shuangjing from travellers' tales. A strip of shell down each keel bears the names of divers buried under the reef.
+Known: The well owners drove them out for letting their spirit kin drink first in a drought. They can bring up a pearl without stirring the sand beneath it.
+Road: A string of pearls splits as a mule passes under an overhang. {who} asks {name} to stop the next load and help turn the beasts round before the roof falls. The divers offer a sound pearl from a separate purse.
+In: The divers give {name} a spoon and a clay lamp. Carry the lamp lit under an upturned bowl through the shallows and lift one button with the spoon before the wick goes out.
+Law: Every second pearl goes to households that lost a diver. The finder keeps the rest. Test the air before sending anyone down and never sell a cracked pearl. Offenders work the shore until every bereaved household accepts a sound pearl from them.
+Now: The well owners want the beach for a new intake. Rongye needs the pipe laid before they dam the stream. Zhenpu has shown the boat crews his wife's last slate and half have laid down their spoons.
+### The Crabs at Breakfast
+the shallow button beds | 2 | 1
+Our old song says the crabs follow a gull's shadow. A new picker lost a boot yesterday under a clear sky. Take this wooden gull and find what drew them before we send anyone else. There's a pearl in it for you.
+- A surveyor flew a kite above the picker to measure the beach. He plans another flight at noon.
+- A boy on the bank is fishing with a black rag and thinks the crabs like the smell.
+- The picker stole a brooding crab's eggs and still has them in the other boot.
+### One Length of Brass
+at the well stream landing | 4 | 2
+We paid for a length of pipe and the boatman brought us an empty boat. Follow the drag marks before the stream rises and get the brass back. You can keep the little fittings if the bore is sound.
+- The buyer has a receipt bearing Zhenpu's thumb mark and wants the sale honoured.
+- The boatman dragged the pipe into a side pool to hide a split he made unloading it.
+- Three miners have taken the pipe to get air to a trapped friend. Their foreman will pay for another.
+### The Widow's Verse
+beneath the overturned boats | 3 | 1
+A piece of keel washed up with my sister's name on it. Find the boat it came from and copy the diving song inside before the salt takes the ink. Her share of the next catch goes to whoever brings the tune home.
+- The boat shelters a runaway miner who bars the way because he thinks the well owners sent pursuers.
+- A second verse lies under fresh pitch. The boat's owner covered it because it names her as a coward.
+- The ink runs when wet. A singer who knows the tune demands his dead brother's place on the keel.
+### A Collar for Pine
+in the first flooded cutting | 6 | 2
+A pine prop split under the new intake. If it goes the cutting will drain our beds. Blow a collar of shell round the crack under water and get your hands clear in time. We'll teach you to mend a hull beneath the waterline.
+- The prop splits higher than the water reaches. A digger knows how to flood the cutting for ten breaths.
+- A well guard has orders to pull the prop as soon as the last labourer leaves.
+- A wheel crab has wedged itself inside the split. Its claws reach round both sides of the timber.
+### The Pit Buyers
+on the beach below the wells | 8 | 3
+The pit buyers want divers for a night shift gathering eggs. The last crew came back asleep with reed marks round their mouths. Sign on and find who puts them to sleep. I'll pay double their offer for a witness.
+- The buyers drug the welcome tea. Their cook keeps a clean pot for the boatmen.
+- The divers take the sleeping draught willingly because the buyers pay their families by the egg.
+- A sick diver has hidden under the landing with the buyer's ledger and needs carrying past the guards.
+
+## The Rope Seat Choir
+sage pickers | word | Shiqiao | height | 1 7 | 14 qi
+Boss: Bao Jingshi | A narrow man of 58 with a harelip tests the wind with a loose strand of silk. | He learnt the convent hymn from his grandmother. The last verse directs every trained goose to roost in the sisters' yard.
+Second: Bao Yuefen | A broad woman of 46 has a deep speaking voice and two wooden fingers. | She has promised six birds to the convent in exchange for her mother's place in the burial cave.
+They: Three people in rope seats walk sideways along the ledge, taking turns to sing under the others' feet.
+Camp: The Hanging Nursery | Rows of sage seedlings hang in broken singing bowls. Children who have never seen a town learn the market cries of Shiqiao as breathing exercises. Each empty seat at supper bears the name of a singer lost below.
+Known: The convent expelled their grandmothers for teaching muleteers the sacred songs. Their descendants can carry a stretcher through the air without spilling a cup of broth on it.
+Road: A singer hangs by one wrist below the ledge. Her companions are holding a floor just below her boots. {who} offers {name} a pouch of sage to take the loose end of her seat rope before the shorter of the two runs out of breath.
+In: Two singers take {name} out over the shaft on a rope seat. Watch the feet of a calling goose and start a steady note before the bird folds its toes and drops the basket of stones.
+Law: The first ripe head goes to the sick and the rest sell in equal shares. Always give two fingers' notice before drawing breath. Never sing a bird off its nest. The offender takes the lowest seat through a season of picking.
+Now: The convent wants the slit walled up for a private garden. Yuefen says six geese will buy peace. Jingshi has read the old expulsion slates aloud and the youngest pickers are cutting the convent's climbing lines.
+### The Stolen Rest
+on the plank below the slit | 2 | 1
+Our new song has killed a basket of eggs. Both singers took breath together. Borrow the convent copy and find where the rest belongs before tonight's crossing. We'll teach you the safe part and lend you a seat.
+- The copyist put a fly speck into the tune as a rest. She has the stained original.
+- The sisters sing in three parts. The third singer has gone to market with her page.
+- One picker keeps running short of breath and hides a bloody cloth under the plank.
+### A Seat for Broth
+at the first sage baskets | 4 | 2
+A picker broke her jaw against the plank and can't sing herself home. Get a seat under her while the others hold the floor. Take broth for her to sip on the way. Her family will give you a winter coat.
+- The nearest basket hangs by the picker's sash. Lifting her will drop the whole crop.
+- A goose attacks anyone carrying a covered bowl because nest thieves used one last spring.
+- The picker saw someone cut her rope and refuses to ride back with the same crew.
+### The Burial Duet
+at the convent's outer screen | 5 | 1
+My mother taught both halves of the burial duet. Now the sisters say she never sang here. Find her pupil among the old women selling sage and get her to sing the second part at the screen. Take my mother's silver comb for your trouble.
+- The pupil lost her voice last winter. A cup of ripe sage would give her one more song.
+- Two women claim the place because the convent feeds a funeral singer for a year.
+- The pupil remembers the duet as a marching song and fears the sisters will recognise it too.
+### Six Empty Hoods
+on the convent side of the slit | 6 | 2
+Six goose hoods hang by the sisters' path. Find where they mean to pen our birds and open a way out before evening hymn. I'll give you the long quill that tells when a voice is about to break.
+- The pen stands on a sung floor. The sister holding it needs relief before she can move aside.
+- A drover has already clipped the birds' wings and will sell a carrying crate for a day's wages.
+- The hoods belong to our own second singer. She plans to lead the birds in herself.
+### The Garden Wallers
+at the lip above the plank | 9 | 3
+The masons start at dawn. Once they close the slit our baskets will hang beyond reach. Take our oldest slate up to their foreman and show him where the outbreath will drive his stones. Save the plank and take a season's share.
+- The foreman knows the wall will fall. His contract pays him again for each repair.
+- A mason recognises the slate as the missing half of the convent grant and demands it for the sisters.
+- The dawn wind comes early. A loaded stone sling is already swinging towards the singers below.

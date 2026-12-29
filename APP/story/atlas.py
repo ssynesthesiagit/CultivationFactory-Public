@@ -121,12 +121,13 @@ def plants(region: str) -> dict[str, dict]:
     return out
 
 
-def beside(region: str, at: list, dice, span: tuple[int, int], out: bool = False) -> list:
+def beside(region: str, at: list, dice, span: tuple[int, int], out: bool = False, away: bool = False) -> list:
     """A spot so many kilometres outside a town, on the way to one of the next towns, where there is sure to be land, or ``out`` along the coast."""
     size, scale = (mortal.region(region)["map"][key] for key in ("size", "scale"))
     far = lambda other: way(region, other, at)
     other = dice.choice(sorted((one["at"] for one in read(region, "cities").values() if far(one["at"])), key=far)[:3])
-    part = min(1 / 2, dice.uniform(*span) / far(other)) * (-1 / 2 if out else 1)
+    part = dice.uniform(*span) / far(other)
+    part = -part if away else min(1 / 2, part) * (-1 / 2 if out else 1)
     turn = dice.uniform(-pi / 8, pi / 8)
     across, down = ((other[side] - at[side]) * size[side] * part for side in (0, 1))
     spot = (at[0] + (across * cos(turn) - down * sin(turn)) / size[0], at[1] + (across * sin(turn) + down * cos(turn)) / size[1])

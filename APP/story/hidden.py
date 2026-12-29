@@ -15,15 +15,16 @@ MOUTH = """{name} has come upon something that is on no map and that nobody has 
 Leave nothing out of what can be seen here, and make it neither milder nor worse. 120 to 180 words, in short paragraphs. Stop with {name}, who is "you", still outside, before they have said or done anything about it."""
 SAT = "{looks} Found {title} before anybody else, and has sat before it since then"
 
-ON = """Somebody is in a room in a story. Are they doing something meant to get them on, even if it comes to nothing? YES for an attempt to get through. NO for looking, talking, resting, waiting to see or trying some small thing to find out what it does.
+ON = """Somebody is in a room in a story. Are they doing something meant to get them on, even if it comes to nothing? YES for an attempt to get through or to deal with what bars the way. NO for looking, talking, resting, waiting to see or trying some small thing to find out what it does.
 
-""" + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (
-    ("I look closely at the pans and count them", "NO"),
-    ("I step over the sleeper and hold my breath", "YES"),
-    ("I ask Tan what her mother told her about this place", "NO"),
-    ("I go on", "YES"),
-    ("I sit down and wait until the lamp goes out", "NO"),
-    ("I put my mother's ring into the pan and walk through", "YES"))) + "\n"
+""" + "\n\n".join(f"What bars the way: {stop}\nWhat they do: {does}\nAnswer: {answer}" for stop, does, answer in (
+    ("Hot pans hang low over the steps.", "I look closely at the pans and count them", "NO"),
+    ("A man sleeps across the sill with a knife in his lap.", "I step over the sleeper and hold my breath", "YES"),
+    ("The bridge shakes under anybody who hurries.", "I ask Tan what her mother told her about this place", "NO"),
+    ("Water stands in the passage up to the chin.", "I go on", "YES"),
+    ("A goat eats every rope that is thrown across the gap.", "I give the goat my straw hat and tie the rope while it chews", "YES"),
+    ("A woman with a net stands in the door.", "I sit down and wait until the lamp goes out", "NO"),
+    ("The scale holds the gate shut until something dear lies on it.", "I put my mother's ring into the pan", "YES"))) + "\n"
 INSIDE = "Whose place it was, to come out a little at a time: {whose} What holds in every room, known to you alone: {rule} Nobody there knows the rule or says it aloud. Show it only in what happens."
 BEHIND = "Behind them, {title}: {see}"
 ENTER = "Tell how they get in and show the mouth from inside."
@@ -74,9 +75,10 @@ def corner(scene) -> tuple[str, dict, dict] | None:
     return None
 
 
-def looking(words: str, ask) -> bool:
-    """They may take as long as they like to find out how the place works."""
-    return ask(ON, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "NO"
+def looking(on: dict, words: str, ask) -> bool:
+    """They may take as long as they like to find out how the place works. Whoever deals with what bars the way is getting on, whether they say so or not."""
+    stop = on["is"]["rooms"][max(0, on["part"] - 1)]["stop"]
+    return ask(ON, f"What bars the way: {stop}\nWhat they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "NO"
 
 
 def passage(on: dict, look: bool = False) -> str:

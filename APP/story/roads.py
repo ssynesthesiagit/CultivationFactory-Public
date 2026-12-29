@@ -187,7 +187,7 @@ def offers(scene) -> str:
     """What one of the four choices is before a place on no map, and in a fold as soon as its law has shown itself."""
     on, lies = scene.leads and scene.leads["data"]["errand"], alone(scene).get(scene.place["name"])
     if on or scene.stays or not lies:
-        return USES.format(law=on["is"]["law"]) if on and on["part"] > 1 and "law" in on["is"] else ""
+        return USES.format(law=on["is"]["law"]) if on and on["part"] > 1 and "inside" in on["is"] else ""
     return FIRST.format(does="sit down before it and find out what opens it" if shut(lies, scene.actor) else "go in", title=lies["title"])
 
 

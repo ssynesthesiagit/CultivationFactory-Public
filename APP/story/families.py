@@ -9,7 +9,7 @@ from .world import DAY, plain
 PAGE = """SMALL HOUSES AND LONE CULTIVATORS IN {town}. Bring them in by name where they have business.
 {names}
 {full}"""
-HOUSE = """{title}, {path}. {house} Head at level {high}: {head}. Other at level {low}: {other}. The last part of each is a secret.
+HOUSE = """{title}, {path}. {house} Head at level {high}: {head} Other at level {low}: {other} The last part of each is a secret.
 What they hold: {holds} {when}"""
 PRESSES = "What presses them, one step further each season ({step} of {year} have passed). Let a neighbour speak of it. The end is still to come: {presses}"
 OVER = "This has happened. Tell what remains, not the old life: {presses}"

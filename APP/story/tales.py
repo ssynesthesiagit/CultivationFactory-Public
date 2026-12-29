@@ -22,8 +22,8 @@ from pathlib import Path
 import random
 import re
 
-from . import atlas, book, mortal, sect
-from .world import DAY
+from . import atlas, book, courses, mortal, sect
+from .world import DAY, HOUR, named
 
 AGAIN, OPEN, NEAR = .4, 3, 6  # how often a night brings a dream, how many may be waiting for an answer, and how far above their level a find may lie before it is seldom dreamt of
 
@@ -139,6 +139,15 @@ def _lesson(scene) -> str:
     random.Random(f"{scene.world.reign} {scene.land['house']} {turn}").shuffle(lessons)
     name, truth, lesson = lessons[at]
     return f"{name}, with somebody of the house who knows the subject. {lesson} What every pupil has understood at the end of it, because the teacher says it outright, in the words of this world: {truth}"
+
+
+def afternoon(scene, words: str, ask) -> str:
+    """An afternoon class is settled like a turn of duty, before the passage is written."""
+    if not re.search(r"\b(lessons?|class)\b", words, re.I) or not (teacher := courses.afternoon(scene)):
+        return ""
+    if "afternoon" in words.lower() or named(teacher, words.title()) or scene.world.now % DAY >= 13 * HOUR and not re.search(r"morning|common", words, re.I):
+        return teacher if ask(ATTENDS, f"What they do: {words}\nAnswer:", SHAPE) == "YES" else ""
+    return ""
 
 
 def attends(scene, words: str, ask) -> dict:

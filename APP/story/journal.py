@@ -11,7 +11,7 @@ import re
 
 from combat import aspect_versions
 from creation.ways import HOW
-from . import arts, atlas, dao, manuals, mortal, sect, standing, treasures
+from . import arts, atlas, courses, dao, manuals, mortal, sect, standing, treasures
 from .world import DAY, clock_label, listed
 
 ASKS = re.compile(r"\b(hear|heard|se(?:e|en)|saw|tell|told|news|talk|rumou?rs?|gossip|stor(?:y|ies)|arts?|techniques?)\b", re.I)
@@ -296,7 +296,7 @@ def view(scene) -> dict | None:
     return {"ways": [{"name": name, "version": next((each["name"] for each in has["versions"] if each["group"] == name), ""), "open": [each["name"] for each in arts.open_to(one) if each["aspect"] == way["record"]]} for name, way in dao.every().items() if way["record"] in has["learned"]],
             "open": [row(key, each) | ready(key) for key, each in _open(one).items()], "closed": [row(key, each) | _seeks(scene, key) for key, each in _closed(one).items()],
             "fight": [{"said": _thinks(key), "name": _subject(key)["name"], "who": each["who"], "about": _does(key), "dc": hard(key, each["level"])} for key, each in still.items()], "twice": _sharper(one),
-            "notes": scene.world.bodies.notes(one)}
+            "work": courses.due(one), "notes": scene.world.bodies.notes(one)}
 
 
 def meant(scene) -> dict[str, tuple[str, str, str]]:

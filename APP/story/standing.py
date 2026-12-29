@@ -14,7 +14,7 @@ import re
 
 from combat import realm_bands
 
-from . import arts, atlas, bands, beasts, book, caves, cores, dao, days, families, forming, groves, heights, herbs, hidden, insight, manuals, meets, mind, mortal, realm, roads, scars, sect, signs, springs, treasures, trial
+from . import arts, atlas, bands, beasts, book, caves, cores, dao, days, families, forbidden, forming, groves, heights, herbs, hidden, insight, manuals, meets, mind, mortal, realm, roads, scars, sect, signs, springs, treasures, trial
 from .world import DAY, HOUR, clock_label, listed
 
 PASSAGES, SPOILT = 4, 2  # how long an errand is, and the failed rolls that spoil it
@@ -290,10 +290,10 @@ def base(scene) -> str:
 
 def camp(scene, crew: dict) -> list[dict]:
     title = crew["title"]
+    if bands.of(scene.actor) != title:
+        return [bands.test(scene, crew)] if bands.takes(scene, title) else []
     if not bands.heads(scene.world, title)["boss"]:
         return []
-    if bands.of(scene.actor) != title:
-        return [] if scene.actor["data"].get("tried", {}).get(title, 0) > scene.world.now else [bands.test(scene, crew)]
     return [job | {"band": title} for job in _work(scene, gives(scene, crew=crew))]
 
 
@@ -347,6 +347,8 @@ def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
         return _means(words, ask, meets.meant(scene))
     if kind:
         every |= meets.meant(scene)
+        if (rim := forbidden.edge(scene)) and forbidden.allowed(scene, rim):
+            every[rim["title"]] = ("errand", "", "go into the first depth")
         every |= {title: ("errand", f"{title} {job['who']} {job['about']} accept help yes agree", job["about"]) for title, job in families.asks(scene).items()}
         giver = gives(scene, away(scene))
         for one in board(scene):
@@ -396,6 +398,8 @@ def again(scene, marks: list[dict], title: str) -> str:
 def take(scene, marks: list[dict], title: str) -> str:
     """Send the character off with somebody. Returns what the game master is told, and nothing if somebody else was faster."""
     title, foot = atlas.how(title)
+    if (rim := forbidden.edge(scene)) and title == rim["title"]:
+        return forbidden.enter(scene, marks, rim)
     open_ = {one["title"]: one for one in board(scene)} | roads.ways(scene) | beasts.ways(scene) | forming.proofs(scene) | sect.tests(scene) | sect.asks(scene) | families.asks(scene)
     if title not in open_:
         return ""
@@ -485,6 +489,8 @@ def now(scene, look: bool = False) -> str:
     if not (lead := scene.leads):
         return sect.tells(scene) or _hunted(scene)
     on = lead["data"]["errand"]
+    if "price" in on["is"]:
+        return forbidden.now(on, look)
     mate = world.thing(on["mate"])
     errand = on["is"]
     before_last = on["part"] == _steps(on) - 1
@@ -508,6 +514,8 @@ def beyond(scene, rolls: list[dict]) -> str:
     on = scene.leads and scene.leads["data"]["errand"]
     if not on or "rooms" not in on["is"]:
         return ""
+    if "price" in on["is"]:
+        return forbidden.beyond(scene, on, trial.failed(rolls) > 0)
     find = FIND.format(mate=scene.world.thing(on["mate"])["name"], what=treasures.told([scene.world.thing(on["find"])])) + GLIMPSE if on["part"] == _steps(on) - 1 else ""
     return f"\n({hidden.beyond(on, trial.failed(rolls) > 0, find)})"
 
@@ -515,7 +523,7 @@ def beyond(scene, rolls: list[dict]) -> str:
 def law(scene, errand: dict) -> str:
     """What holds in there, for whoever keeps the dice: a law of the place that somebody turns to their use makes it easier."""
     if "rooms" in errand and (part := scene.leads["data"]["errand"]["part"]):
-        return f"{errand['rule']} What gets them on from here: {errand['rooms'][part - 1]['through']}"
+        return f"{errand.get('law') or errand['rule']} What gets them on from here: {errand['rooms'][part - 1]['through']}"
     return errand.get("law", "")
 
 
@@ -524,10 +532,15 @@ def _steps(on: dict) -> int:
     return len(on["is"]["rooms"]) if "rooms" in on["is"] else PASSAGES - 1
 
 
+def deep(scene) -> bool:
+    """Whether they are among the rooms of a place."""
+    return bool(scene.leads) and "rooms" in scene.leads["data"]["errand"]["is"]
+
+
 def last(scene, more: int = 0) -> bool:
     """Whether the errand ends here, counting any passage still to be recorded. Blows are fought first."""
     on = scene.leads and scene.leads["data"]["errand"]
-    return bool(on) and on["part"] + more == _steps(on) and "fight" not in scene.party["data"]
+    return bool(on) and "price" not in on["is"] and on["part"] + more == _steps(on) and "fight" not in scene.party["data"]
 
 
 def then(scene, rolls: list[dict]) -> tuple[str, str]:
@@ -597,6 +610,10 @@ def after(scene, called: list[list[str]], stumbles: int, fell: bool, look: bool 
     """Move the errand on by the passage just recorded, whoever of them it was, and settle it after the last. ``fell``: the passage left them dying."""
     one, world, marks = scene.actor, scene.world, []
     data, on = one["data"], one["data"]["errand"]
+    if "price" in on["is"]:
+        if fell or "fight" in scene.party["data"] or any("dying" in each["data"] for each in scene.living):
+            return []
+        return forbidden.after(scene, on, look)
     left = any(row[0] == "LEFT" for row in called)
     if look and not left:
         world.set("clock", world.now + HOUR)
@@ -664,6 +681,9 @@ def alone(scene, one: dict) -> None:
         return
     world, far = scene.world, on.get("days", 0)
     del one["data"]["errand"]
+    if "price" in on["is"]:
+        forbidden.parted(scene, on)
+        return
     _part(world, on)
     if "level" in on:
         world.happened(f"{world.thing(on['mate'])['name']} came back from {on['title']} without {one['name']}.", place=world.named(on["back"], "place")["id"], region=scene.party["region"], reach="region", about=(on["mate"], one["id"]), at=world.now + far * DAY)
@@ -982,9 +1002,12 @@ def _quiet(scene) -> bool:
 
 def hour(scene, one: dict, chamber: bool = False, grove: bool = False) -> int:
     """What this place gives this cultivator in an hour."""
-    if spring := springs.here(scene):
+    depth = forbidden.inside(scene)
+    if spring := depth["is"] if depth else springs.here(scene):
         path = spring["breath"][0]
-        twice = one["id"] in spring["welcome"] and (path == "any" or any(name.lower().split()[0] == path for name in one["body"]["paths"]))
+        twice = (depth or one["id"] in spring["welcome"]) and (path == "any" or any(name.lower().split()[0] == path for name in one["body"]["paths"]))
+        if twice and depth and depth["part"] >= 3:
+            return 3 * one["body"]["level"]
     else:
         twice = chamber or grove or home(scene) and caves.held(scene.world, scene.actor)
     return one["body"]["level"] * (2 if twice else 1)
@@ -996,6 +1019,10 @@ def called(scene, chosen: str, ask) -> str:
     return insight.named(scene.actor, key, min(int(hours), left(scene.actor)), dao.every()[dao.leads(scene.actor)]["nature"], ask)
 
 
+def _watch(scene):
+    return roads.hard(scene.far, scene.actor) if forbidden.inside(scene) else WATCH
+
+
 def cultivate(scene, marks: list[dict], chosen: str, answer: str = "") -> tuple[dict | None, str]:
     """Hours of gathering qi, up to ten between two nights. Each brings attainment, twice as much in a room of one's own or in a chamber that is paid for, and two bring the qi back that was spent.
     Whoever goes with them sits as long. ``chosen``: the name of the insight that may come of it, the hours, what they turn over meanwhile, and "chamber" for whoever pays for one."""
@@ -1004,13 +1031,13 @@ def cultivate(scene, marks: list[dict], chosen: str, answer: str = "") -> tuple[
     hours = min(int(hours), left(one))
     many = lambda number: f"{number} hour{'s' * (number != 1)}"
     if not _quiet(scene):
-        watch = mortal.check(one, max(("Perception", "Survival"), key=lambda skill: mortal.able(one, skill)[2]), WATCH, "advantage" if scene.friend() or len(scene.living) > 1 else "")
+        watch = mortal.check(one, max(("Perception", "Survival"), key=lambda skill: mortal.able(one, skill)[2]), _watch(scene), "advantage" if forbidden.taught(scene) or scene.friend() or len(scene.living) > 1 else "")
         if not watch["passed"]:
             gone = mortal.chance.randint(1, hours)
             scene.on_time(marks, many(gone))
             one["data"]["sat"] = one["data"].get("sat", 0) + gone
             return mortal.staked(watch, f"{many(hours)} without anybody coming near"), BROKEN.format(name=one["name"], place=scene.place["name"], hours=many(gone), when=clock_label(world.now))
-        marks.append({"type": "done", "text": f"Nobody has come near: {watch['skill']} {watch['total']} against {WATCH}"})
+        marks.append({"type": "done", "text": f"Nobody has come near: {watch['skill']} {watch['total']} against {watch['dc']}"})
     cave = home(scene) and caves.held(world, one)
     sits = f"found a quiet place at {scene.place['name']}"
     if where == "chamber":
@@ -1042,7 +1069,7 @@ def sits(scene) -> dict | None:
     if not one["body"]["pools"]:
         return None
     kind, here = of(scene), home(scene)
-    return {"left": left(one), "hour": hour(scene, one), "grove": groves.sits(scene), "cave": here and caves.held(scene.world, one), "chamber": here and kind.get("chamber"), "watch": 0 if _quiet(scene) else WATCH,
+    return {"left": left(one), "hour": hour(scene, one), "grove": groves.sits(scene), "cave": here and caves.held(scene.world, one), "chamber": here and kind.get("chamber"), "watch": 0 if _quiet(scene) else _watch(scene),
             "back": not one["data"].get("filled"), "bonus": mortal.able(one, "Cultivation")[2], "mulls": insight.view(one)}
 
 
@@ -1142,7 +1169,7 @@ def view(scene) -> dict | None:
             "ripe": able and ({"gate": mortal.REALMS[mortal.realm(level + 1)], "readies": _readies(scene)} if _gate(one, able) and "open" not in data else (ahead := scene.world.bodies.ahead(one, able)) | {"foundations": forming.offered(one, ahead["foundations"]), "form": heights.form(one, able, level + 1) if _gate(one, able) and level >= forming.GATE else None}) | {"path": able, "level": one["body"]["paths"][able]["level"] + 1},
             "paths": [{"name": path, "level": row["level"], "attained": data.get("attained", {}).get(path, 0), "needed": need(one, path), "fed": path in fed} for path, row in one["body"]["paths"].items()],
             "shares": SHARES[(how := dao.method(one))["shares"]].format(**how) if len(fed) > 1 else "", "works": fed[0] if len(fed) > 1 and how["shares"] == "OWNER_DISTRIBUTED" else "",
-            "camp": giver.get("band"), "city": town and unit and {"name": town, "clerk": giver["clerk"]}, "errand": on and {"title": on["title"], "room": room, "about": on["is"]["about"], "law": on["part"] > 1 and on["is"].get("law"), "mate": scene.world.thing(on["mate"])["name"], "lead": lead is not one and lead["name"], "far": "level" in on, "alone": "own" in on["is"], "own": lead is one and "own" in on["is"] and {key: OWN[on["is"]["own"]][key].format(what=on["is"]["what"]) for key in ("head", "else")}},
+            "camp": giver.get("band"), "city": town and unit and {"name": town, "clerk": giver["clerk"]}, "errand": forbidden.status(scene, on, room) if on and "price" in on["is"] else on and {"title": on["title"], "room": room, "about": on["is"]["about"], "law": on["part"] > 1 and on["is"].get("law"), "mate": scene.world.thing(on["mate"])["name"], "lead": lead is not one and lead["name"], "far": "level" in on, "alone": "own" in on["is"], "own": lead is one and "own" in on["is"] and {key: OWN[on["is"]["own"]][key].format(what=on["is"]["what"]) for key in ("head", "else")}},
             "board": [] if on or "market" in scene.party["data"] else [shown(errand) for errand in board(scene)], "books": kind.get("books"), "chamber": kind.get("chamber"),
             "costs": {what: {"text": f"{cost} {unit}" if cost else "for nothing", "can": mine >= cost} for what, cost in kind.get("costs", {}).items()},
             "shelf": [{"name": each["name"], "text": treasures.text(each), "cost": {"text": says(scene, each["cost"]), "can": mine >= each["cost"]}} for each in shelf(scene)] if here and unit else [],

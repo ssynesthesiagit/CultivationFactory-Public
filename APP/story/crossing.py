@@ -7,7 +7,7 @@ What the way is like stands in ``regions/*.json`` under "crossings", and what pe
 """
 from __future__ import annotations
 
-from . import atlas, great, groves, meets, mortal, pace, powers, roads, springs, standing, walls, wilds
+from . import atlas, forbidden, great, groves, meets, mortal, pace, powers, roads, springs, standing, walls, wilds
 from .world import DAY, HOUR, clock_label, listed
 
 ELSEWHERE = "THE OTHER LANDS: {ways}. Whoever wants to go says so, and then the game takes them there."
@@ -62,7 +62,7 @@ def _visits(scene):
     """Places they can go straight to, without undertaking an errand."""
     if not standing.of(scene) or scene.leads:
         return {}
-    return {name: one for name, one in springs.known(scene).items() if name != scene.place["name"] and springs.open_to(scene, one)} | {
+    return {name: one for name, one in forbidden.every(scene.land["key"]).items() if atlas.away(scene, one)} | {name: one for name, one in springs.known(scene).items() if name != scene.place["name"] and springs.open_to(scene, one)} | {
         name: one for name, one in groves.known(scene).items() if name != scene.place["name"] and groves.walk(scene, one)}
 
 
@@ -105,17 +105,20 @@ def travels(scene, marks: list[dict], title: str) -> str:
     """Take everybody in the party to another city of this land, or home. Returns what the game master is told."""
     title, way = atlas.how(title)
     world, one, land, leaves = scene.world, scene.actor, scene.land, atlas.where(scene)
-    if not (town := (_towns(scene) | wilds.camps(scene) | _visits(scene)).get(title)):
+    if scene.leads or not (town := (_towns(scene) | wilds.camps(scene) | _visits(scene)).get(title)):
         return ""
     if "gift" in town:
         return groves.arrive(scene, marks, town, groves.walk(scene, town))
     who, back = listed(scene.living), title == land["map"]["town"]
-    town = town | {"by": (leaves if back else land["map"] if leaves else town)["by"]}
+    if "price" not in town:
+        town = town | {"by": (leaves if back else land["map"] if leaves else town)["by"]}
     fare = atlas.passage(atlas.away(scene, town), way)[1]
     goes = atlas.WALKS if any(each["data"]["coin"] < fare for each in scene.living) else way
     if met := wilds.meets(scene, marks, town, leaves.get("title") or land["map"]["town"], goes):
         return met
     far, by, how = atlas.sets_out(scene, marks, town, way)
+    if "price" in town:
+        return forbidden.arrive(scene, marks, town, far, by, how)
     if "welcome" in town:
         if far:
             scene.passes(world.now + far * DAY)

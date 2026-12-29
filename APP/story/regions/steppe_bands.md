@@ -1345,3 +1345,171 @@ The buyers are here for the boats and we still have a season's fish drying on th
 - The buyers need boats for a wedding crossing tomorrow and will accept a loan for the day.
 - The drying fish belong to the swimmers under an earlier bargain and their families have come to collect.
 - Ice has closed the buyers' home channel and the only open passage runs through the spawning pool.
+
+## The Patch Ear Kin
+healers | word | Ewes' Lee | open | 0 6 | 13 body
+Boss: Chimeg Red Cuff | A woman of 62 with a crooked elbow holds a needle between her front teeth. | Her husband died when a surgeon inside the pasture opened a man's belly. She has paid to have the surgeon brought out alive.
+Second: Torgun the Binder | A heavy man of 38 practises knots on his own ankles. | The surgeon is his elder sister. He has been sending her grass to keep her patients alive.
+They: Two riders carry a man on a litter slung between their horses and stop to check his wrists.
+Camp: The Dressing Circle | The kin move their tents with a herd of brown sheep. The children learn the song of the cuts from a roll of stitched hide. They know the inside of a knee and have never seen a town.
+Known: The first of them stitched up both sides after a raid and both sides cast them out. They can set a broken thigh without leaving a limp.
+Road: A grass picker has come out with a deep wound. While {who} binds it, they offer {name} a fleece to hold back a party of armed riders until the last picker is clear. A fight inside could open the wound again.
+In: The kin give {name} wooden tongs and a wet sheep's gut full of milk. They accept whoever can pull twelve stalks through a slit in the gut without spilling a drop.
+Law: A third of the grass goes to the sick and the rest by turns to the tents. Go in alone. Leave blades outside. Whoever breaks either rule nurses those hurt until the last can ride again.
+Now: Army surgeons want the ditch for their wounded and have offered Chimeg her husband's killer in exchange. Torgun's tent has begun moving the sick away before she can agree.
+### The Wrist Test
+the nettle patch beside the ditch | 2 | 1
+Our picker felt a nettle sting while she was still getting her boots off inside. Take a nettle in and answer on the other wrist. Find the other picker before our turn ends and have the day's wool.
+- A shepherd answers from the far bank and wants a pair of tongs to pull a thorn.
+- The picker has fallen into a goose burrow and can only move her left hand.
+- A surgeon has sent a man in to sting strangers until they give up the ground.
+### A Goose for Winter
+the nesting bank | 4 | 2
+The army wants to buy all the geese to guard its wounded. We need a breeding pair to keep strangers off our cutting ground. Bring two out in separate panniers and take a lamb for each.
+- Both birds in the first nest are cocks and the hen is sitting under a dead horse.
+- The buyers have put silver rings on the birds and posted a bowman to watch them.
+- A goose has swallowed a fish hook and the line runs round its mate's foot.
+### The Blue Sash
+the surgeons' watering place | 5 | 2
+My sister needs seam grass before she can come out with her patient. Take her this bundle and bring back the blue sash she owes the army. Without it they'll hunt her down. You can keep her saddle.
+- The patient wears the sash as a bandage and will bleed if anybody pulls it off.
+- An army rider offers twice the saddle's worth to follow the bearer to the surgeon.
+- The sister has stitched a list of her patients inside the sash. The army hanged three as deserters last spring.
+### The Last Flock Out
+the white sheep track | 6 | 3
+A dealer has driven white sheep into our brown flock inside the ditch. He means to cut his mark into the ears of the lot. Separate them by colour and get ours out first. We'll give you ten ewes.
+- The dealer has rubbed brown clay into the white fleeces and rain is still hours away.
+- A dog has turned the flock towards a gap where the ditch is full of old blades.
+- Three of our shepherds have sold their own brown sheep to the dealer and stand in the gap.
+### The Place of the Cut
+the ditch below the army tents | 3 | 2
+My husband died here and the army says he drew first. His knife is still in its case under the collapsed bank. Get it out before the surgeons pitch there and I'll teach you to stitch a moving wound.
+- A widow has built a dung stack over the spot and needs help shifting her winter fuel.
+- The case has a slit down the back through which a narrow knife can be drawn.
+- The army has sent a grave robber to put a bloody knife in place of the clean one.
+
+## The Rain Hem Clan
+fishers | word | Reed Landing | water | 1 7 | 16 qi
+Boss: Oltor Wide Hat | A bald man of 71 shades his eyes with both hands even at night. | He saw his wife's body go up last night and knows which stand of reeds will catch it.
+Second: Yansan Pike | A wiry woman of 29 carries a fish spear with a spoon tied over each tine. | She wants the clan to fish by daylight and has promised the best shallows to a fleet from Reed Landing.
+They: Three people with wet knees walk under a square of felt held taut on fishing spears.
+Camp: The Low Awnings | The fishing tents follow the ponies round the lake. Children who have never seen a town paint boats on scraps of hide. The oldest hide shows the fleet their grandparents deserted and gives the words of the rowing song.
+Known: The deserters will tow a roof over a stranded boat in any weather. The fleet still offers a cow for each of their braids.
+Road: A dripping awning blocks the track. One corner has torn free and {who} asks {name} to lend a shoulder to the pole until the fishers underneath can get clear. They offer a basket of perch. The moon is coming over the rise.
+In: Standing waist deep in water, {name} has to patch a hole in a moving awning. A dry fleece stretched underneath shows where the first drop got through and ends the trial.
+Law: Every boat gives one basket in four to the tents without rowers. Cover water before drawing it after dark. Give the drowning the first place under cover. Offenders lose their boat until they have woven a new roof for it.
+Now: The fleet wants the shallows and will pardon the deserters for them. Yansan has the young rowers ready to sign. Oltor wants one more night to bring the dead ashore before the fleet nets them for proof of desertion.
+### The Coat in the Reeds
+the highest reed bed | 4 | 2
+My wife went up wearing a coat with a red lining. Climb the bank before dusk and lower her in a net. The fleet cuts braids off corpses too. Take her grey pony for bringing her home whole.
+- A live woman in the same coat begs to be lowered first while the reed stems are bending.
+- An eagle has woven the braid into its nest and dives at anyone who pulls it.
+- Two fleet men have a net below and intend to claim whatever falls into it.
+### The Spoon Patrol
+the liftweed shallows | 3 | 1
+Somebody is pricking bladders before we can sell them. Take a spooned spear and watch our cutters at work. Show me what makes the holes before the buyers come and I'll give you a sound bladder.
+- A cutter has lost a spoon and tied it back with wire that sticks through the bowl.
+- A buyer pays a fisher to prick the biggest bladders so the rest fetch twice the price.
+- Young perch are biting their way out of the bladders and the cutters want to keep them for breeding.
+### A Moon for the Captain
+the fleet's trial pool | 2 | 1
+The captain wants to ban our bronze mirrors because he thinks they lift water. Shine the moon into his covered pool with one and win us leave to signal again. You get the first barrel of fish we land together.
+- The captain has hung a glass lens among the mirrors and lets each challenger choose once.
+- A deckhand is lifting the bottom of the hide pool with his feet to please the captain.
+- The signal for a safe landing has changed and three boats are already rowing towards the rocks.
+### The Dry Keel
+the mud below the nests | 5 | 3
+Our fish cart has sunk to the axle. Fasten full liftweed bladders beneath the bed and uncover them one by one at moonrise. Bring the catch in before it spoils and keep the cart for the summer.
+- The axle is caught in a buried boat and the first lift starts to split the bed.
+- A fish buyer has climbed aboard to keep his place and refuses to come down.
+- A cloud bank will cut off the moon halfway across the mud and the oxen are still yoked.
+### The Terms in Hide
+the pony ford beside the shallows | 6 | 2
+The fleet captain has agreed to hear our rowing song before he takes the shallows. Bring the painted hide and sing him the verse about his grandfather abandoning our boats. Get our pardon written on the back and have my share of the fishing.
+- His grandfather is still alive and offers the missing verse if carried across the ford.
+- The captain will pardon only the people whose boats are painted on the hide.
+- A rower has soaked the hide to wash away the picture of her father cutting the fleet's towline.
+
+## The Hooded Uncles
+half-spirits | word | Sky Eagle | height | 1 8 | 17 body
+Boss: Belgutei Low Brow | A man of 54 has yellow eyes under a strip of black felt. | He sent his brothers up to recover their mother's feathers and still goes out each evening to lower them food.
+Second: Suldana Copper Chin | A woman of 46 holds a little round mirror below her chin as she walks. | She has seen the brothers' bare skulls in her mirror and fears her husband will climb after them if told.
+They: Two men in black hoods walk backwards up a goat track with baskets strapped across their chests.
+Camp: The Inward Tents | Goat herds graze above tents pitched with their flaps facing each other. The children have seen towns only in the pictures on a hide roll. They sing the climbs on it from the top down for the descent.
+Known: Their mother was an eagle who took a khan's hunting hawks. Her sons and daughters refused to pay for her meals and the khan struck them off the grazing rolls. They can climb blindfold.
+Road: A climber has slipped above the path. As {name} comes round the bend, {who} holds out a hood and offers a silver buckle for help hauling him up by touch. He has one hand left on the rock and the goats are turning.
+In: They lead {name} blindfold up a slope hung with bells and leave a basket at the top. Whoever brings it down with every bell still quiet gets a place by the fire.
+Law: Each climber keeps half the down and the goat keepers divide the rest. Look away when a companion falls. Bring the dead down hooded. Whoever breaks either rule carries food up to the high ledges alone all winter.
+Now: The khan's hawk keepers have offered grazing rights for the ledge with the bodies on it. Suldana wants the bones brought down first. Belgutei has called his sons in from the herds to hold the track.
+### The Evening Basket
+the foot of the brothers' ledge | 3 | 2
+The food I lowered last night is still there. Take a mirror and find out whether the rope has caught again. Get the basket down to my brothers and I'll give you the brown kid with the white feet.
+- A nesting eagle has caught a claw in the rope and beats the basket against the cliff.
+- The basket rests on a dead man's knees and a hawk keeper is climbing up to steal his belt.
+- A starving climber has been taking the food for a week and now needs help lifting the lid.
+### The White Tail
+the first goat run | 2 | 1
+Our lead goat has started following every white tail up the peaks. She'll have the whole herd over the edge by evening. Lead her back with this strip of wedding felt and have her milk for a season.
+- A rival herder has tied white ribbons to his bridle to lure the goat to his own flock.
+- The goat has a kid stuck behind a boulder and turns back each time it cries.
+- The wedding party has come for the strip and the groom is willing to run with it himself.
+### The Borrowed Height
+the hawk keepers' lookout | 5 | 3
+The khan's men have hung a prize for whoever spots our down pickers first. String this sheet of grey felt across their lookout before the pickers climb. You'll get a hood lined with the first down they bring back.
+- The lookout stands on a slab that tilts when the men below look up at it.
+- One picker has sold the men a drawing of the route and set out early to claim the prize.
+- A hawk keeper offers to shut the lookout if his wife can join the picking party.
+### The Cracked Bronze
+the mirror sellers' saddle | 4 | 1
+Three mirrors split yesterday and the climbers had to come home on their knees. Take the pieces to the seller and try his replacements on a tethered goat inside the peaks. Bring back three sound ones and keep the fourth.
+- The seller has polished clear glass over silver foil and the foil slips when the glass gets warm.
+- The goat belongs to the seller and kneels for a whistle whether anybody is looking or not.
+- The climbers used the mirrors to hammer in pegs and the seller recognises the dents.
+### The Mother's Quill
+the shallow notch above the nests | 7 | 3
+Our mother dropped a flight feather in the notch. The hawk keepers want the blood in its shaft to train their birds to hunt us. Lift it out under a blanket before they arrive and I'll teach you her diving turn.
+- The feather is longer than the blanket and the bright tip catches every goat's eye.
+- One of the brothers has sold the shaft to pay for grazing and stands ready to cut it off.
+- A young eagle has settled on the feather and opens its wings whenever it hears a human foot.
+
+## The Rolling Cradles
+seed riders | word | Broken Stone Camp | open | 0 5 | 11 qi
+Boss: Eruul Barley Hand | A broad woman of 35 wears a child's string of milk teeth round her wrist. | Her father went to sleep in the inner furrow when she was fourteen. She has kept his mare's daughters in training ever since.
+Second: Mandur Quick Heel | A man of 90 with a short white braid eats his meals at a trot. | He was born a year after Eruul and spent two seasons of ordinary weather guarding a stationary grain cart in short shifts.
+They: Three riders trot abreast passing a sleeping woman from saddle to saddle without waking her.
+Camp: The Turning Nursery | The tents follow the sheep along the snow line. Children who have never seen a town learn to steer a pony before they can lift a saddle. A painted sheepskin gives the sowing song and the names of the dead at each harvest.
+Known: Their grandparents deserted a starving army with its seed grain. They fed seven camps that winter and still turn their horses aside when they see a red arrow.
+Road: A tired horse is turning smaller circles under a sleeping reaper. From the next saddle {who} asks {name} to bring a fresh mount alongside for a change. They offer a bag of barley. The horse has begun to stumble on the turns.
+In: They put a bowl of hot milk in a cradle between two walking ponies. Until it cools, {name} must change both ponies without spilling milk or letting the cradle stop.
+Law: Seed for next dawn comes out first and the rest goes by mouths in each tent. Wake sleepers before halting. Give a tired horse the outside turn. Whoever fails either duty runs beside the cradles for the next six moves.
+Now: Glass traders want the harvest strip to grow packing straw. Mandur will sell it for winter feed and a pardon from the army. Eruul needs the strip for a fresh team to reach her father's furrow.
+### The Sowing Race
+the first green strip | 2 | 1
+The glass men claim whatever they sow first and they're saddling now. Scatter our marked barley all along the snow line before they get there. Keep a tenth of the grain that comes up under your horse.
+- The glass men have borrowed a flock of pigeons to eat the marked seed.
+- A split in the seed bag has left half the grain on the wrong side of the snow.
+- The mark is blue clay and a sudden shower washes it off both parties' grain.
+### The Turn for Sleepers
+the outer ring of hoofprints | 4 | 2
+My father's mare used to take the outside turn when she tired. Try her granddaughter there with a sack of meal in the saddle. If she finds the old track we can send a relief party. Take the meal either way.
+- The mare smells other horses on the inner track and tries to jump the dividing ditch.
+- A human hand has tied fresh grass round the marker at the first turn.
+- The sack is heavier than a sleeper because Mandur has hidden a trader's silver in it.
+### A Field of Glass
+the reapers' strip | 5 | 2
+A pack pony shed a load of glass in the green barley. We'll cut our horses to pieces at harvest. Drag a wet fleece through the stems to catch the splinters. The traders will buy them back from you by weight.
+- A bustard is sitting on the largest piece and strikes at the dragging rope.
+- The trader who lost the load wants a single engraved shard kept out of his partners' hands.
+- The fleece freezes stiff in an early frost and starts scything the barley down.
+### The Stolen Year
+the noon barley market | 3 | 1
+An army buyer says his son grew a beard waiting for our grain and wants a year of our harvest in payment. Find the man who watched his horse and settle how long he stood there. I'll pay your winter grazing.
+- The horse holder lent the buyer's son a false beard and now wants it back for a wedding play.
+- The witness tied the horse to a moving cart and never saw where the rider went.
+- A barber has the son's beard in a bag and a receipt for it from last winter.
+### A Place Beside Me
+the first winter bend | 6 | 3
+My legs won't last another turn and the glass men want me to show them the harvest strip tonight. Take my place on the moving litter and hear their terms. Bring me a bargain that feeds every tent and have my spare team.
+- The traders bring an army officer who offers grain for the names of the deserters' grandchildren.
+- The litter bearers have been promised the spare team for dropping their passenger at the winter bend.
+- Eruul arrives with a counteroffer of seed and demands a race to decide who speaks for the tents.

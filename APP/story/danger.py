@@ -6,7 +6,7 @@ over they have what they want, or a roll has got the character away from them, o
 """
 from __future__ import annotations
 
-from . import beasts, days, fight, mind, mortal, roads, standing, treasures, walls
+from . import beasts, days, fight, forbidden, mind, mortal, roads, standing, treasures, walls
 from .world import DAY, HOUR, listed, named
 
 EASE = {"fair": 13, "hard": 16, "desperate": 19}
@@ -104,7 +104,7 @@ def rolled(scene, kind: list, threat: dict | None = None) -> tuple[dict, str]:
     skill, ease, cost, whom, edge, stake, far, breaks = kind
     foe = scene.world.thing(threat["who"]) if threat else None if tried or scene.far else next((each for each in scene.people() if named(each["name"], whom)), None)
     stake = stake.rstrip(".") or "how it goes"
-    if threat and threat.get("guarded"):
+    if threat and threat.get("guarded") or forbidden.taught(scene):
         edge = "advantage"
     roll = mortal.staked(mortal.check(one, skill, hard(scene, skill, ease, foe, far), edge), stake)
     if roll["passed"]:
@@ -137,6 +137,13 @@ def rolled(scene, kind: list, threat: dict | None = None) -> tuple[dict, str]:
         roll.update(minds=[each["id"] for each in minds], why=f"saw them fail at this: {stake}")
         roll["text"] += f". {listed(minds)} {'thinks' if len(minds) == 1 else 'think'} less of {name} for it"
     return roll, ""
+
+
+def leaves(scene, threat: dict, does: str, ask) -> tuple[dict | None, str]:
+    """Whoever does something else while somebody there would use force has to get away from them first. The roll, if those still have a reason, and what comes of a failed one."""
+    if not comes_to_it(scene, threat, does, True, ask):
+        return None, ""
+    return rolled(scene, asked(scene, does, ask, sure=True), threat)
 
 
 def booked(scene, roll: dict) -> None:
