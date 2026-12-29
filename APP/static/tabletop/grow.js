@@ -214,7 +214,7 @@ function render(inPlace = false) {
       h("label", { class: "grow-gm", title: "Add what the rules don't allow; it is marked as a GM grant" },
         h("input", { type: "checkbox", id: "grow-gm", checked: gmOn || null }), " GM override")),
     h("p", { class: "def-note" }, "What you add here counts at the table and in every new fight. The character you built in the " +
-      "Factory stays as it was. An Aspect is open once you have come across it (the tab Dao) and one of your Paths can learn it; a talent is legal when you know its " +
+      "Factory stays as it was. An Aspect is open when one of your Paths can learn it; a talent is legal when you know its " +
       "Aspect and meet its prerequisites."));
   const addedBlock = h("details", { class: "def-block def-details", open: true },
     h("summary", null, h("span", { class: "def-label" }, `Added at the table (${addedRows.length})`)),

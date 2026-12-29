@@ -286,8 +286,6 @@ class TabletopService:
         self._activity_lock = threading.Lock()
         self._last_requests: dict[str, float] = {}
         self._last_commands: dict[str, float] = {}
-        from creation.ways import Ways
-        self.ways = Ways(Path(data_root) / "ways")
         self.buttons = ButtonStore(Path(data_root) / "tabletop_buttons")
         self._names: dict[str, tuple[dict[str, str], dict[str, str]]] = {}
         self._derived_lock = threading.Lock()  # the four caches below
@@ -2765,7 +2763,7 @@ class TabletopService:
                 return {"recovery_error": "The Foundation rules could not be verified, so this character cannot be safely opened. Keep the character and ask the GM for help, or delete it from Character Sheets."}
             raise
         have = table_advance.known(sheet)
-        have["taught"] = self.ways.taught(project_id)
+        have["taught"] = self._aspect_names()  # at the table nothing is held back for being hard to come by
         saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
         names = self._aspect_names()
         talents = self._catalog_talents()
@@ -2797,7 +2795,7 @@ class TabletopService:
                 continue
             learnable.append({"id": talent_id, "name": record.get("display_name"), "aspect": names.get(aspect_id, aspect_id), "aspect_id": aspect_id,
                               "minimum_cl": record.get("minimum_cl"), "prerequisite": record.get("raw_prerequisite_text"),
-                              "summary": str(record.get("short_description") or "")[:240], **table_advance.talent_status(record, have)})
+                              "summary": str(record.get("short_description") or "")[:240], **table_advance.talent_status(record, have, won=True)})
         for row in [*aspects, *learnable]:
             row["feature_choices"] = feature_choices.acquisition_menu(sheet, row["id"])
             reason = feature_choices.unavailable_reason(row["feature_choices"])
@@ -2877,7 +2875,7 @@ class TabletopService:
         from character_creation import feature_choices as build_choices
         sheet = self.combat._factory_owner_sheet(project_id)
         have = table_advance.known(sheet)
-        have["taught"] = self.ways.taught(project_id)
+        have["taught"] = self._aspect_names()  # at the table nothing is held back for being hard to come by
         saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
         existing = next((row for row in saved.get(f"{kind}s", []) if row.get("id") == record_id), None)
         if kind == "feature":
@@ -2900,7 +2898,7 @@ class TabletopService:
                 raise TabletopError("TABLETOP_TALENT_UNKNOWN", "That is not a talent in the rules.", 400)
             if record_id in have["talents"] and not build_choices.repeatable(record_id):
                 raise TabletopError("TABLETOP_ADVANCE_KNOWN", "The character already knows that talent.", 409)
-            status = table_advance.talent_status(record, have)
+            status = table_advance.talent_status(record, have, won=True)
         else:
             raise TabletopError("TABLETOP_ADVANCE_KIND", "Choose an Aspect or a talent.", 400)
         if not status["legal"] and not gm:

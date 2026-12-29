@@ -121,7 +121,7 @@ def core_loops() -> dict[str, str]:
         text = page.read_text(encoding="utf-8")
         loop = re.search(r"\*\*Core Loop\*\* \| (.+?) \|$", text, re.M)
         if loop:
-            found[re.match(r"# ([^*(\n]+)", text)[1].strip()] = plain_text(loop[1]) + "."
+            found[re.match(r"# ([^*(\n]+)", text)[1].strip()] = plain_text(loop[1]).rstrip(".") + "."
     return found
 
 
@@ -201,8 +201,7 @@ class Menus:
         taught_paths = {key for method in self.methods for key in method["paths"]}
         self.paths = [{"id": key, "name": row["display_name"], "line": PATH_LINES[row["display_name"]]}
                       for key, row in authority.path_profiles.items() if key in taught_paths]
-        self.all_aspects = [{**row, "line": core_loops().get(row["name"]) or row["line"], "group": self._aspect_group(row["id"])} for row in options("aspect")]
-        self.aspects = [row for row in self.all_aspects if not path_access.access()[row["id"]].get("access_category")]
+        self.aspects = [{**row, "line": (core_loops().get(row["name"]) or row["line"]) + (f" {kept}." if (kept := path_access.access()[row["id"]].get("access_category")) else ""), "group": self._aspect_group(row["id"])} for row in options("aspect")]
         self.origins = [{**row, "line": plain_text(records[row["id"]]["summary"])} for row in options("origin_insight")]
         self.peoples, self.likenesses, self.hungers = ([{"id": name, "name": name, "line": line} for name, line in rows.items()] for rows in
                                                        ({name: row["line"] for name, row in peoples.peoples().items()}, peoples.likenesses(), peoples.hungers()))
@@ -220,13 +219,14 @@ class Menus:
             if row["automatic_grant"] or row["background_only"]:
                 continue
             text = row.get("short_description") or row["full_description"]
+            is_open = row["access_category"] == "Open"
             kind = KINDS.search(printed[row["canonical_talent_id"]])
             name = re.sub(r"\s*\*\([^)]*\)\*", "", row["display_name"])
             arts = arts_in(row["canonical_talent_id"], name)
             self.talents[row["canonical_talent_id"]] = {
                 "kind": kind[1] if kind else "",
-                "record": row, "aspect": row["owning_canonical_aspect_id"], "open": row["access_category"] == "Open", "minimum": row.get("minimum_cl") or 1,
-                "option": {"id": row["canonical_talent_id"], "name": name, "line": f"Several arts in one: {'; '.join(arts)}." if arts else does_line(row["full_description"]), "whole": bool(arts), "group": row["owning_canonical_aspect_name"],
+                "record": row, "aspect": row["owning_canonical_aspect_id"], "open": is_open, "minimum": row.get("minimum_cl") or 1,
+                "option": {"id": row["canonical_talent_id"], "name": name, "line": ("" if is_open else "Secret Inheritance. ") + (f"Several arts in one: {'; '.join(arts)}." if arts else does_line(row["full_description"])), "whole": bool(arts), "group": row["owning_canonical_aspect_name"],
                            "does": purpose(row["canonical_talent_id"], text)},
             }
         self.talent_options = [row["option"] for row in sorted(self.talents.values(), key=lambda row: (row["option"]["group"], row["minimum"], row["option"]["name"]))]

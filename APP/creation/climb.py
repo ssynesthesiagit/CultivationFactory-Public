@@ -31,9 +31,9 @@ PURPOSE = {
     "subpath": "Your school within the Path. It gives features now and at levels 6, 10, 14, 18, 23 and 33.",
     "scar": "The mark the void leaves on you.",
     "foundation": "What your power stands on from now on.",
-    "rise": "Raise one score by 2, two scores by 1, or take one of the Insights that have come to you on the way. From level 22 on, a Secret Inheritance may come instead.",
+    "rise": "Raise one score by 2, two scores by 1, or take an Insight. From level 22 on, a Secret Inheritance may come instead.",
     "rise_ability": "The Insight raises one score too.",
-    "training": "Up to three more arts, if you trained for them: talents of your Aspects, and the Aspects and arts that stand open in your journal.",
+    "training": "Up to three more arts, if you trained for them: talents of your Aspects, new Aspects, and what stands open in your journal.",
     "study": "A technique out of one of your manuals takes the place of one of the extra arts. You can do it just as it is written, and in no other way.",
     "bonus": "A new Aspect brings one of its talents.",
     "talent": "One new talent from an Aspect you know.",
@@ -112,8 +112,11 @@ class Climb(Walk):
 
     # ------------------------------------------------------------------ what lies open
 
+    def seldom(self, record_id: str) -> bool:
+        return self.now["story"] or super().seldom(record_id)
+
     def why_aspect(self, aspect_id: str, known_is_fine: bool = False) -> str | None:
-        return super().why_aspect(aspect_id, known_is_fine) or (None if aspect_id in self.now["ways"] else "You have not come across it yet.")
+        return super().why_aspect(aspect_id, known_is_fine) or ("You have not come across it yet." if aspect_id not in self.now["ways"] and self.seldom(aspect_id) else None)
 
     def why_talent(self, record_id: str, won: bool = False) -> str | None:
         return super().why_talent(record_id, won or record_id in self.now["ways"])  # out of the hands of somebody who had it, a secret one too
@@ -123,11 +126,13 @@ class Climb(Walk):
         return bool(row) and record_id in self.now["ways"] and row["aspect"] not in self.have["aspects"] and record_id not in self.have["talents"] and row["minimum"] <= self.have["cl"]
 
     def versions_of(self, aspect_id: str) -> list[dict[str, Any]]:
-        return [row for row in super().versions_of(aspect_id) if row["id"] in self.now["ways"]]
+        return [row for row in super().versions_of(aspect_id) if row["id"] in self.now["ways"] or not self.seldom(row["id"])]
 
     def insights_at(self, cl: int, why: Any) -> list[dict[str, Any]]:
-        """The few that come to this character at this level, the same ones each time: rather those for its Aspects and its key ability. And the one it has taken."""
+        """In the Story the few that come to this character at this level, the same ones each time: rather those for its Aspects and its key ability. And the one it has taken."""
         best, rows = Best(), [row for row in super().insights_at(cl, why) if why(row["id"]) is None]
+        if not self.now["story"]:
+            return rows
 
         def comes(row: dict[str, Any]) -> float:
             suits = best._rise(self, "", row) * (4 if self.have["aspects"] & {*self.menus.insights[row["id"]]["record"]["owning_canonical_aspect_ids"]} else 1)
@@ -271,7 +276,7 @@ class Climb(Walk):
         self.rows.insert(at, row)
         arts = [self.menus.talents[key]["option"] for key in self.near() if self.why_talent(key) is None]
         arts += [{**self.option(key), "group": f"Out of your journal: {self.option(key)['group']}"} for key in sorted(self.now["ways"]) if self.recorded(key)]
-        aspects = [{**one, "group": "New Aspects"} for one in self.menus.all_aspects if self.why_aspect(one["id"]) is None]
+        aspects = [{**one, "group": "New Aspects"} for one in self.menus.aspects if self.why_aspect(one["id"]) is None]
         row["options"] = [*(self.option(key) for key in row["picked"]), *sorted(arts, key=lambda one: one["group"]), *aspects]
         best = Best()
         arts.sort(key=lambda one: best._talent(self, "", one), reverse=True)
@@ -280,7 +285,7 @@ class Climb(Walk):
         row["fits"] = [one["id"] for one in [*arts[:FITTING - 4], *aspects[:4]]]
 
     def option(self, key: str) -> dict[str, Any]:
-        return self.menus.talents[key]["option"] if key in self.menus.talents else {**next(row for row in self.menus.all_aspects if row["id"] == key), "group": "New Aspects"}
+        return self.menus.talents[key]["option"] if key in self.menus.talents else {**next(row for row in self.menus.aspects if row["id"] == key), "group": "New Aspects"}
 
     # ------------------------------------------------------------------ what came of it
 
