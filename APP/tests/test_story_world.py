@@ -4295,3 +4295,77 @@ def test_the_southern_ocean_opens_in_an_older_world(play, monkeypatch, tmp_path)
         seen = play.act(who, "Land ahead.", "TIME | 1 minute", "The voyage.", kind="cross", text=mortal.region(land)["crossings"][to]["title"])
         assert seen["region"]["key"] == to and seen["place"]["name"] == mortal.region(to)["start"]
     assert seen["you"]["trial"] == "disciple"
+
+
+def test_four_days_north_then_a_job_and_a_bed(play, monkeypatch):
+    from story import country
+    who, world = disciple(play, coin=100)
+    world.seed, world.country = 5, {}
+    start = world.now
+    seen = play.act(who, "Smoke over the fields.", "TIME | 1 hour", text="I walk north for four days.")
+    site = country.here(gm.Scene(world, who["party"], who["player"]))
+    assert world.now == start + 4 * 1440 and site["souls"] and seen["country"]["signs"]
+    assert site["title"] in play.asked[-2] and site["looks"] in play.asked[-2] and site["trouble"] in play.asked[-2]
+    assert seen["country"]["sleep"] and "help" in seen["country"]["actions"]
+    monkeypatch.setattr(mortal.chance, "randint", lambda a,b: b)
+    paid = play.act(who, "They pay at dusk.", "COIN | you | +10 CC", kind="local", text="help")
+    assert "help" not in paid["country"]["actions"] and paid["you"]["coin"] == 110
+    bought = play.act(who, "A purchase.", "TIME | 1 minute", kind="local", text="buy")
+    assert "buy" not in bought["country"]["actions"] and len(bought["you"]["items"]) == len(paid["you"]["items"]) + 1
+    again = play.act(who, "Daybreak.", "TIME | 1 hour", kind="sleep")
+    assert again["place"] == paid["place"] and world.now > start + 4 * 1440 + 240
+    with world.saving():
+        place = country.changes(world, "empire", *site["site"], {"burnt": True})
+    assert place["id"] == seen["place"]["id"] and not country.here(gm.Scene(world, who["party"], who["player"]))["souls"]
+    assert all(not world.thing(person)["place"] for person in place["data"]["residents"])
+
+
+def test_country_is_made_again_from_the_same_world_and_both_sides_share_a_tie(play, tmp_path):
+    from story import country
+    from story.world import World
+    who, world = disciple(play)
+    at = atlas.spot(gm.Scene(world, who["party"], who["player"]))
+    around = lambda world: country.near(world, "empire", at, 90)
+    first = around(world)
+    assert first and not world.one("SELECT 1 FROM thing WHERE json_type(data,'$.site')='array'")
+    other = World(tmp_path / "another")
+    other.set("clock", world.now)
+    assert [s["at"] for s in first] != [s["at"] for s in around(other)]
+    again = World(world.folder)
+    assert around(again) == first
+    by = {tuple(one["site"]): one for one in first}
+    left, right = next((a, b) for a in first if (b := by.get(tuple(a["ties"][0]["site"]))) and b["ties"][0]["site"] == a["site"])
+    assert left["ties"][0]["tie"] == right["ties"][0]["tie"]
+    other.db.close()
+    again.db.close()
+
+
+def test_the_third_sign_and_the_way_down(play, monkeypatch):
+    from story import ages, country, walking
+    who, world = disciple(play)
+    scene = gm.Scene(world, who["party"], who["player"])
+    signs = {}
+    for one in country.near(world, "empire", atlas.spot(scene), 250):
+        layer = one["ages"][0]
+        same = signs.setdefault((layer["key"], layer["sign"]), [])
+        same.append(one)
+        if len(same) == 3:
+            break
+    monkeypatch.setattr(mortal.chance, "randint", lambda a,b: b)
+    with world.saving():
+        for visit, one in enumerate(same):
+            walking.visit(scene, [], one)
+            assert ages.known(scene.actor, "empire", layer["key"]) == (visit == 2)
+        scene.keep()
+    start = world.now
+    seen = play.act(who, "A stair.", "TIME | 2 hours", kind="local", text="search 0")
+    assert world.now == start + 60 and layer["name"] in {row["name"] for row in seen["country"]["stones"]}
+    road = next(road for road in seen["roads"] if not road["days"] and road["level"] == "?")
+    seen = play.act(who, "Down the steps.", "TIME | 1 hour", kind="errand", text=road["title"])
+    assert seen["place"]["name"] == road["title"] and world.thing(who["player"])["data"]["errand"]["level"] == layer["level"]
+    prize = world.thing(who["player"])["data"]["errand"]["find"]
+    play.act(who, "The first passage.", "TIME | 1 hour")
+    play.act(who, "The last turn.", "TIME | 1 hour")
+    seen = play.act(who, "Out of the dark.", "The way closes.", "TIME | 1 hour")
+    assert world.thing(prize)["holder"] == who["player"] and "shut" in world.setting("found")[road["title"]]
+    assert "search 0" not in seen["country"]["actions"] and all(one["title"] != road["title"] for one in seen["roads"])

@@ -127,7 +127,7 @@ LAST = """That is over as well. The others have gone ahead, and it is quiet. Who
 ANSWERS = """It is {name}'s turn now, whose player reads this too: "I" is {name} in all four lines. {asker} has just turned to {name}: "{words}" Every line is what {name} says or does back to {asker} about just that, and says it outright: the truth, a lie, a refusal, a price for it, or a hand on their arm."""
 OFFER = "The bell has been struck. The first line, whatever it is called, is that they begin the trial, {is_}, and it says so."
 
-AFTER = {"homeward": 0, "open": 3, "sleep": 3, "gate": 3, "cross": 3, "travel": 3, "fathom": 3, "track": 3, "roam": 3, "camp": 3, "leave": 3, "challenge": 0, "gather": 3, "eat": 1, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone", "hall", "sign", "cave", "door", "trace"), 0), **dict.fromkeys(("accuse", "side", "chore", "pupil", "petition"), 1), "hearing": 2, "quit": 3}  # moves that are left after a passage of this kind; the others leave the matter as it is
+AFTER = {"homeward": 0, "open": 3, "sleep": 3, "gate": 3, "cross": 3, "travel": 3, "walk": 3, "fathom": 3, "track": 3, "roam": 3, "camp": 3, "leave": 3, "challenge": 0, "gather": 3, "eat": 1, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone", "hall", "sign", "cave", "door", "trace"), 0), **dict.fromkeys(("accuse", "side", "chore", "pupil", "petition"), 1), "hearing": 2, "quit": 3}  # moves that are left after a passage of this kind; the others leave the matter as it is
 
 
 def climbs(scene, words: str, ask) -> tuple[str, str] | None:
@@ -171,7 +171,7 @@ def beat(scene, words: str, ask) -> dict:
         left = 0
     if left == 1 and not (ASKS.search(words) and words not in scene.offered().get("choices", [])):  # whoever has a question of their own gets their answer first
         end = {"order": SETTLED.format(name=name) + signs.end(scene), "ends": True}
-        return end | ({"left": 0} if {"spring", "grove"} & scene.place["data"].keys() else {"onward": True})
+        return end | ({"left": 0} if {"spring", "grove", "site"} & scene.place["data"].keys() else {"onward": True})
     if left == 2:
         return {"order": TURN.format(name=name, turn=_turn(scene, words)), "left": 1}
     if not left:  # what they left behind has no more to do with them

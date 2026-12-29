@@ -129,6 +129,9 @@ class World:
             for file in folder.glob("world.db*"):
                 file.unlink()
             self._open()
+        with self.saving():
+            self.db.execute("INSERT OR IGNORE INTO setting VALUES('country seed', random())")
+        self.seed, self.country = self.setting("country seed"), {}
         self._daily_copy()
 
     def _open(self) -> None:

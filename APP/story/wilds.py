@@ -6,7 +6,7 @@ from math import hypot, prod
 from random import Random
 import re
 
-from . import atlas, bands, beasts, cargo, cities, crossing, danger, dao, groves, hidden, houses, lanes, mortal, pace, roads, standing
+from . import atlas, bands, beasts, cargo, cities, crossing, danger, dao, groves, hidden, houses, lanes, mortal, pace, roads, standing, walking
 from .world import COUNT, DAY, HOUR, clock_label, counted, listed
 
 ROAD, PASSER = 1 / 100, 1 / 25  # on a day of travel, a hidden place and a matter on the road
@@ -315,6 +315,7 @@ def meets(scene, marks: list[dict], town: dict, leaves: str, how: str) -> str:
     else:
         title, about = f"Off {leaves} on day {world.now // DAY}", sight
     far, by, went = atlas.sets_out(scene, marks, {"at": at, "by": town["by"]}, how)
+    went += walking.nights(scene, marks, {"at": at}, far)
     scene.passes((world.now // DAY + far) * DAY + dice.choice((9, 14, 18)) * HOUR)
     world.happened(f"{who} left for {town['title']}.", place=scene.place["id"], region=land["key"], reach="town", about=scene.ids, at=world.now - far * DAY)
     _place(scene, title, about, at, town["by"], **wild)
@@ -457,11 +458,16 @@ def _find(scene, marks, wild, aim, passed):
     camps = [one for one in near if one["camp"].partition(" | ")[0] not in heard]
     plants = [one for title, one in atlas.plants(land).items() if _near(land, at, one) and world.setting("plants", {}).get(title, 0) <= world.now // DAY]
     weights = {"mouth": 12 if aim == "search" else 3, "beast": 18 if aim == "hunt" else 3, "matter": 4, "danger": wild["bad"]}
+    sites = walking.around(scene) if aim in ("search", "look around") else []
+    if sites:
+        weights["site"] = 5
     if camps:
         weights["camp"] = 8 if aim == "search" else 2
     if plants or aim == "gather":
         weights["plant"] = 10 if aim == "gather" else 1
     found = dice.choices(list(weights), list(weights.values()))[0]
+    if found == "site":
+        return walking.visit(scene, marks, dice.choice(sites))
     if found == "mouth":
         return _mouth(scene, marks, at)
     if found == "beast":
