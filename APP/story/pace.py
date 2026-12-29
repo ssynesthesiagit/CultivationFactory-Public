@@ -18,7 +18,7 @@ from __future__ import annotations
 import re
 from itertools import takewhile
 
-from . import atlas, bands, book, cities, danger, dao, days, fight, forbidden, forming, great, hidden, mind, mortal, mysteries, peoples, sect, signs, standing, tales, walls
+from . import atlas, bands, book, cargo, cities, danger, dao, days, fight, forbidden, forming, great, hidden, mind, mortal, mysteries, peoples, sect, signs, standing, tales, walls
 from .world import COUNT, DAY, HOUR, named
 
 WALKS = re.compile(r"\b(leave|go|goes|walk|head|return|run|ride|look for|set out|find)\b", re.I)
@@ -165,6 +165,8 @@ def talk(scene, words: str, ask) -> dict:
 def beat(scene, words: str, ask) -> dict:
     """What this passage is to its scene: what the game master is asked for, the moves that are left after it, and whether the matter ends with it and the story goes ``onward``."""
     left, name = scene.party["data"].get("scene", 0), scene.actor["name"]
+    if "prey" in scene.party["data"]:
+        return {"order": ANSWERED.format(name=name), "left": 0}
     if left and (scene.offered().get("ways", {}).get(words) == "AWAY" or WALKS.search(words) and ask(LEAVES, f"What goes on: {scene.last.rpartition(chr(10))[2]}\nWhat they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES"):
         left = 0
     if left == 1 and not (ASKS.search(words) and words not in scene.offered().get("choices", [])):  # whoever has a question of their own gets their answer first
@@ -263,6 +265,7 @@ def audience(scene) -> tuple[str, dict, dict] | None:
 def begins(scene, more: dict) -> list[dict]:
     """A new matter lies before the character: keep that it has been told, what is behind it, whether anybody has asked for them, and what lies between two people. Returns what the player should be told."""
     world = scene.world
+    cargo.gone_by(scene)
     scene.party["data"].update(behind=more.get("behind", ""), known=0, unasked="unasked" in more)
     scene.party["data"].pop("threat", None)
     if "threat" in more:
@@ -421,7 +424,8 @@ def go(scene, leap: dict) -> list[dict]:
     town = "" if scene.out or scene.city else world.thing(world.town(world.named(scene.land["start"], "place")["id"]))["name"]  # on the road the next thing lies further along it, and in a city it is somewhere in that city
     scene.on_go(gone := [], leap["place"]["name"], leap["place"]["about"], town)
     marks += [mark for mark in gone if mark["type"] != "go"]  # where they are stands over the passage
-    marks += begins(scene, leap)
+    if "search" not in scene.party["data"].get("threat", {}):
+        marks += begins(scene, leap)
     tales.dreamt(scene, leap.get("dream"))
     if "promise" in leap:
         promise = world.thing(leap["promise"])

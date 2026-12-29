@@ -13,11 +13,12 @@ import traceback
 from combat.busy import busy
 from PIL import Image
 
-from . import afar, arena, arts, atlas, bands, beasts, bets, book, calling, caves, cores, courses, crossing, danger, dao, days, doors, families, fight, folds, forbidden, forming, fresh, gm, great, ground, groves, halls, heights, herbs, hidden, houses, journal, manuals, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, scars, sect, slip, souls, springs, standing, stones, tales, treasures, trial, voice, walls, war, wilds
+from . import afar, arena, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cores, courses, crossing, danger, dao, days, doors, families, fight, folds, forbidden, forming, fresh, gm, great, ground, groves, halls, heights, herbs, hidden, houses, journal, manuals, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, scars, sect, slip, souls, springs, standing, stones, tales, treasures, trial, voice, walls, war, wilds
 from .world import DAY, GONE, HOUR, SPAN, World, clock_label, counted, listed, named, tale
 
 # What the game itself has settled before a passage of this kind is told, so that no record may count it again. USES: what pills and charms are left
 SETTLED = {
+    "cargo": ["GO", "TIME", "REST", "ITEM", "GONE", "COIN", "PROMISE", "DONE"],
     "course": ["GO", "TIME", "REST", "COIN", "FEELS", "PROMISE", "DONE"],
     "homework": ["TIME", "REST", "COIN", "PROMISE", "DONE"],
     "rest": ["TIME", "REST", "HEAL"],
@@ -645,7 +646,13 @@ class Table:
             called = [row for row in called if row[:2] != ["ITEM", gift]]
         called += fight.slain(scene, owed.get("mercy") or (), called, told[1], self._judge)
         result = springs.outcome(scene, told[1], self._judge)
+        taken = cargo.took(scene, told[1], self._judge) if "prey" in scene.party["data"] and "GO" not in settled and not owed["stumbles"] and not any(row[0] == "FIGHT" and len(row) >= 4 for row in called) else "NO"
         with self.world.saving():
+            if taken != "NO":
+                cargo.robbed(scene, marks := [], taken)
+                self._marks(party_id, marks)
+                if taken != "PASS":
+                    settled = [*settled, "ITEM", "COIN"]
             self._marks(party_id, scene.save(called, settled))
             for roll in heights.read(scene, called):
                 self._line(party_id, "roll", one["id"], roll["text"], roll)
@@ -969,7 +976,7 @@ class Table:
     def _gate(self, party_id: int, scene: gm.Scene, _) -> str:
         """Whoever sleeps before a barred gate waits for it."""
         told = self._rolled(party_id, scene, walls.night)
-        return f"({told}{'' if scene.fell else ' ' + self._told_and_marked(party_id, scene, pace.wakes)})"
+        return f"({told}{'' if scene.fell else ' ' + (scene.stopped or self._told_and_marked(party_id, scene, pace.wakes))})"
 
     def _join(self, party_id: int, scene: gm.Scene, friend: str) -> str:
         """Somebody comes in who is known to the others from an earlier road together, or a stranger to them."""
@@ -1130,6 +1137,9 @@ class Table:
 
     def _track(self, party_id: int, scene: gm.Scene, title: str) -> str:
         return self._rolled(party_id, scene, beasts.track, title)
+
+    def _cargo(self, party_id: int, scene: gm.Scene, choice: str) -> str:
+        return self._rolled(party_id, scene, cargo.act, choice)
 
     def _roam(self, party_id: int, scene: gm.Scene, title: str) -> str:
         return self._rolled(party_id, scene, wilds.roam, title)
@@ -1370,6 +1380,7 @@ class Table:
             bond = world.one("SELECT score,why FROM bond WHERE person=? AND toward=?", row["id"], one["id"])
             return {"id": row["id"], "kind": row["kind"], "name": row["name"], "about": row["about"], "state": row["state"], "pinned": row["pinned"],
                     "at": at and at["name"], "held": bool(at) and at["kind"] in ("person", "player"), "facts": world.notes(row["id"], "fact", 20), "history": world.notes(row["id"], "change", 20), "bond": bond,
+                    **({"cargo": row["about"]} if "cargo" in row["data"] else {}),
                     **({"treasure": treasures.text(row), "label": treasures.label(row), "eat": "gift" in row["data"]["treasure"]} if "treasure" in row["data"] else {}),
                     "events": [event["text"] for event in world.remembers(row["id"], 8, one["id"])] if row["kind"] in ("person", "item") else [],
                     "here": row["place"] == place["id"] and row["state"] not in GONE, "face": str(row["id"]) in painted}

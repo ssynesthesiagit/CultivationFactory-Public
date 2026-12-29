@@ -1107,7 +1107,7 @@ function you() {
   idle && group("Who would teach you", view.manuals.teachers.map(each => el("li", { className: "entry" }, el("strong", {}, each.said), el("p", {}, each.about), el("p", { className: "muted" }, `It takes ${each.dc ? `some days, and Cultivation against ${each.dc}` : long(each.days)}.${each.twice ? " You roll twice and keep the better one." : ""}`), button("Learn it", () => send("taught", each.said))))),
   group("Books", one.items.filter(item => view.manuals.books[item.id]).map(item => book(item, idle))),
   group("Treasures", one.items.filter(item => item.treasure && !view.manuals.books[item.id]).map(item => treasure(item, idle))),
-  group("Carrying", one.items.filter(item => !item.treasure).map(item => row(item)), "Nothing."),
+  group("Carrying", one.items.filter(item => !item.treasure).map(item => row(item, item.cargo)), "Nothing."),
   ...idle ? view.soul.tablets.map(tablet => el("section", { className: "group" }, el("h3", {}, tablet.name),
     el("p", {}, `Reading ${tablet.part} takes ten hours and brings ${tablet.dice} attainment. What goes beyond your next level is lost.`), button("Read it", () => send("tablet", String(tablet.id))))) : [],
   ...idle && view.soul.leaves ? [leaving()] : [],
@@ -1180,7 +1180,7 @@ function map() {
   const roam = one => {
     const form = same(`roam ${view.you.id} ${one.title}`, () => el("form", { className: "entry" },
       el("label", { htmlFor: "stay" }, "For how many days?"), el("input", { id: "stay", type: "number", min: 1, max: 30, value: 3, required: true, inputMode: "numeric" }),
-      el("fieldset", {}, el("legend", {}, "What for?"), ["Look around", "Hunt", "Search", "Gather"].map((aim, index) => el("label", { className: "tick" }, el("input", { type: "radio", name: "aim", value: aim.toLowerCase(), checked: !index }), aim)))));
+      el("fieldset", {}, el("legend", {}, "What for?"), ["Look around", "Hunt", "Search", "Gather", "Lie in wait"].map((aim, index) => el("label", { className: "tick" }, el("input", { type: "radio", name: "aim", value: aim.toLowerCase(), checked: !index }), aim)))));
     const enter = () => form.reportValidity() && send("roam", `${one.title} for ${form.querySelector("#stay").value} days to ${form.querySelector(":checked").value}`);
     form.onsubmit = event => { event.preventDefault(); enter(); };
     return [el("p", {}, one.here ? "You are here." : `The way there: ${one.by}. ${one.poor ? `On foot it is ${days(one.walk)}, and horses cost more than you have` : `Fresh horses and boats take ${days(one.days)} and cost ${one.fare}`}.`), el("p", {}, one.said), el("p", {}, one.live), el("p", { className: "muted" }, `Danger ${one.bad} of 5: ${one.how}.`), ...one.near.map(text => el("p", {}, text)),

@@ -7,7 +7,7 @@ What the way is like stands in ``regions/*.json`` under "crossings", and what pe
 """
 from __future__ import annotations
 
-from . import atlas, forbidden, great, groves, meets, mortal, pace, powers, roads, springs, standing, walls, wilds
+from . import atlas, cargo, forbidden, great, groves, meets, mortal, pace, powers, roads, springs, standing, walls, wilds
 from .world import DAY, HOUR, clock_label, listed
 
 ELSEWHERE = "THE OTHER LANDS: {ways}. Whoever wants to go says so, and then the game takes them there."
@@ -139,7 +139,7 @@ def travels(scene, marks: list[dict], title: str) -> str:
         scene.on_go(marks, place["name"])
         world.happened(f"{who} arrived in {title}.", place=place["id"], region=land["key"], reach="town", about=scene.ids)
     return TRAVELS.format(who=who, goes="travel" if len(scene.living) > 1 else "travels", leaves=leaves.get("title") or land["map"]["town"], by=by, days=atlas.label(far), how=how, when=clock_label(world.now),
-                          sight=sight, place=scene.place["name"], looks="" if late else place["about"], eyes=eyes, hand="" if late else pace.wakes(scene, marks))
+                          sight=sight, place=scene.place["name"], looks="" if late else place["about"], eyes=eyes, hand="" if late else cargo.entry(scene) or pace.wakes(scene, marks))
 
 
 def go(scene, marks: list[dict], title: str) -> str:
@@ -159,9 +159,10 @@ def go(scene, marks: list[dict], title: str) -> str:
     scene.party["data"]["ashore"] = scene.lines[-1]["id"]
     scene.on_go(marks, start["name"])
     world.happened(f"{who} arrived from {leaves['name']}.", place=start["id"], region=land["key"], reach="town", about=scene.ids)
-    if been:
+    hand = cargo.entry(scene, landing=True)
+    if not hand and been:
         hand = pace.wakes(scene, marks)
-    else:
+    elif not hand:
         new = mortal.chance.choice(scene.strangers()).rpartition(", ")[0]
         more = pace.drawn(world, land["key"], one["name"], new.partition(",")[0], "Ashore")
         pace.begins(scene, more)

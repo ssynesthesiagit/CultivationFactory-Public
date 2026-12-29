@@ -6,7 +6,7 @@ over they have what they want, or a roll has got the character away from them, o
 """
 from __future__ import annotations
 
-from . import beasts, days, fight, forbidden, mind, mortal, roads, standing, treasures, walls
+from . import beasts, cargo, days, fight, forbidden, mind, mortal, roads, standing, treasures, walls
 from .world import DAY, HOUR, listed, named
 
 EASE = {"fair": 13, "hard": 16, "desperate": 19}
@@ -114,6 +114,8 @@ def rolled(scene, kind: list, threat: dict | None = None) -> tuple[dict, str]:
             del scene.party["data"]["threat"]
             roll.update(text=f"{roll['text']}. {foe['name']} does not get hold of {name}", minds=[foe["id"]], why="was left standing by them and got nothing")
         return roll, ""
+    if threat and "search" in threat:
+        return roll, cargo.caught(scene, roll, threat, foe)
     if threat or cost in HARM and foe and not foe["data"].get("lies", 0) > scene.world.now and fight.wills(scene, foe) == 0:
         roll["text"] += f". {foe['name']} goes for {name}"
         return roll, strikes(scene, roll, foe)
@@ -149,6 +151,8 @@ def leaves(scene, threat: dict, does: str, ask) -> tuple[dict | None, str]:
 def booked(scene, roll: dict) -> None:
     """What a roll has cost, once it is told."""
     walls.holds(scene, roll)
+    if "seized" in roll:
+        cargo.seized(scene, roll)
     if "gives" in roll:
         scene.marks.append(treasures.gone(scene.world, scene.world.thing(roll["gives"])))
     if "stills" in roll:
@@ -181,6 +185,8 @@ def presses(scene, dropped: dict | None) -> dict | None:
 
 def comes_to_it(scene, threat: dict, does: str, ends: bool, ask) -> bool:
     """Is it now that they get their way or strike? Somebody who hates the character wants nothing else from them."""
+    if "search" in threat:
+        return True
     if not (ends or threat.get("now")):
         return False
     foe = scene.world.thing(threat["who"])
@@ -222,7 +228,7 @@ def stands(level: int) -> str:
 def hunts(scene) -> dict | None:
     """Somebody who hates the character and has come for them, if it is time for that. If they have lost before, or would, they bring somebody stronger than themselves."""
     world, one, dice = scene.world, scene.actor, mortal.chance
-    able = lambda each: not ({"keeps", "spirit"} & each["data"].keys()) and each["data"].get("age", 15) >= 15 and max(each["data"].get("fought", -DAY) + 2 * DAY, each["data"].get("lies", 0)) <= world.now
+    able = lambda each: not ({"keeps", "spirit"} & each["data"].keys()) and each["data"].get("age", 15) >= 15 and max(each["data"].get("fought", -DAY) + 2 * DAY, each["data"].get("lies", 0), each["data"].get("seeks", 0)) <= world.now
     hate = [each for row in world.rows("SELECT person,why FROM bond WHERE toward=? AND score<=?", one["id"], fight.HATE)
             if (each := world.thing(row["person"]) | {"why": row["why"]})["state"] == "" and each["region"] == scene.party["region"] and each["place"] and able(each) and not days.needed(world, scene.land, each)]
     if not hate or dice.random() >= HUNTS:

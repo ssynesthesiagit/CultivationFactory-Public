@@ -25,7 +25,7 @@
 //
 // `place()` is exported on its own (pure, no DOM) because choosing a side is the part worth testing.
 
-export const GRACE_MS = 300;      // how long the card survives the pointer leaving for
+export const GRACE_MS = 200;      // how long the card stays after the pointer has left it and its trigger
 export const HOVER_OPEN_DELAY_MS = 500; // restore the browser tooltip pause before pointer-triggered cards open
 export const BRIDGE_GAP_PX = 28;  // how far the hover bridge reaches past the trigger and the card
 export const EDGE_GAP_PX = 8;     // keep this much screen between the card and the window edge
