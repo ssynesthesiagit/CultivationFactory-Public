@@ -207,6 +207,9 @@ class World:
         self.db.execute(f"UPDATE thing SET {','.join(f'{key}=?' for key in fields)} WHERE id=?", (*fields.values(), thing_id))
         if why:
             self.note(thing_id, why, kind="change")
+        if fields.get("state") in ("dead", "gone"):
+            from . import bands
+            bands.lost(self, thing_id)
         if fields.get("state") == "dead":
             for row in self.rows("SELECT person FROM bond WHERE toward=? AND score>=?", thing_id, DEEP):
                 self._shaken(row["person"], f"What broke them was the death of {self.thing(thing_id)['name']}.")

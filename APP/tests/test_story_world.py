@@ -1274,7 +1274,7 @@ def test_what_is_on_no_map_is_stumbled_on_and_closes_behind_whoever_comes_throug
     every, shown = atlas.read("empire", "hidden"), lambda seen: {one["title"]: one for one in seen["roads"] if one["title"] in atlas.read("empire", "hidden")}
     assert not shown(play.game.view(who["party"], who["player"])) and not any(title in text for title in every for text in map(str, atlas.pages("empire")))  # no map and no book has them
     monkeypatch.setattr(wilds, "perils", lambda *_: [])  # nothing else stops them on this road
-    monkeypatch.setattr(hidden, "falls", lambda chance: chance != folds.OFTEN)
+    monkeypatch.setattr(hidden, "falls", lambda chance: chance not in (folds.OFTEN, hidden.DEEP))
     monkeypatch.setattr(pace, "left", LEFT)
     scene_is(play, who, 1)
     seen = play.act(who, "It is done.", "A hole in the wall.", "TIME | 1 minute")
@@ -1326,6 +1326,49 @@ def test_what_is_on_no_map_is_stumbled_on_and_closes_behind_whoever_comes_throug
     assert [(mark["name"], mark["grade"]) for mark in seen["scars"]["marks"]] == [(f"Debt to {dead['name']}", "notable")] and world.thing(promise)["data"]["else"] in play.asked[-2]
 
 
+def test_a_deep_place_is_known_one_room_at_a_time(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    monkeypatch.setattr(gm, "ENOUGH", 99)
+    who, world = disciple(play)
+    monkeypatch.setattr(hidden, "falls", lambda chance: chance in (hidden.CORNER, hidden.DEEP))
+    monkeypatch.setattr(pace, "left", LEFT)
+    scene_is(play, who, 1)
+    seen = play.act(who, "It is done.", "A hole in the wall.", "TIME | 1 minute")
+    title = seen["place"]["name"]
+    place = atlas.read("empire", "deep")[title]
+    rooms, start = place["rooms"], world.now
+    assert place["about"] in play.asked[-2] and place["rule"] not in play.asked[-2]
+    monkeypatch.setattr(roads, "harm", lambda *_: "")
+    seen = play.act(who, "Inside.", "TIME | 1 hour", kind="errand", text=title)
+    on = lambda: world.thing(who["player"])["data"]["errand"]
+    gift = world.thing(on()["find"])
+    assert world.now == start and rooms[0]["see"] in play.asked[-2] and rooms[0]["through"] not in play.asked[-2]
+    for part, room in enumerate(rooms, 1):
+        assert seen["standing"]["errand"]["room"] == {"number": part, "title": room["title"], "behind": [old["title"] for old in rooms[:part - 1]]}
+        assert place["rule"] not in str(seen) and not any(ahead["title"] in str(seen) for ahead in rooms[part:])
+        assert all(word in play.asked[-2] for word in (place["whose"], place["rule"], on()["wrong"], room["see"], room["stop"]))
+        assert all(old["title"] in play.asked[-2] for old in rooms[:part - 1]) and not any(ahead["title"] in play.asked[-2] for ahead in rooms[part:])
+        assert not any(room[key] in play.asked[-2] for key in ("through", "take"))
+        before = world.now
+        seen = play.act(who, "NO", "You have a look.", "TIME | 5 days", kind="look" if part == 1 else "you", text="I look closely at the pans and count them")
+        assert (on()["part"], world.now) == (part, before + 60)
+        assert all(word in play.asked[-2] for word in (place["rule"], room["see"], room["stop"])) and room["through"] not in play.asked[-2] and not any(ahead["see"] in play.asked[-2] for ahead in rooms[part:])
+        monkeypatch.setattr(mortal.chance, "randint", lambda low, high: low)
+        if part in (1, len(rooms)):  # whoever fails is still in this room, in the last one as well, and nothing of the next has slipped out
+            seen = play.act(who, "YES", "Not yet.", f"TIME | 1 minute\nGO | {room['title']} | a room", text="I go on")
+            assert (on()["part"], world.now) == (part, before + 120) and room["through"] in play.asked[-2] and not any(word in play.asked[-2] for word in (hidden.END, *(ahead["see"] for ahead in rooms[part:])))
+        monkeypatch.setattr(mortal.chance, "randint", lambda low, high: 20 if (low, high) == (1, 20) else low)
+        records = f"TIME | 1 minute\nGO | {room['title']} | a room" + f"\nITEM | {gift['name']} | old | here" * (part == len(rooms) - 1)
+        seen = play.act(who, "YES", "On.", *["The way closes."] * (part == len(rooms)), records, text="I go on")
+        assert world.now == start + 60 * (part + 1 + (part == len(rooms))) + 720 - 720 * (len(rooms) - part) // len(rooms)
+        assert part == len(rooms) or seen["place"]["name"] == title
+        assert len(world.things("kind='item' AND name=?", gift["name"])) == 1
+        assert room["through"] in play.asked[-2] and room["take"] in play.asked[-2]
+        assert (gift["name"] in play.asked[-2]) == (part >= len(rooms) - 1)
+    assert seen["arts"]["lesson"] == place["teaches"]
+    assert world.thing(gift["id"])["holder"] == who["player"] and world.setting("found")[title]["shut"] == seen["you"]["name"]
+
+
 def test_a_fold_opens_for_whoever_finds_out_how_and_has_a_law_and_a_clock_of_its_own(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
@@ -1369,7 +1412,12 @@ def test_a_plant_is_taken_from_where_it_grows_and_then_eaten_or_sold(play, monke
     seen, level = play.game.view(who["party"], who["player"]), scene().actor["body"]["level"]
     assert {one["level"] <= level + herbs.BEYOND for one in seen["roads"] if "plant" in one} == {True} and any("PLANTS that hold qi" in asked for asked in play.asked)
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
-    title, since = grows("sits"), world.now
+    here = scene()
+    near = sorted(herbs.every(here).values(), key=lambda one: atlas.away(here, one))
+    assert [one["title"] for one in seen["roads"] if "plant" in one] == [one["title"] for one in near[:12]]
+    assert herbs.meant(scene(), "").keys() == {one["title"] for one in near[:4]}
+    assert near[-1]["title"] in herbs.meant(scene(), near[-1]["plant"])
+    title, since = next(one["title"] for one in near[:12] if one["gift"] == "sits"), world.now
     [far] = [one for one in seen["roads"] if one["title"] == title]
     seen = play.act(who, "It comes out.", "TIME | 1 hour", kind="gather", text=title)
     [found] = [one for one in seen["you"]["items"] if one.get("eat")]
@@ -3447,7 +3495,11 @@ def test_the_road_is_safer_when_the_beast_and_the_robber_are_dead(play, monkeypa
         assert not threat.get("now") and 1 <= len(threat["with"]) <= 3 and world.thing(threat["who"])["data"]["band"] == crew["title"]
         assert atlas.spot(scene) == scene.place["data"]["at"] and town["title"] in crossing._towns(scene)
         world.change(world.named(crew["boss"].partition(" | ")[0], "person")["id"], state="dead")
-        assert len(wilds.perils(scene, town, "")) == 1
+        assert len(wilds.perils(scene, town, "")) == 2
+        second = world.named(crew["second"].partition(" | ")[0], "person")
+        assert bands.heads(world, crew["title"])["boss"] == second["id"]
+        world.change(second["id"], state="dead")
+        assert len(wilds.perils(scene, town, "")) == 1 and not standing.camp(scene, crew)
 
 
 def test_somebody_with_nothing_can_live_in_the_wild_and_find_the_way_back(play, monkeypatch):
@@ -3486,9 +3538,122 @@ def test_somebody_with_nothing_can_live_in_the_wild_and_find_the_way_back(play, 
 
 
 def test_the_wilds_crews_and_waysides_belong_to_towns_of_their_own_land():
+    titles = []
     for land in mortal.LANDS:
         woods, crews, towns = wilds.every(land), bands.every(land), atlas.towns(land)
         assert crews and {one["town"] for one in (*woods.values(), *crews.values())} <= towns.keys()
         assert all(len(one["spots"]) == 8 and one["country"] in beasts.WAYS for one in woods.values())
         assert all(len(one["jobs"]) == 5 and one["path"] in dao.PATHS for one in crews.values())
-        assert len(wilds._stopped(land)) == 24 and {"The road", "The wild"} <= fresh.kinds(land).keys()
+        plants, deep, stopped = atlas.plants(land), atlas.read(land, "deep"), wilds._stopped(land)
+        assert len(plants) == 70 and {one["town"] for one in plants.values()} <= towns.keys()
+        assert len(deep) == 40 and not deep.keys() & {one["title"] for one in fresh.kinds(land)["hidden"].books}
+        assert all(5 <= len(one["rooms"]) <= 7 and one["whose"] and one["rule"] for one in deep.values())
+        titles.extend([*(one["plant"] for one in plants.values()), *deep, *atlas.read(land, "hidden"), *(room["title"] for one in deep.values() for room in one["rooms"])])
+        assert len(stopped) == len(set(stopped)) >= 24 and {"The road", "The wild"} <= fresh.kinds(land).keys()
+    assert len(titles) == len(set(titles))
+
+
+def test_a_crew_takes_you_in_pays_your_share_and_stands_by_the_winner_of_a_bout(play, monkeypatch):
+    who, world = disciple(play)
+    monkeypatch.setattr(gm, "ENOUGH", 200)
+    view = lambda: play.game.view(who["party"], who["player"])
+    data = lambda: world.thing(who["player"])["data"]
+    scene = gm.Scene(world, who["party"], who["player"])
+    crew = bands.every("empire")["The Downhill Brides"]
+    title, camp = crew["title"], crew["camp"].partition(" | ")[0]
+    told = ("The chair is down.", "TIME | 1 minute")
+    with world.saving():
+        wilds._people(scene, crew, False)
+        scene.keep()
+    assert not view()["camps"] and title in wilds._heard_of(scene)
+    start = world.now
+    seen = play.act(who, *told, text=f"Go with {title}. Take me to your boss.")
+    assert world.now == start + gm.DAY and "threat" not in world.thing(who["party"])["data"]
+    assert seen["place"]["name"] == seen["camps"][0]["title"] == camp and crew["now"] in play.asked[-2]
+    join, = seen["standing"]["board"]
+    assert join["danger"] == 2 and not join["pay"] and join["about"] == crew["in"].format(name=scene.actor["name"])
+    second = world.thing(bands.heads(world, title)["second"])
+    seen = play.act(who, *told, text=join["title"])
+    assert seen["standing"]["errand"]["mate"] == second["name"]
+    play.act(who, "You walk away.", "LEFT | ran off")
+    assert not view()["standing"]["board"] and not view()["crew"]
+    with world.saving():
+        world.set("clock", world.now + 10 * gm.DAY)
+        world.bodies.kept[scene.actor["name"]]["level"] = crew["level"]
+
+    def run(job):
+        begun = play.act(who, *told, kind="errand", text=job["title"])
+        play.act(who, *told)
+        play.act(who, *told)
+        return begun["standing"]["errand"]["mate"], play.act(who, "It is over.", *told)
+
+    _, seen = run(join)
+    assert data()["crew"] == {"title": title, "rank": "new hand", "jobs": 0}
+    assert len(seen["standing"]["board"]) == 3
+    job = seen["standing"]["board"][0]
+    pay, coin = standing.PAY[job["danger"]] / 2, data()["coin"]
+    assert job["pay"] == f"{pay:g} GT"
+    mate, seen = run(job)
+    assert data()["coin"] == coin + pay * mortal.COINS["GT"] and seen["standing"]["heat"] == job["danger"] * 2
+    assert world.named(mate, "person")["place"] == seen["place"]["id"]
+    for _ in range(2):
+        _, seen = run(seen["standing"]["board"][0])
+    assert seen["crew"]["rank"] == "hand"
+    play.act(who, *told, kind="sleep")
+    assert crew["now"] in play.asked[-2] and not bands.brews(gm.Scene(world, who["party"]))
+    with world.saving():
+        world.change(who["player"], data=data() | {"crew": {"title": title, "jobs": 14, "rank": "old hand"}})
+    _, seen = run(view()["standing"]["board"][0])
+    assert seen["crew"]["rank"] == "second" and world.bond(second["id"], who["player"]) < 0
+    boss = world.thing(bands.heads(world, title)["boss"])
+    days.born(world, [boss], lambda texts: [[1.0] + [0.0] * 767] * len(texts))
+    assert play.act(who, *told, text="Challenge the boss before them all.")["fight"]["bout"]
+    seen = play.act(who, *told, kind="fight", text="")
+    assert seen["crew"]["rank"] == "boss" and seen["camps"][0]["boss"] == scene.actor["name"]
+    coin = data()["coin"]
+    with world.saving():
+        world.set("clock", world.now + 7 * gm.DAY)
+    play.act(who, *told)
+    assert data()["coin"] == coin + sum(standing.PAY[job["danger"]] for job in crew["jobs"].values()) * mortal.COINS["GT"] / 10
+    job = view()["standing"]["board"][0]
+    play.act(who, *told, kind="errand", text=job["title"])
+    play.act(who, "You walk away.", "LEFT | ran off")
+    assert title in data()["house"]["faults"][-1][0]
+    assert not play.act(who, *told, text=f"Leave {title} for good.")["crew"] and world.bond(second["id"], who["player"]) <= fight.HATE
+
+
+def test_a_peaceful_crew_shows_the_way_but_hearsay_does_not(play, monkeypatch):
+    who, world = disciple(play, trial="sectless", house=None)
+    scene = gm.Scene(world, who["party"], who["player"])
+    crew = next(one for one in bands.every("empire").values() if not one["force"])
+    title, camp = crew["title"], crew["camp"].partition(" | ")[0]
+    town = crossing._towns(scene)[crew["town"]]
+    scene.actor["data"]["been"] = [crew["town"]]
+    assert crew["known"] in str(crossing.cities(scene)) and not wilds.camps(scene)
+    kind = fresh.kinds("empire")[title]
+    assert crew["law"] in kind.ask and kind.books == list(crew["jobs"].values()) and title not in world.fresh.lacks("empire")
+    start = atlas.spot(scene)
+    crew = crew | {"at": [(a + b) / 2 for a, b in zip(start, town["at"])]}
+    monkeypatch.setattr(bands, "every", lambda _: {title: crew})
+    monkeypatch.setattr(mortal.chance, "uniform", lambda a, b: (a + b) / 2)
+    with world.saving():
+        with monkeypatch.context() as road:
+            road.setattr(wilds, "perils", lambda *_: [])
+            road.setattr(hidden, "falls", lambda odds: next(rolls))
+            rolls = iter([False, True, True])
+            text = wilds.meets(scene, [], town, scene.land["map"]["town"], "")
+        assert title in text and "threat" not in scene.party["data"] and not wilds.camps(scene)
+        wilds.brought(scene, [], f"Go with {title}")
+        assert camp in wilds.camps(scene) and not scene.party["data"].get("threat")
+        scene.on_go([], standing.of(scene)["at"])
+        crossing.travels(scene, [], camp + atlas.WALKS)
+        assert scene.place["name"] == camp
+        bands.joined(scene, title, True)
+        for job in crew["jobs"]:
+            bands.served(scene, [], job)
+        assert len(bands.heads(world, title)["done"]) == 5 and title in world.fresh.lacks("empire", [title])
+        scene.actor["data"]["crew"].update(rank="old hand", jobs=14)
+        bands.served(scene, [], job)
+        scene.keep()
+        world.change(bands.heads(world, title)["boss"], state="dead")
+        assert world.thing(who["player"])["data"]["crew"]["rank"] == "boss"

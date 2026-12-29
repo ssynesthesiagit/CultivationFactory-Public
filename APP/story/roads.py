@@ -203,5 +203,5 @@ def view(scene) -> list[dict]:
     """For the map. How deep a place on no map goes is seen by going in."""
     one = scene.actor
     return [{key: road[key] for key in ("title", "about", "by", "at", "days", "walk", "fare", "poor")} | ({"at": [road["at"][0] + 2, road["at"][1] - 3]} if "teaches" in road else {}) | ({"riddle": riddle(road, one)} if shut(road, one) else {"entry": road["entry"]} if "entry" in road else {}) | ({"level": "?"} if "teaches" in road and "left" not in road else {
-        "level": road["level"], "rung": mortal.rung(road["level"]), "hard": hard(road["level"], one), "harm": harm(road["level"], one),
+        "level": road["level"], "deep": "rooms" in road, "rung": mortal.rung(road["level"]), "hard": hard(road["level"], one), "harm": harm(road["level"], one),
         "grade": treasures.GRADES[grade(road)], "walked": road["title"] in one["data"].get("walked", [])}) for road in atlas.known(scene, every(scene.land["key"]) | alone(scene), 2)]

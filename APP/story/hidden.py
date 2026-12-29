@@ -3,16 +3,36 @@
 Nobody speaks of them, and nobody can set out for one. Somebody stumbles on one, on the long way from one town to another (crossing.py) or, once
 in a great while, around the corner from where they are (pace.py). Which of them it is has nothing to do with who finds it, so most are far beyond
 whoever does. What one sees at the mouth says as much, and nothing else does. From then on it lies in this world, for whoever knows of it, and is
-gone into like a far place (roads.py), until somebody comes through it. The places are in ``regions/*_hidden.md``, and one in three is a fold (folds.py).
+gone into like a far place (roads.py), until somebody comes through it. One in three is a fold (folds.py). Of the rest, one in four goes room by room (``regions/*_deep.md``),
+and the others are in ``regions/*_hidden.md``.
 """
 from __future__ import annotations
 
-from . import folds, mortal, roads, standing
+from . import atlas, folds, mortal, roads, standing
 
-CORNER = 1 / 40
+CORNER, DEEP = 1 / 40, 1 / 4
 MOUTH = """{name} has come upon something that is on no map and that nobody has ever spoken of: {title}. Whoever wants to go in has to go {by}, and {name} has not done so: they stand outside, before the first step of it, and see through the opening what there is to see. {about} Before it sits {who}. They found it two days ago, have not dared to go in alone, and tell what they have seen go in and come out since then. \
 Leave nothing out of what can be seen here, and make it neither milder nor worse. 120 to 180 words, in three paragraphs. Stop with {name}, who is "you", still outside, before they have said or done anything about it."""
 SAT = "{looks} Found {title} before anybody else, and has sat before it since then"
+
+ON = """Somebody is in a room in a story. Are they doing something meant to get them on, even if it comes to nothing? YES for an attempt to get through. NO for looking, talking, resting, waiting to see or trying some small thing to find out what it does.
+
+""" + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (
+    ("I look closely at the pans and count them", "NO"),
+    ("I step over the sleeper and hold my breath", "YES"),
+    ("I ask Tan what her mother told her about this place", "NO"),
+    ("I go on", "YES"),
+    ("I sit down and wait until the lamp goes out", "NO"),
+    ("I put my mother's ring into the pan and walk through", "YES"))) + "\n"
+INSIDE = "Whose place it was, to come out a little at a time: {whose} What holds in every room, known to you alone: {rule} Nobody there knows the rule or says it aloud. Show it only in what happens."
+BEHIND = "Behind them, {title}: {see}"
+ENTER = "Tell how they get in and show the mouth from inside."
+HERE = "Here, {title}: {see} What bars the way: {stop}"
+LOOK = "An hour goes by here. Answer what they do or ask truthfully out of what is here. Let one small true piece of the rule show at work. Nothing is lost, nobody is hurt and the room stays as it was. Stop there, unless they turn back and leave."
+THROUGH = "Settle this room by what they do. Ways through: {through} Whoever thinks of one of these or another way that fits the rule gets through well. For whoever thinks of it and pays its price: {take} If they turn back, tell that instead."
+HELD = "The roll has failed, and nobody gets out of this room now. Show exactly what the obstacle does to them, and what is different here after that, which somebody could make use of. Ways through, known to you alone: {through} Stop there, still in this room."
+SEE = "If they go on, end as they come into {title}. Tell all of this in your own words, leaving out nothing that matters: {see} What bars the way: {stop} Show only as much of that as can be seen before anybody does anything, and stop there."
+END = "Tell it through to its end, with what each of them has won or lost by it. Stop there; you will be asked for the rest."
 
 
 def falls(chance: float) -> bool:
@@ -21,7 +41,13 @@ def falls(chance: float) -> bool:
 
 def new(scene) -> dict:
     """One of this land that nobody has ever found, and who sits before it."""
-    one = falls(folds.OFTEN) and folds.new(scene) or scene.world.fresh.take(scene.land["key"], "hidden")
+    land = scene.land["key"]
+    one = falls(folds.OFTEN) and folds.new(scene)
+    if not one and falls(DEEP):
+        places = atlas.read(land, "deep")
+        if free := sorted(places.keys() - scene.world.setting("found", {}).keys()):
+            one = places[scene.world.fresh.unheard(free) or mortal.chance.choice(free)]
+    one = one or scene.world.fresh.take(land, "hidden")
     return {**one, "who": mortal.chance.choice(scene.strangers()).rpartition(", ")[0]}  # what they want is to go in
 
 
@@ -45,3 +71,23 @@ def corner(scene) -> tuple[str, dict, dict] | None:
         one = new(scene)
         return mouth(scene, one), {"name": one["title"], "about": ""}, {"hidden": one}
     return None
+
+
+def looking(words: str, ask) -> bool:
+    """They may take as long as they like to find out how the place works."""
+    return ask(ON, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "NO"
+
+
+def passage(on: dict, look: bool = False) -> str:
+    """The room they are in and those behind them, or the way in to the first. What the next one is like waits for the roll (``beyond``)."""
+    place, part = on["is"], on["part"]
+    rooms = place["rooms"]
+    lines = [INSIDE.format(**place), *(BEHIND.format(**room) for room in rooms[:max(0, part - 1)])]
+    lines += [HERE.format(**rooms[part - 1]), *[LOOK] * look] if part else [ENTER, SEE.format(**rooms[0])]
+    return "\n".join(lines)
+
+
+def beyond(on: dict, held: bool, find: str) -> str:
+    """What becomes of an attempt to get on: they are held where they are, or come into the next room."""
+    rooms, part = on["is"]["rooms"], on["part"]
+    return (HELD if held else THROUGH + find + (SEE.format(**rooms[part]) if part < len(rooms) else END)).format(**rooms[part - 1])

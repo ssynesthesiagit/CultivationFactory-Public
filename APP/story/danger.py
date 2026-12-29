@@ -6,7 +6,7 @@ over they have what they want, or a roll has got the character away from them, o
 """
 from __future__ import annotations
 
-from . import beasts, days, fight, mind, mortal, roads, treasures, walls
+from . import beasts, days, fight, mind, mortal, roads, standing, treasures, walls
 from .world import DAY, HOUR, listed, named
 
 EASE = {"fair": 13, "hard": 16, "desperate": 19}
@@ -77,7 +77,7 @@ def asked(scene, does: str, ask, sure: bool = False) -> list[str] | None:
     is_ = lambda each: f"a cultivator, level {fight.level(each)}" if fight.level(each) else "a mortal"
     gives = [item for item in treasures.among(scene.items(one["id"])) if "advantage" in item["about"].lower()]
     question = ASKED.format(who=f"{one['name']}, {is_(one)}" + f". Carries {treasures.told(gives)}" * bool(gives),
-                            there=("; ".join(f"{each['name']}, {each['about'].partition(',')[0]}, {is_(each)}" for each in scene.people()[:8]) or "nobody") + (f". The law of this place: {law}" if (law := (on := scene.leads["data"]["errand"]["is"] if scene.leads else {}).get("law")) else f". What breaks {on['name']}: {on['breaks']}" if "beast" in on else ""), before=" ".join(" ".join(line["text"] for line in scene.lines if line["kind"] in ("gm", "look")).split()[-260:]), does=does)
+                            there=("; ".join(f"{each['name']}, {each['about'].partition(',')[0]}, {is_(each)}" for each in scene.people()[:8]) or "nobody") + (f". The law of this place: {law}" if (law := standing.law(scene, on := scene.leads["data"]["errand"]["is"] if scene.leads else {})) else f". What breaks {on['name']}: {on['breaks']}" if "beast" in on else ""), before=" ".join(" ".join(line["text"] for line in scene.lines if line["kind"] in ("gm", "look")).split()[-260:]), does=does)
     said = ask(JUDGE, question.removesuffix("Answer:") + ANY[1:] + "\nAnswer:" if sure else question, "root ::= " + '"NO" | ' * (not sure) + LINE)
     if said.startswith("NO") and not sure:
         return None

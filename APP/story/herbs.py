@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import random
 
-from . import atlas, days, great, mortal, scars, standing, treasures
+from . import atlas, days, great, mortal, roads, scars, standing, treasures
 from .world import DAY, HOUR, clock_label
 
 BEYOND = 2  # levels: so far above their own somebody hears of one
@@ -94,19 +94,25 @@ def wanted(scene) -> dict | None:
     return random.Random(f"{scene.world.reign} {scene.land['house']} {scene.world.now // DAY // 7}").choice(some)
 
 
+def _near(scene, plants: dict) -> list[dict]:
+    here = atlas.spot(scene) if plants else None
+    return sorted(plants.values(), key=lambda one: atlas.way(scene.land["key"], one["at"], here))
+
+
 def meant(scene, words: str) -> dict[str, tuple[str, str, str]]:
     """What the player's own words may be after (standing.meant)."""
     walks = lambda title: atlas.walks(words) * (title != scene.place["name"])
-    return {title + walks(title): ("gather", one["plant"], f"to take {one['plant']}, {atlas.long(atlas.away(scene, one))}") for title, one in ways(scene).items()} | {
+    return {one["title"] + walks(one["title"]): ("gather", one["plant"], f"to take {one['plant']}, {atlas.long(atlas.away(scene, one))}")
+            for at, one in enumerate(_near(scene, ways(scene))) if at < 4 or roads.called(one["plant"], words)} | {
         name: ("eat", f"{name} eat swallow chew", item["data"]["treasure"]["text"]) for name, item in mine(scene).items()}
 
 
 def page(scene) -> str:
     """For the game master."""
-    near = sorted(ways(scene).values(), key=lambda one: atlas.away(scene, one))[:4]
+    near = _near(scene, ways(scene))[:4]
     return KNOWN.format(name=scene.actor["name"], all="; ".join(f"{one['plant']}, near {one['town']} ({atlas.long(atlas.away(scene, one))})" for one in near)) if near else ""
 
 
 def view(scene) -> list[dict]:
     """For the map, beside the far places (roads.view)."""
-    return [{key: one[key] for key in ("title", "about", "by", "at", "level")} | atlas.told(scene, one) | {"plant": {"name": one["plant"], "town": one["town"], "takes": one["takes"], "text": lot(one)["about"]} | _asks(one, scene.actor)} for one in every(scene).values()]
+    return [{key: one[key] for key in ("title", "about", "by", "at", "level")} | atlas.told(scene, one) | {"plant": {"name": one["plant"], "town": one["town"], "takes": one["takes"], "text": lot(one)["about"]} | _asks(one, scene.actor)} for one in _near(scene, every(scene))[:12]]

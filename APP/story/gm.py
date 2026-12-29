@@ -12,7 +12,7 @@ import json
 import random
 import re
 
-from . import arts, atlas, beasts, bets, book, caves, cities, cores, crossing, danger, dao, days, doors, fight, forming, great, halls, heights, herbs, insight, journal, manuals, mind, mortal, mysteries, peoples, powers, roads, roots, scars, sect, signs, souls, spirits, standing, stones, tales, treasures, walls
+from . import arts, atlas, bands, beasts, bets, book, caves, cities, cores, crossing, danger, dao, days, doors, fight, forming, great, halls, heights, herbs, insight, journal, manuals, mind, mortal, mysteries, peoples, powers, roads, roots, scars, sect, signs, souls, spirits, standing, stones, tales, treasures, walls
 from .world import COUNT, DAY, DEEP, GONE, HOUR, World, clock_label, named, plain, recaps, tale
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -549,7 +549,7 @@ class Scene:
         out += ["ALSO IN THE PARTY, played by someone else\n" + self.sheet(one) for one in self.living if one["id"] != self.actor["id"]]
         if reborn:
             out.append(souls.page(self))
-        out += filter(None, (tales.page(self), standing.offers(self), sect.page(self), great.page(self), mysteries.page(self), powers.page(self), bets.page(self), caves.page(self), manuals.page(self), journal.page(self), stones.page(self), roads.page(self), beasts.page(self), herbs.page(self), halls.page(self), doors.page(self), walls.page(self), crossing.page(self)))
+        out += filter(None, (tales.page(self), bands.page(self), standing.offers(self), sect.page(self), great.page(self), mysteries.page(self), powers.page(self), bets.page(self), caves.page(self), manuals.page(self), journal.page(self), stones.page(self), roads.page(self), beasts.page(self), herbs.page(self), halls.page(self), doors.page(self), walls.page(self), crossing.page(self)))
         if owed := self.promises():
             out.append("OPEN PROMISES\n" + "\n".join(f"- {one['name']}: {one['about']}{self.left(one)}" for one in owed))
         if kept := world.things("pinned=1 AND id IN (SELECT thing FROM knows WHERE who=?)", self.actor["id"]):
@@ -756,6 +756,8 @@ class Scene:
     def keep(self) -> None:
         """Write the characters and the party back as they stand now."""
         for one in self.players:
+            if bands.of(one) and bands.heads(self.world, bands.of(one))["boss"] == one["id"]:
+                one["data"]["crew"]["rank"] = "boss"  # their boss may have died in this very passage
             if "project" in one["data"]:
                 self.world.bodies.bears(one, treasures.among(self.items(one["id"])))
         for one in (*self.players, self.party):

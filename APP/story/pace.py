@@ -18,7 +18,7 @@ from __future__ import annotations
 import re
 from itertools import takewhile
 
-from . import atlas, book, cities, danger, dao, days, fight, forming, great, hidden, mind, mortal, mysteries, peoples, sect, signs, standing, tales, walls
+from . import atlas, bands, book, cities, danger, dao, days, fight, forming, great, hidden, mind, mortal, mysteries, peoples, sect, signs, standing, tales, walls
 from .world import COUNT, DAY, HOUR, named
 
 WALKS = re.compile(r"\b(leave|go|goes|walk|head|return|run|ride|look for|set out|find)\b", re.I)
@@ -127,7 +127,7 @@ LAST = """That is over as well. The others have gone ahead, and it is quiet. Who
 ANSWERS = """It is {name}'s turn now, whose player reads this too: "I" is {name} in all four lines. {asker} has just turned to {name}: "{words}" Every line is what {name} says or does back to {asker} about just that, and says it outright: the truth, a lie, a refusal, a price for it, or a hand on their arm."""
 OFFER = "The bell has been struck. The first line, whatever it is called, is that they begin the trial, {is_}, and it says so."
 
-AFTER = {"open": 3, "sleep": 3, "gate": 3, "cross": 3, "travel": 3, "fathom": 3, "track": 3, "roam": 3, "gather": 3, "eat": 1, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone", "hall", "sign", "cave", "door", "trace"), 0), **dict.fromkeys(("accuse", "side", "chore", "pupil", "petition"), 1), "hearing": 2, "quit": 3}  # moves that are left after a passage of this kind; the others leave the matter as it is
+AFTER = {"open": 3, "sleep": 3, "gate": 3, "cross": 3, "travel": 3, "fathom": 3, "track": 3, "roam": 3, "camp": 3, "leave": 3, "challenge": 0, "gather": 3, "eat": 1, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone", "hall", "sign", "cave", "door", "trace"), 0), **dict.fromkeys(("accuse", "side", "chore", "pupil", "petition"), 1), "hearing": 2, "quit": 3}  # moves that are left after a passage of this kind; the others leave the matter as it is
 
 
 def climbs(scene, words: str, ask) -> tuple[str, str] | None:
@@ -269,12 +269,21 @@ def begins(scene, more: dict) -> list[dict]:
         scene.party["data"]["threat"] = danger.comes(scene, more["threat"])
     if "who" in more:  # they are there with it
         world.change(more["who"], place=scene.place["id"])
+    if "crew" in more:
+        crews = world.setting("crews")
+        crews[more["crew"]]["told"] = True
+        world.set("crews", crews)
     if "seen" in more:
         sect.of(scene.actor)["seen"] = True
         world.happened(f"{scene.land['head']['name']} has sent for {scene.actor['name']} and spoken with them.", place=scene.place["id"], region=scene.party["region"], reach="town", about=[scene.actor["id"], more["who"]])
     if "deal" in more:
         days.happens(world, more["deal"], world.now, scene.ids)
     return [forming.shows(scene.actor, more["form"])] if "form" in more else []
+
+
+def _crew(scene):
+    if more := bands.brews(scene):
+        return HAND.format(matter=more["text"], name=scene.actor["name"], record=bands.page(scene)), scene.world.thing(scene.world.town(scene.place["id"])), more
 
 
 def onward(scene, told: str) -> dict:
@@ -284,7 +293,7 @@ def onward(scene, told: str) -> dict:
     if walls.barred(scene):
         return {"left": 0, "leap": walls.dawn(scene)}
     (at, when), now = _when(scene), scene.world.now
-    text, place, more = audience(scene) or hidden.corner(scene) or _matter(scene, told, at)
+    text, place, more = _crew(scene) or audience(scene) or hidden.corner(scene) or _matter(scene, told, at)
     day, name = great.coming(scene), scene.actor["name"]
     today = f" Today is {day['name']}, at {day['at']}: {day['about']}" if day and day["left"] == at // DAY - now // DAY else ""
     night = (now - 5 * HOUR) // DAY < (at - 5 * HOUR) // DAY
@@ -424,7 +433,7 @@ def wakes(scene, marks: list[dict]) -> str:
     """What the morning brings to whoever has slept."""
     if scene.actor["data"].get("school") == scene.world.now // DAY:
         return f"It is the first morning at school. Show the other new pupils getting ready, and let one of them tell {scene.actor['name']} where they are all going for the first lesson, which has not begun yet."
-    text, place, more = audience(scene) or _matter(scene, "", scene.world.now)
+    text, place, more = _crew(scene) or audience(scene) or _matter(scene, "", scene.world.now)
     if "seen" in more:
         scene.on_go(marks, place["name"])
     marks += begins(scene, more)

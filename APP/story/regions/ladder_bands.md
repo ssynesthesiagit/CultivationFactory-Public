@@ -673,3 +673,339 @@ The new kitchen draws smoke down into the soup at every evening breath. Turn the
 - The cliff draws the smoke straight into a neighbour's sleeping hole.
 - A widow has bricked her savings into the bend that needs turning.
 - The chimney pots were fired with our seats and go cold when the soup boils.
+
+## The Inlet Boats
+sea raiders | force | Haiwei | sea | 0 3 | 6 body
+Boss: Luo Fen | A heavy woman of 49 rows standing up with a blade in each hand. | She once let the buyers fish the inlet bare for a share in a curing shed. Her sisters still work there.
+Second: Gan Lu | A young man with a cleft chin wears his hair in a tarred plait. | His wife has bought a deep net on credit. He needs one good night in the inlet to clear the price.
+They: Two women mend a seine while a cook of 16 grinds dried roe between flat stones.
+Camp: Gull Head | Six skiffs lie in a cleft below the turf huts. An old sailor sits up on the roof cutting holes in captured nets just big enough to let the young herring through.
+Known: They drive the big boats off the spawning beds with stones. They take the catch and sell it inland before the Haiwei buyers can get a price agreed.
+Road: A cart of wet netting blocks the beach track. One end still trails from a boat making for open water. {who} puts a knife to the traces and orders {name} to leave the cart and walk the horse up the beach.
+In: At the turn of the tide {name} must scull into the cleft stern first, pick up a swimmer and get clear again without scraping either wall.
+Law: Each boat gets a sixth and feeds its own. Leave room for a boat to run and throw a line to anyone overboard. A crew that breaks either rule rows the rescue boat all season on plain rice.
+Now: Gan has offered the night watch half his first catch to look away. Luo wants the net burnt on the beach. Both her sisters have come down to help Gan shoot it.
+### The Pale Water
+outside the kelp beds | 3 | 1
+The herring laid early last spring and we drove off three boats a week too late. Dive along the kelp at low water and bring me a frond with fresh eggs on it. That earns the first boat a keg of oil.
+- A buyer has paid two divers to strip the fronds before our boat arrives.
+- The eggs lie under a sleeping ray that took the last diver's foot.
+- A warm spring has drawn the shoal under the chapel where the tide pins swimmers against the floor.
+### Bring In the Buyer
+at the outer anchorage | 5 | 2
+We've shut the beds and the biggest buyer still pays by the tub for roe. Take him off his supper boat and bring him to eat with us. His partners will pay in barley to have him back.
+- He has hired a body cultivator who can swim faster than our boats.
+- His partners want his share and will send a boat full of stones in place of barley.
+- His cook begs to come along because the buyer makes her taste everything twice and she's seen the poison.
+### A Fair Basket
+on the first hill inland | 4 | 1
+We've got the buyer's barley and more fish than we can salt. Find three mule owners willing to take fresh herring up to the pits tonight. Keep the price of the first basket on each mule.
+- The pit cooks insist on live fish and have sent leaking tubs for the journey.
+- Gan's uncle owns all the pack saddles and wants his nephew's net left alone.
+- The buyers have posted men at the spring to foul the water when our mules drink.
+### Winter Mesh
+in the cliff shed | 6 | 2
+The pit men liked our fish. Now they want a winter supply and our old seine tears under a full catch. Get into the buyers' shed by the brine drain and exchange our net for theirs. You'll have a winter berth.
+- The tide has lodged a dead seal in the drain and the dogs are digging towards it.
+- The shed hands sleep wrapped in the new seine to keep the rats off their faces.
+- Luo's sisters are finishing the last length and must pay for any shortfall in silver.
+### The Narrow Sweep
+across the inlet mouth | 7 | 3
+We promised the pits the winter run. Now the buyers have hired two war junks to tow a net right across the entrance. Board the nearer one from the cliff and turn her into the wind. We keep whatever she carries.
+- A cliff spirit demands the first man ashore for knocking a boulder into its pool.
+- The two captains have lashed their rudders together and only the farther ship can steer.
+- The crews are our summer prisoners and know just how high our longest boarding ladder reaches.
+
+## The North Bank Kin
+house breakers | force | Tiesuo | height | 0 2 | 4 qi
+Boss: Yan Shu | A slight man of 58 carries a padded door on his back. | He broke his daughter's arm dragging her back to her husband. He has spent nine years getting other people out.
+Second: Nie Chun | A woman of 35 holds nails ready between widely spaced teeth. | She has started taking a second fee from parents who want their married daughters brought home against their wishes.
+They: A grey carpenter and two stout cousins carry a dismantled bed with the quilt still tied on.
+Camp: The Long Veranda | A row of doors stands across the open side of a goat shed. Behind each a household lives among its bundles until somebody finds it a room on the other bank.
+Known: The Divided Chest serves couples who agree to part. For those whose kin bar the door the North Bank Kin come up the outside wall and take half the house.
+Road: Two brothers have overtaken their sister's furniture on the cliff path. They want the marriage silver out of the mattress. {who} levels a crowbar at {name} and demands the use of a pack to carry the silver on ahead.
+In: From a sling outside a shuttered loft {name} must lift both shutters off their pegs and pass a full water jar out to a waiting porter without spilling a cup.
+Law: The departing spouse picks first and pays us one lot in ten. Get leave from the person going and leave the other a bed. Anyone taking more furnishes the next bare room out of their own house.
+Now: Nie has brought in a young potter bound at the wrists. Her parents have paid for a crossing at dawn. Yan has given her the shed key and the porters are taking sides at the doors.
+### A Knock Through Plaster
+above the north abutment | 2 | 1
+A bride's father says she wants out before the wedding dance ends. Her husband has bricked up the side window. Get onto the eaves and ask her through the wet mortar. I'll pay your climbing money either way.
+- She wants her husband out with her because both families have sold their work for ten years.
+- The father is listening through a hollow tile and she knows he'll beat her husband if she stays.
+- The plasterer has left a hot pan under the eaves to dry the wall before the rain.
+### Half the Loom
+in the weavers' loft | 5 | 2
+The bride wants her loom and her husband claims half the wood. His brothers are coming up with saws. Take our spare frame and fit her warp to it before they arrive. She'll weave us winter shirts for the work.
+- The first brother up is a smith who has already bought the warp for his daughter's wedding.
+- A silk spirit lives in the beam and tightens every thread when anyone knocks out a peg.
+- The loft rests on the loom frame since the landlord took a post away for firewood.
+### The Other Landing
+below the wedding bridge | 4 | 2
+The brothers know our porters now and they're waiting at both bridge ends. Rig a cradle from the old dance platform to the ledge below. Get the weaver across with her cloth and take a length for yourself.
+- The dancers will start stamping as soon as the lookout sees the cradle move.
+- Three men have followed the porters and are climbing down to the ledge from above.
+- Another runaway has crawled under the cloth and the cradle barely holds one.
+### A Room Facing South
+along the sunny cliff | 6 | 1
+Our weaver needs light and the veranda is full again. Take her first shirts to the landlord of the empty pigeon lofts and get us two rooms till spring. Whoever makes the bargain sleeps in the second room rent free.
+- The landlord wants somebody to carry his birds across the gorge every morning for exercise.
+- Nie has promised the larger room to a father coming to claim his runaway son.
+- The lofts belong to the bridge temple and the landlord's lease runs out tonight.
+### The Claim for Shirts
+on the temple steps | 3 | 3
+The brothers have taken our weaver to judgement over those shirts. They say she's still working on their loom. Bring the old frame up the outside stair and fit it together before the monks divide her earnings. She'll pay a month's wages.
+- The youngest brother has taken a vow to throw the first witness down the stairs.
+- The monks have accepted six shirts as court fees and want the hearing over before anyone recognises them.
+- The carpenter has shaved the family mark off our spare frame because he stole both frames together.
+
+## The Outer Disciples
+cave usurpers | force | Guaya | stone | 3 9 | 16 qi
+Boss: Meng Su | A shaven woman of 70 breathes once for every hundred steps uphill. | She held a sect cave until her knees failed. She can still draw the breath out of every lung on a gallery.
+Second: Gao Ping | A tall half-spirit of 32 has white stone growing over one ear. | His grandmother owns the rock under their sleeping mats and wants the whole school gone before she turns in her sleep.
+They: A novice carries a kneeling stool between two scarred women who keep stopping to feel the draught.
+Camp: East Cleft School | Spades stand in rows outside a crack above the last rented rung. Inside, an old pupil straightens beginners' backs with a ruler while the cook feeds broth through a reed to those too stiff to rise.
+Known: They seize breathing caves outside the sect grounds and charge admission by the hour. When the miners tried to clear them out, Meng blew the roofs off nine galleries.
+Road: A line of coughing miners comes out of a crack with their tools held high. {who} plants a spade across the path and orders {name} to surrender every lamp and candle until the school has had the first hour of breath.
+In: When the mountain draws air in, {name} must carry a burning wick from the threshold to Meng's stool and light her lamp while three senior pupils draw breath against it.
+Law: The first hour belongs to the school. Divide the later fees by hours spent teaching. Knock at every opening and let a pupil rise at the first sign of blood. Offenders lose a season of breath to the injured party.
+Now: Gao has marked a way out in chalk. Meng means to pin his grandmother down with iron spades. The pupils who sleep nearest the wall have felt it roll under them and have broken the hafts.
+### The Miners' Hour
+at the old copper face | 4 | 2
+The diggers get an hour of warm breath before dawn and sell it to the sick. Go in at evening with my spade and hold the face till they give us the hour. You can sit beside me for the first lesson.
+- The diggers have hired a pupil expelled for drawing the breath out of his opponents' eyes.
+- A sick elder of the Hundred Mouths has paid in advance for the whole season.
+- The landlord wants an axe head for every spade planted and takes the iron out of the roof bolts.
+### A Lungful of Copper
+below the ore chute | 3 | 2
+Six pupils spat green after our first lesson. Follow the evening draught with a strip of wet linen and find where the dust gets in. I'll give you the silver we saved on a doctor if you stop it tonight.
+- A miner's widow is grinding green ore into the air to drive us out.
+- The draught comes through a fold that shuts for a year when the last light leaves the chute.
+- The green comes off Gao's ear and he will fight anyone who tries to examine it.
+### Rent in Kind
+at the root of the spur | 5 | 3
+The rock spirit below the copper face wants a song from every digger we put out. She'll shut the air off tomorrow. Take the fee chest down and hire the miners back for one chorus. Keep whatever they leave you.
+- The foreman will sing only if Meng kneels to him in front of his men.
+- Two diggers died in the eviction and the spirit can tell their daughters' voices from theirs.
+- The spirit has begun to turn over and the floor now slopes straight into a shaft.
+### A Public Lesson
+on the outer practice ledge | 6 | 3
+The miners took nearly everything we had. Give a public lesson on the ledge and sell places for winter. I'll hold the wind steady while you teach ten strangers to stand on it. Every third fee is yours.
+- A rival teacher has brought lead soles for his pupils and will demand a refund for the whole crowd.
+- Meng has to sneeze each time the sour mouth opens and the goats below have begun to cough.
+- The Hook Guild claims the air above its ropes and has sent grappling crews to collect rent.
+### Carry Out the School
+between the cleft and the copper face | 8 | 3
+The wall moved a yard last night. We've sold winter places and must teach somewhere. Take the bedridden pupils through the narrow way to the copper face before the rock turns again. Whoever gets them through will lead the winter class.
+- Meng has filled the narrow way with iron to hold her old room open.
+- The first stretcher carries a pupil whose bones have joined the stone under his mat.
+- The miners have retaken the face and will admit the sick only if the school surrenders its spades.
+
+## The Pay Day Men
+wage robbers | force | Heitan | open | 0 2 | 3 body
+Boss: Ding Bao | A miner of 41 with a sideways left foot walks very fast on level ground. | He paid off his own loan years ago and still takes a share of every wage he saves from collection.
+Second: Yu Lanying | A round woman of 60 wears a money belt over her coat. | She lent the miners her savings before the pits closed and can recognise every borrower by the sound of their feet.
+They: Three limping colliers practise walking evenly with sacks of ash balanced on their heads.
+Camp: The Ash Green | A hard grey yard lies between two heaps of coal waste. A cobbler fits heels of different heights to the men's shoes. His wife keeps the real pairs under their bed in numbered bags.
+Known: Creditors at the Heel Door identify debtors by their walk. Ding's men change shoes to pass the screen and beat the money out of any collector who still gets paid.
+Road: A man in good boots lies face down across a coal pannier. {who} shakes copper out of his cuffs and tells {name} to put both feet on a clean sheet so the men can see who else has been following them.
+In: Wearing a creditor's high clogs, {name} must cross a strip of soot behind the screen three times and have the keeper name a different person each time.
+Law: Return half to the wage earner and split the rest by heads. Never name a debtor or draw blood inside the bath. Anyone who does must walk past the Heel Door in their own shoes on pay day.
+Now: Yu has bought the Heel Door keeper's bench with her share. Ding wants the whole screen down. Those who still owe Yu have started sleeping in their boots for fear she'll make a fresh set of prints.
+### The Soft Heel
+beside the coal ropes | 3 | 1
+The new collector walks in felt and comes up behind us while we change. Spread a bed of onion skins along the approach before the wages come down. Catch him by the ankles and take his felt for your trouble.
+- The onion seller warns the collector because he buys every skin she can save.
+- A blind porter uses the soft strip beside the ropes and will bring a load of coal down with him.
+- The collector has hired a boy of 17 to walk ahead and spring any traps.
+### A Collector's Round
+along the pit cottages | 5 | 2
+We caught our man with a list of houses. He's sent another collector to the doors while the men queue for pay. Get there ahead of him and empty his bag on the return journey. We divide at the green.
+- The wives have paid him in coal and he's bringing six barrows back.
+- Yu has lent him two guards in exchange for first pick of the day's collections.
+- He has taken the sick miners' blankets and the neighbours will fight to keep them in the street.
+### One Pair Each
+behind the soot terraces | 4 | 1
+We need six barrows to carry the collections home. Take the load through the linen yard and hire the beaters to walk out in our shoes in every direction. Pay them in coal and keep the lightest barrow.
+- The beaters are barefoot because the terrace owner holds their shoes until the linen comes down clean.
+- A creditor's daughter knows Ding by his cough and has brought pepper to scatter.
+- The linen has caught fire underneath and the beaters need every barrow to fetch water.
+### Ink for the Widow
+on the lower smoke channel | 6 | 2
+The collector struck a widow who held on to her blanket. She wants to lay a complaint and every ink seller owes him money. Hang our spare shirts over the smoke and make her enough ink for twelve copies. Her sons will shoe us free.
+- The channel owner burns wet coal to spoil the crop and the fumes have already felled one beater.
+- The widow wants to name Yu as the collector's employer and Yu's sons are pulling the shirts down.
+- A clerk has hidden the original complaint inside a fresh ink egg and sold the whole batch uphill.
+### A Walk in Public
+before the pay screen | 3 | 3
+The collector says he was at the Heel Door when the widow took that beating. The keeper swears to his step. Walk his step in front of the pit owners and let them see how little that proves. We'll give you his whole purse.
+- The keeper has put hot cinders behind the screen to make every visitor hop.
+- The collector means to cripple the witness before the owners arrive and has hired two hammer men.
+- Ding walked the collector's step that day for a fee and the keeper can produce his receipt.
+
+## The Elm Household
+forest outlaws | force | Linbian | wood | 1 5 | 8 spirit
+Boss: Wu Tao | A woman of 55 with a carpenter's square listens at every wooden gate. | She can hear the spirits living in cut wood. She keeps the strongest in her own furniture to guard her sons.
+Second: Kong Liang | A thin man of 29 wears a coat polished smooth across the shoulders. | His father lives in the carrying pole he uses for every move and begs him nightly to put it down.
+They: Two bearers carry a stool on a litter while a girl of 18 reads it the local news.
+Camp: Elm Bottom | Cupboards stand under the trees with their doors open towards the river. The cook knocks on a chopping board before each meal and waits for the old woman inside to choose the vegetables.
+Known: They stop furniture going to the Chair Ferry and carry off any piece that answers a knock for help. Buyers have taken to stuffing the keyholes with grease.
+Road: A bench on a cart calls out that its legs are being sawn short to fit a boat. {who} shoves the driver into the ditch and orders {name} to hand over a coat to wrap the legs for carrying.
+In: In a yard full of talking timber {name} must find the one occupied drawer that cannot open, ease it free and get its lodger to come out of its own accord.
+Law: Sell the empty pieces and share the proceeds equally with the bearers. Ask before moving a lodger and keep axes outside the grove. Whoever frightens a tenant must house it at home until it chooses to leave.
+Now: Kong's father has asked to be planted beside the river. Wu needs the pole to bar her sons' door against a bear spirit. The bearers have dug a hole and the sons are sitting in it.
+### The Stopped Keyholes
+on the ferry approach | 3 | 1
+The traders have stopped every keyhole in a cart of marriage chests. Rub the grease out with warm fur and listen for the knock that means a death in the house. Bring that chest back and keep the fur.
+- The bride's uncle has put a wasps' nest in each empty chest to discourage us.
+- A lodger knows only the knock for dinner and has been starving since the trees were felled.
+- The fur dresser wants her best skins back and can follow the smell of hot grease.
+### A Wake Under Leaves
+at the split elm | 5 | 2
+An elm spirit died in that chest. Its kin will come up the roots tonight and tear the camp apart unless we give it a wake. Fetch a mourner from the Knuckle School. I'll pay your fees for a season there.
+- The mourner cut the elm down herself and wants safe conduct from the roots.
+- The spirit's kin demand the chest be buried with everything the bride put inside.
+- A bear has learnt the funeral knock and waits outside for somebody to let it in.
+### The Bride's Things
+along the raft path | 4 | 2
+We owe the bride for what we buried. Her linen dealer is coming ashore with a year's rent in stolen oak doors. Take the doors off his raft and trade him back the empty ones for linen. Keep a winter sheet.
+- The raft is made entirely of doors and the dealer cannot swim.
+- The dealer has brought the bride along to identify the people who took her chest.
+- The oak tenants have paid for passage away from Wu and beg to keep going.
+### The Bear's Complaint
+above the salmon pool | 6 | 3
+That bear has followed the doors home. It says our oak came from its winter den. Go up with the forester and match the sawn ends to the stumps before I give up good oak. You'll have a door of your choice.
+- The forester has charred every stump to hide the breadth of his cutting.
+- The bear has three grown sisters who want the forester left in the den for winter.
+- The oak grew across the river and the bear has moved the boundary stones in its mouth.
+### Set the Pole Upright
+at the bend below camp | 7 | 3
+My father wants roots again and Wu won't let the pole go till her boys are safe. Build them a stone porch out of the old ferry stairs. Help me plant him afterwards and I'll carry your loads all winter.
+- The stairs belong to a river landlord who takes a finger for each missing step.
+- Wu's sons have invited the bear inside to bargain for a winter guard of their own.
+- The pole has begun rooting through the lintel and the whole hut will come down when it moves.
+
+## The Far Pickets
+mutineers | force | Muzhai | snow | 2 6 | 11 body
+Boss: Han Ding | A broad man of 64 with frost scars on both cheeks carries a faded garrison flag. | He can walk through a blizzard in a shirt. He left his first relief party to die because they slowed him down.
+Second: Bao Xiu | A woman of 37 has a deep voice and a watchman's wooden chin tied to her belt. | She carved the likenesses that stood watch when the first party died and has kept the dates under their chins.
+They: A drummer with split lips helps two old spearmen drag a stove on a hide.
+Camp: The Outer Stockade | Two rings of sharpened pine surround a spring that runs all winter. A tailor lets out the sleeves of captured coats while the flag guard stitches names into the linings for the next wearers.
+Known: The outer watch walked out when Muzhai paid substitutes to stand inside the wall. They take a coat and a day's fuel from every party going north.
+Road: A dozen spear points rise from the snow beside the trail. {who} measures a sleeve against the arm of a shivering sentry and gives {name} the choice of handing over a coat or standing the rest of his watch.
+In: Through a night of blowing snow {name} must keep a pot just short of freezing on six sticks of pine and challenge every visitor before they reach the flag.
+Law: Warm the returning watch first and issue coats in order of need. Share the fur money evenly. Never leave a post until a living hand takes the spear. A deserter goes back to Muzhai wearing the wooden chin of a substitute.
+Now: Muzhai offers back pay to every survivor who comes in under Han's banner. Bao wants the dates read out first. Six men have cut their names from their coats and sewn them on the flag upside down.
+### An Hour Bought
+outside the Hour Hut | 3 | 1
+The wall captain hires substitutes every evening. Buy the coldest hour from a man on the snow bench and look into the north tower. I want to know how many real sentries we'd face coming home. Keep the watch pay.
+- The captain brands the wrists of substitutes to stop deserters walking out among them.
+- A sentry recognises the old flag stitching and begs to be smuggled out to his mother.
+- The wooden guards turn to face whoever enters and shout the number of living men inside.
+### The Coat Train
+at the north sledge turn | 5 | 2
+The tower has enough spare coats for a whole relief party. They're going south to be sold while our people freeze. Turn the sledges out onto the spring track and bring them in. First choice of a lining goes to you.
+- The dogs know the southern kennels and will bolt for home at the first loose rein.
+- A company of archers lies under the coats waiting for Han to inspect the load.
+- The lining names belong to the lost party and their families are walking behind the sledges.
+### Where the Watch Fell
+in the white pines | 8 | 3
+Those names give us the order the lost watch marched in. Follow the old blazes from the first man's post to the last and fetch their spearheads for the families. Each house offers a winter pelt for its own iron.
+- Han has turned the blazes towards a ravine where deep snow covers the lip.
+- A great owl has woven the spears into its nest and hunts by the sound of steel on steel.
+- One survivor lives among the pines and will shoot anyone wearing a coat with his name inside.
+### The Carver's Evidence
+behind the Neck Yard | 4 | 2
+I put the dates under every wooden chin I carved that winter. The captain is burning them for stove fuel. Get the first three off the woodpile before supper and I'll show you how to carve a face that passes inspection.
+- The stove holders will surrender a chin only for enough dry fuel to boil twelve pots.
+- The captain's clerk has planed the dates off and keeps the shavings in his sleeve.
+- A wooden double of Han has taken command of the yard and knows all our challenges.
+### Under Our Own Flag
+on the frozen parade ground | 6 | 3
+The families want to hear the dates before we march in. Plant the flag in the old parade ground and keep a lane open for Bao to reach it. If we get our hearing you'll draw a veteran's share of the pay.
+- Han has ordered his spearmen to arrest Bao the moment she steps under his colours.
+- The captain has laid the pay chests out on thin ice over the horse pond.
+- The families bring bows and intend to shoot every officer who served that winter.
+
+## The Wen Flock
+sheep thieves | force | Baikeng | open | 0 4 | 7 qi
+Boss: Wen Qiao | A stocky widow of 46 carries a horn full of coarse salt. | She sold the clan pastures to pay for her husband's cure and told her brothers the pit owners seized them.
+Second: Wen Shan | Her youngest brother has a white forelock and a shepherd's long stride. | He has found the bill of sale and plans to buy back one field in his own name before the family hears.
+They: A lame shearer drives three ewes while a young couple roll up a blanket of wool.
+Camp: The Lambing Bank | A ditch circles a patch of grass above the salt track. Grandmothers sit along the bank feeding weak lambs from little horns. Two cousins sleep beside each ram with the halter round their wrists.
+Known: The Wens once grazed the whole slope. Now they drive sheep off the hoof road to the Stocking Pit and sell the wool back as felt for pit slippers.
+Road: A dog turns a flock across the road as two riders pull the drover off his pony. {who} grips the bridle and demands that {name} empty a provision bag for the bells before the rest of the flock comes within earshot.
+In: Without a dog or a stick {name} must part six marked ewes from a moving flock and lead them through the ditch with every lamb following its own dam.
+Law: Breeding stock belongs to the whole family and newcomers take an equal share of wool money. Spare a drover's dogs and never drive a ewe in labour. Break either rule and spend lambing time awake on the bank without pay.
+Now: Shan has fenced the spring with hurdles bought from the wool money. Qiao says the pit owners put him up to it. The shearers want to see whose name stands on the land before they shear another sheep.
+### Bells in the Grass
+at the upper drove gate | 4 | 2
+The pit buyers bought our last breeding rams at the autumn sale. They're driving them down for meat today. Get in among the bells and turn the horned pair up the dry gully. I'll give you their first year's fleece.
+- The drovers have filed the horns short to get the rams through the pit doors.
+- A farmer bought one ram back for his own ewes and has brought a dozen nephews to defend it.
+- The gully runs white with brine and the thirsty sheep will drink themselves sick.
+### A Clean Footing
+on the old grazing slope | 5 | 1
+Our rams came back with sore feet from the salt track. Dig a fresh pool below the spring and get them standing in it before the sores open. You'll have the new grass along the runnel for hay.
+- Shan has diverted the spring through his fenced field and wants rent for every bucket.
+- The spring spirit takes offence at horns and sends boiling water up around them.
+- A pit drain empties just above the pool and the night shift is about to wash down.
+### Six Pairs of Slippers
+at the felt sheds | 3 | 1
+We need medicine for the rams and the slipper women won't take our wool until they've tried it. Rub up six pairs in the hot tubs and race the meat carriers down the stair. A clean finish gets us the order and you the medicine money.
+- A rival has mixed sharp scraps of hoof through the wool to cut the runners' feet.
+- The carriers grease their soles with mutton fat and slide the last three flights.
+- The slipper women recognise their missing ram by the black curl in every toe.
+### A Field for Sale
+beside the pasture marker | 6 | 2
+The slipper order would buy us the spring field if we knew who owned it. Bring the old boundary witness up from the pits while the buyer is still here. I'll pay you a silver for every corner he can point out.
+- The witness cut the marks himself and moved two for a leg of mutton each.
+- Qiao has paid the witness to stay underground until the sale goes through.
+- The buyer has hired wrestlers to keep the family off the slope while he deals with Shan.
+### The Last Common Drive
+over the white ridge | 8 | 3
+Shan's shut the spring and a hundred ewes are dry. Take the whole flock across the ridge to my mother's summer ground before the lambs give out. Get them there together and you'll own a tenth of next year's increase.
+- The pit owners have set salt licks along a side track leading straight to their slaughter pens.
+- A mountain cat follows the rear and the dogs have run ahead of the leading ram.
+- Qiao's mother sold the grazing last winter and the new owners have dug wolf pits across the approach.
+
+## The Western Remounts
+mule dealers | word | Lingjiao | height | 1 6 | 12 qi
+Boss: Ke Yuan | A spare man of 56 with a drooping eyelid holds a mule steady on a slope with one palm. | He lends failing beasts his strength during the fair and buys them back cheap when the buyers complain.
+Second: Lu Mei | A woman of 28 with a crooked neck keeps her ear against the saddle. | She has learnt to hear when a mule's heart misses a beat and wants the worst beasts put to grass.
+They: A boy of 17 walks backwards with a feed pan while two sisters rub down an old grey.
+Camp: The Resting Stair | Broad steps climb a hill behind a brush fence. On each landing a mule leans against a padded rail. The hands eat their noodles standing so the beasts can rest their heads on their shoulders.
+Known: They buy spent post mules for frontier coin and sell them to climbers for silver. Every beast passes the wet sand trial with Ke walking beside it.
+Road: A grey mule has gone down on the steps with a soldier's pay chest under its belly. {who} offers {name} the price of a night's lodging to fetch Lu before the soldier gets back with a butcher.
+In: On the steepest stair {name} must unload a pannier of wet sand from one side of a resting mule and balance the other with a shoulder until the beast stands up.
+Law: Feed and shoe the string before dividing profits by days on the road. Never strike a beast on a stair or bargain outside the hired sleeve. An offender takes the sand carriers' place until the next fair closes.
+Now: Lu has offered the post riders a second trial with Ke a mile away. Ke has promised the hands twice their wages to take the string west tonight. The youngest have already pulled up the rails for litter poles.
+### The Cheap String
+below the post stables | 4 | 1
+The riders get new mounts after the thaw. Take our frontier coin to their cook and buy the six greys before the meat men weigh them. Bring them back walking and the cook will let you keep his old saddle.
+- The cook has fed the greys hot mash to hide how few teeth they have left.
+- A rider wants to retire with his mule and will challenge the sale under the post rules.
+- The meat men have hired the only bridge and charge a silver for every hoof going home.
+### A Mile of Grass
+along the western ditch | 6 | 1
+The greys need a fortnight on soft ground before they can face a stair. Get the ditch farmers to let us graze the banks in exchange for clearing the watercourse. You can keep every frontier coin you turn up in the mud.
+- The farmers buried their own savings there when the last tax party came through.
+- A blind mule knows the post road and leads the others west whenever the hands stop digging.
+- A ditch landlord insists on a toll of one shoe from every animal crossing its water.
+### The Thousandth Step
+above the fair | 5 | 2
+A tea buyer wants all six greys if they'll take his weight up the trial stair. Carry the wet sand alongside and take a pound off at every stumble before the buyer sees it. I'll give you a silver per sale.
+- The buyer's daughter waits at the top with a second set of scales.
+- Lu has stitched the bags shut with wire to get a true trial.
+- Ke has lent too much strength to the first five and needs a shoulder himself.
+### Tea on the Scree
+past the western post | 7 | 3
+The tea buyer's lead grey fell on the first descent. He's left her on the scree with two chests strapped on. Bring her up by the old footpath before the rain loosens the slope. The buyer offers us half the tea.
+- The chests are full of paving stones and the buyer intends to claim for fine tea.
+- The mule has hooked a hind foot through a dead rider's belt and pulls him along at every step.
+- A scree spirit holds the slope together while the mule is still and lets go whenever she moves.
+### A Trial Without Ke
+at the carriers' stair | 3 | 2
+The riders will buy the greys back for light duty if they can manage a hundred steps alone. Keep Ke down at the cuff stalls while I run the trial. I'll put your name down for a paid place with the post.
+- Ke can lend strength through a rein and has tied six long cords under the stair.
+- The tea buyer wants his money back first and has brought the magistrate's runners.
+- The hands have sold the rails for fodder and the outside edge drops straight into the ditch.
