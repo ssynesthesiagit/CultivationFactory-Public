@@ -2338,7 +2338,7 @@ def _generic_reaction(mechanic_id: str, mechanic: dict[str, Any], *, pb: int, nu
         "costs": [{"resource_id": resource, "amount": amount} for resource, amount in costs],
         **{word: mechanic[word] for word in ("cost_credit", "per_arrival") if mechanic.get(word)},
         **({"or_costs": [[{"resource_id": resource, "amount": amount} for resource, amount in way] for _number, way, _words in ways],
-            **({"or_cost_once": {i: flag for i, (num, _, _) in enumerate(ways) if (flag := (mechanic.get("way_once") or {}).get(num))}}
+            **({"or_cost_once": [mechanic["way_once"].get(number) for number, _way, _words in ways]}
                if mechanic.get("way_once") else {})} if ways else {}),
         # Owner 2026-09-26: limits combat can now check (combat/reaction_triggers.py); empty/None means
         # the trigger named none on that axis, so the row is unrestricted there (unchanged behavior).
