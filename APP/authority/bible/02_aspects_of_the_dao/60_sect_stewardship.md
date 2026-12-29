@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Non-Combat Institutional & Downtime Aspect (Sect Standing, Merit Dice, Duties, Archives, Logistics, Mediation & Branch Founding) |
 | **Qi Expression** | Primary: Mandate-Order Qi · Supporting: Earth Qi, Law Qi, Resource Qi, Human-Relation Qi |
-| **Paths** | **Primary:** Body Refining *(Labor Tempering)*, Qi Cultivation *(Ledger of Circulation)*, Spirit Awakening *(Lineage Listening)* *(All Paths)* |
+| **Paths** | **Primary:** Body Refining *(Labor Tempering)*, Qi Cultivation *(Ledger of Circulation)*, Spirit Awakening *(Lineage Listening)* · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | Choose your **Sect Role**, complete **Duties** to refresh **Merit Dice**, **Petition the Hall** for resources, archive access, and mediation, and grow from outer worker to **Branch Founder** |
 
 ### Dao Profile

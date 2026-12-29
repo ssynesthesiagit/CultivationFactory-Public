@@ -1,14 +1,14 @@
 # Chapter 8: Subpaths, Methods & Foundations
 
-Beyond your core Path and Aspects, three major cultivation structures define how your character grows from an outer-gate disciple into a sect patriarch: **Subpaths**, **Cultivation Methods**, and **Foundations**.
+Beyond your core Path and Aspects, three major cultivation structures define how your character grows from an outer-gate disciple into a sect patriarch: **Subpaths or Wheels**, **Cultivation Methods**, and **Foundations**.
 
 ---
 
-## Subpaths & Traditions (Path Level 3+)
+## Subpaths, Traditions & Wheels
 
-At **Path level 3**, choose **one legal Subpath** for that Path (called a *School* or *Scripture* for Body Refining and Qi Cultivation, and a *Tradition* for Spirit Awakening). You gain its features at **Path levels 3, 6, 10, 14, and 18**.
+When Body Refining, Qi Cultivation, or Spirit Awakening reaches **Path level 3**, choose **one legal Subpath** for that Path (called a *School* or *Scripture* for Body Refining and Qi Cultivation, and a *Tradition* for Spirit Awakening). You gain its features at **Path levels 3, 6, 10, 14, and 18**.
 
-- **One Subpath per Active Path:** A single-Path character has one Subpath. A multi-Path character chooses one Subpath for **each** Path that reaches level 3.
+- **One choice per qualifying Path:** Each of those Paths gets its own Subpath. Chakra opens a Primary Wheel at Chakra CL 1 and deepens it at CL 3 instead (Chapter 6A).
 - **Access Classifications:**
   - **Open:** Widely taught by sects, clans, shrines, or academies. *(Open never means weak.)*
   - **Restricted:** Guarded sect, military, clan, medical, or hazardous instruction requiring institutional access or a teacher.
@@ -25,7 +25,7 @@ Full Subpath and Tradition compendia live in **Book 3: Paths & Subpaths Compendi
 
 ## Cultivation Methods
 
-A **Cultivation Method** is the breathing scripture, meridian circuit, or meditation engine that refines ambient energy into Attainment Points (AP) and routes your growth across the three Paths.
+A **Cultivation Method** is the breathing scripture, meridian circuit, or meditation engine that refines ambient energy into Attainment Points (AP) and routes your growth across the four Paths.
 
 ### How Methods Work
 - **Starting Method:** Every cultivator initiates their first Path through a Method. By default, sect-trained disciples start with the **Outer Gate Root Method** (single-Path Qi Cultivation, `×1` AP multiplier).
@@ -45,7 +45,7 @@ Switching to a superior or better-fitting Method is a classic turning point in c
 3. **Success:** The new Method becomes your Primary Method. Recalculate maximum CP and future AP routing immediately. Existing Path levels, HP, Aspects, and talents remain intact.
 4. **Failure:** Your meridians suffer conversion strain (1 level of Exhaustion, and you cannot retry for 7 days). Switching to an incompatible Method while holding a rigid Foundation may inflict temporary **Method Instability** (**−2** on Cultivation Checks and Breakthrough rolls until harmonized through a **2-hour Full Cultivation Session** or sect master alignment).
 
-All 132 Methods with complete AP routing tables live in **Book 4: Cultivation Methods & Foundations**.
+All 142 Methods with complete AP routing tables live in **Book 4: Cultivation Methods & Foundations**.
 
 ---
 
@@ -61,6 +61,7 @@ Entering the **Foundation Realm (CL 5)** is the first great divide of cultivatio
   - **Forming:** Partially built; grants only early preparatory traits until completed.
   - **Strained / Damaged:** Caused by catastrophic breakthroughs, tribulations, or high-authority attacks; suppresses active Foundation powers until repaired through medicine, meditation, or a corrective quest.
 - **Multi-Path Interaction:** A Foundation persists across all your Paths and interacts with whichever Paths its rules support.
+- **Chakra Foundations:** If Chakra is below CL 5, reserve the seated Wheel when you choose the Foundation. Open it by Chakra CL 5 and make it your Foundation Wheel. See Book 4 for early choices.
 - **Realm Suppression:** Voluntarily suppressing your CL hides active higher-CL Foundation techniques, but never erases your Foundation's passive bodily quality, identity, or existing damage.
 
-All 54 Foundations live in **Book 4: Cultivation Methods & Foundations**.
+All 90 Foundations live in **Book 4: Cultivation Methods & Foundations**.

@@ -16,6 +16,7 @@ from .source_compilation import has_trait
 from .movement_passage import free_through, passable
 from .movement_routes import route_permission
 from .typed_executor import condition_rules
+from .read_queries import shared_query
 
 
 def _cost(value):
@@ -118,7 +119,7 @@ def geometry(engine, mover, *, observed=False):
         end_blocked |= set(engine._actor_cells(engine.state.actors[who])) & allowed
     matter = phasing.solids(engine, mover)
     end_blocked |= matter
-    if not unimpeded:
+    if not unimpeded and not isinstance(phasing._rule(mover), dict):
         difficult |= matter
     return (occupied - allowed) | blocked, end_blocked, difficult, record
 
@@ -171,13 +172,20 @@ def finish(engine, mover, traversed):
     from .terrain_materials import placement_legal
     if placement_legal(engine, mover, mover.position):
         return
-    if phasing.ejected(engine, mover):
+    passage = returning(mover)
+    if not passage and phasing.ejected(engine, mover):
         traversed.append(mover.position)
         return
     # Where the move began is always free to go back to: a wall that closed behind the mover opens for it again.
     i = next((i for i in range(len(traversed) - 2, 0, -1) if placement_legal(engine, mover, traversed[i])), 0)
     mover.position = traversed[i]
     traversed.extend(reversed(traversed[i:-1]))
+    if passage:
+        from .typed_reactions import generic_reaction_context
+        from .typed_executor import run_effects
+        engine._remove_condition(mover, passage.condition_id, passage.source_definition_id)
+        run_effects(generic_reaction_context(engine, mover, mover, {"feature_id": passage.source_definition_id,
+                    "numbers": passage.data["numbers"]}), passage.data["rule"]["interrupted"])
     engine._append_event('PASSIVE_TRIGGERED', 'system:combat.move', actor_id=mover.entity_id,
         payload={'log': f'{mover.display_name} cannot stop in the occupied or blocked space and returns to the last free space.'})
 
@@ -196,11 +204,14 @@ def entered(engine, mover, previous, intent):
         if not other.active or other.entity_id == mover.entity_id:
             continue
         cells = set(engine._actor_volume(other))
-        if not grants(engine, mover, other):
-            continue
-        if cells & after and not cells & before:
+        if cells & before and not cells & after and (held := returning(mover)) and mover.turn_flags.get("crossed:" + other.entity_id) == held.instance_id:
+            typed_reactions.on_event(engine, {"kind": "left_space", "actor": mover, "subject": other,
+                                            "source_id": "system:combat.move"})
+        if cells & after and not cells & before and grants(engine, mover, other):
             named_entered(engine, mover, other, intent)
             remember_crossing(engine, mover, other, intent)
+            if held := returning(mover):
+                mover.turn_flags["crossed:" + other.entity_id] = held.instance_id
             crossed_hostile(engine, mover, other, intent)
             consume_crossing(engine, mover, other, intent)
             typed_reactions.on_event(engine, {"kind": "passed_through", "actor": mover, "subject": other, "source_id": "system:combat.move",
@@ -210,6 +221,51 @@ def entered(engine, mover, previous, intent):
 
 MARK = 'condition:typed.creature_passage'
 NAMED = 'condition:typed.named_creature_passage'
+
+
+def returning(mover):
+    return next((c for c in mover.conditions.values() if c.data.get("rule", {}).get("return_strike")), None)
+
+
+def begin_passage(ctx, subject, name):
+    from dataclasses import replace
+    from .path_numbers import _rows
+    from .typed_executor import active, block_release_grapple, run_effects
+
+    child = replace(ctx, actor=subject, targets=[subject], target=subject)
+    block_release_grapple(child, {})
+    held = active(ctx.engine, subject, name)
+    for trait in _rows(ctx.engine, subject, "passage"):
+        held.data["rule"].update(trait.get("rule", {}))
+        if trait.get("bloodied") and (subject.current_hp * 2 > subject.maximum_hp or subject.turn_flags.get("passage_bonus")):
+            continue
+        if trait.get("bloodied"):
+            subject.turn_flags["passage_bonus"] = True
+        run_effects(child, trait.get("effects", []))
+
+
+def come_back(engine, actor, source):
+    """Release the passage before touching an object or taking a hold."""
+    if held := returning(actor):
+        engine._remove_condition(actor, held.condition_id, source)
+        return held
+
+
+def return_strike(ctx, target, ranged, spec):
+    from .armour import shield_bonus_earning
+    from .attack_provenance import grant
+    from .path_numbers import _rows
+    from .typed_executor import run_effects
+
+    held = come_back(ctx.engine, ctx.actor, ctx.source)
+    if held and not ranged:
+        for trait in _rows(ctx.engine, ctx.actor, "passage"):
+            if after := trait.get("after_strike"):
+                spec.setdefault("after_attack", []).append(lambda hit, rows=after: run_effects(ctx, rows))
+        if ctx.actor.turn_flags.get("crossed:" + target.entity_id) == held.instance_id:
+            grant(spec, target, held.source_definition_id, -shield_bonus_earning(ctx.engine, target))
+            return True
+    return False
 
 
 def named_permission(engine, mover, occupant):
@@ -319,6 +375,10 @@ def _scope_met(mover, occupant, data):
 
 
 def through(engine, mover, occupant):
+    if shared_query(engine, ("free_passage", id(mover)), lambda: any(rule.get("free_passage") for rule in condition_rules(mover)), refs=(mover,)):
+        return "free"
+    if mover.turn_flags.get("through_enemies") and mover.team_id != occupant.team_id:
+        return "free"
     for c in mover.conditions.values():
         if c.condition_id != MARK:
             continue
@@ -330,8 +390,9 @@ def through(engine, mover, occupant):
 
 def protection(engine, reactor, mover):
     height = (mover.position.z - reactor.position.z) * engine.grid.square_size_ft
-    if any(rule.get('no_oa_below_ft') and height >= rule['no_oa_below_ft'] for rule in condition_rules(mover)):
-        return False  # treading the sky: nothing that far below strikes at it
+    if any(rule.get("free_passage") == "no_oa" or rule.get("no_oa_below_ft") and height >= rule["no_oa_below_ft"]
+           for rule in condition_rules(mover)):
+        return False
     for condition in mover.conditions.values():
         if condition.condition_id != MARK:
             continue
@@ -354,3 +415,73 @@ def remember_crossing(engine, mover, occupant, intent):
             target_ids=(mover.entity_id,), payload={'condition_id': MARK, 'instance_id': instance_id,
                 'expires_on': condition.expires_on, 'crossed': crossed,
                 'log': f'{mover.display_name} passes through {occupant.display_name}; that creature cannot make an Opportunity Attack against {mover.display_name} for this passage.'})
+
+
+def escape_hold(ctx, row):
+    """Test the holder's save DC before the granted movement, then let the mover draw it along."""
+    from .source_expressions import cultivation_check, numbers_of
+    from .save_context import pick
+    actor, engine = ctx.actor, ctx.engine
+    grips = {c.source_actor_id: c for c in actor.conditions.values() if c.condition_id.split(".")[-1] in row["conditions"]
+             and c.source_actor_id in engine.state.actors}
+    if not grips or actor.resources[row["pool"]] < row["cp"]:
+        return
+    choice = pick(engine, actor, "hold", row["label"], list(grips), subject=actor, intent=ctx.intent,
+                  labels={k: engine.state.actors[k].display_name for k in grips}, choose="Choose a hold to escape.")
+    if choice:
+        other = engine.state.actors[choice[0]]
+        engine._spend_resource(actor, row["pool"], row["cp"], ctx.source)
+        if cultivation_check(engine, actor, ctx.numbers, numbers_of(engine, other)["save_dc"], ctx.source):
+            engine._remove_condition(actor, grips[choice[0]].condition_id, ctx.source)
+            ctx.damage_cache["after_step"] = (other, row["effects"])
+
+
+def pull_through(ctx, subject, feet):
+    """The pull can traverse its user's square, never end there."""
+    from .movement_paths import resolve
+    from .terrain_materials import placement_legal
+
+    engine, actor = ctx.engine, ctx.actor
+    a, b = actor.position, subject.position
+    path = [b, a]
+    for i in range(1, 1 + feet // engine.grid.square_size_ft):
+        cell = a.model_copy(update={"x": a.x + i*(a.x-b.x), "y": a.y + i*(a.y-b.y)})
+        if not placement_legal(engine, subject, cell):
+            break
+        path.append(cell)
+    if len(path) > 2:
+        resolve(engine, subject, path, ctx.source, kind="forced", source_actor_id=actor.entity_id, through=True, intent=ctx.intent)
+
+
+def ignore_push(ctx, row):
+    from .save_context import pick
+    if not row.get("optional") or pick(ctx.engine, ctx.actor, "resist", ctx.action.display_name, ["Ignore push or pull"], subject=ctx.actor):
+        attacker = ctx.typed.get("triggering_source_id") or ctx.target.entity_id
+        ctx.actor.turn_flags["brace"] = (ctx.engine._active_intent.intent_id, attacker, ["forced_movement"])
+
+
+def wrist(ctx, row):
+    from .typed_executor import run_effects
+    actor, engine, other = ctx.actor, ctx.engine, ctx.target
+    hit = engine.damage_context()
+    spec = ctx.typed.get("triggering_attack_spec")
+    if not ((hit and hit.kind == "melee") or (spec and not spec.get("attack_is_ranged"))):
+        return
+    if engine._distance_actor_to_actor(other, actor) <= row["range_ft"]:
+        run_effects(ctx, row["effects"])
+
+
+def draw_ally(ctx, start, row):
+    from .movement_paths import resolve
+    from .save_context import pick
+
+    actor, engine = ctx.actor, ctx.engine
+    if not any(c.data.get("rule", {}).get("no_opportunity_attacks") and c.source_actor_id == actor.entity_id
+               for c in ctx.target.conditions.values()):
+        return
+    allies = {a.entity_id: a for a in engine.state.actors.values() if a is not actor and a.active
+              and a.team_id == actor.team_id and engine._distance_actor_to_cell(a, start) <= row["range_ft"]}
+    if allies and (who := pick(engine, actor, "pull", ctx.action.display_name, list(allies), subject=actor,
+                               labels={k: a.display_name for k, a in allies.items()})):
+        ally = allies[who[0]]
+        resolve(engine, ally, [ally.position, start], ctx.source, kind="forced", source_actor_id=actor.entity_id)

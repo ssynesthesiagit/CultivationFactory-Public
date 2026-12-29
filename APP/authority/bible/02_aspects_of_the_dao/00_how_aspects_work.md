@@ -21,12 +21,18 @@ Every Aspect lists three access tiers:
 - **Open Path:** Naturally compatible and open to learn directly.
 - **Conditional Path:** Accessible through a Path Synergy, Optional Variant, Cultivation Insight, bloodline, scripture, or GM approval.
 
+### Chakra Access
+
+**Open** lets you learn through Chakra. **With a teacher** is Conditional access through someone who knows the Aspect. You can learn and power your Background Aspect through Chakra even if it is **Foreign**. Any other Foreign Way requires another Path. At creation, your Method teacher can teach you a Sect-Trial Aspect from Open or With a teacher. See *Cultivator’s Handbook*, Chapter 6A, for the complete lists. Journal access and any Restricted, Secret or Forbidden requirements still apply.
+
+Pay generic CP costs in Chakra Points and use your chosen Constitution or Wisdom for the Aspect's key ability, including its attacks, checks and save DC. Your techniques start in your body, breath, voice, gaze or held weapon and keep their printed range and area. A Chakra-only Way uses Chakra CL for its prerequisites and scaling. Apply its Constitution or Wisdom synergy according to the key you chose, plus any other synergy you qualify for. Its Insights appear in Book 5 and use the same milestone choices as other Insights.
+
 ### Body Refining Internalization
 When a **Body Refiner** learns a **Power or Elemental Aspect** (such as Way of Ash, Way of Fire, or Way of Wax), power turns inward by default: techniques originate from your body, breath, strikes, movement, or held weapons rather than detached distant zones unless a specific Body Refining Variant, Insight, or talent says otherwise. **Martial Aspects** (such as Way of the Axe, Way of the Barrage, Way of the Sword, or Way of the Sniper) use physical skill and weapons, so their ranged attacks work normally for Body Refiners.
 
 ---
 
-## Shared Combat Conventions Across All 85 Aspects
+## Shared Combat Conventions Across All 90 Aspects
 
 1. **Base Attack Scaling:** Unless a talent states otherwise, every 0-CP Base Attack deals its **listed dice + your Path Key Ability Modifier** and scales cleanly at **Mortal (CL 1–4)**, **Foundation (CL 5–9)**, **Core Formation (CL 10–14)**, and **Nascent Soul (CL 15–19)** (with an Immortal step at CL 20 where printed).
 2. **Saves & Checks:** Every Aspect saving throw uses your **Cultivation Save DC** (`8 + PB + Path Key Ability Modifier`), and every Cultivation Attack uses **`PB + Path Key Ability Modifier`**, using the Key Ability of the Path powering the Aspect.

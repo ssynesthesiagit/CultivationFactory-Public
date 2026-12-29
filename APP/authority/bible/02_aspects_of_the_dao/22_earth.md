@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Elemental Terrain / Foundation Aspect (Foundations, Burden Marks, Walls, Tremors & Mountain Sovereignty) |
 | **Qi Expression** | Primary: Earth Qi · Supporting: Stone Qi, Soil Qi, Weight Qi, Stability Qi |
-| **Paths** | **Primary:** Body Refining *(via Mountain Body Method)*, Qi Cultivation · **Open:** Spirit Awakening |
+| **Paths** | **Primary:** Body Refining *(via Mountain Body Method)*, Qi Cultivation · **Open:** Spirit Awakening, Chakra |
 | **Core Loop** | Claim **Foundation Spaces**, brand foes with **Burden Marks** via **Weight-Seeking Clod** and terrain pressure, spend marks on **Earth Responses** to drag, crush, and shield, and reshape battlefields with stone |
 
 ### Dao Profile

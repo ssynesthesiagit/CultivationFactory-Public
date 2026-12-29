@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Living-Terrain & Botanical Power Aspect (Living Claims, Growth Marks, Binding Roots, Living Shelter, Medicinal Grafts & Ancient Groves) |
 | **Qi Expression** | Primary: Verdant Qi · Supporting: Wood Qi, Life Qi, Root Qi, Seasonal Qi |
-| **Paths** | **Primary:** Qi Cultivation, Spirit Awakening · **Open:** Body Refining *(via Bark-Bone Graft)* |
+| **Paths** | **Primary:** Qi Cultivation, Spirit Awakening · **Open:** Body Refining *(via Bark-Bone Graft)* · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | Plant **Living Claims** with **Sow Living Claim**, stack **Growth Marks** through **Seed-Thorn Strike** and movement, spend marks on **Verdant Responses**, and grow the **Court of Root and Branch** |
 
 ### Dao Profile

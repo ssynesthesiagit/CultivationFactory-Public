@@ -92,6 +92,17 @@ def granted(engine, attacker_id, target, ranged=False, origins=()):
     from .typed_executor import condition_rule_instances
     shielded = any(held.entity_id != attacker_id for held in grappled_by(engine, target))
     cover = 0
+    if ranged:
+        for source in engine.state.actors.values():
+            if source is target or source.team_id != target.team_id or not source.active:
+                continue
+            for _, rule in condition_rule_instances(source):
+                if screen := rule.get("ranged_shelter"):
+                    feet = engine._distance_actor_to_actor(source, target)
+                    if feet <= screen["range_ft"] and source.position.z > target.position.z:
+                        cover = max(cover, 5)
+                    elif feet <= screen.get("near_ft", -1):
+                        cover = max(cover, 2)
     for held, row in condition_rule_instances(target):
         if attacker_id != held.source_actor_id:
             cover = max(cover, row.get("cover_except_source", 0))
@@ -113,6 +124,9 @@ def reduction(engine, attacker, target, cover, mode=None):
     if current is None or not cover or cover > 5:
         return None
     typed = current.parameters.get('typed') or {}
+    from .attack_modes import next_attack_marks
+    if any(shot.get("ignore_cover") for _, shot in next_attack_marks(attacker, target)):
+        return 2
     # "Your attacks ignore Half Cover": a "defense" row of kind ignore_cover, its amount the most cover it passes (2 or 5).
     if any(cover <= row['amount'] for row in attack_defenses(engine, attacker, target, 'ignore_cover', typed, current.source_definition_id, mode)):
         return 2
@@ -706,11 +720,16 @@ def withstands(engine: Any, zone: Any, section: Any, amount: int, source: str, k
     if owner is not None and any(rule.get("unbreakable_barriers") for rule in condition_rules(owner)):
         _tell(engine, zone, section, "structure_damaged")
         return 0
-    if amount < hit_points_left(zone, section) or amount <= 0:
+    if any(rule.get("protect_zone") == zone.zone_id and ("ALL" in rule["resists"] or kind in rule["resists"])
+           for caster in engine.state.actors.values() for rule in condition_rules(caster)):
+        amount //= 2
+    if amount <= 0:
         return amount
     engine._breaking = blow = {"zone": zone, "section": section, "amount": amount}
     try:
-        _tell(engine, zone, section, "structure_would_break", damage_type=kind)
+        _tell(engine, zone, section, "structure_threatened", damage_type=kind)
+        if blow["amount"] >= hit_points_left(zone, section):
+            _tell(engine, zone, section, "structure_would_break", damage_type=kind)
     finally:
         engine._breaking = None
     return int(blow["amount"])
@@ -883,6 +902,38 @@ def rebuild_wall(ctx, row):
             run_effects(ctx.on_hit_context(foe), row['effects'])
 
 
+def _protect_barrier(ctx, zone, kinds):
+    from .typed_executor import state
+    state(ctx, {"type": "state", "applies_to": "self", "name": ctx.action.display_name,
+                "duration": "until_start_of_your_next_turn",
+                "rule": {"protect_zone": zone.zone_id, "resists": kinds}})
+
+
+def touch_section(ctx, row):
+    """Choose a nearby Barrier section for an inspection or a blow."""
+    from . import zones
+    from .save_context import pick
+    from .typed_executor import _roll, run_effects
+    engine, actor = ctx.engine, ctx.actor
+    nearby = {f"{c.x},{c.y}": (z, c) for z in zones.typed_zones(engine) if stats(z)
+              for c in sections_of(z) if engine._distance_actor_to_cell(actor, c) <= row["within_ft"] and hit_points_left(z, c) > 0}
+    labels = {key: f"{z.trigger_profile['name']} at {key}" for key, (z, c) in nearby.items()}
+    chosen = pick(engine, actor, "barrier", ctx.action.display_name, list(nearby), subject=actor, labels=labels, optional=False)
+    if not chosen:
+        return
+    zone, cell = nearby[chosen[0]]
+    if row.get("resists"):
+        _protect_barrier(ctx, zone, row["resists"])
+    elif row.get("dice"):
+        amount = _roll(ctx, ctx.dice(row["dice"]), "DAMAGE")
+        damage_section(engine, zone, cell, amount, ctx.source, row["damage_type"])
+        if not section_at(engine, cell):
+            run_effects(ctx, row["on_break"])
+    else:
+        ctx.rider(f"{labels[chosen[0]]} has {hit_points_left(zone, cell)}/{stats(zone)['hp']} HP.")
+        run_effects(ctx, row["effects"])
+
+
 def repair(ctx: Any, eff: dict[str, Any]) -> None:
     """Hit points for a structure: the one about to break when this answers that moment, else a damaged one in reach that the
     user picks (``of``: "barrier" only walls raised by powers, "own" only the user's, "struck" the one just damaged, by no more
@@ -900,7 +951,11 @@ def repair(ctx: Any, eff: dict[str, Any]) -> None:
         ctx, ctx.dice(_effect_dice(ctx, eff), flat=effect_flat(eff, ctx.numbers), formula=eff.get("formula")), "HEALING")
     blow = getattr(engine, "_breaking", None)
     if blow is not None:
-        if blow.get("object"):
+        if eff.get("reduce_blow"):
+            if eff.get("resists"):
+                _protect_barrier(ctx, blow["zone"], eff["resists"])
+            blow["amount"] = max(0, blow["amount"] - amount)
+        elif blow.get("object"):
             blow["amount"] = blow["object"].current_hp - int(eff["hold_at"]) if eff.get("hold_at") else max(0, blow["amount"] - amount)
         elif eff.get("blow"):
             held = eff["blow"] == "none" and (not eff.get("higher_realm") or outmatches(ctx, engine.state.actors.get(engine.state.current_actor_id)))

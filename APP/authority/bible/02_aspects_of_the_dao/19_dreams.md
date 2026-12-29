@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Restricted Power Aspect (Dream Seeds, Slumber, Nightmares, Lucid Wards & Dreamscapes) |
 | **Qi Expression** | Primary: Dream Qi · Supporting: Spirit Qi, Moon Qi, Memory Qi, Illusion Qi |
-| **Paths** | **Primary:** Spirit Awakening · **Open:** Qi Cultivation · **Conditional:** Body Refining *(via Lucid-Dream Body or Inner Reverie)* |
+| **Paths** | **Primary:** Spirit Awakening · **Open:** Qi Cultivation · **Conditional:** Body Refining *(via Lucid-Dream Body or Inner Reverie)*, Chakra *(with a teacher)* |
 | **Core Loop** | Plant subconscious **Dream Seeds**, wear down foes with **Drowsy** and **Nightmares**, shape symbolic **Dreamscapes**, shield minds with **Lucid** wards, and pull targets into waking **Dream Sleep** |
 
 ### Dao Profile

@@ -12753,7 +12753,7 @@
   },
   "effects": [
    {
-    "type": "damage",
+    "type": "extra_damage",
     "applies_to": "target",
     "damage_types": [
      "necrotic"
@@ -12761,7 +12761,8 @@
     "dice": {
      "count": 2,
      "sides": 8
-    }
+    },
+    "on_hit_bonus": null
    },
    {
     "type": "regain_half_dealt",
@@ -13861,7 +13862,7 @@
   },
   "effects": [
    {
-    "type": "damage",
+    "type": "extra_damage",
     "applies_to": "target",
     "damage_types": [
      "fire",
@@ -13870,7 +13871,8 @@
     "owner_chooses_type": true,
     "hit_dice": 1,
     "times": 2,
-    "recoil": true
+    "recoil": true,
+    "on_hit_bonus": null
    }
   ],
   "free": true

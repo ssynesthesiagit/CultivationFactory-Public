@@ -29,6 +29,11 @@
       "type": "Path"
     },
     {
+      "condition": "Chakra path",
+      "owning_group": "Chakra",
+      "type": "Path"
+    },
+    {
       "condition": "Explicit aspect field or Legacy Restored — Aspect-Enhanced Insights",
       "owning_group": "Exact current canonical Aspect stable ID(s)",
       "type": "Aspect"
@@ -126,15 +131,21 @@
     "Warleader": 7,
     "Water": 6,
     "Wax": 6,
-    "Weapons": 12
+    "Weapons": 12,
+    "Chakra": 20,
+    "Chakra Imbuement": 3,
+    "Drain": 3,
+    "Phasing": 3,
+    "Predator": 3,
+    "Vitality": 3
   },
   "selectable_counts_by_type": {
     "Companion": 3,
     "General Cultivation": 23,
     "Metatechnique": 7,
     "Narrative / Secret": 6,
-    "Path": 172,
-    "Aspect": 329,
+    "Path": 192,
+    "Aspect": 344,
     "Technique-Forging": 7
   },
   "aspect_alias_resolutions": {

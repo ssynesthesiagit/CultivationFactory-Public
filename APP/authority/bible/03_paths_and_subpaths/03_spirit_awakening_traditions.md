@@ -359,7 +359,7 @@ If you knowingly use Hegemon’s Domain to command a willing ally into direct se
 When your Retainer hits a creature with **Spectral Strike**, you may spend 1 Mandate to have it use **Commanding Voice** on that creature for free. The command issues from the Retainer. If the target fails its save, measure **Submission Shock** from either the target or the Retainer and double its radius.
 
 ### CL33 — Tribute of the Court
-Whenever an enemy pays **Court Tax** in Stamina, Qi or Resonance, gain 1 Mandate, even if that enemy has already yielded Mandate this fight. Once per round when an enemy takes the tax as damage, you may spend 2 Mandate to add `6d10` Psychic damage and collect the same damage from each other enemy that failed **Court of Submission** since the start of your last turn.
+Whenever an enemy pays **Court Tax** in Stamina, Qi, Resonance or Chakra Points, gain 1 Mandate, even if that enemy has already yielded Mandate this fight. Once per round when an enemy takes the tax as damage, you may spend 2 Mandate to add `6d10` Psychic damage and collect the same damage from each other enemy that failed **Court of Submission** since the start of your last turn.
 
 ## 03. Exorcist
 
@@ -5565,7 +5565,7 @@ Once during the activation, when a creature of your choice in the field takes da
 - Place it in its recorded space or the nearest legal space within 15 feet.
 - If the recorded Hit Point value is higher, set its Hit Points to that value.
 - Remove ordinary conditions gained after the image was recorded.
-- Restore no Resonance, Stamina, Qi, Hit Dice, item charges, consumed materials, actions, Bonus Actions, Reactions, movement, Concentration, Aspect resources, Insight uses, Domain activations, or other spent resources.
+- Restore no Resonance, Stamina, Qi, Chakra Points, Hit Dice, item charges, consumed materials, actions, Bonus Actions, Reactions, movement, Concentration, Aspect resources, Insight uses, Domain activations, or other spent resources.
 - Do not restore a destroyed Cultivation Asset, severed limb, broken Foundation, consumed soul, permanent Hidden Injury, completed death, or higher-authority consequence unless a successful Cultivation Check and the originating Source Rule both permit temporal restoration.
 
 After using Return to the Bell:

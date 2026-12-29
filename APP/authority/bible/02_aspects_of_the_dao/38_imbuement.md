@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Power / Utility-Control Aspect (Temporary Mandates, Equipment Enhancement, Degradation & Vessel Awakening) |
 | **Qi Expression** | Primary: Infusion Qi · Supporting: Tool Qi, Pattern Qi, Metal/Wood Carrier Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining *(contact, worn gear, scars/tattoos & Insights)* |
+| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining *(contact, worn gear, scars/tattoos & Insights)*, Chakra *(with a teacher)* |
 | **Core Loop** | **Read the Vessel**, issue beneficial **Imbue** or hostile **Fray** **Mandates** up to your **Mandate Load**, overwrite enemy buffs with **Counter-Mandate**, and awaken obedient vessel spirits |
 
 ### Dao Profile

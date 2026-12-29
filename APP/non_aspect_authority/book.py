@@ -6,13 +6,13 @@ import re
 from typing import Any
 
 from catalog_authority.aspect_identity import resolve_aspect_id
+from path_keys import PATHS as PATH_TABLE
 from non_aspect_authority.subpath_excerpts import BibleSection, bible_sections
 
 METHODS_BOOK = "04_methods_and_foundations/01_cultivation_methods_catalog.md"
 FOUNDATIONS_BOOK = "04_methods_and_foundations/02_foundations_rules_and_catalog.md"
-PATHS = {"Body Refining": "BODY_REFINING", "Qi Cultivation": "QI_CULTIVATION", "Spirit Awakening": "SPIRIT_AWAKENING"}
-POOLS = {"BODY_REFINING": ("tianxia.resource.stamina", "Stamina"), "QI_CULTIVATION": ("tianxia.resource.qi", "Qi"),
-         "SPIRIT_AWAKENING": ("tianxia.resource.resonance", "Resonance")}
+PATHS = {row["name"]: row["compact"] for row in PATH_TABLE.values()}
+POOLS = {row["compact"]: (row["resource_id"], row["points"]) for row in PATH_TABLE.values()}
 # What a Method's Resource Shape adds to the greatest size of a pool, in Proficiency Bonuses.
 SHAPES = {"Neutral": 0, "Narrow Channel": -1, "Deep Reservoir": 1, "Great Reservoir": 2, "Strained Reservoir": 2, "Overdrawn Reservoir": 3}
 # A circulation runs from the day the Method is learned; the great one opens with the Golden Core.
@@ -55,7 +55,9 @@ def _method(heading: str, section: BibleSection) -> dict[str, Any]:
     key, name = heading.split(" — ", 1)
     head, said = _head(section), section.text.split("\n", 2)[2].strip()
     lines = _lines(said)
-    granted = {PATHS[path]: least or None for path, least in re.findall(r"(\w+ \w+)(?: \(min (.+?)\))?(?:, |$)", head["Granted Path(s)"])}
+    paths, _, shared = head["Granted Path(s)"].partition(" (at least ")
+    granted = {PATHS[path]: least or ("at least " + shared.rstrip(")") if shared else None)
+               for path, least in re.findall(r"([^,(]+?)(?: \(min (.+?)\))?(?:, |$)", paths)}
     mode, rule = re.fullmatch(r"(\w+) \((.+)\)", head["Routing"]).groups()
     shape = lambda kind, path: lines.get(f"{next(one for one in PATHS if PATHS[one] == path)} {kind} Shape") or lines[f"{kind} Shape"]
     key_of = lambda words: words.split(" — ")[0]
@@ -93,8 +95,9 @@ def _foundation(heading: str, section: BibleSection) -> dict[str, Any]:
     return {
         "foundation_id": FIRST_FOUNDATIONS[int(number) - 1] if int(number) <= len(FIRST_FOUNDATIONS) else _constant(name).lower(),
         "catalog_number": int(number), "display_name": name, "grade": head["Grade"], "stage": head["Default Stage"], "source": _source(section),
+        **({"seated_wheels": head["Seated Wheel"].partition(" (")[0].lower().split(" or ")} if "Seated Wheel" in head else {}),
         "compatible_path_ids": [key for words, key in PATHS.items() if words in head["Primary Path"] + head["Secondary Fit"]],
-        "foundation_resource": f"{lines['Name']} {lines['Starting']}/{lines['Maximum']}",
+        "foundation_resource": f"{lines['Name']} {lines['Starting'].split()[0]}/{lines['Maximum']}",
         "affinity_aspect_ids": sorted(map(resolve_aspect_id, re.findall(r"  - (.+)", legal[1]))),
         "repair_practice_names": re.findall(r"^- \*\*(?:Repair(?: Practice)?(?::| —) |Foundation (?=Mending))?([^:]+):\*\*", repairs, re.M),
     }

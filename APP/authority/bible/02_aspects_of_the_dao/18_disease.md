@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Restricted Biological / Spiritual Affliction Aspect (Contagion, Symptoms, Quarantine & Purge) |
 | **Qi Expression** | Primary: Pestilence Qi · Supporting: Poison Qi, Damp Qi, Corruption Qi, Weakness Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining *(via Plague-Bearing Body)* |
+| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining *(via Plague-Bearing Body)*, Chakra *(with a teacher)* |
 | **Core Loop** | **Diagnose** hidden weakness, stack **Contagion Tokens** with **Sow the Fever Seed**, protect allies or choke foes with **Quarantine Veils**, and spend tokens to trigger crippling **Symptoms** and epidemics |
 
 ### Dao Profile

@@ -6,6 +6,7 @@ live on one bearer. Placement callers remove their refreshed instances first.
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 from typing import Any
 
 
@@ -418,8 +419,139 @@ def needs_enough(engine: Any, actor: Any, candidate: Any, action: Any) -> bool |
     return None if (not own or any(map(held, own))) and all(map(held, several)) else False
 
 
+def advance_mark(ctx, row):
+    """A named mark remembers independent stages until it ends, even when their causes pass."""
+    from .event_filters import _in_state
+    from .typed_executor import run_effects
+    engine, owner = ctx.engine, ctx.actor
+    event = getattr(engine, "_event_told", {}) if row.get("type") == "advance_mark" else {}
+    if row.get("borrow") == "target":
+        row = {**row, "borrow": ctx.target.entity_id}
+    for bearer in engine.state.actors.values():
+        held = _mark(owner, bearer, row["mark"])
+        if not held:
+            continue
+        here, kind = event.get("subject") is bearer, event.get("kind")
+        data = {**held.data["placement"], **held.data}
+        if row.get("release") or not bearer.current_hp or not owner.current_hp or _in_state(engine, owner, owner, "incapacitated"):
+            engine._remove_condition_instance(bearer, held.instance_id, ctx.source)
+            if not bearer.current_hp and owner.current_hp:
+                if data.get("fall_from") and data["fall_from"] in str(event.get("source_id")):
+                    run_effects(ctx, data["on_fall"])
+                take_over(ctx, bearer, row, data)
+            return
+        gap = engine._distance_actor_to_actor(owner, bearer)
+        fled = here and kind in ("moved", "teleported") and gap > data["gap"]
+        opened = list(data["opened"])
+        first = newly_opened(engine, owner, bearer, row, data, fled)
+        opened.extend(s["label"] for s in first)
+        if first or gap != data["gap"]:
+            engine._update_condition_data(bearer, held, {**held.data, "gap": gap, "opened": opened,
+                                          "label": row["mark"] + " · " + ", ".join(opened)}, ctx.source)
+        act = replace(ctx, target=bearer, targets=[bearer])
+        charged = here and event.get("actor") is owner and data.get("strike") and data["strike"] in str(event.get("source_id"))
+        hit = here and kind == "creature_hit" and event["actor"] is owner
+        if hit or fled or first and not charged or row.get("borrow") or row.get("offer"):
+            offered_moves(act, data, opened, row, data["hit_options"] if charged and hit else ())
+        if (not event or any(s["label"] == data.get("share_stage") for s in first)) and data.get("share") and not data.get("solitary"):
+            if not owner.turn_flags.get("typed_once_turn:share_mark"):
+                owner.turn_flags["typed_once_turn:share_mark"] = True
+                run_effects(act, [data["share"]])
+        if fled:
+            run_effects(act, data.get("on_flee", []))
+        return
+
+
+def newly_opened(engine, owner, bearer, row, data, fled):
+    from .event_filters import _in_state
+    from .save_context import pick
+
+    remaining = [s for s in data["stages"] if s["label"] not in data["opened"]]
+    chosen = row.get("open")
+    if chosen == "chosen" and remaining:
+        selected = pick(engine, owner, "stage", data["menu"], [s["label"] for s in remaining], subject=bearer)
+        if not selected:
+            return []
+        chosen = selected[0]
+    return [s for s in remaining if s["label"] == chosen or
+            (fled if s["opens"] == "fled" else _in_state(engine, owner, bearer, s["opens"]))]
+
+
+def offered_moves(ctx, data, opened, row, additions=()):
+    from .effect_choose_from import picked_options
+    from .typed_executor import run_effects
+    from .stealth import sees
+    actor = ctx.actor
+    if row.get("borrow"):
+        actor = ctx.engine._event_told["actor"] if row["borrow"] == "actor" else ctx.engine.state.actors[row["borrow"]]
+    key = "typed_once_turn:stage"
+    from .granted_movement import step_choices
+    from .event_filters import _in_state
+
+    act = replace(ctx, actor=actor)
+    options = list(additions)
+    paired = data.get("paired") and _in_state(ctx.engine, actor, actor, data["paired"])
+    if (row.get("borrow") or not actor.turn_flags.get(key)) and ctx.engine._distance_actor_to_actor(actor, ctx.target) <= 60 and (
+            sees(ctx.engine, actor, ctx.target) or data.get("sense") in opened):
+        for stage in data["stages"]:
+            if stage["label"] not in opened:
+                continue
+            option = {**stage, "rider": stage["label"] if paired else key}
+            options.extend(step_choices(act, actor, option) if stage["effects"][0]["type"] == "rider_step" else [option])
+    if not options:
+        return
+    count = len({o["rider"] for o in additions}) + (2 if paired else 1)
+    selected = picked_options(act, {"name": data["menu"], "options": options, "allow_decline": True, "count": count})
+    used = 0
+    for choice in selected:
+        if choice.get("opens"):
+            if used >= (2 if paired else 1):
+                continue
+            used += 1
+            if not row.get("borrow"):
+                actor.turn_flags[key] = True
+        run_effects(act, choice["effects"])
+
+
+def take_over(ctx, bearer, row, data):
+    from .extra_targets import _pick
+    from .typed_executor import block_mark
+    key = "typed_once_turn:replace_mark"
+    if ctx.actor.turn_flags.get(key):
+        return
+    next_ones = _pick(ctx, {"who": "hostile", "count": 1, "range_ft": 60, "needs_target": ["kind living", "not down"],
+                            "choice_name": data["replace_name"]}, [bearer])
+    for other in next_ones:
+        ctx.actor.turn_flags[key] = True
+        act = replace(ctx, target=other, targets=[other])
+        block_mark(act, data["placement"])
+        if data.get("carry_stage"):
+            pursue(act, {"label": data["carry_stage"], "effects": data["on_replace"], "stages": data["opened"], "mark": row["mark"]})
+
+
+def pursue(ctx, row):
+    from .typed_reactions import can_react, spend_reaction
+    from .save_context import pick
+    from .typed_executor import run_effects
+    actor, engine = ctx.actor, ctx.engine
+    if not can_react(engine, actor) or (row.get("cost") and actor.resources.get(row["pool"], 0) < row["cost"]):
+        return
+    options = row.get("stages") or [row["label"]]
+    if chosen := pick(engine, actor, "pursuit", ctx.action.display_name, options, subject=ctx.target):
+        spend_reaction(engine, actor, {"feature_id": ctx.source})
+        if row.get("cost"):
+            engine._spend_resource(actor, row["pool"], row["cost"], ctx.source)
+        if row.get("stages"):
+            advance_mark(ctx, {"type": "advance_mark", "mark": row["mark"], "open": chosen[0]})
+        run_effects(ctx, row["effects"])
+
+
 def extend_mark(ctx, row):
     """Delay an owner's turn-counted mark on this bearer without placing it again."""
     held = _mark(ctx.actor, ctx.target, row['mark'])
-    if held and 'marker_turn' in held.data:
+    if held and row.get("hours"):
+        from .typed_executor import clock_expiry
+        ctx.engine._update_condition_data(ctx.target, held, held.data, ctx.source,
+                                          expires_on=clock_expiry(ctx.engine, "hours", row["hours"], ctx.numbers))
+    elif held and 'marker_turn' in held.data:
         ctx.engine._update_condition_data(ctx.target, held, {**held.data, 'marker_turn': held.data['marker_turn'] + row['turns']}, ctx.source)

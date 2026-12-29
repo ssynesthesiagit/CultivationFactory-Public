@@ -129,7 +129,7 @@ def routes(engine, actor, feet, mode=None, *, crossing=None, edge_allowed=None, 
     return _routes(engine, actor, feet, mode, crossing=crossing, edge_allowed=edge_allowed, flight_end_z=flight_end_z)
 
 
-def _routes(engine, actor, feet, mode=None, *, crossing=None, edge_allowed=None, flight_end_z=None):
+def _routes(engine, actor, feet, mode=None, *, crossing=None, edge_allowed=None, flight_end_z=None, exchange=False):
     """Where a grant of ``feet`` can legally carry this creature: cell -> (path, cost, mode).
 
     The one reachability query behind :func:`candidates`, and the general seam a movement rule reads when it
@@ -171,6 +171,11 @@ def _routes(engine, actor, feet, mode=None, *, crossing=None, edge_allowed=None,
     from .posture import walking_extra
     from .creature_passage import geometry
     occupied, end_blocked, extra_difficult, _ = geometry(engine, actor, observed=True)
+    if exchange:
+        for ally in engine.state.actors.values():
+            if ally.team_id == actor.team_id and ally is not actor:
+                end_blocked.difference_update(engine._actor_cells(ally))
+                extra_difficult.difference_update(engine._actor_cells(ally))
     restriction = edge_predicate(engine, actor)
     def allowed(a, b):
         return ((restriction is None or restriction(a, b))
@@ -190,7 +195,7 @@ def _routes(engine, actor, feet, mode=None, *, crossing=None, edge_allowed=None,
             if cell != actor.position and cost * drag <= feet and path_allowed(engine, actor, path, bar=bar)}
 
 
-def candidates(engine, actor, feet, intent, source, *, native=False, native_modes=False, mode=None):
+def candidates(engine, actor, feet, intent, source, *, native=False, native_modes=False, mode=None, straight=False, obstacle=False):
     """Legal separate-budget routes as offered candidates, each stamped with the grant that built it.
 
     ``metadata['movement_allowance_ft']`` is the grant's own budget, so a whole-route rule consulted for a
@@ -216,9 +221,16 @@ def candidates(engine, actor, feet, intent, source, *, native=False, native_mode
             out[candidate.candidate_id] = candidate
         return out
     spatial = _spatial(engine, actor)
-    preferred = routes(engine, actor, feet, mode=mode)
+    origin = actor.position
+
+    def outward(a, b):
+        return (a == origin or (b.x-a.x, b.y-a.y, b.z-a.z) == tuple((d > 0)-(d < 0) for d in
+                (a.x-origin.x, a.y-origin.y, a.z-origin.z)))
+
+    crossing = CrossingConstraint(lambda c: c[:2] in engine.grid.blocked) if obstacle else None
+    preferred = routes(engine, actor, feet, mode=mode, crossing=crossing, edge_allowed=outward if straight else None)
     alternatives = []
-    if native_modes and mode is None:
+    if native_modes and mode is None and not (straight or obstacle):
         from .movement_routes import merge_modes, native_selector, traversal_routes
         from .read_queries import read_frame
         from .voluntary_movement import approach_bar, path_allowed
@@ -417,11 +429,77 @@ _VISIBLE_STEP: ContextVar[tuple[int, str, str] | None] = ContextVar(
 def step(ctx: Any, row: dict[str, Any]) -> None:
     """Execute a new typed self step; old ``movement`` and ``rider_step`` rows are inert here."""
 
+    if row.get("applies_to") == "protected":
+        ctx = replace(ctx, actor=ctx.engine.state.actors[ctx.typed["protects"]])
+    if row.get("replaces_step"):
+        ctx.damage_cache["instead_of_step"] = True
+    elif row.get("no_oa_from_target") and ctx.damage_cache.pop("instead_of_step", False):
+        return
+    if row.get("double_on_hit") and ctx.damage_cache.get("last_hit"):
+        row = {**row, "distance_ft": 2 * row["distance_ft"]}
+    if row.get("now") and (row.get("converge") or row.get("exchange") or row.get("choose_order") or row.get("applies_to") == "ally"):
+        from .save_context import pick, pick_creature
+        me, ally = ctx.actor, ctx.target or next(iter(ctx.targets), ctx.actor)
+        movers = [me]
+        if row.get("release"):
+            from .typed_executor import run_effects
+            from .wheel_moves import stand
+            for one in ([me, ally] if row.get("choose_order") else [me]):
+                run_effects(replace(ctx, actor=one, target=one, targets=[one]),
+                            [{"type": "remove_condition", "applies_to": "self", "conditions": row["release"], "count": 1}])
+                stand(ctx, one)
+            if row.get("choose_order"):
+                _rider_step(replace(ctx, actor=ally), {"distance_ft": row["gather_ft"], "toward_id": me.entity_id, "closer": True, "no_oa": True, "now": True})
+        if row.get("toward") == "caster":
+            row = {**row, "toward_id": me.entity_id}
+        if row.get("away_from_user"):
+            row = {**row, "away_id": me.entity_id}
+        if row.get("choose_order"):
+            order = pick(ctx.engine, me, "first", ctx.action.display_name, [me.entity_id, ally.entity_id],
+                         labels={a.entity_id: a.display_name for a in (me, ally)}, subject=ally, optional=False,
+                         choose="Who moves first?")
+            movers = [me, ally] if order == [me.entity_id] else [ally, me]
+        elif row.get("vacated_by"):
+            if not (answer := ctx.damage_cache.get(row["vacated_by"])):
+                return
+            movers = [ctx.engine.state.actors[answer]]
+            row = {**row, "exact_cell": ctx.damage_cache["teleport_departure", ctx.source]}
+        elif row.get("toward_owner"):
+            movers = [ctx.engine.state.actors[ctx.typed["protects"]] if ctx.typed.get("protects") else ally]
+            row = {**row, "toward_id": me.entity_id, "closer": True}
+        elif row.get("converge"):
+            if ally is me:
+                mover = pick_creature(ctx, "approach", row["range_ft"])
+                if not mover:
+                    return
+                movers = [mover]
+            row = {**row, "toward_id": ally.entity_id, "closer": True}
+        elif not row.get("exchange"):
+            movers = [ally]
+        for mover in movers:
+            start = mover.position
+            if row.get("stay_hidden"):
+                mover.turn_flags["stay_hidden"] = True
+            try:
+                _rider_step(replace(ctx, actor=mover), row)
+            finally:
+                mover.turn_flags.pop("stay_hidden", None)
+        if row.get("ally_shield") and (ally is not me or mover.position != start):
+            from .wheel_moves import protected
+            protected(ctx, ally if ally is not me else mover, row["ally_shield"])
+        return
     token = None
     try:
         if row.get("visible_destination"):
             token = _VISIBLE_STEP.set((id(ctx.engine), ctx.actor.entity_id, ctx.source))
+        start = ctx.actor.position
         _rider_step(ctx, row)
+        if after := ctx.damage_cache.pop("after_step", None):
+            from .typed_executor import run_effects
+            run_effects(replace(ctx, target=after[0], targets=[after[0]]), after[1])
+        if row.get("vacated") and ctx.actor.position != start:
+            from .creature_passage import draw_ally
+            draw_ally(ctx, start, row["vacated"])
     finally:
         if token is not None:
             _VISIBLE_STEP.reset(token)
@@ -1107,6 +1185,22 @@ def ends_no_farther(engine: Any, actor: Any, candidate: Any, toward_id: str, *, 
     return after < before if closer else after <= before
 
 
+def step_choices(ctx, mover, option, **fields):
+    """Turn a move and its destination into a single choice beside other effects."""
+    step, *rest = option["effects"]
+    paths = {}
+    _rider_step(replace(ctx, actor=mover), {**step, "offer": paths})
+    choices = []
+    for key, label in paths.items():
+        move = {**option, **fields, "walk": True, "label": option["label"] + " · " + label,
+                "effects": [{**step, "destination_key": key, "carry": fields.get("carry")}, *rest]}
+        choices.append(move)
+        for extra in option.get("also", []):
+            choices.append({**move, **extra, "label": move["label"] + " · " + extra["label"],
+                            "effects": move["effects"] + extra["effects"]})
+    return choices
+
+
 def _rider_step(ctx: Any, row: dict[str, Any]) -> None:
     """A distance may include a stored amount (held_in_<state>), spent by the following effects."""
     engine, actor = ctx.engine, ctx.actor
@@ -1144,7 +1238,49 @@ def _rider_step(ctx: Any, row: dict[str, Any]) -> None:
         finally:
             del actor.turn_flags['steps_alone']
         return
-    _take_step(ctx, row, intent, feet)
+    from .event_filters import _in_state
+    from .typed_executor import block_temp_hp
+    from .movement_paths import to_nearest_space
+    from .save_context import pick
+
+    def opened(key):
+        return row.get(key) and _in_state(engine, actor, ctx.target, "stage " + row[key])
+
+    start = actor.position
+    passenger = ctx.target if row.get("carry_target") else None
+    if row.get("carry") or opened("escort_stage"):
+        passenger = _passenger(engine, actor, row.get("carry") or row["carry_name"], intent)
+    cross = row.get("through_enemies") or opened("cross_stage")
+    if cross:
+        actor.turn_flags["through_enemies"] = True
+    if row.get("climb"):
+        actor.turn_flags["climbing_step"] = engine._effective_speed(actor)
+    try:
+        if row.get("exchange"):
+            from .effect_kinds import swap_places
+            from .save_context import pick_creature
+            other = pick_creature(ctx, "exchange", feet, cells=_routes(engine, actor, feet, exchange=True))
+            if other and pick(engine, other, "trade", ctx.action.display_name, ["Trade places"], subject=actor,
+                              prompt=f"{ctx.action.display_name}: trade places with {actor.display_name}? Decline to stay here."):
+                return swap_places(replace(ctx, target=other, targets=[other]), {"applies_to": "target"})
+        _take_step(ctx, row, intent, feet)
+    finally:
+        if cross:
+            actor.turn_flags.pop("through_enemies", None)
+        if row.get("climb"):
+            actor.turn_flags.pop("climbing_step")
+    if "offer" in row:
+        return
+    if row.get("climb") and actor.climbing:
+        actor.turn_flags["_round_climbing_grant"] = True
+    if passenger and start != actor.position:
+        to_nearest_space(engine, passenger, ctx.source, by=actor, near=actor.position)
+    if row.get("on_landing"):
+        from .typed_executor import run_effects
+        run_effects(ctx, row["on_landing"])
+    if row.get("adjacent_buffer") and engine._distance_actor_to_actor(actor, ctx.target) <= 5:
+        doubled = _in_state(engine, actor, ctx.target, "stage " + row["adjacent_buffer"])
+        block_temp_hp(ctx, {"applies_to": "self", "formula": "2*pb" if doubled else "pb", "duration": "until_start_of_your_next_turn"})
 
 
 def _vault(ctx: Any, row: dict[str, Any], intent: Any, feet: int) -> None:
@@ -1195,9 +1331,42 @@ def sweep_between(ctx, row):
                 run_effects(ctx.on_hit_context(foe), row['effects'])
 
 
+def converge(ctx, row):
+    """Chosen friends close on a target, then follow in order if they moved it."""
+    from .extra_targets import _pick
+    from .typed_executor import run_effects
+    movers = _pick(ctx, row["participants"])
+    foe, place = ctx.target, ctx.target.position
+    step_row = {"type": "rider_step", "applies_to": "self", "mode": "move", "distance_ft": row["distance_ft"],
+                "no_oa": True, "now": True}
+    for ally in movers:
+        if ctx.engine._distance_actor_to_actor(ally, foe) > 5:
+            run_effects(replace(ctx, actor=ally), [{**step_row, "beside_target": True}])
+    close = [ally for ally in movers if ctx.engine._distance_actor_to_actor(ally, foe) <= 5]
+    if not close:
+        return
+    modes = {foe.entity_id: "DISADVANTAGE"} if len(close) > 1 else {}
+    run_effects(replace(ctx, actor=close[0], typed={**ctx.typed, "reaction_save_modes": modes}), row["effects"])
+    if foe.position != place and row.get("follow"):
+        for ally in [close[0], *(a for a in movers if a is not close[0])]:
+            start = ally.position
+            run_effects(replace(ctx, actor=ally), [{**step_row, "exact_cell": place}])
+            if ally.position != place:
+                break
+            place = start
+
+
+def _passenger(engine, mover, name, intent):
+    from .save_context import pick
+    allies = {a.entity_id: a.display_name for a in engine.state.actors.values() if a.active and a is not mover
+              and a.team_id == mover.team_id and engine._distance_actor_to_actor(a, mover) <= 5}
+    if allies and (chosen := pick(engine, mover, "carry", name, list(allies), subject=mover, labels=allies, intent=intent)):
+        return engine.state.actors[chosen[0]]
+
+
 def split_step(ctx, row):
     """Spend one step around a benefit or through a portal. An adjacent passenger follows both legs."""
-    from . import save_context, zones
+    from . import zones
     from .movement_paths import to_nearest_space
     from .typed_executor import default_subjects, run_effects
 
@@ -1206,13 +1375,7 @@ def split_step(ctx, row):
         feet = row['distance_ft']
         step_ctx = replace(ctx, actor=mover, target=mover, targets=[mover])
         intent = ctx.intent or moving_intent(engine, mover, ctx.source)
-        passenger = None
-        if row.get('carry'):
-            allies = {a.entity_id: a.display_name for a in engine.state.actors.values() if a.active and a != mover
-                      and a.team_id == mover.team_id and engine._distance_actor_to_actor(a, mover) <= 5}
-            if allies and (pick := save_context.pick(engine, mover, 'carry', 'Carry an ally', list(allies),
-                                                     subject=mover, labels=allies, intent=intent)):
-                passenger = engine.state.actors[pick[0]]
+        passenger = _passenger(engine, mover, "Carry an ally", intent) if row.get("carry") else None
         for leg in range(2):
             start = mover.position
             mark = len(engine.events)
@@ -1269,7 +1432,8 @@ def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str 
     if row.get('ignore_difficult_terrain'):
         actor.turn_flags['ignore_difficult_ft'] = feet
     aloft = row.get('mode') == 'fly'  # through open air on the grant's own power: it lands on something, unless it can fly
-    routes = candidates(engine, actor, feet, intent, ctx.source, native_modes=True, mode='impulse' if aloft else None)
+    routes = candidates(engine, actor, feet, intent, ctx.source, native_modes=True, mode='impulse' if aloft else None,
+                        straight=row.get("straight"), obstacle=row.get("obstacle"))
     if aloft and not flight.profile(engine, actor).speed_ft:
         routes = {key: c for key, c in routes.items() if falling.supported(engine, actor, c.destination)}
     options = {key.replace('step:', 'cell:', 1): c for key, c in routes.items()
@@ -1281,12 +1445,28 @@ def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str 
     if row.get('straight'):
         from .motion import _straight_run
         options = {key: c for key, c in options.items() if _straight_run(c.canonical_path, engine.grid.square_size_ft, 5)}
+    if row.get("away_id"):
+        origin = engine.state.actors[row["away_id"]]
+        options = {k: c for k, c in options.items() if engine._distance_actor_to_cell(origin, c.destination) >
+                   engine._distance_actor_to_actor(origin, actor)}
+    if row.get("exact_distance"):
+        options = {k: c for k, c in options.items() if engine.grid.distance_ft(actor.position, c.destination) == feet}
+    if row.get("obstacle"):
+        from .phasing import solid
+        options = {k: c for k, c in options.items()
+                   if sum(solid(engine, actor, p) for p in c.canonical_path) == 1}
     if row.get('beside_area'):  # it ends next to the area this activation laid
         from .typed_executor import area_cells
         cells = area_cells(engine, actor.position, ctx.damage_cache['_checkpoint_aim'], ctx.typed['area'])
         options = {key: c for key, c in options.items()
                    if min(engine.grid.distance_ft(c.destination, cell) for cell in cells) == engine.grid.square_size_ft}
     toward_id = str(row.get('toward_id') or (ctx.target.entity_id if row.get('toward') == 'target' and ctx.target else ''))
+    if row.get("toward") == "first":
+        toward_id = ctx.damage_cache["_first_target"]
+    if row.get("toward") == "source_or_ally":
+        people = {ctx.typed.get("triggering_source_id"), ctx.typed.get("protects"), ctx.target and ctx.target.entity_id} - {None, actor.entity_id}
+        options = {key: candidate for key, candidate in options.items()
+                   if any(ends_no_farther(engine, actor, candidate, who, closer=True) for who in people)}
     if toward_id and options:
         options = {key: candidate for key, candidate in options.items() if ends_no_farther(engine, actor, candidate, toward_id, closer=row.get("closer"))}
     if row.get('toward_mark'):  # nearer to a creature or place that bears the user's mark
@@ -1295,6 +1475,8 @@ def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str 
         cells = mark_cells(engine, actor, row['toward_mark'])
         options = {key: candidate for key, candidate in options.items()
                    if any(engine.grid.distance_ft(candidate.destination, cell) < engine.grid.distance_ft(actor.position, cell) for cell in cells)}
+    if row.get("exact_cell"):
+        options = {key: c for key, c in options.items() if c.destination == row["exact_cell"]}
     if row.get('beside_target') and ctx.target is not None:
         options = {key: candidate for key, candidate in options.items()
                    if engine._distance_actor_to_actor(actor, ctx.target, actor_position=candidate.destination) <= engine.grid.square_size_ft}
@@ -1337,6 +1519,13 @@ def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str 
               else (f" {ctx.target.display_name} cannot make an Opportunity Attack against you because of this step."
                     if row.get('no_oa_from_target') and ctx.target else ''))
     excluded = (ctx.target.entity_id,) if ctx.target else ()
+    if row.get("oa_disadvantage"):
+        excluded = ()
+        exempt = " Opportunity Attacks against you have Disadvantage during this move."
+    if row.get("only_oa_target"):
+        excluded = tuple(k for k in engine.state.actors if k != ctx.target.entity_id)
+    if row.get("no_oa_from_first"):
+        excluded = (ctx.damage_cache["_first_target"],)
     if isinstance(group := row.get('no_oa_from_target'), str):
         from .event_filters import _in_state
         excluded += tuple(w.entity_id for w in engine.state.actors.values() if w is not ctx.target and _in_state(engine, actor, w, group))
@@ -1345,10 +1534,18 @@ def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str 
     foes = {other.position for other in engine.state.actors.values() if other.active and opposed(other, actor)}
     best = max(options, key=lambda key: (len(foes.intersection(options[key].canonical_path)), -options[key].movement_cost_ft))
     preferred = best if foes.intersection(options[best].canonical_path) else stay
-    if row.get('now') and (row.get('way') or row.get('closer') or row.get('where') or row.get('beside_target')):
-        preferred = max(options, key=lambda key: (engine.grid.distance_ft(actor.position, options[key].destination),
-                        -engine.grid.distance_ft(engine.state.actors[toward_id].position, options[key].destination) if toward_id else 0))
-    chosen = needle.ask(engine, intent, needle.checkpoint_id(engine, 'RIDER_STEP', ctx.source), actor,
+    if row.get('now') and (row.get('way') or row.get('closer') or row.get('where') or row.get('beside_target') or row.get('carry_held') or row.get('exact_cell') or row.get('this_save') or row.get('carry_target') or row.get('prefer_distance')):
+        if toward_id:
+            goal = engine.state.actors[toward_id].position
+            preferred = min(options, key=lambda key: (engine.grid.distance_ft(goal, options[key].destination), options[key].movement_cost_ft))
+        else:
+            preferred = max(options, key=lambda key: engine.grid.distance_ft(actor.position, options[key].destination))
+    if row.get("obstacle") or row.get("exact_distance"):
+        preferred = best
+    if 'offer' in row:
+        row['offer'].update({key: labels[key] for key in options})
+        return
+    chosen = [row['destination_key']] if row.get('destination_key') else needle.ask(engine, intent, needle.checkpoint_id(engine, 'RIDER_STEP', ctx.source), actor,
         'choice:needle.rider_step', list(labels), labels=labels, preferred=[preferred], allow_decline=True,
         prompt=f"{row.get('label') or ctx.action.display_name}: after {trigger}"
                f" against {ctx.target.display_name if ctx.target else actor.display_name},"
@@ -1363,25 +1560,35 @@ def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str 
     if chosen and chosen[0] in options:
         ignored = tuple(engine.state.actors) if row.get('no_oa') else excluded
         route = options[chosen[0]]
-        engine._resolve_movement(actor, route, intent, granted_ft=feet, ignore_oa_from=ignored)
+        if row.get("oa_disadvantage"):
+            actor.turn_flags["step_disadvantage"] = ctx.source
+        try:
+            engine._resolve_movement(actor, route, intent, granted_ft=feet, ignore_oa_from=ignored)
+        finally:
+            if row.get("oa_disadvantage"):
+                del actor.turn_flags["step_disadvantage"]
+        if row.get("obstacle") and actor.position in route.canonical_path:
+            from . import phasing
+            from .typed_executor import run_effects
+            path = route.canonical_path[:route.canonical_path.index(actor.position)+1]
+            for i, cell in enumerate(path[:-1]):
+                if phasing.solid(engine, actor, cell):
+                    if row.get("follow_through"):
+                        phasing.follow(ctx, path[i-1], cell, row["follow_through"])
+                    if row.get("return_through_ft"):
+                        phasing.return_through(ctx, row, path)
+                    run_effects(ctx, row.get("on_exit", []))
+                    break
         if row.get('keep_passed') and actor.position in route.canonical_path[1:]:
             from .typed_reactions import physical_melee_reach
             path = route.canonical_path[:route.canonical_path.index(actor.position)+1]
             reach = physical_melee_reach(engine, actor) or 5
             ctx.damage_cache['_passed'] = {a.entity_id for a in engine.state.actors.values()
                                            if any(engine._distance_actor_to_cell(a, p) <= reach for p in path)}
-        if along := row.get('along_path'):
-            from .typed_executor import run_effects
+        if row.get("along_path") or row.get("record_crossings"):
             path = route.canonical_path
             if actor.position in path:
-                path = path[:path.index(actor.position)+1]
-                seen = {actor.entity_id}
-                for i, cell in enumerate(path[1:], 1):
-                    for other in list(engine.state.actors.values()):
-                        if other.active and other.entity_id not in seen and engine._distance_actor_to_cell(other, cell) <= along.get('within_ft', 0):
-                            seen.add(other.entity_id)
-                            effects = along.get('hostile' if opposed(actor, other) else 'ally', [])
-                            run_effects(replace(ctx, target=other, targets=[other], damage_cache={**ctx.damage_cache, '_route': path[i+1:]}), effects)
+                along_route(ctx, row, path[:path.index(actor.position)+1])
         from .typed_reactions import on_event
         on_event(engine, {"kind": "shifted", "actor": actor, "subject": actor, "source_id": ctx.source})
     if row.get('ignore_difficult_terrain'):
@@ -1528,3 +1735,47 @@ def exempt(engine: Any, reactor: Any, mover: Any) -> bool | None:
     if scope is not None and scope[0] == mover.entity_id and reactor.entity_id in scope[1]:
         return False
     return None
+
+
+def along_route(ctx, row, path):
+    """Collect each actual contact once. Some returns select enemies before companions strike."""
+    from .save_context import pick
+    from .typed_executor import run_effects
+    engine, actor = ctx.engine, ctx.actor
+    along = row.get("along_path", {})
+    contacts = {}
+    for i, cell in enumerate(path[1:], 1):
+        for other in list(engine.state.actors.values()):
+            if other is actor or not other.active or other.entity_id in contacts or along.get('exclude_target') and other is ctx.target:
+                continue
+            side = "hostile" if opposed(actor, other) else "ally"
+            reach = 0 if side == "ally" and along.get("cross_allies") else along.get("within_ft", 0)
+            if engine._distance_actor_to_cell(other, cell) <= reach:
+                contacts[other.entity_id] = (side, i)
+    enemies = [key for key, (side, _) in contacts.items() if side == "hostile"]
+    if name := row.get("record_crossings"):
+        ctx.damage_cache[name] = enemies
+    if along.get("shelter"):
+        return shelter(ctx, contacts, along["shelter"])
+    if along.get("most") and enemies:
+        selected = pick(engine, actor, "crossings", ctx.action.display_name, enemies, subject=actor, maximum=min(along["most"], len(enemies)),
+                        labels={key: engine.state.actors[key].display_name for key in enemies})
+        ctx.damage_cache["chosen"] = selected
+        contacts = {**{key: contacts[key] for key in selected}, **{k: v for k, v in contacts.items() if v[0] == "ally"}}
+    for key, (side, i) in contacts.items():
+        if side == "hostile" and along.get("only_attacker") and key != ctx.typed["triggering_source_id"]:
+            continue
+        other = engine.state.actors[key]
+        run_effects(replace(ctx, target=other, targets=[other], damage_cache={**ctx.damage_cache, "_route": path[i+1:]}), along.get(side, []))
+
+
+def shelter(ctx, contacts, effect):
+    from .save_context import pick
+    from .typed_executor import run_effects
+    options = [k for k, (side, _) in contacts.items() if side == "ally"]
+    if options or set(contacts).intersection(ctx.damage_cache["holders"]):
+        options.insert(0, ctx.actor.entity_id)
+        who = pick(ctx.engine, ctx.actor, "shelter", ctx.action.display_name, options, subject=ctx.actor, optional=False,
+                   labels={key: ctx.engine.state.actors[key].display_name for key in options})
+        ally = ctx.engine.state.actors[who[0]]
+        run_effects(replace(ctx, target=ally, targets=[ally]), [{**effect, "applies_to": "target"}])

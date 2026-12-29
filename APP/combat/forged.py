@@ -10,6 +10,7 @@ are owner-editable in combat/rules/forged_techniques.json.
 
 from __future__ import annotations
 
+from path_keys import CORE_IDS
 import copy
 import json
 from pathlib import Path
@@ -18,13 +19,14 @@ from typing import Any, Iterator
 from character_creation.constructed_arts import forging_authority as printed
 from rule_files import rule_json
 from .effect_harm import classify_effect
+from .resource_costs import as_dict
 
 PRINTED_PATH = printed.forging_authority_path(Path(__file__).resolve().parents[1])
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "forged_techniques.json"
 #: What an art makes of its user, also where no row says whom it is for.
 _OWN = {"stance", "state", "path_passive", "rider_step"}
 #: What counts as CP in the price of an art.
-_PAID_IN = {"cp", "qi", "stamina", "resonance", "martial_focus"}
+_PAID_IN = {"cp", *CORE_IDS, "martial_focus"}
 _NOT_PAYLOAD = {"spend_resource", "gain_resource", "zone", "summon", "command_summons", "movement", "teleport"}
 # Portable zone-trigger contract: delivery changes may carry only these ordinary
 # creature effects. Extension handlers must not be assumed independent of their
@@ -143,7 +145,7 @@ def _damage(effects: list[dict[str, Any]]) -> dict[str, Any] | None:
 def own_cp(mechanic: dict[str, Any]) -> int:
     """What an art costs on its own; a point of Focus, Qi or Stamina is one CP."""
     prices = [*(mechanic.get("cost") or []), *(row["costs"] for row in mechanic.get("effects") or [] if row.get("costs"))]
-    return max((sum(each["amount"] for each in price if (each.get("resource") or each["resource_id"]).removeprefix("resource:core.") in _PAID_IN) for price in prices), default=0)
+    return max((sum(each["amount"] for each in map(as_dict, price) if (each.get("resource") or each["resource_id"]).removeprefix("resource:core.") in _PAID_IN) for price in prices), default=0)
 
 
 def second_cp(form_id: str, mechanic: dict[str, Any]) -> int:
@@ -234,6 +236,11 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
     damage = _damage(hits)
     if "increased_damage" in augments and damage is not None:
         extra = int(rule["increased_damage"]["extra_dice"])
+        if (damage.get("dice") or {}).get("count") == "$dice":
+            from .wheel_moves import form_values
+            sides = damage.pop("dice")["sides"]
+            damage["dice_by_cl"] = [[low, high, form_values(low, 0)["$dice"], sides]
+                                    for low, high in ((1, 4), (5, 9), (10, 14), (15, 19), (20, 40))]
         if damage.get("dice_by_cl"):
             # A CL-scaled damage row is rolled from this table, which outranks "dice" (typed_executor._effect_dice), so the extra die
             # has to be in every tier or it is never rolled (Lava Spit's 2d8 / 3d8 / 5d8 / 7d8 by Cultivation Level).

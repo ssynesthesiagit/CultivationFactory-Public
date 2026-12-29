@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Restricted Power / Strategic Infrastructure Aspect (Combat Arrays, Prepared Diagrams, Gates & Grand Formations) |
 | **Qi Expression** | Primary: Pattern Qi · Supporting: Earth-Anchor Qi, Geometry Qi, Law Qi, Directional Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Conditional:** Spirit Awakening *(Soul-Diagram Perception)*, Body Refining *(Array Eye Body — self-anchored only)* |
+| **Paths** | **Primary:** Qi Cultivation · **Conditional:** Spirit Awakening *(Soul-Diagram Perception)*, Body Refining *(Array Eye Body — self-anchored only)*, Chakra *(with a teacher)* |
 | **Core Loop** | Deploy **Combat** or **Prepared Arrays** anchored by **Nodes** and an **Array Eye**, install **Pattern Layers**, **Pulse** the array every turn as a Bonus Action, and scale up to sect-protecting **Grand Formations** |
 
 ### Dao Profile
@@ -21,7 +21,7 @@
 - **Formation Load:** Maintain **1 active array** at a time (**2** at CL 10; **3** at CL 15). Dormant *Prepared Arrays* don't count until triggered.
 - **Default Object Stats (Poison/Psychic immune):**
   - *Combat Eye:* AC 13, HP `5 + CL` · *Prepared Node:* AC 15, HP `3 × CL` · *Prepared Eye:* AC 15, HP `5 × CL` · *Grand Anchor:* AC 17, HP `10 × CL`.
-- **Formation Check:** `d20 + PB + key mod` (INT/CHA for Qi; WIS for Spirit; STR, DEX, or CON for Body Refining self-anchored).
+- **Formation Check:** `d20 + PB + key mod` (INT/CHA for Qi; WIS for Spirit; STR, DEX, or CON for Body Refining self-anchored, CON/WIS for Chakra).
 - **Starter Kit & Pattern:** Learning Way of Formations grants proficiency in one relevant skill/tool (Arcana, Investigation, Religion, Survival, Calligrapher's/Cartographer's/Mason's/Tinker's Tools), a basic **Formation Kit (50 ST)**, and **1 Basic Pattern** of your choice.
 
 ---

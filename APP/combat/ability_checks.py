@@ -477,7 +477,9 @@ def escape_hook_modes(engine: Any, escaper: Any, grips: list[Any],
     from .action_text import assistance_mode
     from .source_compilation import escape_check_advantage, escape_check_disadvantage
 
-    return {mode for mode in (assistance_mode(engine, escaper, grips),
+    drawback = any(c.data.get("rule", {}).get("escape_disadvantage") and
+                   any(grip.source_actor_id == c.source_actor_id for grip in grips) for c in escaper.conditions.values())
+    return {mode for mode in ("DISADVANTAGE" if drawback else None, assistance_mode(engine, escaper, grips),
                               escape_check_advantage(engine, escaper, grips),
                               escape_check_disadvantage(engine, escaper, grips))
             if mode in ("ADVANTAGE", "DISADVANTAGE")}

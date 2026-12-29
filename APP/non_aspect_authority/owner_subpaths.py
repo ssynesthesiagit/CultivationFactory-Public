@@ -16,8 +16,9 @@ from pathlib import Path
 
 from app.core import FoundryError
 
-PATHS = {"tianxia.path.qi_cultivation", "tianxia.path.body_refining", "tianxia.path.spirit_awakening"}
-TIERS = (3, 6, 10, 14, 18, 23, 33)
+from path_keys import PATHS
+
+TIERS = tuple(sorted({cl for path in PATHS.values() for cl in path["subpath_levels"]}))
 
 
 def load_owner_subpaths(app: Path, existing_ids=()) -> tuple[list[dict], dict[str, str]]:
@@ -48,10 +49,10 @@ def load_owner_subpaths(app: Path, existing_ids=()) -> tuple[list[dict], dict[st
             rid, parent = row.get("canonical_id"), row.get("owning_path_id")
             features = row.get("feature_progression") or []
             if (not isinstance(rid, str) or not rid.startswith("tianxia.subpath.") or rid in seen
-                    or parent not in PATHS or not row.get("display_name")
+                    or parent not in PATHS or not PATHS[parent]["subpath_levels"] or not row.get("display_name")
                     or type(row.get("catalog_order")) is not int
-                    or tuple(f.get("granted_at_cl") for f in features) != TIERS
-                    or (row.get("prerequisites") or {}).get("minimum_cl") != 3
+                    or tuple(f.get("granted_at_cl") for f in features) != PATHS[parent]["subpath_levels"]
+                    or (row.get("prerequisites") or {}).get("minimum_cl") != PATHS[parent]["subpath_levels"][0]
                     or not isinstance(row.get("access"), dict)):
                 raise FoundryError("OWNER_SUBPATH_RECORD_INVALID", "An owner-authored Subpath has invalid identity, ownership or progression.", details={"record_id": rid}, status_code=500)
             seen.add(rid)

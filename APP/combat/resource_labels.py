@@ -1,4 +1,5 @@
 """Player-facing resource labels shared by engine notices and payment errors."""
+from path_keys import BY_RESOURCE, PATHS, POOL_NAMES
 from string import capwords
 
 
@@ -9,8 +10,9 @@ def exhausted_uses_reason() -> str:
 
 
 def resource_name(resource_id: str) -> str:
-    known = {'resource:core.cp': 'Cultivation Points (CP)', 'resource:core.qi': 'Qi',
-             'resource:core.stamina': 'Stamina', 'resource:core.resonance': 'Resonance',
+    if resource_id in BY_RESOURCE:
+        return PATHS[BY_RESOURCE[resource_id]]["points"]
+    known = {'resource:core.cp': 'Cultivation Points (CP)', **POOL_NAMES,
              'resource:core.martial_focus': 'Martial Focus'}
     if resource_id in known:
         return known[resource_id]
@@ -24,8 +26,7 @@ def resource_name(resource_id: str) -> str:
 
 import re
 
-POOLS = {"resource:core.qi": "Qi", "resource:core.stamina": "Stamina",
-         "resource:core.resonance": "Resonance"}
+POOLS = POOL_NAMES
 POOL_IDS = {*POOLS, "resource:core.cp"}
 CP_TOKEN = re.compile(r"\bCP\b(?: \(your Path resource\))*|\bcultivation points?(?: \(your Path resource\))+", re.I)
 

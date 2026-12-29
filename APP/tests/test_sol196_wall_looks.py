@@ -40,7 +40,8 @@ def test_a_look_is_kept_and_an_old_map_is_unchanged():
     assert "look" not in odd["walls"][0]
     assert rasterize(looked) == rasterize(plain)
     battle, bare = to_battlefield(looked), to_battlefield(plain)
-    assert battle["terrain_regions"] == bare["terrain_regions"]
+    seen, plainly = ([{k: v for k, v in row.items() if k != "material"} for row in doc["terrain_regions"]] for doc in (battle, bare))
+    assert seen == plainly, "a look says what the wall is made of, and changes neither sight, cover nor movement"
     assert [wall.get("look") for wall in battle["tabletop"]["walls"]] == LOOKS + ["red_palace", "jade_marble"]
     assert all("look" not in wall for wall in bare["tabletop"]["walls"])
 

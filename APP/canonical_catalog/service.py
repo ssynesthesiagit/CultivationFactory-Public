@@ -17,7 +17,6 @@ from rule_files import rule_json, rule_sha256
 CANONICAL_STATUS = "CAT3_P1R_CANONICAL_CATALOG_SOURCE_READY_FOR_INDEPENDENT_REVIEW"
 AUTHORITY_RELATIVE_PATH = Path("catalog_authority") / "cat3" / "generated" / "catalog_authority.v1.json"
 EXPECTED_SCHEMA = "Tianxia.CAT3.CanonicalCatalogAuthority.v1"
-EXPECTED_ASPECTS = 85
 REALM_ENTRY_CL = dict(REALMS)
 
 
@@ -70,7 +69,8 @@ def _printed_catalog(document):
     for row in document["aspects"] + document["talents"] + document["insights"]:
         row["source_provenance"]["source_file_sha256"] = rule_sha256(app / row["source_provenance"]["source_path"])
     for row in document["aspects"]:
-        row["full_exact_source_text"] = sections[row["source_provenance"]["source_path"]]["1"]["text"]
+        chapter = sections[row["source_provenance"]["source_path"]]["1"]["text"]
+        row["full_exact_source_text"] = re.sub(r"(?m)^- \*\*Trigrams:\*\* .*\n", "", chapter)
     for row in document["talents"]:
         row["full_exact_source_text"] = text = rules[row["canonical_talent_id"]]
         row["full_description"] = text.partition(row["exact_heading"])[2].strip("\n #")
@@ -233,7 +233,7 @@ class CanonicalCatalogAuthorityService:
             if aspect_id in base_package_by_aspect and component_id not in seen_package_components:
                 base_package_by_aspect[aspect_id].append(projected)
                 seen_package_components.add(component_id)
-        if len(base_package_by_aspect) != EXPECTED_ASPECTS or any(not rows for rows in base_package_by_aspect.values()):
+        if any(not rows for rows in base_package_by_aspect.values()):
             raise FoundryError(
                 "CANONICAL_ASPECT_BASE_PACKAGE_INVALID",
                 "Every canonical Aspect must expose a non-empty source-bound automatic base package.",
@@ -301,7 +301,7 @@ class CanonicalCatalogAuthorityService:
         resolved_package = deepcopy(data["base_package_by_aspect"].get(row["canonical_aspect_id"], []))
         # The historical field remains the compact P1A compatibility surface;
         # the resolved package is the source-bound owner-facing authority for
-        # all 85 Aspects.  ``get_aspect`` promotes it into the main field.
+        # all Aspects.  ``get_aspect`` promotes it into the main field.
         result["automatic_base_abilities"] = resolved_package if include_full else legacy_package
         result["resolved_automatic_base_abilities"] = resolved_package
         result["automatic_component_authority"] = build_aspect_automatic_component_authority(

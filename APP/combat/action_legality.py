@@ -300,6 +300,10 @@ def plugin_denial(point, engine, actor, action, *args, stage=1):
         return
     replies = []
     if point == 'candidate_unavailability':
+        from .event_filters import _in_state
+        for need in action.parameters.get("needs") or ():
+            if isinstance(need, str) and need.startswith("owns mark ") and not _in_state(engine, actor, actor, need):
+                return deny(action.source_definition_id, point.upper(), f"You have no active {need[10:]} mark.", stage=stage)
         from .carry import explain_weapon_hands
         from .prepared_actions import regain_refused
         from .action_variants import rest_left_explained

@@ -4748,6 +4748,7 @@
    {
     "type": "extra_targets",
     "who": "ally",
+    "exclude_self": true,
     "range_ft": 60,
     "count": 1,
     "sight": false,

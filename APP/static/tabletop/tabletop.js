@@ -4017,7 +4017,8 @@ async function openLobby() {
 let builderBuilt = false;
 // Buffs cast before the fight: up to two lasting 10 minutes or longer, one with Concentration, paid from the starting CP. The AI's picks are
 // checked to begin with.
-const POOL_NAMES = {qi: "Qi", stamina: "Stamina", resonance: "Resonance", martial_focus: "Martial Focus"};
+import {PATH_POOLS} from "./newcomer-data.js?v=olddata1";
+const POOL_NAMES = {...PATH_POOLS, martial_focus: "Martial Focus"};
 function serializePrefight(entry) {
   const picks = entry.prefight ? [...entry.prefight] : [];
   for (const [id, values] of Object.entries(entry.setupChoices || {}))

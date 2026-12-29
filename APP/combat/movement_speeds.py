@@ -16,7 +16,7 @@ from contextvars import ContextVar
 from . import carry, motion
 from .read_queries import shared_query
 from .speed_contributions import composing, SpeedReading
-from .typed_executor import condition_rules
+from .typed_executor import condition_rules, condition_rule_instances
 
 MODES = ('walk', 'fly', 'climb', 'swim', 'burrow')
 _GRANT_BASIS = ContextVar('movement_grant_basis', default=frozenset())
@@ -88,6 +88,9 @@ def speed(engine, actor, mode, *, native=None, rows=None,
     restrictions and carrying order. rows/native are capability inputs from
     flight.profile and roof_movement.profile, not alternative composers.
     """
+    if any(rule.get("held_within_ft") and engine._distance_actor_to_actor(actor, engine.state.actors[c.source_actor_id]) <= rule["held_within_ft"]
+           for c, rule in condition_rule_instances(actor)):
+        return SpeedReading(0, keyed_zero=True)
     if mode not in MODES:
         raise ValueError('Unknown movement Speed')
     if mode != 'walk':

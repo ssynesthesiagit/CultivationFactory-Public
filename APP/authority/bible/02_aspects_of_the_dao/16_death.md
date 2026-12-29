@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Power Aspect (Grave Qi, Anti-Healing, Funerary Rites, Ghosts & Undead Command) |
 | **Qi Expression** | Primary: Death Qi · Supporting: Yin Qi, Grave Qi, Severance Qi, Memory Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining *(via Corpse-Tempered Body)* |
+| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining *(via Corpse-Tempered Body)* · **Foreign:** Chakra |
 | **Core Loop** | Read mortality with **Grave Sense**, strip healing and strike with **Withering Hand**, manage a clean **Death Control Limit** of undead servants, and exercise orthodox funerary or forbidden necromantic authority |
 
 ### Dao Profile

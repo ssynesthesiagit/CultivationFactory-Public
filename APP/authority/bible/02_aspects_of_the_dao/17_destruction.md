@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Direct Calamity / Blast-Shaping Aspect (Customizable Blasts, Shapes, Secondary Effects & Siege Ruin) |
 | **Qi Expression** | Primary: Ruin Qi · Supporting: Thunder Qi, Fire Qi, Force Qi, Severance Qi |
-| **Paths** | **Primary:** Body Refining, Qi Cultivation · **Open:** Spirit Awakening |
+| **Paths** | **Primary:** Body Refining, Qi Cultivation · **Open:** Spirit Awakening · **Foreign:** Chakra |
 | **Core Loop** | Combine **1 Blast Type** (damage & breakage secondary effect) with **1 Blast Shape** (ray, cone, pearl, weapon, mantle, tether, wall), amplify dice with **Deepen the Calamity**, and smash foes and structures alike |
 
 ### Dao Profile

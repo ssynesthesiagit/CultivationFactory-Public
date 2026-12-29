@@ -10,7 +10,7 @@ import re
 from typing import Any
 
 from app.core import FoundryError, canonical_json, sha256_json
-from character_creation.path_attainment import CANONICAL_PATH_IDS
+from path_keys import COMPACT_TO_CANONICAL, PATHS
 from non_aspect_authority.book import FOUNDATIONS_BOOK, foundations as verified_foundation_records
 from non_aspect_authority.subpath_excerpts import bible_section
 
@@ -25,11 +25,6 @@ INITIAL_FOUNDATION_MECHANICS_POLICY = {
     "active_expressions": "supported_selected_paths",
     "refill_current": False,
     "stage_advancement_inferred_from_cl": False,
-}
-_CANONICAL_PATHS = {
-    "BODY_REFINING": "tianxia.path.body_refining",
-    "QI_CULTIVATION": "tianxia.path.qi_cultivation",
-    "SPIRIT_AWAKENING": "tianxia.path.spirit_awakening",
 }
 
 
@@ -163,11 +158,11 @@ def initial_foundation_options(
     foundation = _verified_record(foundation)
     if (
         not isinstance(selected_path_ids, list) or not selected_path_ids
-        or any(not isinstance(path_id, str) or path_id not in CANONICAL_PATH_IDS for path_id in selected_path_ids)
+        or any(not isinstance(path_id, str) or path_id not in PATHS for path_id in selected_path_ids)
         or len(selected_path_ids) != len(set(selected_path_ids))
     ):
         raise _invalid("selected_paths")
-    supported = {_CANONICAL_PATHS[path] for path in foundation["compatible_path_ids"]}
+    supported = {COMPACT_TO_CANONICAL[path] for path in foundation["compatible_path_ids"]}
     active = sorted(supported & set(selected_path_ids))
     if not active:
         raise _invalid("no_supported_active_expression", foundation_id=foundation["foundation_id"])
@@ -195,7 +190,7 @@ def resolve_initial_foundation_state(foundation: dict[str, Any], selected_path_i
         "dormant_expression_path_ids": options["dormant_expression_path_ids"],
         "resource": {
             "resource_id": "foundation.resource." + options["foundation_id"],
-            "name": resource_name, "initial_current": 0, "maximum": 1,
+            "name": resource_name, "initial_current": int(rules["Starting"].split()[0]), "maximum": int(rules["Maximum"]),
             "rules": rules,
             "execution_authority": False,
         },
@@ -293,11 +288,6 @@ def resolve_initial_foundation_mechanics(
         "conditional_modifiers": [],
         "source_passives": deepcopy(definitions["passives"]),
     }
-    path_resources = {
-        "tianxia.path.body_refining": "tianxia.resource.stamina",
-        "tianxia.path.qi_cultivation": "tianxia.resource.qi",
-        "tianxia.path.spirit_awakening": "tianxia.resource.resonance",
-    }
 
     def availability(fields: dict[str, str], statistic: str) -> str:
         requirement = fields.get("Available At", "").split(";", 1)[0].strip()
@@ -334,7 +324,7 @@ def resolve_initial_foundation_mechanics(
             elif statistic == "path_resource_maximum":
                 for path_id in initial["active_expression_path_ids"]:
                     result["resource_modifiers"].append({
-                        **deepcopy(modifier), "path_id": path_id, "resource_id": path_resources[path_id],
+                        **deepcopy(modifier), "path_id": path_id, "resource_id": PATHS[path_id]["resource_id"],
                     })
             else:
                 result["statistic_modifiers"].append(modifier)

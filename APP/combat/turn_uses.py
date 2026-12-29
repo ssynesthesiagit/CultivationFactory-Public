@@ -146,6 +146,8 @@ def reaction_allowed(engine: Any, actor: Any, row: dict) -> bool | None:
 
 def candidate_allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     typed = (getattr(action, 'parameters', None) or {}).get('typed') or {}
+    if typed.get("move") and not typed.get("extra_use") and actor.turn_flags.get("once_per_round:typed." + typed["move_source"]) == engine.state.round_number:
+        return False
     return False if any(not available(engine, actor, use, action.source_definition_id) for use in response_rows(typed.get('effects') or [])) else None
 
 
@@ -337,6 +339,9 @@ def declarations(info: dict[str, Any]) -> list[dict[str, Any]]:
     out = []
     for key in info["owned_ids"]:
         mechanic = info["mechanics"].get(key) or {}
+        if mechanic.get("free_moves"):
+            out.append({"state": mechanic["name"], "mechanic": key, "source_record": key, "origin": "move",
+                        "of": mechanic["free_moves"], "always": True, "once": "round"})
         for row in _every_row([mechanic.get(key) for key in ("effects", "options", "while_active")]):
             if row.get("type") == "state" and row.get("free_use"):
                 # mechanic feeds the funding key; source_record is provenance. Equal here, but distinct fields.
@@ -384,6 +389,10 @@ def _free_copies(info: dict[str, Any], reactions: Any) -> list[Any] | None:
         grant = {"state": spec["state"], "once": spec.get("once", "turn"),
                  "key": f"{spec.get('mechanic') or spec.get('key') or 'free_use'}:{index}", "of": wanted,
                  "source_record": spec["source_record"]}
+        if spec.get("origin") == "move":
+            for row in reactions:
+                if row["feature_id"] in wanted and not row.get("free"):
+                    row["free_economy"] = grant
         if spec.get("costless") is True and spec.get("keep_economy") and spec.get("origin") == "state":
             for row in reactions:
                 if row["feature_id"] in wanted or row.get("name") in wanted:
@@ -416,7 +425,8 @@ def _free_copies(info: dict[str, Any], reactions: Any) -> list[Any] | None:
                 typed["attack_modifier_selected"] = {key: {**taken, "payment": []} for key, taken in typed["attack_modifier_selected"].items()}
             made.append(action.model_copy(update={
                 "source_definition_id": f"{action.source_definition_id}+free{index}",
-                "display_name": f"{name} ({'no cost' if costless and keep else spec['economy'].replace('_', ' ') if spec.get('economy') else f"{spec['cp']} CP" if spec.get('cp') else 'free'})",
+                "display_name": f"{name} (no Bonus Action)" if spec.get("origin") == "move" else
+                                f"{name} ({'no cost' if costless and keep else spec['economy'].replace('_', ' ') if spec.get('economy') else f"{spec['cp']} CP" if spec.get('cp') else 'free'})",
                 "economy": economy, "costs": costs,
                 "range_ft": int(feet) if feet is not None else action.range_ft,
                 "parameters": {**action.parameters, "typed": typed, "free_use": {**grant,

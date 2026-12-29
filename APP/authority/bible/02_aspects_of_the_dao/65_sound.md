@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Sonic & Resonance Power Aspect (Thunder Blasts, Structural Shattering, Absolute Silence, Echo Decoys & World-Ringing Bells) |
 | **Qi Expression** | Primary: Sound Qi · Supporting: Thunder Qi, Breath Qi, Vibration Qi, Speech Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining *(via Bell-Bone Circulation / Throat-Thunder Body)* |
+| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening, Chakra · **Conditional:** Body Refining *(via Bell-Bone Circulation / Throat-Thunder Body)* |
 | **Core Loop** | Mark targets with **Resonance** via **Resonant Note**, shatter Barriers and Formations with **Harmonic Weakness**, shut down enemy casters with **Counter-Chant** and **Silence**, and toll **Sound-Sovereign Incarnation** |
 
 ### Dao Profile

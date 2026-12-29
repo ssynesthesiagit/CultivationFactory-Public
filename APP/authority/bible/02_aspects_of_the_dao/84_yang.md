@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Metaphysical Power Aspect (Rising Marks, Kindled Completion, Overkindled Backlash, Noon Revelation & Unstoppable Vitality) |
 | **Qi Expression** | Primary: Yang Qi · Supporting: Fire Qi, Life-Heat Qi, Motion Qi, Assertion Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Open:** Body Refining *(Overfull Vessel Body)* · **Conditional:** Spirit Awakening *(via Solar Soul)* |
+| **Paths** | **Primary:** Qi Cultivation · **Open:** Body Refining *(Overfull Vessel Body)*, Chakra · **Conditional:** Spirit Awakening *(via Solar Soul)* |
 | **Core Loop** | Place **Kindled Marks** on allies to supercharge their actions and **Overkindled Marks** on enemies to make their exertion backfire, spend marks with **Completing Responses**, and ignite **Court of Unfinished Noon** |
 
 ### Dao Profile

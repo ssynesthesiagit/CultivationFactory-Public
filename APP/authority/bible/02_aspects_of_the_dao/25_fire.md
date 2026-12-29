@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Power / Elemental / Escalation Aspect |
 | **Qi Expression** | Primary: Fire Qi · Supporting: Heat Qi, Transformation Qi, Yang Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Conditional:** Body Refining (via *Furnace Body* or *Inner Furnace*), Spirit Awakening (via *Vow-Flame Resonance*) |
+| **Paths** | **Primary:** Qi Cultivation · **Conditional:** Body Refining (via *Furnace Body* or *Inner Furnace*), Spirit Awakening (via *Vow-Flame Resonance*) · **Open:** Chakra |
 | **Core Loop** | Apply **Burn**, capitalize on **Kindled** targets, blanket zones in **Fire Terrain**, and push damage with **Overheat** |
 
 ### Dao Profile

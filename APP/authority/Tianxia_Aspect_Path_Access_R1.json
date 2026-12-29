@@ -10,7 +10,11 @@
     "tianxia.path.body_refining",
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/01_air.md",
     "body_refining_variant": {
@@ -27,7 +31,8 @@
     "tianxia.path.qi_cultivation"
    ],
    "open": [
-    "tianxia.path.spirit_awakening"
+    "tianxia.path.spirit_awakening",
+    "tianxia.path.chakra"
    ],
    "conditional": {
     "tianxia.path.body_refining": true
@@ -51,7 +56,10 @@
     "tianxia.path.spirit_awakening"
    ],
    "conditional": {
-    "tianxia.path.body_refining": true
+    "tianxia.path.body_refining": true,
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/03_ash.md",
@@ -70,7 +78,8 @@
    ],
    "open": [
     "tianxia.path.qi_cultivation",
-    "tianxia.path.spirit_awakening"
+    "tianxia.path.spirit_awakening",
+    "tianxia.path.chakra"
    ],
    "conditional": {},
    "evidence": {
@@ -92,7 +101,11 @@
     "tianxia.path.qi_cultivation",
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/05_axes.md",
     "body_refining_variant": {
@@ -112,7 +125,11 @@
    "open": [
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/06_barrage.md",
     "body_refining_variant": {
@@ -130,7 +147,8 @@
    ],
    "open": [
     "tianxia.path.body_refining",
-    "tianxia.path.qi_cultivation"
+    "tianxia.path.qi_cultivation",
+    "tianxia.path.chakra"
    ],
    "conditional": {},
    "evidence": {
@@ -149,7 +167,8 @@
     "tianxia.path.spirit_awakening"
    ],
    "open": [
-    "tianxia.path.qi_cultivation"
+    "tianxia.path.qi_cultivation",
+    "tianxia.path.chakra"
    ],
    "conditional": {
     "tianxia.path.body_refining": true
@@ -169,7 +188,9 @@
    "primary": [
     "tianxia.path.body_refining"
    ],
-   "open": [],
+   "open": [
+    "tianxia.path.chakra"
+   ],
    "conditional": {
     "tianxia.path.qi_cultivation": true,
     "tianxia.path.spirit_awakening": true
@@ -193,7 +214,11 @@
    "open": [
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/10_blacksmith.md",
     "body_refining_variant": {
@@ -211,7 +236,8 @@
     "tianxia.path.spirit_awakening"
    ],
    "open": [
-    "tianxia.path.qi_cultivation"
+    "tianxia.path.qi_cultivation",
+    "tianxia.path.chakra"
    ],
    "conditional": {},
    "evidence": {
@@ -229,7 +255,9 @@
    "primary": [
     "tianxia.path.body_refining"
    ],
-   "open": [],
+   "open": [
+    "tianxia.path.chakra"
+   ],
    "conditional": {
     "tianxia.path.qi_cultivation": true,
     "tianxia.path.spirit_awakening": true
@@ -253,7 +281,11 @@
    "open": [
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/13_chains.md",
     "body_refining_variant": {
@@ -292,7 +324,10 @@
     "tianxia.path.spirit_awakening"
    ],
    "conditional": {
-    "tianxia.path.body_refining": true
+    "tianxia.path.body_refining": true,
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/15_dark.md",
@@ -354,7 +389,10 @@
     "tianxia.path.spirit_awakening"
    ],
    "conditional": {
-    "tianxia.path.body_refining": true
+    "tianxia.path.body_refining": true,
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/18_disease.md",
@@ -375,7 +413,10 @@
     "tianxia.path.qi_cultivation"
    ],
    "conditional": {
-    "tianxia.path.body_refining": true
+    "tianxia.path.body_refining": true,
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/19_dreams.md",
@@ -396,7 +437,11 @@
    "open": [
     "tianxia.path.qi_cultivation"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/20_drunken_style.md",
     "body_refining_variant": {
@@ -434,7 +479,8 @@
     "tianxia.path.qi_cultivation"
    ],
    "open": [
-    "tianxia.path.spirit_awakening"
+    "tianxia.path.spirit_awakening",
+    "tianxia.path.chakra"
    ],
    "conditional": {},
    "evidence": {
@@ -456,7 +502,11 @@
    "open": [
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/23_equipment.md",
     "body_refining_variant": {
@@ -493,7 +543,9 @@
    "primary": [
     "tianxia.path.qi_cultivation"
    ],
-   "open": [],
+   "open": [
+    "tianxia.path.chakra"
+   ],
    "conditional": {
     "tianxia.path.body_refining": true,
     "tianxia.path.spirit_awakening": true
@@ -516,7 +568,10 @@
    ],
    "open": [],
    "conditional": {
-    "tianxia.path.body_refining": true
+    "tianxia.path.body_refining": true,
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/26_flowers.md",
@@ -535,7 +590,8 @@
     "tianxia.path.spirit_awakening"
    ],
    "open": [
-    "tianxia.path.qi_cultivation"
+    "tianxia.path.qi_cultivation",
+    "tianxia.path.chakra"
    ],
    "conditional": {},
    "evidence": {
@@ -577,7 +633,10 @@
    "open": [],
    "conditional": {
     "tianxia.path.body_refining": true,
-    "tianxia.path.spirit_awakening": true
+    "tianxia.path.spirit_awakening": true,
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/29_formations.md",
@@ -597,7 +656,11 @@
     "tianxia.path.spirit_awakening"
    ],
    "open": [],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/30_glass.md",
     "body_refining_variant": {
@@ -637,7 +700,11 @@
     "tianxia.path.qi_cultivation",
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/32_guardian.md",
     "body_refining_variant": {
@@ -655,7 +722,9 @@
     "tianxia.path.qi_cultivation",
     "tianxia.path.spirit_awakening"
    ],
-   "open": [],
+   "open": [
+    "tianxia.path.chakra"
+   ],
    "conditional": {},
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/33_harvesting_gathering.md",
@@ -675,7 +744,11 @@
     "tianxia.path.spirit_awakening"
    ],
    "open": [],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/34_the_hidden_eye.md",
     "body_refining_variant": {
@@ -693,7 +766,8 @@
    ],
    "open": [
     "tianxia.path.body_refining",
-    "tianxia.path.spirit_awakening"
+    "tianxia.path.spirit_awakening",
+    "tianxia.path.chakra"
    ],
    "conditional": {},
    "evidence": {
@@ -715,7 +789,10 @@
     "tianxia.path.body_refining"
    ],
    "conditional": {
-    "tianxia.path.spirit_awakening": true
+    "tianxia.path.spirit_awakening": true,
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/36_ice.md",
@@ -736,7 +813,10 @@
     "tianxia.path.qi_cultivation"
    ],
    "conditional": {
-    "tianxia.path.body_refining": true
+    "tianxia.path.body_refining": true,
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/37_illusion.md",
@@ -757,7 +837,10 @@
     "tianxia.path.spirit_awakening"
    ],
    "conditional": {
-    "tianxia.path.body_refining": true
+    "tianxia.path.body_refining": true,
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/38_imbuement.md",
@@ -778,7 +861,10 @@
     "tianxia.path.spirit_awakening"
    ],
    "conditional": {
-    "tianxia.path.body_refining": true
+    "tianxia.path.body_refining": true,
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/39_ink.md",
@@ -797,7 +883,8 @@
    ],
    "open": [
     "tianxia.path.qi_cultivation",
-    "tianxia.path.spirit_awakening"
+    "tianxia.path.spirit_awakening",
+    "tianxia.path.chakra"
    ],
    "conditional": {},
    "evidence": {
@@ -819,7 +906,11 @@
     "tianxia.path.body_refining",
     "tianxia.path.qi_cultivation"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/41_jester.md",
     "body_refining_variant": {
@@ -839,7 +930,10 @@
     "tianxia.path.qi_cultivation"
    ],
    "conditional": {
-    "tianxia.path.body_refining": true
+    "tianxia.path.body_refining": true,
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/42_karma.md",
@@ -857,7 +951,9 @@
     "tianxia.path.qi_cultivation",
     "tianxia.path.spirit_awakening"
    ],
-   "open": [],
+   "open": [
+    "tianxia.path.chakra"
+   ],
    "conditional": {
     "tianxia.path.body_refining": true
    },
@@ -880,7 +976,11 @@
     "tianxia.path.body_refining",
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/44_lightning.md",
     "body_refining_variant": {
@@ -899,7 +999,10 @@
    "open": [],
    "conditional": {
     "tianxia.path.body_refining": true,
-    "tianxia.path.spirit_awakening": true
+    "tianxia.path.spirit_awakening": true,
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/45_magma.md",
@@ -920,7 +1023,10 @@
     "tianxia.path.spirit_awakening"
    ],
    "conditional": {
-    "tianxia.path.body_refining": true
+    "tianxia.path.body_refining": true,
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/46_metal.md",
@@ -937,7 +1043,9 @@
    "primary": [
     "tianxia.path.body_refining"
    ],
-   "open": [],
+   "open": [
+    "tianxia.path.chakra"
+   ],
    "conditional": {
     "tianxia.path.qi_cultivation": true,
     "tianxia.path.spirit_awakening": true
@@ -958,7 +1066,9 @@
     "tianxia.path.qi_cultivation",
     "tianxia.path.spirit_awakening"
    ],
-   "open": [],
+   "open": [
+    "tianxia.path.chakra"
+   ],
    "conditional": {
     "tianxia.path.body_refining": true
    },
@@ -980,7 +1090,11 @@
     "tianxia.path.spirit_awakening"
    ],
    "open": [],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/49_the_piercing_needle.md",
     "body_refining_variant": {
@@ -997,7 +1111,8 @@
     "tianxia.path.qi_cultivation"
    ],
    "open": [
-    "tianxia.path.spirit_awakening"
+    "tianxia.path.spirit_awakening",
+    "tianxia.path.chakra"
    ],
    "conditional": {
     "tianxia.path.body_refining": true
@@ -1019,7 +1134,8 @@
     "tianxia.path.spirit_awakening"
    ],
    "open": [
-    "tianxia.path.qi_cultivation"
+    "tianxia.path.qi_cultivation",
+    "tianxia.path.chakra"
    ],
    "conditional": {},
    "evidence": {
@@ -1034,7 +1150,8 @@
     "tianxia.path.qi_cultivation"
    ],
    "open": [
-    "tianxia.path.spirit_awakening"
+    "tianxia.path.spirit_awakening",
+    "tianxia.path.chakra"
    ],
    "conditional": {
     "tianxia.path.body_refining": true
@@ -1058,7 +1175,11 @@
    "open": [
     "tianxia.path.body_refining"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/53_puppetry.md",
     "body_refining_variant": {
@@ -1094,7 +1215,10 @@
    ],
    "open": [],
    "conditional": {
-    "tianxia.path.body_refining": true
+    "tianxia.path.body_refining": true,
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/55_radiance.md",
@@ -1135,7 +1259,11 @@
    "open": [
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/57_sabers.md",
     "body_refining_variant": {
@@ -1155,7 +1283,11 @@
     "tianxia.path.body_refining",
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/58_sand.md",
     "body_refining_variant": {
@@ -1175,7 +1307,11 @@
     "tianxia.path.qi_cultivation",
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/59_scoundrel.md",
     "body_refining_variant": {
@@ -1194,7 +1330,11 @@
     "tianxia.path.spirit_awakening"
    ],
    "open": [],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/60_sect_stewardship.md",
     "body_refining_variant": {
@@ -1214,7 +1354,10 @@
     "tianxia.path.qi_cultivation"
    ],
    "conditional": {
-    "tianxia.path.body_refining": true
+    "tianxia.path.body_refining": true,
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/61_shadow.md",
@@ -1235,7 +1378,11 @@
     "tianxia.path.qi_cultivation",
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/62_shield.md",
     "body_refining_variant": {
@@ -1255,7 +1402,11 @@
    "open": [
     "tianxia.path.body_refining"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/63_smoke.md",
     "body_refining_variant": {
@@ -1275,7 +1426,11 @@
    "open": [
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/64_sniper.md",
     "body_refining_variant": {
@@ -1292,7 +1447,8 @@
     "tianxia.path.qi_cultivation"
    ],
    "open": [
-    "tianxia.path.spirit_awakening"
+    "tianxia.path.spirit_awakening",
+    "tianxia.path.chakra"
    ],
    "conditional": {
     "tianxia.path.body_refining": true
@@ -1357,7 +1513,11 @@
     "tianxia.path.qi_cultivation",
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/68_spear.md",
     "body_refining_variant": {
@@ -1373,7 +1533,9 @@
    "primary": [
     "tianxia.path.spirit_awakening"
    ],
-   "open": [],
+   "open": [
+    "tianxia.path.chakra"
+   ],
    "conditional": {
     "tianxia.path.body_refining": true,
     "tianxia.path.qi_cultivation": true
@@ -1434,7 +1596,10 @@
     "tianxia.path.spirit_awakening"
    ],
    "conditional": {
-    "tianxia.path.body_refining": true
+    "tianxia.path.body_refining": true,
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/72_talismans.md",
@@ -1454,7 +1619,11 @@
     "tianxia.path.spirit_awakening"
    ],
    "open": [],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/73_thread.md",
     "body_refining_variant": {
@@ -1474,7 +1643,11 @@
    "open": [
     "tianxia.path.spirit_awakening"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/74_trap.md",
     "body_refining_variant": {
@@ -1514,7 +1687,11 @@
    "open": [
     "tianxia.path.body_refining"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/76_verdant_growth.md",
     "body_refining_variant": {
@@ -1555,7 +1732,11 @@
     "tianxia.path.body_refining",
     "tianxia.path.qi_cultivation"
    ],
-   "conditional": {},
+   "conditional": {
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
+   },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/78_warleader.md",
     "body_refining_variant": {
@@ -1572,7 +1753,8 @@
     "tianxia.path.qi_cultivation"
    ],
    "open": [
-    "tianxia.path.spirit_awakening"
+    "tianxia.path.spirit_awakening",
+    "tianxia.path.chakra"
    ],
    "conditional": {
     "tianxia.path.body_refining": true
@@ -1596,7 +1778,10 @@
     "tianxia.path.spirit_awakening"
    ],
    "conditional": {
-    "tianxia.path.body_refining": true
+    "tianxia.path.body_refining": true,
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/80_wax.md",
@@ -1615,7 +1800,8 @@
    ],
    "open": [
     "tianxia.path.qi_cultivation",
-    "tianxia.path.spirit_awakening"
+    "tianxia.path.spirit_awakening",
+    "tianxia.path.chakra"
    ],
    "conditional": {},
    "evidence": {
@@ -1633,7 +1819,9 @@
    "primary": [
     "tianxia.path.qi_cultivation"
    ],
-   "open": [],
+   "open": [
+    "tianxia.path.chakra"
+   ],
    "conditional": {
     "tianxia.path.body_refining": true,
     "tianxia.path.spirit_awakening": true
@@ -1653,7 +1841,9 @@
    "primary": [
     "tianxia.path.body_refining"
    ],
-   "open": [],
+   "open": [
+    "tianxia.path.chakra"
+   ],
    "conditional": {
     "tianxia.path.qi_cultivation": true,
     "tianxia.path.spirit_awakening": true
@@ -1674,7 +1864,8 @@
     "tianxia.path.qi_cultivation"
    ],
    "open": [
-    "tianxia.path.body_refining"
+    "tianxia.path.body_refining",
+    "tianxia.path.chakra"
    ],
    "conditional": {
     "tianxia.path.spirit_awakening": true
@@ -1698,7 +1889,10 @@
     "tianxia.path.qi_cultivation"
    ],
    "conditional": {
-    "tianxia.path.body_refining": true
+    "tianxia.path.body_refining": true,
+    "tianxia.path.chakra": {
+     "teacher": true
+    }
    },
    "evidence": {
     "path": "authority/bible/02_aspects_of_the_dao/85_yin.md",
@@ -1709,6 +1903,76 @@
    },
    "type": "Forbidden Metaphysical Power Aspect (Waning Marks, Diminishing Responses, Preservation, Anti-Repetition & Receptive Stillness)",
    "power": true
+  },
+  "tianxia.aspect.vitality": {
+   "name": "Vitality",
+   "primary": [
+    "tianxia.path.chakra"
+   ],
+   "open": [],
+   "conditional": {},
+   "evidence": {
+    "path": "authority/bible/02_aspects_of_the_dao/86_vitality.md"
+   },
+   "type": "Restoration Power Aspect (Battlefield Medicine, Shared Breath & Recovery)",
+   "power": true,
+   "access_category": "Restricted"
+  },
+  "tianxia.aspect.predator": {
+   "name": "Predator",
+   "primary": [
+    "tianxia.path.chakra"
+   ],
+   "open": [],
+   "conditional": {},
+   "evidence": {
+    "path": "authority/bible/02_aspects_of_the_dao/87_predator.md"
+   },
+   "type": "Martial Aspect (Tracking, Pursuit, Ambush & Single Combat)",
+   "power": false,
+   "access_category": "Restricted"
+  },
+  "tianxia.aspect.phasing": {
+   "name": "Phasing",
+   "primary": [
+    "tianxia.path.chakra"
+   ],
+   "open": [],
+   "conditional": {},
+   "evidence": {
+    "path": "authority/bible/02_aspects_of_the_dao/88_phasing.md"
+   },
+   "type": "Hybrid Martial Aspect (Evasion, Passage, Escape & Close Strikes)",
+   "power": false,
+   "access_category": "Restricted"
+  },
+  "tianxia.aspect.chakra_imbuement": {
+   "name": "Chakra Imbuement",
+   "primary": [
+    "tianxia.path.chakra"
+   ],
+   "open": [],
+   "conditional": {},
+   "evidence": {
+    "path": "authority/bible/02_aspects_of_the_dao/89_chakra_imbuement.md"
+   },
+   "type": "Restricted Power Aspect (Equipment, Defense & Field Medicine)",
+   "power": true,
+   "access_category": "Restricted"
+  },
+  "tianxia.aspect.drain": {
+   "name": "Drain",
+   "primary": [
+    "tianxia.path.chakra"
+   ],
+   "open": [],
+   "conditional": {},
+   "evidence": {
+    "path": "authority/bible/02_aspects_of_the_dao/90_drain.md"
+   },
+   "type": "Forbidden Power Aspect (Stolen Vitality, Counterattacks & Suppression)",
+   "power": true,
+   "access_category": "Forbidden"
   }
  }
 }

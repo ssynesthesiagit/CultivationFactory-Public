@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial Curved-Blade Aspect (Forward Entries, Wrapping Parries, Guard-Breaking Cleaves, Relentless Pursuit & Execution Cuts) |
 | **Qi Expression** | Primary: Saber Qi · Supporting: Cleaving Qi, Draw-Cut Qi, Battleline Qi, Cruel-Edge Qi |
-| **Paths** | **Primary:** Body Refining, Qi Cultivation · **Open:** Spirit Awakening |
+| **Paths** | **Primary:** Body Refining, Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | Charge in to build **Edge Momentum**, leave foes **Guard Pressured** or carrying **Saber Wounds**, answer attacks with **Guard-Cutting Parry**, and cleave entire battlelines |
 
 ### Dao Profile
@@ -27,7 +27,7 @@
 ## Base Abilities
 
 ### Saber-Line Method & Saber-Line Pressure
-- **Saber-Line Method:** Gain proficiency with your chosen saber-profile weapon and use your Path key ability (STR, DEX, or CON for Body Refining melee, Int/Cha for Qi, Wis for Spirit—or Str/Dex) for Way of the Saber attacks and Save DCs.
+- **Saber-Line Method:** Gain proficiency with your chosen saber-profile weapon and use your Path key ability (STR, DEX, or CON for Body Refining melee, Int/Cha for Qi, Wis for Spirit, Con/Wis for Chakra—or Str/Dex) for Way of the Saber attacks and Save DCs.
 - **Saber-Line Pressure (1/turn on a qualifying saber hit after moving toward the target, wrapping a guard, or spending Momentum):** Choose one:
   - Gain **1 Edge Momentum** (up to `PB`),
   - Mark the target **Guard Pressured** until the start of your next turn, **or**

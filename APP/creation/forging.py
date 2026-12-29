@@ -17,7 +17,8 @@ from typing import Any, Iterable
 from character_creation.constructed_arts import forging_authority as printed
 from character_creation.constructed_arts.forge_design import design_issues
 from character_creation.constructed_arts.forged_technique import _action_type, construct_forged_technique, delivered_design, design_mechanics
-from combat import action_text, forged, rider_value, table_advance
+import path_keys
+from combat import action_text, forged, rider_value, table_advance, wheel_moves
 from combat.effect_harm import classify_effect
 from combat.factory_compiler import compile_character
 from combat.table_levelup import ROOT
@@ -98,6 +99,8 @@ class Forge:
         self.rules, self.table, self.mechanics = printed.load_forging_authority(ROOT), forged.rules(), design_mechanics()
         self.request = table_advance.forge_request(sheet, {}, talent_rows, project_id=owner, mechanics=self.mechanics)
         self.cl, self.room = self.request["cl"], self.request["pb"]
+        self.wheel_values = next((wheel_moves.form_values(level, self.room) for path, level in table_advance.path_levels(sheet).items()
+                                  if path_keys.PATHS[path]["index"].get("wheels")), {})
         self.open = self.cl >= int(self.rules["access"]["minimum_cl"])
         self.places = 99 if gm else self.room if self.open else 0
         self.realm = printed.realm_for_cl(self.cl)
@@ -317,6 +320,7 @@ class Forge:
         """The average of a printed amount with this character's numbers; 0 when only the fight can tell."""
         dice = dice_for_cl(row.get("dice_by_cl"), self.cl) or row.get("dice") or {}
         count = self.numbers["pb"] if dice.get("count") is None else dice["count"]
+        count = self.wheel_values.get(count, count)
         printed = (static_formula(each, self.numbers)[0] or 0 for each in (row.get("formula"), dice.get("bonus_formula")))
         return (count * (dice["sides"] + 1) / 2 if "sides" in dice else 0) + int(dice.get("bonus") or 0) + int(row.get("flat") or 0) + sum(printed)
 

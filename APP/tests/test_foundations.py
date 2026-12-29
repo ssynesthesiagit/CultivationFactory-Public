@@ -5,6 +5,7 @@ from combat import table_advance
 from combat.factory_compiler import compile_character
 from non_aspect_authority import book, foundation_mechanics as fm
 from non_aspect_authority.foundation_features import features_for_stage, owned_features
+from path_keys import PATHS
 from stage2.formulas import evaluate_formula
 from tests import foundation_table_support as at_table, worker2_support as crew
 from tests.foundation_fight import ALLY, FOE, ME, Fight, foundation_fight_with, mechanics, picking, ready
@@ -13,7 +14,6 @@ from tests.h1_support import script, sheet, use
 RAY = "FIRE_TAL_SCORCHING_RAY_ART"  # a CP attack technique, for "when you pay for a technique"
 BOOK = fm.verified_foundation_records()
 FID = "sword_bones_v0_2B"
-PATHS = ["tianxia.path.body_refining", "tianxia.path.qi_cultivation", "tianxia.path.spirit_awakening"]
 
 
 def _fighter(f):
@@ -24,7 +24,7 @@ def _fighter(f):
 @pytest.mark.parametrize("fid", BOOK)
 def test_everything_a_page_prints_is_in_the_fight_or_on_the_sheet(fid):
     there, printed = _fighter(Fight(fid, "Perfected")), features_for_stage(fid, "Perfected")
-    body = fm.resolve_initial_foundation_mechanics(BOOK[fid], PATHS, cl=15)
+    body = fm.resolve_initial_foundation_mechanics(BOOK[fid], list(PATHS), cl=15)
     pools = body["resource_modifiers"]
     numbers = {row["feature_name"] for row in (*body["hp_maximum_modifiers"], *pools)}
     assert [r["name"] for r in printed if r["id"] not in there and r["name"] not in numbers and not mechanics()[r["id"]].get("upgrades")] == []
@@ -110,7 +110,44 @@ def test_a_whole_fight_fills_the_pool_empties_it_and_never_breaks_down(fid, capl
             step()
         f.my_turn_ends()
         f.next_round()
-    assert {"RESOURCE_GAINED", "RESOURCE_SPENT"} <= {e.event_type for e in f.e.events if (e.payload or {}).get("resource_id") == f._pool()}
+    def activity():
+        return {e.event_type for e in f.e.events if (e.payload or {}).get("resource_id") == f._pool()}
+
+    seen = activity()
+    def answered():
+        return {"RESOURCE_GAINED", "RESOURCE_SPENT"} <= seen | activity()
+
+    if not answered():
+        _no_faults(f, caplog)
+        from combat import stealth
+        kit = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.jian", "name": "weapon.jian", "quantity": 1}]}}
+        f = Fight(fid, "Perfected", kit=kit)
+        f.me_hits("Jian (Straight Sword) attack")
+        f.foe_hits(15, who=ALLY, die=12, attack_bonus=0)
+        _stand(f)
+        f.foe_hits(12, die=12, attack_bonus=0)
+    if not answered():
+        _stand(f)
+        f.fill(1)
+        f.me.movement_remaining_ft = 30
+        ready(f.e)
+        jump = next((c for c in f.e.legal_candidates() if c.display_name.startswith("Jump to 3,5 ")), None)
+        if jump:
+            f.me_uses(jump.display_name)
+    if not answered():
+        _stand(f)
+        f.fill(1)
+        script(f.e, [19])
+        stealth.hide(f.e, f.me, 4, "test:hide", inside="anywhere")
+        f.me_hits()
+    if not answered():
+        _stand(f)
+        script(f.e, [1])
+        f.me_uses("Grapple", FOE)
+        _press_all(f, fid)
+        _stand(f)
+        f.me_hits("Jian (Straight Sword) attack")
+    assert answered()
     _no_faults(f, caplog)
 
 
@@ -166,6 +203,10 @@ def _rounds(f):
     f.e._system_start_turn()
     _pay(f, RAY)
     yield
+    _turn_of(f, ME)
+    f.ally.current_hp -= 10
+    f.me_uses("Stoke the Coals")
+    yield
     f.ally.team_id = f.foe.team_id
     for x in (4, 9):
         _turn_of(f, ME)
@@ -177,7 +218,7 @@ def _rounds(f):
 
 @pytest.mark.parametrize("key", METHODS)
 def test_a_method_circulates(key, caplog):
-    f = Fight(list(PAY), cl=15, method=key, allies=[], stamina=30, qi=30, resonance=30)
+    f = Fight([*PAY, "tianxia.path.chakra.feature.stoke_the_coals"], cl=15, method=key, allies=[], stamina=30, qi=30, resonance=30, chakra=30)
     there = _fighter(f)
     assert [r["name"] for r in METHODS[key]["features"] if r["id"] not in there and not mechanics()[r["id"]].get("upgrades")] == []
     mark = len(f.e.events)

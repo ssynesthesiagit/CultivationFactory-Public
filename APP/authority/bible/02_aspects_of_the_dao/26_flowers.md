@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Power / Nature / Fragrance Aspect (Blossoms, Fragrances, Petals, Toxins & Restoration) |
 | **Qi Expression** | Primary: Blossom Qi · Supporting: Wood Qi, Beauty Qi, Poison/Perfume Qi, Life Qi |
-| **Paths** | **Primary:** Qi Cultivation, Spirit Awakening · **Conditional:** Body Refining *(via Blooming Body or Inner Garden)* |
+| **Paths** | **Primary:** Qi Cultivation, Spirit Awakening · **Conditional:** Body Refining *(via Blooming Body or Inner Garden)*, Chakra *(with a teacher)* |
 | **Core Loop** | Plant dormant **Blossoms** on allies, foes, and ground; release shifting **Fragrances**; slash with **Petal Dart**; bloom buds for healing, thorns, or poison bursts; and turn battlefields into blooming gardens |
 
 ### Dao Profile

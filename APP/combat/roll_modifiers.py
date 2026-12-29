@@ -47,6 +47,7 @@ new event, and every other ability and every saved fight is unchanged.
 
 from __future__ import annotations
 
+from path_keys import CP_POOLS
 import re
 from typing import Any
 
@@ -493,7 +494,7 @@ def _record(row: dict[str, Any]) -> dict[str, Any]:
               "scope": dict(row.get("scope") or {}), "expires": str(row.get("expires") or "")}
     if rolls:
         record["rolls"] = rolls
-    for key in ("amount", "mode", "label", "once_per_turn", "against", "damage_types", "lowest", "kinds", "checks", "untrained"):
+    for key in ("on_success", "amount", "mode", "label", "once_per_turn", "against", "damage_types", "lowest", "kinds", "checks", "untrained"):
         if row.get(key) is not None:
             record[key] = row[key]
     return record
@@ -625,6 +626,8 @@ def roll_modifiers(engine: Any, creature: Any, roll: str, source: str | None = N
         if queue := scope.get("queue"):
             used.add(queue)
         answers.append({"amount": amount, "mode": mode, "source_id": held.source_definition_id})
+        if data.get("on_success"):
+            answers[-1].update(on_success=data["on_success"], giver=held.source_actor_id)
         if once:
             creature.turn_flags[f"typed_once_turn:{once}"] = True
         if data.get("consume", "next") == "next":
@@ -694,7 +697,7 @@ def held_defenses(engine: Any, target: Any, kind: str) -> list[dict[str, Any]]:
 
 
 def cp_pool(actor: Any) -> str | None:
-    for pool in ("resource:core.qi", "resource:core.cp", "resource:core.stamina", "resource:core.resonance"):
+    for pool in (CP_POOLS[0], "resource:core.cp", *CP_POOLS[1:]):
         if pool in actor.resources:
             return pool
     return next((key for key in actor.resources if key.startswith("resource:core.")), None)

@@ -3368,7 +3368,7 @@
     "use_limit": "once_per_turn",
     "effects": [
      {
-      "type": "damage",
+      "type": "extra_damage",
       "applies_to": "target",
       "flat": 0,
       "formula": "none",
@@ -3394,7 +3394,8 @@
         4,
         8
        ]
-      ]
+      ],
+      "on_hit_bonus": null
      },
      {
       "type": "forced_movement",

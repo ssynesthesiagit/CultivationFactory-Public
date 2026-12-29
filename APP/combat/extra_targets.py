@@ -397,6 +397,8 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None, pre
     if reach is None:
         return
     reach = int(by_cl(row.get("range_ft_by_cl"), ctx.numbers, reach))
+    if row.get("within_aura") and any(c.data.get("rule", {}).get("remote_touch") for c in ctx.actor.conditions.values()):
+        reach = row["within_aura"]
     if row.get("action_reach"):
         from .attack_reach import maximum
         reach = int(maximum(engine, actor, ctx.action) or 0)
@@ -448,6 +450,8 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None, pre
         behind = lambda other: in_area(engine, at, beyond, other.position, row["behind_first"])
 
     def away(other: Any) -> int:  # from where the technique starts now, which need not be the user
+        if from_user == "either":
+            return min(engine._distance_actor_to_actor(center, other) for center in (actor, first))
         if from_user == "left":
             return engine._distance_actor_to_actor(actor, other, actor_position=departure)
         if row.get("range_from_user"):
@@ -465,6 +469,10 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None, pre
 
     def eligible(other: Any) -> bool:
         from .effect_eligibility import resists, ability_id
+        if row.get("hear_first"):
+            from .speech import can_hear_from
+            if not can_hear_from(engine, first, other, ctx.source):
+                return False
         if row.get("once_per_round") and other.turn_flags.get(stamp) == engine.state.round_number:
             return False
         if row.get("passed") and other.entity_id not in ctx.damage_cache.get("_passed", ()):
@@ -504,7 +512,8 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None, pre
                 return False
         # No "who" test here: the pool below already went through the one selector (target_selection),
         # which is the single relation filter for hostile/ally/self/any.
-        return other.active and not resists(actor.entity_id, other, ability_id(ctx), "immune") and (not from_user or not reach or away(other) <= reach) and (
+        return other.active and not resists(actor.entity_id, other, ability_id(ctx), "immune") and (not from_user or not reach or away(other) <= reach
+                or row.get("or_near_first") and engine._distance_actor_to_actor(first, other) <= reach) and (
             not near_first or (first is not None and (other is not first or not row.get("exclude_first", True)) and (
                 engine._distance_actor_to_actor(first, other) <= jump(other) or row.get("or_near_summon") and any(
                     engine._distance_actor_to_actor(center, other) <= jump(other) for center in centers)))) and (
@@ -548,6 +557,9 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None, pre
     others = sorted((other for other in pool if eligible(other)),
                     key=lambda other: (away(other), other.entity_id))
 
+    if row.get("initiative_order"):
+        order = {key: index for index, key in enumerate(engine.state.initiative_order)}
+        others.sort(key=lambda other: order[other.entity_id])
     if row.get("party"):
         from .save_context import pick
         from .typed_executor import PREFIX
@@ -667,6 +679,15 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None, pre
                                                   labels=labels, prompt="Give your benefit to another member?", automatic=False)):
                     chosen[index] = engine.state.actors[recipient[0]]
         for group in ([[other] for other in chosen] if row.get("each") or row.get("pass_on") else [chosen]):
+            if mark := row.get("current_mark"):
+                from .typed_executor import bears_mark
+                from .stealth import sees
+                quarry = next((a for a in engine.state.actors.values() if bears_mark(a, actor.entity_id, mark)), None)
+                if not quarry:
+                    break
+                if not sees(engine, group[0], quarry):
+                    continue
+                ctx.damage_cache["_first_target"] = quarry.entity_id
             effects = row["overlap"] if row.get("overlap") and shape[group[0].position.x, group[0].position.y] > 1 else row.get("effects")
             run_effects(replace(ctx, targets=group, target=group[0] if len(group) == 1 else None,
                                 damage_divisor=2 if row.get("half_damage") else ctx.damage_divisor), copy.deepcopy(effects or []))

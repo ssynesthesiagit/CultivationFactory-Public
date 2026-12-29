@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Restricted Power / Gourmand Aspect (Essence Digestion, Satiety Mantles, Banquets & Forbidden Consumption) |
 | **Qi Expression** | Primary: Hunger Qi · Supporting: Nourishment Qi, Beast Qi, Furnace Qi, Impurity Qi *(Forbidden: Cultivator/Soul-Residue Qi)* |
-| **Paths** | **Primary:** Qi Cultivation · **Open:** Body Refining *(via Stomach Furnace Body)*, Spirit Awakening |
+| **Paths** | **Primary:** Qi Cultivation · **Open:** Body Refining *(via Stomach Furnace Body)*, Spirit Awakening, Chakra |
 | **Core Loop** | **Taste the Qi** to appraise essence, **Refine the Meal** to bank **Satiety**, ignite **Digestive Mantle** for adaptable combat buffs and strikes, manage **Impurity**, and decide whether to stay orthodox or cross into **Forbidden Hunger** |
 
 ### Dao Profile
@@ -19,7 +19,7 @@
 
 ## Core Hunger Rules
 
-- **Hunger Check & Save DC:** `d20 + PB + key mod` (spend up to `PB` CP before rolling for `+1`/CP). Key ability matches your Path (STR, DEX, or CON for Body Refining; INT/CHA for Qi; WIS for Spirit).
+- **Hunger Check & Save DC:** `d20 + PB + key mod` (spend up to `PB` CP before rolling for `+1`/CP). Key ability matches your Path (STR, DEX, or CON for Body Refining; INT/CHA for Qi; WIS for Spirit, CON/WIS for Chakra).
 - **Essence Portions:** *Common* (DC 12), *Notable* (DC 15), *Mighty* (DC 18), or *Corrupted* (`+2` DC, demon-beast essence).
 - **Satiety (`PB` max):** Refined nourishment stored until your next Long Rest, tagged by its source (beast hide, predator, venom, flying beast, demon beast, etc.).
 - **Impurity:** Gained from botched Hunger Checks (fail by 5+), demon-beast meals, eating above your Realm, or Forbidden Hunger. When **Impurity ≥ PB**, your next *Digestive Mantle* triggers a backlash Constitution save (Poisoned/Necrotic strain or visible demonic signs). Reduced via cleansing rests, purifying pills, or vegetarian/meditative discipline.

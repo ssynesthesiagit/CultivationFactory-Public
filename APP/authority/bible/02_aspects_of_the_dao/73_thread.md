@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Hybrid Martial-Power Line & Stitching Aspect (Razor Silk, Binding Knots, Weapon Tethers, Meridian Sutures & Ten-Thousand-Thread Looms) |
 | **Qi Expression** | Primary: Thread Qi · Supporting: Binding Qi, Fate Qi, Silk Qi, Control Qi |
-| **Paths** | **Primary:** Body Refining, Qi Cultivation, Spirit Awakening *(All Paths)* |
+| **Paths** | **Primary:** Body Refining, Qi Cultivation, Spirit Awakening · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | Anchor **Thread Lines** via **Draw the Line** and **Threaded Strike**, read enemy motion through **Listen Through Tension**, slice/bind/stitch along tethered foes, and spin the **Ten Thousand Thread Domain** |
 
 ### Dao Profile
@@ -19,7 +19,7 @@
 
 - **Mundane vs. Qi Thread:** Begin with real silk, wire, needles, and spools (`20-ft` range, 0 CP), or spend **1 CP** to extrude supernatural **Qi Thread** (`30-ft` range, `1 min`—upgraded to **10 minutes** with *Qi Thread Scripture*).
 - **Thread Lines:** Maintain up to **`PB` active Thread Lines** (`+1` with *Qi Thread Scripture*, `+2` with *Hundred-Line Weaving*). Default lines last until the end of your next turn (or 1 minute for 1 CP).
-- **Thread Key Ability:** Use **Dexterity** (or your Path key ability—**STR, DEX, or CON for Body Refining** via *Body Loom*, **Int/Cha** for Qi, **Wisdom** for Spirit).
+- **Thread Key Ability:** Use **Dexterity** (or your Path key ability—**STR, DEX, or CON for Body Refining** via *Body Loom*, **Int/Cha** for Qi, **Wisdom** for Spirit, **CON/WIS** for Chakra).
 
 ---
 

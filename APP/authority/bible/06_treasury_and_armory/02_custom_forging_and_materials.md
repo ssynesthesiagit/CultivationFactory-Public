@@ -572,7 +572,7 @@ Invisible writing, talisman ink, and formation marks within the Bright Light bec
 
 #### Integration (5)
 - **Formation-Guard Stitching** *(+1 eq · Min Spiritual · *Fits: Any armor*):* You have Advantage on saving throws against harmful effects created by a Formation Anchor you can see within 30 feet.
-- **Meridian-Clear Underlayer** *(+1 eq · Min Spiritual · *Fits: Any worn armor*):* You have Advantage on saving throws against effects that would prevent you from spending CP, Stamina, or Resonance.
+- **Meridian-Clear Underlayer** *(+1 eq · Min Spiritual · *Fits: Any worn armor*):* You have Advantage on saving throws against effects that would prevent you from spending Stamina, Qi, Resonance, or Chakra Points.
 - **Qi-Conductive Lacing** *(+1 eq · Min Spiritual · *Fits: Any armor*):* You can use the armor as a focus for Aspect actions and treasures that require a worn focus. Wearing it does not interfere with somatic movement required by a Tianxia technique.
 - **Talisman Socket** *(+1 eq · Min Spiritual · *Fits: Any armor or shield*):* During a Short or Long Rest, attach one consumable talisman to the item. You can activate it without holding it in a free hand. The item can hold only one talisman at a time.
 - **Formation-Circuit Armor** *(+2 eq · Min Saint · *Fits: Any armor*):* While you are inside a friendly Formation, add 1 to saving throws and to your item save DC. This bonus does not stack with another Formation-Circuit Armor.

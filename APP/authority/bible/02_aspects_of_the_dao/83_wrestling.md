@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial Grappling & Clinch Aspect (Slams, Choke Holds, Living Weapons, Pins, Suplexes, Soul-Clinches & Titan-Grappling) |
 | **Qi Expression** | Primary: Grappling Qi · Supporting: Earth Qi, Body Qi, Contact Qi, Weight Qi |
-| **Paths** | **Primary:** Body Refining · **Conditional:** Qi Cultivation *(Meridian-Binding)*, Spirit Awakening *(Soul-Gripping Intent)* |
+| **Paths** | **Primary:** Body Refining · **Conditional:** Qi Cultivation *(Meridian-Binding)*, Spirit Awakening *(Soul-Gripping Intent)* · **Open:** Chakra |
 | **Core Loop** | Seize foes with **Grapple**, crush them with **Slams** as a Bonus Action or on turn start, swing enemies as **Living Weapons**, **Pin** or **Suplex** them into the dirt, and wrestle giants and ghosts alike |
 
 ### Dao Profile
@@ -17,7 +17,7 @@
 
 ## Core Wrestling Rules
 
-- **Wrestling Save / Escape DC:** `8 + STR mod + PB` (Body Refiners may use **their Body Refining key ability** via *Iron-Clinch Body*).
+- **Wrestling Save / Escape DC:** `8 + STR mod + PB` (Body Refiners may use **their Body Refining key ability** via *Iron-Clinch Body*, Chakra uses its chosen CON or WIS modifier in place of STR).
 - **Special Attacks:** A Wrestling Special Attack replaces one attack during the Attack action unless noted otherwise.
 - **Grappling Procedure:** Grapple a creature no more than one size larger than you via an Unarmed Strike (target makes a Strength or Dexterity saving throw against your Wrestling Save DC or gains the **Grappled** condition). Dragging or carrying a Grappled creature halves your Speed unless it is Tiny or two or more sizes smaller (or a talent says otherwise); you may release a Grapple at any time (no Action), and a Grappled creature can use its Action to make a Strength (Athletics) or Dexterity (Acrobatics) check against your Wrestling Save DC to escape.
 - **One Grapple per Free Hand or Body Part:** Each active Grapple occupies one free hand (or one authorized gripping body part). You cannot hold more Grappled creatures simultaneously than you have available free hands or gripping limbs unless a talent or Variant (such as *Weapon-Binding Scripture*) explicitly grants an exception.

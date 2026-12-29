@@ -5,6 +5,7 @@ combat/immortal.py. Non-level Insights never award the level-selection +1.
 """
 from __future__ import annotations
 
+from path_keys import CORE_IDS, pool_key
 from collections import Counter
 import copy
 import json
@@ -49,7 +50,7 @@ def choice_rules() -> dict[str, Any]:
 
 def active_resources(sheet: dict[str, Any]) -> set[str]:
     resource = (sheet.get("ability_scores_and_statistics") or {}).get("primary_resource") or {}
-    return {str(row.get("name") or "").lower() for row in [resource, *(resource.get("definitions") or [])]} & {"qi", "stamina", "resonance"}
+    return {pool_key(str(row.get("name") or "")) for row in [resource, *(resource.get("definitions") or [])]} & CORE_IDS.keys()
 
 
 def insight_choice(record_id: str, active: set[str], choice: str) -> dict[str, Any]:
@@ -86,11 +87,15 @@ def requirement_names() -> dict[str, str]:
     from canonical_catalog.service import AUTHORITY_RELATIVE_PATH
     from rule_files import rule_json
     from stage2.ability_changes import published_path_records
+    from character_creation.feature_choices import contracts
     from .table_levelup import source
     from .typed_numbers import authority_mechanics
 
     catalog = rule_json(ROOT / AUTHORITY_RELATIVE_PATH)
     names = {key: row["name"] for key, row in authority_mechanics().items()}
+    for row in contracts().values():
+        if row.get("pool") == "open_wheels":
+            names.update({f"open_wheels#{opt['id']}": opt["name"] for opt in row["options"]})
     for kind in ("aspect", "talent", "insight"):
         names.update({row[f"canonical_{kind}_id"]: row["display_name"] for row in catalog[kind + "s"]})
     for records in (published_path_records(), source().subpaths, source().backgrounds):

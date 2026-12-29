@@ -69,7 +69,8 @@ def stored_modes(engine: Any, subject: Any, ability: str, named: Any, source_id:
         modes.append(mode)
         if mode == 'ADVANTAGE' and condition.source_actor_id and condition.source_definition_id:
             support_sources.append({'actor_id': condition.source_actor_id,
-                                    'source_id': condition.source_definition_id})
+                                    'source_id': condition.source_definition_id,
+                                    **{key: rule[key] for key in ("spare", "share_die") if key in rule}})
         if rule.get("next"):
             used.append(instance_id)
     for instance_id in used:
@@ -281,6 +282,8 @@ def _row(action: Any) -> dict[str, Any] | None:
 
 def _answerable(subject: Any, row: dict[str, Any]) -> list[tuple[str, Any]]:
     """What this row can do something about: with ``suppress``, an effect that allows no repeated save only if it is one of those."""
+    if row.get("recipient_only"):
+        return [(key, c) for key, c in subject.conditions.items() if c.data.get("repeat_save") and save_of(c)]
     quiet = row.get("suppress")
     if row.get("ongoing"):  # an effect that goes on dealing one of these damage types
         return sorted(((iid, c) for iid, c in subject.conditions.items() if save_of(c) is not None and any(
@@ -351,7 +354,7 @@ def _choose(ctx: Any, chooser: Any, kind: str, options: list[str], labels: dict[
 def repeat_save(ctx: Any, eff: dict[str, Any]) -> None:
     """With conditions=ended only the recipient already reached repeats the removed condition’s save."""
     engine, actor = ctx.engine, ctx.actor
-    fixed = ctx.damage_cache.get("_delayed_zone") is not None or eff.get("conditions") == "ended"
+    fixed = eff.get("recipient_only") or ctx.damage_cache.get("_delayed_zone") is not None or eff.get("conditions") == "ended"
     reach = float("inf") if fixed else int(getattr(ctx.action, "range_ft", None) or eff.get("range_ft") or 30)
     count = eff.get("count") or "pb"
     count = max(1, count if isinstance(count, int) else ctx.formula(count))
@@ -368,7 +371,7 @@ def repeat_save(ctx: Any, eff: dict[str, Any]) -> None:
         from .typed_executor import default_subjects
 
         chosen = [subject for subject in default_subjects(ctx, eff) if _answerable(subject, eff)]
-    if eff.get("choose_targets"):
+    if eff.get("choose_targets") and not eff.get("recipient_only"):
         available = sorted((subject for subject in ([aimed] if fixed else engine.state.actors.values())
                             if _in_reach(engine, actor, subject, reach, any_creature=True) and _answerable(subject, eff)),
                            key=lambda subject: (subject is not aimed, subject.team_id != actor.team_id,

@@ -12,6 +12,7 @@ from typing import Any
 
 from app.core import Database, FoundryError, canonical_json, sha256_json, utcnow
 from combat.realm_bands import REALMS, TOP
+from path_keys import APP, COMPACT_TO_CANONICAL, PATHS, path_table
 from contracts.canonical import canonical_record_hash, normalize_core_catalog_record
 from . import book
 from .semantic_validator import NonaspectsemanticStateValidator
@@ -24,15 +25,7 @@ _TRUSTED_INITIAL_CREATION_BOUNDARY = object()
 _TRUSTED_PROJECT_IMPORT_BOUNDARY = object()
 
 
-PATH_ORDER = (
-    ("BODY_REFINING", "tianxia.path.body_refining", "Body Refining", "tianxia.resource.stamina", "Stamina"),
-    ("QI_CULTIVATION", "tianxia.path.qi_cultivation", "Qi Cultivation", "tianxia.resource.qi", "Qi"),
-    ("SPIRIT_AWAKENING", "tianxia.path.spirit_awakening", "Spirit Awakening", "tianxia.resource.resonance", "Resonance"),
-)
-COMPACT_TO_CANONICAL = {compact: canonical for compact, canonical, *_ in PATH_ORDER}
-CANONICAL_TO_COMPACT = {canonical: compact for compact, canonical, *_ in PATH_ORDER}
-PATH_NAMES = {canonical: name for _, canonical, name, _, _ in PATH_ORDER}
-RESOURCE_BY_PATH = {canonical: {"resource_id": rid, "resource_name": name} for _, canonical, _, rid, name in PATH_ORDER}
+CANONICAL_TO_COMPACT = {key: row["compact"] for key, row in PATHS.items()}
 REALM_BOUNDARIES = tuple(least for _, least in REALMS[1:])
 
 
@@ -99,7 +92,7 @@ def derive_background_ability_adjustment(background: Any) -> dict[str, Any] | No
 METHOD_PLAIN_VERSION = "0.6"
 
 _BUNDLE_FIELDS = (
-    "identity", "methods", "foundations", "paths_master", "path_profiles",
+    "identity", "methods", "foundations", "paths", "path_profiles",
     "subpaths", "owner_subpath_count", "owner_subpath_commitments", "backgrounds",
     "authority_snapshot_hash", "cat2_background_routes", "cat2_aspects",
 )
@@ -183,17 +176,13 @@ class NonAspectAuthorityService:
         """Read and verify the immutable authority bundle; _immutable_authority caches it per process."""
         self.identity = _read_json(self.authority_root / "NS1R_AUTHORITY_IDENTITIES.json")
 
-        paths_master = _read_json(self.authority_root / "Tianxia_Path_Index_Master_P2A.json")
         subpaths = published_subpaths(self.root)
         backgrounds = _read_json(self.authority_root / "Background_Core_Authority_v1.json")
 
         self.methods = book.methods()
         self.foundations = book.foundations()
-        self.paths_master = paths_master
-        self.path_profiles = {}
-        for row in paths_master["paths"]:
-            index = _read_json(self.authority_root / row["index_file"])
-            self.path_profiles[index["canonical_id"]] = index
+        self.paths = PATHS if self.root == APP else path_table(self.root)
+        self.path_profiles = {key: row["index"] for key, row in self.paths.items()}
         self.subpaths = {row["canonical_id"]: row for row in subpaths["entries"]}
         owner_subpaths, owner_commitments = load_owner_subpaths(self.root, self.subpaths)
         self.owner_subpath_count = len(owner_subpaths)
@@ -213,7 +202,7 @@ class NonAspectAuthorityService:
 
     def _validate_loaded_authority(self) -> None:
         if set(self.path_profiles) != set(CANONICAL_TO_COMPACT):
-            raise FoundryError("NS1R_PATH_AUTHORITY_MISMATCH", "Exactly the three orthodox Path profiles are required.", details={"paths": sorted(self.path_profiles)}, status_code=500)
+            raise FoundryError("NS1R_PATH_AUTHORITY_MISMATCH", "The Path profiles must match the Path table.", details={"paths": sorted(self.path_profiles)}, status_code=500)
         if len(self.subpaths) != 156 + self.owner_subpath_count:
             raise FoundryError("NS1R_CHARACTER_AUTHORITY_COUNT_MISMATCH", "Subpath/tradition authority is incomplete.", status_code=500)
 
@@ -361,22 +350,11 @@ class NonAspectAuthorityService:
                 "The selected Path is not available in the authenticated Path authority.",
                 details={"path_id": path_id},
             )
-        path_row = next((row for row in self.paths_master.get("paths", []) if row.get("canonical_id") == path_id), None)
-        if not isinstance(path_row, dict):
-            raise FoundryError(
-                "NS1R_PATH_MASTER_ROW_MISSING",
-                "The selected Path is missing from the authenticated Path master index.",
-                details={"path_id": path_id},
-            )
+        path_row = self.paths[path_id]
         source_file = self.authority_root / str(path_row["index_file"])
         source_path = source_file.relative_to(self.root).as_posix()
         source_hash = _hash_file(source_file)
-        profile_rules = profile.get("path_profile") or {}
-        hit_die = str(profile_rules.get("hit_die") or "d8")
-        try:
-            hit_die_value = int(hit_die.removeprefix("d"))
-        except ValueError:
-            hit_die_value = 8
+        hit_die_value = path_row["hit_die"]
 
         def safe_formula(formula_id: str, root: dict[str, Any]) -> dict[str, Any]:
             return {"formula_id": formula_id, "root": root, "schema_version": "TianxiaFoundry.SafeFormula.v1"}
@@ -390,7 +368,7 @@ class NonAspectAuthorityService:
             {"op": "add", "terms": [{"op": "constant", "value": max(1, hit_die_value // 2 + 1)}, {"op": "ability_modifier", "ability": "CON"}]},
         )
         resource_rules = profile.get("resource_rules") or {}
-        resource_id = str(resource_rules.get("canonical_id") or "")
+        resource_id = path_row["resource_id"]
         # Path CL x the character's recorded key ability modifier, with the printed minimum:
         # "0" (Body Refining) or "2 x <Path> CL" (Qi Cultivation, Spirit Awakening).
         resource_root = {
@@ -495,7 +473,7 @@ class NonAspectAuthorityService:
         projection = {
             "record_id": path_id,
             "content_type": "path",
-            "display_name": profile.get("display_name") or path_row.get("display_name") or path_id,
+            "display_name": path_row["name"],
             "pack_id": "tianxia.non_aspect.authority",
             "pack_version": str(profile.get("publication_revision") or "P2A"),
             "authority": "canonical",
@@ -505,7 +483,7 @@ class NonAspectAuthorityService:
                 "anchor": f"path:{path_id}",
                 "source_hash": source_hash,
             },
-            "summary": profile_rules.get("primary_roles") or path_id,
+            "summary": profile["path_profile"].get("primary_roles") or path_id,
             "minimum_cl": 1,
             "prerequisites": [],
             "acquisition_channels": ["path-selection"],
@@ -1051,18 +1029,17 @@ class NonAspectAuthorityService:
 
     @staticmethod
     def subpath_minimum_cl(choice: dict[str, Any]) -> int:
-        return int(choice.get("minimum_cl") or choice.get("prerequisites", {}).get("minimum_cl") or choice.get("prerequisites", {}).get("selection_level") or 3)
+        return int(choice.get("minimum_cl") or choice.get("prerequisites", {}).get("minimum_cl") or choice.get("prerequisites", {}).get("selection_level") or PATHS[choice["owning_path_id"]]["subpath_levels"][0])
 
     def blank_state(self, project_id: str, target_cl: int = 1) -> dict[str, Any]:
         if not isinstance(target_cl, int) or not 1 <= target_cl <= TOP:
             raise FoundryError("NS1R_TARGET_CL_INVALID", f"Target CL must be from 1 through {TOP}.")
         paths = []
-        for compact, canonical, name, rid, rname in PATH_ORDER:
-            profile = self.path_profiles[canonical]
+        for canonical, path in self.paths.items():
             paths.append({
-                "path_id": canonical, "compact_path_id": compact, "display_name": name,
+                "path_id": canonical, "compact_path_id": path["compact"], "display_name": path["name"],
                 "attainment": 0, "status": "DORMANT", "subpath_or_tradition_id": None,
-                "resource": {"resource_id": rid, "resource_name": rname, "active": False, "current": None, "maximum": None, "base_formula": profile["resource_rules"]["maximum_formula"], "method_profile": None},
+                "resource": {"resource_id": path["resource_id"], "resource_name": path["points"], "active": False, "current": None, "maximum": None, "base_formula": path["index"]["resource_rules"]["maximum_formula"], "method_profile": None},
                 "invalidations": [],
             })
         state = {
@@ -1224,12 +1201,12 @@ class NonAspectAuthorityService:
         if not isinstance(state.get("authority_snapshot_hash"), str) or not state["authority_snapshot_hash"]:
             raise FoundryError("NS1R_STATE_SCHEMA_INVALID", "The non-Aspect state is missing its saved authority identity.")
         rows = state.get("paths")
-        if not isinstance(rows, list) or len(rows) != 3:
-            raise FoundryError("NS1R_PATH_TRACK_COUNT_INVALID", "Every character must contain exactly three orthodox Path tracks.")
+        if not isinstance(rows, list) or len(rows) != len(self.paths):
+            raise FoundryError("NS1R_PATH_TRACK_COUNT_INVALID", "Every character must contain one track per Path.")
         ids = [row.get("path_id") for row in rows]
         _unique_strings(ids, code="NS1R_DUPLICATE_PATH_ID", field="Path")
         if set(ids) != set(CANONICAL_TO_COMPACT):
-            raise FoundryError("NS1R_PATH_TRACK_SET_INVALID", "The persistent Path tracks must be exactly the three orthodox Paths.", details={"path_ids": ids})
+            raise FoundryError("NS1R_PATH_TRACK_SET_INVALID", "The persistent tracks must match the Path table.", details={"path_ids": ids})
         if not isinstance(state.get("target_cl"), int) or not 1 <= state["target_cl"] <= TOP:
             raise FoundryError("NS1R_TARGET_CL_INVALID", f"Target CL must be from 1 through {TOP}.")
         for row in rows:
@@ -1237,8 +1214,8 @@ class NonAspectAuthorityService:
             if not isinstance(attainment, int) or not 0 <= attainment <= state["target_cl"]:
                 raise FoundryError("NS1R_PATH_ATTAINMENT_INVALID", "Path attainment must be from 0 through target CL.", details={"path_id": row.get("path_id"), "attainment": attainment})
             resource = row.get("resource") or {}
-            expected = RESOURCE_BY_PATH[row["path_id"]]
-            if resource.get("resource_id") != expected["resource_id"] or resource.get("resource_name") != expected["resource_name"]:
+            expected = self.paths[row["path_id"]]
+            if resource.get("resource_id") != expected["resource_id"] or resource.get("resource_name") != expected["points"]:
                 raise FoundryError("NS1R_RESOURCE_IDENTITY_INVALID", "Path resources cannot be merged, converted, or substituted.", details={"path_id": row["path_id"]})
             current, maximum = resource.get("current"), resource.get("maximum")
             if current is not None and (not isinstance(current, int) or current < 0):
@@ -1410,9 +1387,12 @@ class NonAspectAuthorityService:
         prevalidated_access_records: list[dict[str, Any]] | None = None,
         project_document: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        self._validate_state_shape(state, project_document=project_document)
         state = deepcopy(state)
         changed_authority = state["authority_snapshot_hash"] != self.authority_snapshot_hash
+        if changed_authority and len(state["paths"]) < len(self.paths):
+            held = {row["path_id"] for row in state["paths"]}
+            state["paths"].extend(row for row in self.blank_state(state["project_id"])["paths"] if row["path_id"] not in held)
+        self._validate_state_shape(state, project_document=project_document)
         state["authority_snapshot_hash"] = self.authority_snapshot_hash
         if changed_authority:
             from character_creation.acquisition_choices import validate as validate_acquisition_choices
@@ -1446,7 +1426,7 @@ class NonAspectAuthorityService:
         active_compact = []
         for row in state["paths"]:
             row["compact_path_id"] = CANONICAL_TO_COMPACT[row["path_id"]]
-            row["display_name"] = PATH_NAMES[row["path_id"]]
+            row["display_name"] = self.paths[row["path_id"]]["name"]
             active = row["attainment"] > 0
             row["status"] = "ACTIVE" if active else "DORMANT"
             row["resource"]["active"] = active

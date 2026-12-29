@@ -605,6 +605,13 @@ def hp_cost(ctx: Any, eff: dict[str, Any]) -> None:
     if overheat:
         cuts = {row.get("overheat") for row in condition_rules(ctx.actor)}
         amount = 0 if "none" in cuts else amount // 2 if "half" in cuts else amount
+    if eff.get("allow_temp_hp") and ctx.actor.temporary_hp:
+        from .typed_executor import block_strip_temp_hp
+        used = min(ctx.actor.temporary_hp, amount)
+        block_strip_temp_hp(ctx, {"applies_to": "self", "formula": str(used)})
+        amount -= used
+        if not amount:
+            return
     holding = ctx.actor.concentration
     lost = lose_hp(ctx.engine, ctx.actor, amount, f"{ctx.source}.hp_cost", floor=eff.get("leaves", int(overheat)),
                    tests_concentration=not eff.get("untested") and not (overheat and holding is not None and holding.source_definition_id == ctx.source))
@@ -643,16 +650,17 @@ def regain_half_dealt(ctx: Any, eff: dict[str, Any]) -> None:
         since = ("DAMAGE_ROLLED", ctx.actor, ctx.source)
     else:
         since = ("INTENT_ACCEPTED", ctx.actor) if eff.get("since") == "use" else ("SAVE_ROLLED", target)
-    dealt = dealt_since(ctx.engine, ctx.actor, target, *since)
+    dealt = ctx.damage_cache["own_dealt"] if eff.get("own") and "own_dealt" in ctx.damage_cache else dealt_since(ctx.engine, ctx.actor, target, *since)
     if eff.get("cap") == "half_hp":
         dealt = min(dealt, ctx.actor.maximum_hp)
-    if dealt // 2 > 0 and eff.get("as", "healing") == "healing":
+    amount = dealt if eff.get("full") else dealt // 2
+    if amount > 0 and eff.get("as", "healing") == "healing":
         from .typed_reactions import on_event
-        on_event(ctx.engine, {"kind": "drained", "actor": ctx.actor, "subject": target, "source_id": ctx.source, "amount": dealt // 2})
-    if dealt // 2 > 0 and eff.get("who"):
-        run_effects(ctx, [{"type": "extra_targets", "count": 1, "who": eff["who"], "range_ft": 60, "effects": [{"type": eff["as"], "applies_to": "target", "flat": dealt // 2}]}])
-    elif dealt // 2 > 0:
-        BLOCKS[eff.get("as") or "healing"](ctx, {"type": "healing", "applies_to": "self", "flat": dealt // 2, "evidence": "you regain HP equal to half the damage dealt"})
+        on_event(ctx.engine, {"kind": "drained", "actor": ctx.actor, "subject": target, "source_id": ctx.source, "amount": amount})
+    if amount > 0 and eff.get("who"):
+        run_effects(ctx, [{"type": "extra_targets", "count": 1, "who": eff["who"], "range_ft": 60, "effects": [{"type": eff["as"], "applies_to": "target", "flat": amount}]}])
+    elif amount > 0:
+        BLOCKS[eff.get("as") or "healing"](ctx, {"type": "healing", "applies_to": "self", "flat": amount, "evidence": "you regain HP from the damage dealt"})
 
 
 def heal_to_half(ctx: Any, eff: dict[str, Any]) -> None:
@@ -1451,7 +1459,7 @@ class Gate2Engine:
             for target_id in target_ids:
                 healed = self.state.actors.get(target_id)
                 from .typed_executor import healing_denied
-                if healed is not None and healing_denied(healed):
+                if healed is not None and healing_denied(healed, source=source_definition_id):
                     # Some native healers commit HP directly, so the recorded
                     # healing checkpoint must enforce a live area restriction too.
                     before = int((payload or {}).get('before', healed.current_hp))
@@ -2542,46 +2550,7 @@ class Gate2Engine:
                 elif candidate.kind == CandidateKind.MOVE:
                     self._resolve_movement(actor, candidate, intent, interrupt_after=before_acceptance)
                 elif candidate.kind in {CandidateKind.ACTION, CandidateKind.BONUS_ACTION}:
-                    completed = True
-                    action = self.action_catalog[candidate.source_definition_id]
-                    from .technique_interception import activation
-                    typed_activation = getattr(action.resolution_kind, "value", action.resolution_kind) == "TYPED"
-                    stored = False
-                    try:
-                        with activation(self, actor, action, candidate, intent):
-                            from .placement_menu import resolve as place
-                            from .prepared_attack import act_begins, put_off
-                            from .speech import _record
-                            completed = False
-                            if not put_off(self, actor, candidate):
-                                placed = place(self, actor, action, candidate, intent)
-                                # paid first, like a Reaction: nobody answers its beginning with the points it cost
-                                with activate(self, actor, action.source_definition_id, placed[0].metadata.get("effect_origin")):
-                                    paid = self._pay_action(actor, action)
-                                completed = (paid
-                                             and act_begins(self, actor, candidate.kind.value, _record(action)[0], action, candidate.source_definition_id)
-                                             and self._resolve_action(actor, action, *placed) is not False)
-                            if completed:
-                                self._run_final_riders("resolution_final", self, actor, action, candidate, intent)
-                            stored = completed
-                    finally:
-                        if typed_activation:
-                            from .ai_tactics import note_free_setting
-                            # Records whether this activation completed, so the AI restraint note can tell a real
-                            # resolution from a canceled, vetoed or failed declaration. Saved and restored rather
-                            # than cleared, so a nested completion inside it cannot erase the outer activation's mark.
-                            previous_mark = self._activation_stored_intent
-                            self._activation_stored_intent = intent.intent_id if stored else None
-                            # Includes declarations canceled before _resolve_action, as well as counter,
-                            # start-veto and exception exits. This is the general transient-state boundary
-                            # for accepted foreground typed Actions and Bonus Actions only.
-                            # Nested follow-ups and reactions do not reach it.
-                            try:
-                                note_free_setting(self, actor, action, candidate, intent)
-                            finally:
-                                self._activation_stored_intent = previous_mark
-                    if completed and getattr(self, "typed_actor_ids", None) and self.state.terminal_result is None:
-                        typed_reactions.on_action_completed(self, actor, candidate.kind.value, candidate.source_definition_id)
+                    self._play_action(actor, self.action_catalog[candidate.source_definition_id], candidate, intent)
                 elif candidate.kind == CandidateKind.HOLD_POSITION:
                     from .hold_position import claim
                     claim(self, actor)
@@ -3039,6 +3008,50 @@ class Gate2Engine:
     # ------------------------------------------------------------------
     # Action resolution
     # ------------------------------------------------------------------
+    def _play_action(self, actor, action, candidate, intent) -> bool:
+        """Declare, pay and resolve a button, whether chosen on turn or granted during another action."""
+        from . import typed_reactions
+        from .action_geometry import activate
+        from .technique_interception import activation
+        typed_activation = getattr(action.resolution_kind, "value", action.resolution_kind) == "TYPED"
+        stored = False
+        try:
+            with activation(self, actor, action, candidate, intent):
+                from .placement_menu import resolve as place
+                from .prepared_attack import act_begins, put_off
+                from .speech import _record
+                completed = False
+                if not put_off(self, actor, candidate):
+                    placed = place(self, actor, action, candidate, intent)
+                    # paid first, like a Reaction: nobody answers its beginning with the points it cost
+                    with activate(self, actor, action.source_definition_id, placed[0].metadata.get("effect_origin")):
+                        paid = self._pay_action(actor, action)
+                    completed = (paid
+                                 and act_begins(self, actor, candidate.kind.value, _record(action)[0], action, candidate.source_definition_id)
+                                 and self._resolve_action(actor, action, *placed) is not False)
+                if completed:
+                    self._run_final_riders("resolution_final", self, actor, action, candidate, intent)
+                stored = completed
+        finally:
+            if typed_activation:
+                from .ai_tactics import note_free_setting
+                # Records whether this activation completed, so the AI restraint note can tell a real
+                # resolution from a canceled, vetoed or failed declaration. Saved and restored rather
+                # than cleared, so a nested completion inside it cannot erase the outer activation's mark.
+                previous_mark = self._activation_stored_intent
+                self._activation_stored_intent = intent.intent_id if stored else None
+                # Includes declarations canceled before _resolve_action, as well as counter,
+                # start-veto and exception exits. This is the general transient-state boundary
+                # for accepted foreground typed Actions and Bonus Actions only.
+                # Nested follow-ups and reactions do not reach it.
+                try:
+                    note_free_setting(self, actor, action, candidate, intent)
+                finally:
+                    self._activation_stored_intent = previous_mark
+        if completed and getattr(self, "typed_actor_ids", None) and self.state.terminal_result is None:
+            typed_reactions.on_action_completed(self, actor, candidate.kind.value, candidate.source_definition_id)
+        return completed
+
     def _resolve_action(self, actor: ActorState, action: ActionDefinition, candidate: LegalCandidate, intent: ActionIntent) -> bool | None:
         from .action_geometry import activate, spend_lent, valid
         origin = candidate.metadata.get('effect_origin')
@@ -3409,6 +3422,8 @@ class Gate2Engine:
                                                                replace_ac_miss=replace_at_ac)
             if not provisional_hit:
                 return False, target
+            attack_roll = spec["settled_roll"]["roll"]
+            natural, total = attack_roll.natural_result, attack_roll.total + spec["settled_roll"]["penalty"]
             critical_qualified = critical_attacks.qualifies(self, actor, target, spec, attack_roll, intent, critical_threshold)
             critical = critical_attacks.resolve(self, actor, target, spec, attack_roll, intent,
                                                 source_definition_id, critical_threshold, qualified=critical_qualified)
@@ -3557,7 +3572,7 @@ class Gate2Engine:
         typed_kind = str(damage_type).upper()
         if components:
             pending,defended_components=typed_reactions.defend_components(self,target,components,source_definition_id,source_actor_id,native=not typed_target)
-            damage_type='MIXED'
+            damage_type = defended_components[0][1] if len(defended_components) == 1 else 'MIXED'
         elif typed_target or additional:  # one defense application, including opt-in native conditions
             pending = typed_reactions.defend(self, target, pending, typed_kind, source_definition_id, source_actor_id,
                                              native=not typed_target)
@@ -3776,17 +3791,20 @@ class Gate2Engine:
         """Commit one HP grant after caller-owned stored reductions; never revive implicitly."""
         from .typed_executor import healing_pending
         amount = healing_pending(self, target, amount, self.state.actors.get(source_actor_id), source_id, "hp")
+        from .typed_reactions import on_creature_event, recovery_answer_live
+        answered = notify_healed and recovery_answer_live(self, target, "healed")
         before = target.current_hp
         target.current_hp = min(target.maximum_hp, before + amount)
         from .deferred_damage import reduce
         self._typed_excess = before + amount - target.current_hp  # "excess" for what answers the healing
         reduce(self, target, self._typed_excess, source_id)
-        if notify_healed and target.current_hp > before:
-            from .typed_reactions import on_creature_event
-            on_creature_event(self, target, "healed", by=self.state.actors.get(source_actor_id), source_id=source_id, amount=target.current_hp - before, rose=not before)
         self._append_event("HEALING_APPLIED", source_id, actor_id=source_actor_id, target_ids=(target.entity_id,),
                            payload={"offered": amount, "before": before, "after": target.current_hp})
-        return target.current_hp - before
+        restored = target.current_hp - before
+        if notify_healed and restored > 0:
+            on_creature_event(self, target, "healed", by=self.state.actors.get(source_actor_id), source_id=source_id,
+                              amount=restored, rose=not before, answered_before_commit=answered)
+        return restored
 
     def _grant_temp_hp(self,target:ActorState,amount:int,source_id:str,source_actor_id:str,
                        *, original_amount:int|None=None, offer_cap:int|None=None,

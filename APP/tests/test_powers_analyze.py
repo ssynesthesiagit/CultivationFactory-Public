@@ -20,7 +20,8 @@ def fight(*ids, cl=9, analyzed=True, die=19):
 
 
 def damage(events):
-    return [x.payload["expression"] for x in events if x.event_type == "DAMAGE_ROLLED"][1:]  # after the strike's own
+    strike_id = next(x.source_definition_id for x in events if x.event_type == "ATTACK_ROLLED")
+    return [x.payload["expression"] for x in events if x.event_type == "DAMAGE_ROLLED" and x.source_definition_id != strike_id]
 
 
 def strike(f, die=15, extra=()):
@@ -57,6 +58,12 @@ def test_on_my_hit():
             expected = [own] + [rolled] * bool(rolled) if analyzed else []
             assert sorted(damage(strike(f))) == sorted(expected), (ability, analyzed)
             assert f.me.resources[FOCUS] == (focus if analyzed else 1), ability
+    # Fatal Opening ignores Resistance to the strike's type for just that hit.
+    f = fight(STALK + "fatal_opening")
+    f.e.typed_passive_rows[FOE] = [{"feature_id": "ward", "block": "defense", "kind": "resistance", "damage_types": ["BLUDGEONING"]}]
+    for expected in (7, 1):
+        hit = next(x.payload for x in strike(f) if x.event_type == "DAMAGE_COMMITTED")
+        assert (hit["damage_type"], hit["hp_damage"]) == ("BLUDGEONING", expected)
     f = fight(COURT, cl=10); f.me_uses("Court of the Hidden Eye"); f.me.resources[FOCUS] = 0
     assert sorted(damage(strike(f))) == ["2d8+0", "3d6+0"] and f.me.resources[FOCUS] == 1
     for ability, speed in ((RESEARCH + "sabotage_mobility", 20), (RESEARCH + "part_breaker", 15)):  # 5 x key modifier 2; halved

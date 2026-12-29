@@ -23,7 +23,16 @@ def press(f, name, dice=FAIL, target=FOE):
 
 
 def dealt(f, kind):
-    return sum(x.payload["hp_damage"] for x in f.e.events if x.event_type == "DAMAGE_COMMITTED" and x.payload.get("damage_type") == kind)
+    total = 0
+    for event in f.e.events:
+        if event.event_type != "DAMAGE_COMMITTED":
+            continue
+        p = event.payload
+        if p["damage_type"] == kind:
+            total += p["hp_damage"]
+        elif p["damage_type"] == "MIXED":
+            total += sum(part["dealt"] for part in p["damage_components"][1:] if part["damage_type"] == kind)
+    return total
 
 
 def has(f, word):

@@ -445,3 +445,291 @@ Proof: Spare the hinge | The School Yard | 4 | A pine split by lightning leans o
 Proof: Hold for the wedge | The Log Slip | 3 | At the river a log jumps the runners and pins a boy by the coat. {name} can lift one end while {mate} works a wedge under it. The boy's father comes running with an axe to cut the coat away. He can do it in a stroke if {name} will let him stand where the wedge must go. A second log has started to roll.
 Storm: Heaven sets a wedge in the fold over each shoulder blade and taps them in by turns. The grain runs straight down {name}'s back until the two splits meet at the waist.
 Crack: Forked Grain | At the top of a swing the shoulder catches in two places and the edge comes down beside the cut. | Take the low end of a pit saw and let the sawyer above guide the blade till the shoulder follows a single line.
+
+## Moon-Moth Dream Eye
+Sign: In the middle of a yawn {name} sees a cup break on the floor between two pale wings. There is just time to put a foot under it before the waiter catches his sleeve on the latch.
+Named: The night pilot rubs a dab of yellow dust off the bridge of their nose. "Moon-Moth Dream Eye. Did you see what I had for supper tomorrow?"
+Proof: Clear the man in blue | The Ferry Steps | 3 | {name} saw a man in blue cut a purse in a dream. By noon {mate} has to get the ferryman in his blue coat out of the stocks. Among the people watching are three more men in blue. A pale dust settles on one sleeve whenever its owner reaches into the crowd. The ferryman's wife is beating the wrong man with an oar.
+Proof: Wake the last watch | The Silk Loft | 5 | Somebody has been cutting the cords of the heavy drying racks over the heads of the night shift. {mate} takes a place under one while {name} dozes beside the lamp. The same hand comes down with a knife each time their eyes close. On the third visit it has flour on the thumb. The baker has just brought in breakfast for forty.
+Storm: Heaven folds a wing over each of {name}'s eyes. On one they see where every bolt will fall. On the other they see where they ran the last time they were wrong.
+Crack: Double Moon | Two copies of a moving hand come towards the face. They duck the first and catch the second on the nose. | Cup cold well water over each eye before sunrise and watch a friend pass a shuttle back and forth until there is one thread.
+
+## Tiger Furnace Stomach
+Sign: A smith misses the anvil and clips {name}'s shoulder. They swallow something hot and heavy, flat at one end and round at the other. At dinner the stripes of a tiger show through the front of their good coat.
+Named: The cook holds a ladle against their belly and snatches it away by the cloth. "Tiger Furnace Stomach. Here, you can finish the onions."
+Proof: Seat the iron dogs | The Raft Yard | 4 | {mate} holds two logs together in the shallows while {name} drives iron dogs across the join with the heel of a hand. A blow from the yard hammer between the shoulders gives them heat enough to drive three at a time. Pitch is beginning to bubble out of the seams. The family who will float down on the raft have already moved aboard.
+Proof: Bring back the boar | The Butchers' Road | 6 | There is a boar on a pole between {name} and {mate} and a hungry street waiting for it. A hunter comes running to say what he put on his arrow. The butcher can show them where to draw off the poison and who must take it into their belly. At the smell of the cut meat something under the ribs begins to growl.
+Storm: Heaven feeds the tiger in {name} the iron heads of a hundred hammers. It has eaten its fill by the ninth. The next one comes down on its teeth.
+Crack: Clinker | A hard lump rolls against the lowest rib whenever a blow lands. The heat stays there long after the fist has gone cold. | Tend a clay stove on a handful of twigs at a time and give away the first bowl from each pot till the lump burns through.
+
+## Jade Orchard Heart
+Sign: {name} binds up a gardener's cut and bites down on a little green pear under their tongue. Across the bed of leeks his brother feels his own cut close and finds a pip under the bandage.
+Named: A woman who sells pears traces the forks in their palm with her paring knife. "Jade Orchard Heart. Two pickers to a tree."
+Proof: Share out the windfalls | The Walled Orchard | 4 | The pears off the hospital trees fall into a rich man's yard. {mate} has got permission to take out one basket. When {name} sets a hand on a sick picker a second fruit ripens out of reach beyond the wall. There are more pickers than beds in the ward and somebody on the other side has begun knocking pears off green.
+Proof: Give up the stool | The Night Ward | 5 | {name} has spent three nights passing the warmth of one cure to a second bed. Tonight {mate} must learn which pair to put together while the old physician tends the sores on the hands that have done all the work. A man comes in with both feet crushed. His sons each bring a stool up to the bed and ask for a hand.
+Storm: Heaven shakes the tree rooted behind {name}'s breastbone. At every thump of fruit on the ground an old wound opens somewhere along an arm. The last pear hangs by a string of flesh.
+Crack: Sour Stone | A bitter pip lodges under the tongue. A second patient gets a mouthful of the first one's pain. | Let a pupil dress the blisters on both palms and feed {name} clear broth until the stone comes away in the spoon.
+
+## Living Stone Imbuer Palm
+Sign: A mason has to stop laying paving stones where {name} knelt to tie a shoe. When he puts his hand in the warm print on the slab, five stone fingers close round his wrist.
+Named: The tool sharpener runs a magnet over their thumbs. "Living Stone Imbuer Palm. I'll have my filings back, please."
+Proof: Give the bell a tongue | The Casting Shed | 4 | A shift underground ends when the bell rings. The overseer has had the tongue taken out. {mate} can hang a new one if {name} puts enough strength into a soft chisel to cut a hole through the bronze. They have one bell to practise on. There is a man below who has been pulling the silent rope since yesterday.
+Proof: Leave the benches | The Armourers' Row | 5 | {name} and {mate} have until the oil runs out to put a handprint inside each shield for the night patrol. The bearer can break the print to brace the rim against a blow. The captain wants his household guard done first and offers a second lamp. The apprentices have been at their benches so long one has put a rivet through his apron.
+Storm: Heaven presses {name}'s hands between two blocks of dressed stone and calls for the next pair. All the shields they have ever touched take a blow together.
+Crack: Blind Thumb | The thumb goes numb at the first touch of a tool. A print meant to stiffen a blade breaks in the scabbard. | Scrub the faces of a set of stone stamps in running water until {name} can sort them by touch with the thumb alone.
+
+## Serpent-Moon Venom Veins
+Sign: While {name} takes a fishwife's pulse a little silver snake rears up under the skin of their wrist. A bead of green hangs from one tooth. The fishwife can move the finger the little red fish caught.
+Named: The ferry doctor wipes the dew from under their cuff. "Serpent-Moon Venom Veins. Tell me when you can taste your tea again."
+Proof: Open the medicine box | The Herb Arcade | 3 | A rival doctor has a row of sick customers and wants to see what {name} has drawn from the first man's arm. {mate} can grind the right bark if the doctor will name the powder he sold them. He wants the key to the medicine box in exchange. A silver jaw is going stiff under the cuff and there are still six men in the row.
+Proof: Keep his lamp in sight | The Reed Cut | 5 | A fisherman bitten on the ankle has lashed his lamp to a pole and set off home through the reeds. {mate} knows a short way across the flats where the snakes are thickest. {name} can take the venom from a bite and carry it a little way. The fisherman's lamp has begun to travel in circles and a second light is following it.
+Storm: Heaven squeezes the silver snake in {name}'s arm from tail to head. Every drop it has ever drawn comes up between its teeth, each with the taste of the meal that carried it.
+Crack: Leaking Fang | The little tooth drips back into the wrist. Hours after a cure the fingers curl up tight round the taste of copper. | Boil the sickroom cups and pour clean water from one to the next. Drink from the last till the hand opens of its own accord.
+
+## Honey-Thunder Command Throat
+Sign: {name} asks for the salt at a wedding. Every hand at three long tables reaches for it at once. In the bottom of their empty cup there is a spoonful of honey.
+Named: The bride's aunt tastes it. "Honey-Thunder Command Throat. You can ask my husband to come home early tonight."
+Proof: Take a room for twenty | The Full Moon Inn | 3 | {mate} has brought a company of wet, limping foot soldiers to an inn with dry straw in the loft. The landlady's hand goes straight to the keys at the first word from {name}. Her son is due back with a company of his own tonight. The sergeant wants the keys before she has time to tell him that.
+Proof: Carry the little drum | The Muster Field | 4 | A young drummer has to bring a company back through the dust between two files of galloping horses. {mate} keeps pace with the slowest file. Only {name} can make a single name heard above the hooves. The boy drops a stick, the officers start giving orders and a riderless horse comes out of the dust with a boot still in the stirrup.
+Storm: Heaven tears the two folds of {name}'s throat apart. One fills up with sweet, thick honey. A clap of thunder tries to come through the other while they swallow.
+Crack: Split Call | The last word of a request comes out twice. Anyone who hears the second one drops what they are doing to obey it. | Spend a market day on the quay taking orders with a slate. At closing time ask the last boatman a question he can answer either way.
+
+## Black Jaguar Shadow Pelt
+Sign: A chicken with a cut foot bolts between the stools. {name} is under the table after it before the soup has stopped rocking. A row of black flowers stands up in the nap of their coat.
+Named: The night scout holds a leaf over each green eye in turn. "Black Jaguar Shadow Pelt. Sit in the middle of the bench for a change."
+Proof: Come back for the scout | The Hunters' Stair | 5 | A thief with a torn heel has taken the patrol's pay up a stair cut in the cliff. {name} can close on him every time he turns his back. Below, {mate} has slipped off the steps and caught a thorn bush. The thief is almost at the gate where the watch will take him. He has a brother on that watch.
+Proof: Walk a raider home | The Charcoal Walk | 4 | A raider has given up his knife on a promise of safe passage. {mate} walks beside him through the charcoal heaps while {name} keeps the angry burners back. The raider has a stone in his shoe and leaves a bloody dab at each step. At the first gap in the heaps he sees his house and starts to run.
+Storm: Heaven peels a second hide up from between {name}'s shoulders. Something runs behind them on soft feet. Each time they turn to catch it the hide comes a little further off.
+Crack: Hackles | The hair between the shoulders stays up all night. The scrape of a heel on the floor pulls the whole body out of bed. | Sit with the door at their back while a friend works a wet comb down the hide, right through the supper rush.
+
+## Crowned Banyan Breath
+Sign: At the sound of a woman bargaining in the speech of home, {name} bows to look under a stall. Fine roots in the shadow of their head reach along the paving and wind round her clogs.
+Named: The woman lifts a foot and the shadow lifts with it. "Crowned Banyan Breath. Whose people were you before you came here?"
+Proof: Set another place | The Common Hearth | 4 | A family from across the river have brought their dead with them in a cooking pot. Each time the lid lifts the old people round the fire begin speaking in strange voices. {mate} knows the names of the living. {name} must keep their breath steady while the newcomers make room at the hearth for their own dead. The youngest has missed hearing his grandmother sing.
+Proof: Ask about the plum | The Uncles' Hall | 3 | An uncle dead ten years has come in for his share of the rent in the body of a little clerk. He knows the family jokes down to the one about the plum. {mate} can tell it wrong to see who laughs. To get the clerk back {name} must find his own voice among all the relations shouting advice. Nobody thought to ask his name.
+Storm: Heaven uproots the tree on {name}'s head. A whole household hangs by the hair of each root and begs in the voices of home to be planted again.
+Crack: Guest Root | A stranger who speaks with the old accent can draw the breath straight out of the lungs. Their words go on coming out of the wrong mouth. | Go from door to door on the far bank learning the family names. Have each household say {name}'s own name back.
+
+## Monsoon Drum Lung
+Sign: {name} draws a long breath on a sunny morning. Six neighbours run out to get the washing in. The sound of rain on the thatch stops when they let the breath go.
+Named: The boat builder puts a knuckle to their ribs and feels the nails jump in his bench. "Monsoon Drum Lung. Mind the wet paint."
+Proof: Turn on the small bell | The Boat Pens | 3 | The boy at the lock rings a handbell for each boat to turn. A broken gate has sent them all out together. {mate} watches the boy's wrist while {name} beats the turns out through the boards under the rowers' feet. The fastest crew have heard a different count from their steersman and are cutting across the bows of the rest.
+Proof: Wait for the last pair | The Flood Steps | 5 | A boat full of old people is coming up against the flood. {name} can feel the two tired hands at the last pair of oars through the planks. {mate} is ready on the steps with a line. A fast beat will bring the bow within reach before the steps go under. At that pace the last pair will catch their blades under the boat.
+Storm: Heaven pulls the drumskin between {name}'s ribs tight enough to split. Rain begins inside it. Each drop hits hard enough to shake a tooth loose.
+Crack: Slack Hide | Halfway through a breath the chest gives a hollow flop. Feet keeping time with it stumble together. | Sleep above the dry rice bins and at dawn follow the dip of a paddle with each breath until it comes out of the water in silence.
+
+## River-Crocodile Death-Roll Spine
+Sign: A dog takes the other end of a towel that {name} is wringing out. Something clicks shut all the way up their back. They come round on the floor with the dog tucked neatly under one knee.
+Named: The old wrestler runs his nail up the row of scales. "River-Crocodile Death-Roll Spine. I'll show you how to let go."
+Proof: Listen for the tap | The Sand Ring | 3 | The champion has a trick of calling for mercy while he gets a better grip. Only a tap on the ground ends the bout. {mate} keeps the ring clear while {name} rolls him over in the shallows. His free hand comes down once in six inches of water. All the money on the bank says he can get up again.
+Proof: Get under the gunwale | The Chain Ferry | 4 | The man who put {name} in the river last winter has a leg caught under an overturned ferry. {mate} can get an oar under the rim if the boat rolls a little further. The man has a good pocket of air where he is. The first turn will let it all out and he has both hands round the chain.
+Storm: Heaven turns the river over with {name} caught in its teeth. Each joint of the back lets go in turn until the whole river hangs from the small bone at the base of the neck.
+Crack: Crossed Jaws | The shoulders turn a little further than the hips. A grip taken in a hurry holds long after the fingers start to hurt. | Float face up on a reed mat and let a friend press the scales flat from the neck down as {name} opens each hand.
+
+## Firefly Ancestor Lantern
+Sign: {name} folds a letter to a cousin who died last spring. A yellow light blinks through the paper at every mention of his name. When the letter goes in the fire the light comes home between their fingers.
+Named: The woman who sells mourning paper cuts a small square of yellow. "Firefly Ancestor Lantern. Your cousin liked a window by his bed."
+Proof: Walk the two banks | The Memorial Ford | 5 | Two families have set their lamps afloat from opposite banks for the same drowned boy. His little sister went down to see where the lights meet and has fallen among the rocks. {mate} can hear her calling first one family and then the other. Each party wants {name} to bring her light back to their own bank.
+Proof: Follow the bare feet | The Paupers' Stairs | 3 | A sick old man has wandered down the steep steps behind the burial sheds in his bedclothes. {mate} finds a bloody footprint beside the first lamp. A voice dear to {name} calls from below to put the light out and let the old man come the rest of the way alone. The next step has been missing for years.
+Storm: Heaven blows down the little stair in {name}'s chest. A flame gutters on every tread. The names to call them back come one at a time, starting with the oldest name they ever knew.
+Crack: Wandering Wick | A light sent out to fetch somebody stops beside the first grave it comes to. The name on the stone sticks in the throat. | Paste fresh paper over the family lamp while a friend tells the whole story of the person buried there.
+
+## Emerald Scarab Shell
+Sign: Three roof tiles slide down onto {name}'s back in quick succession. At the third click a beetle in the gutter clicks back. The laundress finds a palmful of green chips inside the shirt.
+Named: The tiler tries a chip against his best glaze. "Emerald Scarab Shell. I know a fellow who roofed a whole kitchen with these."
+Proof: Take the cart through | The Low Graves | 5 | A washout has tipped half the grave markers over the medicine road. {name} can catch the stones on their back while {mate} leads the cart between the graves. The driver has filled the space under the seat with stones to sell. With each turn of a wheel the track sinks a little further into the graves below it.
+Proof: Trust the new watch | The South Post | 6 | The sentry on his first night alone hears a crack overhead. The old green roof is coming apart in the wind. {name} could stand under it all night and take the pieces on their back. {mate} has brought a ladder and the boy has his own idea about how to get the roof off in one piece. He needs somebody to give him the post.
+Storm: Heaven slips a knife under the plates on {name}'s back and prises them up one by one. Under the last plate a small wet beetle struggles to spread its wings.
+Crack: Grit in the Hinge | A green plate stops halfway out. The next weight on the back drives its edge into the shoulder. | Hang up the armour and squat in a swift stream while a helper washes the grit out with a feather.
+
+## Lotus-Silkworm Renewal Cocoon
+Sign: {name} falls asleep with arms folded over a grazed elbow. By morning the whole washstand is sewn to one wrist. Inside the sleeve the graze has closed round a single white stitch.
+Named: The bath attendant sniffs the damp silk. "Lotus-Silkworm Renewal Cocoon. You get the bed nearest the scissors."
+Proof: Get out before the water | The Steam Baths | 4 | A split in the bank is letting the river into the lower baths. {mate} is going from door to door rousing the sleepers. The bell rope runs right over the bed where {name} lies snug in silk with a deep cut closing across one knee. They can feel how many more stitches it wants. There is warm water round the feet of the bed.
+Proof: Find the loose end | The Lotus Ward | 3 | A patient has sewn himself into his bedding again. A green shoot is poking out by the pillow. {mate} has a pair of shears and permission from the family to use them. The patient will let {name} in to show him where to break the thread if they first show him what went wrong with their own elbow.
+Storm: Heaven pulls the long thread out of the roof of {name}'s mouth. It comes away easily at first. Then the seams of every cut they have ever closed begin to pucker.
+Crack: Tight Hem | A band of white silk draws the wrists together in sleep. Fresh skin tears along its edge on waking. | Have a friend hold the loose end and walk the length of a pond wall in the morning sun, letting the silk unwind behind.
+
+## Ironwood Root Oath Bones
+Sign: {name} promises to mind a shop while the owner eats. When they step out to see where he has got to, the sill comes up with both feet and the front door drops an inch.
+Named: A joiner fits their knuckles to the grain of the jamb. "Ironwood Root Oath Bones. Did he say which meal?"
+Proof: Move the front door | The Flood Row | 5 | One family in the flooded street still has a dry room upstairs. {name} gave their word to keep the water out. Now the house is beginning to lean. {mate} has knocked the pins out of the door and thinks the old couple will follow it uphill. They will need the boards under their feet to hold until they get there.
+Proof: Bolt them in together | The Weavers' Gate | 4 | Three beaten men want shelter behind the gate {name} has promised to hold for the weavers. The eldest was the first to set fire to the looms. {mate} has found a weaver inside prepared to speak for him. There is room to open the gate one arm's width before the crowd can get a shoulder against it.
+Storm: Heaven counts the rings round {name}'s bones with the teeth of a saw. It stops at a promise made in childhood and begins to cut across the grain.
+Crack: Loose Tenon | A knee gives a dry creak and folds whenever somebody else takes over a watch. | Let a carpenter splint the knee with a shaving from the old post. Teach the relief the watch call and walk away while they give it.
+
+## Laughing Fever Monkey Tail
+Sign: The stool tips while {name} is reaching for a jar. A long hook of shadow swings out behind their belt, catches the rafters and sets them down laughing on the top shelf beside the pickles.
+Named: The travelling player looks up from his rice. "Laughing Fever Monkey Tail. How are you with heights?"
+Proof: Sit on the quiet bench | The Mourning Shed | 4 | {mate} has promised to sit beside a friend through the wake and asked {name} along. A pickpocket works down the bench each time the mourners stand. The shadow under the seats can catch his ankle easily. He is carrying the big bowl of hot soup for the widow and the first giggle is already on its way.
+Proof: End on a bow | The Canal Stage | 3 | A volunteer has had his feet taken out from under him six times to great applause. On the seventh he brings out a real knife. {mate} holds the far end of the rope over the canal. {name} can swing off the post and put either of them in the water. The man is begging them under his breath to let him win once.
+Storm: Heaven pitches {name} off the edge of a roof and offers a line of pegs for the tail to catch. Each peg comes away with a loud pop. Somebody inside their ribs is laughing too hard to breathe.
+Crack: Kink in the Tail | A twitch at the foot of the spine hooks the nearest ankle, often their own, at the end of every jump. | Sit out an evening performance with a cool cloth on the brow and both feet flat on the floor. Mend whatever got torn in the fall.
+
+## Pearl River Mirror Skin
+Sign: The barber gives {name} a little pat of powder on the cheek. A moment later a white palm comes up in the shine on their skin and pats him back. His beard is white on one side.
+Named: The barber wipes the smile off their chin with a hot cloth. "Pearl River Mirror Skin. I'll shave the two of you for one price."
+Proof: Stand in the witness box | The Small Court | 4 | A collector can make a witness forget a face by looking them in the eye. {mate} saw him do it yesterday. Today {name} must give evidence about the face he made the witness forget. In the polished rail before them the collector is already staring back. The clerk sits between them with his brush poised over the space for a name.
+Proof: Return the seal | The Players' Gate | 3 | With a borrowed seal and the face that goes with it {name} can get backstage to fetch a missing player. {mate} has agreed to give both back when the owner comes offstage. Halfway through the first act the owner comes running down the alley. The face on the stage is still singing and the missing player is answering from below the boards.
+Storm: Heaven tips {name}'s skin on edge and lets the water run out. A dozen faces slide down it towards the drain. Their own goes by with its mouth open.
+Crack: Slow Smile | A look stays on the face long after the feeling has gone. A frightened smile comes back at odd hours for days. | Wash in a rapid and sit for a portrait by an old friend. Hold still until the friend recognises the face.
+
+## Golden Bee Hive Heart
+Sign: A bee walks a crooked little road across {name}'s collar. They feel each turn against the inside of their ribs. At the far end of that road, three alleys away, the baker lies beside his oven with a burnt hand.
+Named: The beekeeper draws the turns in spilled flour. "Golden Bee Hive Heart. There's a quicker way through my yard."
+Proof: Feed the last picker | The High Orchard | 4 | The picker on the top terrace has gone faint in the heat. {name} can send strength up the hill from hand to hand with a bowl of rice. {mate} sees the bowl turn down a side path at the second terrace. The foreman wants the woman who turned it sacked. She has seen somebody lying between the trees.
+Proof: Take the porters' road | The Wax Scales | 5 | The porters have found their pay cakes short by a thumb of wax each. Half of them are down with fever and the rest have chosen a long way round to the scales to avoid the paymaster. {mate} waits at the far end with the medicine. {name} can feel a much shorter road under the ribs. The bees are taking it in droves.
+Storm: Heaven cuts a comb from {name}'s chest and turns it upside down. A drop of honey hangs from each cell. Inside each drop a different pair of hands reaches for help.
+Crack: Empty Cell | A cure handed along a line comes to a dead stop at the third pair of hands. A hollow buzzing starts behind the ribs. | Cool the comb with smoke from green leaves and let the other workers choose the order of a day's work.
+
+## Obsidian Toad Gall
+Sign: A sweet seller offers {name} a lump of sugar. There is an angry croak under their ribs. The sugar goes black on their tongue and the seller gets a whiff of pond mud.
+Named: The marsh doctor taps a little clay toad against his bag. "Obsidian Toad Gall. Mine kicks up over candied ginger."
+Proof: Empty the high shelf | The Poison Shop | 3 | {mate} has orders to destroy the last jar of a poison that has killed three tasters. {name} has already swallowed enough of it to bring up a dose of medicine. The maker says he can clear his name with one drop from the jar. His youngest taster is waiting outside with a clean spoon and a purse full of silver.
+Proof: Go above the well | The Clay Pits | 5 | The houses round the well have little black toads hung outside to show the fever has passed. This morning every one of them is croaking. {mate} follows the water uphill through the pits while {name} carries a mouthful of bitter medicine. A potter's family are drinking at the spring. Something under the liver is getting too heavy to carry any further.
+Storm: Heaven sets a black pot on the fire beneath {name}'s liver. The lid jumps with each bubble. When the clay begins to split the toad plants both forefeet against the crack.
+Crack: Bitter Overflow | A jolt on the road brings up a little black spittle that eats holes in the collar. | Turn the spoiled herbs into the compost heap and eat a bowl of sweet rice by running water, one grain at a time at first.
+
+## White Crane Wind Tendons
+Sign: {name} sucks air through their teeth at the price of a cabbage. Both heels come off the ground. Two little funnels of dust climb the greengrocer's legs inside his trousers.
+Named: The courier has them stick out their tongue and pulls gently on a heel. "White Crane Wind Tendons. Try it with your mouth shut on the way down."
+Proof: Take a line across | The Broken Span | 4 | Half a bridge hangs above the falls. The ferryman needs a light line across the gap to haul his heavy cable over. {mate} can pay it out fast enough for {name} to make the leap. On the far side the last plank has a man clinging to the bottom of it. From here it looks just wide enough for one foot.
+Proof: Stand in the eel pool | The Crane Marsh | 3 | A fishing crane has swallowed the bait on a boy's long line. {mate} waits in the reeds with a knife while {name} balances on a sunken log beside the bird. If it puts its head down to fish again they can reach the hook. Each little spring of the heels sends a ring of water straight out to the crane.
+Storm: Heaven winds the two white cords in {name} round a spindle high above the clouds. The feet come up first. The tongue is still caught between the teeth.
+Crack: Loose Cord | One heel springs late. On landing it takes the whole weight of the fall in a sharp pull behind the knee. | Carry a full bucket along a wet log, setting each heel down by the rise of the water against the rim.
+
+## Red Lotus War Dance Blood
+Sign: A lame soldier taps his cane to get past {name} in a crowd. Their feet pick up the missing step in his walk. A wet red petal comes away from each heel all the way to his door.
+Named: The old man counts the petals on his step. "Red Lotus War Dance Blood. You know the part I lost at the ford."
+Proof: Hear the truce | The Festival Ring | 4 | A cord of red silk joins {name} and {mate} at the wrist for the last dance of the festival. The other pair have hidden lead in their sleeves. The first blow sets all four feet stamping and the crowd begins to stamp too. Somebody has to hear the little truce bell and cut the silk while there is still time to stop the answering blow.
+Proof: Give the widow four steps | The Veterans' Yard | 5 | A widow wants to see the last four steps of the retreat that saved the town. The only man who remembers them walks with a cane. {mate} takes his weight while {name} learns the measure from his good foot. At the third step he goes white and points to the spot in the yard where his partner should be standing.
+Storm: Heaven beats on a drum made of the soles of {name}'s feet. The blood dances on after the drummer stops. A second set of feet comes down hard on the heart at every beat.
+Crack: Extra Beat | A bruise on the heel throbs once too often. A partner dancing close takes a sharp kick at the end of every measure. | Cool both feet in running water until the bruise keeps time with the wrist. Practise the last bow alone in an empty square.
+
+## Blue Morpho Veil Wings
+Sign: A dyer holds a length of brown cloth up against {name}'s back. They turn sideways to look in the glass. For the next few breaths everybody in the shop sees blue, even the man out on the pavement looking in through a crack.
+Named: The dyer shakes two brown scales off the cloth. "Blue Morpho Veil Wings. I could sell miles of that colour if it would hold still."
+Proof: Draw off the hounds | The Indigo Lines | 4 | A boatload of people escaping the work gangs must cross the open bank between two lines of drying cloth. {mate} is taking the ropes off the posts one by one. {name} can draw the hunters' eyes the length of the bank with one flash of blue. The hounds have their noses down and the wind is blowing straight off the boat.
+Proof: Sit for the second portrait | The Painters' Arcade | 3 | A retired hunter pays for pictures of the porters who pass through the arcade. He has two of {name} and swears they are different people. {mate} has found one of the pictures on a bill offering silver for a runaway. To collect the bill and get it off the wall they must give the painter a good steady look with the shutters wide open.
+Storm: Heaven pins the brown edges of {name}'s wings to the sky. Down below a flash of blue runs through the streets answering to their name. Every head turns to follow it.
+Crack: Torn Fold | A streak of blue hangs in the air behind one shoulder. Even in a crowd a slow walker can follow it all the way home. | Let a shallow stream wash the loose scales away and wear an old coat for an evening among people who recognise the walk.
+
+## Thunder Orchid Marrow
+Sign: Lightning strikes the weathercock. A hard bud rattles loose in {name}'s chest and rolls down one arm into the hand of the old roofer beside them. Purple petals show through his shirt over a broken rib.
+Named: The night nurse cups a hand over the flower to see how bright it is. "Thunder Orchid Marrow. That one should open about midnight."
+Proof: Choose the moment to open | The Copper Roof | 3 | Hail has driven the patients out of the upper ward. {mate} has two stretchers and a flight of wet steps to manage. {name} can leave a bud with the man who is carrying the heaviest end. He wants it to open at the first knock. The nurse has seen the colour of the bandage round his waist and wants him to save it.
+Proof: Keep the bulbs alive | The Infirmary Steps | 5 | The storm seedlings under the steps have had a dry summer. A sharp jar to the breastbone will give {name} a fresh bud to set among them. {mate} has found a way of shaking the steps with a heavy bar. In the room above a sick girl wakes with a start at every knock and takes a long time to catch her breath.
+Storm: Heaven lights up the cage of {name}'s ribs from within. Every bulb in the marrow swells at once. There is just room between two bones for one flower to come out.
+Crack: Empty Husk | A shock shakes something dry and loose down the arm. The hand that takes it feels a sharp sting and goes cold. | Bind a green orchid stem over the sore rib and sleep there through a storm while a nurse counts the beats between flashes.
+
+## Jade Ant Legion Nerves
+Sign: {name} bites down on a plum stone. At the far end of the shed four men carrying a beam feel a fifth shoulder go under it. A file of green specks marches across their knuckles.
+Named: The gang boss leans his weight on the beam to make sure. "Jade Ant Legion Nerves. Who gets the extra share?"
+Proof: Count the diggers | The Lime Gallery | 5 | Water is running down the gallery faster than the men can get their carts out. At a click of {name}'s teeth the whole file can put a shoulder to a jammed cart. {mate} has counted the lamps back in the rack. One is missing and a small answering click comes through the wall behind the cart.
+Proof: Make way for the grey ox | The Narrow Market | 4 | Six carts of lime must be clear of the market before the fish sellers wash the stones down. {mate} leads the oldest ox at a walk. With one signal {name} can send the porters through a gap between two stalls to widen it. A second gang are already taking the stalls apart from the other side with their hands deep in the joints.
+Storm: Heaven shuts {name}'s teeth on a grain of jade. Far down every little green path a thousand shoulders heave against it. The first thing to give is a tooth.
+Crack: Stray Order | A twinge in the jaw sends the last pair of hands to work a moment before the rest. A long load swings round without warning. | Clean every tool after a shift and put it into its owner's hands. Wait to feel the weight taken before opening the fingers.
+
+## Eclipse Python Crown Coil
+Sign: A moneylender starts to put words in {name}'s mouth about a debt. Two black discs slide across their eyes from opposite sides. His lips keep moving until he sits down again, in perfect silence.
+Named: The court usher pulls a white screen across the room. "Eclipse Python Crown Coil. We had a very short hearing the last time one of you came in."
+Proof: Hear the last word | The Petition Court | 3 | A prisoner has been walking up and down for three days to keep a voice out of his head. Each step he takes in front of {name} hurts him enough to cut a sentence short. {mate} has leave to write down his petition before the judge goes home. The voice can finish it beautifully the moment he sits still.
+Proof: Leave a gap in the ring | The Snake Garden | 5 | An old python is leaving its cage for the first time since the death of its keeper. His sons have made a ring round it with long forks. {mate} can get the garden door open while {name} holds the men still. One of the sons starts speaking in his father's voice and lays his fork down across the only way out.
+Storm: Heaven slips a finger inside the coil round {name}'s skull. A voice begins to count the turns from within, using their own tongue. With every number the finger has a little less room.
+Crack: Tight Circle | At the sound of a disagreement a band tightens across the forehead. Even a friend has to stand still to get the last few words out. | Draw a ring in wet sand with a gap wide enough to walk through. Hear a whole complaint with eyes closed while the speaker walks in and out.
+
+## Crimson Macaw Voice Plumes
+Sign: A cartwheel comes loose behind a deaf potter. Before {name} can get a shout out, two fans of scarlet open at their collar. The potter drops flat. A dozen people further up the road do the same.
+Named: The bird seller takes his thumb off a small brass whistle. "Crimson Macaw Voice Plumes. Shall we try yellow for all clear?"
+Proof: Show the deep channel | The White Rapids | 4 | The ferry crew read their orders off a pair of coloured boards. One has washed away. {mate} can point out the deep water from a ledge above the spray while {name} sends the colours across. A man fishing off the rocks has seen the first warning and is waving his red coat to show he understands.
+Proof: Give the cry away | The East Rookery | 3 | A sentry sleeps through every familiar call in the rookery. {mate} has found a perch where a flash from {name} will wake him through his eyelids. The sentry wants to learn to give the alarm himself before the captain comes round. The birds have learnt the first half of it already and a company of horse is passing below.
+Storm: Heaven plucks the long feathers out of {name}'s collarbones and whistles down the hollow shafts. Each colour tells the people below to run in a different direction.
+Crack: Wrong Colour | The throat goes scarlet with every nervous cough. When danger comes the feathers open quite white. | Spend a morning answering the birds by hand and visit each stall that lost trade in the panic to settle the bill.
+
+## Black Lotus Hunger Navel
+Sign: {name} gives the last dumpling to a late arrival. A black petal unfolds on the floor where their shadow has grown thin. They can pick it up by the tip. It tastes bitter enough to keep them awake till dawn.
+Named: The kitchen woman fishes the petal out of the tea. "Black Lotus Hunger Navel. I count you twice when I make the rice."
+Proof: Carry two dinners | The Salt Road | 5 | A stranger has paid {name} to carry his dinner along with their own across the salt flats. By noon {mate} has a fever and the bitter petals in the shade of the basket will bring it down. One more long stretch on an empty stomach might yield enough for the return journey. The stranger is waiting at the next stone with two spoons.
+Proof: Sit at the last table | The Pond Kitchen | 3 | The last ladle of rice has gone to a beggar who insists on sharing it with {name}. Under the bench a narrow shadow has opened a black flower wide enough to cover both bowls. {mate} has been keeping the tally at the door and counts one more shadow than there are people. The beggar's hand is shaking harder with every mouthful.
+Storm: Heaven opens a great black flower behind {name}'s navel. At the bottom sits a hungry little figure with a bowl. It scrapes the sides with a spoon until the skin wears through.
+Crack: Hollow Seed | Even after a good meal the belly draws tight with hunger. A petal picked in that state comes apart in the cup and leaves the drinker faint. | Accept the first full bowl at the ferry kitchen and wash it out by hand. Stay for the next meal.
+
+## Rainforest Colossus Shoulders
+Sign: {name} puts down a heavy pack and a nest falls out from under the straps. Two little birds follow it down, look about and fly straight back up into the ferns growing between their shoulders.
+Named: The head porter parts the fronds with his stick. "Rainforest Colossus Shoulders. We usually charge the passengers by weight."
+Proof: Finish the footbridge | The Cut Bank | 6 | With {name} bent across the gap the wounded patrol can walk straight over on a broad road of leaves. {mate} has the last two planks for a proper bridge on the wrong bank. The first man across is willing to go back for them. He has a bad knee and the men behind him have begun to hurry.
+Proof: Bring the bell down | The Hill Shrine | 5 | The shrine bell has to come down before the hillside goes. {mate} can knock the clapper loose to lighten the load for {name}. Under the bell sits the man who used to ring it, too weak to walk. He insists on riding down inside it with the clapper in place so the people below will hear them coming.
+Storm: Heaven fells a tree across {name}'s shoulders. The next tree falls on top of it. Between the trunks somebody is trying to crawl the length of their back to safety.
+Crack: Sinking Road | One shoulder sags halfway through a lift. A passenger feels the ground open under one foot and grabs at the nearest ear. | Let a porter strip the moss off the sore place and dress it. Take the back of a litter and follow the pace set at the front.
+
+## Thousand-Spider Silk Nerves
+Sign: A tailor snips a loose thread off {name}'s left cuff. Their left eye snaps shut. Halfway across the room a glove of cobweb on the tailor's shelf folds up finger by finger.
+Named: The tailor lays his scissors down very carefully. "Thousand-Spider Silk Nerves. Would you mind unpicking the right one yourself?"
+Proof: Cross with seven bells | The Bell Bridge | 3 | The watchmen on the bridge wear little bells on their sleeves. At night they ring them in order to tell the far post all is well. {mate} has spotted a bowman under the planks waiting for a gap in the tune. {name} can feel the pull of every sleeve through the rail. The seventh watchman has fallen asleep against a post.
+Proof: Sort the players out | The Puppet Wharf | 4 | Floodwater has floated the puppets up among the rafters with their strings still tied to the bars below. The old master is caught up there with them. {mate} has drawn the boat in under a painted horse. One tug from {name} will bring it down. The horse lifts its foot every time the old man tries to breathe.
+Storm: Heaven ties a fine line from each of {name}'s lashes to a cloud. A great hand draws the clouds together and starts to weave, taking up the slack through the fingertips.
+Crack: Crossed Threads | A pull on one little finger snaps both eyes shut. The thread on the other hand hangs loose enough to trip over. | Unpick a net in the dark with a fisherman holding the far end. Wind each length into his hands as it comes free.
+
+## Amber Mosquito Blood Needle
+Sign: A man cuts himself shaving three doors down. {name} knows which door by the smell. Under their thumbnail a point of amber slides out with a red speck beating fast inside it.
+Named: The ward clerk brushes a line of waiting mosquitoes off their cuff. "Amber Mosquito Blood Needle. You can take the beds behind the screen."
+Proof: Find the right bed | The Hundred Cots | 4 | A ferryman who took a knife in the dark has come in with a boatload of fever patients. The man who cut him has followed. {mate} has a scrap of the ferryman's bloody shirt and {name} can follow the scent. All the shirts have been through the same wash and the stranger is going from bed to bed offering to change the dressings.
+Proof: Melt the receipts | The Governor's Lamp Room | 3 | The governor keeps a red drop sealed in amber for every man who owes him money. {mate} has brought the debtors in to watch the beads melt. One bead starts beating hard under {name}'s thumb whenever the guard raises his stick. Breaking it now might spare the man a beating. His is the only receipt with two names on it.
+Storm: Heaven draws a red bead out from under {name}'s nail. Every heart they have ever followed beats inside it at a different pace. Their own begins to race from one to the next.
+Crack: Old Scent | A smell of hot blood clings to the thumb. A fresh trail leads back to the sickbed of somebody long since discharged. | Make the rounds with the ward doctor and leave every sample in its owner's keeping. Melt the old amber in a clean lamp.
+
+## Glass Frog Transparent Veins
+Sign: {name} squats against a broad leaf to shelter from a shower. A snail comes up the middle rib of the leaf, crosses their back and goes on up the same rib. The gardener can see the raindrops hanging in midair.
+Named: The gardener comes round the front for a look. "Glass Frog Transparent Veins. Is that my missing plum?"
+Proof: Keep up with the red umbrella | The Rain Market | 3 | A courier has the wages of an entire boatyard under a red umbrella. {mate} can point out the men following him from the balcony. Down below {name} has to move from one friendly back to the next to get between them and the money. The rain lets up and every umbrella in the market comes down together.
+Proof: Take the missing seat | The Wet Stone School | 4 | The master counts one pupil short every morning. Today he has locked the school and sent for the watch. {name} can slip in behind {mate} when the porter opens up. Under a bench a painted frog has two small hands spread across its back. The pupil hiding there has a clear view of what the master keeps under his desk.
+Storm: Heaven turns {name} round to face the light. Every drop of blood shows through the skin. A cold finger follows one small stream back to the place where it sticks and waits for it to burst.
+Crack: Shivering Glass | At the first chill a bright outline shakes free of the body. It gives away the person sheltering in front as well. | Draw the curtains and wrap up in broad leaves until warm. Let a friend point out the last patch still showing through.
+
+## Kapok Sky-Root Crown
+Sign: {name} puts a hand against the kitchen wall to pull off a boot. Their toes feel a crack under the foundations. By the time the boot comes free they are looking down the chimney with white fluff blowing out of their hair.
+Named: The chimney sweep takes the boot off his hook. "Kapok Sky-Root Crown. How far down did you leave the other one?"
+Proof: Empty the high fork | The Nesting Trees | 5 | A family who took refuge in the branches during a storm are stranded above a split in the trunk. {name} can grow a second trunk up beside it while {mate} spreads a sheet below. Three nests sit on the broken limb. At the first hungry squeak the parent birds will come home with beaks strong enough to split a coconut.
+Proof: Start at the bottom | The Long Tenement | 4 | From the roof {name} can see every missing tile. Below, {mate} has found a crack running the length of the wall behind the beds. The tenants want the roof covered before the rain starts. The builder wants the beds out and a new support under the stairs. The stairs are the only way down for the men carrying tiles.
+Storm: Heaven takes hold of the tuft at the top of {name}'s head and shakes the trunk. People fall out of the branches all the way down. The lowest branch has just begun to grow.
+Crack: Short Bough | A branch put out to catch a fall stops a hand's breadth short. A sharp bend comes up in the middle of the back. | Work beside the gardeners clearing stones from a fallen tree. Help lift the trunk and sleep in the lowest fork.
+
+## Scarlet Salamander Regrowth Tail
+Sign: A nail catches {name}'s sash on the way out of the bath. A hot red tail comes away and wriggles down the drain. They feel every bar of the grating on the way through.
+Named: The keeper brings out a brass strainer. "Scarlet Salamander Regrowth Tail. You'll want to catch it before it gets to the laundry."
+Proof: Plug the old spring | The Cracked Pool | 4 | A crack in the bottom of the old pool is drawing the hot spring away from the sick rooms. {mate} has brought clay to press into the gap. {name} can get a hand down there by shedding a strip of hot skin when the stones close. On the far side of the wall the keeper's sons are digging a new bath for paying guests.
+Proof: Keep pace with the scout | The Thorn Walk | 5 | A scout has come out of the hills with a bad cut and a rope round one ankle. Each time the rope pulls tight {name} can slip into the loop and leave a piece of tail in the pursuer's hands. {mate} wants to cut the rope. The scout says her brother is tied to it a little further back.
+Storm: Heaven takes a pair of hot tongs to the red curl at {name}'s waist. Each piece dropped into the water grows a new tail of its own. They can feel the tongs closing on every one.
+Crack: Raw Seam | New skin comes away at the touch of a belt. Cold water stings all the way round the waist. | Soak the sore place in a warm basin and trace the old outline with a wet finger. Gather up the loose pieces and bury them together.
+
+## Silver Termite Hollow Palace
+Sign: {name} rests a palm on the pantry wall. A thousand tiny jaws fall quiet inside their bones. Through two courses of brick they can hear a mouse shifting its weight from one end of a rotten beam to the other.
+Named: The mason picks a silver run of mud off their wrist. "Silver Termite Hollow Palace. Tell me how much rice we've got upstairs."
+Proof: Sound the thirteenth room | The Rice Loft | 4 | The grain guild pays for every hollow a pupil finds before the harvest comes in. {mate} has marked twelve on the floor. Under the last full bin {name} hears coins settling against the door of another room. The guild master offers double the usual fee to prop up the bin and leave the floor where it is.
+Proof: Stand under the repair | The Potters' Shed | 5 | A beam over the drying racks has split at one end. {mate} is driving in the last peg when the wall starts to hum under {name}'s hand. A stamp will stand a flagstone on edge to shelter the workers under the beam. The stone is carrying the foot of the ladder and the youngest potter is still up there.
+Storm: Heaven sends a knock through the galleries in {name}'s bones. A thousand little jaws stop chewing to listen. In the quiet a single prop gives way under the weight of the skull.
+Crack: False Knock | Every sound in a wall comes back twice through the forearm. A good beam sounds hollow right down the middle. | Sleep out on a bare hill until the ringing dies away. Go back to the shed and drive the last peg home by ear.
+
+## Red Mantis Blade Arms
+Sign: {name} folds their arms to wait for a parcel. The shopkeeper draws the wrapping cord across one sleeve and it parts cleanly. A drop of rain sits whole in the red seam between the two arms.
+Named: The shopkeeper tries the cut end against his thumbnail. "Red Mantis Blade Arms. Kindly keep them folded till I've got your change."
+Proof: Return the long sword | The Toll House | 3 | A duellist has barred the road with a sword long enough to reach both rails. {mate} has promised his mother to bring him home with the sword in one piece. {name} can catch the blade between both forearms and make him come close. He has wound the wrist cord so tight his hand is turning blue.
+Proof: Leave the table last | The Spear Hall | 4 | The rival school serves supper at a table so wide the dishes come across on the ends of spears. {mate} recognises the shaft that killed an old teacher by the mark underneath. It is coming towards {name} with a full bowl balanced on the point. The man at the far end has risen to his feet to make a speech.
+Storm: Heaven pushes a long spear between {name}'s folded arms. The head comes through a hair at a time. The red ridges meet behind it and begin to cut their way up the shaft towards the hands holding it.
+Crack: Uneven Edge | One ridge closes ahead of the other and cuts whatever the hands reach out to take. | Carve a dozen wooden spoons with the back of a knife in loose cotton sleeves. Take them off at noon and look for nicks.
+
+## Moon-Tapir Dream Stomach
+Sign: A boy nodding off beside {name} gives a frightened little bark. Something with sharp corners goes round in their stomach. By the time the boy wakes up smiling they have coughed a smooth white pebble into their lap.
+Named: The dormitory warden rolls the pebble between his fingers. "Moon-Tapir Dream Stomach. Did you get the dog's name before you swallowed it?"
+Proof: Find the missing gate | The Orchard Dormitory | 4 | A sleeper has worn a path from his bed to a gate that was taken down last year. This morning there are fresh tooth marks on the old latch. {mate} follows the tracks while {name} takes the worst of the dream off the boy. With every mouthful he remembers a little less about which side of the gate he was on.
+Proof: Keep the bite in the story | The Watch Kitchen | 3 | A girl has come to the watch with a bite on her arm and a name she can only say in her sleep. {mate} has a brush ready to write it down. {name} can take the fright out of the telling. The first hard little stone to come up has a tooth in it and the captain has stopped smiling.
+Storm: Heaven pours the contents of a hundred beds into the soft white chamber in {name}'s belly. All the stones have their sharp corners back. One still has a voice and knows who put it there.
+Crack: Worn Name | By breakfast the names in last night's dream have gone smooth and blank. So have the names of the people round the table. | Write the dream down before touching the morning rice. Split a sour plum with the dreamer and let them tell the ending.
+
+## Mangrove Tide-Walker Knees
+Sign: Halfway across a muddy lane {name} bends to pick up a coin. Brown roots unfold behind both knees and find a firm place to stand. A girl in new shoes walks dryshod across the puddle in their tracks.
+Named: The guide winds a long spiral of mud off their calf. "Mangrove Tide-Walker Knees. You can take the front of the cart."
+Proof: Read the short stakes | The Rice Crossing | 5 | The new guide marked the ford with sticks cut to his own height. He stands a head above the men driving the rice carts. {mate} goes ahead with a pole while {name} feels for a bottom firm enough to raise a road. The last stake disappears just where the guide says the carts should turn towards him.
+Proof: Go straight home | The Drowned Market | 4 | A funeral party have promised the dead man one last trip past his stall. Water stands waist deep in the aisle. {name} can lay a dry path between the baskets while {mate} walks beside the coffin. A creditor has set up a table at the far end to collect from the sons. They are pressing for a turn down the fish row.
+Storm: Heaven draws the tide out from under {name}'s feet. Each root reaches down to find the bottom and catches hold of another root. The tide comes back up over their head before either knee will bend.
+Crack: Packed Hinge | A root folds up with a plug of mud inside it. The knee locks on dry ground and gives way at the first wet step. | Rinse each joint of the roots in a running spring. Take the straight road to the council house and give the answer they have been waiting for.

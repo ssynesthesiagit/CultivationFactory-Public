@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial Aspect (Mobility, Acrobatic Combat & Wuxia Footwork) |
 | **Qi Expression** | Primary: Motion Qi · Supporting: Breath Qi, Sinew Qi, Earth-Grounding Qi |
-| **Paths** | **Primary:** Body Refining · **Open:** Qi Cultivation, Spirit Awakening |
+| **Paths** | **Primary:** Body Refining · **Open:** Qi Cultivation, Spirit Awakening, Chakra |
 | **Core Loop** | Chain **Martial Focus** with high-speed **Motion** maneuvers, run up walls and open air, outflank enemies, and turn sheer speed into strikes and defense |
 
 ### Dao Profile

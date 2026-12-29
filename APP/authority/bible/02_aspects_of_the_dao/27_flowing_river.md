@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial Aspect (Yielding Defense, Attack Redirection, Throws & Defensive Footwork) |
 | **Qi Expression** | Primary: Flow Qi · Supporting: Water Qi, Breath Qi, Redirection Qi |
-| **Paths** | **Primary:** Body Refining *(via Iron Reed Body)*, Spirit Awakening · **Open:** Qi Cultivation |
+| **Paths** | **Primary:** Body Refining *(via Iron Reed Body)*, Spirit Awakening · **Open:** Qi Cultivation, Chakra |
 | **Core Loop** | Refresh Focus via **Gather the Current**, turn aside melee blows and grapples with **Flowing Response**, attach **Response** secondary effects to throw or disarm attackers, and bend enemy strikes into their own allies |
 
 ### Dao Profile
@@ -18,7 +18,7 @@
 ## Core Flowing River Rules
 
 - **Martial Timing (Not Water Magic):** Way of the Flowing River operates through body angle, leverage, breath, and momentum—not conjured water.
-- **Key Ability:** Choose **Strength or Dexterity** when learning this Aspect (your Body Refining key ability for Body Refining; WIS for Spirit Awakening; INT/CHA for Qi Cultivation).
+- **Key Ability:** Choose **Strength or Dexterity** when learning this Aspect (your Body Refining key ability for Body Refining; WIS for Spirit Awakening; INT/CHA for Qi Cultivation, CON/WIS for Chakra).
 - **Response Tag:** Apply **1 Response talent** to each successful **Flowing Response** (triggered when the incoming attack misses or the shove/grapple/save fails to control you; target must be within natural reach and ≤ 1 size larger if moved).
 
 ---

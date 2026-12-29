@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Power / Boundary Aspect (Glass Surfaces, Faultline Marks, Refraction & Razor Shards) |
 | **Qi Expression** | Primary: Glass Qi · Supporting: Fire-Refined Sand Qi, Reflection Qi, Fragile-Clarity Qi |
-| **Paths** | **Primary:** Body Refining *(via Glass-Bone Body)*, Qi Cultivation, Spirit Awakening |
+| **Paths** | **Primary:** Body Refining *(via Glass-Bone Body)*, Qi Cultivation, Spirit Awakening · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | **Temper** bodies, gear, or floating panes into **Glass Surfaces**, brand foes with **Faultline Marks** via **Glass Shard** and **Faultline Strike**, and spend marks to refract attacks, slice through weaknesses, or shatter panes |
 
 ### Dao Profile

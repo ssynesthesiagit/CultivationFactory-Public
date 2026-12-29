@@ -31,6 +31,8 @@ import json
 import re
 from pathlib import Path
 
+from path_keys import BY_SHORT_NAME
+
 APP = Path(__file__).resolve().parents[1]
 CATALOG_PATH = "authority/Tianxia_Mundane_Equipment_Catalog_R1.json"
 BACKGROUND_AUTHORITY_PATH = "non_aspect_authority/authority/Background_Core_Authority_v1.json"
@@ -264,7 +266,7 @@ FORTUNE_ROLL = [  # (lowest d20 result, multiplier, label)
 
 # Path kits (Book 1 ch.12, Path Starting Kits).  Entries use the same specification language.
 PATH_KITS = {
-    "tianxia.path.body_refining": {
+    BY_SHORT_NAME["Body"]: {
         "model": "5.5e Fighter/Monk",
         "option_a": [
             "Lacquered Lamellar",
@@ -276,7 +278,7 @@ PATH_KITS = {
         "option_a_coin_cc": 100,
         "option_b_coin_cc": 1550,
     },
-    "tianxia.path.qi_cultivation": {
+    BY_SHORT_NAME["Qi"]: {
         "model": "5.5e Wizard/Sorcerer",
         "option_a": [
             "Lacquered Leather",
@@ -287,7 +289,7 @@ PATH_KITS = {
         "option_a_coin_cc": 50,
         "option_b_coin_cc": 550,
     },
-    "tianxia.path.spirit_awakening": {
+    BY_SHORT_NAME["Spirit"]: {
         "model": "5.5e Cleric/Druid",
         "option_a": [
             "Gun (Staff) | Lian (Sickle)",
@@ -299,6 +301,7 @@ PATH_KITS = {
         "option_b_coin_cc": 500,
     },
 }
+PATH_KITS[BY_SHORT_NAME["Chakra"]] = PATH_KITS[BY_SHORT_NAME["Body"]]
 
 
 def sha256_file(path: Path) -> str:

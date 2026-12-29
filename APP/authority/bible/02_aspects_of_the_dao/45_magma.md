@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Restricted Elemental Power Aspect (Molten Terrain, Obsidian Armor, Volcanic Siege & Mantle Eruptions) |
 | **Qi Expression** | Primary: Magma Qi · Supporting: Fire Qi, Earth Qi, Pressure Qi, Obsidian Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Conditional:** Body Refining *(via Volcanic Body)*, Spirit Awakening *(via Furnace-Soul Awakening)* |
+| **Paths** | **Primary:** Qi Cultivation · **Conditional:** Body Refining *(via Volcanic Body)*, Spirit Awakening *(via Furnace-Soul Awakening)*, Chakra *(with a teacher)* |
 | **Core Loop** | Pool **Molten Terrain**, harden crust into **Obsidian Terrain** for cover and traps, build **Heat Pressure**, and shatter fortresses with volcanic eruptions |
 
 ### Dao Profile

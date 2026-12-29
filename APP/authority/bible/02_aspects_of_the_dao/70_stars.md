@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Restricted Celestial Power Aspect (Star Anchors, Stellar Marks, Starlight Strikes, Astral Navigation & Falling Stars) |
 | **Qi Expression** | Primary: Star Qi · Supporting: Light Qi, Fate Qi, Distance Qi, Memory Qi |
-| **Paths** | **Primary:** Spirit Awakening · **Open:** Qi Cultivation · **Conditional:** Body Refining *(via Star-Blooded Body)* |
+| **Paths** | **Primary:** Spirit Awakening · **Open:** Qi Cultivation · **Conditional:** Body Refining *(via Star-Blooded Body)* · **Foreign:** Chakra |
 | **Core Loop** | Stay **Aligned** via Open Sky or **Star Anchors**, tag foes with **Stellar Marks**, rain **Starbolts** and **Comet Spears** along **Constellation Lines**, and call down **Heaven-Falling Stars** |
 
 ### Dao Profile

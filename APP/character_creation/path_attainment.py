@@ -1,12 +1,9 @@
 """Versioned initial-creation attainment; global milestones remain separate."""
 from copy import deepcopy
 
+from path_keys import PATHS
 
-CANONICAL_PATH_IDS = (
-    "tianxia.path.body_refining",
-    "tianxia.path.qi_cultivation",
-    "tianxia.path.spirit_awakening",
-)
+CANONICAL_PATH_IDS = tuple(PATHS)
 
 
 def native_path_progressions(path_records, cl):

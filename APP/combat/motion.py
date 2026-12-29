@@ -506,7 +506,11 @@ def opportunity_disadvantage(engine: Any, attacker: Any, target: Any) -> list[di
     """The target's rows that give this Opportunity Attack against it Disadvantage."""
     from .typed_reactions import opportunity_trigger
 
-    return _active(engine, target, "oa_disadvantage") if opportunity_trigger(engine, attacker, target) else []
+    if not opportunity_trigger(engine, attacker, target):
+        return []
+    if source := target.turn_flags.get("step_disadvantage"):
+        return [{"feature_id": source}]
+    return _active(engine, target, "oa_disadvantage")
 
 
 _SCOPE = ContextVar("move_attack_traits", default=None)

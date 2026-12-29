@@ -22,7 +22,7 @@ from typing import Any, Callable, Iterator
 from combat.busy import busy
 from combat.table_advance import base_ability_index
 from creatures.peoples import HALF_SPIRIT
-from factory_authoring import names
+from factory_authoring import names, path_access
 from factory_authoring.starting_kits import background_kit, item_definition, kit_places
 from factory_authoring.treasure_weapons import chassis_options
 from path_keys import key_options
@@ -45,7 +45,8 @@ WHAT MAKES A GOOD ONE
 HOW A FIGHT WORKS
 - The board has squares of 5 feet, a walk is 30 feet. Each turn brings one Action and one Bonus Action, each round one Reaction, and only one art that needs Concentration can run at a time.
 - Arts are paid from a pool that grows with the level and the main ability. Attacks and saves of the arts use the main ability, so it is always the highest score.
-- Body Refining: main ability STR, DEX or CON. Most HP. Fights with weapons or bare hands, up close or with a bow, later with several blows a turn. Light and medium armour, shields, or a hardened body without any. The only path that is good with weapons.
+- Chakra: main ability CON or WIS. Open Wheels for movement, melee, defense, healing and control. No Subpath.
+- Body Refining: main ability STR, DEX or CON. Most HP. Fights with weapons or bare hands, up close or with a bow, later with several blows a turn. Light and medium armour, shields, or a hardened body without any. Strong with weapons.
 - Qi Cultivation: main ability INT or CHA. The longest reach and the widest: bolts, walls, storms, seals, music and pills that strike from across the board. Light armour, fewer HP, and a weapon is only for show.
 - Spirit Awakening: main ability WIS. Works from afar on minds, souls, dreams, fate, spirits and beasts: curses that no armour stops, companions, blessings that keep others alive. No armour, fewer HP, and a weapon is only for show.
 
@@ -63,7 +64,7 @@ DEED | the idea once more in other plain words, as something one sees them do in
 ASPECT | the Aspect whose line lets one do that very thing. What they do counts, not where or in what mood: who calls wolves out of the snow needs an Aspect of beasts, not of ice
 {second}CONCEPT | who this is, in one sentence of at most 35 words that a player would repeat to a friend: everything the idea names is in it, and it becomes one particular person with a trade, an oddity and something they want. Without a name, and without words from the game
 PEOPLE | Human. Another only where the idea itself says that this is no ordinary human: {peoples}
-PATH | one the Aspect belongs to, or another where the idea needs it: Body Refining where the deed is done with a weapon or the body, Qi Cultivation where power flies from the hands, Spirit Awakening where minds, souls, beasts or fate are moved
+PATH | one the Aspect belongs to, or another where the idea needs it: Body Refining where the deed is done with a weapon or the body, Qi Cultivation where power flies from the hands, Spirit Awakening where minds, souls, beasts or fate are moved, Chakra for the seven Wheels
 WHY PATH | what in this person made them walk that path and no other, in at most 15 plain words
 ABILITIES | all six from highest to lowest: the main ability of the path, then CON and DEX, because they are HP and AC and nobody lives long without them, then what this person is good at
 BACKGROUND | the life they come from, and the art it left them. The main ability has to be one of its three: {lives}
@@ -298,11 +299,10 @@ class Character:
             self.order = order
             self.talk = ["Go on with this character.\n" + self.so_far(self.draft), "PLAN | " + story["fights"]]
             return
-        aspects = one_of(name for name, one in known["aspects"].items() if same("aspect", one))
         lives = {name: life for name, life in known["lives"].items() if all(same(slot, life[slot][0]) for slot in ("background", "background_talent"))}
         text = lambda part, shape: json.dumps(" ".join(story[part].split())) if part in story else shape
         peoples = [name for name, one in known["peoples"].items() if all(same(slot, picked[0]) for slot, picked in one.items())]
-        ways, rules, weapons, raising = [], [], {}, {}
+        ways, rules, weapons, raising = {}, [], {}, {}
         for number, path in enumerate(path for path in known["paths"] if same("path", path["id"])):
             mains = []
             for main in path["keys"]:
@@ -318,11 +318,19 @@ class Character:
                         weapons.update(carried)
                     rules.append(f"life{number}{main} ::= " + " | ".join(f'{one_of(whose)} "\\nWEAPON | " {one_of(held)}' for held, whose in armed.items()))
                     mains.append(f'({json.dumps(", ".join(order)) if order else json.dumps(main) + ' ", " ability' * 5} "\\nBACKGROUND | " life{number}{main})')
-            ways.append(f'"{path["name"]}\\nWHY PATH | " said "\\nABILITIES | " ({" | ".join(mains)})')
+            ways[path["id"]] = f"path{number}"
+            rules.append(f'path{number} ::= "{path["name"]}\\nWHY PATH | " said "\\nABILITIES | " ({" | ".join(mains)})')
         others = 1 + self.draft["level"] // 8 if trained else 0
         second = f'"\\nSECOND | " {' "; " '.join([one_of(known["aspects"])] * others)} ' if trained else ""
         origins = [name for name, one in known["origins"].items() if same("origin", one)]
-        shape = (f'"DEED | " said "\\nASPECT | " {aspects} {second}"\\nCONCEPT | " {text("concept", "said")} "\\nPEOPLE | " {one_of(peoples)} "\\nPATH | " ({" | ".join(ways)}) '
+        groups = {}
+        for name, aspect in known["aspects"].items():
+            paths = tuple(rule for key, rule in ways.items() if path_access.can_learn(aspect, [key], taught=True))
+            if paths and same("aspect", aspect):
+                groups.setdefault(paths, []).append(name)
+        rules.append(f'life ::= {second}"\\nCONCEPT | " {text("concept", "said")} "\\nPEOPLE | " {one_of(peoples)} "\\nPATH | "')
+        routes = " | ".join(f'{one_of(names)} life ({" | ".join(paths)})' for paths, names in groups.items())
+        shape = (f'"DEED | " said "\\nASPECT | " ({routes}) '
                  f'"\\nFIGHTS | " {text("fights", "told")} "\\nORIGIN | " {one_of(origins)} "\\nWHY ORIGIN | " said\nability ::= {one_of(ABILITIES)}\n' + "\n".join(rules))
         here: dict[str, Any] = {}
 
@@ -406,6 +414,12 @@ class Character:
         """The arts, the school and the later gains, chosen together with their printed texts in view."""
         menus, picks, level = self.rules.menus, self.draft["choices"], self.draft["level"]
         waiting = self.open()
+        # Open the Wheels before asking which Foundation can sit on one of them.
+        openings = [name for name, slot in waiting.items() if slot.get("told") == "open_wheels"]
+        if openings:
+            wheels = random.sample(waiting[openings[0]]["options"], len(openings))
+            self.put("path", {name: [wheel["id"]] for name, wheel in zip(openings, wheels)})
+            waiting = self.open()
         more, lines, shape, take = [], [], ['"PLAN | " told'], {"PLAN": self.why("arts")}
 
         def one_choice(tag: str, slot: dict, title: str, hint: str) -> None:

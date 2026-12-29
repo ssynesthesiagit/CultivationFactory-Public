@@ -133,7 +133,7 @@
     "Saturating",
     "Resource Recovery"
    ],
-   "text": "Regain expended CP, Stamina, or Resonance equal to your Proficiency Bonus.\nA creature can regain a Path resource from this pill only once per Short Rest, even if it consumes additional copies."
+   "text": "Regain expended Stamina, Qi, Resonance, or Chakra Points equal to your Proficiency Bonus.\nA creature can regain a Path resource from this pill only once per Short Rest, even if it consumes additional copies."
   },
   {
    "activation": "Action",
@@ -183,7 +183,7 @@
     "Saturating",
     "Resource Recovery"
    ],
-   "text": "Regain expended CP, Stamina, or Resonance equal to twice your Proficiency Bonus.\nYou can also immediately repeat one saving throw against an effect that prevents you from spending that resource, corrupts your circulation, or imposes a cultivation-related condition that normally permits repeated saves.\nA creature can benefit from this elixir only once per Long Rest."
+   "text": "Regain expended Stamina, Qi, Resonance, or Chakra Points equal to twice your Proficiency Bonus.\nYou can also immediately repeat one saving throw against an effect that prevents you from spending that resource, corrupts your circulation, or imposes a cultivation-related condition that normally permits repeated saves.\nA creature can benefit from this elixir only once per Long Rest."
   },
   {
    "activation": "Bonus Action",
@@ -864,7 +864,7 @@
     "Saturating",
     "Resource Recovery"
    ],
-   "text": "Up to six creatures that remain within 15 feet for the full Short Rest regain expended CP, Stamina, or Resonance equal to their Proficiency Bonus.\nEach affected creature counts as having consumed one Saturating consumable.\nA creature can benefit from this incense only once per Long Rest."
+   "text": "Up to six creatures that remain within 15 feet for the full Short Rest regain expended Stamina, Qi, Resonance, or Chakra Points equal to their Proficiency Bonus.\nEach affected creature counts as having consumed one Saturating consumable.\nA creature can benefit from this incense only once per Long Rest."
   },
   {
    "activation": "Action; burns for 10 minutes",
@@ -1390,7 +1390,7 @@
    "tags": [
     "Injury Poison"
    ],
-   "text": "A creature damaged by the coated weapon makes a DC 15 Constitution saving throw.\nOn a failed save, it takes `4d8` poison damage, loses expended or available CP, Stamina, or Resonance equal to its Proficiency Bonus, and cannot regain that resource until the end of its next turn.\nOn a successful save, it takes half damage and loses no resource.\nThis poison cannot reduce a resource below 0."
+   "text": "A creature damaged by the coated weapon makes a DC 15 Constitution saving throw.\nOn a failed save, it takes `4d8` poison damage, loses expended or available Stamina, Qi, Resonance, or Chakra Points equal to its Proficiency Bonus, and cannot regain that resource until the end of its next turn.\nOn a successful save, it takes half damage and loses no resource.\nThis poison cannot reduce a resource below 0."
   },
   {
    "activation": "Action to spread over a 5-foot square or object",
@@ -6486,7 +6486,7 @@
     "line_end": 1809,
     "line_start": 1803
    },
-   "text": "The kettle prepares six servings of meridian-clearing tea during a Short or Long Rest using herbs worth 1 Mid-Grade Spirit Stone.\nA creature can drink one serving during that rest to regain expended CP, Stamina, or Resonance equal to its Proficiency Bonus.\nA creature can benefit from the kettle only once per Long Rest.\nFor 1 hour after drinking, the creature has Advantage on saving throws against effects that would prevent it from spending its Path resource or that would corrupt its circulation.",
+   "text": "The kettle prepares six servings of meridian-clearing tea during a Short or Long Rest using herbs worth 1 Mid-Grade Spirit Stone.\nA creature can drink one serving during that rest to regain expended Stamina, Qi, Resonance, or Chakra Points equal to its Proficiency Bonus.\nA creature can benefit from the kettle only once per Long Rest.\nFor 1 hour after drinking, the creature has Advantage on saving throws against effects that would prevent it from spending its Path resource or that would corrupt its circulation.",
    "treasure_id": "tianxia.treasure.wondrous.116.clean_meridian_tea_kettle",
    "value_gt": 2000
   },

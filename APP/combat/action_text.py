@@ -505,6 +505,8 @@ def _distance(value: Any) -> str:
     words = {"speed": "its Speed", "half_speed": "half its Speed", "half_fly_speed": "half its Fly Speed", "2*speed": "twice its Speed", "rest_of_move": "the rest of its movement",
              "half_trigger": "half as far as it was moved", "trigger_damage": "as far as it would have been moved",
              "2*trigger_damage": "twice as far as it fell", "any": "any distance"}
+    if isinstance(value, str) and value.startswith("speed+"):
+        return f"its Speed plus {value[6:]} feet"
     return words.get(value) or (f"{int(value)} feet" if value else "")
 
 
@@ -522,6 +524,10 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
     from .display_values import display_formula_value
     from .typed_amounts import by_cl
 
+    # Catalogue previews carry the reader's numbers but no compiled source.
+    if "source" not in typed and (numbers := typed.get("numbers")) and "cl" in numbers and "pb" in numbers:
+        from .wheel_moves import fill_form, form_values
+        effect = fill_form(effect, form_values(numbers["cl"], numbers["pb"]))
     kind = str(effect.get("type") or "")
     when = _when(effect, who=who)
 

@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Secret Power Aspect (Debt & Grace Imprints, Oaths, Red Threads & Karmic Retribution) |
 | **Qi Expression** | Primary: Consequence Qi · Supporting: Debt Qi, Oath Qi, Fate Qi, Judgment Qi |
-| **Paths** | **Primary:** Spirit Awakening · **Open:** Qi Cultivation · **Conditional:** Body Refining *(via Karmic Body Insight)* |
+| **Paths** | **Primary:** Spirit Awakening · **Open:** Qi Cultivation · **Conditional:** Body Refining *(via Karmic Body Insight)*, Chakra *(with a teacher)* |
 | **Core Loop** | **Witness** meaningful deeds and tag **Debt** or **Grace Imprints** via **Record the Deed**, spend Imprints to punish harm or shield sacrifice, bind clear **Oaths**, and call down **Heavenly Retribution** |
 
 ### Dao Profile

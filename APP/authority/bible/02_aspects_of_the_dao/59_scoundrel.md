@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial Trickery & Conceptual-Theft Aspect (Dirty Tricks, Pickpocketing, Mid-Swing Disarms, Empty-Sleeve Hand & Stealing Reliances) |
 | **Qi Expression** | Primary: Exploit Qi · Supporting: Shadow Qi, Wind Qi, Luck Qi, Dui-Exchange Qi |
-| **Paths** | **Primary:** Body Refining · **Open:** Qi Cultivation, Spirit Awakening |
+| **Paths** | **Primary:** Body Refining · **Open:** Qi Cultivation, Spirit Awakening · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | Land **Dirty Trick** or **Steal** via **Scoundrel Checks**, pile on **Trick Talents** and **Exploited Openings**, reach across battlefields with **Empty-Sleeve Hand**, and rob enemies of voices, talents, and decisive rolls |
 
 ### Dao Profile

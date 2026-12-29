@@ -212,6 +212,9 @@ def normalize_map(document: dict[str, Any]) -> dict[str, Any]:
         points_total += len(points)
         walls.append({"id": str(wall.get("id") or f"wall-{index + 1}")[:40], "shape": shape, "points": points,
                       "filled": bool(wall.get("filled", shape != "line")), "blocks": blocks})
+        if wall.get("material"):
+            from .terrain_materials import material_tag
+            walls[-1]["material"] = material_tag(wall["material"])
         if wall.get("look") in WALL_LOOKS:
             walls[-1]["look"] = wall["look"]
         if wall.get("from_props"):
@@ -512,7 +515,7 @@ def _props(rows: Any, width: int, height: int) -> tuple[list[dict[str, Any]], di
         elif look["sight"] == "blocks" and wide:
             reach = max(wide, high) / 2
             standing["walls"].append({"id": f"prop-{len(props)}", "shape": "circle", "points": [[x, y], [min(x + reach, width), y]] if x + reach <= width else [[x, y], [x - reach, y]],
-                                      "filled": True, "blocks": "sight_and_movement", **base})
+                                      "filled": True, "blocks": "sight_and_movement", "material": look["material"], **base})
         elif look["sight"] == "low":
             cos, sin = math.cos(math.radians(turn)), math.sin(math.radians(turn))
             reach = math.ceil(math.hypot(wide, high) / 2) + 1
@@ -992,6 +995,10 @@ def to_battlefield(document: dict[str, Any]) -> dict[str, Any]:
     regions: list[dict[str, Any]] = []
     from .terrain_materials import EDITOR_MATERIALS
 
+    def matter(wall: dict[str, Any]) -> str:
+        """What a wall is made of: its own word for it, or its picture's (a wall without one is drawn in stone)."""
+        return wall.get("material") or WALLS.get(wall.get("look"), WALLS["wall_stone"])["material"]
+
     def tag_region(region_id: str, sight_class: str) -> None:
         # The structured sight class the client reads; never inferred from the description text.
         for row in regions:
@@ -1037,6 +1044,7 @@ def to_battlefield(document: dict[str, Any]) -> dict[str, Any]:
         solid=wall['blocks']=='sight_and_movement'
         region('wall.line.'+wall['id'], 'BLOCKED' if solid else 'SIGHT_BLOCKED', cells,
                0 if solid else 1, 'Wall: blocks sight along its centre line and ends.')
+        regions[-1]['material'] = matter(wall)
         regions[-1]['sight_class'] = wall.get('sight_class', 'wall')
         if 'occluder' in wall:
             regions[-1]['occluder'] = occluder_mode(wall)
@@ -1058,6 +1066,7 @@ def to_battlefield(document: dict[str, Any]) -> dict[str, Any]:
             region("wall.height." + wall["id"], "BLOCKED" if solid else "SIGHT_BLOCKED", cells,
                    0 if solid else 1, f"{label}: {wall['height_ft']} ft. high.")
             regions[-1]["height_ft"] = wall["height_ft"]
+            regions[-1]["material"] = matter(wall)
             if 'handholds' in wall:
                 regions[-1]['handholds'] = int(wall['handholds'])
             regions[-1]['sight_class'] = wall.get('sight_class', 'wall')
@@ -1068,6 +1077,7 @@ def to_battlefield(document: dict[str, Any]) -> dict[str, Any]:
         region(f"roof.wall.{wall['id']}.{roof_height}", 'BLOCKED' if solid else 'SIGHT_BLOCKED',
                cells, 0 if solid else 1, f"Building wall: {roof_height} ft. high, up to its roof.")
         regions[-1]['height_ft'] = roof_height
+        regions[-1]['material'] = matter(wall)
         if 'handholds' in wall:
             regions[-1]['handholds'] = int(wall['handholds'])
         regions[-1]['sight_class'] = wall.get('sight_class', 'wall')
@@ -2984,6 +2994,10 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
         return [row for row in other if str(row.get("subsection") or "") == sub]
 
     path = [entry(row, row.get("subsection") or "Path", combat=False) for row in sections.get("path_subpath") or []]
+    for rank, names in (sheet.get("path_and_subpath") or {}).get("wheels", {}).items():
+        if names:
+            path.append(entry({"record_id": "wheels." + rank, "display_name": rank.title() + " Wheel" + ("s" if len(names) > 1 else ""),
+                               "full_description": ", ".join(names).title()}, "Path", combat=False))
     path += sorted((entry(row, "Path feature") for row in (sections.get("path_features") or []) + (sections.get("advancement_features") or [])),
                    key=lambda item: (item["cl"] or 0, item["name"]))
     # The sheet's own "Foundation" row (above) only carries the short description; list its

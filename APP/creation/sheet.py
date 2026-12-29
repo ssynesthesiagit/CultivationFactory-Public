@@ -4,6 +4,7 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Any
 
+from path_keys import PATHS
 from app.core import canonical_json
 from character_creation.constructed_arts.records import construct_starting_kit
 from character_creation.feature_choices import contracts, creation_features
@@ -264,7 +265,7 @@ def levels(rules: Any, saved: dict[str, Any], choices: dict[str, list[str]], spa
         stood = {path_id: stood.get(path_id, 0) + len(levels) for path_id, levels in passed.items()}
         if {*stood.values()} != {cl}:
             row["path_levels"] = stood
-        row["subpaths"] = {path_id: choices[f"subpath:{path_id}"][0] for path_id, levels in passed.items() if 3 in levels and choices.get(f"subpath:{path_id}")}
+        row["subpaths"] = {path_id: choices[f"subpath:{path_id}"][0] for path_id, levels in passed.items() if choices.get(f"subpath:{path_id}") and PATHS[path_id]["subpath_levels"][0] in levels}
         subpaths = {**subpaths, **row["subpaths"]}
         if cl == max(5, span[0]) and choices.get("foundation"):
             foundation_id = choices["foundation"][0]

@@ -1,4 +1,4 @@
-# Foundations — Rules & Complete Catalog (54 Authoritative Foundations)
+# Foundations — Rules & Complete Catalog (90 Authoritative Foundations)
 
 A **Foundation** is the innate spiritual vessel, sacred physique, bloodline imprint, karma-knot, or mortal flaw your cultivator carries from birth or early awakening. Unlike a **Cultivation Method** (which can be learned or changed), your Foundation defines the deep terrain your cultivation grows out of.
 
@@ -13,6 +13,12 @@ A **Foundation** is the innate spiritual vessel, sacred physique, bloodline impr
 - **Strained Foundations:** Qi deviation, a broken breakthrough or a grave wound can strain a Foundation. Its powers fall silent until one of its **Repair Practices** mends it. What it gave the body, Hit Points and CP, stays.
 
 - **Harmony With Methods:** Your Primary Method's **Foundation Shape** determines whether it nourishes, stabilizes, or strains your Foundation.
+
+### Chakra Foundations
+
+You need Chakra CL 1 to use a Chakra Foundation. Choose its **seated Wheel** from the entry when you take it. Before Chakra CL 5, reserve one of your first two openings for that Wheel. You can use the other features of an active Foundation while the Wheel is closed. A rare early *Forming* Foundation still follows Handbook Chapter 8. At Chakra CL 5 the seat becomes your **Foundation Wheel**. If you already have a Foundation Wheel, it must match the seat.
+
+A secondary fit or Legal Aspect describes compatibility. You still need the usual access to learn an Aspect. For a benefit tied to your seated Wheel, use only the Move of the Wheel you chose. If one event lets you spend and gain a point, resolve the spend first using a point you already held. Perfected start-of-turn grants are separate from the ordinary gain limit. For **PB d6**, roll one d6 per point of your Proficiency Bonus, and likewise for other dice.
 
 
 ---
@@ -75,6 +81,42 @@ A **Foundation** is the innate spiritual vessel, sacred physique, bloodline impr
 | 52 | **Cracked-Jade Vessel** | Minor | Body Refining, Qi Cultivation or Spirit Awakening | none | Hybrid |
 | 53 | **Red-Thread Twin Soul** | Rare | Spirit Awakening and Body Refining | Qi Cultivation | Support / Striker |
 | 54 | **Spilled-Wine Meridians** | Minor | Body Refining or Spirit Awakening | Qi Cultivation | Mobility / Defender |
+| 55 | **Moon-Moth Dream Eye** | Major | Chakra | Spirit Awakening | Scout / Defender |
+| 56 | **Tiger Furnace Stomach** | Major | Chakra | Body Refining | Defender / Striker |
+| 57 | **Jade Orchard Heart** | Major | Chakra | Qi Cultivation, Spirit Awakening | Recovery |
+| 58 | **Living Stone Imbuer Palm** | Major | Chakra | Body Refining, Qi Cultivation | Support / Striker |
+| 59 | **Serpent-Moon Venom Veins** | Major | Chakra | Qi Cultivation | Controller / Recovery |
+| 60 | **Honey-Thunder Command Throat** | Major | Chakra | Spirit Awakening | Support / Controller |
+| 61 | **Black Jaguar Shadow Pelt** | Major | Chakra | Body Refining | Scout / Striker |
+| 62 | **Crowned Banyan Breath** | Mythic | Chakra | Spirit Awakening, Qi Cultivation | Defender / Support |
+| 63 | **Monsoon Drum Lung** | Major | Chakra | Spirit Awakening | Support / Controller |
+| 64 | **River-Crocodile Death-Roll Spine** | Major | Chakra | Body Refining | Controller / Striker |
+| 65 | **Firefly Ancestor Lantern** | Major | Chakra | Spirit Awakening | Recovery / Support |
+| 66 | **Emerald Scarab Shell** | Major | Chakra | Body Refining | Defender |
+| 67 | **Lotus-Silkworm Renewal Cocoon** | Major | Chakra | Qi Cultivation, Spirit Awakening | Recovery / Defender |
+| 68 | **Ironwood Root Oath Bones** | Major | Chakra | Body Refining | Defender / Controller |
+| 69 | **Laughing Fever Monkey Tail** | Major | Chakra | Body Refining | Mobility / Controller |
+| 70 | **Pearl River Mirror Skin** | Major | Chakra | Spirit Awakening | Defender / Controller |
+| 71 | **Golden Bee Hive Heart** | Major | Chakra | Spirit Awakening, Qi Cultivation | Support / Recovery |
+| 72 | **Obsidian Toad Gall** | Major | Chakra | Qi Cultivation | Defender / Striker |
+| 73 | **White Crane Wind Tendons** | Major | Chakra | Body Refining | Mobility / Defender |
+| 74 | **Red Lotus War Dance Blood** | Major | Chakra | Body Refining, Spirit Awakening | Striker / Support |
+| 75 | **Blue Morpho Veil Wings** | Major | Chakra | Spirit Awakening, Qi Cultivation | Mobility / Controller |
+| 76 | **Thunder Orchid Marrow** | Major | Chakra | Qi Cultivation, Body Refining | Recovery / Striker |
+| 77 | **Jade Ant Legion Nerves** | Major | Chakra | Body Refining, Qi Cultivation | Support / Controller |
+| 78 | **Eclipse Python Crown Coil** | Mythic | Chakra | Spirit Awakening, Body Refining | Controller / Defender |
+| 79 | **Crimson Macaw Voice Plumes** | Major | Chakra | Spirit Awakening, Qi Cultivation | Support / Controller |
+| 80 | **Black Lotus Hunger Navel** | Major | Chakra | Qi Cultivation, Spirit Awakening | Recovery / Striker |
+| 81 | **Rainforest Colossus Shoulders** | Major | Chakra | Body Refining | Defender / Mobility |
+| 82 | **Thousand-Spider Silk Nerves** | Major | Chakra | Spirit Awakening, Qi Cultivation | Controller / Support |
+| 83 | **Amber Mosquito Blood Needle** | Major | Chakra | Body Refining, Qi Cultivation | Striker / Recovery |
+| 84 | **Glass Frog Transparent Veins** | Major | Chakra | Spirit Awakening, Body Refining | Mobility / Support |
+| 85 | **Kapok Sky-Root Crown** | Major | Chakra | Body Refining, Qi Cultivation | Defender / Mobility |
+| 86 | **Scarlet Salamander Regrowth Tail** | Major | Chakra | Body Refining, Qi Cultivation | Recovery / Defender |
+| 87 | **Silver Termite Hollow Palace** | Major | Chakra | Qi Cultivation, Body Refining | Controller / Defender |
+| 88 | **Red Mantis Blade Arms** | Major | Chakra | Body Refining | Striker / Controller |
+| 89 | **Moon-Tapir Dream Stomach** | Major | Chakra | Spirit Awakening | Recovery / Support |
+| 90 | **Mangrove Tide-Walker Knees** | Major | Chakra | Body Refining, Qi Cultivation | Mobility / Support |
 
 ---
 
@@ -3887,7 +3929,7 @@ A small hard knot in each wrist beats in time with your heart until you hit some
 
 There is a seat of judgement in your belly, another behind the breastbone and a third between the eyes. Each has a perfectly good reason why it ought to be in charge. When all three agree, even a binding laid by somebody else can come undone.
 
-- **In Short:** For walkers of all three Paths. Spend from each and the court opens: your saves hold, hits throw enemies back, and even a stunned friend is set free.
+- **In Short:** For walkers of Body Refining, Qi Cultivation and Spirit Awakening. Spend from each and the court opens: your saves hold, hits throw enemies back, and even a stunned friend is set free.
 - **Visible Sign:** Three short strokes appear in red across your palm, one at a time.
 - **Warning / Cost:** When you fail a Wisdom save, you lose your Joint Seal and the court closes.
 
@@ -4063,7 +4105,7 @@ A hairline crack runs through the jade partitions that keep your strengths apart
 - **Awakened:**
   - **Thick Walls:** Your maximum Hit Points increase by your Proficiency Bonus.
   - **Generate Jade Bead:** Once per round, after a listed event resolves, gain 1 Jade Bead if you have none.
-  - **Tip the Vessel:** *Bonus Action*, spend 1 Jade Bead. Regain 1 CP in a Path pool of your choice: Stamina, Qi or Resonance. It need not be the pool you spent from. Roll a number of d4s equal to your Proficiency Bonus. Gain temporary Hit Points equal to the total + your Path key ability modifier. If you are Bloodied, you also have Advantage on your next Constitution save before the start of your next turn.
+  - **Tip the Vessel:** *Bonus Action*, spend 1 Jade Bead. Regain 1 CP in a Path pool of your choice: Stamina, Qi, Resonance or Chakra Points. It need not be the pool you spent from. Roll a number of d4s equal to your Proficiency Bonus. Gain temporary Hit Points equal to the total + your Path key ability modifier. If you are Bloodied, you also have Advantage on your next Constitution save before the start of your next turn.
   - **Splinter Through:** When you hit a hostile creature with a technique of this Foundation or it fails a save against one, spend 1 Jade Bead. Deal 1d4 extra slashing damage per point of your Proficiency Bonus. If you are Bloodied, the creature also cannot take Reactions until the start of your next turn.
 - **Refined:**
   - **Refined: A Wider Seam:** Add your Proficiency Bonus to the temporary Hit Points from Tip the Vessel and to the extra damage from Splinter Through.
@@ -4258,5 +4300,2752 @@ Drink spoiled your channels before a teacher ever opened them. Now a breath sent
 ### Lineage Hooks
 - **Lineage: Auntie Pan:** She threw a tax collector out of her kitchen without letting go of the dough. She died rich and left the shop to whoever can do it again.
 - **Lineage: The New Collector:** His son bought the building opposite. He keeps a bow trained on the kitchen door.
+
+---
+
+## 55. Moon-Moth Dream Eye
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Spirit Awakening · **Role:** Scout / Defender · **Default Stage:** Awakened · **Seated Wheel:** Eye
+
+> *Duck when I yawn. I saw this bit last night.*
+
+A moth sleeps in the hollow above your nose, its wings folded over your eyes. A knife slides out of a sleeve on one wing just before the real one appears.
+
+- **In Short:** Pick out a dangerous enemy before it strikes. Your warning spoils its aim, and the dust on its sleeves shows your friends where to shoot.
+- **Visible Sign:** A pair of pale crescents opens across your brow when you blink.
+- **Warning / Cost:** You can spend all morning looking for the man in the blue coat from last night's dream.
+
+### Resource
+- **Name:** Omen
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Gain 1 Omen when you roll Initiative, use Pulse Reading on a hostile creature, hit one with a technique of this Foundation or use your seated Wheel’s Move (Tiger's Mark). Refresh the Omen if held.
+- **Timing:** after the trigger resolves
+- **Frequency:** once per round from the triggers above
+- **Expiry:** end of your next turn
+- **Same Event:** Cannot be spent on the same event that generated it.
+- **Spends:**
+  - Wake the Sleeper
+  - Dust in the Cut
+
+### Features
+- **Awakened:**
+  - **Light Sleeper:** Add your Proficiency Bonus to Initiative and gain Advantage on saves against being Charmed or put to sleep.
+  - **First Wing:** *No Action*, when you roll Initiative, use your seated Wheel’s Move or gain an Omen from a hit, choose one hostile creature you see within 60 feet. Until its next turn ends, the moths mark it, denying it the benefits of being Invisible and giving its first attack roll Disadvantage.
+  - **Wake the Sleeper:** *Reaction*, before a creature within 60 feet marked by First Wing rolls an attack, spend 1 Omen. Subtract your Proficiency Bonus from the roll. If it misses, the target may move up to 15 feet without provoking Opportunity Attacks.
+  - **Dust in the Cut:** *No Action*, when you hit a hostile creature within 60 feet with a technique of this Foundation, spend 1 Omen. Deal PB d6 extra Psychic damage and give the next attack against it Advantage before your next turn starts.
+- **Refined:**
+  - **Refined: Both Wings:** First Wing can pick two different creatures at once. Wake the Sleeper subtracts your Chakra key ability modifier as well.
+  - **Refined: Waking Proof:** When you use Dust in the Cut on a creature marked by First Wing, it also loses its Reactions until your next turn starts. On a miss with Wake the Sleeper, the target may take a willing ally within 5 feet along on its move, keeping the ally within 5 feet without provoking Opportunity Attacks.
+- **Perfected:**
+  - **Perfected: The Night Before:** A pale wing opens over the field, showing every archer where the strings will snap. Once per long rest, as a Bonus Action, spread it for 1 minute. At the start of each of your turns gain 1 Omen and apply First Wing to every hostile creature you see within 40 feet. The first time each of those creatures misses an attack before your next turn starts, it takes PB d6 Psychic damage and the intended target may move up to 15 feet without provoking Opportunity Attacks.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Dreams
+  - Way of the Hidden Eye
+  - Way of Illusion
+  - Way of Shadow
+  - Way of Pressure Points
+  - Way of Weapons
+  - Way of Music
+  - Way of Spirit Companions
+  - Way of Predator
+  - Way of Phasing
+
+### Risks
+- **Burdens:**
+  - **Moth-Dust Eye:** You rub yellow dust from your lids well past noon.
+- **Hidden Injuries:**
+  - **Sleepless Pollen Scar:** Two moons hang over every road, and Wake the Sleeper fails until mended.
+- **Strains:**
+  - **Blurred Waking:** The wings stay shut and your Foundation falls silent until mended.
+- **Deviations:**
+  - **Dream Eats the Waking:** You accuse a ferryman of a theft you have only dreamt.
+
+### Repair Practices
+- **Repair: Cold Eyecup:** Wash each lid with water drawn before sunrise.
+- **Repair: Day Watch:** Sleep through the first watch under a friend's net and take the second yourself.
+
+### Foundation Challenges
+- **Challenge: The Blue Coat:** Clear the ferryman's name in front of his passengers.
+- **Challenge: Count the Oars:** Find a missing boat by the marks on the landing.
+
+### Lineage Hooks
+- **Lineage: Night Pilots:** The pilot's daughter has drawn tomorrow's bend on a strip of bark.
+- **Lineage: Pollen Physicians:** A fever ward pays good silver for a sleeper who can describe the moths.
+
+---
+
+## 56. Tiger Furnace Stomach
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Body Refining · **Role:** Defender / Striker · **Default Stage:** Awakened · **Seated Wheel:** Furnace
+
+> *He hit me with the flat of it. That explains the taste.*
+
+A striped beast lies curled between your lowest ribs. When a hammer comes down on your shoulder the beast takes a bite out of the blow, and a coal the shape of the hammerhead settles in your belly.
+
+- **In Short:** Swallow part of a blow. Spit the heat back through your fist or use it to burn the poison out of your blood.
+- **Visible Sign:** Black stripes show through your coat, and a hot meal steams twice on the way down.
+- **Warning / Cost:** The tiger growls loudest at a full table.
+
+### Resource
+- **Name:** Mouthful
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Swallow the Blow gives you 1 Mouthful worth as many points as the damage it stopped. Record the amount stopped.
+- **Timing:** after the trigger resolves
+- **Frequency:** once per round from the triggers above
+- **Expiry:** end of your next turn or when spent
+- **Same Event:** Cannot be spent on the same event that generated it.
+- **Spends:**
+  - Spit Iron
+  - Poison-Burning Liver
+
+### Features
+- **Awakened:**
+  - **Tiger Belly:** Your maximum Hit Points increase by your Proficiency Bonus. You have Advantage on saves against being Poisoned.
+  - **Swallow the Blow:** *Reaction*, once per round when a hostile creature damages you and you have no Mouthful, reduce the damage by PB d6 + your Chakra key ability modifier, to a minimum of 0.
+  - **Spit Iron:** *No Action*, when you hit a hostile creature within 5 feet with a melee attack, spend your Mouthful. Deal its value in extra Fire damage. When you use your seated Wheel’s Move (Stoke the Coals), you may push the target of your next Spit Iron up to 15 feet away from you, on that turn or before your next turn ends.
+  - **Poison-Burning Liver:** *Bonus Action*, spend your Mouthful to end Poisoned on yourself and regain Hit Points equal to half its value, rounded up.
+- **Refined:**
+  - **Refined: Explosive Palm:** Add your Proficiency Bonus to the Fire damage of Spit Iron. A creature pushed by it falls Prone at the end of the push.
+  - **Refined: Room for Seconds:** Once per round after you use your seated Wheel’s Move, you may use Swallow the Blow without a Reaction on the next damage you take before your next turn starts.
+- **Perfected:**
+  - **Perfected: Open the Oven:** A tiger's jaws open down the front of your coat, hot enough to curl the paint off a shield. Once per long rest, as a Bonus Action, open them for 1 minute. Add your Proficiency Bonus to Swallow the Blow's reduction. Whenever you use Spit Iron, each other hostile creature in a 15-foot Cone from you towards the target makes a Dexterity save against your Chakra Save DC, taking Fire damage equal to the Mouthful's value on a failure or half as much on a success.
+  - **Perfected: Hot Breath:** While the jaws are open, creatures that fail the save against the Cone are pushed 10 feet away from you.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Fire
+  - Way of Hunger
+  - Way of the Iron Fist
+  - Way of the Brute
+  - Way of the Berserker
+  - Way of Yang
+  - Way of Poison
+  - Way of Alchemy
+  - Way of Athletics
+  - Way of Wrestling
+  - Way of Weapons
+  - Way of Predator
+
+### Risks
+- **Burdens:**
+  - **Overfed Furnace:** At supper you find yourself chewing the chopsticks.
+- **Hidden Injuries:**
+  - **Scorched Stomach Meridian:** Plain rice burns your tongue and you lose Poison-Burning Liver until mended.
+- **Strains:**
+  - **Tiger Heat Surge:** The stripes meet across your belly and the Foundation falls silent until mended.
+- **Deviations:**
+  - **Everything Must Be Eaten:** You take a second helping while the last man in line still holds an empty bowl.
+
+### Repair Practices
+- **Repair: Clay Stove:** Cook over a low fire and give away the first bowl.
+- **Repair: Cold Ford:** Stand waist deep in the current and breathe until the steam clears.
+
+### Foundation Challenges
+- **Challenge: Master the Palm:** Drive a peg through a raft without setting the lashings alight.
+- **Challenge: Leave the Kill:** Bring the whole boar to the hungry village.
+
+### Lineage Hooks
+- **Lineage: Gate Cooks:** An old army cook teaches the first palm with a heavy iron ladle.
+- **Lineage: Tiger Tax:** The village headman sends his greediest tax collector to learn from her.
+
+---
+
+## 57. Jade Orchard Heart
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Qi Cultivation, Spirit Awakening · **Role:** Recovery · **Default Stage:** Awakened · **Seated Wheel:** Heart
+
+> *Leave the stone in. The fellow on the next cot wants it.*
+
+Your heart has put down a taproot between your lungs. A little green fruit swells under your tongue each time you put a hand to a wound. Crack it with your teeth and the juice runs warm down both arms.
+
+- **In Short:** Let a friend spend a Hit Die in a fight. A second friend gets the same roll in healing from the stone.
+- **Visible Sign:** The veins in your palms fork like fruiting branches.
+- **Warning / Cost:** Word of a good harvest travels faster than a cart full of patients.
+
+### Resource
+- **Name:** Jade Fruit
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Gain 1 Jade Fruit when you use your seated Wheel’s Move (Share the Beat) or you hit a hostile creature with a technique of this Foundation. Refresh a fruit you already hold.
+- **Timing:** after the trigger resolves
+- **Frequency:** once per round from the triggers above
+- **Expiry:** end of your next turn
+- **Same Event:** Cannot be spent on the same event that generated it.
+- **Spends:**
+  - Split the Fruit
+  - Green Bark
+
+### Features
+- **Awakened:**
+  - **Orchard Physician:** You have Advantage on Medicine checks. During each Short Rest, choose one creature resting with you to add your Proficiency Bonus to one Hit Die it spends to heal.
+  - **Split the Fruit:** *Bonus Action*, spend 1 Jade Fruit and choose a willing ally within 30 feet. The ally may spend one Hit Die, rolling it and regaining Hit Points equal to the roll plus its Constitution modifier plus your Proficiency Bonus, minimum 1. If it does, you may choose a different ally within 30 feet of you to regain Hit Points equal to the number on the die.
+  - **Green Bark:** *Reaction*, when a hostile creature damages an ally within 30 feet, spend 1 Jade Fruit. Reduce the damage by PB d6 + your Chakra key ability modifier.
+  - **First Blossom:** *No Action*, after you use your seated Wheel’s Move, one ally within 30 feet may move 10 feet without provoking Opportunity Attacks.
+- **Refined:**
+  - **Refined: Sweet Stone:** The second recipient of Split the Fruit also adds your Proficiency Bonus to the healing and ends Poisoned. That ally may plant the stone in its space, gaining Half Cover until it leaves that space or your next turn starts.
+  - **Refined: Graft:** When Green Bark reduces damage to 0, the ally may immediately spend one Hit Die to heal as during a Short Rest.
+- **Perfected:**
+  - **Perfected: Picking Day:** Low boughs heavy with green pears stoop over the wounded. Once per long rest, as a Bonus Action, grow the orchard around you for 1 minute. At the start of each of your turns gain 1 Jade Fruit and restore PB d6 Hit Points to each of up to your Proficiency Bonus in allies within 30 feet. During that minute Split the Fruit uses the first recipient's Hit Die without spending it, even if none remain.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Life
+  - Way of Vitality
+  - Way of Flowers
+  - Way of Verdant Growth
+  - Way of Spirit Companions
+  - Way of Music
+  - Way of Protection
+  - Way of Water
+  - Way of Alchemy
+  - Way of Blood
+  - Way of Beastmastery
+
+### Risks
+- **Burdens:**
+  - **Overgiven Heart:** You still hear the sick bell on your day off.
+- **Hidden Injuries:**
+  - **Withered Orchard Pulse:** The fruit sets hard and Green Bark fails until mended.
+- **Strains:**
+  - **Bitter Fruit:** The leaves curl and your Foundation falls silent until mended.
+- **Deviations:**
+  - **The Last Physician:** You send the other nurses home and do all three watches yourself.
+
+### Repair Practices
+- **Repair: Prune the Branch:** Cut away the dead wood in the clinic orchard.
+- **Repair: Take a Bed:** Let an apprentice bring you broth and dress your own blisters.
+
+### Foundation Challenges
+- **Challenge: Pass the Knife:** Leave the night ward to your best pupil.
+- **Challenge: The Share Basket:** Take the first crop past the governor's gate to the fever huts.
+
+### Lineage Hooks
+- **Lineage: Jade Street:** Patients planted their stones along the hospital wall.
+- **Lineage: Windfalls:** One tree now drops its pears into a locked courtyard where somebody answers the sick bell.
+
+---
+
+## 58. Living Stone Imbuer Palm
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Body Refining, Qi Cultivation · **Role:** Support / Striker · **Default Stage:** Awakened · **Seated Wheel:** Furnace or Throat (choose one when you gain this Foundation)
+
+> *That's my thumbprint under the dent. Yours goes on the receipt.*
+
+Your palm leaves a warm print on worked stone. Press it into a spear shaft or a shield strap. The bearer feels your grip tighten when the print breaks.
+
+- **In Short:** Prepare a weapon for a harder strike or a shield for a heavy blow. Your friend decides when to spend the charge, and you can stamp fresh work in the middle of a fight.
+- **Visible Sign:** Metal filings stick to the whorls of your thumbs even after a wash.
+- **Warning / Cost:** Every foreman in the city has one last order for you before sundown.
+
+### Resource
+- **Name:** Palm Seal
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Press the Seal puts 1 Palm Seal on a weapon or shield. Stamping ends your previous seal.
+- **Timing:** after stamping
+- **Frequency:** once per use of Press the Seal
+- **Expiry:** end of your next Long Rest
+- **Same Event:** Cannot be spent on the same event that generated it.
+- **Spends:**
+  - Wake the Edge
+  - Brace the Rim
+
+### Features
+- **Awakened:**
+  - **Workshop Hands:** Your maximum Chakra Points increase by your Proficiency Bonus. You have Advantage on saves against being disarmed.
+  - **Press the Seal:** *Bonus Action*, touch one weapon or shield to stamp it. A Palm Seal is separate from a Chakra Imbuement charge. You can stamp one without an Action after a Short or Long Rest or your seated Wheel’s Move (Stoke the Coals or Halt).
+  - **Wake the Edge:** *No Action*, when you or an ally hits a hostile creature with the stamped weapon, the wielder may spend its Palm Seal. Deal PB d6 extra Force damage to the target and push it 10 feet away from the wielder.
+  - **Brace the Rim:** *Reaction* by the bearer, when you or an ally wielding the stamped shield takes damage from an attack. The bearer may spend its Palm Seal to reduce the damage by PB d6 + your Chakra key ability modifier. Use your Proficiency Bonus for both seals.
+- **Refined:**
+  - **Refined: Stone Remembers:** The bearer cannot be disarmed of the stamped item. Once per round when a seal breaks, you may immediately stamp a different weapon or shield within 15 feet of the bearer without an action.
+  - **Refined: Second Hammer:** Add your Proficiency Bonus to the damage of Wake the Edge and the reduction from Brace the Rim. The bearer may stand from Prone without spending movement when either seal breaks. When Stone Remembers stamps an item held by a different bearer, that bearer may immediately move up to 10 feet without provoking Opportunity Attacks.
+- **Perfected:**
+  - **Perfected: Foundry Shift:** Two vast stone hands turn slowly above your shoulders, red at the fingertips. Once per long rest, as a Bonus Action, raise them for 1 minute to maintain up to three seals on separate pieces, replacing seals of your choice. At the start of each of your turns, stamp up to three weapons or shields within 30 feet for free. When the minute ends, keep one remaining print of your choice.
+  - **Perfected: Change of Guard:** While the hands are raised, a stamped shield’s bearer may use Brace the Rim for an ally within 15 feet. The bearer may first exchange places with that willing ally without provoking Opportunity Attacks. The ally still takes any remaining damage.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Chakra Imbuement
+  - Way of Imbuement
+  - Way of the Blacksmith
+  - Way of Metal
+  - Way of Earth
+  - Way of Fire
+  - Way of Protection
+  - Way of Weapons
+  - Way of Formations
+  - Way of Talismans
+  - Way of Ink
+  - Way of Traps
+
+### Risks
+- **Burdens:**
+  - **Numb Imbuer Palm:** You test a hot kettle with your elbow.
+- **Hidden Injuries:**
+  - **Dead Tool Nerve:** Your shield prints fade and Brace the Rim fails until mended.
+- **Strains:**
+  - **Cracked Charge:** The prints crumble and the Foundation falls silent until mended.
+- **Deviations:**
+  - **Hands Are Cheaper Than Tools:** You dock a worker's pay for dropping a hot chisel.
+
+### Repair Practices
+- **Repair: Cool the Dies:** Clean a set of stamps by hand in running water.
+- **Repair: Fair Measure:** Pay the apprentices for the hours spent sweeping up.
+
+### Foundation Challenges
+- **Challenge: Last Order:** Close the shop with the captain still in the queue.
+- **Challenge: Mend the Bell:** Fit a new tongue to the shift bell and give the rope to the workers.
+
+### Lineage Hooks
+- **Lineage: Obelisk Yard:** Every block in the east tower bears the same thumbprint.
+- **Lineage: Back Wages:** A one-handed mason has brought the city a bill for the whole tower.
+
+---
+
+## 59. Serpent-Moon Venom Veins
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Qi Cultivation · **Role:** Controller / Recovery · **Default Stage:** Awakened · **Seated Wheel:** Water
+
+> *Put the cup down. I can smell it from here.*
+
+A thin silver snake swims the length of your arm with each beat of your heart. Put two fingers to a sick friend's wrist and it comes up to drink. For a little while you can see what it drank behind its teeth.
+
+- **In Short:** Milk venom from a wound. Take it back from an enemy to mend a friend, or keep it in the bite to spoil the enemy’s aim.
+- **Visible Sign:** Pale scales come up under your cuffs, cool enough to collect dew.
+- **Warning / Cost:** The last drop keeps its taste all the way home.
+
+### Resource
+- **Name:** Silver Drop
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Gain 1 Silver Drop when you use your seated Wheel’s Move (Slip the Net), hit a hostile creature within 5 feet, succeed on a save against Poisoned or end Poisoned with Draw Venom. Refresh a drop you already hold.
+- **Timing:** after the trigger resolves
+- **Frequency:** once per round from the triggers above
+- **Expiry:** end of your next turn
+- **Same Event:** Cannot be spent on the same event that generated it.
+- **Spends:**
+  - Silver Fang
+  - Moon in the Cup
+
+### Features
+- **Awakened:**
+  - **Marsh Physician:** You have Resistance to Poison damage and Advantage on Medicine checks.
+  - **Draw Venom:** *Bonus Action*, touch yourself or a willing ally to end Poisoned on the recipient. Instead, touch an enemy Poisoned by Silver Fang to end that poison and give yourself or an ally within 15 feet PB d6 temporary Hit Points. When you use your seated Wheel’s Move, you may use Draw Venom without an action.
+  - **Silver Fang:** *No Action*, when you hit a hostile creature within 5 feet with a weapon or unarmed strike, spend 1 Silver Drop. It takes PB d6 extra Poison damage and makes a Constitution save against your Chakra Save DC. On a failure it is Poisoned until the end of its next turn.
+  - **Moon in the Cup:** *Reaction*, when you or an ally within 15 feet takes damage, spend 1 Silver Drop. Reduce the damage by PB d6 + your Chakra key ability modifier. Against Poison damage, double the reduction.
+- **Refined:**
+  - **Refined: Long Vein:** Draw Venom and Moon in the Cup reach 30 feet. Once per Short Rest per creature, ending Poisoned on yourself or an ally with Draw Venom also restores PB d6 Hit Points to that creature.
+  - **Refined: Second Tooth:** A creature that fails its save against Silver Fang also cannot regain Hit Points while that poison lasts.
+- **Perfected:**
+  - **Perfected: Silver Moult:** A silver skin slips down your arms and winds through the grass. Once per long rest, as a Bonus Action, shed it for 1 minute. At the start of each of your turns gain 1 Silver Drop and end Poisoned on yourself and allies within 20 feet. Each hostile creature starting its turn within 20 feet of you must succeed on a Constitution save against your Chakra Save DC or take PB d6 Poison damage and be Poisoned until that turn ends.
+  - **Perfected: Slip the Skin:** While the skin lasts, when you end Poisoned on a creature, you may slide it up to 15 feet along the ground without provoking Opportunity Attacks. An ally must be willing.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Poison
+  - Way of Water
+  - Way of Blood
+  - Way of Life
+  - Way of Alchemy
+  - Way of the Flowing River
+  - Way of Pressure Points
+  - Way of Disease
+  - Way of Flowers
+  - Way of Yin
+  - Way of Vitality
+
+### Risks
+- **Burdens:**
+  - **Moon-Venom Vein:** You taste copper whenever the moon rises.
+- **Hidden Injuries:**
+  - **Silvered Venom Blood:** The snake goes tail first and Draw Venom fails until mended.
+- **Strains:**
+  - **Venom Tide:** The scales turn inside out and your Foundation falls silent until mended.
+- **Deviations:**
+  - **Every Cure Must Need Me:** You leave one ingredient out of each prescription you teach.
+
+### Repair Practices
+- **Repair: Clean Cup:** Boil the ward's cups and drink from the last one.
+- **Repair: Full Measure:** Teach a boat crew how to brew the whole antidote.
+
+### Foundation Challenges
+- **Challenge: Unstop the Bottle:** Open your medicine chest to a rival healer.
+- **Challenge: Marsh Crossing:** Bring a bitten fisherman back through the reeds before his lamp goes out.
+
+### Lineage Hooks
+- **Lineage: Snake Ferries:** A ferryman offers free passage to anyone with silver wrists.
+- **Lineage: Bitter Tea:** His entire crew has begun to taste copper at noon.
+
+---
+
+## 60. Honey-Thunder Command Throat
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Spirit Awakening · **Role:** Support / Controller · **Default Stage:** Awakened · **Seated Wheel:** Throat
+
+> *If you can hear me, hit the fellow with the hat.*
+
+One fold of your throat holds a spoonful of honey. The other holds the noise of a thunderclap. Friends hear their own names quite clearly through the racket, even when a dozen officers are calling for somebody else.
+
+- **In Short:** Shout a friend through a failed save and call for an immediate counterattack. Your voice carries across a battlefield.
+- **Visible Sign:** The surface of a full cup dimples when you clear your throat.
+- **Warning / Cost:** After a day on the parade ground even a request for salt sounds like an order.
+
+### Resource
+- **Name:** Reply
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Gain 1 Reply after you roll Initiative, use your seated Wheel’s Move (Halt) or hit a hostile creature with a technique of this Foundation. Refresh a Reply you hold.
+- **Timing:** after the trigger resolves
+- **Frequency:** once per round from the triggers above
+- **Expiry:** end of your next turn
+- **Same Event:** Cannot be spent on the same event that generated it.
+- **Spends:**
+  - Answer Back
+  - Clear the Road
+  - Crack the Reed
+
+### Features
+- **Awakened:**
+  - **Herald's Breath:** You have Advantage on Performance checks and saves against being Silenced. You must be able to speak to use a Reply.
+  - **Answer Back:** *Reaction*, when an ally within 60 feet who can hear you fails a save against a hostile creature, spend 1 Reply. Add your Proficiency Bonus + your Chakra key ability modifier to the roll. On a success the ally may immediately make one weapon attack or unarmed strike against that creature if within reach or range, without an action. If the save was against Charmed or Frightened, it attacks with Advantage.
+  - **Clear the Road:** *No Action*, immediately after your seated Wheel’s Move, choose one ally within 60 feet who can hear you. It may move up to 10 feet without provoking Opportunity Attacks. You may spend 1 Reply you held before the Move to end Frightened on it first.
+  - **Crack the Reed:** *Bonus Action*, spend 1 Reply to call out a hostile creature you see within 30 feet. It takes PB d6 Thunder damage and must succeed on a Constitution save against your Chakra Save DC or be Silenced until your next turn starts.
+- **Refined:**
+  - **Refined: The Far Bank:** Crack the Reed reaches 60 feet and adds your Proficiency Bonus to its damage. On a success with Answer Back, the ally may move up to half its Speed without provoking Opportunity Attacks before striking.
+  - **Refined: Carry the Tune:** Clear the Road reaches two allies. One Reply frees both from fear.
+- **Perfected:**
+  - **Perfected: The Speaking Hall:** Rows of bronze speaking tubes unroll from your mouth like party whistles. Once per long rest, as a Bonus Action, sound them for 1 minute. Gain 1 Reply at the start of each of your turns. Allies starting a turn within 30 feet who can hear you end Charmed and Frightened on themselves and deal PB d6 extra Thunder damage on their first hit that turn.
+  - **Perfected: Pass the Word:** While the tubes sound, once per turn when an ally deals the extra Thunder damage, it may name another willing ally within 30 feet of it who can hear it. That ally may immediately move up to 15 feet without provoking Opportunity Attacks.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Music
+  - Way of Sound
+  - Way of the Warleader
+  - Way of Protection
+  - Way of Spirit Companions
+  - Way of Weapons
+  - Way of Ink
+  - Way of Karma
+  - Way of Illusion
+  - Way of Talismans
+  - Way of Vitality
+
+### Risks
+- **Burdens:**
+  - **Honeyed Command:** You catch yourself conducting the breakfast queue.
+- **Hidden Injuries:**
+  - **Cracked Honey Throat:** You taste sweet blood and lose Answer Back until mended.
+- **Strains:**
+  - **Thunder Backlash:** Your voice doubles and your Foundation falls silent until mended.
+- **Deviations:**
+  - **The Right Voice:** You count a quiet room as a unanimous vote.
+
+### Repair Practices
+- **Repair: Rest the Reed:** Keep silent for a day on the busiest quay.
+- **Repair: Plain Speech:** Sing the promise you broke in the square where you made it.
+
+### Foundation Challenges
+- **Challenge: The Other Caller:** Follow a junior drummer through a retreat.
+- **Challenge: Guest Song:** Secure beds for the company with the innkeeper free to refuse.
+
+### Lineage Hooks
+- **Lineage: Rain Heralds:** Three sisters call the ferries in from the far bank.
+- **Lineage: Fourth Voice:** Lately a fourth sister answers from a village lost in the flood.
+
+---
+
+## 61. Black Jaguar Shadow Pelt
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Body Refining · **Role:** Scout / Striker · **Default Stage:** Awakened · **Seated Wheel:** Root or Eye (choose one when you gain this Foundation)
+
+> *I heard him run. So I knew which way to fall out of the tree.*
+
+Your shoulder blades move under a second hide. It lies flat while the quarry stands its ground. When a wounded heel turns, the hair lifts and your feet follow.
+
+- **In Short:** Follow a wounded enemy even when it Disengages, or bring it down on the spot.
+- **Visible Sign:** Dark rosettes show between your shoulders and your eyes shine green under the leaves.
+- **Warning / Cost:** At supper you sit where you can watch the door and everybody's feet.
+
+### Resource
+- **Name:** Scent
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Gain 1 Scent when you use your seated Wheel’s Move (Sink the Heel or Tiger's Mark) or damage a hostile creature with a technique of this Foundation. Refresh the Scent if you have one.
+- **Timing:** after the trigger resolves
+- **Frequency:** once per round from the triggers above
+- **Expiry:** end of your next turn
+- **Same Event:** Cannot be spent on the same event that generated it.
+- **Spends:**
+  - After the Heel
+  - Low Bite
+  - Under the Leaves
+
+### Features
+- **Awakened:**
+  - **Night Scout:** You have Advantage on Stealth checks and on saves against being Frightened.
+  - **After the Heel:** *Reaction*, when a hostile creature below full Hit Points finishes moving from within your reach to beyond it, spend 1 Scent. Move up to your Speed towards it without provoking Opportunity Attacks, even if it took the Disengage action. If you finish within 5 feet, make one melee attack against it.
+  - **Low Bite:** *No Action*, when you hit a hostile creature within 5 feet, spend 1 Scent. Deal PB d6 extra damage of the hit's type. If it was already below half its maximum Hit Points, it falls Prone.
+  - **Under the Leaves:** *No Action*, immediately after using your seated Wheel’s Move, you may move up to 10 feet without provoking Opportunity Attacks. You may spend 1 Scent held before the Move to Hide for free when you stop.
+- **Refined:**
+  - **Refined: Long Pounce:** Your Speed increases by 10 feet. On a hit with After the Heel, the target's Speed becomes 0 until the end of the current turn.
+  - **Refined: Throat Grip:** Add your Proficiency Bonus to Low Bite's damage. A target it knocks Prone loses its Reactions until your next turn starts.
+- **Perfected:**
+  - **Perfected: Hunt at Dusk:** A black cat as long as a war canoe uncoils along your back. Once per long rest, as a Bonus Action, loose it for 1 minute, gaining 1 Scent at the start of each of your turns. You have Advantage on attacks against enemies below full Hit Points. Once on each of your turns when you hit one, you may deal PB d6 extra Piercing damage and move up to 15 feet without provoking Opportunity Attacks.
+  - **Perfected: Beat the Bush:** While the cat hunts, you can also use After the Heel when an enemy below full Hit Points leaves the reach of an ally you see within 30 feet.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Predator
+  - Way of Shadow
+  - Way of the Hidden Eye
+  - Way of Athletics
+  - Way of Beastmastery
+  - Way of Hunger
+  - Way of the Iron Fist
+  - Way of Pressure Points
+  - Way of Weapons
+  - Way of Wrestling
+  - Way of Smoke
+
+### Risks
+- **Burdens:**
+  - **Predator-Pelt:** Your shoulders rise whenever somebody turns away.
+- **Hidden Injuries:**
+  - **Pelt That Will Not Shed:** The hide catches at your knees and After the Heel fails until mended.
+- **Strains:**
+  - **Hunt-Fever:** The spots run together and your Foundation falls silent until mended.
+- **Deviations:**
+  - **All Breath Is Prey Breath:** Even a runner bringing news gets a head start and a chase.
+
+### Repair Practices
+- **Repair: Comb the Hide:** Let a friend draw a wet comb down your back.
+- **Repair: Pack Supper:** Eat in the middle of the bench with your back to the door.
+
+### Foundation Challenges
+- **Challenge: Turn Back:** Break off a winning chase to help a fallen scout.
+- **Challenge: Safe Passage:** Escort a surrendered raider home through your own hunting ground.
+
+### Lineage Hooks
+- **Lineage: Green Eyes:** Night scouts sew pairs of green beads on the backs of their caps.
+- **Lineage: Missing Patrol:** Six caps have come drifting downriver on a single branch.
+
+---
+
+## 62. Crowned Banyan Breath
+**Grade:** Mythic · **Primary Path:** Chakra · **Secondary Fit:** Spirit Awakening, Qi Cultivation · **Role:** Defender / Support · **Default Stage:** Integrated · **Seated Wheel:** Crown
+
+> *We took the tree with us. My aunt had room in her basket.*
+
+An ancestor planted a banyan in your scalp. With each breath a root seeks a familiar voice. A spirit moving in finds a full house.
+
+- **In Short:** Tie a friend's breath to yours. You can keep a spirit out, drive one from a stolen body and give a whole company shelter under the crown.
+- **Visible Sign:** Fine root shadows cross your scalp and touch the ground when you bow.
+- **Warning / Cost:** Far from home the roots tug towards every voice with the old accent.
+
+### Resource
+- **Name:** Air Root
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Gain 1 Air Root when you roll Initiative, use your seated Wheel’s Move (Still the Mind), succeed on a Wisdom or Charisma save or hit a hostile creature while within 10 feet of an ally. Refresh a root you hold.
+- **Timing:** after the trigger resolves
+- **Frequency:** once per round from the triggers above
+- **Expiry:** end of your next turn
+- **Same Event:** Cannot be spent on the same event that generated it.
+- **Spends:**
+  - Keep the Name
+  - Evict the Guest
+  - Root Stroke
+
+### Features
+- **Awakened:**
+  - **Village Memory:** Your maximum Chakra Points increase by your Proficiency Bonus. You have Advantage on saves against possession and being Charmed.
+  - **Keep the Name:** *Reaction*, when you or an ally within 30 feet fails a Wisdom or Charisma save, spend 1 Air Root. Add your Proficiency Bonus + your Chakra key ability modifier to the roll. On a success the creature regains PB d6 Hit Points.
+  - **Evict the Guest:** *Bonus Action*, spend 1 Air Root to touch an ally and expel a possessing spirit or end Charmed on it. Immediately after your seated Wheel’s Move, you may instead spend a previously held root within 30 feet without an Action.
+  - **Root Stroke:** *No Action*, when a technique of this Foundation hits a hostile creature within 30 feet, spend 1 Air Root. Deal PB d8 extra Radiant damage and reduce its Speed to 0 until your next turn starts.
+- **Refined:**
+  - **Refined: Give It Your Name:** Once per combat, if Keep the Name falls short, spend 2 Chakra Points to make it succeed instead.
+  - **Refined: Set Down Roots:** Evict the Guest also ends Frightened and gives the recipient Advantage on all saves until your next turn starts.
+- **Perfected:**
+  - **Perfected: Village Under One Tree:** Lights shine in a hundred windows among your branches. Once per long rest, as a Bonus Action, raise the tree for 1 minute, gaining 1 Air Root at the start of each of your turns. You and allies starting a turn within 40 feet of you expel possessing spirits, end Charmed and regain PB d6 Hit Points. Each hostile creature starting a turn there makes a Wisdom save against your Chakra Save DC or takes PB d6 Radiant damage and is Frightened of you until that turn ends.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Life
+  - Way of Protection
+  - Way of Yang
+  - Way of Spirit Companions
+  - Way of Music
+  - Way of the Harvest
+  - Way of Karma
+  - Way of Radiance
+  - Way of Verdant Growth
+  - Way of Yin
+  - Way of Formations
+  - Way of Vitality
+
+### Risks
+- **Burdens:**
+  - **Severed Root Crown:** Stone floors give you a homesick ache.
+- **Hidden Injuries:**
+  - **Withered Crown Root:** Dry lines cross your brow and Evict the Guest fails until mended.
+- **Strains:**
+  - **Uprooted Breath:** The roots draw up and your Foundation falls silent until mended.
+- **Deviations:**
+  - **Only the Root Is Real:** You strike newcomers from the village rolls.
+
+### Repair Practices
+- **Repair: Basket Grove:** Nurse a cutting through its first dry season.
+- **Repair: New Names:** Learn the names of every household across the river.
+
+### Foundation Challenges
+- **Challenge: Room for One More:** Give a refugee family a place at the old hearth.
+- **Challenge: False Uncle:** Turn away the spirit who knows every family joke but one.
+
+### Lineage Hooks
+- **Lineage: Travelling Grove:** One basket supplied a hundred villages with trees.
+- **Lineage: Homecoming:** The oldest tree has begun calling an unfamiliar roll at dusk.
+
+---
+
+## 63. Monsoon Drum Lung
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Spirit Awakening · **Role:** Support / Controller · **Default Stage:** Awakened · **Seated Wheel:** Throat or Heart (choose one when you gain this Foundation)
+
+> *Hear that little beat after the thunder? That's when we all duck.*
+
+The skin of a drum stretches between your ribs. A breath pulls it tight and a tap of the knuckle makes the loose boards of the pier answer. Even a man with his ears under water can feel the count in his teeth.
+
+- **In Short:** Call a second try for friends caught by the same blast. Beat a path out of the crush or drive the front rank back with thunder.
+- **Visible Sign:** Every breath sounds like the first fat drops on a thatched roof.
+- **Warning / Cost:** Once you get going the whole boat rows faster, even on the way to a funeral.
+
+### Resource
+- **Name:** Downbeat
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Gain 1 Downbeat when you roll Initiative, use your seated Wheel’s Move (Halt or Share the Beat), hit a hostile creature with a technique of this Foundation or succeed on a Dexterity or Constitution save. Refresh a Downbeat you hold.
+- **Timing:** after the trigger resolves
+- **Frequency:** once per round from the triggers above
+- **Expiry:** end of your next turn
+- **Same Event:** Cannot be spent on the same event that generated it.
+- **Spends:**
+  - Duck Together
+  - Break the Bank
+
+### Features
+- **Awakened:**
+  - **Thunder Ribs:** You have Resistance to Thunder damage and can hold your breath for twice the usual time.
+  - **Duck Together:** *Reaction*, after all saves against one hostile effect are rolled but before it takes effect, spend 1 Downbeat. Choose up to your Proficiency Bonus in allies within 30 feet who can hear you and failed a save against it. Each may reroll that save and must use the new result.
+  - **Break the Bank:** Once on your turn, in place of one attack of the Attack action, spend 1 Downbeat and strike your chest. Each hostile creature in a 15-foot Cone makes a Strength save against your Chakra Save DC. It takes PB d8 Thunder damage and is pushed 15 feet away on a failure, or takes half damage only on a success.
+  - **March in Rain:** *No Action*, after your seated Wheel’s Move, choose one ally within 30 feet who can hear you. It may stand from Prone and move 10 feet without spending movement or provoking Opportunity Attacks.
+- **Refined:**
+  - **Refined: Second Drum:** Duck Together reaches 60 feet and can include you among the creatures chosen.
+  - **Refined: High Water:** Break the Bank becomes a 30-foot Cone and knocks creatures that fail the save Prone after the push. Each ally in the Cone may move up to 15 feet away from you without provoking Opportunity Attacks after the push.
+- **Perfected:**
+  - **Perfected: All the Roofs of Home:** Rain beats on a hundred tiled roofs just above your head. Once per long rest, as a Bonus Action, call the rain for 1 minute, gaining 1 Downbeat at the start of each of your turns. You and allies within 30 feet have Resistance to Lightning and Thunder damage and Advantage on Dexterity saves. Once per round you may use Duck Together without spending your Reaction.
+  - **Perfected: Between the Drops:** While it rains, after a hostile effect that called for a save resolves, each ally within 30 feet who succeeded may move up to half its Speed without provoking Opportunity Attacks, once per round per ally.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Music
+  - Way of Sound
+  - Way of Weather
+  - Way of Water
+  - Way of Protection
+  - Way of Spirit Companions
+  - Way of Life
+  - Way of Air
+  - Way of the Warleader
+  - Way of the Flowing River
+  - Way of Radiance
+
+### Risks
+- **Burdens:**
+  - **Flooded Lung:** A wet cough announces every change of weather.
+- **Hidden Injuries:**
+  - **Drowned Drum Chest:** A hollow beat follows yours and you lose March in Rain until mended.
+- **Strains:**
+  - **Broken Rhythm:** The drum goes slack and your Foundation falls silent until mended.
+- **Deviations:**
+  - **Only the Storm Speaks Truth:** You ignore the pilot who speaks softly.
+
+### Repair Practices
+- **Repair: Dry Loft:** Sleep above the rice bins through a night of rain.
+- **Repair: Quiet Count:** Match your breathing to a paddle dipped without a splash.
+
+### Foundation Challenges
+- **Challenge: The Small Bell:** Turn the whole crew at a child's signal.
+- **Challenge: Last Boat:** Keep the beat until the slowest rowers reach the steps.
+
+### Lineage Hooks
+- **Lineage: Flood Wardens:** Each landing has a drum cut from one enormous tree.
+- **Lineage: Upstream:** A drum buried under twenty feet of silt has begun sounding the evacuation call.
+
+---
+
+## 64. River-Crocodile Death-Roll Spine
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Body Refining · **Role:** Controller / Striker · **Default Stage:** Awakened · **Seated Wheel:** Root or Water (choose one when you gain this Foundation)
+
+> *I let him choose the bank. That seemed fair.*
+
+The bones of your back fit together like a string of little jaws. Get an arm round a man's waist and your hips can turn the pair of you over like a log. You come up with one knee on his belt.
+
+- **In Short:** Seize an enemy and roll with it, keeping your grip as it goes down. Take the fight into the river if you like.
+- **Visible Sign:** A row of hard scales lifts along your spine when you take a deep breath.
+- **Warning / Cost:** Your fingers stay locked round the oar long after the boat is tied up.
+
+### Resource
+- **Name:** Twist
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Gain 1 Twist when you grapple a hostile creature, hit one with an unarmed strike or use your seated Wheel’s Move (Sink the Heel or Slip the Net). Refresh a Twist you hold.
+- **Timing:** after the trigger resolves
+- **Frequency:** once per round from the triggers above
+- **Expiry:** end of your next turn
+- **Same Event:** Cannot be spent on the same event that generated it.
+- **Spends:**
+  - Death Roll
+  - Shut the Jaws
+
+### Features
+- **Awakened:**
+  - **River Back:** You gain a Swim Speed equal to your Speed and Advantage on Athletics checks.
+  - **Death Roll:** *Bonus Action*, spend 1 Twist and choose a hostile creature within 5 feet Grappled by you. Move yourself and your captive up to 10 feet in the same direction without provoking Opportunity Attacks, keeping it within 5 feet. It takes PB d6 Bludgeoning damage and falls Prone, still Grappled, even if you rolled in place.
+  - **Shut the Jaws:** *Reaction*, when a creature within 5 feet succeeds on a check or save to escape your grapple, spend 1 Twist to subtract your Proficiency Bonus from the roll. Spend only if this turns success into failure, then deal PB d6 Piercing damage to it.
+  - **Snap:** *No Action*, immediately after your seated Wheel’s Move, you may make one unarmed strike to grapple a hostile creature within 5 feet.
+- **Refined:**
+  - **Refined: Heavy Tail:** Add your Proficiency Bonus to Death Roll's damage and increase its movement to 15 feet. Once during Death Roll, when you pass within 5 feet of another hostile creature, you may push it up to 10 feet away from you.
+  - **Refined: Mud Grip:** Add your Chakra key ability modifier to the penalty from Shut the Jaws. You can hold your breath for 15 minutes.
+- **Perfected:**
+  - **Perfected: The Turning River:** A brown river turns on its side around you and a long green back breaks the surface. Once per long rest, as a Bonus Action, turn the river for 1 minute, gaining 1 Twist at the start of each of your turns. You may use Death Roll once on each of your turns without a Bonus Action. Hostile creatures starting a turn Grappled by you take PB d6 Bludgeoning damage and have Disadvantage on checks to escape until the end of that turn.
+  - **Perfected: Undertow:** While the river turns, each hostile creature starting its turn within 30 feet of you that you are not grappling must succeed on a Strength save against your Chakra Save DC or be pulled up to 15 feet towards you.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Wrestling
+  - Way of Athletics
+  - Way of Water
+  - Way of the Flowing River
+  - Way of Hunger
+  - Way of the Brute
+  - Way of the Iron Fist
+  - Way of Protection
+  - Way of Weapons
+  - Way of Chains
+  - Way of Predator
+
+### Risks
+- **Burdens:**
+  - **Locked Jaw:** At dawn a boatman pries your cup loose.
+- **Hidden Injuries:**
+  - **Twisted River Spine:** You turn only to the left and lose Death Roll until mended.
+- **Strains:**
+  - **Drowning Hold:** Your back sets hard and your Foundation falls silent until mended.
+- **Deviations:**
+  - **Never Release the Prey:** You keep wrestling after the other fellow has tapped out.
+
+### Repair Practices
+- **Repair: Reed Mat:** Float on your back while a friend straightens each scale.
+- **Repair: Open Hand:** Catch a full net and let it slide through your palms.
+
+### Foundation Challenges
+- **Challenge: Call the Bout:** Release the champion on the first tap.
+- **Challenge: Up for Air:** Pull a rival out from under a capsized ferry.
+
+### Lineage Hooks
+- **Lineage: Sandbank School:** The old wrestlers settle disputes in the shallows at low tide.
+- **Lineage: The Missing Belt:** This year's prize is still buckled round a crocodile in the millpond.
+
+---
+
+## 65. Firefly Ancestor Lantern
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Spirit Awakening · **Role:** Recovery / Support · **Default Stage:** Awakened · **Seated Wheel:** Heart or Crown (choose one when you gain this Foundation)
+
+> *Grandmother knew the way home in the dark. Watch the third light.*
+
+You keep a little paper lantern behind your breastbone. Each funeral adds a firefly. Speak a name into your hands and a light slips between your fingers to find a lost friend.
+
+- **In Short:** Guide a wounded friend to safety before their turn. If they’re already Dying, send a little light down the stairs to fetch them.
+- **Visible Sign:** Your palms blink yellow through the paper when you fold a letter.
+- **Warning / Cost:** In a strange town you may stay up all night answering to somebody else's name.
+
+### Resource
+- **Name:** Firefly
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Gain 1 Firefly when you use your seated Wheel’s Move (Share the Beat or Still the Mind), hit a hostile creature with a technique of this Foundation or see an ally within 60 feet drop to 0 Hit Points. Refresh a light you hold.
+- **Timing:** after the trigger resolves
+- **Frequency:** once per round from the triggers above
+- **Expiry:** end of your next turn
+- **Same Event:** Cannot be spent on the same event that generated it.
+- **Spends:**
+  - Third Light
+  - Walk Beside Me
+  - Mourners' Fire
+
+### Features
+- **Awakened:**
+  - **Keeper of Names:** You have Advantage on saves against possession and being Frightened.
+  - **Third Light:** *Bonus Action*, spend 1 Firefly on a Bloodied or Dying ally you see within 60 feet. A Bloodied ally with at least 1 Hit Point gains PB d6 temporary Hit Points and may move up to half its Speed towards you without provoking Opportunity Attacks. A Dying ally instead makes a death save with Advantage, ignoring a failure and regaining PB d6 Hit Points on a success.
+  - **Walk Beside Me:** *Reaction*, when an ally within 30 feet takes damage, spend 1 Firefly. Reduce the damage by PB d6 + your Chakra key ability modifier and end Frightened on the ally.
+  - **Mourners' Fire:** *No Action*, when you hit a hostile creature within 30 feet, spend 1 Firefly. Deal PB d6 extra Radiant damage and give it Disadvantage on attacks against your allies until your next turn starts.
+- **Refined:**
+  - **Refined: Light the Steps:** *No Action*, immediately after your seated Wheel’s Move, one ally within 30 feet may move up to 15 feet towards you without provoking Opportunity Attacks.
+  - **Refined: Remember the Turn:** A friend healed by Third Light may stand from Prone for free and has Resistance to Necrotic damage for 1 minute.
+- **Perfected:**
+  - **Perfected: Procession at the Ford:** Hundreds of little lights come down an invisible stair to the water. Once per long rest, as a Bonus Action, call the procession for 1 minute, gaining 1 Firefly at the start of each of your turns. You and allies within 30 feet have Advantage on death saves and saves against possession. Whenever an ally there succeeds on a death save other than Third Light, it regains PB d6 Hit Points.
+  - **Perfected: Carry the Lamp:** While the procession lasts, at the start of each of your turns you may move one Bloodied or Dying ally you see within 60 feet to an unoccupied space within 5 feet of you without provoking Opportunity Attacks. A conscious ally must be willing. You may immediately use Third Light on that ally without a Bonus Action.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Spirit Companions
+  - Way of Life
+  - Way of Music
+  - Way of Protection
+  - Way of Weapons
+  - Way of Karma
+  - Way of Radiance
+  - Way of the Hidden Eye
+  - Way of Dreams
+  - Way of Talismans
+  - Way of Vitality
+
+### Risks
+- **Burdens:**
+  - **False Lantern:** You hear familiar steps behind you on empty stairs.
+- **Hidden Injuries:**
+  - **Ghost-Light Fever:** Your hands go cold and Walk Beside Me fails until mended.
+- **Strains:**
+  - **Flickering Witness:** The wick smokes and your Foundation falls silent until mended.
+- **Deviations:**
+  - **The Dead Know Better:** You let an old family quarrel decide who gets a seat on the boat.
+
+### Repair Practices
+- **Repair: New Paper:** Paste a clean shade round the family lamp.
+- **Repair: Quiet Vigil:** Sit through a friend's account of the dead without supplying a word.
+
+### Foundation Challenges
+- **Challenge: Last Crossing:** Bring both feuding families to the same memorial.
+- **Challenge: Borrowed Voice:** Refuse a cruel order spoken in a loved one's voice.
+
+### Lineage Hooks
+- **Lineage: Lantern Guild:** The guild keeps a spare lamp for every ferryman.
+- **Lineage: Paid Passage:** Last night a dozen empty lamps crossed the river and paid in old coins.
+
+---
+
+## 66. Emerald Scarab Shell
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Body Refining · **Role:** Defender · **Default Stage:** Awakened · **Seated Wheel:** Root or Crown (choose one when you gain this Foundation)
+
+> *The fourth arrow went through. I was hoping nobody had counted.*
+
+Three green plates lie folded under your shoulder blades. Each slides into place with a sharp little click when the last one splits. On a long march you can hear beetles in the ditch keeping count.
+
+- **In Short:** Take several blows in succession without using a Reaction. You can spend a plate to shrug off poison or drive it edge first into somebody's ribs.
+- **Visible Sign:** Green flakes as hard as glazed tiles collect inside your shirt.
+- **Warning / Cost:** Once the shell has taken a load you find it hard to put anything down.
+
+### Resource
+- **Name:** Shell Plate
+- **Maximum:** 3
+- **Starting:** 3 when you roll Initiative
+- **Gain:** In combat, regrow 1 Shell Plate after you use your seated Wheel’s Move (Sink the Heel or Still the Mind) or end your turn in the space where you started it.
+- **Timing:** after the trigger resolves
+- **Frequency:** once per round from the triggers above
+- **Expiry:** end of combat
+- **Same Event:** Cannot be spent on the same event that generated it.
+- **Spends:**
+  - Cast a Plate
+  - Scrape Clean
+  - Green Edge
+
+### Features
+- **Awakened:**
+  - **Load Bearer:** Count as one size larger when you carry, push, drag or lift. You have Advantage on saves against disease and Poisoned.
+  - **Cast a Plate:** *No Action*, when a hostile creature damages you, spend 1 Shell Plate. Reduce the damage by PB d6. You may cast only one plate against each instance of damage.
+  - **Scrape Clean:** *No Action*, when you fail a Constitution save, spend 1 Shell Plate to add your Proficiency Bonus to the roll. If it succeeds, end Poisoned on yourself.
+  - **Green Edge:** *No Action*, once on your turn when you hit a hostile creature within 5 feet with a melee attack, spend 1 Shell Plate. Deal PB d6 extra Slashing damage and push it 10 feet away from you.
+- **Refined:**
+  - **Refined: Underwing:** Add your Chakra key ability modifier to the reduction from Cast a Plate. While in combat with no plates left, your Speed increases by 10 feet.
+  - **Refined: New Husk:** When your seated Wheel’s Move would regrow a plate, you may end Poisoned on yourself instead.
+- **Perfected:**
+  - **Perfected: The Beetle Gate:** Two green wing cases open over your head like the doors of a gatehouse. Once per long rest, as a Bonus Action, open them for 1 minute. Regrow all your Shell Plates immediately and at the start of each of your turns. While the gate stands, you can use Cast a Plate when a hostile creature damages an ally within 15 feet of you, reducing that ally's damage instead of yours.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Earth
+  - Way of Protection
+  - Way of Athletics
+  - Way of the Brute
+  - Way of the Harvest
+  - Way of Life
+  - Way of Alchemy
+  - Way of Weapons
+  - Way of Metal
+  - Way of the Blacksmith
+  - Way of Disease
+  - Way of the Guardian
+
+### Risks
+- **Burdens:**
+  - **Unsplit Shell:** You sleep in your armour and complain that the bed is hard.
+- **Hidden Injuries:**
+  - **Hollow Carapace Spine:** A thumb pressed to your back leaves a dent and Green Edge fails until mended.
+- **Strains:**
+  - **Cracked Carapace:** The seams gape and your Foundation falls silent until mended.
+- **Deviations:**
+  - **All on My Back:** You take the packs off the porters and then complain they walk too fast.
+
+### Repair Practices
+- **Repair: Air the Lining:** Hang up your armour and let the river wash the grit from under each plate.
+- **Repair: Level Loads:** Balance two baskets on a carrying pole and give the pole to a friend.
+
+### Foundation Challenges
+- **Challenge: Third Watch:** Sleep through a storm while a new sentry keeps the gate.
+- **Challenge: The Fever Road:** Bring the medicine cart past the flooded burial grounds.
+
+### Lineage Hooks
+- **Lineage: Green Caravan:** Old shell plates roof every rest house on the south road.
+- **Lineage: Roof Thieves:** The roof of the last house walked off in the rain and left six deep sets of tracks.
+
+---
+
+## 67. Lotus-Silkworm Renewal Cocoon
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Qi Cultivation, Spirit Awakening · **Role:** Recovery / Defender · **Default Stage:** Awakened · **Seated Wheel:** Water or Crown (choose one when you gain this Foundation)
+
+> *Cut the seam by my left ear. I put the knot there for a reason.*
+
+A thread as fine as the hairs on a lotus stem runs from the roof of your mouth to each fingertip. Fold your arms and it winds tighter. The inside smells of warm pond water.
+
+- **In Short:** Hold still until your next turn and let the silk knit your wounds. When you climb out, choose a skin fit for the fight outside.
+- **Visible Sign:** Fine white threads run across your wrists and catch on the corners of the washstand.
+- **Warning / Cost:** The longer you lie warm inside the silk, the more reasonable another hour sounds.
+
+### Resource
+- **Name:** Silk
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** In combat, gain 1 Silk when you use your seated Wheel’s Move (Slip the Net or Still the Mind) or a hostile creature damages you. Refresh the Silk you hold.
+- **Timing:** after the trigger resolves
+- **Frequency:** once per round from the triggers above
+- **Expiry:** end of your next turn
+- **Same Event:** Cannot be spent on the same event that generated it.
+- **Spends:**
+  - Close the Seam
+  - Silk Dressing
+
+### Features
+- **Awakened:**
+  - **Bath Physician:** Once per Short Rest, you or one ally resting with you may reroll a Hit Die spent to heal and use the higher roll.
+  - **Close the Seam:** *Bonus Action*, if you have not moved this turn, spend 1 Silk to wrap yourself until your next turn starts. Your Speed becomes 0 and you have Resistance to all damage while wrapped. When the wrap ends, regain PB d6 Hit Points and gain Resistance to Cold, Fire or Poison (your choice) for 1 minute or until wrapped again.
+  - **Silk Dressing:** *Reaction*, when an ally within 15 feet takes damage, spend 1 Silk. Reduce the damage by PB d6 + your Chakra key ability modifier. The ally has Advantage on its next Constitution save before your next turn starts.
+  - **Wet Thread:** *No Action*, after you use your seated Wheel’s Move, end Grappled or Restrained on one ally within 10 feet.
+- **Refined:**
+  - **Refined: Lotus Lining:** When Close the Seam ends, also end Poisoned and Frightened on yourself. You may choose Acid or Lightning for your new Resistance.
+  - **Refined: Long Shuttle:** Silk Dressing reaches 30 feet and its recipient may immediately stand from Prone for free.
+- **Perfected:**
+  - **Perfected: A Pond of White Buds:** White buds rise round your feet, each stitched shut with a single green thread. Once per long rest, as a Bonus Action, open the pond for 1 minute, gaining 1 Silk at the start of each of your turns. At the end of each of your turns, wrap one willing ally within 30 feet for free until its next turn starts. Apply Close the Seam and Lotus Lining to it even if it moved.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Life
+  - Way of Water
+  - Way of Protection
+  - Way of Music
+  - Way of Alchemy
+  - Way of Blood
+  - Way of Thread
+  - Way of Wax
+  - Way of Verdant Growth
+  - Way of Yin
+  - Way of Flowers
+  - Way of Vitality
+
+### Risks
+- **Burdens:**
+  - **Unopened Cocoon:** You sew the curtains together at the inn.
+- **Hidden Injuries:**
+  - **Pale Chrysalis Skin:** Your fingertips turn clear and Silk Dressing fails until mended.
+- **Strains:**
+  - **Split Cocoon:** The thread frays and your Foundation falls silent until mended.
+- **Deviations:**
+  - **One More Stitch:** You put off every hard conversation until your scars have faded.
+
+### Repair Practices
+- **Repair: Sun Bath:** Take the bandages off in morning light.
+- **Repair: First Step:** Walk the pond wall with a friend holding the loose end of the silk.
+
+### Foundation Challenges
+- **Challenge: Early Hatching:** Leave the bathhouse in time to ring the flood bell.
+- **Challenge: Keep the Scar:** Show a new patient where your first stitches went wrong.
+
+### Lineage Hooks
+- **Lineage: Lotus Ward:** Every patient goes home with scissors and a spool.
+- **Lineage: Long Sleep:** A sealed bed in the old ward has sent out a fresh green shoot.
+
+---
+
+## 68. Ironwood Root Oath Bones
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Body Refining · **Role:** Defender / Controller · **Default Stage:** Awakened · **Seated Wheel:** Root or Heart (choose one when you gain this Foundation)
+
+> *The oath was to the people in the house. We can put the door back later.*
+
+An ironwood ring grows round each of your bones when you give your word. Tap a threshold and every floorboard tugs at the rings.
+
+- **In Short:** Name a patch of ground to defend. Stop a pull at the edge or knock intruders over the sill.
+- **Visible Sign:** The grain on your knuckles matches the doorpost.
+- **Warning / Cost:** Your knees creak when somebody asks how long you plan to stay.
+
+### Resource
+- **Name:** Oath Ring
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Gain or refresh 1 Oath Ring after planting your first watch in combat, using your seated Wheel’s Move (Sink the Heel or Share the Beat) or seeing a hostile creature enter your watch.
+- **Timing:** after the trigger resolves
+- **Frequency:** once per round from the triggers above
+- **Expiry:** end of your next turn
+- **Same Event:** Cannot be spent on the same event that generated it.
+- **Spends:**
+  - Keep the Threshold
+  - Out You Go
+  - Door Brace
+
+### Features
+- **Awakened:**
+  - **Take Watch:** *No Action*, when you roll Initiative or at the start of your turn, you may plant your watch on the ground beneath you. It covers a 10-foot radius around that point until you plant another or combat ends. You have Advantage on saves against fear inside.
+  - **Keep the Threshold:** *No Action*, when a hostile creature would push or pull you or an ally from inside your watch to outside it, spend 1 Oath Ring. Cancel that push or pull. You must be within 30 feet of its centre.
+  - **Out You Go:** *No Action*, when you hit a hostile creature inside your watch with a melee attack, spend 1 Oath Ring. Deal PB d6 extra Force damage and push the creature up to 15 feet away from you.
+  - **Door Brace:** *Reaction*, when you or an ally within 15 feet takes damage inside your watch, spend 1 Oath Ring. Reduce that damage by PB d6 + your Chakra key ability modifier.
+- **Refined:**
+  - **Refined: Long Watch:** Increase your watch's radius to 15 feet. When you use your seated Wheel’s Move, you may plant your watch under yourself or an ally you see within 30 feet without an action.
+  - **Refined: Bolt the Door:** A creature pushed outside your watch by Out You Go cannot enter it again until your next turn starts.
+- **Perfected:**
+  - **Perfected: House of Ironwood:** Thick posts spring from your footprints and a tiled roof settles on their shoulders. Once per long rest, as a Bonus Action, plant a watch of 30-foot radius beneath you for 1 minute or until replaced, gaining 1 Oath Ring at the start of each of your turns. You and allies inside cannot be knocked Prone. Hostile creatures starting a turn inside make a Strength save against your Chakra Save DC or take PB d6 Bludgeoning damage and fall Prone.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Protection
+  - Way of Earth
+  - Way of Athletics
+  - Way of the Brute
+  - Way of Weapons
+  - Way of Wrestling
+  - Way of Life
+  - Way of the Guardian
+  - Way of the Shield
+  - Way of the Spear
+  - Way of Karma
+  - Way of Verdant Growth
+
+### Risks
+- **Burdens:**
+  - **Ironwood Stubbornness:** You stand guard over empty rooms.
+- **Hidden Injuries:**
+  - **Splintered Oath Bone:** Your forearm clicks and Door Brace fails until mended.
+- **Strains:**
+  - **Uprooted Guard:** The rings split and your Foundation falls silent until mended.
+- **Deviations:**
+  - **Every Post Forever:** You refuse relief even as the village moves uphill.
+
+### Repair Practices
+- **Repair: Set the Joint:** Let a carpenter fit a splint to your arm.
+- **Repair: Hand Over the Key:** Teach another guard the watch call.
+
+### Foundation Challenges
+- **Challenge: New Threshold:** Carry the last family to higher ground.
+- **Challenge: Open the Gate:** Give shelter to a beaten enemy under your own roof.
+
+### Lineage Hooks
+- **Lineage: Post Cutters:** A guard's staff is cut from the lintel of the first house they saved.
+- **Lineage: Old Timber:** A little girl has recognised her front door in the captain's hands.
+
+---
+
+## 69. Laughing Fever Monkey Tail
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Body Refining · **Role:** Mobility / Controller · **Default Stage:** Awakened · **Seated Wheel:** Furnace or Throat (choose one when you gain this Foundation)
+
+> *The magistrate laughed too, once we found his shoes.*
+
+The fever left a monkey curled at the foot of your spine. Its tail sticks out behind you whenever you lose your balance. Give it a little room and it can swing you round a post and back into the fight.
+
+- **In Short:** Run past an enemy with your tail round its ankle. A missed swing puts it flat on its back. Holding still gives it a fighting chance.
+- **Visible Sign:** A long hooked shadow hangs from your belt and reaches for things on high shelves.
+- **Warning / Cost:** You feel a laugh coming on just as the mourners stand up.
+
+### Resource
+- **Name:** Last Laugh
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Gain 1 Last Laugh when you roll Initiative, use your seated Wheel’s Move (Stoke the Coals or Halt), hit a hostile creature in melee or a hostile creature misses you. Refresh a laugh you hold.
+- **Timing:** after the trigger resolves
+- **Frequency:** once per round from the triggers above
+- **Expiry:** end of combat
+- **Same Event:** Cannot be spent on the same event that generated it.
+- **Spends:**
+  - Catch a Heel
+  - Fever Pitch
+  - Over the Rail
+
+### Features
+- **Awakened:**
+  - **Rafter Feet:** You have a Climb Speed equal to your Speed and Advantage on Acrobatics checks.
+  - **Catch a Heel:** *Reaction*, as you leave a hostile creature’s reach within 10 feet, spend 1 Last Laugh after resolving any Opportunity Attack. The creature makes a Dexterity save against your Chakra Save DC, failing automatically if it just missed you. On a failure it takes PB d6 Bludgeoning damage and falls Prone. After the save, you may move up to 10 feet without provoking Opportunity Attacks.
+  - **Fever Pitch:** *No Action*, once per round immediately after using your seated Wheel’s Move, you may move up to 15 feet. Opportunity Attacks against you during this move have Disadvantage. You may spend 1 Last Laugh held before the Move to double this distance.
+  - **Over the Rail:** *No Action*, when you fail a Dexterity save or a save against being Frightened, spend 1 Last Laugh. Add your Proficiency Bonus to the roll. On a success, stand from Prone for free and move up to 10 feet without provoking Opportunity Attacks.
+- **Refined:**
+  - **Refined: The Long Joke:** Add your Proficiency Bonus to Catch a Heel’s damage. A creature it knocks Prone has Speed 0 until the end of its next turn. You can also catch a heel when a hostile creature within 10 feet misses you with any melee attack, with the same automatic failure.
+  - **Refined: Loose Ankles:** Standing from Prone costs you 5 feet of movement. Over the Rail also adds your Chakra key ability modifier to the save.
+- **Perfected:**
+  - **Perfected: The Monkey Wedding:** Small red monkeys climb a wedding canopy stretched between your ears. Once per long rest, as a Bonus Action, invite them for 1 minute, gaining 1 Last Laugh at the start of each of your turns. Attacks against you have Disadvantage while you are moving.
+  - **Perfected: Dance Down the Aisle:** While the canopy stands, each ally starting a turn within 30 feet of you may move up to 15 feet. Opportunity Attacks against it have Disadvantage during this move. Once per round, you may use Catch a Heel without spending your Reaction or let an ally within 30 feet use it with your Last Laugh and Chakra Save DC, without spending its Reaction.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of the Monkey
+  - Way of Athletics
+  - Way of the Drunken Master
+  - Way of the Jester
+  - Way of the Scoundrel
+  - Way of Pressure Points
+  - Way of Music
+  - Way of Illusion
+  - Way of Shadow
+  - Way of Smoke
+  - Way of the Barrage
+
+### Risks
+- **Burdens:**
+  - **Fever-Laugh:** Your ears burn whenever a judge sits down.
+- **Hidden Injuries:**
+  - **Cracked Laugh Fever:** The laugh sticks in your throat and Fever Pitch fails until mended.
+- **Strains:**
+  - **Bad Joke Backlash:** The tail knots itself and your Foundation falls silent until mended.
+- **Deviations:**
+  - **Nothing Is Sacred:** You repeat the joke after the only person it hurt has left.
+
+### Repair Practices
+- **Repair: Cool the Brow:** Sit with a wet cloth through the evening meal.
+- **Repair: Make Amends:** Patch the magistrate's torn trousers yourself.
+
+### Foundation Challenges
+- **Challenge: The Quiet Bench:** Keep a friend company through a wake.
+- **Challenge: Last Bow:** End the show before the crowd turns on the volunteer.
+
+### Lineage Hooks
+- **Lineage: Travelling Players:** A troupe of acrobats teaches footwork on a rope over the canal.
+- **Lineage: Front Row:** The magistrate has booked every seat for the final performance.
+
+---
+
+## 70. Pearl River Mirror Skin
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Spirit Awakening · **Role:** Defender / Controller · **Default Stage:** Awakened · **Seated Wheel:** Water or Eye (choose one when you gain this Foundation)
+
+> *That's my reflection in your cup. I'm over here.*
+
+A thin sheet of river water lies just under your skin. Your face moves half a breath late on it. Tilt the sheet to send a look back.
+
+- **In Short:** Step out of a blow and let your reflection hit back. Send a charm back to the one who gave it to you.
+- **Visible Sign:** Water beads on your arm in a single neat string of pearls.
+- **Warning / Cost:** After a long day your reflection goes on smiling until you wipe it off.
+
+### Resource
+- **Name:** Pearl
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Gain 1 Pearl when you roll Initiative, use your seated Wheel’s Move (Slip the Net or Tiger's Mark), succeed on a Wisdom save or a hostile creature misses you. Refresh a Pearl you hold.
+- **Timing:** after the trigger resolves
+- **Frequency:** once per round from the triggers above
+- **Expiry:** end of your next turn
+- **Same Event:** Cannot be spent on the same event that generated it.
+- **Spends:**
+  - Return the Look
+  - Late Reflection
+  - Pearl Flash
+
+### Features
+- **Awakened:**
+  - **Still Surface:** You have Advantage on saves against being Charmed and on Insight checks.
+  - **Return the Look:** *Reaction*, when a hostile creature you see within 60 feet misses you with an attack or you save against its charm, spend 1 Pearl. It makes a Wisdom save against your Chakra Save DC. On a failure it takes PB d6 Psychic damage and is Charmed by you until the end of its next turn.
+  - **Late Reflection:** *Reaction*, when an attack hits you, spend 1 Pearl. Add your Proficiency Bonus + your Chakra key ability modifier to your AC against that attack. If it misses, move up to 10 feet without provoking Opportunity Attacks.
+  - **Pearl Flash:** *No Action*, when you hit a hostile creature within 30 feet, spend 1 Pearl. It takes PB d6 extra Radiant damage and loses the benefits of being Invisible until your next turn starts.
+- **Refined:**
+  - **Refined: Turn the Glass:** When you use your seated Wheel’s Move, you may immediately end Charmed on yourself without an Action. When Late Reflection turns a hit into a miss, you may use Return the Look against that attacker without spending another Pearl or Reaction.
+  - **Refined: Second Face:** You can also Return the Look on a successful save against being Frightened. On a failed Wisdom save the attacker is Frightened of you instead of Charmed.
+- **Perfected:**
+  - **Perfected: The River Looks Back:** Every pearl on your arms opens into a little round mirror. Once per long rest, as a Bonus Action, turn them out for 1 minute, gaining 1 Pearl at the start of each of your turns. You and allies within 30 feet have Advantage on Wisdom saves. Once per round when a hostile creature you see within 60 feet misses you with an attack, you may deal PB d6 Psychic damage to it without an Action and give it Disadvantage on its next attack before your next turn starts.
+  - **Perfected: Changing Banks:** Once per turn while the mirrors are open, when an attack misses you or an ally within 30 feet of you, the target may exchange places with a willing ally within 30 feet of you without provoking Opportunity Attacks.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Water
+  - Way of the Flowing River
+  - Way of Music
+  - Way of Protection
+  - Way of Life
+  - Way of Pressure Points
+  - Way of Illusion
+  - Way of Glass
+  - Way of Shadow
+  - Way of Yin
+  - Way of the Hidden Eye
+  - Way of Phasing
+
+### Risks
+- **Burdens:**
+  - **Shattered Reflection:** You look into shop windows to check your expression.
+- **Hidden Injuries:**
+  - **Pearl-Skin Dissociation:** Your face goes numb and Return the Look fails until mended.
+- **Strains:**
+  - **Rippled Face:** The pearls burst and your Foundation falls silent until mended.
+- **Deviations:**
+  - **The Borrowed Face:** You practise the governor's smile until you forget your own.
+
+### Repair Practices
+- **Repair: Fast Water:** Wash in a rapid where no image holds.
+- **Repair: Old Friend:** Sit for a portrait by somebody who knew you before the pearls.
+
+### Foundation Challenges
+- **Challenge: Plain Face:** Give evidence in court under your own name.
+- **Challenge: Break the Token:** Return a borrowed seal while it can still open doors.
+
+### Lineage Hooks
+- **Lineage: River Players:** The leading actor wears a different face on each bank.
+- **Lineage: The Understudy:** Yesterday both faces appeared at the same performance.
+
+---
+
+## 71. Golden Bee Hive Heart
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Spirit Awakening, Qi Cultivation · **Role:** Support / Recovery · **Default Stage:** Awakened · **Seated Wheel:** Heart or Throat (choose one when you gain this Foundation)
+
+> *Take a spoonful and pass it on. I know how many spoons we own.*
+
+A hive hangs between your lungs. The workers draw maps against your ribs. The shortest path to a sick friend often goes through two or three other pairs of hands.
+
+- **In Short:** Send a cure along a line of friends. Each chooses who gets it next, so the last spoonful can reach well beyond your voice.
+- **Visible Sign:** Bees settle on your collar in a neat row when you hum.
+- **Warning / Cost:** The hive keeps its own hours and begins the morning shift well before dawn.
+
+### Resource
+- **Name:** Honeycomb
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** In combat, gain 1 Honeycomb when you use your seated Wheel’s Move (Share the Beat or Halt) or a technique of this Foundation heals an ally or reduces damage to one. Refresh a comb you hold.
+- **Timing:** after the trigger resolves
+- **Frequency:** once per round from the triggers above
+- **Expiry:** end of your next turn
+- **Same Event:** Cannot be spent on the same event that generated it.
+- **Spends:**
+  - Pass the Spoon
+  - Guard Bees
+
+### Features
+- **Awakened:**
+  - **Keeper's Hands:** Your maximum Chakra Points increase by your Proficiency Bonus. You have Advantage on Medicine checks.
+  - **Pass the Spoon:** *Bonus Action*, spend 1 Honeycomb and choose a willing ally within 15 feet. It regains PB d4 Hit Points and may pass the same healing roll to one willing ally of yours within 10 feet of it who has yet to receive it. Each recipient may pass it on under the same rules, up to three different allies in all.
+  - **Guard Bees:** *Reaction*, when a hostile creature within 30 feet damages an ally, spend 1 Honeycomb. The attacker takes PB d6 Piercing damage and has Disadvantage on attacks against that ally until your next turn starts.
+  - **Show the Way:** *No Action*, immediately after your seated Wheel’s Move, one willing ally within 30 feet may move up to 10 feet towards another ally without provoking Opportunity Attacks.
+- **Refined:**
+  - **Refined: Long Flight:** Each bearer of the spoon may reach 15 feet and the first may be within 30 feet of you.
+  - **Refined: Honey Medicine:** Each recipient of Pass the Spoon may end Poisoned instead of taking the healing. The spoon still passes.
+- **Perfected:**
+  - **Perfected: The Golden Shift:** Bees stream out of your sleeves carrying covered dishes between them. Once per long rest, as a Bonus Action, call them for 1 minute, gaining 1 Honeycomb at the start of each of your turns. Pass the Spoon heals PB d6 instead and may reach six different allies. Each recipient may both heal and end Poisoned, then immediately move up to 10 feet without provoking Opportunity Attacks after the last dish arrives, in the order served.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Life
+  - Way of Music
+  - Way of Protection
+  - Way of Spirit Companions
+  - Way of the Harvest
+  - Way of Alchemy
+  - Way of the Warleader
+  - Way of Karma
+  - Way of Flowers
+  - Way of Verdant Growth
+  - Way of Beastmastery
+  - Way of Vitality
+
+### Risks
+- **Burdens:**
+  - **Overworked Hive:** You find yourself drawing up a rota for a picnic.
+- **Hidden Injuries:**
+  - **Bitter Honey Pulse:** Your breath turns sour and Guard Bees fails until mended.
+- **Strains:**
+  - **Swarm Panic:** The hive empties and your Foundation falls silent until mended.
+- **Deviations:**
+  - **Harmony Requires Obedience:** You deny supper to a worker who asked for a day off.
+
+### Repair Practices
+- **Repair: Smoke the Hive:** Cool the combs with green leaf smoke.
+- **Repair: Rest Day:** Sit out a shift and let somebody else keep the tally.
+
+### Foundation Challenges
+- **Challenge: The Slow Hand:** Get a full meal to the last picker before the bell.
+- **Challenge: Open Vote:** Follow the route the porters choose through the forest.
+
+### Lineage Hooks
+- **Lineage: Wax Tallies:** Each orchard pays its workers in stamped cakes of wax redeemable at the quay.
+- **Lineage: Short Weight:** The bees have started carrying the cakes back to the scales.
+
+---
+
+## 72. Obsidian Toad Gall
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Qi Cultivation · **Role:** Defender / Striker · **Default Stage:** Awakened · **Seated Wheel:** Furnace or Water (choose one when you gain this Foundation)
+
+> *I can keep it down till noon. How far is the next well?*
+
+A little black toad squats under your liver. It swallows the bitter part of a fever and sits there with its cheeks puffed out. Squeeze out a dose of medicine through your teeth.
+
+- **In Short:** Bottle a blow in your gall. Carry the weight for a cheaper technique, spit acid into a crowd or drink the medicine when you turn your Wheel.
+- **Visible Sign:** Your tongue turns black and your breath smells of wet clay.
+- **Warning / Cost:** The toad makes a dreadful fuss over sugar.
+
+### Resource
+- **Name:** Black Gall
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** When Bottle the Fever succeeds or a hostile creature damages you, you may gain 1 Black Gall if empty.
+- **Timing:** after the trigger resolves
+- **Frequency:** once per round from the triggers above
+- **Expiry:** end of your next Short or Long Rest
+- **Same Event:** Cannot be spent on the same event that generated it.
+- **Spends:**
+  - Bitter Draught
+  - Spit Black
+  - Clear the Gall
+
+### Features
+- **Awakened:**
+  - **Swamp Belly:** You have Advantage on saves against poison and disease. While you hold Black Gall your Speed is reduced by 5 feet.
+  - **Bottle the Fever:** *Reaction*, when you fail a save against disease or Poisoned while your gall is empty, add your Proficiency Bonus + your Chakra key ability modifier to the roll. When you fill your gall from Acid, Poison or Necrotic damage, gain temporary Hit Points equal to your Proficiency Bonus + your Chakra key ability modifier after taking the damage.
+  - **Bitter Draught:** *No Action*, when you use a technique of this Foundation costing at least 2 Chakra Points, spend 1 Black Gall to reduce its cost by 1 Chakra Point.
+  - **Spit Black:** *Bonus Action*, spend 1 Black Gall on a hostile creature you see within 15 feet. It makes a Constitution save against your Chakra Save DC, taking PB d8 Acid damage on a failure or half on a success. On a failure it also cannot regain Hit Points until your next turn starts.
+  - **Clear the Gall:** *No Action*, when you use your seated Wheel’s Move (Stoke the Coals or Slip the Net), spend 1 Black Gall to regain PB d6 Hit Points and end Poisoned on yourself.
+- **Refined:**
+  - **Refined: Strong Medicine:** Bitter Draught reduces the cost by 2 Chakra Points instead, to a minimum of 1. You may give the healing and cure from Clear the Gall to an ally within 15 feet instead.
+  - **Refined: Rot Eater:** You gain Resistance to Acid and Poison damage. Spit Black reaches 30 feet.
+- **Perfected:**
+  - **Perfected: The Black Medicine Pot:** A clay toad boils over at your belt. Once per long rest, as a Bonus Action, wake it for 1 minute. Gain 1 Black Gall at the start of each of your turns if empty. While the pot boils, Black Gall costs you no Speed and Spit Black also strikes each other hostile creature within 10 feet of the target, with a separate save for each.
+  - **Perfected: Boil Over:** Each time you spend Black Gall while the pot boils, choose a point on the ground within 30 feet you can see. Sour foam fills a 10-foot radius there until your next turn starts. Hostile creatures treat it as Difficult Terrain and cannot regain Hit Points in it.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Poison
+  - Way of Alchemy
+  - Way of Water
+  - Way of Hunger
+  - Way of Earth
+  - Way of Life
+  - Way of Protection
+  - Way of Disease
+  - Way of Verdant Growth
+  - Way of Smoke
+  - Way of Ash
+  - Way of Magma
+
+### Risks
+- **Burdens:**
+  - **Black Gall:** Even ripe fruit smells rotten to you.
+- **Hidden Injuries:**
+  - **Bitter Bile Meridian:** You croak between words and lose Bitter Draught until mended.
+- **Strains:**
+  - **Swamp Fever Hold:** The toad goes rigid and your Foundation falls silent until mended.
+- **Deviations:**
+  - **Proof I Survived:** You keep a jar of every poison that nearly killed you.
+
+### Repair Practices
+- **Repair: Sweet Rice:** Eat a bowlful slowly beside running water.
+- **Repair: Turn the Heap:** Bury the spoiled herbs in the compost beds.
+
+### Foundation Challenges
+- **Challenge: Empty the Shelf:** Give up the last sample of a rival's poison.
+- **Challenge: Clean Well:** Trace a village fever upstream to its source.
+
+### Lineage Hooks
+- **Lineage: Black Pots:** The swamp doctors hang a clay toad outside every house they have cleared of fever.
+- **Lineage: Second Croak:** One of the pots has begun answering the others.
+
+---
+
+## 73. White Crane Wind Tendons
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Body Refining · **Role:** Mobility / Defender · **Default Stage:** Awakened · **Seated Wheel:** Root or Throat (choose one)
+
+> *I did pay the bridge toll. The man at the far end saw me go over.*
+
+A white cord runs from each heel to the back of your tongue. Draw breath through your teeth and the cords wind tight enough to lift you off a branch without stirring the leaves.
+
+- **In Short:** Leap clear of a blast, kick down as you land and survive a fall from a bridge.
+- **Visible Sign:** The dust under your heels turns in two neat little funnels.
+- **Warning / Cost:** You easily outdistance the caravan.
+
+### Resource
+- **Name:** Spring
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Use your seated Wheel’s Move (Sink the Heel or Halt), jump at least 10 feet on your turn, or succeed on a Dexterity save against a hostile creature.
+- **Timing:** after resolution
+- **Frequency:** once per round for the triggers above
+- **Expiry:** end of your next turn
+- **Same Event:** Spend only what you held before the triggering event.
+- **Spends:**
+  - Up from the Reed
+  - Two Heels Down
+
+### Features
+- **Awakened:**
+  - **White Cords:** Double your long and high jump distances. Reduce falling damage you take by twice your Proficiency Bonus (PB).
+  - **Gather Spring:** Gain 1 Spring or refresh yours after a listed trigger.
+  - **Up from the Reed:** *Reaction*, when a hostile creature’s area effect would make you roll a Dexterity save, spend 1 Spring to leap up to 15 feet to an unoccupied surface you see without provoking Opportunity Attacks. If you land outside the area, it misses you. Otherwise make the save with Advantage.
+  - **Two Heels Down:** *No Action*, when you land from a jump on your turn, spend 1 Spring and choose a hostile creature within 5 feet. It makes a Strength save against your Chakra Save DC. On a failure it takes PB d6 Bludgeoning damage and falls Prone, or half damage alone on a success.
+- **Refined:**
+  - **Refined: Hollow Bones:** Reduce falling damage by your Chakra CL in addition to White Cords. After your seated Wheel’s Move, your next jump before your next turn ends provokes no Opportunity Attacks.
+  - **Refined: Long Reed:** Up from the Reed carries you up to 25 feet and lets you stand from Prone before you leap.
+- **Perfected:**
+  - **Perfected: Crossing at Flood:** White cords stretch between the banks of a river that runs under your feet. *Bonus Action*, once per long rest, raise this Phenomenon for 1 minute and gain 1 Spring at the start of each of your turns.
+  - **Perfected: Borrow My Legs:** At the start of each of your turns during the crossing, you and allies within 30 feet may each leap up to 20 feet to an unoccupied surface in sight without provoking Opportunity Attacks, no action required. Each jumper has Advantage on Dexterity saves until the start of your next turn.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Athletics
+  - Way of the Flowing River
+  - Way of Weapons
+  - Way of Pressure Points
+  - Way of Protection
+  - Way of the Monkey
+  - Way of Air
+  - Way of the Spear
+  - Way of the Sniper
+  - Way of the Barrage
+  - Way of the Shield
+  - Way of Phasing
+
+### Risks
+- **Burdens:**
+  - **Unmoored Tendon:** You take your meals standing, with one eye on the roof.
+- **Hidden Injuries:**
+  - **White Tendon Fray:** A twang in the left ankle sets your teeth on edge.
+- **Strains:**
+  - **Broken Step:** Both cords unwind into your shoes. Your Foundation falls silent until mended.
+- **Deviations:**
+  - **Far Bank Pride:** You put the ladder away as soon as you get up.
+
+### Repair Practices
+- **Repair: Wet Cord:** Walk the length of a submerged log carrying a full bucket.
+- **Repair: Courier’s Pace:** Walk beside the last litter all the way home.
+
+### Foundation Challenges
+- **Challenge: The Broken Span:** Take a rope across the cataract for the ferryman.
+- **Challenge: Still Foot:** Balance beside a fishing crane until it resumes work.
+
+### Lineage Hooks
+- **Lineage: White Ferry:** A toll keeper taught the first six runners to leap the gorge during a strike.
+- **Lineage: Double Fare:** His granddaughter now owns both banks and charges by the landing.
+
+---
+
+## 74. Red Lotus War Dance Blood
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Body Refining, Spirit Awakening · **Role:** Striker / Support · **Default Stage:** Awakened · **Seated Wheel:** Water or Furnace (choose one)
+
+> *When I stamp twice, duck. That part of the dance is yours.*
+
+At a soldier’s funeral they dance until the drumhead goes slack. Your blood keeps the measure into the next fight.
+
+- **In Short:** Fight beside a partner. Split the sting of a blow across two enemies, or stamp the fear out of both sets of feet.
+- **Visible Sign:** Wet red petals stick to your heels.
+- **Warning / Cost:** Rain on canvas sounds like applause.
+
+### Resource
+- **Name:** Beat
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Use your seated Wheel’s Move (Slip the Net or Stoke the Coals), hit a hostile creature with a melee attack, or see an ally within 15 feet hit one.
+- **Timing:** after resolution
+- **Frequency:** once per round for the triggers above
+- **Expiry:** end of your next turn
+- **Same Event:** Spend only what you held before the triggering event.
+- **Spends:**
+  - Crossed Petals
+  - Barefoot Courage
+
+### Features
+- **Awakened:**
+  - **Dancer’s Blood:** While Bloodied, you have Advantage on Performance checks and saves against being Frightened.
+  - **Gather Beat:** Gain 1 Beat or refresh yours after a listed trigger.
+  - **Crossed Petals:** *No Action*, when you hit a hostile creature within 5 feet, spend 1 Beat and roll PB d6. Deal that much extra Slashing damage to the target or split it, at least 1 each, between it and a second enemy within 5 feet of a willing ally you see within 15 feet. That ally delivers the second cut without an action and may step up to 10 feet without provoking Opportunity Attacks.
+  - **Barefoot Courage:** *Bonus Action*, spend 1 Beat and stamp beside one willing ally within 10 feet. End Frightened on yourself and that ally, then you and that ally in turn may move up to 10 feet without provoking Opportunity Attacks.
+- **Refined:**
+  - **Refined: Long Sleeve:** You may choose a partner up to 30 feet away for Crossed Petals. When you split the roll, both targets lose their Reactions until the start of your next turn and you may exchange places with your willing partner without provoking Opportunity Attacks.
+  - **Refined: Last Drum:** Barefoot Courage also ends Charmed on both dancers. After your seated Wheel’s Move, you may use Barefoot Courage immediately without a Bonus Action.
+- **Perfected:**
+  - **Perfected: The Funeral Turns:** A rolling drum scatters petals around you. *Bonus Action*, choose one willing ally within 30 feet as your partner for 1 minute and gain 1 Beat at the start of each of your turns, once per long rest.
+  - **Perfected: Answering Feet:** During the dance, while within 30 feet of each other, you and your partner are immune to Frightened. Once on each dancer’s turn, while within 30 feet of each other, that dancer may deal PB d6 extra Fire damage on a melee hit against an enemy within 5 feet of the other dancer. After that hit, the other dancer may move up to half its Speed without provoking Opportunity Attacks. If you scored the hit, your partner may then pass the dance to another willing ally within 5 feet of it and within 30 feet of you.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Blood
+  - Way of Music
+  - Way of the Berserker
+  - Way of the Flowing River
+  - Way of Weapons
+  - Way of Athletics
+  - Way of Fire
+  - Way of Yang
+  - Way of the Warleader
+  - Way of the Spear
+  - Way of the Barrage
+
+### Risks
+- **Burdens:**
+  - **Blood-Dance Fever:** You keep the step on the walk back from a defeat.
+- **Hidden Injuries:**
+  - **Red Petal Blood Scar:** A bright bruise on your heel beats twice as fast as your heart.
+- **Strains:**
+  - **Broken Step Blood:** The drum goes on through the rests. Your Foundation falls silent until mended.
+- **Deviations:**
+  - **Encore:** You start quarrels when the crowd begins to drift away.
+
+### Repair Practices
+- **Repair: Cold Drum:** Cool both feet in running water until the bruise keeps time with your pulse.
+- **Repair: Empty Square:** Practise the last bow alone and walk home in silence.
+
+### Foundation Challenges
+- **Challenge: Cut the Cord:** End the festival duel at the first sound of the truce bell.
+- **Challenge: The Spare Pair:** Learn a new measure from a veteran who walks with a cane.
+
+### Lineage Hooks
+- **Lineage: Riverbank Company:** The dancers at Reed Ford hire out as a rear guard during the floods.
+- **Lineage: The Missing Bar:** A widow offers a year’s pay for the last four steps of the retreat.
+
+---
+
+## 75. Blue Morpho Veil Wings
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Spirit Awakening, Qi Cultivation · **Role:** Mobility / Controller · **Default Stage:** Awakened · **Seated Wheel:** Water or Eye (choose one)
+
+> *You can tell which way I went by the number of people running the other way.*
+
+Your shoulder blades carry two patches of fine brown scales. Turn sideways and a flash of river blue opens between them, wide enough to fill a hunter’s whole field of view.
+
+- **In Short:** Distract a pursuer and slip through the crowd.
+- **Visible Sign:** Your reflection stays brown until you move.
+- **Warning / Cost:** Sometimes the blue answers to your name.
+
+### Resource
+- **Name:** Blue Flash
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Use your seated Wheel’s Move (Slip the Net or Tiger's Mark), roll Initiative, leave a hostile creature’s reach on your turn, or have a hostile creature miss you with an attack.
+- **Timing:** after resolution
+- **Frequency:** once per round for the triggers above
+- **Expiry:** end of combat
+- **Same Event:** Spend only what you held before the triggering event.
+- **Spends:**
+  - Look Here
+  - Fold Brown
+
+### Features
+- **Awakened:**
+  - **Powdered Shoulders:** You have Advantage on saves against Charmed and on Dexterity (Stealth) checks in Dim Light.
+  - **Gather Blue Flash:** Gain 1 Blue Flash or refresh yours after a listed trigger.
+  - **Look Here:** *Bonus Action* or *No Action* immediately after your seated Wheel’s Move, spend 1 Blue Flash to show your wings to one hostile creature within 30 feet that can see you. On a failed Wisdom save against your Chakra Save DC, every creature except you and itself is Invisible to it until the start of your next turn.
+  - **Fold Brown:** *Reaction*, when a creature within 30 feet misses you with an attack, spend 1 Blue Flash to move up to half your Speed without provoking Opportunity Attacks. You may move through hostile creatures’ spaces during this move and must finish in an unoccupied space.
+- **Refined:**
+  - **Refined: Trailing Blue:** When a creature fails its save against Look Here, you may immediately move up to 10 feet without provoking Opportunity Attacks, no action required.
+  - **Refined: Eyes on the Wing:** After Fold Brown, your next hit against that attacker before your next turn ends deals PB d6 extra Psychic damage. If you passed through the attacker’s space, it also loses its Reactions until your next turn starts.
+- **Perfected:**
+  - **Perfected: A Thousand Wrong Turns:** Each turn of your wrist sends a blue wing down a different path. *Bonus Action*, once per long rest, spread this Phenomenon for 1 minute and gain 1 Blue Flash at the start of each of your turns.
+  - **Perfected: The Hunt Divides:** During this minute, Look Here can target up to three hostile creatures in range with one flash. Each makes its own save, and each that fails takes PB d6 Psychic damage as well. Trailing Blue moves you only once per flash. Each ally within 5 feet of a creature that fails may immediately move up to half its Speed without provoking Opportunity Attacks, once per flash.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Beauty
+  - Way of the Flowing River
+  - Way of Music
+  - Way of Athletics
+  - Way of Protection
+  - Way of Pressure Points
+  - Way of Illusion
+  - Way of Glass
+  - Way of Shadow
+  - Way of Smoke
+  - Way of the Hidden Eye
+  - Way of Phasing
+
+### Risks
+- **Burdens:**
+  - **Fractured Veil:** You try on a different walk for every town.
+- **Hidden Injuries:**
+  - **Blue Wing Dissociation:** You feel a hand on your shoulder a pace behind you.
+- **Strains:**
+  - **Torn Wing Step:** A ragged blue stripe stays across your eyes even in the dark. Your Foundation falls silent until mended.
+- **Deviations:**
+  - **The Safer Face:** You send a double to apologise and resent it when it is forgiven.
+
+### Repair Practices
+- **Repair: Wash the Scales:** Sit with your shoulders in a shallow stream until the water runs clear.
+- **Repair: Name Day:** Wear your oldest coat to dinner with someone who knew you before the wings grew.
+
+### Foundation Challenges
+- **Challenge: Open Shutters:** Give evidence at noon with both shoulders bare.
+- **Challenge: Brown Side Out:** Lead the hounds away from the night ferry and come back to collect your fare.
+
+### Lineage Hooks
+- **Lineage: Indigo House:** The dyers dry their cloth on a line across the palace road.
+- **Lineage: One Good Look:** A retired hunter pays a silver piece for each portrait that shows the same porter twice.
+
+---
+
+## 76. Thunder Orchid Marrow
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Qi Cultivation, Body Refining · **Role:** Recovery / Striker · **Default Stage:** Awakened · **Seated Wheel:** Furnace or Heart (choose one)
+
+> *Did you hear the crack? Good. I was beginning to think we’d lost you.*
+
+Little purple bulbs lie along the inside of your breastbone. Each sharp shock shakes one loose, and a hard breath will drive it down your arm into a waiting hand.
+
+- **In Short:** Tuck a thunder orchid under a friend’s ribs. Let it open at the first blow or save the whole flower for a wound that leaves them Bloodied.
+- **Visible Sign:** In a storm your ribs shine through your shirt like the slats of a lantern.
+- **Warning / Cost:** You forget how long a skipped beat lasts.
+
+### Resource
+- **Name:** Bud
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Use your seated Wheel’s Move (Stoke the Coals or Share the Beat), roll Initiative, take damage from a hostile creature, or see an ally within 30 feet become Bloodied.
+- **Timing:** after resolution
+- **Frequency:** once per round for the triggers above
+- **Expiry:** end of combat
+- **Same Event:** Spend only what you held before the triggering event.
+- **Spends:**
+  - Plant the Orchid
+  - Burst the Husk
+
+### Features
+- **Awakened:**
+  - **Storm Marrow:** You have Resistance to Lightning damage and Advantage on death saves.
+  - **Gather Bud:** Gain 1 Bud or refresh yours after a listed trigger.
+  - **Plant the Orchid:** *Bonus Action* or *No Action* when you use your seated Wheel’s Move, spend 1 Bud to touch yourself or a willing ally. The orchid lasts until it opens or combat ends, one per bearer. After a hostile creature damages the bearer without dropping it to 0 Hit Points, the bearer may open the flower to regain Hit Points equal to your Proficiency Bonus + your Chakra key ability modifier. If Bloodied, it regains the higher of that amount and a roll of PB d6 instead.
+  - **Burst the Husk:** *No Action*, when you hit a hostile creature within 5 feet, spend 1 Bud. Deal PB d6 extra Thunder damage and push the target up to 10 feet away from you.
+- **Refined:**
+  - **Refined: Open at Midnight:** An orchid also opens if hostile damage leaves its bearer at 0 Hit Points without killing them, healing as if Bloodied.
+  - **Refined: Flowering Branch:** When your orchid opens, its bearer can immediately stand from Prone without spending movement or an action.
+- **Perfected:**
+  - **Perfected: The Storm Nursery:** Purple flowers open along your arms in a peal of thunder. *Bonus Action*, once per long rest, raise this Phenomenon for 1 minute and gain 1 Bud at the start of each of your turns.
+  - **Perfected: A Bed of Orchids:** During this minute Plant the Orchid reaches up to three willing creatures you see within 30 feet, including yourself, for 1 Bud. When a flower opens, each hostile creature within 5 feet of its bearer takes Thunder damage equal to your Proficiency Bonus. The bearer may then push each of those enemies 10 feet away and move up to 10 feet without provoking Opportunity Attacks.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Weather
+  - Way of Yang
+  - Way of Fire
+  - Way of Life
+  - Way of Protection
+  - Way of Sound
+  - Way of Music
+  - Way of Flowers
+  - Way of Radiance
+  - Way of Air
+  - Way of Magma
+  - Way of the Warleader
+  - Way of Vitality
+
+### Risks
+- **Burdens:**
+  - **Storm-Bloom:** You stand under the tallest tree to see what comes of it.
+- **Hidden Injuries:**
+  - **Cracked Orchid Marrow:** A loose bulb rattles in your chest when you laugh.
+- **Strains:**
+  - **Thunder Aftershock:** The same clap rolls through your bones all night. Your Foundation falls silent until mended.
+- **Deviations:**
+  - **Proof of Life:** You turn down a shield in hopes of another narrow escape.
+
+### Repair Practices
+- **Repair: Orchid Splint:** Bind a green stem over the cracked rib and sleep through a storm.
+- **Repair: Quiet Weather:** Tend seedlings in the still air under the infirmary steps.
+
+### Foundation Challenges
+- **Challenge: Before the Rain:** Have every patient under cover before the first flash.
+- **Challenge: Dry Season:** Keep the storm nursery alive through a summer without thunder.
+
+### Lineage Hooks
+- **Lineage: Purple Ward:** The ward at Copper Falls has a brass roof and a very long waiting list.
+- **Lineage: Night Nurse:** Its founder comes back each wet season to see who has been polishing the roof.
+
+---
+
+## 77. Jade Ant Legion Nerves
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Body Refining, Qi Cultivation · **Role:** Support / Controller · **Default Stage:** Awakened · **Seated Wheel:** Root or Throat (choose one)
+
+> *Three taps mean heave. Four mean put it back before the foreman sees.*
+
+Green paths run from your jaw to your fingertips. Click your teeth and distant hands feel your shoulder meet the load.
+
+- **In Short:** Send a friend in shoulder first. Shove the enemy, then march your file into the gap.
+- **Visible Sign:** Green specks march across your knuckles in single file.
+- **Warning / Cost:** You count tools more carefully than workers.
+
+### Resource
+- **Name:** Signal
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Use your seated Wheel’s Move (Sink the Heel or Halt), roll Initiative, hit a hostile creature in melee or see an ally within 30 feet do so.
+- **Timing:** after resolution
+- **Frequency:** once per round for the triggers above
+- **Expiry:** end of your next turn
+- **Same Event:** Spend only what you held before the triggering event.
+- **Spends:**
+  - Clear the Tunnel
+  - Set the Wedges
+
+### Features
+- **Awakened:**
+  - **Porter’s Jaw:** Double your carrying capacity and the weight you can push, drag or lift.
+  - **Gather Signal:** Gain 1 Signal or refresh yours after a listed trigger.
+  - **Clear the Tunnel:** *Bonus Action* or *No Action* when you use your seated Wheel’s Move, spend 1 Signal to point out an enemy you see within 30 feet. Choose one or two willing allies within 30 feet who hear you. You can take one of their places. Each may move up to 10 feet without provoking Opportunity Attacks to finish within 5 feet of the enemy.
+  - **Shoulder In:** If a creature chosen for Clear the Tunnel is now within 5 feet of the enemy, the enemy makes a Strength save against your Chakra Save DC, with Disadvantage if both are there. On a failure it takes PB d6 Bludgeoning damage and you push it 10 feet away from one of the chosen creatures beside it. On a success it takes half damage only.
+  - **Follow the Load:** After the push, one of the chosen creatures may move into the vacated space and the other may follow into the first’s old space. Each moves up to 10 feet without an action or Opportunity Attacks.
+  - **Set the Wedges:** *Reaction*, when you or an ally within 30 feet would be pushed or pulled, spend 1 Signal. Prevent that movement and give the target Advantage on Strength saves until the start of your next turn.
+- **Refined:**
+  - **Refined: Spare Shoulder:** When you use Set the Wedges, the protected creature may immediately push the creature that tried to move it up to 10 feet away if within 5 feet. It may follow into the vacated space without provoking Opportunity Attacks.
+  - **Refined: Heel Tap:** Set the Wedges also prevents the same effect from knocking the target Prone.
+- **Perfected:**
+  - **Perfected: The Jade Column:** A green column of ants climbs from your heels to the nearest lintel. *Bonus Action*, once per long rest, call the column for 1 minute and gain 1 Signal at the start of each of your turns.
+  - **Perfected: Relief Crew:** During that minute, each ally starting a turn within 30 feet of you and within 5 feet of another ally may stand from Prone for free and gains Advantage on melee attacks until the end of that turn. Once on each ally’s turn when it leaves a space within 30 feet of you, one other willing ally within 15 feet of that space may move up to 15 feet into it without provoking Opportunity Attacks.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Athletics
+  - Way of Earth
+  - Way of the Harvest
+  - Way of Protection
+  - Way of Weapons
+  - Way of Beastmastery
+  - Way of Traps
+  - Way of Formations
+  - Way of the Warleader
+  - Way of the Blacksmith
+  - Way of Chains
+  - Way of Chakra Imbuement
+
+### Risks
+- **Burdens:**
+  - **Legion Nerve:** Even at supper your teeth click out the pace.
+- **Hidden Injuries:**
+  - **Shattered Signal Nerve:** Your left hand answers a tap meant for the right.
+- **Strains:**
+  - **Broken Workline:** The green paths stop at your elbows. Your Foundation falls silent until mended.
+- **Deviations:**
+  - **One Hand Short:** You replace a sick porter before you ask her name.
+
+### Repair Practices
+- **Repair: Tool Count:** Clean and return each tool to its owner by hand.
+- **Repair: Rest Bell:** Take a shift listening for the first worker to ask for a break.
+
+### Foundation Challenges
+- **Challenge: One Missing:** Bring the last digger out of the flooded gallery.
+- **Challenge: Slow File:** Get the lime carts through town at the speed of the oldest ox.
+
+### Lineage Hooks
+- **Lineage: Green Jaw Crew:** A team of diggers took a fortress by moving the gatehouse six feet.
+- **Lineage: Back Pay:** Their grandchildren have found the pay chest under its former site.
+
+---
+
+## 78. Eclipse Python Crown Coil
+**Grade:** Mythic · **Primary Path:** Chakra · **Secondary Fit:** Spirit Awakening, Body Refining · **Role:** Controller / Defender · **Default Stage:** Awakened · **Seated Wheel:** Crown or Water (choose one)
+
+> *You may go when you please. I’d take a good breath first.*
+
+A python lies in a loose coil around the inside of your skull. It lifts its head when a stranger speaks through your mouth.
+
+- **In Short:** Enemies pay for movement with pain and silence. Guard your mind against intruders.
+- **Visible Sign:** A black disc slides across each pupil from a different side.
+- **Warning / Cost:** You give evidence behind a screen.
+
+### Resource
+- **Name:** Ring
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Use your seated Wheel’s Move (Still the Mind or Slip the Net), succeed on a Wisdom or Charisma save, or hit a hostile creature within 10 feet.
+- **Timing:** after resolution
+- **Frequency:** once per round for the triggers above
+- **Expiry:** end of your next turn
+- **Same Event:** Spend only what you held before the triggering event.
+- **Spends:**
+  - Price of a Step
+  - Coil Around the Mind
+  - Second Turn of the Coil
+
+### Features
+- **Awakened:**
+  - **Crown of Scales:** Your maximum Chakra Points increase by your Proficiency Bonus. You have Advantage on saves against possession, Charmed and Frightened.
+  - **Gather Ring:** Gain 1 Ring or refresh yours after a listed trigger.
+  - **Price of a Step:** *Bonus Action* or *No Action* immediately after your seated Wheel’s Move, spend 1 Ring and choose one hostile creature you see within 30 feet that sees you. On a failed Wisdom save against your Chakra Save DC, mark it until the end of its next turn. The first time it willingly moves at least 5 feet while marked, it takes PB d8 Psychic damage and is Silenced until the end of that turn. If the mark expires without the creature willingly moving 5 feet, it loses its Reactions until the start of its next turn.
+  - **Coil Around the Mind:** *Reaction*, when you fail a Wisdom or Charisma save, spend 1 Ring to add your Proficiency Bonus and Chakra key ability modifier to the roll. On a success, end Charmed and Frightened on yourself.
+- **Refined:**
+  - **Refined: Second Turn of the Coil:** *No Action*, when you hit a hostile creature within 5 feet, spend 1 Ring for PB d8 extra Force damage. If it is marked by Price of a Step, it also has Disadvantage on its next Concentration save before the mark ends. When you mark a creature, you may immediately move up to 15 feet away from it without provoking Opportunity Attacks, once per turn.
+  - **Refined: Guard the Crown:** Coil Around the Mind also ends possession on you on a success.
+- **Perfected:**
+  - **Perfected: Eclipse at Midday:** A black coil unwinds from your brow across the sun. *Bonus Action*, once per long rest, raise this Phenomenon for 1 minute and gain 1 Ring at the start of each of your turns.
+  - **Perfected: Under the Disc:** During the eclipse you are immune to possession and Charmed. Price of a Step can target up to three enemies with one Ring, each saving separately. As its Price of a Step mark expires, a foe within 30 feet that never willingly moved 5 feet while marked takes PB d6 Force damage.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Wrestling
+  - Way of Pressure Points
+  - Way of Water
+  - Way of Protection
+  - Way of Life
+  - Way of Weapons
+  - Way of Yin
+  - Way of Shadow
+  - Way of Illusion
+  - Way of the Hidden Eye
+  - Way of Karma
+  - Way of Phasing
+  - Way of Predator
+
+### Risks
+- **Burdens:**
+  - **Eclipse Coil:** You watch people swallow before you let them answer.
+- **Hidden Injuries:**
+  - **Ringed Spine Constriction:** A dark ring under your collar tightens with each word.
+- **Strains:**
+  - **Locked Coil:** The python bites its tail and slowly runs out of breath. Your Foundation falls silent until mended.
+- **Deviations:**
+  - **Safe in My Keeping:** You lock the gate after the flood has passed.
+
+### Repair Practices
+- **Repair: Open Circle:** Draw a ring in wet sand and walk out through the gap.
+- **Repair: Free Breath:** Listen to a whole petition with your eyes shut.
+
+### Foundation Challenges
+- **Challenge: The Royal Cage:** Give the palace python a way home.
+- **Challenge: The Last Word:** Let the accused finish speaking in open court.
+
+### Lineage Hooks
+- **Lineage: Eclipse Guard:** A coiled guard testified against the regent.
+- **Lineage: White Screen:** The court embroidered her testimony on the screen and hung it facing the wall.
+
+---
+
+## 79. Crimson Macaw Voice Plumes
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Spirit Awakening, Qi Cultivation · **Role:** Support / Controller · **Default Stage:** Awakened · **Seated Wheel:** Throat or Eye (choose one)
+
+> *The red flag means archers. The yellow flag means I’ve run out of red flags.*
+
+Your collarbones carry two fans of folded feathers. A whistle sends a band of colour down each shaft so bright that even a friend standing under a waterfall can see the warning.
+
+- **In Short:** Flash an alarm at a friend before an arrow lands. If the shot goes wide, the archer gets an eyeful of scarlet.
+- **Visible Sign:** Your throat changes colour a moment before you speak.
+- **Warning / Cost:** A nervous cough can empty a market square.
+
+### Resource
+- **Name:** Plume
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Use your seated Wheel’s Move (Halt or Tiger's Mark), roll Initiative or see a hostile creature within 60 feet attack an ally.
+- **Timing:** after resolution
+- **Frequency:** once per round for the triggers above
+- **Expiry:** end of your next turn
+- **Same Event:** Spend only what you held before the triggering event.
+- **Spends:**
+  - Scarlet Alarm
+  - Catcall
+
+### Features
+- **Awakened:**
+  - **River Herald:** You have Advantage on Initiative rolls and Charisma (Performance) checks.
+  - **Gather Plume:** Gain 1 Plume or refresh yours after a listed trigger.
+  - **Scarlet Alarm:** *Reaction*, when an attack would hit an ally within 60 feet who can see you, spend 1 Plume. Add your Proficiency Bonus to the ally’s AC against that attack, even if the ally is Deafened. If this turns the hit into a miss, the attacker is Blinded until the end of the current turn if it sees you within 60 feet.
+  - **Catcall:** *No Action*, when a hostile creature within 30 feet is hit by your attack or fails a save against your technique, spend 1 Plume. It takes PB d6 extra Thunder damage and has Disadvantage on its next attack against a creature other than you before your next turn starts. When you use your seated Wheel’s Move, the range of Catcall becomes 90 feet until the end of your next turn.
+- **Refined:**
+  - **Refined: Two Colours:** Scarlet Alarm can also reach an ally who can hear you but cannot see you. When Scarlet Alarm turns a hit into a miss, the ally may immediately move up to 15 feet without provoking Opportunity Attacks.
+  - **Refined: Gold for Courage:** Catcall ends Frightened on one ally within 30 feet who can see or hear you.
+- **Perfected:**
+  - **Perfected: Roost at Sunrise:** A hundred scarlet throats open along your outstretched arms. *Bonus Action*, once per long rest, raise this Phenomenon for 1 minute and gain 1 Plume at the start of each of your turns.
+  - **Perfected: The Whole Rookery:** While it lasts, allies within 60 feet who can see or hear you have Advantage on Dexterity saves and immunity to Frightened. Whenever Scarlet Alarm turns a hit into a miss, the attacker also takes PB d6 Radiant damage if it can see you within 60 feet.
+  - **Perfected: One Bird Takes Flight:** Once per round while the roost stands, when an attack misses an ally within 60 feet, that ally and each ally within 10 feet of it who can see or hear you may move up to 15 feet without provoking Opportunity Attacks.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Music
+  - Way of Sound
+  - Way of Beauty
+  - Way of Spirit Companions
+  - Way of Beastmastery
+  - Way of Protection
+  - Way of Weapons
+  - Way of Air
+  - Way of the Warleader
+  - Way of Illusion
+  - Way of Radiance
+  - Way of the Jester
+
+### Risks
+- **Burdens:**
+  - **Shrieking Plume:** You give the all clear louder than the alarm.
+- **Hidden Injuries:**
+  - **Cracked Colour Throat:** Your voice comes out in little streaks of rusty brown.
+- **Strains:**
+  - **Broken Alarm:** The feathers open the wrong way and fill your mouth. Your Foundation falls silent until mended.
+- **Deviations:**
+  - **Centre Stage:** You stand on the stretcher so everyone can see your signals.
+
+### Repair Practices
+- **Repair: Feather Fast:** Spend a morning at the rookery answering every call by hand.
+- **Repair: First Warning:** Visit every stall that lost trade in the panic and make good the loss.
+
+### Foundation Challenges
+- **Challenge: Silent Rapids:** Bring a deaf ferry crew through the rapids by daylight.
+- **Challenge: The Second Voice:** Teach the warning calls to the sentry who sleeps through them.
+
+### Lineage Hooks
+- **Lineage: Red Bank Scouts:** Their first herald was a macaw with a poor opinion of cavalry.
+- **Lineage: Old Bird:** Three regiments still salute whenever he clears his throat.
+
+---
+
+## 80. Black Lotus Hunger Navel
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Qi Cultivation, Spirit Awakening · **Role:** Recovery / Striker · **Default Stage:** Awakened · **Seated Wheel:** Furnace or Water (choose one)
+
+> *We can stretch the soup another day. Who’s got a bigger pot?*
+
+A black lotus grows in the hollow behind your navel. Each time you let a pang pass unanswered, a petal uncurls in your shadow where you can pick it with two fingers.
+
+- **In Short:** Keep your points for a turn and grow bitter medicine. At full bloom you can share it, or risk the Forbidden Way of Drain to feed yourself.
+- **Visible Sign:** After a long fast your shadow fits between two floorboards.
+- **Warning / Cost:** Every invitation to supper begins to sound like a test.
+
+### Resource
+- **Name:** Black Petal
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Use your seated Wheel’s Move (Stoke the Coals or Slip the Net) or finish your turn in combat without spending Chakra Points.
+- **Timing:** after resolution
+- **Frequency:** once per round for the triggers above
+- **Expiry:** end of the scene
+- **Same Event:** Spend only what you held before the triggering event.
+- **Spends:**
+  - Bitter Tea
+  - Night Pollen
+
+### Features
+- **Awakened:**
+  - **Lean Season:** Your maximum Chakra Points increase by your Proficiency Bonus. You have Advantage on Constitution saves against starvation.
+  - **Gather Black Petal:** Gain 1 Black Petal or refresh yours after a listed trigger.
+  - **Bitter Tea:** *Bonus Action*, spend 1 Black Petal to touch yourself or an ally. End Poisoned on the recipient and restore PB d6 Hit Points to them. Once per short rest.
+  - **Night Pollen:** *No Action*, when you hit a hostile creature within 10 feet, spend 1 Black Petal. Deal PB d6 extra Poison damage and give it Disadvantage on its next Constitution save before the start of your next turn.
+- **Refined:**
+  - **Refined: Second Steeping:** You can use Bitter Tea twice per Short Rest and its range becomes 15 feet. At the end of your turn in combat if you spent no Chakra Points that turn, you may serve it without a Bonus Action using a petal you already held. The recipient may immediately spend a Hit Die to heal as during a Short Rest.
+  - **Refined: Shadow Fast:** After you use your seated Wheel’s Move or end a turn in combat without spending Chakra Points, you have Resistance to Necrotic and Poison damage until your next turn starts.
+- **Perfected:**
+  - **Perfected: Supper in the Dark:** Your shadow lays out black leaves for plates. *Bonus Action*, once per long rest, choose Open Table or Eat Alone for 1 minute and gain 1 Black Petal at the start of each of your turns.
+  - **Perfected: Open Table:** For that minute, whenever you or an ally within 20 feet starts a turn, that creature regains PB d6 Hit Points. After eating, that creature may exchange places with a willing ally within 20 feet of you without provoking Opportunity Attacks.
+  - **Perfected: Eat Alone:** Choose this instead only if you know the Forbidden Way of Drain. During that minute, once per turn when Night Pollen damages an enemy, it deals another PB d6 Necrotic damage and you regain Hit Points equal to the Necrotic damage dealt. When you deal that Necrotic damage, you may pull one other hostile creature you see within 30 feet up to 15 feet towards you. You gain one level of Exhaustion when supper ends.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Hunger
+  - Way of Poison
+  - Way of Blood
+  - Way of Water
+  - Way of Alchemy
+  - Way of Protection
+  - Way of Life
+  - Way of Shadow
+  - Way of Darkness
+  - Way of Yin
+  - Way of Disease
+  - Way of Flowers
+  - Way of Vitality
+
+### Risks
+- **Burdens:**
+  - **Hollow Bloom:** You ask the cook to keep your place empty.
+- **Hidden Injuries:**
+  - **Empty Lotus Navel:** Every mouthful tastes of cold ash.
+- **Strains:**
+  - **Starving Bloom:** The flower folds around a stone. Your Foundation falls silent until mended.
+- **Deviations:**
+  - **Wanting Is Weakness:** You hide the rice before you ask the children if they’ve eaten.
+
+### Repair Practices
+- **Repair: Eat First:** Accept a full bowl at the ferry kitchen and wash it yourself.
+- **Repair: Sweet Root:** Dig the black roots out of a poisoned pond and plant sweet ones.
+
+### Foundation Challenges
+- **Challenge: Enough for Two:** Carry a stranger’s rations across the salt road with your own.
+- **Challenge: The Last Ladle:** Give up the fast at a beggar’s invitation.
+
+### Lineage Hooks
+- **Lineage: Black Pond Kitchen:** The cooks keep a tally of every person they feed, including the dead.
+- **Lineage: One More Bowl:** Last winter an extra shadow began to queue at the door.
+
+---
+
+## 81. Rainforest Colossus Shoulders
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Body Refining · **Role:** Defender / Mobility · **Default Stage:** Awakened · **Seated Wheel:** Root or Heart (choose one)
+
+> *Put the mule on my left. He likes to see where we’re going.*
+
+A stretch of old forest rests between your shoulder blades. When you stoop, the trees lean together until their crowns make a broad green road over your back.
+
+- **In Short:** Carry a fallen friend through a knot of enemies and set them on their feet.
+- **Visible Sign:** Little fern fronds uncurl under the straps of your pack.
+- **Warning / Cost:** People tend to leave things on you while you sleep.
+
+### Resource
+- **Name:** Heave
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Use your seated Wheel’s Move (Sink the Heel or Share the Beat), roll Initiative, take damage from a hostile creature, or see an ally within 30 feet fall Prone.
+- **Timing:** after resolution
+- **Frequency:** once per round for the triggers above
+- **Expiry:** end of combat
+- **Same Event:** Spend only what you held before the triggering event.
+- **Spends:**
+  - Over My Shoulder
+  - Under the Yoke
+
+### Features
+- **Awakened:**
+  - **Forest Back:** Count as one size larger when carrying, pushing, lifting or dragging. Allies can move through your space without spending extra movement.
+  - **Gather Heave:** Gain 1 Heave or refresh yours after a listed trigger.
+  - **Over My Shoulder:** *Bonus Action* or *No Action* immediately after your seated Wheel’s Move, spend 1 Heave to move up to 10 feet without provoking Opportunity Attacks and lift a willing or Unconscious ally within 5 feet who is your size or smaller. Move up to half your Speed with them, passing through enemies’ spaces without either of you provoking Opportunity Attacks. Finish in an empty space and put them in an empty space within 5 feet, standing if conscious.
+  - **Under the Yoke:** *Reaction*, when an ally within 5 feet takes damage, spend 1 Heave and roll PB d6. Reduce that damage by the roll plus your Chakra key ability modifier, then if the attacker is within 5 feet of you, you may push it 5 feet away from you.
+- **Refined:**
+  - **Refined: Wide Back:** Over My Shoulder carries an ally up to one size larger than you and lets you move up to your Speed.
+  - **Refined: Moss Bed:** An ally you set down has Resistance to Bludgeoning, Piercing and Slashing damage until your next turn starts.
+- **Perfected:**
+  - **Perfected: The Green Causeway:** The crowns on your back unfold into a road lined with milestones. *Bonus Action*, once per long rest, raise this Phenomenon for 1 minute and gain 1 Heave at the start of each of your turns.
+  - **Perfected: Make Way:** While the road stands, allies within 20 feet of you ignore Difficult Terrain and can pass through enemies’ spaces without provoking Opportunity Attacks. Each enemy you pass through during Over My Shoulder takes PB d6 Bludgeoning damage once per turn.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Athletics
+  - Way of the Brute
+  - Way of Protection
+  - Way of Earth
+  - Way of Beastmastery
+  - Way of Wrestling
+  - Way of Weapons
+  - Way of the Guardian
+  - Way of the Shield
+  - Way of Verdant Growth
+  - Way of Metal
+  - Way of the Warleader
+  - Way of Vitality
+
+### Risks
+- **Burdens:**
+  - **Too Much Weight:** You count an empty stretcher as a personal failing.
+- **Hidden Injuries:**
+  - **Crushed Shoulder Meridian:** Moss grows in the hollow left by a carrying pole.
+- **Strains:**
+  - **Buckling Back:** The road sags until the crowns touch your heels. Your Foundation falls silent until mended.
+- **Deviations:**
+  - **The Only Bridge:** You refuse to show the ferryman where the ford lies.
+
+### Repair Practices
+- **Repair: Two Porters:** Take the rear end of a litter and follow the other bearer’s pace.
+- **Repair: Moss Poultice:** Let someone else strip the moss and dress the shoulder.
+
+### Foundation Challenges
+- **Challenge: Build the Bridge:** Finish the footbridge before the flood patrol comes looking for you.
+- **Challenge: Two Trips:** Bring the village bell down the mountain separately from its clapper.
+
+### Lineage Hooks
+- **Lineage: Green Road Guild:** Porters at the southern pass carry passengers by weight.
+- **Lineage: Family Fare:** An elephant cow has paid for the trip in advance and now has twins.
+
+---
+
+## 82. Thousand-Spider Silk Nerves
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Spirit Awakening, Qi Cultivation · **Role:** Controller / Support · **Default Stage:** Awakened · **Seated Wheel:** Eye or Throat (choose one)
+
+> *I know which of you touched the chest. I’m waiting to see who scratches his nose.*
+
+A skein of silk runs from your eyelids to the ends of your fingers. When something brushes a loose end you blink on that side, even in your sleep.
+
+- **In Short:** Tie an enemy’s sleeve to yours or to its neighbour’s. A tug on one end trips whoever is at the other.
+- **Visible Sign:** Spiderwebs cling to your sleeves in the shape of small gloves.
+- **Warning / Cost:** You seat the wedding guests according to tension.
+
+### Resource
+- **Name:** Twitch
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Use your seated Wheel’s Move (Tiger's Mark or Halt), hit a hostile creature with a technique of this Foundation or see a hostile creature within 30 feet move at least 5 feet on its turn.
+- **Timing:** after resolution
+- **Frequency:** once per round for the triggers above
+- **Expiry:** end of combat
+- **Same Event:** Spend only what you held before the triggering event.
+- **Spends:**
+  - Stitch Sleeves
+  - Feel the Pluck
+
+### Features
+- **Awakened:**
+  - **Silk Fingers:** You have Advantage on checks to find or disarm traps. After your seated Wheel’s Move, gain Blindsight out to 15 feet until your next turn starts.
+  - **Gather Twitch:** Gain 1 Twitch or refresh yours after a listed trigger.
+  - **Stitch Sleeves:** *Bonus Action*, spend 1 Twitch to link one enemy you see within 30 feet to yourself or another enemy you see within 30 feet. The ends must be within 15 feet of each other. Until your next turn starts, the first creature to move 5 feet, willingly or by force, snaps the thread and trips the creature at the other end.
+  - **Trip the Far End:** A tripped enemy makes a Dexterity save against your Chakra Save DC. On a failure it takes PB d6 Slashing damage and falls Prone, or half damage alone on a success. If you are tripped, you may move up to 15 feet towards the enemy without provoking Opportunity Attacks.
+  - **Feel the Pluck:** *Reaction*, when a hostile creature within 30 feet hits you or an ally within 30 feet, spend 1 Twitch. Reduce the damage by PB d6 and learn the attacker’s location until the end of your next turn, even while it is Hidden or Invisible.
+- **Refined:**
+  - **Refined: Tight Stitch:** When a tripped enemy fails its save, you may pull it up to 10 feet towards the mover. If the mover is hostile, its Speed then becomes 0 for the rest of that turn.
+  - **Refined: Watch the Hands:** You and allies within 30 feet ignore Disadvantage from the attacker being Hidden or Invisible for the duration of Feel the Pluck.
+- **Perfected:**
+  - **Perfected: The Loom in the Trees:** A thousand silver threads fan out from your open hand. *Bonus Action*, once per long rest, open the loom for 1 minute and gain 1 Twitch at the start of each of your turns.
+  - **Perfected: Double Weft:** While the loom is open, Stitch Sleeves can link two separate pairs for 1 Twitch. When either thread snaps, trip both ends of that thread. Before resolving those trips you may pull one enemy in the other pair up to 15 feet towards its partner, snapping their thread if it moves at least 5 feet.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Pressure Points
+  - Way of Athletics
+  - Way of Weapons
+  - Way of Protection
+  - Way of the Harvest
+  - Way of Thread
+  - Way of Traps
+  - Way of Puppetry
+  - Way of the Hidden Eye
+  - Way of Chains
+  - Way of Chakra Imbuement
+
+### Risks
+- **Burdens:**
+  - **Tangled Nerve:** You test every hammock before you let its owner sit down.
+- **Hidden Injuries:**
+  - **Cut Silk Nerve:** A dead finger keeps reporting the passage of ants.
+- **Strains:**
+  - **Snapped Web:** Your eyelids snap shut at the touch of silk. Your Foundation falls silent until mended.
+- **Deviations:**
+  - **Puppet Master:** You answer a question by tugging on a friend’s cuff.
+
+### Repair Practices
+- **Repair: Loose Ends:** Unpick a fishing net in the dark and give the owner the line.
+- **Repair: Open Palm:** Let a weaver wind silk around your fingers and wait for her to take it off.
+
+### Foundation Challenges
+- **Challenge: Seven Bells:** Cross the bell bridge without silencing a bell.
+- **Challenge: Cut the Strings:** Get the puppets home after the theatre floods.
+
+### Lineage Hooks
+- **Lineage: Glove Makers:** The weavers of the west bank sew a warning thread into every ceremonial glove.
+- **Lineage: The Empty Sleeve:** A glove sealed in the treasury has begun tapping for help.
+
+---
+
+## 83. Amber Mosquito Blood Needle
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Body Refining, Qi Cultivation · **Role:** Striker / Recovery · **Default Stage:** Awakened · **Seated Wheel:** Water or Eye (choose one)
+
+> *You can stop describing the man. I know how his pulse went up the stairs.*
+
+A point of amber slides out under your thumbnail. A red speck beats inside it in time with a wounded heart.
+
+- **In Short:** Follow a wounded foe by scent. Break its drop to blunt the next wound it gives a friend, or drive the needle deeper.
+- **Visible Sign:** The mosquitoes line up on your sleeve and wait their turn.
+- **Warning / Cost:** You recognise neighbours by fever.
+
+### Resource
+- **Name:** Amber Drop
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Use your seated Wheel’s Move (Slip the Net or Tiger's Mark), deal Piercing damage to a hostile creature or leave one below full Hit Points with an attack.
+- **Timing:** after resolution
+- **Frequency:** once per round for the triggers above
+- **Expiry:** end of combat
+- **Same Event:** Spend only what you held before the triggering event.
+- **Spends:**
+  - Match the Pulse
+  - Second Sting
+
+### Features
+- **Awakened:**
+  - **Fever Scout:** You have Advantage on Medicine checks and Survival checks to track Bloodied creatures.
+  - **Draw Amber:** After a listed trigger, you may draw 1 Amber Drop from a hostile creature below full Hit Points you see within 30 feet (60 feet after your seated Wheel’s Move). This replaces your previous drop. While holding the drop, you know that creature’s location within 60 feet and it is your source.
+  - **Match the Pulse:** *Reaction*, when the source damages an ally within 30 feet of you, spend 1 Amber Drop. Reduce the damage by PB d6 plus your Chakra key ability modifier and end Poisoned on the ally.
+  - **Second Sting:** *No Action*, when you hit the source within 30 feet, spend 1 Amber Drop for PB d6 extra Piercing damage. It cannot Hide until the end of your next turn.
+- **Refined:**
+  - **Refined: Resin Seal:** Match the Pulse also restores Hit Points equal to your Chakra key ability modifier to the ally after the damage. The ally may then move up to 15 feet away from the source without provoking Opportunity Attacks.
+  - **Refined: Deep Scent:** Your nose follows the source out to 120 feet and you have Advantage on attacks against it within 30 feet.
+- **Perfected:**
+  - **Perfected: A Swarm in Amber:** Each beat of your pulse shakes a cloud of golden needles out of your sleeves. *Bonus Action*, once per long rest, choose one of the following for 1 minute. During that minute Draw Amber reaches 60 feet and also triggers at the start of your turn.
+  - **Perfected: Physician:** You may use Match the Pulse without a Reaction once per round, including on yourself. Double its damage reduction. When you use it, each ally within 10 feet of the patient may also move as with Resin Seal.
+  - **Perfected: Parasite:** Only if you know the Forbidden Way of Drain, you may choose this instead. Second Sting deals an additional PB d8 Necrotic damage and heals you for the Necrotic damage dealt. You cannot regain Hit Points from any other source during the minute. When you draw a drop during the minute, you may immediately move up to half your Speed towards its source without provoking Opportunity Attacks.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Blood
+  - Way of Poison
+  - Way of Pressure Points
+  - Way of Alchemy
+  - Way of Life
+  - Way of Water
+  - Way of Weapons
+  - Way of Disease
+  - Way of the Piercing Needle
+  - Way of the Hidden Eye
+  - Way of the Sniper
+  - Way of Shadow
+  - Way of Predator
+
+### Risks
+- **Burdens:**
+  - **Itching Blood:** You tap a patient’s pulse on your own wrist at dinner.
+- **Hidden Injuries:**
+  - **Amber Fever Vein:** Every bite leaves a bright hard bead.
+- **Strains:**
+  - **Swarm Itch:** The point retreats under the nail. Your Foundation falls silent until mended.
+- **Deviations:**
+  - **An Invitation:** You keep samples after the patient asks for them back.
+
+### Repair Practices
+- **Repair: Clear Resin:** Melt the old beads down in a clean lamp.
+- **Repair: Empty Case:** Make the rounds with a physician who leaves every sample with its owner.
+
+### Foundation Challenges
+- **Challenge: Follow the Fever:** Find the missing ferryman among a hundred beds.
+- **Challenge: Break the Seal:** Destroy the governor’s collection in front of the donors.
+
+### Lineage Hooks
+- **Lineage: Amber Ward:** The marsh physicians once signed their receipts with a drop of their own blood.
+- **Lineage: Old Debts:** Somebody is collecting the receipts.
+
+---
+
+## 84. Glass Frog Transparent Veins
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Spirit Awakening, Body Refining · **Role:** Mobility / Support · **Default Stage:** Awakened · **Seated Wheel:** Water or Eye (choose one)
+
+> *You’ll find me just behind the big fellow. Look for the pulse.*
+
+When you crouch against a leaf, its veins run straight across your back. A friend standing before you sees something else entirely, right down to the small valve that sticks when you run.
+
+- **In Short:** Hide against a friend’s back. When you spring out to strike, duck behind the next friend in line.
+- **Visible Sign:** Raindrops show up on your skin before the skin itself comes into view.
+- **Warning / Cost:** The whole table can see which course gave you indigestion.
+
+### Resource
+- **Name:** Clear Pulse
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Use your seated Wheel’s Move (Slip the Net or Tiger's Mark), take the Hide action, or regain Hit Points from an ally.
+- **Timing:** after resolution
+- **Frequency:** once per round for the triggers above
+- **Expiry:** end of combat
+- **Same Event:** Spend only what you held before the triggering event.
+- **Spends:**
+  - Green Ambush
+
+### Features
+- **Awakened:**
+  - **Leaf Veins:** You have Advantage on Dexterity (Stealth) checks in water or while you have cover.
+  - **Gather Clear Pulse:** Gain 1 Clear Pulse or refresh yours after a listed trigger.
+  - **Borrow a Back:** *Bonus Action* or *No Action* when you use your seated Wheel’s Move, Hide behind a willing ally within 5 feet who is your size or larger, treating that ally as Total Cover for the check. On success you are Hidden until you attack, deal damage, are detected or move more than 5 feet apart.
+  - **Green Ambush:** *No Action*, when you hit a hostile creature within 30 feet from hiding, spend 1 Clear Pulse. Deal PB d6 extra Piercing damage and move up to 10 feet without provoking Opportunity Attacks. If you finish within 5 feet of a different willing ally your size or larger, you may immediately use Borrow a Back without a Bonus Action, once per turn.
+- **Refined:**
+  - **Refined: Plain as Glass:** Once per short rest when you use Borrow a Back, you can let that ally spend a Reaction to touch you and restore PB d6 Hit Points to you.
+  - **Refined: Shared Colour:** After a successful Borrow a Back, that ally has Advantage on their next Dexterity save before the start of your next turn. When you leave that ally’s side with Green Ambush, it may immediately Hide using your departing body as Total Cover for the check.
+- **Perfected:**
+  - **Perfected: Rain on the Leaf:** A wide green leaf opens across your back, transparent between the ribs. *Bonus Action*, once per long rest, spread the leaf for 1 minute and gain 1 Clear Pulse at the start of each of your turns.
+  - **Perfected: Under One Leaf:** During this minute, you and allies within 20 feet may Hide as a Bonus Action behind Half Cover or behind any willing ally within 5 feet. When any of you succeeds on that check, that creature regains PB d6 Hit Points, once per turn per creature. After that healing, the creature may move up to 15 feet without provoking Opportunity Attacks, staying Hidden during the move.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Water
+  - Way of the Flowing River
+  - Way of Beauty
+  - Way of Pressure Points
+  - Way of Protection
+  - Way of Athletics
+  - Way of Glass
+  - Way of Illusion
+  - Way of the Hidden Eye
+  - Way of Shadow
+  - Way of Verdant Growth
+  - Way of Phasing
+
+### Risks
+- **Burdens:**
+  - **Too-Clear Skin:** You sit with your hands under the table when you play cards.
+- **Hidden Injuries:**
+  - **Transparent Vein Fever:** Your heart shines through the back of your coat.
+- **Strains:**
+  - **Shivering Camouflage:** Your outline trembles even when you hold still. Your Foundation falls silent until mended.
+- **Deviations:**
+  - **Out of Sight:** You let the search party go past because coming out means explaining yourself.
+
+### Repair Practices
+- **Repair: Folded Leaf:** Sleep wrapped in broad green leaves until you wake warm.
+- **Repair: A Private Room:** Draw the curtains and let a friend point to the sore spot.
+
+### Foundation Challenges
+- **Challenge: The Red Umbrella:** Follow a courier through the market in the rain.
+- **Challenge: Come Forward:** Step out of cover and give the courier your real name.
+
+### Lineage Hooks
+- **Lineage: Wet Stone School:** The school paints a frog under each bench reserved for a scout.
+- **Lineage: Missing Places:** The new headmaster is still trying to take attendance.
+
+---
+
+## 85. Kapok Sky-Root Crown
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Body Refining, Qi Cultivation · **Role:** Defender / Mobility · **Default Stage:** Awakened · **Seated Wheel:** Root or Crown (choose one)
+
+> *I can see your house from here. You’ll want to get a bucket.*
+
+A kapok tree grows up the inside of your spine. Put a hand on a wall and the roots feel for cracks while the crown opens over the heads of the people below.
+
+- **In Short:** Raise a kapok trunk under your feet. Climb above the fight to shelter the line, then catch anyone who falls.
+- **Visible Sign:** Pale down blows out of your hair.
+- **Warning / Cost:** You’ve a very good view of the leak from the roof and a poor one of the bedding.
+
+### Resource
+- **Name:** Tuft
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Use your seated Wheel’s Move (Sink the Heel or Still the Mind), roll Initiative, climb at least 10 feet on your turn, or start your turn at least 10 feet above an ally within 30 feet.
+- **Timing:** after resolution
+- **Frequency:** once per round for the triggers above
+- **Expiry:** end of your next turn
+- **Same Event:** Spend only what you held before the triggering event.
+- **Spends:**
+  - Spread the Crown
+  - Soft Landing
+
+### Features
+- **Awakened:**
+  - **Climbing Roots:** You gain a Climb Speed equal to your Speed. You have Advantage on Strength (Athletics) checks to climb.
+  - **Straight Up:** *No Action*, once on your turn in combat, grow a trunk from the ground beneath you to an empty space 10 feet directly above you. You may climb it immediately using your movement. The trunk supports one creature at its top and lasts until combat ends or you grow another.
+  - **Gather Tuft:** Gain 1 Tuft or refresh yours after a listed trigger.
+  - **Spread the Crown:** *Bonus Action*, spend 1 Tuft to open a crown that moves with you until your next turn starts. Allies within 30 feet and at least 5 feet below you have Three-Quarters Cover against ranged attacks. When you use your seated Wheel’s Move, you may open the crown without an action or a Tuft, or extend an open crown until the end of your next turn.
+  - **Soft Landing:** *Reaction*, when you or an ally within 30 feet would take falling damage, spend 1 Tuft to reduce it by PB d6 plus your Chakra CL. The target lands standing even if it takes damage.
+- **Refined:**
+  - **Refined: Broad Branch:** Spread the Crown also gives allies within 10 feet of you Half Cover against ranged attacks unless they already have Three-Quarters Cover. When you open the crown, one willing ally within 30 feet may climb or descend up to 15 feet on hanging roots without provoking Opportunity Attacks, landing in an empty space on a surface.
+  - **Refined: Wind in the Floss:** After Soft Landing the target may immediately move up to 15 feet without provoking Opportunity Attacks or using an action.
+- **Perfected:**
+  - **Perfected: Village in the Branches:** Long ladders of pale root spill from your shoulders. *Bonus Action*, once per long rest, raise this Phenomenon for 1 minute and gain 1 Tuft at the start of each of your turns.
+  - **Perfected: High Refuge:** While the ladders hang, allies within 30 feet have a Climb Speed equal to their Speed and take no falling damage while in range. Each ally starting a turn under Spread the Crown gains PB d6 temporary Hit Points and cannot be pushed or pulled until that turn ends. At the start of each such turn, the ally may swing up to 30 feet on a root to an unoccupied surface it sees within 30 feet of you without provoking Opportunity Attacks.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Athletics
+  - Way of Protection
+  - Way of Verdant Growth
+  - Way of Beastmastery
+  - Way of the Harvest
+  - Way of Weapons
+  - Way of Air
+  - Way of Weather
+  - Way of the Sniper
+  - Way of Formations
+  - Way of the Guardian
+  - Way of Vitality
+
+### Risks
+- **Burdens:**
+  - **Sky-Root Distance:** Every village looks peaceful from the top branch.
+- **Hidden Injuries:**
+  - **Broken Branch Spine:** You get dizzy looking up from flat ground.
+- **Strains:**
+  - **Fallen Canopy Breath:** Your ribs fill with wet kapok. Your Foundation falls silent until mended.
+- **Deviations:**
+  - **Above the Matter:** You settle disputes by counting roofs.
+
+### Repair Practices
+- **Repair: Low Bough:** Spend a night in the lowest fork of a sapling.
+- **Repair: Root Work:** Clear the stones from around a storm-felled trunk and help the gardeners lift it.
+
+### Foundation Challenges
+- **Challenge: Below Stairs:** Repair the ground floor before the next rain.
+- **Challenge: Three Nests:** Bring a family down from the broken canopy without waking the chicks.
+
+### Lineage Hooks
+- **Lineage: Cloud Village:** Its watch captain built a staircase around the oldest tree in the district.
+- **Lineage: The Bottom Step:** The carpenter left his bill under it and nobody has been down since.
+
+---
+
+## 86. Scarlet Salamander Regrowth Tail
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Body Refining, Qi Cultivation · **Role:** Recovery / Defender · **Default Stage:** Awakened · **Seated Wheel:** Water or Furnace (choose one)
+
+> *That bit’s mine. You can tell by the way it’s trying to get back in the bath.*
+
+A tail of hot red light curls around your waist under your sash. In a tight spot it comes away in the enemy’s hand, leaving a pale patch that stings in fresh water.
+
+- **In Short:** Give up your tail to take the worst of a blow or boil your way out of a hold. Use your Wheel to grow another.
+- **Visible Sign:** Old scars go orange at the edges before a rainstorm.
+- **Warning / Cost:** The tail keeps twitching for a while and you feel every kick.
+
+### Resource
+- **Name:** Scarlet Tail
+- **Maximum:** 1
+- **Starting:** 1
+- **Gain:** Finish a short or long rest, or use your seated Wheel’s Move (Slip the Net or Stoke the Coals) while you lack a tail.
+- **Timing:** after resolution
+- **Frequency:** once per round for the triggers above
+- **Expiry:** none
+- **Same Event:** You must have the tail before the triggering event.
+- **Spends:**
+  - Leave the Tail
+  - Boiling Escape
+  - Last Piece
+
+### Features
+- **Awakened:**
+  - **Scar Tissue:** You have Resistance to Fire damage while you have a Scarlet Tail.
+  - **Regrowth:** After a listed event, grow 1 Scarlet Tail if you have none. While you lack a tail your Speed is reduced by 10 feet.
+  - **Leave the Tail:** *Reaction*, when a hostile creature damages you, spend 1 Scarlet Tail. Reduce that damage by PB d8 plus your Chakra key ability modifier. You may then move up to 10 feet without provoking Opportunity Attacks.
+  - **Boiling Escape:** *Bonus Action*, spend 1 Scarlet Tail to end Grappled, Restrained and Poisoned on yourself. Each hostile creature within 5 feet makes a Dexterity save against your Chakra Save DC, taking PB d6 Fire damage on a failure or half on a success.
+- **Refined:**
+  - **Refined: Fresh Skin:** When your seated Wheel’s Move regrows a tail in combat, regain Hit Points equal to your Chakra CL, once per scene.
+  - **Refined: Cold Bath:** While you lack a tail, you have Resistance to Cold and Necrotic damage.
+- **Perfected:**
+  - **Perfected: The Scarlet Spring:** Steam curls from your scars and little red tails swim through it. *Bonus Action*, once per long rest, open the spring for 1 minute. During that minute, regain PB d6 Hit Points at the start of each of your turns and grow 1 Scarlet Tail if you lack one.
+  - **Perfected: Last Piece:** Once during that minute, when damage would reduce you to 0 Hit Points without killing you outright, you can spend 1 Scarlet Tail without an action to stay at 1 Hit Point instead.
+  - **Perfected: Still Kicking:** Whenever you shed a tail during the minute, it thrashes in the space where you shed it until your next turn starts. Hostile creatures within 10 feet of a thrashing tail cannot make Opportunity Attacks.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Life
+  - Way of Water
+  - Way of Fire
+  - Way of Poison
+  - Way of Protection
+  - Way of Athletics
+  - Way of the Flowing River
+  - Way of Verdant Growth
+  - Way of Yang
+  - Way of Magma
+  - Way of Smoke
+  - Way of Blood
+  - Way of Vitality
+
+### Risks
+- **Burdens:**
+  - **Raw Regrowth:** You rub at a new scar until the skin shines.
+- **Hidden Injuries:**
+  - **Scarlet Tail Scar:** The missing tip aches long after the tail grows in.
+- **Strains:**
+  - **Shed Too Soon:** Your sash drops to the floor with the loose tail. Your Foundation falls silent until mended.
+- **Deviations:**
+  - **Spare Parts:** You start leaving wounded companions behind with a promise to come back.
+
+### Repair Practices
+- **Repair: Warm Basin:** Soak the scar and trace its old outline with a wet finger.
+- **Repair: Take Stock:** Gather the pieces you left on the road and bury them together.
+
+### Foundation Challenges
+- **Challenge: The Cracked Bath:** Mend the old pool before you dig a new one.
+- **Challenge: Slow Rescue:** Escort a wounded scout home at her own pace.
+
+### Lineage Hooks
+- **Lineage: Red Spring House:** The keeper gives each new patient a little brass strainer.
+- **Lineage: Bath Rules:** A tail found in the wrong pool must be handed in at the desk.
+
+---
+
+## 87. Silver Termite Hollow Palace
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Qi Cultivation, Body Refining · **Role:** Controller / Defender · **Default Stage:** Awakened · **Seated Wheel:** Root or Throat (choose one)
+
+> *The west wall is sound. Mind the floor.*
+
+Silver galleries fill your bones. Lay your palm against a wall and a thousand tiny jaws go still to hear what the wall is carrying.
+
+- **In Short:** Stamp a slab loose under a foe and stand it on edge to shelter a friend. You can hear how close a wall is to breaking.
+- **Visible Sign:** Fine silver runs of mud climb your wrists in the night.
+- **Warning / Cost:** You keep knocking on the beams over your bed until someone else answers.
+
+### Resource
+- **Name:** Knock
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Use your seated Wheel’s Move (Sink the Heel or Halt), hit a hostile creature in melee, or touch a Barrier with Sound the Wall.
+- **Timing:** after resolution
+- **Frequency:** once per round for the triggers above
+- **Expiry:** end of your next turn
+- **Same Event:** Spend only what you held before the triggering event.
+- **Spends:**
+  - Hollow the Beam
+  - Hold the Roof
+  - Loose Flagstone
+
+### Features
+- **Awakened:**
+  - **Sound the Wall:** *No Action*, once on your turn, touch a Barrier within 5 feet. Learn its current and maximum Hit Points if it has them. Immediately after your seated Wheel’s Move, one Barrier you touch gains Resistance to Thunder and Force damage until your next turn starts.
+  - **Stand a Slab:** *No Action*, when you use your seated Wheel’s Move or Loose Flagstone, you may raise a stone slab along one 5-foot edge of a ground space within 10 feet of you. The slab gives Half Cover across that edge until your next turn starts or you raise another. It is a Barrier with AC 15 and Hit Points equal to twice your Chakra CL.
+  - **Gather Knock:** Gain 1 Knock or refresh yours after a listed trigger.
+  - **Hollow the Beam:** *Bonus Action*, spend 1 Knock to strike a Barrier within 5 feet that has Hit Points. It takes PB d10 Thunder damage. If this breaks it, you may move up to 10 feet through the breach without provoking Opportunity Attacks.
+  - **Hold the Roof:** *Reaction*, when a Barrier within 5 feet would take damage, spend 1 Knock to brace it. Reduce that damage by PB d10 plus your Chakra key ability modifier.
+  - **Loose Flagstone:** *No Action*, when you hit a hostile creature standing on the ground within 5 feet, spend 1 Knock to stamp beneath it. The hit deals PB d6 extra Thunder damage and the ground in its space becomes Difficult Terrain until your next turn starts.
+- **Refined:**
+  - **Refined: Prop and Wedge:** Hold the Roof also grants the Barrier Resistance to all damage until the start of your next turn, after the triggering damage resolves.
+  - **Refined: Bad Footing:** Loose Flagstone also knocks the target Prone. When you raise a slab, choose Half Cover or Three-Quarters Cover.
+- **Perfected:**
+  - **Perfected: The Palace Beneath:** Your heel sinks an inch and silver galleries spread through the ground. *Bonus Action*, once per long rest, raise this Phenomenon for 1 minute and gain 1 Knock at the start of each of your turns.
+  - **Perfected: Hollow Floor:** During that minute, each hostile creature starting its turn on the ground within 20 feet of you makes a Dexterity save against your Chakra Save DC. On a failure it takes PB d6 Thunder damage and falls Prone.
+  - **Perfected: Silver Galleries:** While the palace stands, once on each of your turns and each ally’s turn, the creature taking that turn may spend 5 feet of movement to step underground from a ground space within 20 feet of you. It emerges in an unoccupied ground space it sees within 20 feet of you without provoking Opportunity Attacks.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Earth
+  - Way of Athletics
+  - Way of the Harvest
+  - Way of Protection
+  - Way of Weapons
+  - Way of Alchemy
+  - Way of Traps
+  - Way of Formations
+  - Way of the Blacksmith
+  - Way of Chains
+  - Way of the Hidden Eye
+
+### Risks
+- **Burdens:**
+  - **Hollow Palace:** You draw floor plans in the spilled tea.
+- **Hidden Injuries:**
+  - **Silver Hollow Bone:** Your jaw rings like a cracked tile whenever you chew.
+- **Strains:**
+  - **Collapse Echo:** A whole gallery caves in behind your ears. Your Foundation falls silent until mended.
+- **Deviations:**
+  - **A Handy Weakness:** You leave one peg loose in every job you finish.
+
+### Repair Practices
+- **Repair: Open Air:** Sleep out on a bare hill until the ringing stops.
+- **Repair: Honest Joinery:** Go back and drive in the last peg.
+
+### Foundation Challenges
+- **Challenge: Below the Kitchens:** Find the hollow beneath the rice bins before harvest.
+- **Challenge: Stand Under It:** Take the first shift under the repaired roof.
+
+### Lineage Hooks
+- **Lineage: Quiet Builders:** The guild pays a bounty for each hidden room a pupil finds.
+- **Lineage: The Thirteenth Room:** The last winner found the guild treasury and has yet to collect.
+
+---
+
+## 88. Red Mantis Blade Arms
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Body Refining · **Role:** Striker / Controller · **Default Stage:** Awakened · **Seated Wheel:** Root or Eye (choose one)
+
+> *Long spear. Nice of him to send it on ahead.*
+
+A scarlet ridge runs along the outside of each forearm. Fold your hands at your chest and the ridges nest so neatly that a drop of rain will sit between them until you strike.
+
+- **In Short:** Let a long weapon come to you. Catch it between your forearms and force its owner to step in close for another try.
+- **Visible Sign:** A thin red line runs up your sleeve when you hold still.
+- **Warning / Cost:** It takes effort to look at a stranger’s face before you look at their wrists.
+
+### Resource
+- **Name:** Fold
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Use your seated Wheel’s Move (Sink the Heel or Tiger's Mark), start your turn within 5 feet of a hostile creature, or have a hostile creature miss you in melee.
+- **Timing:** after resolution
+- **Frequency:** once per round for the triggers above
+- **Expiry:** end of your next turn
+- **Same Event:** Spend only what you held before the triggering event.
+- **Spends:**
+  - Clip the Reach
+  - Prayer Cut
+
+### Features
+- **Awakened:**
+  - **Blade Hands:** Your unarmed strikes can deal Slashing damage instead of Bludgeoning damage. You have Advantage on Initiative rolls.
+  - **Gather Fold:** Gain 1 Fold or refresh yours after a listed trigger.
+  - **Clip the Reach:** *Reaction*, when a hostile creature within 15 feet hits or misses you with a melee attack, spend 1 Fold to catch its arm or weapon. It takes PB d6 Slashing damage and its melee reach falls to a maximum of 5 feet until the end of its next turn. After the attack resolves, you may step 5 feet away without provoking Opportunity Attacks.
+  - **Prayer Cut:** *No Action*, when you hit a hostile creature within 5 feet with a melee attack on your turn, spend 1 Fold if you have yet to move or used your seated Wheel’s Move since your last turn ended. Deal PB d8 extra Slashing damage and halve its Speed until the start of your next turn.
+- **Refined:**
+  - **Refined: Inside the Spear:** After Clip the Reach, you may move up to 10 feet toward the attacker without provoking Opportunity Attacks, no action required.
+  - **Refined: Joint Cut:** Prayer Cut also prevents the target from making Opportunity Attacks until the start of your next turn.
+- **Perfected:**
+  - **Perfected: The Red Thicket:** A thicket of red blades unfolds from your elbows, all pointing in. *Bonus Action*, once per long rest, open the thicket for 1 minute and gain 1 Fold at the start of each of your turns.
+  - **Perfected: Waiting Arms:** While the thicket stands, you can also use Clip the Reach against melee attacks on allies within 15 feet of you if the attacker is within 15 feet of you. On a hit, reduce the damage by PB d6 before resolving the cut. The target may take the step in your place. Enemies starting a turn within 5 feet of you take Slashing damage equal to your Proficiency Bonus.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Weapons
+  - Way of the Iron Fist
+  - Way of Pressure Points
+  - Way of Athletics
+  - Way of Protection
+  - Way of Wrestling
+  - Way of the Spear
+  - Way of the Barrage
+  - Way of the Scoundrel
+  - Way of Shadow
+  - Way of Predator
+  - Way of Phasing
+
+### Risks
+- **Burdens:**
+  - **Killing Line:** You catch yourself measuring the distance to the other diner’s knife.
+- **Hidden Injuries:**
+  - **Red Arm Severance Scar:** A phantom blade catches on your cuff.
+- **Strains:**
+  - **Broken Killing Line:** The ridges fold edge to edge and stick. Your Foundation falls silent until mended.
+- **Deviations:**
+  - **A Clean Cut:** You dismiss a surrender because you’ve already chosen the stroke.
+
+### Repair Practices
+- **Repair: Sheathed Arms:** Wear loose cotton sleeves through a morning of practice without nicking them.
+- **Repair: Blunt Work:** Shape a dozen spoons with the back of a knife.
+
+### Foundation Challenges
+- **Challenge: The Offered Wrist:** Take the duellist alive and return his sword.
+- **Challenge: Long Table:** Eat with the rival school and leave last.
+
+### Lineage Hooks
+- **Lineage: Red Cart School:** The first pupils travelled under a merchant’s cart, watching the spear points of the escort.
+- **Lineage: Axle Tax:** Their descendants run the toll house and ask every guard to show the underside of the shaft.
+
+---
+
+## 89. Moon-Tapir Dream Stomach
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Spirit Awakening · **Role:** Recovery / Support · **Default Stage:** Awakened · **Seated Wheel:** Furnace or Crown (choose one)
+
+> *I’ll tell you what the tiger said when I’ve finished chewing.*
+
+Your stomach has a second chamber lined with soft white hairs. The sharp parts of a bad dream roll around in there until they come out as smooth as a river stone.
+
+- **In Short:** Swallow a friend’s fright or the worse of two rolls. Grind it into a stone to ward off the next scare or cough it into a blow.
+- **Visible Sign:** White spots drift across your belly like the moon seen through a loose roof.
+- **Warning / Cost:** The names in a frightening story are often the first part to soften.
+
+### Resource
+- **Name:** Dream Stone
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Use your seated Wheel’s Move (Stoke the Coals or Still the Mind), succeed on a Wisdom save against a hostile creature, use Take the Dream or see an ally within 30 feet miss a hostile creature.
+- **Timing:** after resolution
+- **Frequency:** once per round for the triggers above
+- **Expiry:** end of the scene
+- **Same Event:** Spend only what you held before the triggering event.
+- **Spends:**
+  - Chew the Stone
+  - Spit the Pit
+
+### Features
+- **Awakened:**
+  - **Take the Dream:** *Reaction*, when an ally you see within 30 feet becomes Frightened or rolls an attack against a hostile creature with Disadvantage, spend 1 Chakra Point and take Psychic damage equal to your Proficiency Bonus. End Frightened on that ally or let it use the higher attack die instead, as applicable.
+  - **Gather Dream Stone:** Gain 1 Dream Stone or refresh yours after a listed trigger.
+  - **Chew the Stone:** *No Action*, when you or an ally within 30 feet would become Frightened, spend 1 Dream Stone. Prevent Frightened and give that creature immunity to Frightened from the same source for 1 minute. You may also spend 1 Dream Stone without an action before you or an ally within 30 feet attacks a hostile creature to cancel Disadvantage on it.
+  - **Spit the Pit:** *No Action*, when you hit a hostile creature within 30 feet, spend 1 Dream Stone. Deal PB d6 extra Psychic damage and give it Disadvantage on its next attack roll before the end of its next turn.
+- **Refined:**
+  - **Refined: Heavy Sleeper:** You have Advantage on saves against the Way of Dreams and the Way of Illusion. When you use your seated Wheel’s Move, end Frightened on yourself and give one ally within 30 feet Advantage on its next attack before your next turn starts.
+  - **Refined: Smooth as Milk:** Chew the Stone also restores PB d6 Hit Points to the creature you protect.
+- **Perfected:**
+  - **Perfected: The Moonlit Orchard:** Round white fruit hangs from the shadow of your chin and drops into waiting hands. *Bonus Action*, once per long rest, raise the orchard for 1 minute and gain 1 Dream Stone at the start of each of your turns.
+  - **Perfected: A Good Night’s Sleep:** You and allies within 30 feet have Resistance to Psychic damage while the orchard stands. When you or an ally starts a turn there, that creature may end Charmed or Frightened on itself, regaining PB d6 Hit Points if it ends one.
+  - **Perfected: Sleepwalk:** While the orchard stands, each ally starting a turn within 30 feet may close its eyes and walk up to half its Speed without provoking Opportunity Attacks. The first hostile creature it passes within 5 feet has Disadvantage on its next attack before the start of that ally’s next turn.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Life
+  - Way of Water
+  - Way of Protection
+  - Way of Beastmastery
+  - Way of Spirit Companions
+  - Way of Music
+  - Way of Alchemy
+  - Way of Dreams
+  - Way of the Hidden Eye
+  - Way of Yin
+  - Way of Flowers
+  - Way of Illusion
+  - Way of Vitality
+
+### Risks
+- **Burdens:**
+  - **Undigested Dream:** You wake with the taste of somebody else’s breakfast.
+- **Hidden Injuries:**
+  - **Moon-Belly Forgetfulness:** You remember the tiger’s stripes but forget which gate it came through.
+- **Strains:**
+  - **Nightmare Indigestion:** The stones rattle so loudly nobody sleeps. Your Foundation falls silent until mended.
+- **Deviations:**
+  - **A Quiet Morning:** You eat the warning along with the terror.
+
+### Repair Practices
+- **Repair: Wakeful Record:** Write out the dream before you touch your breakfast.
+- **Repair: Bitter Fruit:** Share a sour plum with the dreamer and let them tell the ending.
+
+### Foundation Challenges
+- **Challenge: The Missing Gate:** Trace the tracks from the dreamer’s bed to the broken latch.
+- **Challenge: Remember the Bite:** Tell the whole story at the watch house.
+
+### Lineage Hooks
+- **Lineage: White Orchard:** The wardens leave a bowl of smooth stones outside the dormitory every night.
+- **Lineage: The Rough One:** This morning a stone in the bowl had grown a tooth.
+
+---
+
+## 90. Mangrove Tide-Walker Knees
+**Grade:** Major · **Primary Path:** Chakra · **Secondary Fit:** Body Refining, Qi Cultivation · **Role:** Mobility / Support · **Default Stage:** Awakened · **Seated Wheel:** Root or Water (choose one)
+
+> *The road’s here all right. Give it a moment to come up for air.*
+
+A rack of brown prop roots folds into the back of each knee. When you bend, the tips feel along the bottom for a patch of mud firm enough to carry the next foot.
+
+- **In Short:** Raise a dry road across the water for friends and slide enemies back down the bank.
+- **Visible Sign:** Mud peels from your calves in long tidy spirals.
+- **Warning / Cost:** Given a choice of two roads you pick the one that lets you decide later.
+
+### Resource
+- **Name:** Prop Root
+- **Maximum:** 1
+- **Starting:** 0
+- **Gain:** Use your seated Wheel’s Move (Sink the Heel or Slip the Net), enter water or Difficult Terrain on your turn, or hit a hostile creature with a melee attack.
+- **Timing:** after resolution
+- **Frequency:** once per round for the triggers above
+- **Expiry:** end of your next turn
+- **Same Event:** Spend only what you held before the triggering event.
+- **Spends:**
+  - Raise the Ford
+  - Ebb at the Knee
+
+### Features
+- **Awakened:**
+  - **Marsh Legs:** You gain a Swim Speed equal to your Speed and ignore Difficult Terrain on the ground.
+  - **Gather Prop Root:** Gain 1 Prop Root or refresh yours after a listed trigger.
+  - **Raise the Ford:** *Bonus Action* or *No Action* immediately after your seated Wheel’s Move, spend 1 Prop Root and stamp out a line 30 feet long and 5 feet wide from your feet along the ground or water’s surface. Until the end of your next turn, you and allies can walk on water and ignore Difficult Terrain in the line. A new line replaces the old one. When the line appears, one ally standing in it may move up to 15 feet along it without provoking Opportunity Attacks.
+  - **Ebb at the Knee:** *No Action*, when you hit a hostile creature within 5 feet, spend 1 Prop Root to deal PB d6 extra Bludgeoning damage. Slide it up to 10 feet along the ground or water’s surface in a direction you choose.
+- **Refined:**
+  - **Refined: Wide Crossing:** Your ford becomes 10 feet wide and 60 feet long. Hostile creatures treat it as Difficult Terrain.
+  - **Refined: Mangrove Grip:** You and allies standing on the ford cannot be knocked Prone or pushed.
+- **Perfected:**
+  - **Perfected: High Water Road:** A forest of bent knees rises from your footprints, each with a little crab clinging to it. *Bonus Action*, once per long rest, call up this Phenomenon for 1 minute and gain 1 Prop Root at the start of each of your turns.
+  - **Perfected: The Whole Delta:** For this minute a 30-foot Emanation around you counts as a second ford with both Refined features. Each hostile creature starting its turn on the ground or water within it makes a Strength save against your Chakra Save DC or has Speed 0 until the end of that turn.
+
+### Compatibility
+- **Legal Aspects:**
+  - Way of Water
+  - Way of the Flowing River
+  - Way of Athletics
+  - Way of Protection
+  - Way of Beastmastery
+  - Way of the Harvest
+  - Way of Earth
+  - Way of Sand
+  - Way of Weather
+  - Way of Verdant Growth
+  - Way of Traps
+  - Way of Smoke
+
+### Risks
+- **Burdens:**
+  - **Stagnant Tide:** You keep the ferryman waiting while you test another channel.
+- **Hidden Injuries:**
+  - **Mud-Locked Knee:** You can tell the tide by the ache in your legs.
+- **Strains:**
+  - **Sinking Step:** The roots turn back and catch in your belt. Your Foundation falls silent until mended.
+- **Deviations:**
+  - **Long Way Round:** You promise to answer at the next bend.
+
+### Repair Practices
+- **Repair: Fresh Water:** Rinse the hinges of each root in a running spring.
+- **Repair: Firm Ground:** Take the straight road to the council house and give your answer.
+
+### Foundation Challenges
+- **Challenge: The Rising Bank:** Bring the rice carts across before the last marker disappears.
+- **Challenge: Straight Home:** Lead a funeral procession through the flooded market.
+
+### Lineage Hooks
+- **Lineage: Brown Knee Guides:** They mark the deep channel with sticks cut to a porter’s height.
+- **Lineage: Short Measure:** Their newest guide stands a head taller than most of his customers.
 
 ---

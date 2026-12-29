@@ -236,7 +236,7 @@ def stop_movement(ctx, row: dict) -> None:
     """The creature's current move ends where it stands (a failed save against a trap on its path); ``back``: in the
     space it came from (it is stopped before it crosses a line); ``seize``: the user may walk the feet it had left."""
     for target in ctx.targets or ([ctx.target] if ctx.target is not None else []):
-        if target is None or not target.active or not context(ctx.engine, target):
+        if target is None or not target.active or not (context(ctx.engine, target) or row.get("teleport")):
             continue
         target.turn_flags["movement_interrupted_sequence"] = ctx.engine.state.event_sequence + 1
         path = list((route(ctx.engine, target) or {}).get("path") or ()) if row.get("back") else []

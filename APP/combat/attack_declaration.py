@@ -209,14 +209,20 @@ def turn_targets(engine: Any, reactor: Any, attacker: Any, spec: dict[str, Any],
     near, reach = (reactor, effect["range_ft"]) if effect.get("range_ft") else (
         attacker, effect.get("from_attacker_ft") or spec.get("range_ft") or spec.get("reach_ft"))
     return sorted((foe for foe in engine.state.actors.values()
-                   if opposed(foe, reactor) and foe is not attacker and legal_target(engine, near, foe, reach)),
+                   if opposed(foe, reactor) and foe is not attacker and legal_target(engine, near, foe, reach)
+                   and (not effect.get("other_in_reach") or legal_target(engine, attacker, foe, spec.get("reach_ft") or 5))),
                   key=lambda foe: (foe.current_hp, foe.entity_id))
 
 
 def answerable(engine: Any, reactor: Any, attacker: Any, spec: dict[str, Any], row: dict[str, Any]) -> bool:
     """False for an answer that only turns the attack when there is nobody to turn it on."""
     return all(effect.get("otherwise") or turn_targets(engine, reactor, attacker, spec, effect)
-               for effect in row.get("effects") or [] if effect.get("type") == "redirect_miss")
+               for effect in row.get("effects") or [] if effect.get("type") == "redirect_miss" or effect.get("other_in_reach"))
+
+
+def avert_hit(ctx, effect):
+    """Cancel an already rolled attack against the protected creature (including native attacks)."""
+    ctx.engine._typed_negated.add((ctx.typed["triggering_source_id"], ctx.typed.get("protects", ctx.actor.entity_id)))
 
 
 def redirect_hit(ctx: Any, effect: dict[str, Any]) -> None:
@@ -243,11 +249,20 @@ def redirect_hit(ctx: Any, effect: dict[str, Any]) -> None:
         feet = (spec.get("range_ft") or spec.get("reach_ft")) if feet == "attack" else feet
         foes = {attacker.entity_id: attacker, **{foe.entity_id: foe for foe in engine.state.actors.values()
                                                  if opposed(foe, ctx.actor) and legal_target(engine, ctx.actor, foe, feet)}}
+        if effect.get("other_in_reach"):
+            foes = {foe.entity_id: foe for foe in turn_targets(engine, hit, attacker, spec, effect)}
         picked = ask(engine, ctx.intent, checkpoint_id(engine, "TURN", ctx.source), ctx.actor, CHOICE + "redirect_hit", list(foes),
                      labels={key: foe.display_name for key, foe in foes.items()}, name=ctx.action.display_name,
                      prompt=f"{ctx.action.display_name}: choose who the attack strikes instead.") if len(foes) > 1 else []
-        target = foes[(picked or [attacker.entity_id])[0]]
+        target = foes[(picked or [next(iter(foes))])[0]]
+        if save := effect.get("attacker_save"):
+            from .typed_executor import run_effects
+            fail = {"type": "redirect_hit", "chosen": target.entity_id, "then": effect["then"]}
+            run_effects(ctx, [{**save, "on_fail": [fail]}])
+            return
         ctx = replace(ctx, target=target, targets=[target])
+    elif effect.get("chosen"):
+        ctx = replace(ctx, target=engine.state.actors[effect["chosen"]])
     elif effect.get("at") == "attacker":
         ctx = replace(ctx, target=attacker, targets=[attacker])
     elif not effect.get("swap") and not legal_target(engine, attacker, ctx.target, spec.get("range_ft") or spec.get("reach_ft")):

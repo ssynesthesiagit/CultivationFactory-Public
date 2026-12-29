@@ -61,8 +61,9 @@ from non_aspect_authority import method_mechanics
 APP = Path(__file__).resolve().parents[1]
 TYPED_AUTHORITY = APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json"
 SCHEMA = "TianxiaTypedCharacterBundle.v1"
-RESOURCE_IDS = {"qi": "resource:core.qi", "stamina": "resource:core.stamina", "resonance": "resource:core.resonance",
-                "martial_focus": "resource:core.martial_focus"}
+PATH_POOLS = path_keys.POOLS
+RESOURCE_IDS = {**path_keys.CORE_IDS, "martial_focus": "resource:core.martial_focus"}
+_POOL_NAMES = path_keys.POOL_NAMES
 _HARMFUL = {"save", "attack", "damage", "extra_damage", "condition", "forced_movement", "reaction_denied"}
 
 
@@ -772,9 +773,6 @@ def _target_kind(mechanic: dict[str, Any], cl: Any = 1) -> tuple[str, int | None
     return "ALLY_OR_SELF", feet or 5
 
 
-PATH_POOLS = {"tianxia.path.body_refining": "stamina", "tianxia.path.qi_cultivation": "qi", "tianxia.path.spirit_awakening": "resonance"}
-
-
 def _foundation_resource(owner_sheet: dict[str, Any]) -> dict[str, Any] | None:
     """The character's Foundation resource (e.g. Mirror Trace), owner 2026-09-25: a
     ``ResourceDefinition`` so a typed cost like "Spend 1 Mirror Trace" has a pool to
@@ -1222,7 +1220,7 @@ def _joined(base: list[dict[str, Any]], extra: list[dict[str, Any]]) -> list[dic
     return [*base, *extra]
 
 
-_FEET = {"movement": "distance_ft", "speed": "flat", "shield_face": "width_ft", "zone": "leash_ft",
+_FEET = {"movement": "distance_ft", "rider_step": "distance_ft", "speed": "flat", "shield_face": "width_ft", "zone": "leash_ft",
          "move_typed_area": "distance_ft", "origin_choice": "moves_ft", "reaction_teleport": "distance_ft", "teleport": "distance_ft"}  # the feet an upgrade's "plus_ft" adds to
 
 
@@ -1994,12 +1992,12 @@ def _one_way(mechanic: dict[str, Any], alternative: list[dict[str, Any]], primar
             # "1 CP and one Reagent Stock", "2 Stamina and 3 Marks": every part is paid (audit F6).
             # "2 Path resource" is CP: "CP means the character's current Path resource",
             # sys-resources-states 2026-09-29 -- Star-Sovereign Core State, Dream Mirror Domain, Iron Oath Boundary.
-            for amount_text, pool_name in re.findall(r"\b(\d+)\s+(CP|Path resources?|Qi|Stamina|Resonance)\b", part.get("text") or "", re.I):
+            for amount_text, pool_name in re.findall(rf"\b(\d+)\s+(CP|Path resources?|{'|'.join(path_keys.POOL_KEYS)})\b", part.get("text") or "", re.I):
                 if pool_name.upper() == "CP" or pool_name.lower().startswith("path"):
                     pool, picked = _choose_pool(mechanic, action_id, primary, pools, powering)
                     choice = choice or picked
                 else:
-                    pool = pool_name.lower()
+                    pool = path_keys.pool_key(pool_name)
                 costs.append((RESOURCE_IDS[pool], int(amount_text)))
         elif resource in RESOURCE_IDS and amount is not None:
             costs.append((RESOURCE_IDS[resource], int(amount)))
@@ -2361,7 +2359,7 @@ def _generic_reaction(mechanic_id: str, mechanic: dict[str, Any], *, pb: int, nu
         # in another printed alternative must not constrain every recipient.
         "requires_mark": match.requires_mark,
         **({"costless_when": mechanic["costless_when"]} if mechanic.get("costless_when") else {}),
-        **{key: mechanic[key] for key in ("guard_party", "share_defense") if mechanic.get(key)},
+        **{key: mechanic[key] for key in ("guard_party", "share_defense", "shield_stamp", "while_incapacitated") if mechanic.get(key)},
         **({"lent_to": mechanic["lent_to"]} if mechanic.get("lent_to") and not (isinstance(mechanic["lent_to"], dict) and mechanic.get("form_of")) else {}),
         **({"requires_zone_los": zone_name} if (zone_name := match.requires_zone_los or qualifiers.get("requires_zone_los")) else {}),
         # "targets your bonded spirit, ...": an ally_* row naming its protected subject as the
@@ -2369,6 +2367,7 @@ def _generic_reaction(mechanic_id: str, mechanic: dict[str, Any], *, pb: int, nu
         **({"subject_summon_groups": sorted(match.subject_summon_groups)} if match.subject_summon_groups else {}),
         # Trigger timing does not override action economy: named follow-ups can
         # themselves cost a Reaction. Only explicitly free activations ride it.
+        **{key: mechanic[key] for key in ("move", "brace", "share_hp", "seated") if mechanic.get(key)},
         "effects": row_effects, "numbers": numbers, "use_limit": mechanic.get("use_limit"), "free": free,
         # A printed once-per limit (owner 2026-09-26): a free generator has no Reaction to cap it; responses that share
         # one ("spend a Waning Mark once per round") share its group.
@@ -2450,7 +2449,7 @@ def primary_resource(owner_sheet: dict[str, Any]) -> tuple[str, int, str]:
     """(resource id, maximum, label) of the character's Path resource (CP)."""
     resource = _json(owner_sheet["ability_scores_and_statistics"].get("primary_resource")) or {}
     name = str(resource.get("name") or "Qi")
-    return RESOURCE_IDS.get(name.lower(), RESOURCE_IDS["qi"]), int(resource.get("maximum") or 0), name
+    return RESOURCE_IDS.get(path_keys.pool_key(name), RESOURCE_IDS["qi"]), int(resource.get("maximum") or 0), name
 
 
 @dataclass(frozen=True)
@@ -2542,21 +2541,33 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     # Only stabilized scores may change CP or satisfy prerequisites. There is
     # no continuous worn-and-attuned time record, so these read the base sheet.
     resource = _json(base_sheet["ability_scores_and_statistics"].get("primary_resource")) or {}
-    primary_name = str(resource.get("name") or "Qi").lower()
+    primary_name = path_keys.pool_key(str(resource.get("name") or "Qi"))
     primary = primary_name if primary_name in RESOURCE_IDS else "qi"
     # Each Path keeps its own CP pool (a Body + Spirit character has Stamina and Resonance;
     # smoke test 2026-09-25: only the primary pool was built, so Stamina actions were unusable).
     pools = {primary: int(resource.get("maximum") or 0)}
     for definition in resource.get("definitions") or []:
-        name = str((definition or {}).get("name") or "").lower()
+        name = path_keys.pool_key(str((definition or {}).get("name") or ""))
         if name in RESOURCE_IDS and name not in pools and (definition.get("max") is not None or definition.get("maximum") is not None):
             pools[name] = int(definition.get("max") if definition.get("max") is not None else definition.get("maximum") or 0)
     # What only this fighter has: a creature its whole body (combat/creatures.py sheet), a person the powers of the Core it carries.
     core = (owner_sheet.get("being") or {}).get("core")
-    own = core_abilities(core, int(identity["cultivation_level"]), pb, scores, 12 if "stamina" in pools else 8) if core else owner_sheet
+    own = owner_sheet
+    if core:
+        die = max(row["hit_die"] for row in path_keys.PATHS.values() if row["pool"] in pools)
+        own = core_abilities(core, int(identity["cultivation_level"]), pb, scores, die)
     creature = own.get("own_abilities") or {}
     mechanics = {**authority["mechanics"], **creature}
+    for source in _insight_record_ids(owner_sheet):
+        for pool, units in mechanics.get(source, {}).get("pool_bonus", {}).items():
+            pools[pool] = pools.get(pool, 0) + units * pb
     foundation_resource = _foundation_resource(owner_sheet)
+    if foundation_resource:
+        from non_aspect_authority.foundation_features import owned_features
+        for feature in owned_features(owner_sheet):
+            pool = mechanics.get(feature["id"], {}).get("pool_bonus")
+            if pool in pools:
+                pools[pool] += pb
     resources = [
         ResourceDefinition(resource_id=RESOURCE_IDS[name], initial=maximum, maximum=maximum) for name, maximum in pools.items()
     ] + [
@@ -2666,12 +2677,78 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             pieces = [[{"resource": mechanics[item]["name"], "amount": 1}] for item in items if treasures.get(item)]
             mechanics[key] = {**mechanics[key], "cost": [*pieces, *mechanics[key]["cost"]]}
     ids, mechanics = per_charged_item(ids, mechanics, treasures)
+    from .wheel_moves import fill_form, form_values
+    circuit = None
+    if ranks := paths.get("wheels"):
+        from .wheel_moves import compile_circuit
+        from .table_advance import path_levels
+        for path, level in path_levels(owner_sheet).items():
+            if not path_keys.PATHS[path]["index"].get("wheels"):
+                continue
+            cl = min(level, numbers["cl"])
+            key = path_keys.sheet_key(owner_sheet, path)
+            attack = pb + mods[key]
+            stats = {**numbers, "cl": cl, "key_mod": mods[key], "attack_bonus": attack, "save_dc": 8 + attack}
+            values = {**form_values(cl, pb), "$key": key, "$open": ranks["open"], "$foundation": ranks["foundation"],
+                      "$ordered": [wheel for wheel in path_keys.PATHS[path]["index"]["wheels"] if wheel in ranks["open"]]}
+            for source in ids:
+                values.update(mechanics.get(source, {}).get("forms", {}))
+
+            ids = [source for source in ids if mechanics.get(source, {}).get("key_only", key) == key
+                   and (not (wheel := mechanics.get(source, {}).get("open_wheel")) or wheel in ranks["open"])
+                   and (not (seat := mechanics.get(source, {}).get("seated")) or seat in ranks["primary"] + ranks["foundation"])]
+            from non_aspect_authority.foundation_mechanics import verified_foundation_records
+            foundation = (owner_sheet.get("foundation") or {}).get("foundation_id")
+            seats = (verified_foundation_records().get(foundation) or {}).get("seated_wheels", ()) if foundation else ()
+            seat = next((wheel for wheel in ranks.get("foundation") or ranks["open"] if wheel in seats), None)
+            for source in ids:
+                feature = mechanics.get(source, {})
+                if seats and feature.get("foundation_id") == foundation:
+                    subpath_numbers[source] = stats
+                    mechanics[source] = fill_form(feature, values)
+                    continue
+                if path not in (feature.get("path_id"), feature.get("scales_with")) and not feature.get("wheel_power"):
+                    continue
+                subpath_numbers[source] = stats
+                row = mechanics[source] = fill_form(mechanics[source], values)
+                if seat and row.get("move") == seat:
+                    row["seated"] = True
+                if row.get("scales_with"):
+                    by_path[source] = cl
+                if row.get("scales_with") or row.get("wheel_power"):
+                    for part in _every_row(row):
+                        if part.get("options"):
+                            part["options"] = [o for o in part["options"] if not o.get("wheel") or o["wheel"] in ranks["open"]]
+                        if part.get("effects"):
+                            part["effects"] = [e for e in part["effects"] if not e.get("requires_wheel") or e["requires_wheel"] in ranks["open"]]
+                if row.get("move") in ranks["center"]:
+                    for form in [row, *row.get("options", []), *row.get("answers", [])]:
+                        form["paid_form"] = bool(form.get("cost"))
+                        form["cost"] = []
+                    for block in row.get("blocks", []):
+                        block["cost"] = 0
+            circuit = compile_circuit(path_keys.PATHS[path]["index"]["wheels"], ranks, ids, mechanics, stats)
+    else:
+        # A standalone ability has the owner's level but no Wheel circuit.
+        values = form_values(numbers["cl"], pb)
+        for source in ids:
+            feature = mechanics.get(source, {})
+            if feature.get("wheel_power") or feature.get("scales_with") or feature.get("path_id"):
+                mechanics[source] = fill_form(feature, values)
     as_printed = with_picks(ids, mechanics, owner_sheet)  # what a Forged Technique is made of: the art itself, not what else its owner has built into it
     ids, mechanics = with_expressions(ids, as_printed, owner_sheet)
     mechanics = {**mechanics, **{key: of_level(mechanics[key], by_path.get(key, int(numbers["cl"]))) for key in ids if key in mechanics}}
     from .mythic import Dao
 
     dao = Dao(owner_sheet, ids, mechanics, int(numbers["cl"]), authority.get("aspect_names") or {})
+    if circuit and dao.leading and circuit["numbers"]["cl"] >= 21:
+        if circuit.get("river"):
+            circuit["territory"] = dao.territory_of(dao.leading)[1]
+        dao.decree_move = circuit.get("decree")
+        for source in circuit["moves"]:
+            for effect in _every_row(mechanics[source]):
+                if effect.get("dao_types"):
+                    effect["damage_types"] = list(dict.fromkeys([*effect["damage_types"], *dao.types]))
     realm_gifts = {row["mechanic_id"]: row for row in dao.gifts()}
     mechanics, ids = {**mechanics, **dao.path_gifts(), **realm_gifts}, [*ids, *realm_gifts]
     ids, mechanics = while_active(ids, upgraded(ids, with_added(ids, mechanics, int(numbers["cl"])), int(numbers["cl"])), int(numbers["cl"]))
@@ -2723,6 +2800,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                             armor=_worn_armor(kit, armor_choice_ac, mods), shield=_carries_shield(kit, owner_items), mechanics=mechanics,
                             build_choices=(owner_sheet.get("path_and_subpath") or {}).get("feature_build_choices") or {},
                             numbers_by_source=subpath_numbers, character_numbers=numbers)
+    if circuit:
+        blocks["passives"].append(circuit)
     blocks["passives"] = reach_of_rules(blocks["passives"], mechanics)
     blocks["automated"].extend([*skill_features, *offered])
 
@@ -3255,7 +3334,10 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                                    "duration": option.get("duration") or mechanic.get("duration")}
                 target_kind, range_ft = _target_kind(option_mechanic, source_numbers.get("cl"))
                 typed = {"effects": option_effects,
+                         **({"move": mechanic["move"], "move_source": mechanic_id, "paid_form": option.get("paid_form", bool(option_costs)), "seated": mechanic.get("seated")} if mechanic.get("move") else {}),
                          "numbers": action_numbers,
+                         **{key: option[key] for key in ("requires_hearing", "requires_perception") if option.get(key)},
+                         **({"other_ally": True} if (option.get("target") or {}).get("other_ally") else {}),
                          "weapon": None, "duration": option_mechanic.get("duration") or {"kind": "instant"},
                          "area": _aimed_area(option_mechanic, source_numbers.get("cl")),
                          "range_ft": range_ft, "source": mechanic_id, "ability": True,
@@ -3299,6 +3381,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             continue
         action_effects = _variable_spend_effects(name_damage_effects(mechanic.get("effects") or [], mechanic["name"]), variable)
         typed = {"effects": action_effects, "numbers": action_numbers,
+                 **({"other_ally": True} if (mechanic.get("target") or {}).get("other_ally") else {}),
+                 **({"move": mechanic["move"], "move_source": mechanic.get("immortal_from", mechanic_id), "paid_form": mechanic.get("paid_form", bool(costs)), "seated": mechanic.get("seated")} if mechanic.get("move") else {}),
                  "weapon": None, "duration": mechanic.get("duration") or {"kind": "instant"},
                  "area": _aimed_area(mechanic, source_numbers.get("cl")),
                  "range_ft": range_ft, "source": mechanic_id, "ability": True,
@@ -3460,6 +3544,25 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                             "expected_damage": 0, "player_only": True, "setting_only": True, "augment_toggle": row["action_id"], "augment_key": None,
                             "augment_family_name": row["name"]}))
 
+    # A stored point substitutes for part of a technique's price. Keep the normal payment as an option.
+    exchanges = (p for p in blocks["passives"] if p.get("kind") == "exchange_cost" and own_pool)
+    for trade in exchanges:
+        from .event_filters import in_pool_scope
+        from .action_variants import extend_variant, choice as payment_choice
+        stock = next(p for p in blocks["passives"] if p["block"] == "generate" and p["resource_id"] == own_pool["resource_id"])
+        key = trade["feature_id"]
+        for base in list(actions):
+            typed = base.parameters.get("typed") or {}
+            if not in_pool_scope(stock["scope"], typed):
+                continue
+            if not any(pool == trade["pool"] and due > trade["minimum"] for pool, due in base.costs):
+                continue
+            price = [(pool, max(trade["minimum"], due - trade["amount"]) if pool == trade["pool"] else due)
+                     for pool, due in base.costs] + [(stock["resource_id"], 1)]
+            option = payment_choice("payment", key, mechanics[key]["name"], cost_delta(price, base.costs))
+            alternate = extend_variant(base, option)
+            actions.append(alternate.model_copy(update={"source_definition_id": base.source_definition_id + "+" + key,
+                                                         "costs": tuple(price), "display_name": base.display_name + " + " + option.label}))
     # Natural weapons (e.g. Iron Fist): an attack the character always has. A "magical_strikes" row (Refined Iron
     # Fist, Heavenly Fist) makes unarmed strikes magical and may add damage types to pick from.
     magical = [row for row in blocks["passives"] if row["block"] == "magical_strikes"]
@@ -3959,6 +4062,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         target_text = str((target.get('text') if isinstance(target, dict) else target) or '')
         if typed is not None and 'you can see' in ' '.join(target_text.lower().split()):
             typed['requires_seen_target'] = True
+        if typed is not None and isinstance(target, dict) and target.get('unseen_exception'):
+            typed['target'] = target
         for resource_id, _amount in action.costs:
             if resource_id.startswith("resource:uses.") and resource_id not in declared:
                 declared.add(resource_id)
@@ -4100,7 +4205,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         **({"skills": skills} if skills else {}),
         # Its senses (docket 2026-09-28, combat/senses.py): Darkvision, Blindsight, Tremorsense, Truesight and the Aspects'
         # own (Bloodsense, Qi Sensing, Spiritual Sense), from the records it owns (combat/rules/senses.json).
-        **({"senses": senses_} if (senses_ := _senses.compile_grants(owned_ids, int(numbers.get("cl") or 1), owner_sheet.get("senses"))) else {}),
+        **({"senses": senses_} if (senses_ := _senses.compile_grants(owned_ids, int(numbers.get("cl") or 1), [*(owner_sheet.get("senses") or []),
+                *({"feature_id": mid, **mechanics[mid]["sense"]} for mid in owned_ids if mechanics.get(mid, {}).get("sense"))])) else {}),
         "modifiers": [{**row, "status": "applied", "applied": row.get("applied") or ["the weapon pairing"]}
                       if row.get("id") in HANDLED_IN_CODE and row.get("status") != "applied" else row for row in modifier_rows],
         "typed_reactions": reactions,
@@ -4216,8 +4322,7 @@ def _conducted(actions: list[ActionDefinition], weapon_kinds: list[dict[str, Any
         typed = base.parameters.get("typed") or {}
         effects = [effect for effect in typed.get("effects") or [] if isinstance(effect, dict)]
         strikes = [effect for effect in effects if effect.get("type") == "attack"]
-        qi = any(pool == RESOURCE_IDS["qi"] and amount > 0 for pool, amount in base.costs) or str(typed.get("source") or "").startswith(
-            ("tianxia.path.qi_cultivation.", "tianxia.subpath.qi."))
+        qi = any(pool == RESOURCE_IDS["qi"] and amount > 0 for pool, amount in base.costs) or str(typed.get("source") or "").startswith(path_keys.QI_SOURCES)
         if not qi or base.target_kind != "HOSTILE_ENTITY" or base.economy not in (EconomyKind.ACTION, EconomyKind.BONUS_ACTION) or typed.get("weapon") or typed.get("augments") \
                 or (typed.get("area") or {}).get("size_ft") or typed.get("targets") or any(effect["type"] in _LEAVES_THE_TARGET for effect in _walk(effects) if effect.get("type")) \
                 or any(int(effect.get("count") or 1) > 1 or effect.get("strike_with") or effect.get("attack_kind") in ("weapon", "unarmed") for effect in strikes):
@@ -4541,7 +4646,7 @@ _MATERIAL_BY_ASPECT = {
     "metal": "metal", "iron": "metal", "formation": "glyphs", "array": "glyphs", "talisman": "glyphs", "ink": "glyphs", "seal": "glyphs",
     "spirit": "spirit", "soul": "spirit", "ghost": "spirit", "illusion": "illusion", "mirror": "illusion", "dream": "illusion",
     "stars": "stars", "star": "stars", "void": "stars", "sound": "sound", "music": "sound", "thread": "web", "silk": "web", "web": "web",
-    "verdant": "vines",
+    "verdant": "vines", "vitality": "vines", "predator": "blood", "phasing": "illusion", "imbuement": "glyphs", "drain": "blood",
     "puppetry": "web", "gravity": "stars", "karma": "glyphs", "fortune": "glyphs", "time": "glyphs", "space": "stars",
     "fate": "glyphs", "yang": "radiance", "yin": "darkness", "chains": "metal", "sword": "metal", "sabers": "metal", "force": "wind",
     "beauty": "radiance", "alchemy": "miasma", "glass": "glass", "wax": "wax", "candle": "wax", "guardian": "metal",
@@ -7087,9 +7192,6 @@ def _modifier_spend(key: str, modifier: dict[str, Any], mechanic: dict[str, Any]
     (Soul Severance's Stun rode every Iron Fist hit).  Its variants share the one counter, whichever ability they change."""
     spend = _resource_spend(modifier, mechanic, foundation_resource)
     return [*spend, _uses_of(key)[1]] if _fight_limited(mechanic) else spend
-
-
-_POOL_NAMES = {RESOURCE_IDS["qi"]: "Qi", RESOURCE_IDS["stamina"]: "Stamina", RESOURCE_IDS["resonance"]: "Resonance"}
 
 
 def _modifier_payments(modifier: dict[str, Any], base_costs: list[tuple[str, int]], primary: str,

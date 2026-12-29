@@ -4,6 +4,7 @@ Providers project only facts their observer is entitled to learn. Results never
 enter team observations, targeting, public events or the underlying actor roster.
 """
 
+from path_keys import PATHS, POOLS, POOL_NAMES
 from .borrowed_traits import held
 
 
@@ -19,10 +20,11 @@ def _effect_text(engine, held, reader=None):
     from .unmaking import cultivation_level
 
     source = engine.state.actors.get(held.source_actor_id or "")
+    name = held.data.get("name") or held.data.get("label") or condition_label(held.condition_id)
     if reader and source:
-        return condition_label(held.condition_id) + " (" + _compared("Source CL", cultivation_level(engine, source), cultivation_level(engine, reader)) + ")"
+        return name + " (" + _compared("Source CL", cultivation_level(engine, source), cultivation_level(engine, reader)) + ")"
     soon = str(held.expires_on or "").endswith("TARGET_NEXT_TURN")
-    return condition_label(held.condition_id) + (f" (CL {cultivation_level(engine, source)}{', ends on its next turn' if soon else ''})" if source else "")
+    return name + (f" (CL {cultivation_level(engine, source)}{', ends on its next turn' if soon else ''})" if source else "")
 
 
 def read_creature(ctx, row):
@@ -46,6 +48,12 @@ def read_creature(ctx, row):
             return
         for creature in ctx.targets:
             _tell(ctx, creature, [_FACTS[fact](engine, ctx.actor, creature) for fact in row["facts"]])
+            if row.get("approach") and not ctx.actor.turn_flags.get("typed_once_turn:approach"):
+                from .granted_movement import step
+                start = ctx.actor.position
+                step(ctx, {"now": True, "toward_id": creature.entity_id, "closer": True, "no_oa": True, "distance_ft": 5})
+                if start != ctx.actor.position:
+                    ctx.actor.turn_flags["typed_once_turn:approach"] = True
         return
     if row.get("what") == "attack":  # the attack being answered
         spec, creature = ctx.typed["triggering_attack_spec"], ctx.target
@@ -223,12 +231,22 @@ def _systems(engine, reader, creature):
     return "cultivates " + (", ".join(label(system) for system in _used(engine, creature)) or "nothing you can name")
 
 
-_FACTS = {"defenses": _defenses, "attack": _attack, "poison": _poison, "body_state": _body_state,
+def _recovery(engine, reader, creature):
+    from .life_state import _record
+    from .giving import hit_dice_left
+    from .typed_executor import level
+    return f"{hit_dice_left(engine, creature)} Hit Dice, Exhaustion {level(creature)}, {_record(creature)['bad']} failed death saves"
+
+
+_FACTS = {"recovery": _recovery, "defenses": _defenses, "attack": _attack, "poison": _poison, "body_state": _body_state,
           "weaknesses": lambda e, r, c: _defenses(e, r, c, weaknesses=True),
           "hp": lambda e, r, c: f"{c.current_hp} of {c.maximum_hp} HP", "current_hp": lambda e, r, c: f"{c.current_hp} HP",
+          "hp_percent": lambda e, r, c: f"{-(-100 * c.current_hp // c.maximum_hp)}% HP",
+          "resistances": lambda e, r, c: _defenses(e, r, c).split(";")[0],
+          "point_balances": lambda e, r, c: ", ".join(f"{c.resources[pool]} {name}" for pool, name in POOL_NAMES.items() if pool in c.resources) or "no pools",
           "current_cp": lambda e, r, c: _points(e, r, c, exact=True), "compared_cl": lambda e, r, c: _compared("Cultivation Level", _level(e, c), _level(e, r)),
           "effects": lambda e, r, c: _conditions(e, r, c, relative=True), "systems": _systems,
-          "path": lambda e, r, c: "Path: " + (", ".join(path for pool, path in (("qi", "Qi"), ("stamina", "Body"), ("resonance", "Spirit")) if c.resource_maximums.get("resource:core." + pool)) or "none"),
+          "path": lambda e, r, c: "Path: " + (", ".join(path for pool, path in ((pool, PATHS[key]["name"].split()[0]) for key, pool in POOLS.items()) if c.resource_maximums.get("resource:core." + pool)) or "none"),
           "saves": lambda e, r, c: f"highest save {max(c.saving_throws, key=c.saving_throws.get)}, lowest {min(c.saving_throws, key=c.saving_throws.get)}",
           "speeds": lambda e, r, c: ", ".join(f"{mode} {ft} ft" for mode, ft in {"walk": e._effective_speed(c), **held(e, c, "speeds")}.items()),
           "cultivation_points": _points, "pools": _pools, "guard": _guard, "concealed": _concealed, "bled": _bled, "hurt_us": _hurt_us, "warded": _warded,

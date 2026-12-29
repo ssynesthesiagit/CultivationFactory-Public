@@ -15,6 +15,7 @@ from typing import Any
 @dataclass
 class Settlement:
     collecting: bool = True
+    bypass_type: str | None = None
     draining: bool = False
     consequences: deque = field(default_factory=deque)
     floors: dict = field(default_factory=dict)

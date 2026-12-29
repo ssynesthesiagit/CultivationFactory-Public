@@ -12,6 +12,7 @@ before all else) or allies (``allies``, ``ally``) receive; how far it spreads (`
 """
 from __future__ import annotations
 
+from path_keys import CORE_IDS
 import copy
 import hashlib
 from functools import lru_cache
@@ -28,7 +29,7 @@ RULES = Path(__file__).resolve().parent / "rules" / "immortal_arts.json"
 RESTRICTED = {"FATE", "TIME", "SOUL", "HEAVEN"}
 OPTIONAL = {"second_dao": "", "second_source": ""}
 KINDS = {"base_ability", "talent", "path_feature", "subpath_feature", "cultivation_insight", "origin_insight", "foundation_feature", "method_feature", "treasure", "forged_technique"}
-CP = {"cp", "qi", "stamina", "resonance"}
+CP = {"cp", *CORE_IDS}
 NOT_ITS_OWN = {"same_aspect", "second_functions", "options", "upgrades", "answers", "granted_with", "split_into", "modifier", "source", "evidence", "min_cl", "dice_by_cl", "loadout", "augments"}
 ASKS = ("requires_state", "needs", "needs_target", "requires_armor", "requires_shield", "requires_sight", "requirement")
 RARER = ("turn", "round", "scene", "short", "long", "week")
@@ -817,7 +818,7 @@ def arts(sheet: dict[str, Any], mechanics: dict[str, Any], who: dict[str, Any], 
         if _merged(factors, dao, "delay") and isinstance(art["activation"]["delay"], str):
             state = art["activation"]["delay"]
             releases.append({"name": "Release", "activation": {"economy": art["activation"]["economy"], "family": dao["id"], "requires_state": state},
-                             "range": {"kind": "self"}, "target": "self", "effects": [{"type": "release_delayed", "state": state}]})
+                             "range": {"kind": "self"}, "target": {"kind": "self"}, "effects": [{"type": "release_delayed", "state": state}]})
         for release in releases:
             name = f"{release['name']}: {art['name']}"
             made[key + ".release"] = {**release, "mechanic_id": key + ".release", "kind": "immortal_art", "name": name, "text": name,
@@ -825,7 +826,7 @@ def arts(sheet: dict[str, Any], mechanics: dict[str, Any], who: dict[str, Any], 
         if any(row.get("does", {}).get("charge") for row in burdens):
             name = f"Charge {art['name']}"
             made[key + ".charge"] = {"mechanic_id": key + ".charge", "kind": "immortal_art", "name": name, "text": name,
-                "activation": {"economy": "action"}, "range": {"kind": "self"}, "target": "self", "cost": [], "options": [],
+                "activation": {"economy": "action"}, "range": {"kind": "self"}, "target": {"kind": "self"}, "cost": [], "options": [],
                 "duration": {"kind": "until_end_of_your_next_turn"}, "effects": [{"type": "state", "applies_to": "self",
                     "name": art["activation"]["needs"][-1], "label": name, "duration": "until_end_of_your_next_turn"}]}
     return made

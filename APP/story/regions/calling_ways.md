@@ -70,6 +70,12 @@ does: You cast a hooked chain around a runner and haul him short. The same chain
 suits: Whoever has hauled wet sailors back aboard in a rising sea.
 wrong: They fasten the gate from outside whenever they leave their family at home.
 
+## Way of Chakra Imbuement
+kind: power
+does: You put some of your strength into a shield. The boy carrying it can spend it on the next blow or hand the shield to a friend. Masters strike the boss with a palm and pin a whole row of attackers in place.
+suits: Whoever wraps a tool handle to fit the hand that will use it.
+wrong: They give the last good shield to their favourite before they know who will hold the gate.
+
 ## Way of Darkness
 kind: power
 does: You drop a patch of night over a sunlit stair. You can see the guards groping for the rail. Masters step into one dark corner and out of another.
@@ -87,6 +93,12 @@ kind: power
 does: You send a blast from your palm straight through a rotten door. Spread it wide and you batter everyone on the steps. Masters break down walls with it.
 suits: Whoever once had to break a door down to get someone out.
 wrong: They blast a hole through the mill to clear a jam in the wheel.
+
+## Way of Drain
+kind: power
+does: You steal the breath of a man as you cut him. While he gasps you spend it to keep him from striking back. Masters can leave a whole yard of men on their knees fighting for air.
+suits: Whoever can hear a change in a sick man’s breathing from the next room.
+wrong: They wait for a friend to start choking before they go to his bedside.
 
 ## Way of the Drunken Master
 kind: plain
@@ -226,11 +238,23 @@ does: You beat a march and a tired column lengthens its stride. Switch to a quie
 suits: Whoever used to sing through thunder to settle the younger children.
 wrong: They order the drums played louder when the wounded start calling for help.
 
+## Way of Phasing
+kind: plain
+does: You slip through a guard’s shield and land a blow under his chin. A sword passes through your ribs as you step away. Masters clap their hands and let a spear pass harmlessly through a friend.
+suits: Whoever slips through a crowded kitchen without spilling a drop of soup.
+wrong: They flinch when a friend reaches out to help them up.
+
 ## Way of the Piercing Needle
 kind: plain
 does: You pretend to aim high and watch an elbow rise. Your point slides straight into the narrow gap under the arm. Masters finish a duel in one thrust.
 suits: Whoever can slip a needle through a seam by the light of one candle.
 wrong: They prick a beaten rival wherever his coat has a hole.
+
+## Way of Predator
+kind: plain
+does: You pick one rider out of a troop and follow the blood on his stirrup. When he breaks away you cut across the bend to meet him. Masters catch a man in the act of vanishing and hold him there.
+suits: Whoever can tell where a hare will turn by the length of its jumps.
+wrong: They run ahead of the others and meet the whole troop alone.
 
 ## Way of Pressure Points
 kind: plain
@@ -357,6 +381,12 @@ kind: power
 does: You coax roots out of bare ground and shoot a thorn into a trespasser. The roots catch at his legs. Masters grow a roof of branches over their companions.
 suits: Whoever nurses cuttings in cracked bowls on every sunny window ledge.
 wrong: They let the vines choke a fruit tree rather than cut one runner.
+
+## Way of Vitality
+kind: power
+does: You give a wounded friend some of your own blood and she gets back on her feet. She can run while you hold off the man who cut her. Masters heal her with the same shout that knocks him down.
+suits: Whoever shortens their stride to keep a limping friend company.
+wrong: They give so much of themselves to every scrape that somebody has to carry them home.
 
 ## Way of the Warleader
 kind: plain

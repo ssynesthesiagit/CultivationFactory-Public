@@ -75,7 +75,7 @@ def _sheet(mids: list[str], mechanics: dict[str, dict]) -> dict:
             continue
         if any(granted["path_id"] == owner for granted in granted_paths):
             continue
-        row_key = path_keys.checked(owner, "CON" if owner == path_keys.BODY_REFINING else None)
+        row_key = "CON" if "CON" in path_keys.key_options(owner) else path_keys.key_options(owner)[0]
         granted_paths.append({"path_id": owner, "display_name": path_keys.path_name(owner), "key_ability": row_key})
     if granted_paths:
         identity["paths"] = granted_paths

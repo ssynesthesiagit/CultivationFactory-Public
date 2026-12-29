@@ -412,7 +412,7 @@
   "source_notes"
  ],
  "schema_version": "TianxiaFoundry.ForgedTechniqueAuthority.v1",
- "seal_sha256": "1eeac2c28f3b20a27d90ec8fa124b3ee2b80b3fbcc22a60cf30bcd6d66846cb9",
+ "seal_sha256": "f60aaab032081a59be76a0a1cdcd00e386eb3ae26b73abafffd3b0c2a243357d",
  "secondary_aspect_effect": {
   "complexity_per_additional_aspect": 1
  },
@@ -420,13 +420,13 @@
   "core_rules": {
    "anchor": "section:Forged Techniques:lines:20-86",
    "path": "authority/bible/01_cultivators_handbook/09_manuals_recorded_arts_and_forged_techniques.md",
-   "source_hash": "b0fe04a7bbdd12e9551ce5cdf9e7d645d24656c1f5abd88c18ac57fc1aba4dd2",
+   "source_hash": "8d56b9cc51a49c75ee61b6a28b5e3ac8bbef8c059ec0b0017cba4ff422bb4d5a",
    "source_id": "source.bible.cultivators_handbook_ch09"
   },
   "phb_chapter_18": {
    "anchor": "section:Step-by-Step Forging Formula:lines:39-86",
    "path": "authority/bible/01_cultivators_handbook/09_manuals_recorded_arts_and_forged_techniques.md",
-   "source_hash": "b0fe04a7bbdd12e9551ce5cdf9e7d645d24656c1f5abd88c18ac57fc1aba4dd2",
+   "source_hash": "8d56b9cc51a49c75ee61b6a28b5e3ac8bbef8c059ec0b0017cba4ff422bb4d5a",
    "source_id": "source.bible.cultivators_handbook_ch09_tables"
   }
  }

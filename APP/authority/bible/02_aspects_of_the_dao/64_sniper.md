@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial Precision Ranged Aspect (Deadly Aim, Snipe Shots, Ricochets, Pinning/Disarming, Counter-Shots & Mile-Long Kill Lines) |
 | **Qi Expression** | Primary: Aim Qi · Supporting: Metal/Projectile Qi, Wind Qi, Perception Qi, Stillness Qi |
-| **Paths** | **Primary:** Body Refining, Qi Cultivation · **Open:** Spirit Awakening |
+| **Paths** | **Primary:** Body Refining, Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | Establish an **Aimed Line**, enhance ranged weapon attacks with **Deadly Aim** and **Snipe Shot**, ricochet around cover, shoot enemy arrows/spells out of the air, and awaken **Heaven-Hunting Eye** |
 
 ### Dao Profile

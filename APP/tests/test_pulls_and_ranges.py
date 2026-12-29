@@ -301,6 +301,9 @@ def _bible_range_rows() -> list[tuple[str, str, tuple[str, int], dict]]:
 # data, one lane each. A new disagreement fails this test; fixing one removes it from this set in
 # the same change. Compound printed values (Touch or 30 ft) are skipped in _bible_range_rows.
 _KNOWN_BIBLE_RANGE_MISMATCHES = {
+    "tianxia.talent.chakra_imbuement.living_circuit_armory",  # choose bearers within 30 feet in the extra-target step
+    "tianxia.talent.chakra_imbuement.living_stone_rampart",  # touch the charged item, then emanate from the user
+    "tianxia.talent.predator.no_den_in_the_world",  # the user's scent extends the existing hunt on its marked quarry
     "TAL_GRAVITY_WEIGHT_SHIFT_BASE",
     "tianxia.talent.equipment.mirror_bright_armor_guard",  # itself first; the ally within 30 feet is its extra target
     "tianxia.subpath.qi.mercurial_cultivator.feature.quicksilver_step",  # its own 60-foot teleport: aimed at a square, not at a target

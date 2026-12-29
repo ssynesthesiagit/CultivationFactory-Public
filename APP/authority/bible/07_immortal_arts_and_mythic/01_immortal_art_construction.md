@@ -382,6 +382,7 @@ Path ability:
 | Body Refining | Strength, Dexterity, or Constitution, according to Path expression |
 | Qi Cultivation | Intelligence or Charisma, according to Path expression |
 | Spirit Awakening | Wisdom |
+| Chakra | Constitution or Wisdom, as chosen at Chakra CL 1 |
 
 The GM may allow a source-specific ability only if the subsystem explicitly supports it.
 

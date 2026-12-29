@@ -4225,6 +4225,284 @@
     "path": "authority/bible/02_aspects_of_the_dao/62_shield.md",
     "heading": "- **Fearless"
    }
+  },
+  "version.vitality.overgivers_hands": {
+   "name": "Overgiver's Hands",
+   "aspect_id": "tianxia.aspect.vitality",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/86_vitality.md",
+    "heading": "- **Overgiver's Hands"
+   },
+   "kind": "aspect_version"
+  },
+  "version.vitality.medicine_must_touch": {
+   "name": "Medicine Must Touch",
+   "aspect_id": "tianxia.aspect.vitality",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/86_vitality.md",
+    "heading": "- **Medicine Must Touch"
+   },
+   "kind": "aspect_version"
+  },
+  "synergy.chakra.vitality.chakra_constitution": {
+   "name": "Chakra — Constitution",
+   "aspect_id": "tianxia.aspect.vitality",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/86_vitality.md",
+    "heading": "- **Chakra — Constitution"
+   },
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.chakra"
+  },
+  "synergy.chakra.vitality.chakra_wisdom": {
+   "name": "Chakra — Wisdom",
+   "aspect_id": "tianxia.aspect.vitality",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/86_vitality.md",
+    "heading": "- **Chakra — Wisdom"
+   },
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.chakra"
+  },
+  "synergy.chakra.vitality.heart_as_primary_or_foundation_wheel": {
+   "name": "Heart as Primary or Foundation Wheel",
+   "aspect_id": "tianxia.aspect.vitality",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/86_vitality.md",
+    "heading": "- **Heart as Primary or Foundation Wheel"
+   },
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.chakra"
+  },
+  "version.predator.pack_bound_predator": {
+   "name": "Pack-Bound Predator",
+   "aspect_id": "tianxia.aspect.predator",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/87_predator.md",
+    "heading": "- **Pack-Bound Predator"
+   },
+   "kind": "aspect_version"
+  },
+  "version.predator.apex_solitary": {
+   "name": "Apex Solitary",
+   "aspect_id": "tianxia.aspect.predator",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/87_predator.md",
+    "heading": "- **Apex Solitary"
+   },
+   "kind": "aspect_version"
+  },
+  "synergy.chakra.predator.chakra_constitution": {
+   "name": "Chakra — Constitution",
+   "aspect_id": "tianxia.aspect.predator",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/87_predator.md",
+    "heading": "- **Chakra — Constitution"
+   },
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.chakra"
+  },
+  "synergy.chakra.predator.chakra_wisdom": {
+   "name": "Chakra — Wisdom",
+   "aspect_id": "tianxia.aspect.predator",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/87_predator.md",
+    "heading": "- **Chakra — Wisdom"
+   },
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.chakra"
+  },
+  "synergy.chakra.predator.furnace_as_primary_or_foundation_wheel": {
+   "name": "Furnace as Primary or Foundation Wheel",
+   "aspect_id": "tianxia.aspect.predator",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/87_predator.md",
+    "heading": "- **Furnace as Primary or Foundation Wheel"
+   },
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.chakra"
+  },
+  "version.phasing.heavy_body_honest_step": {
+   "name": "Heavy Body, Honest Step",
+   "aspect_id": "tianxia.aspect.phasing",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/88_phasing.md",
+    "heading": "- **Heavy Body, Honest Step"
+   },
+   "kind": "aspect_version"
+  },
+  "version.phasing.blink_sick_body": {
+   "name": "Blink-Sick Body",
+   "aspect_id": "tianxia.aspect.phasing",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/88_phasing.md",
+    "heading": "- **Blink-Sick Body"
+   },
+   "kind": "aspect_version"
+  },
+  "synergy.chakra.phasing.chakra_constitution": {
+   "name": "Chakra — Constitution",
+   "aspect_id": "tianxia.aspect.phasing",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/88_phasing.md",
+    "heading": "- **Chakra — Constitution"
+   },
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.chakra"
+  },
+  "synergy.chakra.phasing.chakra_wisdom": {
+   "name": "Chakra — Wisdom",
+   "aspect_id": "tianxia.aspect.phasing",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/88_phasing.md",
+    "heading": "- **Chakra — Wisdom"
+   },
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.chakra"
+  },
+  "synergy.chakra.phasing.root_as_primary_or_foundation_wheel": {
+   "name": "Root as Primary or Foundation Wheel",
+   "aspect_id": "tianxia.aspect.phasing",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/88_phasing.md",
+    "heading": "- **Root as Primary or Foundation Wheel"
+   },
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.chakra"
+  },
+  "version.chakra_imbuement.crude_battle_battery_method": {
+   "name": "Crude Battle Battery Method",
+   "aspect_id": "tianxia.aspect.chakra_imbuement",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/89_chakra_imbuement.md",
+    "heading": "- **Crude Battle Battery Method.** You can charge only weapons, wraps, armor and shields. Add `1d10` to Strike-Surge damage and Guard-Surge Temporary HP from those vessels."
+   },
+   "kind": "aspect_version"
+  },
+  "version.chakra_imbuement.breath_seal_only_method": {
+   "name": "Breath-Seal Only Method",
+   "aspect_id": "tianxia.aspect.chakra_imbuement",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/89_chakra_imbuement.md",
+    "heading": "- **Breath-Seal Only Method.** You can charge only drums, bells and charms. You can ring a charm for Voice-Surge. Your Voice-Surge pushes or pulls an additional 15 feet and knocks the enemy Prone on a failed save."
+   },
+   "kind": "aspect_version"
+  },
+  "version.chakra_imbuement.living_vessel_mercy_method": {
+   "name": "Living Vessel Mercy Method",
+   "aspect_id": "tianxia.aspect.chakra_imbuement",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/89_chakra_imbuement.md",
+    "heading": "- **Living Vessel Mercy Method.** Your charges allow only Medicine-Surge, Motion-Surge and Guard-Surge. A bearer using one of these Releases can also end **Poisoned** on its recipient."
+   },
+   "kind": "aspect_version"
+  },
+  "synergy.chakra.chakra_imbuement.chakra": {
+   "name": "Chakra",
+   "aspect_id": "tianxia.aspect.chakra_imbuement",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/89_chakra_imbuement.md",
+    "heading": "- **Chakra.** If Heart is an Open Wheel, an ally who uses your Motion-Surge gains your **PB** in Temporary HP."
+   },
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.chakra"
+  },
+  "synergy.body_refining.chakra_imbuement.body_refining": {
+   "name": "Body Refining",
+   "aspect_id": "tianxia.aspect.chakra_imbuement",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/89_chakra_imbuement.md",
+    "heading": "- **Body Refining.** Your unarmed strikes with charged wraps gain 5 feet of reach."
+   },
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining"
+  },
+  "synergy.qi_cultivation.chakra_imbuement.qi_cultivation": {
+   "name": "Qi Cultivation",
+   "aspect_id": "tianxia.aspect.chakra_imbuement",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/89_chakra_imbuement.md",
+    "heading": "- **Qi Cultivation.** Your Drive the Vessel ignores Half Cover and Three-Quarters Cover."
+   },
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation"
+  },
+  "synergy.spirit_awakening.chakra_imbuement.spirit_awakening": {
+   "name": "Spirit Awakening",
+   "aspect_id": "tianxia.aspect.chakra_imbuement",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/89_chakra_imbuement.md",
+    "heading": "- **Spirit Awakening.** You can use a bonded spirit's position to measure the range of Ally Bearer Seal when you can see both the spirit and the bearer."
+   },
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening"
+  },
+  "version.drain.closed_fist_drainer": {
+   "name": "Closed-Fist Drainer",
+   "aspect_id": "tianxia.aspect.drain",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/90_drain.md",
+    "heading": "- **Closed-Fist Drainer.** As an Action, Draw Breath has a range of Touch even with Fear-Sweat Opening. You gain Leeching Palm, and the first time you use it on each of your turns its Chakra Point cost is waived."
+   },
+   "kind": "aspect_version"
+  },
+  "version.drain.breath_thief_only": {
+   "name": "Breath-Thief Only",
+   "aspect_id": "tianxia.aspect.drain",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/90_drain.md",
+    "heading": "- **Breath-Thief Only.** You must be able to speak to use Draw Breath or Hook the Overflow. Hook the Overflow reaches 60 feet, and an enemy that fails its save against it cannot take Reactions until the end of its next turn."
+   },
+   "kind": "aspect_version"
+  },
+  "version.drain.mercy_leech": {
+   "name": "Mercy Leech",
+   "aspect_id": "tianxia.aspect.drain",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/90_drain.md",
+    "heading": "- **Mercy Leech.** You can take a pulse only from an enemy that was Bloodied before the triggering effect. When you use Heart, the ally also regains HP equal to your Drain Dice. Use the same roll for healing and Temporary HP."
+   },
+   "kind": "aspect_version"
+  },
+  "synergy.chakra.drain.chakra": {
+   "name": "Chakra",
+   "aspect_id": "tianxia.aspect.drain",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/90_drain.md",
+    "heading": "- **Chakra.** When you feed your Foundation Wheel, add PB to the Temporary HP it grants you or gain PB Temporary HP for 1 minute if it grants you none."
+   },
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.chakra"
+  },
+  "synergy.body_refining.drain.body_refining": {
+   "name": "Body Refining",
+   "aspect_id": "tianxia.aspect.drain",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/90_drain.md",
+    "heading": "- **Body Refining.** When you spend a pulse, its source has Disadvantage on checks to escape your grapple until the end of your next turn."
+   },
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.body_refining"
+  },
+  "synergy.qi_cultivation.drain.qi_cultivation": {
+   "name": "Qi Cultivation",
+   "aspect_id": "tianxia.aspect.drain",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/90_drain.md",
+    "heading": "- **Qi Cultivation.** While you have Qi Armor, you can use Hook the Overflow against an enemy you can see up to 60 feet away."
+   },
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.qi_cultivation"
+  },
+  "synergy.spirit_awakening.drain.spirit_awakening": {
+   "name": "Spirit Awakening",
+   "aspect_id": "tianxia.aspect.drain",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/90_drain.md",
+    "heading": "- **Spirit Awakening.** When you choose Heart, you can give its Temporary HP to your bonded spirit within 60 feet, even if it is Undead."
+   },
+   "kind": "path_synergy",
+   "path_id": "tianxia.path.spirit_awakening"
   }
  },
  "mundane_gear": [

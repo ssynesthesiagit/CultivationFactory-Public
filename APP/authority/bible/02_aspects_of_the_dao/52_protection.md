@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Abjuration & Defensive Power Aspect (Aegises, Sacrificial Succors, Wards, Solid Barriers & Anti-Magic) |
 | **Qi Expression** | Primary: Ward Qi · Supporting: Earth Qi, Formation Qi, Oath Qi, Light Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining *(via Living Bulwark Body)* |
+| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening, Chakra · **Conditional:** Body Refining *(via Living Bulwark Body)* |
 | **Core Loop** | Wrap allies in **Aegises**, lock battlefields behind **Barrier Wards**, trigger clutch **Succor** rescues across 300 feet, and hold the line with **Heaven-Sheltering Aegis** |
 
 ### Dao Profile

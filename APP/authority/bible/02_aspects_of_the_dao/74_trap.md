@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial Rigging & Prepared-Consequence Aspect (Dart Mechanisms, Tripwires, Nets, Trigger Chains & Optional Script-Sealed Traps) |
 | **Qi Expression** | Primary: Prepared-Mechanism Qi · Supporting: Earth Qi, Metal Qi, Pattern Qi, Hidden Qi |
-| **Paths** | **Primary:** Body Refining, Qi Cultivation · **Open:** Spirit Awakening |
+| **Paths** | **Primary:** Body Refining, Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | Prepare **Temporary Traps** with **Set Trap**, layer **Dart**, **Snare**, and **Trigger** talents, recover Focus on enemy blunders via **Trapper's Recovery**, and rig whole battlefields with **Court of the Hidden Nail** |
 
 ### Dao Profile
@@ -17,7 +17,7 @@
 
 ## Core Traps Rules
 
-- **Traps Key Ability:** Choose **Dexterity** or **Intelligence** (or **your Body Refining key ability** for Body Refining / **Wisdom** for Spirit Awakening via Path synergy) for your Way of Traps Save DC and Trap Attacks.
+- **Traps Key Ability:** Choose **Dexterity** or **Intelligence** (or **your Body Refining key ability** for Body Refining / **Wisdom** for Spirit Awakening via Path synergy / **CON or WIS** for Chakra) for your Way of Traps Save DC and Trap Attacks.
 - **Martial Focus:** Way of Traps uses **Martial Focus** (hold 1 at a time; expend to deploy traps as an **Action** in combat or layer mechanisms; regain via *Trapper's Recovery* or Short Rest). *(With the optional **Script-Sealed Mechanist** variant, spend **1 CP** instead of Martial Focus.)*
 - **Active Trap Limit & Footprint:** Maintain up to **`PB` active temporary traps** (`AC = Save DC`, `2 × CL` HP). Each trap covers **1 square** (Mortal), **2 contiguous squares** (Foundation), **3 squares** (Core Formation), or **4 squares** (Nascent Soul).
 - **Finding & Disarming:** Concealed traps require Perception vs your Save DC; disarming requires Thieves' Tools vs your Save DC (failing by 5+ triggers the trap; you disarm your own automatically).

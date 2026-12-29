@@ -315,11 +315,13 @@ def pierces(engine: Any, zone: Any, viewer: Any, seen: Any, *, sight_only: bool 
 
 
 def _pierced_ft(engine: Any, zone: Any, viewer: Any, seen: Any, sight_only: bool) -> int:
+    from .typed_executor import condition_rules
     senses = perception_senses(engine, viewer, seen, sight_only=sight_only)
     profile = zone.trigger_profile
     darkness = bool((profile.get("visual") or {}).get("darkness"))
     named = str(profile.get("name") or "") in ((rules().get("darkvision_sees_through") or {}).get("names") or [])
-    feet = 0
+    feet = max((rule["see_through_ft"] for rule in condition_rules(viewer)
+                if str(profile.get("name", "")).lower() in (rule.get("see_through") or ())), default=0)
     for sense in senses:
         through = set((_kinds().get(sense) or {}).get("through") or [])
         if ("darkness" in through and darkness) or ("darkness_named" in through and darkness and named) or \
@@ -429,6 +431,11 @@ def _through_creatures(engine: Any, viewer: Any, seen: Any, locate_concealed: bo
                              *(zone.center for zone in zones.owned(engine, viewer, named) if engine._in_zone(seen, zone))))
 
 
+def exposed(engine, viewer, seen):
+    return any(held.data.get("rule", {}).get("exposed_to_team") and engine.state.actors[held.source_actor_id].team_id == viewer.team_id
+               for held in seen.conditions.values())
+
+
 def _perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = False,
                sight_only: bool = False, through: bool = False) -> bool:
     # Position/footprint queries (reaction teleport destinations) copy the actor
@@ -485,7 +492,7 @@ def _perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = 
         return False
     invisible = any(iid not in masked and c.condition_id == "condition:typed.invisible"
                     for iid, c in seen.conditions.items())
-    if invisible or veil(engine, viewer, seen):
+    if invisible and not exposed(engine, viewer, seen) or veil(engine, viewer, seen):
         kinds = [sense for sense in available if (_kinds().get(sense) or {}).get("sees_hidden")]
         return any(_within(engine, viewer, seen, reach(engine, viewer, sense, seen)) for sense in kinds)
     return True

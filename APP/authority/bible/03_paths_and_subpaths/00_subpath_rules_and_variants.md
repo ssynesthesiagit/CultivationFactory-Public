@@ -1,6 +1,6 @@
 # Subpath Rules, Assets, Anchors & Variant Lineages
 
-Every cultivator chooses a **Subpath** (Body Refining or Qi Cultivation) or **Tradition** (Spirit Awakening) at **Cultivation Level 3 (CL 3)**. Your Subpath or Tradition grants signature mechanics and defining features at **CL 3, CL 6, CL 10, CL 14, and CL 18**—shaping how your Path turns raw cultivation into a distinct martial, elemental, or spiritual lineage.
+Chakra cultivators open Wheels from Chakra CL 1 (see **Chakra — The Seven Wheels**). For each other Path, choose a **Subpath** (Body Refining or Qi Cultivation) or **Tradition** (Spirit Awakening) at **Cultivation Level 3 (CL 3)**. Your Subpath or Tradition grants signature mechanics and defining features at **CL 3, CL 6, CL 10, CL 14, and CL 18**—shaping how your Path turns raw cultivation into a distinct martial, elemental, or spiritual lineage.
 
 ---
 
@@ -53,7 +53,7 @@ Several Restricted or Specialized Qi Subpaths are **Variant Lineages** evolved f
 
 - **Direct Entry (at CL 3):** With GM approval, you may choose a Variant Lineage directly at CL 3 as your Qi Subpath.
 - **Lineage Evolution (Later Play):** If you began in the Parent School and undergo a dramatic breakthrough, demonic corruption, tribulation baptism, or secret inheritance, the GM may let you evolve into its Variant Lineage—swapping your Subpath features cleanly to the Variant's CL 3–18 progression.
-- **One Subpath Active:** A character holds one Subpath per Path; Variant Lineages replace (rather than stack on top of) their Parent School.
+- **One Subpath Active:** A character holds one Subpath per qualifying Path; Variant Lineages replace (rather than stack on top of) their Parent School.
 
 ---
 

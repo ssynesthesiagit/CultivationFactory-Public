@@ -31,9 +31,21 @@ def choose_from(ctx: Any, spec: dict[str, Any], *, replacement=None) -> None:
         for subject in ctx.targets:
             choose_from(replace(ctx, targets=[subject], target=subject), spec)
         return
+    if spec.get("choose_ally_ft"):
+        from .save_context import pick_creature
+        answered = ctx.damage_cache.setdefault("answered", []) if spec.get("different_ally") else []
+        ally = pick_creature(ctx, "respond", spec["choose_ally_ft"], hearing=True, exclude=answered)
+        if not ally:
+            return
+        answered.append(ally.entity_id)
+        if spec.get("remember_ally"):
+            ctx.damage_cache[spec["remember_ally"]] = ally.entity_id
+        ctx = replace(ctx, target=ally, targets=[ally])
     once = ("chosen", ctx.source, spec.get("name")) if spec.get("limit") == "activation" else None  # one target of the whole use
     if once in ctx.damage_cache:
         return
+    if spec.get("after_return") and ctx.damage_cache.get("retraced"):
+        replacement = spec["options"]
     picked = replacement or picked_options(ctx, spec)
     if picked and spec.get("clear_first"):  # replace the old set once, not once per new choice
         run_effects(ctx, [{"type": "remove_condition", "applies_to": "self", "condition": name} for name in spec["clear_first"]])

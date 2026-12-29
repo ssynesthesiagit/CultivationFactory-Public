@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Restricted Inscribed-Command Power Aspect (Prepared Formulae, Emergency Strokes, Triggered Seals, Jade Talismans, Talisman Spirits & Dao-Sealing Tags) |
 | **Qi Expression** | Primary: Stored-Command Qi · Supporting: Ink Qi, Fire-Trigger Qi, Pattern Qi, Law Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining *(via Talisman Body)* |
+| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining *(via Talisman Body)*, Chakra *(with a teacher)* |
 | **Core Loop** | Prepare **Talismans** during downtime (or flash-draw with **Emergency Stroke**), carry up to your **Prepared Limit**, fire instant buffs, blasts, wards, and triggers mid-fight, and animate **Talisman Spirits** |
 
 ### Dao Profile
@@ -23,7 +23,7 @@
   - **Rare (CL 10+):** Crafting DC 18 · **50 GT** · 24 hours
   - **Very Rare (CL 15+):** Crafting DC 22 · **250 GT** (`2.5 LSS`) · 7 days
   - **Legendary (CL 17+):** Crafting DC 26 · **1,000 GT** (`10 LSS`) · 30 days
-- **Talisman Crafting Check:** Roll `d20 + PB + INT mod` (or Wisdom for Spirit Awakening / your Body Refining key ability for *Talisman Body*). Spend up to `PB` CP before rolling for `+1` per CP. Succeeding by **5+** grants 1 free refinement (`+1` Save DC, `+1` Attack, `+PB` damage/healing, `+50%` range/duration, or stealthy script).
+- **Talisman Crafting Check:** Roll `d20 + PB + INT mod` (or Wisdom for Spirit Awakening / your Body Refining key ability for *Talisman Body*, or your Chakra key ability for Chakra). Spend up to `PB` CP before rolling for `+1` per CP. Succeeding by **5+** grants 1 free refinement (`+1` Save DC, `+1` Attack, `+PB` damage/healing, `+50%` range/duration, or stealthy script).
 - **Prepared Talisman Limit:** Keep up to **`PB + key mod`** (min 1) talismans immediately ready in sleeves/belts (`+2` with *Hidden Sleeve Preparation*). Anyone you hand a talisman to can activate it using your stored Save DC and Attack Modifier.
 - **Reusable Jade Limit:** With *Reusable Talisman*, maintain up to **`PB`** reusable jade talismans (1 charge/dawn; costs 50× paper base + 5 CP to craft).
 
@@ -117,7 +117,7 @@ Roll an Intelligence/Calligrapher's check to read any visible talisman, ward tag
 **Prerequisite:** CL 17+, *Legendary Talisman Crafting*, GM approval | **Crafting:** 30 days, **1,000 GT (10 LSS)**, 15 CP | **Activation:** Melee Talisman Attack (or secondary effect on a hit)
 Slap a blinding golden-ink edict straight onto a sovereign's forehead or chest:
 - **Hit:** Target takes **`10d10` Force/Radiant** seal-shock and makes a Charisma saving throw.
-- **Failed Save:** Choose **Body Refining, Qi Cultivation, or Spirit Awakening**—for **1 minute** (repeat Cha save at end of turn) the target **cannot spend that Path's primary resource (Stamina, Qi/CP, or Resonance)** and all non-Secret ongoing buffs from that Path are suppressed.
+- **Failed Save:** Choose **Body Refining, Qi Cultivation, Spirit Awakening, or Chakra**—for **1 minute** (repeat Cha save at end of turn) the target **cannot spend that Path's primary resource (Stamina, Qi, Resonance, or Chakra Points)** and all non-Secret ongoing buffs from that Path are suppressed.
 - **Successful Save:** Target suffers half damage and cannot spend that Path's resource until the start of your next turn.
 
 ---

@@ -107,6 +107,11 @@ def with_reaction(ctx: Any, row: dict[str, Any]) -> None:
     held = row.get("economy", "reaction") + "_available"
     payer = ctx.target if row.get("by") == "target" else ctx.actor
     if getattr(payer, held):
+        if row.get("optional"):
+            from .save_context import pick
+            from .typed_reactions import can_react
+            if not can_react(ctx.engine, payer) or not pick(ctx.engine, payer, "join", ctx.action.display_name, ["Join"], subject=payer):
+                return
         setattr(payer, held, False)
         run_effects(ctx, row["effects"])
 
@@ -258,8 +263,13 @@ def leaving_space(engine: Any, mover: Any, previous: Any, nxt: Any) -> None:
 
     zones.on_moment(engine, mover, "move")
     first = not context(engine, mover).get("travelled_ft")
+    if first:
+        from .wheel_moves import watch
+        watch(engine, mover)
 
     def asked(row: dict[str, Any], watcher: Any) -> bool:
+        if limit := (row.get("where") or {}).get("leaving_range"):
+            return engine._distance_actor_to_actor(watcher, mover) <= limit < engine._distance_actor_to_actor(watcher, mover, target_position=nxt)
         if (row.get("where") or {}).get("leaving"):
             areas = zones.owned(engine, watcher, row["where"]["leaving"])
             return any(zones._inside(engine, mover, zone) for zone in areas) and not any(zones._inside(engine, mover, zone, nxt) for zone in areas)

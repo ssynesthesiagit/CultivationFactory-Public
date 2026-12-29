@@ -1,5 +1,5 @@
 // Presentation only. Shared by table, sheet and map editor; no fight state writes.
-import {RESOURCE_RULES} from "./newcomer-data.js?v=olddata1";
+import {PATH_POOLS, RESOURCE_RULES} from "./newcomer-data.js?v=olddata1";
 import {suppressNativeTooltip} from "./hovercard.js?v=barheight-4";
 
 // Summaries of rules_text.json: source ids below are documentation, not
@@ -7,9 +7,7 @@ import {suppressNativeTooltip} from "./hovercard.js?v=barheight-4";
 const bibleText = name => (RESOURCE_RULES[name] || []).map(row => row.text).join("\n\n");
 export const GLOSSARY = [
   {terms: ["CP", "cultivation point", "cultivation points"], text: bibleText("CP")},
-  {terms: ["Qi"], text: bibleText("Qi")},
-  {terms: ["Stamina"], text: bibleText("Stamina")},
-  {terms: ["Resonance"], text: bibleText("Resonance")},
+  ...Object.values(PATH_POOLS).map(name => ({terms: [name], text: bibleText(name)})),
   {terms: ["Martial Focus"], text: bibleText("Martial Focus")},
   // TAL_DARK_MELD; TAL_DARK_RAPID_MELD; TAL_DARK_PERSISTENT_MELD
   {terms: ["Meld", "Melds"], text: bibleText("Meld")},
@@ -51,7 +49,7 @@ export function resourceText(row, abilities = []) {
   const genericCP = ["cp", "cultivationpoint", "cultivationpoints"].includes(norm(name));
   const key = Object.keys(RESOURCE_RULES).find(key => norm(key) === norm(name));
   const rules = RESOURCE_RULES[key] || [];
-  const core = ["Qi", "Stamina", "Resonance"].includes(key);
+  const core = Object.values(PATH_POOLS).includes(key);
   const owned = new Set(abilities.map(value => String(value.label || value.name || value).toLowerCase()));
   const matches = rules.filter(rule => owned.has(rule.name.toLowerCase()));
   const references = core ? rules : matches.length ? matches : rules.filter(rule => rule.name.toLowerCase() === name.toLowerCase());
@@ -66,7 +64,7 @@ export function resourceText(row, abilities = []) {
   const fallback = !details && !genericCP ? "The table reports this counter but has no matching spending or recovery summary. Ask the GM which of your abilities changes it; do not assume it recovers on a rest." : "";
   return [`${name}: ${current} current / ${maximum} maximum.`, help,
     core ? "Spend this pool on abilities that list its cost."
-      : genericCP ? "This label does not identify the paying Path pool. Ask the GM which of Qi, Stamina or Resonance pays before spending it; recovery depends on that Path."
+      : genericCP ? `This label does not identify the paying Path pool. Ask the GM which of ${new Intl.ListFormat("en", {type: "disjunction"}).format(Object.values(PATH_POOLS))} pays before spending it. Recovery depends on that Path.`
       : "This counter changes only as its abilities specify. Use it for the abilities that name it. Rest and cultivation-session recovery happen outside this fight.",
     examples.length ? "Printed examples below apply only if you have the named ability. They do not grant it." : "",
     spending.length ? `Your sheet's listed costs:\n${spending.join("\n")}` : "",

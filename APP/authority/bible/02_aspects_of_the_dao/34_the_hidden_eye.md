@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial Aspect (Stealth, Reconnaissance, Threat Analysis, Precision Strikes & Omniscient Perception) |
 | **Qi Expression** | Primary: Perception Qi · Supporting: Omen Qi, Water-Depth Qi, Light-Revelation Qi |
-| **Paths** | **Primary:** All Paths *(Body Refining via Predator's Still-Blood Discipline)* |
+| **Paths** | **Primary:** Body Refining, Qi Cultivation, Spirit Awakening *(Body Refining via Predator's Still-Blood Discipline)* · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | **Analyze** targets through specialized **Approaches**, exploit weaknesses with **Research** bonuses, strike unseen with **Stalker** ambushes, share sight across your squad, and pierce every concealment with **Awareness** |
 
 ### Dao Profile

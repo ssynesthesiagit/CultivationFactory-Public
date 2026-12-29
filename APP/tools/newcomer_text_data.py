@@ -18,6 +18,7 @@ APP = Path(__file__).resolve().parents[1]
 
 sys.path.insert(0, str(APP))
 
+from path_keys import PATHS, POOLS, POOL_NAMES
 from combat.display_text import clean  # noqa: E402
 
 
@@ -54,7 +55,7 @@ def build_data():
     display_names = {key: row.get("name") for key, row in authority["mechanics"].items()}
     # A counter is explained by what makes or spends it, not by the Path bonuses, versions and Methods that mention it.
     rules = {key: text for key, text in rules.items() if (authority["mechanics"].get(key) or {}).get("kind") not in ("path_synergy", "aspect_version", "method_feature")}
-    names = {"CP", "Qi", "Stamina", "Resonance", "Martial Focus", "Meld"}
+    names = {"CP", *POOL_NAMES.values(), "Martial Focus", "Meld"}
     foundation_source = "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md"
     foundation_rel = "04_methods_and_foundations/02_foundations_rules_and_catalog.md"
     foundation_rules = {}
@@ -96,10 +97,9 @@ def build_data():
         result[name] = foundation_rules.get(name) or exact or (examples if name not in {"CP", "Mark", "Trace", "Charge", "Bearing"} else [])
     from non_aspect_authority.subpath_excerpts import bible_line_span
 
-    for chapter, name in (("04_body_refining", "Stamina"), ("05_qi_cultivation", "Qi"),
-                          ("06_spirit_awakening", "Resonance")):
-        source = f"authority/bible/01_cultivators_handbook/{chapter}.md"
-        rel = f"01_cultivators_handbook/{chapter}.md"
+    for row in PATHS.values():
+        source, name = row["index"]["source"]["factory_path"], row["points"]
+        rel = source.removeprefix("authority/bible/")
         found = [no for no, line in enumerate((APP / source).read_text().splitlines(), 1)
                  if line.startswith("| **Cultivation Points**") or line.startswith("| **Recovery**")]
         if len(found) != 2:
@@ -158,6 +158,7 @@ def write_resource_text_data(path: Path | None = None) -> Path:
     target = path or (APP / "static/tabletop/newcomer-data.js")
     target.write_text(
         "// Generated from Bible-sourced rules by tools/newcomer_text_data.py.\n"
+        "export const PATH_POOLS = " + json.dumps({pool: PATHS[key]["points"] for key, pool in POOLS.items()}) + ";\n"
         "export const RESOURCE_RULES = {};\nObject.assign(RESOURCE_RULES, "
         + json.dumps(build_data(), indent=2, ensure_ascii=False) + ");\n", encoding="utf-8")
     return target

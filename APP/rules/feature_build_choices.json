@@ -5508,5 +5508,125 @@
         "grants": {}
       }
     ]
+  },
+  "tianxia.path.chakra.feature.primary_wheel": {
+    "source_id": "tianxia.path.chakra.feature.primary_wheel",
+    "name": "Primary Wheel",
+    "pool": "open_wheels",
+    "wheel": "open",
+    "options": [
+      {
+        "id": "root",
+        "name": "Root Wheel",
+        "grants": {}
+      },
+      {
+        "id": "water",
+        "name": "Water Wheel",
+        "grants": {}
+      },
+      {
+        "id": "furnace",
+        "name": "Furnace Wheel",
+        "grants": {}
+      },
+      {
+        "id": "heart",
+        "name": "Heart Wheel",
+        "grants": {}
+      },
+      {
+        "id": "throat",
+        "name": "Throat Wheel",
+        "grants": {}
+      },
+      {
+        "id": "eye",
+        "name": "Eye Wheel",
+        "grants": {}
+      },
+      {
+        "id": "crown",
+        "name": "Crown Wheel",
+        "grants": {}
+      }
+    ]
+  },
+  "tianxia.path.chakra.feature.open_wheel_2": {
+    "source_id": "tianxia.path.chakra.feature.open_wheel_2",
+    "name": "Open Wheel 2",
+    "pool": "open_wheels",
+    "wheel": "open",
+    "options_of": "tianxia.path.chakra.feature.primary_wheel"
+  },
+  "tianxia.path.chakra.feature.foundation_wheel": {
+    "source_id": "tianxia.path.chakra.feature.foundation_wheel",
+    "name": "Foundation Wheel",
+    "wheel": "foundation",
+    "options_of": "tianxia.path.chakra.feature.primary_wheel"
+  },
+  "tianxia.path.chakra.feature.open_wheel_3": {
+    "source_id": "tianxia.path.chakra.feature.open_wheel_3",
+    "name": "Open Wheel 3",
+    "pool": "open_wheels",
+    "wheel": "open",
+    "options_of": "tianxia.path.chakra.feature.primary_wheel"
+  },
+  "tianxia.path.chakra.feature.open_wheel_4": {
+    "source_id": "tianxia.path.chakra.feature.open_wheel_4",
+    "name": "Open Wheel 4",
+    "pool": "open_wheels",
+    "wheel": "open",
+    "options_of": "tianxia.path.chakra.feature.primary_wheel"
+  },
+  "tianxia.path.chakra.feature.open_wheel_5": {
+    "source_id": "tianxia.path.chakra.feature.open_wheel_5",
+    "name": "Open Wheel 5",
+    "pool": "open_wheels",
+    "wheel": "open",
+    "options_of": "tianxia.path.chakra.feature.primary_wheel"
+  },
+  "tianxia.path.chakra.feature.open_wheel_6": {
+    "source_id": "tianxia.path.chakra.feature.open_wheel_6",
+    "name": "Open Wheel 6",
+    "pool": "open_wheels",
+    "wheel": "open",
+    "options_of": "tianxia.path.chakra.feature.primary_wheel"
+  },
+  "tianxia.path.chakra.feature.open_wheel_7": {
+    "source_id": "tianxia.path.chakra.feature.open_wheel_7",
+    "name": "Open Wheel 7",
+    "pool": "open_wheels",
+    "wheel": "open",
+    "options_of": "tianxia.path.chakra.feature.primary_wheel"
+  },
+  "tianxia.path.chakra.feature.apex_wheel": {
+    "source_id": "tianxia.path.chakra.feature.apex_wheel",
+    "name": "Apex Wheel",
+    "pool": "apex",
+    "wheel": "apex",
+    "options_of": "tianxia.path.chakra.feature.primary_wheel"
+  },
+  "tianxia.path.chakra.feature.second_apex": {
+    "source_id": "tianxia.path.chakra.feature.second_apex",
+    "name": "Second Apex",
+    "pool": "apex",
+    "wheel": "apex",
+    "options_of": "tianxia.path.chakra.feature.primary_wheel"
+  },
+  "tianxia.path.chakra.feature.mandala_center": {
+    "source_id": "tianxia.path.chakra.feature.mandala_center",
+    "name": "Mandala Center",
+    "pool": "center",
+    "wheel": "center",
+    "options_of": "tianxia.path.chakra.feature.primary_wheel"
+  },
+  "tianxia.path.chakra.feature.mandala_center#second": {
+    "source_id": "tianxia.path.chakra.feature.mandala_center",
+    "name": "A Second Center",
+    "pool": "center",
+    "wheel": "center",
+    "options_of": "tianxia.path.chakra.feature.primary_wheel",
+    "wheel_cl": 23
   }
 }

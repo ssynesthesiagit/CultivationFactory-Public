@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Crafting, Combat-Support & Flaw-Breaking Aspect (Workpieces, Forge Marks, Tempering & Item Spirits) |
 | **Qi Expression** | Primary: Forge Qi · Supporting: Metal Qi, Fire Qi, Earth-Ore Qi, Refinement Qi |
-| **Paths** | **Primary:** Body Refining *(via Furnace Body Hammer Bone)*, Qi Cultivation · **Open:** Spirit Awakening |
+| **Paths** | **Primary:** Body Refining *(via Furnace Body Hammer Bone)*, Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | Claim a **Workpiece**, stack **Forge Marks** through hammer blows and heat, spend marks to **Temper** ally arms, shatter enemy gear flaws, or unleash **Anvil-Quench** strikes, and awaken **Item Spirits** |
 
 ### Dao Profile
@@ -17,7 +17,7 @@
 
 ## Core Blacksmith Rules
 
-- **Key Ability & Tools:** Default key ability is **Intelligence** (Body Refining may use your Body Refining key ability; Spirit Awakening may use WIS). Learning Way of the Blacksmith grants **Smith's Tools** proficiency (or another artisan's tool if already proficient).
+- **Key Ability & Tools:** Default key ability is **Intelligence** (Body Refining may use your Body Refining key ability; Spirit Awakening may use WIS, Chakra uses CON/WIS). Learning Way of the Blacksmith grants **Smith's Tools** proficiency (or another artisan's tool if already proficient).
 - **Workpiece:** Any weapon, shield, armor, tool, construct, Barrier, or crafted object you touch or hold (or see within range with *Projected* talents). You track **1 current workpiece** by default (more in higher Realms).
 - **Forge Marks:** Stack up to **`PB` Forge Marks** on a workpiece (or on a foe/foe's gear via *Forge-Strike*). Marks last 1 minute in combat or until a crafting scene ends.
 - **Temporary Temper:** Short-term combat upgrade lasting 1 minute (1 active Temporary Temper from you per workpiece). Permanent item upgrades require downtime, materials, and GM adjudication (see Book 6: *Treasury & Armory*).

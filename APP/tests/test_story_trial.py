@@ -1,7 +1,7 @@
 import json
 from types import SimpleNamespace
 import pytest
-from story import atlas, body, book, calling, cities, danger, dao, forming, gm, heights, insight, mind, mortal, own, pace, purse, scars, sect, signs, slip, standing, table, tales, trial
+from story import atlas, body, book, calling, cities, danger, dao, forming, gm, heights, insight, manuals, mind, mortal, own, pace, purse, scars, sect, signs, slip, standing, table, tales, trial
 
 from tests.story_play import QI, Sheets, disciple, gathered, play, scene_is, unthreatened, vow
 
@@ -76,8 +76,20 @@ def test_a_place_at_school_for_two_without_a_trial(play):
     assert f"nothing else comes into it: {lesson}" in play.asked[-2]
 
 
+CHAKRA_WAYS = {"Way of Vitality": 2, "Way of Predator": 2, "Way of Phasing": 2, "Way of Chakra Imbuement": 2, "Way of Drain": 4}
+
+
+def test_the_five_ways_of_chakra_have_to_be_found():
+    for name, grade in CHAKRA_WAYS.items():
+        way = dao.every()[name]
+        assert name not in dao.aspects() and way["grade"] == grade
+        for path in dao.PATHS:
+            one = {"body": {"paths": [path], "learned": {}, "arts": []}}
+            assert manuals.allows(one, way["record"], taught=True) == (path == "Chakra")
+
+
 def test_who_is_to_be_woken_hears_what_the_ways_are_and_takes_one_that_is_theirs(play):
-    assert calling.told().keys() == dao.aspects().keys() and {one["kind"] for one in calling.told().values()} == {"plain", "power"} and all(one.keys() == {"kind", "does", "suits", "wrong"} for one in calling.told().values())
+    assert calling.told().keys() == dao.aspects().keys() | CHAKRA_WAYS.keys() and {one["kind"] for one in calling.told().values()} == {"plain", "power"} and all(one.keys() == {"kind", "does", "suits", "wrong"} for one in calling.told().values())
     land = mortal.region("jambudvipa/arch")
     who = play._run(("What has never let you go?", "TIME | 5 minutes"), lambda: play.game.begin({**slip.drawn(play.game.world, land["house"]), "start": "school"}))
     seen = play.game.view(who["party"], who["player"])

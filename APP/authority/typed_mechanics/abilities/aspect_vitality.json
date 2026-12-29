@@ -1,0 +1,3199 @@
+{
+ "tianxia.talent.vitality.read_the_pulse": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "read_creature",
+    "applies_to": "target",
+    "facts": [
+     "hp",
+     "recovery"
+    ]
+   },
+   {
+    "type": "stabilize",
+    "applies_to": "target"
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "target": {
+   "kind": "ally_or_self",
+   "requires_state": [
+    "team",
+    "kind living"
+   ]
+  },
+  "realm_gifts": {
+   "mark": [
+    {
+     "type": "condition",
+     "applies_to": "target",
+     "condition": "deafened",
+     "duration": "until_start_of_your_next_turn"
+    },
+    {
+     "type": "extra_targets",
+     "count": 1,
+     "range_ft": 15,
+     "who": "ally",
+     "effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "formula": "2*pb"
+      }
+     ],
+     "prefer": "wounded",
+     "needs_target": [
+      "kind living"
+     ]
+    }
+   ],
+   "body": {
+    "moves": {
+     "walk": 25,
+     "swim": "walk"
+    },
+    "aura": {
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "ally",
+       "effects": [
+        {
+         "type": "healing",
+         "applies_to": "target",
+         "formula": "3*pb"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "conditions": [
+          "bleeding"
+         ],
+         "count": "all"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "territory": {
+    "save": "con",
+    "inside": [
+     {
+      "id": "maximum_dice",
+      "who": "ally",
+      "name": "Maximum Dice",
+      "rule": {
+       "max_healing_die": true
+      }
+     }
+    ]
+   },
+   "decree": {
+    "on": [
+     {
+      "event": "damaged",
+      "subject": [
+       "team",
+       "inside $territory"
+      ],
+      "already_bloodied": true
+     }
+    ],
+    "effects": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "silenced",
+      "duration": "until_end_of_its_next_turn"
+     }
+    ],
+    "per_patient": [
+     {
+      "type": "healing",
+      "applies_to": "event_subject",
+      "formula": "4*pb"
+     }
+    ]
+   },
+   "origin": {
+    "of": [
+     "tianxia.talent.vitality.seven_wheel_life_mandala",
+     "tianxia.talent.vitality.pulse_of_the_last_green_season"
+    ]
+   },
+   "world": {
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "ally",
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "formula": "cl"
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "conditions": [
+         "poisoned",
+         "blinded",
+         "deafened",
+         "charmed",
+         "frightened",
+         "stunned",
+         "paralyzed"
+        ],
+        "select": "any",
+        "count": 1
+       }
+      ]
+     }
+    ]
+   },
+   "domain": "tianxia.talent.vitality.garden_of_breaths"
+  },
+  "forms": {
+   "$beat": {
+    "name": "Next beat",
+    "aim": {
+     "label": "Advantage",
+     "effects": [
+      {
+       "type": "state",
+       "applies_to": "target",
+       "name": "ready_strike",
+       "label": "Advantage near giver",
+       "rule": {
+        "next_near_source": 5
+       },
+       "duration": "until_end_of_its_next_turn"
+      }
+     ]
+    },
+    "step": {
+     "label": "Step",
+     "effects": [
+      {
+       "type": "rider_step",
+       "distance_ft": 10,
+       "applies_to": "ally",
+       "now": true,
+       "no_oa": true
+      }
+     ]
+    }
+   },
+   "$giving": {
+    "die": "Give a Hit Die",
+    "blood": "Give {hp} HP",
+    "formula": "key_ability_modifier"
+   }
+  }
+ },
+ "tianxia.talent.vitality.lend_breath": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_hit",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "range_ft": 5,
+      "who": "ally",
+      "effects": [
+       {
+        "type": "read_creature",
+        "applies_to": "target",
+        "facts": [
+         "hp",
+         "recovery"
+        ]
+       },
+       {
+        "type": "stabilize",
+        "applies_to": "target"
+       },
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "donation": "$giving",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ],
+        "formula": "key_ability_modifier",
+        "palm": true,
+        "required": true,
+        "beat": "$beat"
+       }
+      ],
+      "needs_target": [
+       "ally",
+       "kind living",
+       "wounded"
+      ],
+      "sight": false,
+      "prefer": "wounded",
+      "required": true
+     }
+    ],
+    "by": "self",
+    "on": "enemy",
+    "self": [
+     "acting",
+     "free_hand",
+     "donor ready"
+    ],
+    "melee": true,
+    "optional": true,
+    "limit": "once_per_turn",
+    "costs": [
+     [
+      "resource:core.chakra",
+      1
+     ]
+    ],
+    "name": "In the press"
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "options": [
+   {
+    "label": "Restore Pulse",
+    "effects": [
+     {
+      "type": "read_creature",
+      "applies_to": "target",
+      "facts": [
+       "hp",
+       "recovery"
+      ]
+     },
+     {
+      "type": "stabilize",
+      "applies_to": "target"
+     },
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "donation": "$giving",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ],
+      "formula": "key_ability_modifier",
+      "palm": true,
+      "beat": "$beat"
+     }
+    ]
+   },
+   {
+    "label": "Shelter Pulse",
+    "effects": [
+     {
+      "type": "read_creature",
+      "applies_to": "target",
+      "facts": [
+       "hp",
+       "recovery"
+      ]
+     },
+     {
+      "type": "stabilize",
+      "applies_to": "target"
+     },
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "formula": "2*pb+key_mod",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      },
+      "shelter": true
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "ally_or_self",
+   "requires_state": [
+    "team",
+    "kind living"
+   ]
+  },
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.vitality.lend_breath"
+    ],
+    "from_cl": 5,
+    "change": {
+     "match": {
+      "shelter": true
+     },
+     "set": {
+      "formula": "3*pb+key_mod"
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.vitality.lend_breath"
+    ],
+    "from_cl": 10,
+    "change": {
+     "match": {
+      "shelter": true
+     },
+     "set": {
+      "formula": "4*pb+key_mod"
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.vitality.lend_breath"
+    ],
+    "from_cl": 15,
+    "change": {
+     "match": {
+      "shelter": true
+     },
+     "set": {
+      "formula": "5*pb+key_mod"
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.vitality.stir_the_living_wheel": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "read_creature",
+    "applies_to": "target",
+    "facts": [
+     "hp",
+     "recovery"
+    ]
+   },
+   {
+    "type": "stabilize",
+    "applies_to": "target"
+   },
+   {
+    "type": "temp_hp",
+    "applies_to": "target",
+    "formula": "pb+key_mod",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "choose_effects",
+    "name": "Open Wheel",
+    "options": [
+     {
+      "label": "Root",
+      "effects": [
+       {
+        "type": "state",
+        "name": "stirred",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "applies_to": "target",
+        "rule": {
+         "both": true,
+         "forced_movement_ft": -10
+        }
+       }
+      ],
+      "wheel": "root"
+     },
+     {
+      "label": "Water",
+      "effects": [
+       {
+        "type": "state",
+        "name": "stirred",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "applies_to": "target",
+        "rule": {
+         "both": true,
+         "check_mode": {
+          "Athletics": "ADVANTAGE",
+          "Acrobatics": "ADVANTAGE"
+         },
+         "hazards": [
+          "grappled"
+         ]
+        }
+       }
+      ],
+      "wheel": "water"
+     },
+     {
+      "label": "Furnace",
+      "effects": [
+       {
+        "type": "state",
+        "name": "stirred",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "applies_to": "target",
+        "rule": {
+         "both": true,
+         "save_against": {
+          "mode": "ADVANTAGE",
+          "against": [
+           "poisoned"
+          ]
+         }
+        }
+       }
+      ],
+      "wheel": "furnace"
+     },
+     {
+      "label": "Heart",
+      "effects": [
+       {
+        "type": "state",
+        "name": "stirred",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "applies_to": "target",
+        "rule": {
+         "both": true,
+         "save_against": {
+          "mode": "ADVANTAGE",
+          "against": [
+           "frightened"
+          ]
+         }
+        }
+       }
+      ],
+      "wheel": "heart"
+     },
+     {
+      "label": "Throat",
+      "effects": [
+       {
+        "type": "state",
+        "name": "stirred",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "applies_to": "target",
+        "rule": {
+         "both": true,
+         "save_against": {
+          "mode": "ADVANTAGE",
+          "against": [
+           "silenced"
+          ]
+         }
+        }
+       }
+      ],
+      "wheel": "throat"
+     },
+     {
+      "label": "Eye",
+      "effects": [
+       {
+        "type": "state",
+        "name": "stirred",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "applies_to": "target",
+        "rule": {
+         "both": true,
+         "check_mode": {
+          "Perception": "ADVANTAGE"
+         }
+        }
+       }
+      ],
+      "wheel": "eye"
+     },
+     {
+      "label": "Crown",
+      "effects": [
+       {
+        "type": "state",
+        "name": "stirred",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "applies_to": "target",
+        "rule": {
+         "both": true,
+         "save_against": {
+          "mode": "ADVANTAGE",
+          "against": [
+           "charmed"
+          ]
+         }
+        }
+       }
+      ],
+      "wheel": "crown"
+     }
+    ]
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "target": {
+   "kind": "ally_or_self",
+   "requires_state": [
+    "team",
+    "kind living"
+   ]
+  }
+ },
+ "tianxia.talent.vitality.warm_palm_method": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [],
+  "scales_with": "tianxia.path.chakra",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.vitality.lend_breath"
+    ],
+    "rows": {
+     "healing": {
+      "excess": {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "formula": "excess",
+       "most": {
+        "formula": "2*pb"
+       }
+      },
+      "keep": "{gift} · keep excess"
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.vitality.stanching_pulse": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "scales_with": "tianxia.path.chakra",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.vitality.lend_breath"
+    ],
+    "rows": {
+     "healing": {
+      "after_treatment": [
+       {
+        "type": "stand_up",
+        "applies_to": "target"
+       }
+      ],
+      "after_gift": [
+       {
+        "type": "repeat_save",
+        "applies_to": "target",
+        "conditions": [
+         "poisoned",
+         "frightened"
+        ],
+        "recipient_only": true,
+        "count": 1
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.vitality.shared_breath_step": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "scales_with": "tianxia.path.chakra",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.vitality.lend_breath"
+    ],
+    "rows": {
+     "healing": {
+      "follow": [
+       {
+        "type": "rider_step",
+        "distance_ft": 10,
+        "applies_to": "self",
+        "now": true,
+        "no_oa": true,
+        "beside_target": true
+       }
+      ],
+      "reaction_step": {
+       "label": "Shared Breath Step",
+       "effects": [
+        {
+         "type": "rider_step",
+         "distance_ft": "half_speed",
+         "applies_to": "ally",
+         "now": true,
+         "no_oa": true
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.vitality.lend_breath"
+    ],
+    "by_label": {
+     "Shelter Pulse": {
+      "effects": [
+       {
+        "type": "target_reaction",
+        "applies_to": "target",
+        "options": [
+         {
+          "label": "Shared Breath Step",
+          "effects": [
+           {
+            "type": "rider_step",
+            "distance_ft": "half_speed",
+            "applies_to": "ally",
+            "now": true,
+            "no_oa": true
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.vitality.first_aid_of_the_seven_wheels": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "read_creature",
+    "applies_to": "target",
+    "facts": [
+     "hp",
+     "recovery"
+    ]
+   },
+   {
+    "type": "stabilize",
+    "applies_to": "target"
+   },
+   {
+    "type": "if_target_state",
+    "states": [
+     [
+      "ally",
+      "bloodied"
+     ]
+    ],
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "First Aid",
+      "options": [
+       {
+        "label": "Switch places",
+        "effects": [
+         {
+          "type": "swap_places",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ],
+      "allow_decline": true
+     }
+    ],
+    "otherwise": []
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "act_name": "First Aid of the Seven Wheels",
+  "target": {
+   "kind": "ally_or_self",
+   "requires_state": [
+    "team",
+    "kind living"
+   ]
+  }
+ },
+ "tianxia.talent.vitality.fever_warns_the_healer": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "effects": [
+     {
+      "type": "read_creature",
+      "applies_to": "target",
+      "facts": [
+       "hp",
+       "recovery"
+      ]
+     },
+     {
+      "type": "stabilize",
+      "applies_to": "target"
+     },
+     {
+      "type": "rider_step",
+      "distance_ft": "half_speed",
+      "applies_to": "self",
+      "now": true,
+      "no_oa": true,
+      "toward": "target",
+      "closer": true
+     },
+     {
+      "type": "state",
+      "name": "reduced_price",
+      "duration": "until_end_of_your_next_turn",
+      "applies_to": "self",
+      "rule": {
+       "cost_cut": {
+        "amount": 1,
+        "sources": [
+         "tianxia.talent.vitality.lend_breath"
+        ],
+        "same_target": "subject",
+        "minimum": 0
+       }
+      }
+     }
+    ],
+    "on": "ally",
+    "to_bloodied": true,
+    "within_ft": 30,
+    "optional": true,
+    "free": false
+   },
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "effects": [
+     {
+      "type": "read_creature",
+      "applies_to": "target",
+      "facts": [
+       "hp",
+       "recovery"
+      ]
+     },
+     {
+      "type": "stabilize",
+      "applies_to": "target"
+     },
+     {
+      "type": "rider_step",
+      "distance_ft": "half_speed",
+      "applies_to": "self",
+      "now": true,
+      "no_oa": true,
+      "toward": "target",
+      "closer": true
+     },
+     {
+      "type": "state",
+      "name": "reduced_price",
+      "duration": "until_end_of_your_next_turn",
+      "applies_to": "self",
+      "rule": {
+       "cost_cut": {
+        "amount": 1,
+        "sources": [
+         "tianxia.talent.vitality.lend_breath"
+        ],
+        "same_target": "subject",
+        "minimum": 0
+       }
+      }
+     }
+    ],
+    "on": "ally",
+    "condition": "poisoned",
+    "within_ft": 30,
+    "optional": true,
+    "free": false
+   },
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "effects": [
+     {
+      "type": "read_creature",
+      "applies_to": "target",
+      "facts": [
+       "hp",
+       "recovery"
+      ]
+     },
+     {
+      "type": "stabilize",
+      "applies_to": "target"
+     },
+     {
+      "type": "rider_step",
+      "distance_ft": "half_speed",
+      "applies_to": "self",
+      "now": true,
+      "no_oa": true,
+      "toward": "target",
+      "closer": true
+     },
+     {
+      "type": "state",
+      "name": "reduced_price",
+      "duration": "until_end_of_your_next_turn",
+      "applies_to": "self",
+      "rule": {
+       "cost_cut": {
+        "amount": 1,
+        "sources": [
+         "tianxia.talent.vitality.lend_breath"
+        ],
+        "same_target": "subject",
+        "minimum": 0
+       }
+      }
+     }
+    ],
+    "on": "ally",
+    "within_ft": 30,
+    "optional": true,
+    "free": false
+   }
+  ],
+  "scales_with": "tianxia.path.chakra"
+ },
+ "tianxia.talent.vitality.bitter_medicine_breath": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 2
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "damage_types": [
+       "fire"
+      ]
+     },
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "attack",
+       "next": true
+      },
+      "duration": "until_end_of_its_next_turn"
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "target": {
+   "kind": "enemy",
+   "requires_state": [
+    "enemy"
+   ]
+  },
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.vitality.lend_breath"
+    ],
+    "rows": {
+     "healing": {
+      "push_on": "tianxia.talent.vitality.bitter_medicine_breath",
+      "push": {
+       "type": "choose_effects",
+       "name": "Bitter Medicine Breath",
+       "options": [
+        {
+         "label": "Push",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "direction": "away",
+           "distance_ft": 10
+          }
+         ]
+        }
+       ],
+       "allow_decline": true
+      }
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.vitality.heart_to_heart_transfer": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "special",
+   "text": "Same as the treatment"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "scales_with": "tianxia.path.chakra",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.vitality.lend_breath",
+     "tianxia.talent.vitality.return_the_wandering_breath",
+     "tianxia.talent.vitality.blood_sun_renewal",
+     "tianxia.talent.vitality.grief_washing_pulse",
+     "tianxia.talent.vitality.inner_mandala_restoration",
+     "tianxia.talent.vitality.hundred_pulse_choir",
+     "tianxia.talent.vitality.the_body_remembers_the_name",
+     "tianxia.talent.vitality.pulse_of_the_last_green_season",
+     "tianxia.talent.vitality.wheel_rebirth_rite"
+    ],
+    "rows": {
+     "healing": {
+      "double_payment": {
+       "pool": "resource:core.chakra",
+       "price": 1,
+       "factor": 2,
+       "maximum": "2*pb",
+       "label": "Give {hp} HP for {amount} healing (+{price} CP)",
+       "attack": {
+        "label": "Attack instead",
+        "effects": [
+         {
+          "type": "granted_weapon_attack",
+          "melee": true,
+          "unarmed": "too"
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.vitality.fever_burns_the_rot": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "scales_with": "tianxia.path.chakra",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.vitality.lend_breath"
+    ],
+    "by_label": {
+     "": {
+      "before": [
+       {
+        "type": "choose_effects",
+        "name": "Fever Burns the Rot",
+        "options": [
+         {
+          "label": "Burn the rot",
+          "effects": [
+           {
+            "type": "if_target_state",
+            "states": [
+             "poisoned"
+            ],
+            "effects": [
+             {
+              "type": "remove_condition",
+              "applies_to": "target",
+              "conditions": [
+               "poisoned"
+              ],
+              "count": "all"
+             },
+             {
+              "type": "extra_targets",
+              "count": 1,
+              "range_ft": 0,
+              "who": "hostile",
+              "effects": [
+               {
+                "type": "save",
+                "applies_to": "target",
+                "ability": "con",
+                "dc": "technique_save_dc",
+                "on_fail": [
+                 {
+                  "type": "condition",
+                  "applies_to": "target",
+                  "condition": "blinded",
+                  "duration": "until_start_of_its_next_turn"
+                 }
+                ],
+                "on_success": []
+               }
+              ],
+              "within_ft_of_first": 5,
+              "range_from_user": false,
+              "chooser": "first"
+             }
+            ],
+            "otherwise": []
+           },
+           {
+            "type": "resistance",
+            "applies_to": "target",
+            "damage_types": [
+             "poison"
+            ],
+            "duration": "until_end_of_your_next_turn",
+            "requires_wheel": "furnace"
+           }
+          ],
+          "costs": [
+           [
+            "resource:core.chakra",
+            2
+           ]
+          ]
+         }
+        ],
+        "allow_decline": true
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.vitality.group_pulse_rhythm": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 15
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "count": 3,
+    "range_ft": 15,
+    "who": "ally",
+    "effects": [
+     {
+      "type": "read_creature",
+      "applies_to": "target",
+      "facts": [
+       "hp",
+       "recovery"
+      ]
+     },
+     {
+      "type": "stabilize",
+      "applies_to": "target"
+     },
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "formula": "pb+key_mod",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     },
+     {
+      "type": "choose_effects",
+      "name": "Open Wheel",
+      "options": [
+       {
+        "label": "Root",
+        "effects": [
+         {
+          "type": "state",
+          "name": "stirred",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          },
+          "applies_to": "target",
+          "rule": {
+           "both": true,
+           "forced_movement_ft": -10
+          }
+         }
+        ],
+        "wheel": "root"
+       },
+       {
+        "label": "Water",
+        "effects": [
+         {
+          "type": "state",
+          "name": "stirred",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          },
+          "applies_to": "target",
+          "rule": {
+           "both": true,
+           "check_mode": {
+            "Athletics": "ADVANTAGE",
+            "Acrobatics": "ADVANTAGE"
+           },
+           "hazards": [
+            "grappled"
+           ]
+          }
+         }
+        ],
+        "wheel": "water"
+       },
+       {
+        "label": "Furnace",
+        "effects": [
+         {
+          "type": "state",
+          "name": "stirred",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          },
+          "applies_to": "target",
+          "rule": {
+           "both": true,
+           "save_against": {
+            "mode": "ADVANTAGE",
+            "against": [
+             "poisoned"
+            ]
+           }
+          }
+         }
+        ],
+        "wheel": "furnace"
+       },
+       {
+        "label": "Heart",
+        "effects": [
+         {
+          "type": "state",
+          "name": "stirred",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          },
+          "applies_to": "target",
+          "rule": {
+           "both": true,
+           "save_against": {
+            "mode": "ADVANTAGE",
+            "against": [
+             "frightened"
+            ]
+           }
+          }
+         }
+        ],
+        "wheel": "heart"
+       },
+       {
+        "label": "Throat",
+        "effects": [
+         {
+          "type": "state",
+          "name": "stirred",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          },
+          "applies_to": "target",
+          "rule": {
+           "both": true,
+           "save_against": {
+            "mode": "ADVANTAGE",
+            "against": [
+             "silenced"
+            ]
+           }
+          }
+         }
+        ],
+        "wheel": "throat"
+       },
+       {
+        "label": "Eye",
+        "effects": [
+         {
+          "type": "state",
+          "name": "stirred",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          },
+          "applies_to": "target",
+          "rule": {
+           "both": true,
+           "check_mode": {
+            "Perception": "ADVANTAGE"
+           }
+          }
+         }
+        ],
+        "wheel": "eye"
+       },
+       {
+        "label": "Crown",
+        "effects": [
+         {
+          "type": "state",
+          "name": "stirred",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          },
+          "applies_to": "target",
+          "rule": {
+           "both": true,
+           "save_against": {
+            "mode": "ADVANTAGE",
+            "against": [
+             "charmed"
+            ]
+           }
+          }
+         }
+        ],
+        "wheel": "crown"
+       }
+      ]
+     },
+     {
+      "type": "state",
+      "name": "shared_rhythm",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "applies_to": "target",
+      "rule": {}
+     }
+    ],
+    "needs_target": [
+     "kind living",
+     "hearing"
+    ],
+    "each": true,
+    "prefer": "all",
+    "sight": false
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "target": {
+   "kind": "ally_or_self",
+   "requires_state": [
+    "team",
+    "kind living"
+   ]
+  },
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.vitality.lend_breath",
+     "tianxia.talent.vitality.return_the_wandering_breath",
+     "tianxia.talent.vitality.blood_sun_renewal",
+     "tianxia.talent.vitality.grief_washing_pulse",
+     "tianxia.talent.vitality.inner_mandala_restoration",
+     "tianxia.talent.vitality.hundred_pulse_choir",
+     "tianxia.talent.vitality.the_body_remembers_the_name",
+     "tianxia.talent.vitality.pulse_of_the_last_green_season",
+     "tianxia.talent.vitality.wheel_rebirth_rite"
+    ],
+    "rows": {
+     "healing": {
+      "after_gift": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "shared_rhythm"
+        ],
+        "effects": [
+         {
+          "type": "extra_targets",
+          "count": 3,
+          "range_ft": 15,
+          "who": "ally",
+          "effects": [
+           {
+            "type": "next_beat",
+            "applies_to": "target",
+            "beat": "$beat"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "target",
+            "conditions": [
+             "state.shared_rhythm"
+            ],
+            "count": "all"
+           }
+          ],
+          "needs_target": [
+           "shared_rhythm"
+          ],
+          "sight": false,
+          "choose": false
+         }
+        ],
+        "otherwise": []
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.vitality.living_poultice_mark": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A patient under your Stir the Living Wheel would take damage",
+   "trigger_reading": {
+    "kind": "ally_damaged",
+    "range_ft": 30,
+    "where": {
+     "subject": "stirred"
+    },
+    "includes_self": true
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 2
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "protected",
+    "dice": {
+     "count": 3,
+     "sides": 10
+    },
+    "formula": "key_ability_modifier",
+    "add_hit_die": {
+     "type": "next_beat",
+     "applies_to": "ally",
+     "after_damage": true,
+     "beat": "$beat"
+    }
+   }
+  ],
+  "scales_with": "tianxia.path.chakra"
+ },
+ "tianxia.talent.vitality.medicine_bath_circuit": {
+  "activation": {
+   "economy": "special",
+   "requirement": "Short Rest"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 10
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "scales_with": "tianxia.path.chakra"
+ },
+ "tianxia.talent.vitality.return_the_wandering_breath": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "donation": "$giving",
+      "formula": "key_ability_modifier",
+      "after_gift": [
+       {
+        "type": "stand_up",
+        "applies_to": "target"
+       }
+      ],
+      "beat": "$beat"
+     },
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "formula": "2*pb",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ],
+    "optional": true,
+    "free": false,
+    "costs": [
+     [
+      "resource:core.chakra",
+      3
+     ]
+    ],
+    "within_ft": 30,
+    "on": "ally",
+    "subject": "kind living",
+    "limit": "fight",
+    "each_target": true
+   }
+  ],
+  "scales_with": "tianxia.path.chakra"
+ },
+ "tianxia.talent.vitality.blood_sun_renewal": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "read_creature",
+    "applies_to": "target",
+    "facts": [
+     "hp",
+     "recovery"
+    ]
+   },
+   {
+    "type": "stabilize",
+    "applies_to": "target"
+   },
+   {
+    "type": "healing",
+    "applies_to": "target",
+    "dice": {
+     "count": 9,
+     "sides": 8
+    },
+    "donation": "$giving",
+    "formula": "key_ability_modifier",
+    "patient_dice": 2,
+    "beat": "$beat",
+    "shares": [
+     "Heal myself",
+     "Heal giver"
+    ]
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "target": {
+   "kind": "ally_or_self",
+   "requires_state": [
+    "team",
+    "kind living",
+    "bloodied"
+   ]
+  }
+ },
+ "tianxia.talent.vitality.garden_of_breaths": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "self",
+    "follows_owner": true,
+    "distance_ft": 30,
+    "inside": [
+     {
+      "id": "garden",
+      "who": "ally",
+      "name": "Garden",
+      "rule": {
+       "remote_touch": 30,
+       "save_against": {
+        "mode": "ADVANTAGE",
+        "abilities": [
+         "CON"
+        ]
+       },
+       "death_save_mode": {
+        "mode": "ADVANTAGE",
+        "first": false
+       }
+      }
+     }
+    ],
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "ally",
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "2*pb",
+        "duration": "until_start_of_its_next_turn"
+       }
+      ]
+     }
+    ],
+    "duration": "concentration"
+   }
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true
+  },
+  "scales_with": "tianxia.path.chakra",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.vitality.lend_breath"
+    ],
+    "rows": {
+     "extra_targets": {
+      "within_aura": 30
+     },
+     "healing": {
+      "within_aura": 30,
+      "carry_name": "Carry a patient"
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.vitality.counterpulse_the_thief": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An enemy you can see would damage a patient, both within range",
+   "trigger_reading": {
+    "kind": "ally_damaged",
+    "range_ft": 30,
+    "where": {
+     "actor": "enemy",
+     "subject": "kind living"
+    },
+    "includes_self": true
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "protected",
+    "dice": {
+     "count": 6,
+     "sides": 8
+    },
+    "formula": "key_ability_modifier",
+    "counter_type": "necrotic",
+    "return_type": "force",
+    "otherwise": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "range_ft": 30,
+      "who": "ally",
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "give_die": true,
+        "formula": "key_ability_modifier",
+        "beat": "$beat"
+       }
+      ],
+      "needs_target": [
+       "ally",
+       "kind living"
+      ],
+      "prefer": "wounded"
+     }
+    ]
+   }
+  ],
+  "scales_with": "tianxia.path.chakra"
+ },
+ "tianxia.talent.vitality.grief_washing_pulse": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "count": 100,
+    "range_ft": 30,
+    "who": "ally",
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 8
+      },
+      "donation": "$giving",
+      "beat": "$beat"
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       "frightened|charmed"
+      ],
+      "effects": [
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "conditions": [
+         "frightened",
+         "charmed"
+        ],
+        "count": "all"
+       },
+       {
+        "type": "rider_step",
+        "distance_ft": "half_speed",
+        "applies_to": "ally",
+        "now": true,
+        "no_oa": true
+       }
+      ],
+      "otherwise": []
+     }
+    ],
+    "choose": false,
+    "sight": false,
+    "needs_target": [
+     "kind living"
+    ],
+    "each": false,
+    "applies_to": "self"
+   }
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true
+  },
+  "scales_with": "tianxia.path.chakra"
+ },
+ "tianxia.talent.vitality.inner_mandala_restoration": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 12
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "restoring_aura",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "applies_to": "self",
+    "rule": {}
+   },
+   {
+    "type": "zone",
+    "applies_to": "self",
+    "follows_owner": true,
+    "distance_ft": 60,
+    "inside": [],
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "ally",
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "formula": "2*pb"
+       }
+      ]
+     }
+    ],
+    "choose_inside": {
+     "type": "choose_effects",
+     "name": "Choose three Wheels",
+     "options": [
+      {
+       "label": "Root",
+       "effects": [],
+       "inside": {
+        "id": "mandala_root",
+        "who": "ally",
+        "name": "Mandala Root",
+        "rule": {
+         "forced_movement_ft": -10
+        }
+       },
+       "wheel": "root"
+      },
+      {
+       "label": "Water",
+       "effects": [],
+       "inside": {
+        "id": "mandala_water",
+        "who": "ally",
+        "name": "Mandala Water",
+        "rule": {
+         "check_mode": {
+          "Athletics": "ADVANTAGE",
+          "Acrobatics": "ADVANTAGE"
+         },
+         "hazards": [
+          "grappled"
+         ]
+        }
+       },
+       "wheel": "water"
+      },
+      {
+       "label": "Furnace",
+       "effects": [],
+       "inside": {
+        "id": "mandala_furnace",
+        "who": "ally",
+        "name": "Mandala Furnace",
+        "rule": {
+         "save_against": {
+          "mode": "ADVANTAGE",
+          "against": [
+           "poisoned"
+          ]
+         }
+        }
+       },
+       "wheel": "furnace"
+      },
+      {
+       "label": "Heart",
+       "effects": [],
+       "inside": {
+        "id": "mandala_heart",
+        "who": "ally",
+        "name": "Mandala Heart",
+        "rule": {
+         "save_against": {
+          "mode": "ADVANTAGE",
+          "against": [
+           "frightened"
+          ]
+         }
+        }
+       },
+       "wheel": "heart"
+      },
+      {
+       "label": "Throat",
+       "effects": [],
+       "inside": {
+        "id": "mandala_throat",
+        "who": "ally",
+        "name": "Mandala Throat",
+        "rule": {
+         "save_against": {
+          "mode": "ADVANTAGE",
+          "against": [
+           "silenced"
+          ]
+         }
+        }
+       },
+       "wheel": "throat"
+      },
+      {
+       "label": "Eye",
+       "effects": [],
+       "inside": {
+        "id": "mandala_eye",
+        "who": "ally",
+        "name": "Mandala Eye",
+        "rule": {
+         "check_mode": {
+          "Perception": "ADVANTAGE"
+         }
+        }
+       },
+       "wheel": "eye"
+      },
+      {
+       "label": "Crown",
+       "effects": [],
+       "inside": {
+        "id": "mandala_crown",
+        "who": "ally",
+        "name": "Mandala Crown",
+        "rule": {
+         "save_against": {
+          "mode": "ADVANTAGE",
+          "against": [
+           "charmed"
+          ]
+         }
+        }
+       },
+       "wheel": "crown"
+      }
+     ],
+     "count": 3,
+     "applies_to": "self"
+    }
+   }
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60,
+   "centered_on_self": true
+  },
+  "scales_with": "tianxia.path.chakra",
+  "use_limit": "once_per_long_rest",
+  "while_active": [
+   {
+    "name": "While the beat lasts",
+    "economy": "action",
+    "activation": {
+     "needs": [
+      "restoring_aura"
+     ]
+    },
+    "range": {
+     "kind": "feet",
+     "feet": 5
+    },
+    "target": {
+     "kind": "enemy",
+     "requires_state": [
+      "enemy"
+     ]
+    },
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "sides": 10
+        },
+        "damage_types": [
+         "force"
+        ],
+        "remember_roll": true
+       },
+       {
+        "type": "extra_targets",
+        "count": 1,
+        "range_ft": 60,
+        "who": "ally",
+        "effects": [
+         {
+          "type": "healing",
+          "applies_to": "target",
+          "dice": {
+           "count": 6,
+           "sides": 10
+          },
+          "donation": "$giving",
+          "from_roll": true,
+          "after_gift": [
+           {
+            "type": "target_reaction",
+            "applies_to": "target",
+            "options": [
+             {
+              "label": "Attack",
+              "effects": [
+               {
+                "type": "granted_weapon_attack",
+                "unarmed": "too",
+                "at": "first"
+               }
+              ]
+             }
+            ]
+           }
+          ],
+          "beat": "$beat"
+         }
+        ],
+        "needs_target": [
+         "kind living"
+        ],
+        "prefer": "wounded"
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.vitality.lend_breath",
+     "tianxia.talent.vitality.return_the_wandering_breath",
+     "tianxia.talent.vitality.blood_sun_renewal",
+     "tianxia.talent.vitality.grief_washing_pulse",
+     "tianxia.talent.vitality.inner_mandala_restoration",
+     "tianxia.talent.vitality.hundred_pulse_choir",
+     "tianxia.talent.vitality.the_body_remembers_the_name",
+     "tianxia.talent.vitality.pulse_of_the_last_green_season",
+     "tianxia.talent.vitality.wheel_rebirth_rite"
+    ],
+    "rows": {
+     "healing": {
+      "after_gift": [
+       {
+        "type": "if_target_state",
+        "states": [
+         [
+          "owner restoring_aura",
+          "foe 5 enemy"
+         ]
+        ],
+        "effects": [
+         {
+          "type": "recover_die",
+          "applies_to": "self",
+          "once": true
+         }
+        ],
+        "otherwise": []
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.vitality.refuse_the_empty_gate": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "Damage would reduce a patient you can see from above 0 HP to 0 HP",
+   "trigger_reading": {
+    "kind": "ally_drop_to_zero",
+    "range_ft": 30,
+    "includes_self": true
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "hold_at_1hp",
+    "applies_to": "ally",
+    "keep": 1
+   },
+   {
+    "type": "temp_hp",
+    "applies_to": "ally",
+    "formula": "4*pb",
+    "duration": "until_start_of_its_next_turn"
+   },
+   {
+    "type": "blood_gift",
+    "applies_to": "target",
+    "after_damage": true,
+    "beat": "$beat",
+    "restore": {
+     "type": "healing",
+     "applies_to": "target"
+    }
+   },
+   {
+    "type": "mark",
+    "applies_to": "target",
+    "mark": "Saved life",
+    "once_per_caster": true,
+    "duration": "until_removed",
+    "after_damage": true
+   }
+  ],
+  "scales_with": "tianxia.path.chakra"
+ },
+ "tianxia.talent.vitality.hundred_pulse_choir": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "count": 12,
+    "range_ft": 60,
+    "who": "ally",
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "dice": {
+       "count": 10,
+       "sides": 8
+      },
+      "donation": "$giving",
+      "formula": "key_ability_modifier",
+      "after_treatment": [
+       {
+        "type": "stand_up",
+        "applies_to": "target"
+       }
+      ],
+      "beat": "$beat",
+      "after_group": [
+       {
+        "type": "next_beat",
+        "applies_to": "target",
+        "beat": "$beat"
+       }
+      ]
+     }
+    ],
+    "prefer": "all",
+    "sight": false,
+    "needs_target": [
+     "kind living",
+     "hearing"
+    ],
+    "applies_to": "self"
+   }
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60,
+   "centered_on_self": true
+  },
+  "scales_with": "tianxia.path.chakra"
+ },
+ "tianxia.talent.vitality.the_body_remembers_the_name": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 11
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 12,
+       "sides": 10
+      },
+      "damage_types": [
+       "thunder"
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "count": 1,
+    "range_ft": 30,
+    "who": "ally",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "conditions": [
+       "stunned",
+       "paralyzed"
+      ],
+      "count": "all"
+     },
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 10
+      },
+      "donation": "$giving",
+      "after_gift": [
+       {
+        "type": "target_reaction",
+        "applies_to": "target",
+        "options": [
+         {
+          "label": "Charge",
+          "effects": [
+           {
+            "type": "rider_step",
+            "distance_ft": "speed",
+            "applies_to": "self",
+            "now": true,
+            "no_oa": true,
+            "toward": "first",
+            "closer": true
+           },
+           {
+            "type": "granted_weapon_attack",
+            "unarmed": "too",
+            "at": "first"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "beat": "$beat"
+     }
+    ],
+    "needs_target": [
+     "kind living"
+    ],
+    "prefer": "wounded",
+    "required": true
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "target": {
+   "kind": "enemy",
+   "requires_state": [
+    "enemy"
+   ]
+  }
+ },
+ "tianxia.talent.vitality.seven_wheel_life_mandala": {
+  "activation": {
+   "economy": "action",
+   "requirement": "Inner Mandala Restoration, Crown open, Seven-Wheel Life Mandala scripture"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 14
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "count": 100,
+    "range_ft": 60,
+    "who": "ally",
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "max_hp_divisor": 1
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "conditions": [
+       "blinded",
+       "deafened",
+       "paralyzed",
+       "poisoned",
+       "stunned"
+      ],
+      "count": "all"
+     },
+     {
+      "type": "state",
+      "name": "protected_life",
+      "duration": "until_end_of_your_next_turn",
+      "applies_to": "target",
+      "rule": {
+       "remain_at_one": true
+      }
+     },
+     {
+      "type": "next_beat",
+      "applies_to": "target",
+      "both": true,
+      "beat": "$beat"
+     }
+    ],
+    "choose": false,
+    "sight": false,
+    "needs_target": [
+     "kind living"
+    ],
+    "each": true,
+    "applies_to": "self"
+   }
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60,
+   "centered_on_self": true
+  },
+  "scales_with": "tianxia.path.chakra",
+  "use_limit": "once_per_week",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.vitality.seven_wheel_life_mandala"
+    ],
+    "from_cl": 36,
+    "rows": {
+     "extra_targets": {
+      "range_ft": 120
+     }
+    },
+    "change": {
+     "match": {
+      "name": "protected_life"
+     },
+     "set": {
+      "duration": {
+       "kind": "rounds",
+       "amount": 2
+      }
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.vitality.pulse_of_the_last_green_season": {
+  "activation": {
+   "economy": "action",
+   "requirement": "Garden of Breaths, Last Green Season scripture"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 15
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 15,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ],
+      "remember_roll": true
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "prone",
+      "duration": "until_removed"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "count": 100,
+    "range_ft": 60,
+    "who": "ally",
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "dice": {
+       "count": 15,
+       "sides": 10
+      },
+      "donation": "$giving",
+      "from_roll": true,
+      "beat": "$beat"
+     }
+    ],
+    "choose": false,
+    "sight": false,
+    "needs_target": [
+     "kind living"
+    ],
+    "applies_to": "self"
+   },
+   {
+    "type": "extra_targets",
+    "count": 100,
+    "range_ft": 60,
+    "who": "ally",
+    "effects": [
+     {
+      "type": "recover_die",
+      "applies_to": "target"
+     }
+    ],
+    "choose": false,
+    "sight": false,
+    "needs_target": [
+     "kind living"
+    ],
+    "pass_on": true,
+    "applies_to": "self"
+   }
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60,
+   "centered_on_self": true
+  },
+  "scales_with": "tianxia.path.chakra",
+  "use_limit": "once_per_week"
+ },
+ "tianxia.talent.vitality.banyan_ancestor_breath": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "scales_with": "tianxia.path.chakra",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.vitality.lend_breath",
+     "tianxia.talent.vitality.return_the_wandering_breath",
+     "tianxia.talent.vitality.blood_sun_renewal",
+     "tianxia.talent.vitality.grief_washing_pulse",
+     "tianxia.talent.vitality.inner_mandala_restoration",
+     "tianxia.talent.vitality.hundred_pulse_choir",
+     "tianxia.talent.vitality.the_body_remembers_the_name",
+     "tianxia.talent.vitality.pulse_of_the_last_green_season",
+     "tianxia.talent.vitality.wheel_rebirth_rite"
+    ],
+    "rows": {
+     "healing": {
+      "spread": {
+       "who": "ally",
+       "count": "pb",
+       "range_ft": 60,
+       "needs_target": [
+        "kind living",
+        "wounded"
+       ],
+       "choice_name": "Spread healing (4 CP)",
+       "prefer": "all",
+       "price": 4,
+       "pool": "resource:core.chakra",
+       "restore": {
+        "type": "healing",
+        "applies_to": "target"
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.vitality.wheel_rebirth_rite": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "event_actor",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 34,
+         "sides": 10
+        },
+        "damage_types": [
+         "thunder"
+        ],
+        "remember_roll": true
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     },
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "from_roll": true
+     },
+     {
+      "type": "stand_up",
+      "applies_to": "target"
+     },
+     {
+      "type": "target_reaction",
+      "applies_to": "target",
+      "options": [
+       {
+        "label": "Pursue and attack",
+        "effects": [
+         {
+          "type": "rider_step",
+          "distance_ft": "speed",
+          "applies_to": "self",
+          "now": true,
+          "no_oa": true
+         },
+         {
+          "type": "granted_weapon_attack",
+          "unarmed": "too",
+          "at": "attacker"
+         }
+        ]
+       }
+      ],
+      "free": true
+     }
+    ],
+    "optional": true,
+    "free": false,
+    "costs": [
+     [
+      "resource:core.chakra",
+      9
+     ]
+    ],
+    "to": "subject",
+    "by": "enemy",
+    "on": "ally",
+    "within_ft": 120,
+    "by_within_ft": 120,
+    "limit": "once_per_round"
+   }
+  ],
+  "scales_with": "tianxia.path.chakra"
+ },
+ "version.vitality.overgivers_hands": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "version": {},
+  "scales_with": "tianxia.path.chakra",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.vitality.lend_breath"
+    ],
+    "rows": {
+     "healing": {
+      "shift": true
+     },
+     "temp_hp": {
+      "shift": true
+     }
+    }
+   }
+  ]
+ },
+ "version.vitality.medicine_must_touch": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "version": {},
+  "scales_with": "tianxia.path.chakra",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.vitality.lend_breath"
+    ],
+    "at_most_ft": 5,
+    "rows": {
+     "extra_targets": {
+      "range_ft": 5,
+      "within_aura": 0
+     },
+     "healing": {
+      "after_treatment": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "formula": "2*pb"
+       }
+      ]
+     }
+    },
+    "by_label": {
+     "Shelter Pulse": {
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "formula": "2*pb"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.vitality.stir_the_living_wheel"
+    ],
+    "at_most_ft": 5,
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "formula": "2*pb"
+     }
+    ]
+   },
+   {
+    "of": [
+     "tianxia.talent.vitality.group_pulse_rhythm"
+    ],
+    "at_most_ft": 5,
+    "rows": {
+     "extra_targets": {
+      "range_ft": 5,
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "formula": "2*pb"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "synergy.chakra.vitality.chakra_constitution": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "scales_with": "tianxia.path.chakra",
+  "key_required": "CON",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.vitality.lend_breath",
+     "tianxia.talent.vitality.return_the_wandering_breath",
+     "tianxia.talent.vitality.blood_sun_renewal",
+     "tianxia.talent.vitality.grief_washing_pulse",
+     "tianxia.talent.vitality.inner_mandala_restoration",
+     "tianxia.talent.vitality.hundred_pulse_choir",
+     "tianxia.talent.vitality.the_body_remembers_the_name",
+     "tianxia.talent.vitality.pulse_of_the_last_green_season",
+     "tianxia.talent.vitality.wheel_rebirth_rite"
+    ],
+    "rows": {
+     "healing": {
+      "on_payment": [
+       {
+        "type": "temp_hp",
+        "applies_to": "self",
+        "formula": "pb",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.vitality.lend_breath"
+    ],
+    "rows": {
+     "healing": {
+      "after_treatment": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "self",
+         "bloodied"
+        ],
+        "effects": [
+         {
+          "type": "temp_hp",
+          "applies_to": "self",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          },
+          "formula": "pb"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "synergy.chakra.vitality.chakra_wisdom": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "scales_with": "tianxia.path.chakra",
+  "key_required": "WIS",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.vitality.read_the_pulse",
+     "tianxia.talent.vitality.lend_breath",
+     "tianxia.talent.vitality.stir_the_living_wheel",
+     "tianxia.talent.vitality.first_aid_of_the_seven_wheels",
+     "tianxia.talent.vitality.fever_warns_the_healer",
+     "tianxia.talent.vitality.group_pulse_rhythm",
+     "tianxia.talent.vitality.blood_sun_renewal"
+    ],
+    "rows": {
+     "read_creature": {
+      "facts": [
+       "resistances",
+       "weaknesses"
+      ],
+      "approach": true
+     }
+    }
+   }
+  ]
+ },
+ "synergy.chakra.vitality.heart_as_primary_or_foundation_wheel": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "scales_with": "tianxia.path.chakra",
+  "seated": "heart",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.vitality.lend_breath",
+     "tianxia.talent.vitality.return_the_wandering_breath",
+     "tianxia.talent.vitality.blood_sun_renewal",
+     "tianxia.talent.vitality.grief_washing_pulse",
+     "tianxia.talent.vitality.inner_mandala_restoration",
+     "tianxia.talent.vitality.hundred_pulse_choir",
+     "tianxia.talent.vitality.the_body_remembers_the_name",
+     "tianxia.talent.vitality.pulse_of_the_last_green_season",
+     "tianxia.talent.vitality.wheel_rebirth_rite"
+    ],
+    "rows": {
+     "healing": {
+      "maximize": "Give a maximum Hit Die"
+     }
+    }
+   }
+  ]
+ }
+}

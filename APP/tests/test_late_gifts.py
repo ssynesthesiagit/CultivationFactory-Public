@@ -234,3 +234,11 @@ def test_a_lost_concentration_entry_gives_the_ally_a_free_cast(monkeypatch):
     assert all(f.ally.resources[key] == 0 for key, _ in costs)
     assert f.pool("resonance") == 10 and not f.ally.action_available
     assert [c.data["entry"] for c in f.ally.conditions.values() if "lost_concentration" in c.condition_id] == [first]
+
+
+def test_a_rejected_mandate_imbues_an_ally_instead_of_the_caster():
+    from combat.typed_executor import bears_mark
+    f = Fight(_aspect("imbuement", "tianxia.talent.imbuement.the_reverse_inscription"), cl=23, qi=20)
+    foundation_fight.script(f.e, [20] * 20)
+    f.me_uses("Fray Mandate", FOE)
+    assert bears_mark(f.ally, foundation_fight.ME, "Imbued") and not bears_mark(f.me, foundation_fight.ME, "Imbued")

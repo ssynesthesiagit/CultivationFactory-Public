@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial & Spear-Qi Line Aspect (Spear Intent, Approach Interception, Reaching Thrusts, Spear Light & Army-Breaking Charges) |
 | **Qi Expression** | Primary: Spear Qi · Supporting: Metal Qi, Direction Qi, War Qi, Line Qi |
-| **Paths** | **Primary:** Body Refining · **Open:** Qi Cultivation, Spirit Awakening |
+| **Paths** | **Primary:** Body Refining · **Open:** Qi Cultivation, Spirit Awakening · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | Claim the line with **Spear Thrust** and **Spear Intent**, halt approaches with **Intercepting Thrust**, adopt **Heart of the Spear** stances, and pierce armies with **Spear-Sovereign Zenith** |
 
 ### Dao Profile

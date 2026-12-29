@@ -286,6 +286,8 @@ class TabletopService:
         self._activity_lock = threading.Lock()
         self._last_requests: dict[str, float] = {}
         self._last_commands: dict[str, float] = {}
+        from creation.ways import Ways
+        self.ways = Ways(Path(data_root) / "ways")
         self.buttons = ButtonStore(Path(data_root) / "tabletop_buttons")
         self._names: dict[str, tuple[dict[str, str], dict[str, str]]] = {}
         self._derived_lock = threading.Lock()  # the four caches below
@@ -2763,6 +2765,7 @@ class TabletopService:
                 return {"recovery_error": "The Foundation rules could not be verified, so this character cannot be safely opened. Keep the character and ask the GM for help, or delete it from Character Sheets."}
             raise
         have = table_advance.known(sheet)
+        have["taught"] = self.ways.taught(project_id)
         saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
         names = self._aspect_names()
         talents = self._catalog_talents()
@@ -2874,6 +2877,7 @@ class TabletopService:
         from character_creation import feature_choices as build_choices
         sheet = self.combat._factory_owner_sheet(project_id)
         have = table_advance.known(sheet)
+        have["taught"] = self.ways.taught(project_id)
         saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
         existing = next((row for row in saved.get(f"{kind}s", []) if row.get("id") == record_id), None)
         if kind == "feature":

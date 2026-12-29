@@ -1,6 +1,6 @@
 # Aspect Cultivation Insights
 
-This chapter contains all **329 Aspect-specific Cultivation Insights** grouped alphabetically by Aspect.
+This chapter contains all **344 Aspect-specific Cultivation Insights** grouped alphabetically by Aspect.
 
 
 ---
@@ -496,6 +496,31 @@ a creature escaping one of your Chains talents cannot teleport until the start o
 
 ---
 
+## Way of Chakra Imbuement (3)
+
+### Open-Hand Battery
+**Prerequisite:** Way of Chakra Imbuement, Chakra CL 4+ · **Ability Bonus (+1):** Constitution, Wisdom
+
+**Ability Increase (Level Selection):** Increase your Constitution or Wisdom score by 1, to the maximum allowed by your current Realm.
+
+One small item you charge can stay outside your vessel limit. Once per round when you hand it to an ally on your turn, you can make it Brimming.
+
+### Skin Remembers the Charge
+**Prerequisite:** Way of Chakra Imbuement, Skin Battery Mark, Chakra CL 4+ · **Ability Bonus (+1):** Constitution, Dexterity
+
+**Ability Increase (Level Selection):** Increase your Constitution or Dexterity score by 1, to the maximum allowed by your current Realm.
+
+You can put two marks on a creature, each a separate vessel. Once per round when the wearer makes a Release from one mark, they may make the other Brimming.
+
+### Bearer Knows the Pulse
+**Prerequisite:** Way of Chakra Imbuement, Chakra CL 8+ · **Ability Bonus (+1):** Wisdom, Charisma
+
+**Ability Increase (Level Selection):** Increase your Wisdom or Charisma score by 1, to the maximum allowed by your current Realm.
+
+When you roll Initiative, one ally you can see within 60 feet may spend one of your charges they bear to move up to their Speed without provoking Opportunity Attacks. This takes no action and counts as a Release.
+
+---
+
 ## Way of the Daemon (8)
 
 ### Sealed Demon Seed
@@ -857,6 +882,31 @@ As a Bonus Action, you may move one Quarantine Veil you created up to 10 feet.
 
 Your Containment Mode prevents ordinary Disease effects from spreading beyond the ward unless you allow it.
 
+
+---
+
+## Way of Drain (3)
+
+### Refuse the Easy Pulse
+**Prerequisite:** Way of Drain, Chakra CL 4+ · **Ability Bonus (+1):** Constitution, Wisdom
+
+**Ability Increase (Level Selection):** Increase your Constitution or Wisdom score by 1, to the maximum allowed by your current Realm.
+
+Once per combat when you would take a pulse, you may leave it with the enemy. It cannot make Opportunity Attacks until the end of your next turn, and you may immediately move 10 feet.
+
+### Keep the Breath Moving
+**Prerequisite:** Way of Drain, Mercy Siphon, Heart or Throat open, Chakra CL 8+ · **Ability Bonus (+1):** Wisdom, Charisma
+
+**Ability Increase (Level Selection):** Increase your Wisdom or Charisma score by 1, to the maximum allowed by your current Realm.
+
+After *Mercy Siphon*, you and the ally may each move up to 15 feet without provoking Opportunity Attacks, ally first. If you end within 5 feet of a living enemy, you may use *Draw Breath* on it as part of the same action.
+
+### Bitter Becomes Fuel
+**Prerequisite:** Way of Drain, Bitter Pulse Tolerance, Chakra CL 12+ · **Ability Bonus (+1):** Constitution, Wisdom
+
+**Ability Increase (Level Selection):** Increase your Constitution or Wisdom score by 1, to the maximum allowed by your current Realm.
+
+Once per Short Rest after you lose the full HP from a Bitter Pulse and remain conscious, regain Chakra Points equal to your PB, up to your maximum. You may stand without spending movement if your Speed is above 0.
 
 ---
 
@@ -2386,6 +2436,56 @@ A single Music activation grants no more than one benefit from this Insight, eve
 
 ---
 
+## Way of Phasing (3)
+
+### Gentle Reassembly
+**Prerequisite:** Way of Phasing, Chakra CL 1+ · **Ability Bonus (+1):** Constitution, Wisdom
+
+**Ability Increase (Level Selection):** Increase your Constitution or Wisdom score by 1, to the maximum allowed by your current Realm.
+
+Once per turn after you come back and resolve the triggering effect, you may stand for free or move 5 feet without provoking Opportunity Attacks. On an interrupted crossing, also reduce the Force damage by twice your PB, to a minimum of 0.
+
+### Phase With the Blow
+**Prerequisite:** Way of Phasing, Chakra CL 1+ · **Ability Bonus (+1):** Dexterity, Constitution
+
+**Ability Increase (Level Selection):** Increase your Dexterity or Constitution score by 1, to the maximum allowed by your current Realm.
+
+After a melee hit, the creature you protect with *Half-Phase Guard* can take the 5-foot step even if it took damage, or move 10 feet if it took none.
+
+### Anchor in the Breath
+**Prerequisite:** Way of Phasing, Chakra CL 5+ · **Ability Bonus (+1):** Dexterity, Wisdom
+
+**Ability Increase (Level Selection):** Increase your Dexterity or Wisdom score by 1, to the maximum allowed by your current Realm.
+
+Once per turn while still Half-There after passing through an obstacle with *Pierce*, you may retrace up to 15 feet through it to an open space without an action. Then use *Recenter* there for free.
+
+---
+
+## Way of Predator (3)
+
+### Hunter Knows the Trail
+**Prerequisite:** Way of Predator, Chakra CL 1+ · **Ability Bonus (+1):** Dexterity, Wisdom
+
+**Ability Increase (Level Selection):** Increase your Dexterity or Wisdom score by 1, to the maximum allowed by your current Realm.
+
+You have Advantage on Wisdom (Perception) checks to find your Prey and Dexterity (Stealth) checks to Hide from it. When you find your Hidden Prey, you may immediately use one open hunt move within the usual limit.
+
+### The Body Pounces Before Thought
+**Prerequisite:** Way of Predator, Chakra CL 5+ · **Ability Bonus (+1):** Strength, Dexterity
+
+**Ability Increase (Level Selection):** Increase your Strength or Dexterity score by 1, to the maximum allowed by your current Realm.
+
+When you roll Initiative, you may use *Name the Prey* on a visible enemy within 60 feet without spending an action.
+
+### Mercy Is Also Apex
+**Prerequisite:** Way of Predator, Chakra CL 5+, Crown or Heart open · **Ability Bonus (+1):** Constitution, Wisdom
+
+**Ability Increase (Level Selection):** Increase your Constitution or Wisdom score by 1, to the maximum allowed by your current Realm.
+
+When your melee attack reduces your Prey to 0 HP, you may leave it stable and Unconscious. If you do, gain 3 × PB Temporary HP for 1 minute and stand without spending movement if your Speed is above 0.
+
+---
+
 ## Way of Puppetry (5)
 
 ### Puppet Artisan
@@ -3644,6 +3744,31 @@ Once between Full Cultivation Sessions, when a creature fails a saving throw aga
 
 ---
 
+## Way of Vitality (3)
+
+### Warm Hands Remember
+**Prerequisite:** Way of Vitality, Chakra CL 1+ · **Ability Bonus (+1):** Constitution, Wisdom
+
+**Ability Increase (Level Selection):** Increase your Constitution or Wisdom score by 1, to the maximum allowed by your current Realm.
+
+When you use *Restore Pulse* on a Bloodied patient, reroll each healing die showing a 1 once and use the new results. If you reroll your Hit Die, recover it after treatment.
+
+### Open the Distant Breath
+**Prerequisite:** Way of Vitality, Chakra CL 5+ · **Ability Bonus (+1):** Wisdom, Charisma
+
+**Ability Increase (Level Selection):** Increase your Wisdom or Charisma score by 1, to the maximum allowed by your current Realm.
+
+You can deliver *Lend Breath*, including *In the press*, with your voice to a patient within 30 feet who can hear you. This leaves both hands free.
+
+### The Healer Eats Last
+**Prerequisite:** Way of Vitality, Chakra CL 5+ · **Ability Bonus (+1):** Constitution, Wisdom
+
+**Ability Increase (Level Selection):** Increase your Constitution or Wisdom score by 1, to the maximum allowed by your current Realm.
+
+Once per scene after another patient hits with the Advantage from your Next beat, recover one spent Hit Die. If you are Bloodied, you may roll it for healing instead of recovering it.
+
+---
+
 ## Way of the Warleader (7)
 
 ### Standard Bearer Adept
@@ -3995,7 +4120,7 @@ If this Insight is selected again, choose the two scores again. The companion re
 
 Requires: Way of Blood, CL8+
 
-Cultivation points are your Path's resource: Stamina, Qi or Resonance.
+Cultivation points are your Path's resource: Stamina, Qi, Resonance, or Chakra Points.
 
 Ability Increase (Level Selection): Increase your Constitution, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
 
@@ -4045,7 +4170,7 @@ Once between Full Cultivation Sessions, when you fail one of those checks, rerol
 
 Requires: Way of Music, CL4+
 
-Cultivation points are your Path's resource: Stamina, Qi or Resonance.
+Cultivation points are your Path's resource: Stamina, Qi, Resonance, or Chakra Points.
 
 Ability Increase (Level Selection): Increase your Wisdom, Charisma, or Dexterity score by 1, to the maximum allowed by your current Realm.
 

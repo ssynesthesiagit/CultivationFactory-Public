@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial / Body-Commitment Aspect (Adrenaline, Heavy Strikes, Ruin & Unstoppable Momentum) |
 | **Qi Expression** | Primary: Battle Qi · Supporting: Blood Qi, Yang Qi, Thunder Qi |
-| **Paths** | **Primary:** Body Refining · **Conditional:** Qi Cultivation or Spirit Awakening *(via Path synergy or inheritance scripture)* |
+| **Paths** | **Primary:** Body Refining · **Conditional:** Qi Cultivation or Spirit Awakening *(via Path synergy or inheritance scripture)* · **Open:** Chakra |
 | **Core Loop** | Trade guard for overwhelming **Adrenaline** power, brand enemies **Battered** with heavy **Exertion** strikes, shatter terrain and active techniques, and crush through wounds |
 
 ### Dao Profile

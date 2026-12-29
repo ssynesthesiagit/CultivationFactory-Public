@@ -28,6 +28,10 @@ def approach_surcharge(engine, actor, previous, destination):
 
     extra = 0
     for held, rule in condition_rule_instances(actor):
+        if rule.get("exit_ft"):
+            center = type(previous)(**rule["center"])
+            if engine.grid.distance_ft(previous, center) <= rule["radius_ft"] < engine.grid.distance_ft(destination, center):
+                extra = max(extra, rule["exit_ft"])
         if rule.get("approach_extra_ft"):
             others = [engine.state.actors[held.source_actor_id]] if rule.get("approach_to") == "source" else [
                 other for other in engine.state.actors.values() if other is not actor and other.active]
@@ -44,7 +48,7 @@ def approach_surcharge(engine, actor, previous, destination):
 def nearness_priced(actor):
     """Whether any condition on this creature prices a step by whom it brings it nearer to or farther from."""
     from .typed_executor import condition_rules
-    return any(rule.get("approach_extra_ft") or rule.get("away_extra_ft") for rule in condition_rules(actor))
+    return any(rule.get("exit_ft") or rule.get("approach_extra_ft") or rule.get("away_extra_ft") for rule in condition_rules(actor))
 
 
 def elevation_surcharge(actor):
@@ -199,7 +203,7 @@ def choose_direction(ctx, subject, distance_ft):
 
 def optional_displacement_distance(ctx, subject, row, maximum_ft):
     """An opted-in push chooses its distance in map-square increments."""
-    if not row.get('optional_distance_ft'):
+    if not (row.get('optional_distance_ft') or row.get('optional')):
         return None
     from .needle import ask, checkpoint_id
     feet = list(range(maximum_ft // 5 * 5, -1, -5))

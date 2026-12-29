@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial & Sword-Qi Weapon-Intent Aspect (Sword Intent, Sword Qi Waves, Flying Swords, Heart of the Sword & Fate Severance) |
 | **Qi Expression** | Primary: Sword Qi · Supporting: Metal Qi, Severance Qi, Decision Qi, Clarity Qi |
-| **Paths** | **Primary:** Body Refining · **Conditional / Open:** Qi Cultivation & Spirit Awakening *(via Sword Qi, Flying Swords, Sword Heart & Sword Soul)* |
+| **Paths** | **Primary:** Body Refining · **Conditional / Open:** Qi Cultivation & Spirit Awakening *(via Sword Qi, Flying Swords, Sword Heart & Sword Soul)* · **Foreign:** Chakra |
 | **Core Loop** | Choose **Sword in Hand** or **Sword Beyond Hand** (or both), brand foes with **Sword Intent**, command orbiting **Flying Swords**, awaken **Heart of the Sword**, and sever destiny itself with **Severing Fate** |
 
 ### Dao Profile

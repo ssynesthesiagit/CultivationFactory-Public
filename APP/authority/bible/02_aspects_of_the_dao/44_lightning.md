@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Elemental Power Aspect (Charge, Arcing Chains, Instant Speed & Formation-Splitting Thunder) |
 | **Qi Expression** | Primary: Lightning Qi · Supporting: Thunder Qi, Sky Qi, Metal-Conduction Qi, Nerve-Spark Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening, Body Refining *(via Nerve Thunder Body)* |
+| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening, Body Refining *(via Nerve Thunder Body)* · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | Build **Charge** and mark targets **Conductive**, arc **Lightning Lash** across clusters, shatter Wards and Formations, and ascend into **Lightning Sovereign Incarnation** |
 
 ### Dao Profile

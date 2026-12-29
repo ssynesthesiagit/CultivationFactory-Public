@@ -1,0 +1,2331 @@
+{
+ "tianxia.talent.drain.draw_breath": {
+  "activation": {
+   "economy": "action",
+   "needs_target": [
+    "living enemy",
+    "not unseen"
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "catch_pulse"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": "$dice",
+       "sides": 8
+      },
+      "damage_types": [
+       "necrotic"
+      ],
+      "formula": "key_ability_modifier"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ],
+    "augment_save": true
+   },
+   {
+    "type": "resolve_pulse",
+    "draw": true
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.drain.hook_the_overflow": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "A living enemy you can see gains Temporary HP, regains HP or finishes a technique that cost Cultivation Points"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "healed",
+    "by": "any",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "catch_pulse"
+       },
+       {
+        "type": "intercept_gain"
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": "$dice",
+         "sides": 8
+        },
+        "damage_types": [
+         "necrotic"
+        ]
+       }
+      ],
+      "on_success": []
+     },
+     {
+      "type": "resolve_pulse"
+     }
+    ],
+    "on": "enemy",
+    "kinds": [
+     "living"
+    ],
+    "within_ft": 30,
+    "free": false,
+    "costs": [
+     [
+      "resource:core.chakra",
+      1
+     ]
+    ],
+    "to": "subject",
+    "subject": [
+     "living enemy",
+     "not unseen"
+    ],
+    "optional": true
+   },
+   {
+    "type": "on_event",
+    "event": "temp_hp_gained",
+    "by": "any",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "catch_pulse"
+       },
+       {
+        "type": "intercept_gain"
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": "$dice",
+         "sides": 8
+        },
+        "damage_types": [
+         "necrotic"
+        ]
+       }
+      ],
+      "on_success": []
+     },
+     {
+      "type": "resolve_pulse"
+     }
+    ],
+    "on": "enemy",
+    "kinds": [
+     "living"
+    ],
+    "within_ft": 30,
+    "free": false,
+    "costs": [
+     [
+      "resource:core.chakra",
+      1
+     ]
+    ],
+    "to": "subject",
+    "subject": [
+     "living enemy",
+     "not unseen"
+    ],
+    "optional": true
+   },
+   {
+    "type": "on_event",
+    "event": "paid",
+    "by": "any",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "catch_pulse"
+       },
+       {
+        "type": "intercept_gain"
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": "$dice",
+         "sides": 8
+        },
+        "damage_types": [
+         "necrotic"
+        ]
+       }
+      ],
+      "on_success": []
+     },
+     {
+      "type": "resolve_pulse"
+     }
+    ],
+    "on": "enemy",
+    "kinds": [
+     "living"
+    ],
+    "within_ft": 30,
+    "free": false,
+    "costs": [
+     [
+      "resource:core.chakra",
+      1
+     ]
+    ],
+    "to": "subject",
+    "spent": [
+     "resource:core.qi",
+     "resource:core.stamina",
+     "resource:core.resonance",
+     "resource:core.chakra"
+    ],
+    "subject": [
+     "living enemy",
+     "not unseen"
+    ],
+    "optional": true
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.drain.feed_the_open_wheel": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "pulse_feed",
+    "foundation": "$foundation",
+    "strike": {
+     "type": "granted_weapon_attack",
+     "unarmed": "too"
+    },
+    "attack_label": "Steal the flinch",
+    "bitter_label": "Bitter Pulse",
+    "options": [
+     {
+      "label": "Root",
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "self",
+        "formula": "key_ability_modifier",
+        "duration": "one_minute",
+        "dice": {
+         "count": "$dice",
+         "sides": 8
+        }
+       },
+       {
+        "type": "state",
+        "applies_to": "self",
+        "name": "rooted_feet",
+        "duration": "until_start_of_your_next_turn",
+        "rule": {
+         "condition_immunities": [
+          "forced_movement"
+         ]
+        }
+       },
+       {
+        "type": "cannot_stand",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN",
+        "label": "Cannot stand"
+       }
+      ],
+      "wheel": "root"
+     },
+     {
+      "label": "Water",
+      "effects": [
+       {
+        "type": "end_effect",
+        "applies_to": "self",
+        "conditions": [
+         "grappled"
+        ],
+        "select": "any",
+        "count": "all"
+       },
+       {
+        "type": "choose_effects",
+        "name": "Draw close",
+        "count": 1,
+        "options": [
+         {
+          "label": "Pull",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 10,
+            "direction": "toward"
+           }
+          ]
+         }
+        ],
+        "allow_decline": true
+       },
+       {
+        "type": "rider_step",
+        "applies_to": "self",
+        "distance_ft": 15,
+        "now": true,
+        "no_oa": true
+       }
+      ],
+      "wheel": "water"
+     },
+     {
+      "label": "Furnace",
+      "effects": [
+       {
+        "type": "state",
+        "applies_to": "self",
+        "name": "fed_fire",
+        "duration": "until_end_of_your_next_turn",
+        "rule": {}
+       }
+      ],
+      "wheel": "furnace"
+     },
+     {
+      "label": "Heart",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "who": "ally",
+        "count": 1,
+        "range_ft": 30,
+        "effects": [
+         {
+          "type": "temp_hp",
+          "applies_to": "target",
+          "formula": "key_ability_modifier",
+          "duration": "one_minute",
+          "dice": {
+           "count": "$dice",
+           "sides": 8
+          }
+         },
+         {
+          "type": "repeat_save",
+          "applies_to": "target",
+          "conditions": [
+           "frightened"
+          ],
+          "recipient_only": true
+         }
+        ],
+        "needs_target": [
+         "living"
+        ],
+        "recipient": true
+       }
+      ],
+      "wheel": "heart"
+     },
+     {
+      "label": "Throat",
+      "effects": [
+       {
+        "type": "end_effect",
+        "applies_to": "self",
+        "conditions": [
+         "silenced"
+        ],
+        "select": "any",
+        "count": "all"
+       },
+       {
+        "type": "if_state",
+        "target_states": [
+         "hears"
+        ],
+        "effects": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_end_of_next_turn"
+         }
+        ]
+       }
+      ],
+      "wheel": "throat"
+     },
+     {
+      "label": "Eye",
+      "effects": [
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "attack",
+         "next": true
+        },
+        "duration": "until_end_of_your_next_turn"
+       },
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "roll_target": {
+         "kind": "attack",
+         "next": true,
+         "vs": "target"
+        },
+        "duration": "until_end_of_your_next_turn"
+       }
+      ],
+      "wheel": "eye"
+     },
+     {
+      "label": "Crown",
+      "effects": [
+       {
+        "type": "end_effect",
+        "applies_to": "self",
+        "conditions": [
+         "charmed",
+         "frightened"
+        ],
+        "select": "any",
+        "count": 1
+       },
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "roll_target": {
+         "kind": "save",
+         "next": true
+        },
+        "duration": "until_end_of_your_next_turn"
+       }
+      ],
+      "wheel": "crown"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": "$dice",
+       "sides": 8
+      },
+      "damage_types": [
+       "fire"
+      ]
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.fed_fire"
+     }
+    ],
+    "weapon": true,
+    "while": "fed_fire"
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.drain.leeching_palm": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "On a hit, no action"
+  },
+  "cost": [],
+  "range": {
+   "kind": "reach"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "catch_pulse"
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": "$dice",
+         "sides": 8
+        },
+        "damage_types": [
+         "necrotic"
+        ],
+        "formula": "key_ability_modifier"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ],
+      "disadvantage_if_state": "not can_react",
+      "disadvantage_on_critical": true,
+      "augment_save": true
+     },
+     {
+      "type": "resolve_pulse",
+      "draw": true
+     }
+    ],
+    "subject": [
+     "living enemy",
+     "not unseen"
+    ],
+    "once": "turn",
+    "costs": [
+     [
+      "resource:core.chakra",
+      1
+     ]
+    ],
+    "optional": true,
+    "melee": true,
+    "weapon": true,
+    "to": "subject",
+    "once_group": "palm"
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.drain.fear_sweat_opening": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "special",
+   "text": "Draw Breath"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "pulse_opening",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Close the gap",
+      "count": 1,
+      "options": [
+       {
+        "label": "Pull",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 15,
+          "direction": "toward"
+         }
+        ]
+       },
+       {
+        "label": "Approach",
+        "effects": [
+         {
+          "type": "rider_step",
+          "applies_to": "self",
+          "distance_ft": 15,
+          "now": true,
+          "no_oa": true,
+          "toward": "target"
+         }
+        ]
+       }
+      ],
+      "allow_decline": true
+     }
+    ],
+    "range_ft": 60
+   }
+  ],
+  "wheel_power": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.drain.draw_breath"
+    ],
+    "set": {
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "activation": {
+      "economy": "action",
+      "needs_target": [
+       "living enemy",
+       "draw range",
+       "not unseen"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.drain.wound_straw_method": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "Augment"
+  },
+  "cost": [],
+  "range": {
+   "kind": "special",
+   "text": "Draw Breath"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "augment_save",
+    "cp": 2,
+    "when": "bloodied",
+    "more": 2,
+    "effects": [
+     {
+      "type": "state",
+      "applies_to": "target",
+      "name": "sealed_wound",
+      "duration": "until_start_of_your_next_turn",
+      "rule": {
+       "healing_denied": true
+      }
+     }
+    ]
+   }
+  ],
+  "wheel_power": true,
+  "upgrades": []
+ },
+ "tianxia.talent.drain.bitter_pulse_tolerance": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "pulse_choice",
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 10,
+      "now": true,
+      "no_oa": false,
+      "no_oa_from_target": true
+     }
+    ],
+    "bitter": true,
+    "once": "short_rest"
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.drain.quiet_leaving_method": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "special",
+   "text": "Draw Breath"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "spare_on_zero",
+    "of": [
+     "tianxia.talent.drain.draw_breath",
+     "tianxia.talent.drain.leeching_palm",
+     "version.drain.closed_fist_drainer"
+    ],
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": "half_speed",
+      "now": true,
+      "no_oa": true
+     }
+    ],
+    "hide": [
+     {
+      "type": "hide",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.drain.hollow_the_step": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "special",
+   "text": "Source"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "pulse_choice",
+    "effects": [
+     {
+      "type": "transfer_speed",
+      "feet": 20,
+      "duration": "until_end_of_your_next_turn"
+     }
+    ],
+    "spread": true
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.drain.gasping_knot": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "special",
+   "text": "Source"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "pulse_choice",
+    "effects": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "silenced",
+      "duration": "until_end_of_next_turn"
+     },
+     {
+      "type": "state",
+      "applies_to": "target",
+      "name": "held_breath",
+      "duration": "until_end_of_next_turn",
+      "rule": {
+       "bars_named": [
+        "breath weapon"
+       ]
+      }
+     },
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": 1,
+      "range_ft": 30,
+      "effects": [
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "conditions": [
+         "silenced"
+        ],
+        "select": "any",
+        "count": "all"
+       },
+       {
+        "type": "help_source",
+        "optional": true,
+        "free": true
+       }
+      ],
+      "needs_target": [
+       "silenced"
+      ],
+      "prefer": "all"
+     }
+    ],
+    "cp": 1,
+    "spread": true
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.drain.brimming_body": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "pulse_choice",
+    "effects": [
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "brimming_body",
+      "duration": "one_minute",
+      "rule": {
+       "grapple_size": 1,
+       "check_mode": {
+        "STR": "ADVANTAGE"
+       }
+      },
+      "effect_kind": "stance"
+     }
+    ],
+    "cp": 4
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "damage_types": [
+       "necrotic"
+      ]
+     }
+    ],
+    "weapon": true,
+    "melee": true,
+    "once": "turn",
+    "own_turn": true,
+    "while": "brimming_body"
+   },
+   {
+    "type": "path_passive",
+    "kind": "pulse_rider",
+    "requires": "brimming_body",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Shift",
+      "count": 1,
+      "options": [
+       {
+        "label": "Push",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 10,
+          "direction": "away"
+         }
+        ]
+       },
+       {
+        "label": "Pull",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 10,
+          "direction": "toward"
+         }
+        ]
+       }
+      ],
+      "allow_decline": true
+     }
+    ]
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.drain.mercy_siphon": {
+  "activation": {
+   "economy": "action",
+   "needs": [
+    "can pay 5"
+   ],
+   "needs_target": [
+    "ally",
+    "living",
+    "poisoned|frightened"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 2
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "hp_cost",
+    "amount": 5,
+    "unreducible": true,
+    "leaves": 1,
+    "untested": true
+   },
+   {
+    "type": "end_effect",
+    "applies_to": "target",
+    "conditions": [
+     "poisoned",
+     "frightened"
+    ],
+    "select": "any",
+    "count": 1
+   },
+   {
+    "type": "healing",
+    "applies_to": "target",
+    "formula": "key_ability_modifier",
+    "dice": {
+     "count": 3,
+     "sides": 8
+    }
+   },
+   {
+    "type": "condition",
+    "applies_to": "self",
+    "condition": "poisoned",
+    "duration": "until_end_of_your_next_turn"
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "carry_poisoned",
+    "duration": "until_end_of_your_next_turn",
+    "rule": {}
+   },
+   {
+    "type": "path_passive",
+    "kind": "pulse_rider",
+    "spread": true,
+    "requires": "carry_poisoned",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.carry_poisoned"
+     }
+    ],
+    "transfer": "poisoned"
+   }
+  ],
+  "wheel_power": true,
+  "target": {
+   "kind": "ally"
+  }
+ },
+ "tianxia.talent.drain.monster_leech_instinct": {
+  "activation": {
+   "economy": "action",
+   "needs_target": [
+    "living enemy",
+    "not unseen"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "catch_pulse"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 8
+      },
+      "damage_types": [
+       "psychic"
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "frightened",
+      "duration": "until_end_of_next_turn"
+     },
+     {
+      "type": "choose_effects",
+      "name": "Pursue",
+      "count": 1,
+      "options": [
+       {
+        "label": "Move",
+        "effects": [
+         {
+          "type": "rider_step",
+          "applies_to": "self",
+          "distance_ft": "half_speed",
+          "now": true,
+          "no_oa": true,
+          "toward": "target"
+         }
+        ]
+       }
+      ],
+      "allow_decline": true,
+      "closer": true
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "resolve_pulse"
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.drain.capacity_without_harmony": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "pulse_choice",
+    "effects": [
+     {
+      "type": "transfer_pool",
+      "amount": "pb",
+      "marrow": [
+       {
+        "type": "condition",
+        "applies_to": "self",
+        "condition": "dazed",
+        "duration": "until_end_of_your_next_turn"
+       }
+      ]
+     }
+    ],
+    "hp": 8,
+    "once": "short_rest"
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.drain.wheel_bruising_theft": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "special",
+   "text": "Source"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "pulse_choice",
+    "effects": [
+     {
+      "type": "state",
+      "applies_to": "target",
+      "name": "bruised",
+      "duration": "until_end_of_next_turn",
+      "rule": {
+       "attacks_have": "DISADVANTAGE",
+       "concentration_mode": "DISADVANTAGE",
+       "no_wheel_moves": true
+      }
+     },
+     {
+      "type": "borrow_die"
+     }
+    ],
+    "cp": 3
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.drain.many_mouths_under_skin": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "many_mouths",
+    "duration": "one_minute",
+    "rule": {}
+   },
+   {
+    "type": "on_event",
+    "event": "turn_start",
+    "by": "enemy",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "catch_pulse"
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 5,
+         "sides": 8
+        },
+        "damage_types": [
+         "necrotic"
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "resolve_pulse",
+      "optional": true,
+      "before": [
+       {
+        "type": "choose_effects",
+        "name": "Draw close",
+        "count": 1,
+        "options": [
+         {
+          "label": "Pull",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 10,
+            "direction": "toward"
+           }
+          ]
+         }
+        ],
+        "allow_decline": true
+       }
+      ]
+     }
+    ],
+    "within_ft": 30,
+    "kinds": [
+     "living"
+    ],
+    "while": "many_mouths",
+    "applies_to": "self"
+   }
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true
+  },
+  "wheel_power": true
+ },
+ "tianxia.talent.drain.sever_the_overflow": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "Augment"
+  },
+  "cost": [],
+  "range": {
+   "kind": "special",
+   "text": "Hook the Overflow"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "intercept_gain",
+    "cp": 3
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.drain.black_mosquito_scripture": {
+  "activation": {
+   "economy": "action",
+   "needs_target": [
+    "living enemy",
+    "bloodied",
+    "not unseen"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 7
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "catch_pulse"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 11,
+       "sides": 8
+      },
+      "damage_types": [
+       "necrotic"
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "stunned",
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": 1,
+      "range_ft": 30,
+      "effects": [
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "conditions": [
+         "stunned"
+        ],
+        "select": "any",
+        "count": "all"
+       }
+      ],
+      "exclude_self": true,
+      "needs_target": [
+       "stunned"
+      ],
+      "sight": false
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "resolve_pulse"
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.drain.living_mandala_leech": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 12
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "living_mandala",
+    "duration": "one_minute",
+    "rule": {},
+    "effect_kind": "stance"
+   }
+  ],
+  "wheel_power": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.drain.draw_breath"
+    ],
+    "while": "living_mandala",
+    "set": {
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 3,
+       "range_ft": 60,
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "catch_pulse"
+          },
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 6,
+            "sides": 10
+           },
+           "damage_types": [
+            "necrotic"
+           ],
+           "formula": "key_ability_modifier"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ],
+         "augment_save": true
+        }
+       ],
+       "needs_target": [
+        "living enemy",
+        "draw range",
+        "not unseen"
+       ],
+       "each": true,
+       "prefer": "all_hostile"
+      },
+      {
+       "type": "resolve_pulse",
+       "draw": true,
+       "spread": true
+      }
+     ],
+     "range": {
+      "kind": "self"
+     },
+     "activation": {
+      "economy": "action"
+     },
+     "target": {
+      "kind": "self"
+     }
+    }
+   }
+  ],
+  "use_limit": "once_per_long_rest"
+ },
+ "tianxia.talent.drain.stolen_eternal_now": {
+  "activation": {
+   "economy": "passive",
+   "trigger_reading": [
+    {
+     "kind": "drop_to_zero",
+     "where": {
+      "self": "enduring"
+     }
+    }
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "pulse_choice",
+    "effects": [
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "enduring",
+      "duration": "one_minute",
+      "rule": {},
+      "other_end": "target",
+      "on_expire": [
+       {
+        "type": "exhaustion",
+        "applies_to": "target",
+        "amount": 1
+       }
+      ]
+     }
+    ],
+    "cp": 6,
+    "once": "long_rest"
+   },
+   {
+    "type": "hold_at_1hp",
+    "applies_to": "self",
+    "keep": 1
+   },
+   {
+    "type": "healing",
+    "applies_to": "self",
+    "dice": {
+     "count": 6,
+     "sides": 10
+    }
+   },
+   {
+    "type": "other_end",
+    "state": "enduring",
+    "range_ft": 60,
+    "effects": [
+     {
+      "type": "exhaustion",
+      "applies_to": "target",
+      "amount": 1
+     }
+    ]
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "self",
+    "condition": "state.enduring"
+   },
+   {
+    "type": "exhaustion",
+    "applies_to": "self",
+    "amount": 1
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.drain.empty_the_overfull_heart": {
+  "activation": {
+   "economy": "action",
+   "needs_target": [
+    "living enemy",
+    "not unseen"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 11
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "catch_pulse"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 13,
+       "sides": 10
+      },
+      "damage_types": [
+       "psychic"
+      ]
+     },
+     {
+      "type": "lose_concentration",
+      "applies_to": "target"
+     },
+     {
+      "type": "state",
+      "applies_to": "target",
+      "name": "emptied",
+      "duration": "until_end_of_next_turn",
+      "rule": {
+       "no_concentration": true
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "resolve_pulse",
+    "after": [
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "steady",
+      "duration": "until_end_of_your_next_turn",
+      "rule": {}
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "losing_concentration",
+    "by": "self",
+    "to": "actor",
+    "while": "steady",
+    "effects": [
+     {
+      "type": "set_outcome",
+      "outcome": "success",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.drain.closed_court_of_empty_breaths": {
+  "activation": {
+   "economy": "action",
+   "requirement": "Throat Wheel open",
+   "needs": [
+    "can pay 15"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 15
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "hp_cost",
+    "amount": 15,
+    "unreducible": true,
+    "leaves": 1,
+    "applies_to": "self",
+    "untested": true
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "empty_court",
+    "duration": "one_minute",
+    "rule": {},
+    "ends_if_incapacitated": true
+   },
+   {
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 16,
+       "sides": 10
+      },
+      "damage_types": [
+       "thunder"
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "silenced",
+      "duration": "until_end_of_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "enemies_in_area"
+     }
+    ],
+    "only_kind": [
+     "living"
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "paid",
+    "by": "enemy",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "catch_pulse"
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "silenced",
+        "duration": "until_end_of_next_turn"
+       },
+       {
+        "type": "if_state",
+        "states": [
+         "realm origin"
+        ],
+        "effects": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_end_of_next_turn"
+         }
+        ]
+       }
+      ],
+      "on_success": []
+     },
+     {
+      "type": "resolve_pulse",
+      "optional": true,
+      "after": [
+       {
+        "type": "transfer_pool",
+        "amount": 1
+       }
+      ]
+     }
+    ],
+    "within_ft": 60,
+    "kinds": [
+     "living"
+    ],
+    "once": "use",
+    "once_group": "court_echo",
+    "spent": [
+     "resource:core.qi",
+     "resource:core.stamina",
+     "resource:core.resonance",
+     "resource:core.chakra"
+    ],
+    "while": "empty_court",
+    "applies_to": "self",
+    "priority": -10,
+    "subject": "living enemy"
+   }
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60,
+   "centered_on_self": true
+  },
+  "wheel_power": true,
+  "use_limit": "once_per_week",
+  "open_wheel": "throat"
+ },
+ "tianxia.talent.drain.hollow_physician_reversal": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A living ally you can see becomes Stunned or Paralyzed",
+   "trigger_reading": [
+    {
+     "kind": "ally_condition_gained",
+     "range_ft": 60,
+     "conditions": [
+      "stunned",
+      "paralyzed"
+     ],
+     "where": {
+      "self": "can pay 10",
+      "subject": [
+       "living",
+       "ally"
+      ]
+     }
+    }
+   ],
+   "requires_sight_of_subject": true
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "hp_cost",
+    "amount": 10,
+    "unreducible": true,
+    "leaves": 1,
+    "untested": true
+   },
+   {
+    "type": "end_effect",
+    "applies_to": "protected",
+    "conditions": [
+     "stunned",
+     "paralyzed"
+    ],
+    "select": "any",
+    "count": 1
+   },
+   {
+    "type": "condition",
+    "applies_to": "self",
+    "condition": "dazed",
+    "duration": "until_end_of_your_next_turn"
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "carry_dazed",
+    "duration": "until_end_of_your_next_turn",
+    "rule": {}
+   },
+   {
+    "type": "path_passive",
+    "kind": "pulse_rider",
+    "spread": false,
+    "requires": "carry_dazed",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.carry_dazed"
+     }
+    ],
+    "transfer": "dazed"
+   },
+   {
+    "type": "granted_weapon_attack",
+    "unarmed": "too",
+    "by": "protected",
+    "melee": true
+   }
+  ],
+  "wheel_power": true,
+  "after": "condition_applied"
+ },
+ "tianxia.talent.drain.hungry_banyan_root_canon": {
+  "activation": {
+   "economy": "action",
+   "needs": [
+    "can pay 20"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "hp_cost",
+    "amount": 20,
+    "unreducible": true,
+    "leaves": 1,
+    "applies_to": "self",
+    "untested": true
+   },
+   {
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "catch_pulse"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 30,
+       "sides": 10
+      },
+      "damage_types": [
+       "necrotic"
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "restrained",
+      "duration": "until_end_of_your_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "enemies_in_area"
+     }
+    ],
+    "only_kind": [
+     "living"
+    ]
+   },
+   {
+    "type": "resolve_pulse",
+    "finish": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": "speed",
+      "now": true,
+      "no_oa": true
+     }
+    ],
+    "applies_to": "self",
+    "drag": "restrained"
+   }
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60,
+   "centered_on_self": true
+  },
+  "wheel_power": true
+ },
+ "version.drain.closed_fist_drainer": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "catch_pulse"
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": "$dice",
+         "sides": 8
+        },
+        "damage_types": [
+         "necrotic"
+        ],
+        "formula": "key_ability_modifier"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ],
+      "disadvantage_if_state": "not can_react",
+      "disadvantage_on_critical": true,
+      "augment_save": true
+     },
+     {
+      "type": "resolve_pulse",
+      "draw": true
+     }
+    ],
+    "subject": [
+     "living enemy",
+     "not unseen"
+    ],
+    "once": "turn",
+    "costs": [
+     [
+      "resource:core.chakra",
+      1
+     ]
+    ],
+    "optional": true,
+    "melee": true,
+    "weapon": true,
+    "to": "subject",
+    "costless_when": [
+     {
+      "own_turn": true
+     }
+    ],
+    "once_group": "palm"
+   },
+   {
+    "type": "path_passive",
+    "kind": "draw_limit",
+    "range_ft": 5
+   }
+  ],
+  "version": {},
+  "wheel_power": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.drain.draw_breath"
+    ],
+    "at_most_ft": 5
+   }
+  ]
+ },
+ "version.drain.breath_thief_only": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "version": {},
+  "wheel_power": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.drain.draw_breath"
+    ],
+    "needs": [
+     "not silenced"
+    ]
+   },
+   {
+    "of": [
+     "tianxia.talent.drain.hook_the_overflow"
+    ],
+    "change": {
+     "match": {
+      "type": "on_event"
+     },
+     "set": {
+      "within_ft": 60,
+      "self": "not silenced"
+     }
+    },
+    "rows": {
+     "save": {
+      "on_fail": [
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_end_of_next_turn"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "version.drain.mercy_leech": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "bloodied_only"
+   }
+  ],
+  "version": {},
+  "wheel_power": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.drain.feed_the_open_wheel"
+    ],
+    "change": {
+     "match": {
+      "type": "temp_hp",
+      "applies_to": "target"
+     },
+     "set": {
+      "heal_dice": true
+     }
+    }
+   }
+  ]
+ },
+ "synergy.chakra.drain.chakra": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "foundation_bonus",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "pb",
+      "duration": "one_minute"
+     }
+    ]
+   }
+  ],
+  "wheel_power": true
+ },
+ "synergy.body_refining.drain.body_refining": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "pulse_rider",
+    "effects": [
+     {
+      "type": "state",
+      "applies_to": "target",
+      "name": "tight_grip",
+      "duration": "until_end_of_your_next_turn",
+      "rule": {
+       "escape_disadvantage": true
+      }
+     }
+    ]
+   }
+  ],
+  "wheel_power": true
+ },
+ "synergy.qi_cultivation.drain.qi_cultivation": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "wheel_power": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.drain.hook_the_overflow"
+    ],
+    "change": {
+     "match": {
+      "type": "on_event"
+     },
+     "set": {
+      "wider": [
+       [
+        "qi_armor",
+        60
+       ]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "synergy.spirit_awakening.drain.spirit_awakening": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "wheel_power": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.drain.feed_the_open_wheel"
+    ],
+    "change": {
+     "match": {
+      "type": "extra_targets",
+      "recipient": true
+     },
+     "set": {
+      "range_ft": 60,
+      "needs_target": [
+       "near living or spirit"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

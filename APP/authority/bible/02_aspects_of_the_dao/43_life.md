@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Vital Restoration Aspect (Pulse Seals, Healing, Purification, Regeneration & Soul-Return) |
 | **Qi Expression** | Primary: Life Qi · Supporting: Wood Qi, Blood Qi, Healing Qi, Breath Qi |
-| **Paths** | **Primary:** Qi Cultivation, Spirit Awakening · **Conditional:** Body Refining *(via Vitality-Refining Body or Self-Returning Body)* |
+| **Paths** | **Primary:** Qi Cultivation, Spirit Awakening · **Conditional:** Body Refining *(via Vitality-Refining Body or Self-Returning Body)* · **Open:** Chakra |
 | **Core Loop** | Mark allies with **Pulse Seals**, restore vitality with **Mend the Pulse** and **Borrowed Breath**, purge afflictions with **Purify the Pulse**, and defy death through **Resuscitation** and **Resurrection** |
 
 ### Dao Profile

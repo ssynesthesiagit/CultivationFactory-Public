@@ -94,6 +94,11 @@ def target_resistance_ignored(ctx: Any, effect_row: dict[str, Any]) -> None:
     """Put the printed bypass on every declared subject.  No subject, no condition and no rider."""
     from .typed_executor import effect_subjects, stated_expiry
 
+    if strike := ctx.damage_cache.get("adding_to"):
+        from .hit_settlement import current
+        current(ctx.engine, strike["resolved_attack_context"]).bypass_type = strike["damage_type"]
+        return
+
     # the printed order, not an alphabetical one: the sentence a player reads names them as written
     kinds = list(dict.fromkeys(str(kind).upper() for kind in effect_row.get("damage_types") or []))
     if not kinds:

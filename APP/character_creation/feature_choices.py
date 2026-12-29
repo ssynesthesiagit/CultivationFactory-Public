@@ -107,6 +107,22 @@ def _taken(built):
     return out
 
 
+def wheels(built, cl):
+    """Derive Wheel ranks from the recorded picks and the level of the owning Path."""
+    picks = {role: [] for role in ("open", "foundation", "apex", "center")}
+    for key, row in contracts().items():
+        if key in built and (role := row.get("wheel")):
+            picks[role].append(built[key]["choice"])
+    opened = picks["open"]
+    picks["primary"] = opened[:1]
+    if cl >= 33:
+        picks["apex"] = opened
+    if cl >= 40:
+        picks["center"] = opened
+    picks["deepened"] = opened if cl >= 14 else opened[:2] if cl >= 6 else opened[:1] if cl >= 3 else []
+    return picks
+
+
 def menu(features, existing=None):
     """What each feature offers: its printed options without those its pool already recorded in ``existing``."""
     rows, taken = [], _taken(existing)
@@ -116,6 +132,12 @@ def menu(features, existing=None):
             continue
         entry = {"feature_id": row["canonical_id"], "name": row["display_name"], **copy.deepcopy(contract), "pool": pool(row["canonical_id"])}
         entry["options"] = [option for option in entry["options"] if option["id"] not in taken.get(entry["pool"], ())]
+        if entry.get("wheel") in ("apex", "foundation", "center"):
+            held = wheels(existing or {}, 0)
+            allowed = held["open"]
+            if entry["wheel"] == "apex" and not held["apex"]:
+                allowed = held["primary"] + held["foundation"]
+            entry["options"] = [opt for opt in entry["options"] if opt["id"] in allowed]
         if not entry.get("prompt"):
             entry["prompt"] = _printed_prompt(row["canonical_id"], str(entry.get("name") or row["display_name"]))
         rows.append(entry)
@@ -126,6 +148,11 @@ def owed(sheet):
     """The owned features that take a build pick and have none recorded: Path features, Insights and talents."""
     paths = sheet.get("path_and_subpath") or {}
     owned = list(paths.get("path_feature_record_ids") or [])
+    for key, rule in contracts().items():
+        if rule.get("wheel_cl") and rule["source_id"] in owned:
+            from combat.table_advance import path_levels
+            if rule["wheel_cl"] <= path_levels(sheet)[key.partition(".feature.")[0]] < 40:
+                owned.append(key)
     block = sheet.get("aspects_and_talents") or {}
     owned += block.get("cultivation_insight_record_ids") or []
     # "<talent>#<part>" is the choice of one part of a talent.
@@ -178,9 +205,13 @@ def resolve(features, selections, *, required=True, existing=None):
     if (set(selections) != keys) if required else not set(selections) <= keys:
         raise FoundryError("TABLETOP_LEVEL_NOT_LEGAL", "Choose each feature's required build option before recording these choices.", status_code=409)
     selected = []
+    recorded = dict(existing or {})
     for row in offered:
         if row["feature_id"] not in selections:
             continue
+        if row.get("wheel"):
+            row, = menu([{"canonical_id": row["feature_id"], "display_name": row["name"]}], recorded)
+            recorded[row["feature_id"]] = {"choice": selections[row["feature_id"]]}
         option = next((r for r in row["options"] if r["id"] == selections[row["feature_id"]]), None)
         if option is None:
             raise FoundryError("TABLETOP_LEVEL_NOT_LEGAL", "Choose an offered option for " + row["name"] + ".", status_code=409)

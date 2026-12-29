@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Restricted Power / Material Memory / Sealing Aspect |
 | **Qi Expression** | Primary: Wax Qi · Supporting: Soft-Form Qi, Fire-Melt Qi, Seal Qi, Preservation Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining (via *Wax-Tempered Body* or *Candle-Flesh Body*) |
+| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining (via *Wax-Tempered Body* or *Candle-Flesh Body*), Chakra *(with a teacher)* |
 | **Core Loop** | Coat targets with **Scalding Wax** & **Soft Wax**, lock down with **Wax Seals** & **Set Wax**, capture **Impressions**, and detonate them with **Kindle Wax** |
 
 ### Dao Profile

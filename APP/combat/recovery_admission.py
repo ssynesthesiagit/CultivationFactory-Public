@@ -13,7 +13,8 @@ missing classifications establish nothing. The existing native condition
 producer/reducer/expiry own persistence; this query creates no fact ledger.
 """
 
-CP = {"resource:core.qi", "resource:core.stamina", "resource:core.resonance"}
+from path_keys import CP_POOLS
+CP = CP_POOLS
 
 
 def bonus(ctx, row: dict) -> None:

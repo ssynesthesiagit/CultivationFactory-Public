@@ -100,7 +100,7 @@ test('the paying-pool toast names the sheet control and defines the pools', () =
   const text = playerError({code: 'POWERING_INVALID_POOL', status: 400});
   assert.ok(!/paying pool/i.test(text), `"paying pool" is undefined on this path: ${text}`);
   assert.ok(text.includes('Which pool pays'), `the toast must name the control the player finds: ${text}`);
-  for (const pool of ['Stamina', 'Qi', 'Resonance']) {
+  for (const pool of ['Stamina', 'Qi', 'Resonance', 'Chakra Points']) {
     assert.ok(text.includes(pool), `the toast must say which pools exist: ${text}`);
   }
   assert.ok(text.includes('save again'), `the toast must say what to do next: ${text}`);

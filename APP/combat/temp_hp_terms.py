@@ -134,7 +134,7 @@ def _capture_lifetime(ctx, row):
                 ctx.engine._apply_condition(actor, LIFETIME, ctx.source, ctx.actor.entity_id,
                     expires_on=expires, data={'grant_sequence': grant.sequence,
                     'source_cl': int(ctx.numbers.get('cl') or 0),
-                    'label': 'Temporary Hit Points retain their original source duration'})
+                    'label': 'Temporary HP duration'})
     return capture()
 
 

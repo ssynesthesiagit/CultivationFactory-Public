@@ -455,6 +455,23 @@ def trigger_name(engine: Any) -> str:
     return trigger(engine)[1]
 
 
+def pick_creature(ctx, key, feet, *, include_self=False, enemy_of=None, optional=True, hearing=False, cells=None, exclude=()):
+    """Choose a visible ally in reach, or an enemy beside a struck creature."""
+    from .target_knowledge import can_see
+    from .speech import can_hear_from
+
+    actor, engine = ctx.actor, ctx.engine
+    people = {a.entity_id: a.display_name for a in engine.state.actors.values()
+              if a.active and a.entity_id not in exclude and (a.team_id != actor.team_id) == bool(enemy_of)
+              and (a is not actor or include_self) and a is not enemy_of
+              and (cells is None or a.position in cells)
+              and engine._distance_actor_to_actor(enemy_of or actor, a) <= feet
+              and (can_hear_from(engine, actor, a, ctx.source) if hearing else a is actor or can_see(engine, actor, a))}
+    chosen = people and pick(engine, actor, key, ctx.action.display_name, list(people), labels=people,
+                             subject=enemy_of or actor, optional=optional)
+    return engine.state.actors[chosen[0]] if chosen else None
+
+
 def pick(engine: Any, owner: Any, key: str, name: str, options: list[str], *,
          subject: Any, trigger: str = "", labels: dict[str, str] | None = None,
          preferred: list[str] | None = None, optional: bool = True,
@@ -499,8 +516,12 @@ def help_advantage(ctx: Any, row: dict[str, Any]) -> None:
     if ctx.target is None or ctx.target.team_id == ctx.actor.team_id:
         return
     allies = [a for a in actors_for(ctx.engine, ctx.actor) if a.active
+              and not any(c.data.get("rule", {}).get("no_help") for c in a.conditions.values())
               and a.team_id == ctx.actor.team_id and a.entity_id != ctx.actor.entity_id
               and not (a.summon or {}).get("moves_only")]
+    if feet := row.get("seen_by_ft"):
+        from .stealth import sees
+        allies = [a for a in allies if ctx.engine._distance_actor_to_actor(a, ctx.actor) <= feet and sees(ctx.engine, a, ctx.actor)]
     if not allies:
         return
     if row.get("all"):  # "the first attack roll made by every ally against it"
@@ -511,11 +532,11 @@ def help_advantage(ctx: Any, row: dict[str, Any]) -> None:
     allies.sort(key=lambda a: (ctx.engine.grid.distance_ft(a.position, ctx.target.position), a.entity_id))
     ids = [a.entity_id for a in allies]
     chosen = pick(ctx.engine, ctx.actor, 'help_advantage', 'Help', ids,
-        subject=ctx.target, intent=ctx.intent, automatic=ai_controlled(ctx.engine, ctx.actor),
+        subject=ctx.target, intent=ctx.intent, automatic=bool(row.get("seen_by_ft")) or ai_controlled(ctx.engine, ctx.actor),
         optional=False, labels={a.entity_id: a.display_name for a in allies},
         preferred=ids[:1], trigger=f'{ctx.actor.display_name} distracts {ctx.target.display_name}',
         choose=f'Choose an ally to gain Advantage on its next attack against {ctx.target.display_name} before the start of {ctx.actor.display_name}\'s next turn.',
-        prompt_context={'cost': 'Using Help costs the helper its Action; no cultivation points.'})
+        prompt_context={'cost': 'No action.' if row.get("seen_by_ft") or row.get("free") else 'Using Help costs the helper its Action; no cultivation points.'})
     if not chosen:
         return
     ally = ctx.engine.state.actors[chosen[0]]

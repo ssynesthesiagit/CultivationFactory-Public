@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial Aspect (Acrobatic Chains, Staff Mastery, Borrowed Weapons, Cloud-Leaping & Seventy-Two Tricks) |
 | **Qi Expression** | Primary: Ape-Agility Qi · Supporting: Cloud-Step Qi, Staff-Weight Qi, Trickster Qi, Iron-Ape Body Qi |
-| **Paths** | **Primary:** Body Refining *(via Iron Ape Frame)* · **Conditional:** Qi Cultivation *(Cloud-Skipping Qi)*, Spirit Awakening *(Laughing Soul)* |
+| **Paths** | **Primary:** Body Refining *(via Iron Ape Frame)* · **Conditional:** Qi Cultivation *(Cloud-Skipping Qi)*, Spirit Awakening *(Laughing Soul)* · **Open:** Chakra |
 | **Core Loop** | Trigger an **Opener**, chain acrobatic **Monkey Links**, cash out with a disruptive **Finish** or **Reversal**, and shatter formations as the **Great Sage Equal to Heaven** |
 
 ### Dao Profile
@@ -25,7 +25,7 @@
      - **Laugh:** Target has **Disadvantage** on its next attack roll before the start of your next turn.
      - **Tap:** Deal **`+PB` bonus Bludgeoning damage** and push the target **5 feet**.
      - **Snatch:** Force a Str or Dex save (target's choice) or steal one small unsecured object (pouch, talisman, potion, key) from the target's belt or free hand.
-- **Monkey Ability:** Use **Dexterity** or **Strength** (your choice when learning the Aspect) for Way of the Monkey Save DCs and attacks.
+- **Monkey Ability:** Use **Dexterity** or **Strength** (your choice when learning the Aspect), or your Chakra key ability through Chakra, for Way of the Monkey Save DCs and attacks.
 
 ---
 

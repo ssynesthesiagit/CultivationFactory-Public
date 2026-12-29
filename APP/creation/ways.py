@@ -29,6 +29,9 @@ class Ways:
         """What they could learn."""
         return {key for key, row in self.of(project_id).items() if row["how"] not in CLOSED}
 
+    def taught(self, project_id: str) -> set[str]:
+        return {key for key, row in self.of(project_id).items() if row["how"] == "taught"}
+
     def write(self, project_id: str, key: str, how: str, source: str = "") -> None:
         self.kept.save({**self._page(project_id), "ways": {**self.of(project_id), key: {"how": how, "from": source}}})
 

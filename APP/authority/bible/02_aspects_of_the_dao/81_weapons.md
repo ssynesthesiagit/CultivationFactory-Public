@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial Universal-Arsenal Aspect (Weapon Methods, Rapid Arsenal Switching, Cultivation Conduit Weapons & 32 Classic Wuxia Weapon Profiles) |
 | **Qi Expression** | Primary: Weapon Qi · Supporting: Metal Qi, Killing-Tool Qi, Discipline Qi, Conduit Qi |
-| **Paths** | **Primary:** Body Refining · **Open:** Qi Cultivation, Spirit Awakening |
+| **Paths** | **Primary:** Body Refining · **Open:** Qi Cultivation, Spirit Awakening, Chakra |
 | **Core Loop** | Switch tools smoothly with **Ready the Implement**, trigger tag-matched **Minor & Major Weapon Methods** on hits, attune a **Conduit Weapon** to attack with your Path ability, and dominate exchanges inside **Court of Ten Thousand Weapons** |
 
 ### Dao Profile

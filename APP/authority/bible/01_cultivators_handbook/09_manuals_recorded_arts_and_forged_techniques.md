@@ -12,7 +12,7 @@ A **Manual** (book, jade slip, mural, sword stele, pill ledger, or oral lineage)
   - Works **exactly as written**—you cannot swap its Base Form, elements, or modifiers.
   - **Does NOT grant its underlying Aspect or talent**, and **does NOT count against your maximum Forged Techniques**.
   - Learning a Recorded Art takes **1 trained choice** for the level (using standard training time and the Manual's printed DC—typically `10 + Realm tier` or `DC 22+` for Foundation-grade secret arts).
-  - Once studied, a Manual serves as a valid **Training Aid** if you later train its underlying Aspect or talents.
+  - Once studied, a Manual serves as a valid **Training Aid** if you later train its underlying Aspect or talents. If Chakra access requires a teacher, you still need that instruction.
 - **Jade-Tablet Masterworks:** Complete sect-founding inheritances contain multiple Recorded Arts, philosophy, Method fragments, and secret techniques. Reaching the halfway point grants **`5d100 AP`**; mastering the complete inheritance grants **`10d100 AP`**.
 
 ---
@@ -55,7 +55,7 @@ Starting at **Foundation Realm (CL 5+)**, you can combine Aspects and talents yo
 | **Ritual** | Varies | 1 | Non-combat or 10-minute preparation art |
 
 2. **Attach Primary & Secondary Aspect Effects:**
-   - **Primary Aspect Effect:** Pick one base ability or talent you know—its dice, damage type, and save form the core payload. The technique starts at the Base Form's Start CP or at what this ability costs on its own, whichever is higher; a point of Focus, Qi, or Stamina counts as 1 CP.
+   - **Primary Aspect Effect:** Pick one base ability or talent you know—its dice, damage type, and save form the core payload. The technique starts at the Base Form's Start CP or at what this ability costs on its own, whichever is higher; each point of Focus, Qi, Stamina or Resonance and each Chakra Point counts as 1 CP.
    - **Secondary Aspect Effects:** Add principles from other Aspects you know (**`+1 Complexity`** each). Secondary Aspects add their conditions and their damage: the dice and modifiers of all the arts are added together, and the whole blow deals one damage type of your choice from any of them. A Secondary Aspect that brings damage also adds its own cost, counted the same way. Recommended max Aspects: Mortal 1, Foundation 2, Core Formation 3, Nascent Soul 4, Immortal 4.
 3. **Add Augments:**
    - **Basic Augments (`+1 Complexity`, `+1 CP` each):**

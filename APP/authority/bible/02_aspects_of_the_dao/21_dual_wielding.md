@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial Aspect (Paired Weapons, Alternating Pressure, Twin Guards & Blade Cyclones) |
 | **Qi Expression** | Primary: Paired-Weapon Qi · Supporting: Rhythm Qi, Metal Qi, Mirror Qi |
-| **Paths** | **Primary:** Body Refining *(via Split-Meridian Coordination)* · **Open:** Qi Cultivation, Spirit Awakening |
+| **Paths** | **Primary:** Body Refining *(via Split-Meridian Coordination)* · **Open:** Qi Cultivation, Spirit Awakening · **Foreign:** Chakra |
 | **Core Loop** | Wield a **Qualifying Pair** for **Balanced Defense**, alternate **Lead** and **Answering** blows to trigger **Paired Rhythm** Focus recovery, enhance **Paired Strikes** with **Pair** secondary effects, and overwhelm foes with twin-moon cyclones |
 
 ### Dao Profile

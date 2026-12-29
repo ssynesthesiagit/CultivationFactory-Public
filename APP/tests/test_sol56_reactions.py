@@ -99,12 +99,19 @@ def test_bloodletting_on_saved_factory_opportunity_hit(tmp_path, monkeypatch, us
         assert paid[0]["payload"]["amount"] == 1
     damage = [e for e in events if e["event_type"] == "DAMAGE_COMMITTED"
               and e["actor_id"] == IDS[0] and IDS[2] in e["target_ids"]]
-    necrotic = [e for e in damage if e["payload"].get("damage_type") == "NECROTIC"]
-    # The hit's 2d8 (CL 10+) plus, on a failed save, the PB burn at the start of the target's next turn.
-    assert len(necrotic) == 2 * int(use)
+    # The 2d8 belongs to the opportunity hit. Only the start-of-turn burn is separate.
+    assert len(damage) == 1 + int(use)
+    blow = damage[0]["payload"]
     if use:
-        assert 2 <= necrotic[0]["payload"]["hp_damage"] <= 16
-        assert necrotic[-1]["payload"]["hp_damage"] == 4
+        base, added = blow["damage_components"]
+        assert base["damage_type"] == "SLASHING" and base["amount"] > 0
+        assert added["source_id"] == paid[0]["source_definition_id"]
+        assert added["damage_type"] == "NECROTIC" and 2 <= added["dealt"] <= 16
+        assert blow["hp_damage"] == base["amount"] + added["dealt"]
+        burn = damage[1]["payload"]
+        assert (burn["damage_type"], burn["hp_damage"]) == ("NECROTIC", 4)
+    else:
+        assert blow["damage_type"] == "SLASHING" and blow["hp_damage"] > 0
     saves = [e for e in events if e["event_type"] == "SAVE_ROLLED" and e["actor_id"] == IDS[2]]
     assert len(saves) == int(use)
     after_hit = next(s["actors"] for s in result["mechanics_states"] if s["step"] == prompt["step"] + 1)
@@ -124,7 +131,6 @@ def test_bloodletting_on_saved_factory_opportunity_hit(tmp_path, monkeypatch, us
     total_damage = sum(e["payload"]["hp_damage"] for e in events
                        if e["event_type"] == "DAMAGE_COMMITTED" and IDS[2] in e["target_ids"])
     assert before[IDS[2]]["current_hp"] - after[IDS[2]]["current_hp"] == total_damage
-    assert any(e["payload"]["damage_type"] == "SLASHING" and e["payload"]["hp_damage"] > 0 for e in damage)
     assert after[IDS[2]]["current_hp"] < before[IDS[2]]["current_hp"]  # base hit survives either choice
     assert not after_hit[IDS[0]]["reaction_available"]
 

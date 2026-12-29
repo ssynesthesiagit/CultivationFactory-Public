@@ -12,6 +12,7 @@ transient replay enrichment. Replay does not invoke these subscribers.
 """
 from __future__ import annotations
 
+from path_keys import BY_SHORT_NAME, CP_POOLS, PATHS
 from fnmatch import fnmatchcase
 import re
 from dataclasses import replace
@@ -1122,8 +1123,9 @@ def path_pool(engine: Any, item: Any) -> str | None:
     from .roll_modifiers import cp_pool
 
     source = str(item.source_definition_id)
-    for words, pool in ((("path.body",), "stamina"), (("path.qi",), "qi"), (("path.spirit", "tradition.spirit"), "resonance")):
-        if any(word in source for word in words):
+    for name, key in BY_SHORT_NAME.items():
+        pool = PATHS[key]["pool"]
+        if f"path.{name.lower()}" in source or f"tradition.{name.lower()}" in source:
             return f"resource:core.{pool}"
     user = engine.state.actors.get(item.source_actor_id)
     return cp_pool(user) if user is not None else None
@@ -1175,7 +1177,7 @@ def _dc(ctx: Any, item: Any, check: dict[str, Any]) -> int:
     return cultivation_dc(ctx.engine, source) if source is not None else 15
 
 
-_CP = {"resource:core.qi", "resource:core.stamina", "resource:core.resonance"}
+_CP = CP_POOLS
 
 
 def pattern_dc(engine: Any, action: Any, cl: int, save_dc: int) -> int:
@@ -1602,6 +1604,9 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
     from . import typed_executor
     from .area_safety import resists_cleansing
 
+    if grip := eff.get("remember_holders"):
+        ctx.damage_cache["holders"] = [c.source_actor_id for c in ctx.actor.conditions.values()
+                                       if c.condition_id == typed_executor.CONDITION_PREFIX + grip]
     if "source_cl_at_most_mine" in eff or eff.get("source_cl_below_mine"):  # at_most false: only what a higher Cultivation Level put there
         eff = {**eff, "max_source_cl": int(ctx.numbers.get("cl") or 1) + int(eff.get("source_cl_over") or 0) - bool(eff.get("source_cl_below_mine"))}
     check = eff.get("check")

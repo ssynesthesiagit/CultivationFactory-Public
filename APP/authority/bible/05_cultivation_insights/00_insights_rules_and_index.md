@@ -31,6 +31,6 @@ Every cultivator gains an **Ability Score Improvement or Cultivation Insight** c
 
 ## 3. Compendium Organization
 
-This book catalogs all **547 unique selectable Cultivation Insights** in Tianxia across two chapters (218 in Chapter 1, 329 in Chapter 2):
-- **Chapter 1 — Path & General Cultivation Insights:** Qi Cultivation Insights (General, Martial/Domain Armament, Elemental, Golden Core & Nascent Soul, Preparation, Imperial Training, Cross-Aspect, Bloodline, Forbidden, Secret-Law, Tribulation), Body Refining Insights (General, Internalizing Power Aspects, Might/Hybrid Aspects, Advanced Subpath), and Spirit Awakening General Insights.
+This book catalogs all **582 unique selectable Cultivation Insights** in Tianxia across two chapters (238 in Chapter 1, 344 in Chapter 2):
+- **Chapter 1 — Path & General Cultivation Insights:** Qi Cultivation Insights (General, Martial/Domain Armament, Elemental, Golden Core & Nascent Soul, Preparation, Imperial Training, Cross-Aspect, Bloodline, Forbidden, Secret-Law, Tribulation), Body Refining Insights (General, Internalizing Power Aspects, Might/Hybrid Aspects, Advanced Subpath), Spirit Awakening General Insights, and Chakra Insights.
 - **Chapter 2 — Aspect Cultivation Insights:** Every Aspect-specific Cultivation Insight grouped alphabetically from **Air** through **Weapons**.

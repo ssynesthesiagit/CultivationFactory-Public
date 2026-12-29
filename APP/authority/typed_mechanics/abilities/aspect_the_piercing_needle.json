@@ -951,7 +951,7 @@
   },
   "effects": [
    {
-    "type": "damage",
+    "type": "extra_damage",
     "applies_to": "target",
     "dice": {
      "count": 3,
@@ -959,7 +959,8 @@
     },
     "damage_types": [
      "force"
-    ]
+    ],
+    "on_hit_bonus": null
    },
    {
     "type": "end_effect",

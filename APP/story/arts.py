@@ -8,6 +8,7 @@ from __future__ import annotations
 from functools import lru_cache
 import re
 
+from path_keys import POOLS, POOL_NAMES, CORE_IDS
 from combat.body_variants import inward_line
 from creation.ways import CLOSED
 from factory_authoring.record_display import record_display
@@ -17,6 +18,41 @@ from .world import clock_label
 
 RECORD = mortal.APP / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json"
 TOLD = {  # the arts that a path brings by itself, in the words of a story
+    "open_palm": "They strike with the heel of an open hand, hard enough to crack a board.",
+    "chakra_response": "When their strength or judgement fails them they can draw on a Wheel and try to hold on.",
+    "pulse_reading": "They can tell at a glance how badly somebody is hurt and what ails them.",
+    "vital_assimilation": "After a short rest they have strength to spare. At the start of a fight their first Wheel turns at once.",
+    "first_breath": "On the first turn of a Wheel they can take a quick step or help somebody to their feet.",
+    "rising_and_falling": "Turning a higher Wheel gives them a step and a blow. Turning a lower one steadies them or a friend nearby.",
+    "vital_grounding": "They bear poison, sickness and hard travel well and can stop a friend nearby from being thrown down.",
+    "deep_pulse_reading": "They can see what a body can withstand and how much strength it has left, and point out a weak spot to a friend.",
+    "living_circuit": "Changing Wheels hardens them against blows. From either end they can go through a middle Wheel to the far end in one go.",
+    "stable_wheel_circuit": "Their blows hit harder after a turn. From one end to the other they give a friend a chance to strike or get clear.",
+    "open_wheel_authority": "Once in a round they can turn a Wheel while doing something else.",
+    "inner_mandala": "It takes a great deal to frighten them, charm them, freeze them in place or take over their body.",
+    "name_held_in_the_body": "They can shake off a hold on the mind. By calling their friends by name they can bring them all through a turn together.",
+    "living_mandala": "They have stopped ageing. Strength comes back with every turn in a fight and the Wheel at the centre turns for free.",
+    "sink_the_heel": "They plant a foot to steady everyone around them, or take a blow and trap the other foot under theirs.",
+    "banyan_stance": "On solid ground they cannot be budged and can take a blow for a neighbour.",
+    "the_temple_stays": "They stamp and roots catch their enemies by the legs.",
+    "slip_the_net": "They slip through a crowd of enemies and can trade places with a friend or take one along.",
+    "ebb_tide": "They and the friend they take along can slip out of a hold and get to their feet.",
+    "carry_them_ashore": "Every friend nearby gets up, healed and free to slip through the enemy line.",
+    "stoke_the_coals": "They blow on their knuckles and hit with fire. The flame can leap to a second enemy.",
+    "burn_the_venom": "They reach three paces with a burning fist and can drive poison out of their own body through the blow.",
+    "open_the_kiln": "They breathe white fire that drives a whole rank back.",
+    "share_the_beat": "They lend a friend strength against a blow and can take the hurt upon themselves.",
+    "second_pulse": "The friend they protect can stand again. They can give some of their own strength to bring a fallen friend round.",
+    "beat_for_two": "They catch a friend at the point of falling, heal them and bear the next blow together.",
+    "halt": "A shout gets a friend moving or leaves an enemy too shaken to strike back.",
+    "voice_of_the_drum": "They can stop a runner with a shout at the first step.",
+    "down_on_your_knees": "A single order can knock a crowd flat and leave them too dazed to get up.",
+    "tigers_mark": "They pick out a gap in cover and take the shot themselves or show a friend where to aim.",
+    "watch_the_reeds": "They know what moves near them even in the dark. As the quarry starts to move they can strike.",
+    "the_last_hiding_place": "They hurt somebody with a look. Even if the quarry turns invisible every friend can still see them.",
+    "still_the_mind": "They steady a friend against danger. Two who face the same harm can draw on each other’s luck.",
+    "clear_sky": "They bear attacks on the mind well and can help a friend through danger without a scratch.",
+    "call_the_name": "They call their friends to mind and break the hold of fear, charms and possession on everyone close by.",
     "iron_fist": "Bare hands and feet hit like iron tools and break bone, plank and brick.",
     "stomping_step": "One stamp of the foot carries them across a room, or out of a crowd that had closed on them.",
     "stamina_guard": "They harden where a blow lands, and it does less than it should.",
@@ -86,8 +122,8 @@ def art(key: str, paths: tuple = (), insights: tuple = ()) -> dict:
     if key not in mechanics:  # learned a second time, as a version of an Aspect lets one do
         return art(key.split("#")[0], paths, insights) | {"key": key}
     one, text, inward = mechanics[key], record_display(key)["text"], inward_line(key, paths, insights) or ""
-    paid = [part for part in (one.get("cost") or [[]])[0] if part["resource"] in ("cp", "qi", "stamina", "resonance")]
-    return {"key": key, "name": titled(one["name"]), "cost": sum(part["amount"] or 2 for part in paid), "of": next((part["resource"].title() for part in paid if part["resource"] != "cp"), ""), "aspect": one.get("aspect_id"), "text": f"{inward}\n{text}".strip(), "about": TOLD.get(key.rpartition(".feature.")[2]) or short(text, one["name"]), "inward": inward,
+    paid = [part for part in (one.get("cost") or [[]])[0] if part["resource"] in ("cp", *POOLS.values())]
+    return {"key": key, "name": titled(one["name"]), "cost": sum(part["amount"] or 2 for part in paid), "of": next((POOL_NAMES[CORE_IDS[part["resource"]]] for part in paid if part["resource"] != "cp"), ""), "aspect": one.get("aspect_id"), "text": f"{inward}\n{text}".strip(), "about": TOLD.get(key.rpartition(".feature.")[2]) or short(text, one["name"]), "inward": inward,
             "harms": any(part["type"] in ("attack", "save", "damage") for part in one.get("effects") or [])}
 
 

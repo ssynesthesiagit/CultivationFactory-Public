@@ -1,8 +1,8 @@
 # Chapter 7: Aspects, Talents & Training
 
-Aspects are the combat and utility engine of Tianxia. While your Path supplies your body, Qi pool, and Realm architecture, your **Aspects** and **Talents** define what you actually do on the battlefield and in the world.
+Aspects are the combat and utility engine of Tianxia. While your Path supplies your body, CP pool, and Realm architecture, your **Aspects** and **Talents** define what you actually do on the battlefield and in the world.
 
-For the full rules of all 85 Aspects—rebalanced to the high-power xianxia standard—see **Book 2: Aspects of the Dao**.
+For the full rules of all 90 Aspects—rebalanced to the high-power xianxia standard—see **Book 2: Aspects of the Dao**.
 
 ---
 
@@ -56,7 +56,7 @@ Roll when you begin a trained choice:
 Choose **Intelligence** (scriptures, formations, alchemy, technical forms) or **Wisdom** (meditation, body feel, spirit listening, Dao intuition).
 
 ### Training Check & DC
-At the end of the training period, make a **Cultivation Check** (`d20 + PB + Path Key Ability Modifier`):
+At the end of the training period, make a **Cultivation Check** (`d20 + PB + Path Key Ability Modifier`). For Chakra, use the Constitution or Wisdom modifier chosen at initiation.
 - **Training a Talent in a Known Aspect:** `DC = 10 + number of talents you already know in that Aspect`
 - **Opening a New Aspect:** `DC = 10 + 1d4 + number of distinct Aspects you already know` *(roll the 1d4 at check time)*
 
@@ -75,6 +75,7 @@ Clear manuals, master teachers, sect libraries, matching Methods or Foundations,
 Every Aspect in *Book 2: Aspects of the Dao* lists three Path access tiers:
 - **Primary / Open Path:** Learn directly through normal creation or training.
 - **Conditional Path:** Learn through a matching Path Synergy, Optional Variant, Cultivation Insight, bloodline, or GM-approved scripture.
+- **Chakra:** A teacher entry requires instruction from someone who knows that Aspect. A manual can open the Journal entry, but you still need the teacher. Except for your Background Aspect, Foreign Aspects require another Path to learn and power. At creation, your Method teacher can teach you a Sect-Trial Aspect from Open or With a teacher. See Chapter 6A for the lists. Wheels cost no trained choices.
 - **Restricted, Secret, & Forbidden Aspects:** Aspects like *Way of Unmaking*, *Way of the Daemon*, *Way of Hunger*, *Way of Formations*, *Way of the Source*, or *Way of Wax* require appropriate story access, a teacher/scripture, or GM approval.
 - **Body Refining Internalization:** Power and Elemental Aspects used through Body Refining express internally (touch, strikes, breath, aura, held weapons) unless a Variant or Insight grants external projection. Martial Aspects work at full printed range through physical skill and weapons.
 

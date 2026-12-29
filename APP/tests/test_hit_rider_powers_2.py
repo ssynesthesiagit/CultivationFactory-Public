@@ -82,7 +82,9 @@ def test_hit_riders():
         if condition:
             assert has(f.foe, condition), feature
         if "cutting_current" in feature:
-            assert any(e.event_type == "DAMAGE_COMMITTED" and e.payload.get("damage_type") == "SLASHING" for e in f.e.events[since:]), feature
+            blow, = [e.payload for e in f.e.events[since:] if e.event_type == "DAMAGE_COMMITTED"]
+            extra, = [p for p in blow["damage_components"] if p.get("source_id") == feature]
+            assert (extra["damage_type"], extra["dealt"]) == ("SLASHING", 1)
         if "shove_cut" in feature:
             assert f.foe.position.x == 2, "pushed 10 ft"
         if "part_breaker" in feature:

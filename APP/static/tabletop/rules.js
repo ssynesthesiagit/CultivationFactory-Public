@@ -281,7 +281,8 @@ export function actionTipCard(row, options = {}) {
 //   - a line the owner wrote as a quotation (in-world flavour) sits behind a small "Lore" toggle, in place.
 // Invariant: the text content, with Lore expanded, equals the printed text.
 const TRIGGER_START = /(?:(?:On an? |On the )?(?:[Ff]ailed|[Ss]uccessful) (?:[Ss]ave|[Ss]aving [Tt]hrow|[Cc]heck)s?\s*[:,]|On an? (?:hit|miss|success|failure|failed save|successful save)\s*[:,]|(?:Hit|Miss|Success|Failure)\s*:|If\b[^.,:;]{1,90},|When\b[^.,:;]{1,90},|Whenever\b[^.,:;]{1,90},|At the (?:start|end) of\b[^.,:;]{1,60},|Once per\b[^.,:;]{1,40}[,:])/;
-const EMPHASIS = /(\b\d+d\d+(?:\s*[+\u2212-]\s*\d+)?\b|\bDC\s*\d+\b|\b\d+(?:[-\s](?:foot|feet|ft)\b)|\b\d+\s+(?:minutes?|hours?|rounds?|turns?|days?)\b|\b\d+\s+(?:CP|Qi|Stamina|Resonance)\b|[+\u2212-]\d+\b)/g;
+import {PATH_POOLS} from "./newcomer-data.js?v=olddata1";
+const EMPHASIS = new RegExp(String.raw`(\b\d+d\d+(?:\s*[+\u2212-]\s*\d+)?\b|\bDC\s*\d+\b|\b\d+(?:[-\s](?:foot|feet|ft)\b)|\b\d+\s+(?:minutes?|hours?|rounds?|turns?|days?)\b|\b\d+\s+(?:CP|${Object.values(PATH_POOLS).join("|")})\b|[+\u2212-]\d+\b)`, "g");
 
 // Text nodes and <b> elements for one printed line: a leading trigger in bold, numbers in bold. No word changes.
 export function emphasise(doc, text) {

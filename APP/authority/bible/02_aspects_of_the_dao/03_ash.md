@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Power / Elemental / Remnant Aspect |
 | **Qi Expression** | Primary: Remnant Qi · Supporting: Fire-Residue Qi, Death Qi, Earth-Burial Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining (via *Ashen Body* or *Cinder-Flesh*) |
+| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining (via *Ashen Body* or *Cinder-Flesh*), Chakra *(with a teacher)* |
 | **Core Loop** | Spread **Ash Terrain**, mark foes with **Ashen Brand**, smother healing and Reactions, and harvest **Remnants** to fuel bursts |
 
 ### Dao Profile

@@ -174,6 +174,13 @@ def representative(engine, actor, action, candidate, *, intent=None):
     # normal filter to reject and explain when none of them can pass.
     if action_vetoed(engine, actor, action) or target_vetoed(engine, actor, candidate, action):
         return candidate
+    if action.parameters.get('wall_attack'):
+        from .effect_cover import stats
+        from .zones import typed_zones
+        from .read_queries import shared_query
+        # Without an attackable section every square has the same refusal.
+        if not shared_query(engine, ('attackable_wall',), lambda: any(stats(z) for z in typed_zones(engine))):
+            return candidate
     if square_vetoed(engine, actor, candidate, action):
         return None
     return engine._candidate(candidate.kind, actor, action.source_definition_id,

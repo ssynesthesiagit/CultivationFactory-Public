@@ -1,17 +1,19 @@
 # Chapter 3: Paths, Resources & Multi-Pathing
 
-A **Path** is your core cultivation chassis from CL 1 through CL 20. Tianxia has three orthodox Paths, and every character begins with all three tracked independently at level 0 until initiated through a Method.
+A **Path** is your core cultivation chassis from CL 1 through CL 20. Tianxia has four orthodox Paths, and every character begins with all four tracked independently at level 0 until initiated through a Method.
 
 | Path | Key Ability | Hit Die | Resource (CP) | Armor Training | Weapon Training |
 |---|---|---:|---|---|---|
 | **Body Refining** | Strength, Dexterity, or Constitution *(chosen once)* | d12 | **Stamina** | Light, Medium, Shields | Simple & Martial weapons |
 | **Qi Cultivation** | Intelligence or Charisma *(chosen once)* | d8 | **Qi** | Light armor | Simple weapons |
 | **Spirit Awakening** | Wisdom | d8 | **Resonance** | None | Simple weapons |
+| **Chakra** | Constitution or Wisdom *(chosen once)* | d10 | **Chakra Points** | Light, Medium, Shields | Simple & Martial weapons |
 
 ### Path Skill Lists (Choose 2 Nonduplicate Skills Per Attained Path)
 - **Body Refining:** Acrobatics, Athletics, Intimidation, Perception, Survival
 - **Qi Cultivation:** Arcana, History, Insight, Investigation, Medicine, Nature, Perception, Persuasion, Religion
 - **Spirit Awakening:** Deception, Insight, Investigation, Medicine, Perception, Persuasion, Religion
+- **Chakra:** Athletics, Insight, Medicine, Nature, Perception, Performance, Survival
 
 ---
 
@@ -21,9 +23,10 @@ Each Path interacts with the world differently:
 - **Body Refining** turns power inward. Unless a specific talent, variant, Insight, or item explicitly allows external projection, Body Refining abilities originate from your body, breath, strikes, movement, or held weapons. *(Martial Aspect ranged attacks like thrown axes or bows use physical skill, not projected Qi.)*
 - **Qi Cultivation** refines and projects external energy through techniques, Domain Armaments, Fields, Formations, talismans, and artifacts.
 - **Spirit Awakening** works through soul authority, perception, vows, spiritual pressure, exorcism, bonded spirits, and Domains.
+- **Chakra** turns power through seven Wheels. Techniques begin in your body, breath, voice, gaze, or held weapon.
 
 ### Saving Throws
-None of the three orthodox Paths grant permanent saving throw proficiencies. Instead, each Path grants an active defensive Response at CL 1 (**Tempered Response**, **Cultivated Response**, or **Soulward Response**) that lets you add your Proficiency Bonus to failed saves or resist effects under its printed trigger. Adding PB this way does not stack with actual saving throw proficiency from another source.
+None of the four orthodox Paths grant permanent saving throw proficiencies. Instead, each Path grants an active defensive Response at CL 1 (**Tempered Response**, **Cultivated Response**, **Soulward Response**, or **Chakra Response**) that lets you add your Proficiency Bonus to failed saves or resist effects under its printed trigger. Adding PB this way does not stack with actual saving throw proficiency from another source.
 
 ---
 
@@ -32,9 +35,10 @@ None of the three orthodox Paths grant permanent saving throw proficiencies. Ins
 ### Hit Points (Single Track)
 You have **one Hit Point and Hit Die progression** at your **Overall CL**, using the **largest Hit Die** among the Paths you have attained above level 0:
 - **Body Refining (d12):** `12 + CON mod` at CL 1, then `1d12` (or `7`) `+ CON mod` per CL.
+- **Chakra (d10):** `10 + CON mod` at CL 1, then `1d10` (or `6`) `+ CON mod` per CL.
 - **Qi Cultivation / Spirit Awakening (d8):** `8 + CON mod` at CL 1, then `1d8` (or `5`) `+ CON mod` per CL.
 - Minimum +1 HP gained per CL.
-- If a d8 character later attains Body Refining, immediately raise maximum HP by `4 + 2 × (Overall CL - 1)` to match the d12 track. Do not reroll past Hit Dice.
+- When a new Path raises your largest Hit Die, add `2 + (Overall CL − 1)` to maximum HP per step from d8 to d10 to d12. Going straight from d8 to d12 adds `4 + 2 × (Overall CL - 1)`. Do not reroll past Hit Dice.
 
 ### Maximum CP Pools (Tracked Separately Per Path)
 Each Path you attain above level 0 has its own separate CP pool calculated from **that Path's attained level**:
@@ -44,6 +48,7 @@ Each Path you attain above level 0 has its own separate CP pool calculated from 
 | **Body Refining (Stamina)** | `Body CL × STR, DEX, or CON modifier` *(minimum 0)* |
 | **Qi Cultivation (Qi)** | `Qi CL × INT or CHA modifier` *(minimum `2 × Qi CL`)* |
 | **Spirit Awakening (Resonance)** | `Spirit CL × WIS modifier` *(minimum `2 × Spirit CL`)* |
+| **Chakra (Chakra Points)** | `Chakra CL × chosen CON or WIS modifier` *(minimum 0)* |
 
 Methods, Foundations, Insights, and items modify maximum CP only where explicitly stated.
 
@@ -58,12 +63,13 @@ Methods, Foundations, Insights, and items modify maximum CP only where explicitl
 | **Body Refining** | Recover half max Stamina (rounded down); usable **twice** per Long Rest | Full Stamina | Full Stamina |
 | **Qi Cultivation** | Recover Qi equal to **Qi CL**; usable **once** per Long Rest | Half max Qi (rounded down) | Full Qi |
 | **Spirit Awakening** | Recover Resonance equal to **Spirit CL**; usable **once** per Long Rest | Half max Resonance (rounded down) | Full Resonance |
+| **Chakra** | Recover half max Chakra Points (rounded down), **twice** per Long Rest | Full Chakra Points | Full Chakra Points |
 
 One 2-hour Full Cultivation Session restores **all** active Path pools if your practice covers each Path.
 
 ### Powering Path (Multi-Path Characters)
 - Path features always spend their own Path's pool.
-- Abilities that name Stamina, Qi, or Resonance must use that pool.
+- Abilities that name Stamina, Qi, Resonance, or Chakra Points must use that pool.
 - For generic CP abilities (such as Aspect talents or Forged Techniques), record which legal Path powers it when you learn or create it. You cannot split a single activation's cost across two pools unless an ability explicitly says so.
 
 ---
@@ -71,10 +77,10 @@ One 2-hour Full Cultivation Session restores **all** active Path pools if your p
 ## Independent Multi-Path Cultivation
 
 Tianxia uses a **gestalt-style independent Path model**:
-1. **All three Paths exist at level 0.** You advance a Path from 0 to 1 through a legal **Method initiation** (never by inventing a level-0 AP cost).
-2. **Each Path tracks its own attained level** (for example, `Qi 5 / Body 2 / Spirit 0`).
+1. **All four Paths exist at level 0.** You advance a Path from 0 to 1 through a legal **Method initiation** (never by inventing a level-0 AP cost).
+2. **Each Path tracks its own attained level** (for example, `Qi 5 / Body 2 / Spirit 0 / Chakra 0`).
 3. **Overall CL equals your highest attained Path level.** Overall CL drives your Proficiency Bonus, Realm, Hit Points, Ability Cap, Concentration Limit, Level Talents (`n + 2`), Trained Choices (up to 3 per new highest CL), ASI/Insight milestones (CL 4, 8, 12, 16, 19), Foundation access (CL 5+), and Immortal Arts (CL 15+).
-4. **Each Path grants its own Path features and Subpath** at its own attained levels (Subpath chosen at Path level 3; tiers at 6, 10, 14, and 18).
+4. **Each Path grants features at its own attained levels.** Choose a Subpath at Path level 3 with tiers at 6, 10, 14, and 18. Chakra opens Wheels at 1, 5, 10, 15, and 20 instead.
 5. **No duplicate stacking.** If two Paths grant the same universal benefit (such as Extra Attack or adding PB to a saving throw), take the stronger version rather than stacking them.
 6. **Catching up a lower Path does not repeat character-level grants.** If you are `Qi 5 / Body 2` and raise Body to 4, you gain Body's CL 3 Subpath and CL 4 Body state, but you do *not* get a second CL 4 ASI/Insight or extra Level Talents.
 
@@ -126,25 +132,25 @@ Reaching the required AP makes you **eligible** for breakthrough—it is not aut
 
 ## Core Path Feature Schedules (Summary)
 
-Full feature rules are in Chapters 4, 5, and 6. Character-level ASI/Insight milestones (CL 4, 8, 12, 16, 19) are gained once per character.
+Full feature rules are in Chapters 4, 5, 6, and 6A. Character-level ASI/Insight milestones (CL 4, 8, 12, 16, 19) are gained once per character.
 
-| Path Level | Body Refining | Qi Cultivation | Spirit Awakening |
-|---:|---|---|---|
-| **1** | Tempered Response, Unarmored Defense (`10 + key mod + PB`), Iron Fist (`STR/DEX/CON`), Stomping Step | Cultivated Response, Qi Sensing, Qi Technique Potency | Soul Anchor, Soulward Response, Spiritual Sense, Mind Spike |
-| **2** | Stamina Guard | Meridian Regulation | Soul Gaze |
-| **3** | **Body Subpath** | **Qi Subpath** | **Spirit Awakening Subpath** *(Spirit Tradition)* |
-| **5** | Extra Attack, Body Tempering, Refined Iron Fist | Qi Armor (`+5 AC`) | Domain Pressure |
-| **6** | **Subpath Feature** | **Subpath Feature** | **Tradition Feature** |
-| **7** | Meridian Reinforcement | Featherfall | Astral Projection |
-| **9** | Iron Voice | Domain Armament | Soul Vessel |
-| **10** | Core Tempering Expression, **Subpath Feature** | Golden Core Form, **Subpath Feature** | **Tradition Feature** |
-| **11** | Extra Attack Improvement | Golden Core Efficiency | Soul Armor |
-| **13** | Indomitable Body | Domain Armament Link | Spiritual Exorcism |
-| **14** | **Subpath Feature** | **Subpath Feature** | **Tradition Feature** |
-| **15** | Blood Pump | Nascent Soul | Domain Manifestation |
-| **17** | Extra Attack Improvement, Heavenly Fist, Perfected Core Tempering | Nine Heavens Gaze, Perfected Golden Core, Domain Armament Upgrade *(Domain Armament damage increase)* | Soul Splitting |
-| **18** | **Subpath Feature** | **Subpath Feature** | **Tradition Feature** |
-| **20** | Immortal Body, Second Core Tempering Expression | Immortal of Qi, Second Golden Core Form | Immortal Spirit |
+| Path Level | Body Refining | Qi Cultivation | Spirit Awakening | Chakra |
+|---:|---|---|---|---|
+| **1** | Tempered Response, Unarmored Defense (`10 + key mod + PB`), Iron Fist (`STR/DEX/CON`), Stomping Step | Cultivated Response, Qi Sensing, Qi Technique Potency | Soul Anchor, Soulward Response, Spiritual Sense, Mind Spike | Chakra Awakening, Open Palm, Chakra Response, Primary Wheel, First Breath, Pulse Reading, Embodied Chakra Practice |
+| **2** | Stamina Guard | Meridian Regulation | Soul Gaze | Vital Assimilation |
+| **3** | **Body Subpath** | **Qi Subpath** | **Spirit Awakening Subpath** *(Spirit Tradition)* | **Deepen your Primary Wheel** |
+| **5** | Extra Attack, Body Tempering, Refined Iron Fist | Qi Armor (`+5 AC`) | Domain Pressure | Second Wheel, Retained Wheel Foundation, Rising and Falling, Extra Attack (2), Chakra Forging |
+| **6** | **Subpath Feature** | **Subpath Feature** | **Tradition Feature** | **Deepen your Foundation Wheel** (or your other Wheel if the first is already Deepened) |
+| **7** | Meridian Reinforcement | Featherfall | Astral Projection | Vital Grounding |
+| **9** | Iron Voice | Domain Armament | Soul Vessel | Deep Pulse Reading |
+| **10** | Core Tempering Expression, **Subpath Feature** | Golden Core Form, **Subpath Feature** | **Tradition Feature** | Third Wheel, Living Circuit |
+| **11** | Extra Attack Improvement | Golden Core Efficiency | Soul Armor | Stable Wheel Circuit |
+| **13** | Indomitable Body | Domain Armament Link | Spiritual Exorcism | Open Wheel Authority |
+| **14** | **Subpath Feature** | **Subpath Feature** | **Tradition Feature** | **Deepen all Open Wheels** |
+| **15** | Blood Pump | Nascent Soul | Domain Manifestation | Fourth and fifth Wheels, Inner Mandala |
+| **17** | Extra Attack Improvement, Heavenly Fist, Perfected Core Tempering | Nine Heavens Gaze, Perfected Golden Core, Domain Armament Upgrade *(Domain Armament damage increase)* | Soul Splitting | Name Held in the Body, improved Living Circuit and Stable Wheel Circuit |
+| **18** | **Subpath Feature** | **Subpath Feature** | **Tradition Feature** | **First Apex (Primary or Foundation Wheel)** |
+| **20** | Immortal Body, Second Core Tempering Expression | Immortal of Qi, Second Golden Core Form | Immortal Spirit | Last two Wheels, Living Mandala, second Apex, Mandala Center |
 
 ---
 

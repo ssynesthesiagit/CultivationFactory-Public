@@ -4,6 +4,8 @@ from __future__ import annotations
 from collections import Counter
 from dataclasses import dataclass, field
 
+from path_keys import BODY_REFINING
+
 
 @dataclass(slots=True)
 class Exchange:
@@ -153,7 +155,7 @@ class Exchange:
                 log.block[target] = max(log.block[target], stopped)
                 # This public technique always costs stamina. Its user's
                 # remaining pool and their actual spend stay private.
-                if stopped and defence == "tianxia.path.body_refining.feature.stamina_guard":
+                if stopped and defence == BODY_REFINING + ".feature.stamina_guard":
                     log.paid_guard.add(target)
                 if stopped and who == me:
                     log.attempted[art, target] = 0

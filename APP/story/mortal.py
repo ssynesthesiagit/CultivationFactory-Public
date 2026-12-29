@@ -296,7 +296,8 @@ def rung(level: int) -> str:
 
 def key(data: dict) -> str:
     """The ability that somebody's path will rest on when they wake; of several, the best."""
-    return max({"Body Refining": ("STR", "DEX", "CON"), "Qi Cultivation": ("INT", "CHA"), "Spirit Awakening": ("WIS",)}[data["path"]], key=data["abilities"].get)
+    from path_keys import BY_NAME, key_options
+    return max(key_options(BY_NAME[data["path"]]), key=data["abilities"].get)
 
 
 def body(data: dict) -> dict:
@@ -395,8 +396,8 @@ def cling(one: dict) -> dict:
 
 
 def drained(one: dict) -> bool:
-    """Whether sleep alone leaves something open: it brings back half of what qi or resonance there is room for, and all of a body's strength."""
-    return any(gone > one["body"]["pools"][pool] // 2 for pool, gone in one["data"].get("spent", {}).items() if pool != "Stamina")
+    """Whether sleep alone leaves something open: it brings back half of what qi or resonance there is room for, and all the strength of the body and its Wheels."""
+    return any(gone > one["body"]["pools"][pool] // 2 for pool, gone in one["data"].get("spent", {}).items() if pool not in ("Stamina", "Chakra Points"))
 
 
 def sits(one: dict, hours: int) -> bool:
@@ -410,7 +411,7 @@ def sits(one: dict, hours: int) -> bool:
 
 
 def rest(one: dict, long: bool) -> None:
-    """A night, with the meditation that goes with it, brings everything back but one step of exhaustion, and what the marks take that hurt by night. An hour brings what the hit dice give, and half of a body's strength, twice a day, or a little qi, once."""
+    """A night, with the meditation that goes with it, brings everything back but one step of exhaustion, and what the marks take that hurt by night. An hour brings what the hit dice give, and half the strength of the body and its Wheels, twice a day, or a little qi, once."""
     data, has = one["data"], one["body"]
     data.pop("returned", None)
     if long:
@@ -429,7 +430,7 @@ def rest(one: dict, long: bool) -> None:
         data["dice"] = data.get("dice", 0) + 1
         heal(one, max(1, roll(f"1d{has['die']}{mod(has['scores']['CON']):+d}")[0]))
     spent, breath = data.get("spent", {}), data.get("breaths", 0)
-    back = {row["pool"]: has["pools"]["Stamina"] // 2 if row["pool"] == "Stamina" else 0 if breath else row["level"] for row in has["paths"].values()} if breath < 2 else {}
+    back = {row["pool"]: has["pools"][row["pool"]] // 2 if row["pool"] in ("Stamina", "Chakra Points") else 0 if breath else row["level"] for row in has["paths"].values()} if breath < 2 else {}
     data.update(spent={pool: max(0, gone - back.get(pool, 0)) for pool, gone in spent.items()}, breaths=breath + any(back.values()))
 
 
