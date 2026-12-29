@@ -767,13 +767,13 @@ def utilize_actions(bundle, info):
         owner_id=info['actor_id'], economy=EconomyKind.ACTION, resolution_kind='TYPED', target_kind='SELF',
         parameters={'expected_damage': 0, 'ai_state_transition': True, 'typed': {
             'source': TRAINING, 'numbers': info['numbers'], 'duration': {'kind': 'instant'},
-            'riders': [], 'effects': [{'type': 'shield_equip', 'mode': mode, 'item_key': item['key']}]}})
+            'effects': [{'type': 'shield_equip', 'mode': mode, 'item_key': item['key']}]}})
         for index, item in enumerate(items) for mode in ('don', 'doff')]
     template = bundle['actor_template']
     owned = set(template['action_ids'])
     ordinary = [row for row in bundle['action_catalog'] if row['source_definition_id'] in owned]
     reactions = [row for row in bundle['action_catalog'] if row['source_definition_id'] not in owned]
-    ordinary.extend(action.model_dump(mode='json') for action in actions)
+    ordinary.extend(action.model_dump(mode='json', exclude_none=True) for action in actions)
     ordinary.sort(key=lambda row: row['source_definition_id'])
     return {**bundle, 'action_catalog': [*ordinary, *reactions],
             'actor_template': {**template, 'action_ids': [row['source_definition_id'] for row in ordinary]}}

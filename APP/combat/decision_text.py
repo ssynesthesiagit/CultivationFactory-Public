@@ -808,11 +808,13 @@ def build_decision_text(engine: Any, context: dict, prompt: dict, actors: dict, 
     result["title"] = "Reaction" if uses_reaction else metadata.get("display_name") or prompt["reaction"]
     if prompt.get("choice"):
         descriptions = metadata.get("option_descriptions") or {}
-        options = []
+        options, headed = [], {}  # the printed lines by what stands before their colon
+        for line in printed.splitlines():
+            if ":" in line:
+                headed.setdefault(line.partition(":")[0].rstrip().lower(), line)
         for option in prompt["choice"]["options"]:
             label = option["label"]
-            description = descriptions.get(option["id"]) or next((line for line in printed.splitlines()
-                if re.match(r"^" + re.escape(label.split(" (")[0]) + r"\s*:", line, re.I)), "")
+            description = descriptions.get(option["id"]) or headed.get(label.split(" (")[0].rstrip().lower(), "")
             options.append({**option, "label": label,
                             "description": description if description != label else ""})
         result["choice"] = {**prompt["choice"], "options": options}

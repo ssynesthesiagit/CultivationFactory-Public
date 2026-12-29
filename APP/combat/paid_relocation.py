@@ -431,9 +431,22 @@ def destinations(engine: Any, actor: Any, feet: int, *, where: Any = None, actio
     """The picker's query: landings() kept only where the owning candidate restrictions allow the action there."""
     from .read_queries import candidate_pass
     with candidate_pass(engine):  # what does not depend on the square is asked once
-        return [cell for cell in landings(engine, actor, feet, where=where, action=action, viewer=viewer,
-                                          requires_sight=requires_sight, include_altitude=include_altitude)
-                if _candidate_allows(engine, actor, cell, action)]
+        cells = landings(engine, actor, feet, where=where, action=action, viewer=viewer,
+                         requires_sight=requires_sight, include_altitude=include_altitude)
+        if not cells or action is None or action.target_kind != "SELF":
+            return list(cells)
+        from .action_legality import action_vetoed, vetoed
+        from .gate2_runtime_models import CandidateKind
+        if action_vetoed(engine, actor, action):
+            return []
+        kind = {"BONUS_ACTION": CandidateKind.BONUS_ACTION, "REACTION": CandidateKind.REACTION,
+                "NONE": CandidateKind.OPTIONAL_RIDER}.get(str(action.economy), CandidateKind.ACTION)
+        # This is a veto query, never an issued candidate. Only its destination varies.
+        # landings already applied the teleport rule, and payment has already happened.
+        row = engine._candidate(kind, actor, action.source_definition_id, action.display_name,
+                                target_ids=(actor.entity_id,), destination=cells[0], metadata={"expected_damage": 0})
+        return [cell for cell in cells if not vetoed(engine, actor, row.model_copy(update={"destination": cell}),
+                                                     action, action_blocked=False)]
 
 
 @pure
@@ -662,26 +675,20 @@ def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: Any
         return False
     if not volume_checked:
         from .candidate_knowledge import active as observed_query
-        legal = engine.grid.volume_legal(cell, footprint=engine._footprint(actor),
-                                         occupied_cells=engine._occupied_volumes_except(
-                                             actor.entity_id, observed=observed_query(engine)))
+        occupied = shared_query(engine, ("landing_occupied", id(actor), actor.position),
+            lambda: engine._occupied_volumes_except(actor.entity_id, observed=observed_query(engine)), refs=(actor,))
+        legal = engine.grid.volume_legal(cell, footprint=engine._footprint(actor), occupied_cells=occupied)
         # A free volume is not yet a standing place: an aerial square needs support or a
         # means to stay aloft. The one landing rule is falling.can_stand, shared with the menu.
         if not legal or not falling.can_stand(engine, actor, cell):
             return False
-    # General seam (Void Step and any other printed destination rule): an
-    # ability that states its own "visible or precisely known" condition owns
-    # the perception half of this query after reach and occupancy. True admits
-    # a cell the shared sight rule would reject, False refuses one it would
-    # accept; None keeps the shared sight rule unchanged.
-    admitted = False
-    if requires_sight and not admitted and not sightless((getattr(action, "parameters", None) or {}).get("typed") or {}):
+    if requires_sight and not sightless((getattr(action, "parameters", None) or {}).get("typed") or {}):
         if not engine._line_of_sight_actor_to_cell(viewer, cell):
             return False
         seen = shared_query(engine, ("landing_body", id(actor), cell.x, cell.y, cell.z),
                             lambda: actor.model_copy(update={"position": cell, "conditions": {}}), refs=(actor,))
-        blinded_conditions = set(senses.rules().get("blinded_conditions") or [])
-        blinded = any(c.condition_id in blinded_conditions for c in viewer.conditions.values())
+        blinded = shared_query(engine, ("landing_blinded", id(viewer)), lambda: any(
+            c.condition_id in senses.rules()["blinded_conditions"] for c in viewer.conditions.values()), refs=(viewer,))
         if blinded and not senses.perceives_without_sight(engine, viewer, seen):
             return False
         if zones.hidden_from(engine, viewer, seen):
@@ -717,24 +724,6 @@ def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: Any
         return True  # the anchor cells above are the whole rule
     if where:
         return any(zones._inside(engine, actor, zone, position=cell) for zone in _areas_named(engine, actor, where))
-    return True
-
-
-def _candidate_allows(engine: Any, actor: Any, cell: Any, action: Any) -> bool:
-    """The owning candidate restrictions for a self action landing on cell (always True for other actions)."""
-    if action is not None and action.target_kind == "SELF":
-        # Reuse each owning plug-in's pure menu restrictions (anchors, arrays,
-        # conditions). Do not regenerate candidates after payment: their economy
-        # gates would incorrectly remove the action that is already resolving.
-        from .action_legality import action_vetoed, vetoed
-        from .gate2_runtime_models import CandidateKind
-        kind = {"BONUS_ACTION": CandidateKind.BONUS_ACTION, "REACTION": CandidateKind.REACTION,
-                "NONE": CandidateKind.OPTIONAL_RIDER}.get(str(action.economy), CandidateKind.ACTION)
-        candidate = engine._candidate(kind, actor, action.source_definition_id, action.display_name,
-                                      target_ids=(actor.entity_id,), destination=cell,
-                                      metadata={"teleport": True, "expected_damage": 0})
-        if vetoed(engine, actor, candidate, action, action_blocked=action_vetoed(engine, actor, action)):
-            return False
     return True
 
 

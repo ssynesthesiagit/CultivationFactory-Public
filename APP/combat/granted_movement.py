@@ -276,9 +276,8 @@ def native_path_cost(engine, actor, path, *, mode, check_budget=True, grant_ft=N
     """
     _validate_origin(actor, path)
     from .creature_passage import geometry
-    _, _, extra_difficult, _ = geometry(engine, actor, observed=True)
-    difficult = engine._hostile_difficult_cells(actor) | extra_difficult
-    footprint = engine._footprint(actor)
+    ground = geometry(engine, actor, observed=True)
+    difficult = engine._hostile_difficult_cells(actor) | ground[2]
     from .terrain_materials import placement_legal
     if not placement_legal(engine, actor, path[-1], observed=True):
         raise ValueError('Movement must end in a free legal space')
@@ -301,13 +300,25 @@ def native_path_cost(engine, actor, path, *, mode, check_budget=True, grant_ft=N
     if Resources(engine, actor).groups:
         return path_cost(engine, actor, path, mode, limits=limits)
     from itertools import repeat
+    from .motion import repriced
+    from .read_queries import read_frame, shared_query
+
+    def passage(query):
+        if query is geometry:
+            return ground
+        return shared_query(engine, ('path_volume', id(actor), actor.position),
+                            lambda: query(engine, actor, observed=True), refs=(actor,))
+
+    # The mover stays at the origin throughout this quote. Only execution moves it.
     cost = 0
-    for a, b, limit in zip(path, path[1:], repeat(None) if limits is None else limits):
-        if not flight.step_allowed(engine, actor, a, b, mode=mode, observed=True):
-            raise ValueError('Granted movement requires a legal path of adjacent spaces')
-        cost += flight.step_cost(engine, actor, a, b, mode, difficult)
-        if limit is not None and cost > limit:
-            raise ValueError('This route uses more movement than remains for one of its steps, whether walking or climbing or another movement mode, including difficult terrain')
+    with read_frame(engine), repriced(engine, actor):
+        steps = flight.Steps(engine, actor, difficult)
+        for a, b, limit in zip(path, path[1:], repeat(None) if limits is None else limits):
+            if not flight.step_allowed(engine, actor, a, b, mode=mode, observed=True, passage=passage):
+                raise ValueError('Granted movement requires a legal path of adjacent spaces')
+            cost += steps.cost(a, b, mode)
+            if limit is not None and cost > limit:
+                raise ValueError('This route uses more movement than remains for one of its steps, whether walking or climbing or another movement mode, including difficult terrain')
     return cost
 
 

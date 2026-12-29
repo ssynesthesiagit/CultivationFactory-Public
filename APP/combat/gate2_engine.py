@@ -2437,13 +2437,20 @@ class Gate2Engine:
         if intent.relation_change is not None:
             from .relations import command_candidate
             return (command_candidate(self, intent.relation_change),)
-        if intent.movement_path is not None:
-            from .movement_routes import explicit_candidate
-            return (explicit_candidate(self, intent.actor_id, intent.movement_path, intent.movement_mode or 'walk'),)
-        if intent.movement_mode is not None:
-            raise ValueError('A movement mode requires a chosen route')
         from .candidate_knowledge import binding_candidates
         prepared = binding_candidates(self)
+        if intent.movement_path is not None:
+            from .movement_routes import explicit_candidate
+            mode = intent.movement_mode or 'walk'
+            if prepared and len(prepared) == 1:
+                row = prepared[0]
+                if (row.candidate_id == intent.candidate_id and row.actor_id == intent.actor_id
+                        and row.canonical_path == intent.movement_path and row.metadata.get('movement_mode') == mode
+                        and row.metadata.get('explicit_movement_path')):
+                    return prepared
+            return (explicit_candidate(self, intent.actor_id, intent.movement_path, mode),)
+        if intent.movement_mode is not None:
+            raise ValueError('A movement mode requires a chosen route')
         if prepared is not None:
             return prepared
         # Ordinary choices already carry enough identity to regenerate just
@@ -4699,10 +4706,9 @@ class Gate2Engine:
         Reuses reaction economy, waivers, plans, perception and exemptions.
         Ask-me is eligible but never asks here; execution owns that checkpoint.
         free_ft is the projected remaining per-step exemption, not a mutation.
-        Native footprint distances accept explicit positions, so an isolated
-        projected actor is built lazily only for an actual leave-reach edge.
-        All position-sensitive protection/ability queries still receive that
-        deep copy; distant route edges never copy the mover's full runtime data.
+        Native footprint distances accept explicit positions, so the projected
+        mover is built only for an actual leave-reach edge. The queries that
+        receive it only read, so it shares everything but the position.
         """
         if (int(mover.turn_flags.get('oa_free_ft') or 0) if free_ft is None else free_ft) > 0:
             return ()
@@ -4728,7 +4734,7 @@ class Gate2Engine:
             """Whether it would strike a mover that leaves its reach from here, wherever the step goes."""
             key = ('oa_strikes', hostile.entity_id, previous.x, previous.y, previous.z)
             if key not in cache:
-                projected = mover.model_copy(deep=True, update={'position': previous})
+                projected = mover.model_copy(update={'position': previous})
                 cache[key] = (projected.turn_flags.get('spark_step_ignore_oa_from') != hostile.entity_id
                               and not self._opportunity_refused(hostile, projected)
                               and (hostile.entity_id not in getattr(self, 'typed_actor_ids', set())

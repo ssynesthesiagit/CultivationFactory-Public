@@ -63,9 +63,12 @@ def can_stand(engine, actor, position, aloft=None):
     of whether a creature is falling right now. ``aloft`` is the actor's own
     ``remains_aloft`` answer, which a loop over many squares asks once.
     """
-    if supported(engine, actor, position):
+    if aloft or not position.z and not engine.grid.drops:
         return True
-    if remains_aloft(engine, actor) if aloft is None else aloft:
+    if aloft is None:
+        aloft = shared_query(engine, ('remains_aloft', id(actor), point(actor.position)),
+                             lambda: remains_aloft(engine, actor), refs=(actor,))
+    if aloft or supported(engine, actor, position):
         return True
     from .roof_movement import can_hold
     return bool(can_hold(engine, actor, at=position))

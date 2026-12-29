@@ -47,7 +47,7 @@ from .area_recipients import trigger_who
 from .terrain_patches import create_patch, terrain_triggers as ground_triggers
 from .gate2_runtime_models import ActorState, Position, ZoneState
 from rule_files import rule_json
-from .read_queries import enumeration_cache, pure, read_frame, shared_query
+from .read_queries import enumeration_cache, presentation_active, pure, read_frame, shared_query
 from .shot_geometry import sight_action
 from .effect_cover import stats
 from .spatial_areas import surface_recipient, uses_shape, zone_contains
@@ -1605,9 +1605,16 @@ def _inside(engine: Any, actor: ActorState, zone: ZoneState, position: Position 
             return False
     if (wall := zone.trigger_profile.get("wall")) and wall.get("walk_top") and (position or actor.position).z * 5 == wall["height_ft"]:
         return any((p.x, p.y) in engine._actor_cells(actor, position) for p in zone.affected_cells)
-    key = ('zone_inside', id(actor), id(zone), point(actor.position),
-           point(position) if position is not None else None)
-    if shared_query(engine, key, lambda: zone_contains(engine, actor, zone, at=position), refs=(actor, zone)):
+    # Fog and light already measured the floor of every heavy area. Roofs have two surfaces.
+    if (getattr(actor, 'perception_cell', False) and not (position or actor.position).z
+            and presentation_active(engine) and not engine.grid.roof_surfaces and zone in _heavy(engine)):
+        cell = position or actor.position
+        inside = (cell.x, cell.y) in _squares_inside(engine, zone)
+    else:
+        key = ('zone_inside', id(actor), id(zone), point(actor.position),
+               point(position) if position is not None else None)
+        inside = shared_query(engine, key, lambda: zone_contains(engine, actor, zone, at=position), refs=(actor, zone))
+    if inside:
         return True
     if name := profile.get("extends_to"):
         return any(zone_contains(engine, actor, other, at=position)
@@ -2193,35 +2200,32 @@ def _blocks(engine: Any, zone: ZoneState, viewer: ActorState, seen: ActorState, 
     profile = zone.trigger_profile
     if sees_through(engine, zone, viewer):
         return False  # "You see normally through your own Smoke Veil" (and the creatures it chose see it only lightly obscured)
-    inward = (profile.get("visual") or {}).get("sees") == "inward"
-    viewer_in, seen_in = _inside(engine, viewer, zone), _inside(engine, seen, zone)
-    if pierce and (viewer_in or seen_in) and senses.pierces(engine, zone, viewer, seen, sight_only=sight_only):
+    if pierce and senses.pierces(engine, zone, viewer, seen, sight_only=sight_only):
         return False  # Darkvision through plain Darkness, Blindsight, Truesight within range (combat/senses.py)
-    if viewer_in and seen_in:
-        return (profile.get("visual") or {}).get("sees") != "outward"  # "outward": only those outside are kept from seeing in
-    if seen_in:
-        return not inward
-    return viewer_in and inward
+    direction = (profile.get("visual") or {}).get("sees")
+    if direction == "inward":
+        return _inside(engine, viewer, zone)
+    return _inside(engine, seen, zone) and (direction != "outward" or not _inside(engine, viewer, zone))
 
 
-def _heavy(engine: Any) -> list[ZoneState]:
+def _heavy(engine: Any) -> tuple[ZoneState, ...]:
     """Areas heavily obscured, or magically dark, for everyone in them.
 
     The list is fixed for one unchanged set of areas, so a read-only frame shares
     it between every observer/target pair it checks.
     """
 
-    return list(shared_query(engine, ('zone_heavy',), lambda: [
+    return shared_query(engine, ('zone_heavy',), lambda: tuple(
         zone for zone in typed_zones(engine)
         if not zone.trigger_profile.get("wall")
         and (zone.trigger_profile.get("obscured") == "heavy"
-             or (zone.trigger_profile.get("visual") or {}).get("darkness"))]))
+             or (zone.trigger_profile.get("visual") or {}).get("darkness"))))
 
 
 def heavy_zones(engine: Any) -> tuple[ZoneState, ...]:
     """The same list, public: the light model caps a square at Dark when one of these takes it from a viewer
     (combat/lighting.py _area_dark; docs/specs/LIGHTING_SPEC.md §4.1 step 4)."""
-    return tuple(_heavy(engine))
+    return _heavy(engine)
 
 
 def dark_cell(engine: Any, viewer: ActorState, seen: Any) -> bool:
@@ -2301,6 +2305,8 @@ def hidden_squares(engine: Any, viewer: ActorState) -> frozenset[tuple[int, int]
 def observer_blocked(engine: Any, viewer: ActorState, target: ActorState, *, sight_only: bool = False) -> bool:
     """Pure observer restriction (an area that bars its subject's view, blocks),
     sharing the perception query's sense filter."""
+    if not any(c.condition_id == CONDITION for c in viewer.conditions.values()):
+        return False
     query_options = {"sight_only": True} if sight_only else {}
     return any(blocks(engine, zone, viewer, target, **query_options) is True for zone in typed_zones(engine))
 
@@ -2319,9 +2325,10 @@ def _through_obscuring_wall(engine: Any, attacker: ActorState, target: ActorStat
     """An attack whose line crosses a wall of smoke, darkness or rain the attacker can't see through (Wall of Smoke:
     "ranged attacks that pass through ... have Disadvantage if the attacker relies on sight"; Monsoon Wall hides only
     from its creator's foes)."""
-    for zone in typed_zones(engine):
-        who = (zone.trigger_profile.get("wall") or {}).get("obscures")
-        if not who or (who == "hostile" and not hostile_to(engine, zone, attacker)):
+    walls = shared_query(engine, ('obscuring_walls',), lambda: tuple(
+        zone for zone in typed_zones(engine) if (zone.trigger_profile.get("wall") or {}).get("obscures")))
+    for zone in walls:
+        if zone.trigger_profile["wall"]["obscures"] == "hostile" and not hostile_to(engine, zone, attacker):
             continue
         if _line_crosses_wall(zone, attacker, target) and not senses.pierces_wall(engine, zone, attacker, target, sight_only=sight_only):  # Blindsight through smoke (combat/senses.py)
             return True
