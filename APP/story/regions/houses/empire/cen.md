@@ -111,7 +111,7 @@ Leaves: She dives to recover everything the pupil lost in training and has it la
 # Tests
 ## The first drop at supper
 The Lamprey Hall | 3 | 2
-To become a Keeper, serve a prince whose father died under the ice. He has sworn to drink only what the Queen drinks. Get them both safely through the toast or his escort will seize the ferry.
+A prince whose father died under the ice swears he'll drink only what the Queen drinks. To earn a Keeper's place, serve them both at supper and see them safely through the toast. If anything goes wrong, his escort will seize the ferry.
 - The prince has taken poison beforehand. His physician offers the cure in exchange for the return of the physician's father from a Cen prison.
 - The Queen has put a sleeping draught in her wine to end the visit early. The prince's guard will draw at the first yawn.
 - The prince recognises his father's cup among the spoils on the table. He demands it back before he drinks.
@@ -159,21 +159,21 @@ The judge stands in the pool with the accused and the person bringing the charge
 # Asks
 ## The hand that pours
 The Lamprey Hall | 2 | 1
-A tremor has cost an old Keeper her place at supper. Tonight the family will dismiss her without a pension unless she can still serve. {master} asks {name} to help her pour the Queen's wine in front of the steward.
+An old Keeper's hands shake so badly she's lost her place serving supper. Unless she proves tonight that she can still do the work, the family will dismiss her without a pension. {master} asks {name} to help her pour the Queen's wine while the steward watches.
 - Her son has been shaking the table with his knee. He has been promised her place when she leaves.
 - She has steady hands until the steward comes near. She saw him poison a guest and he knows it.
 - She wants to go home to her husband. The steward will grant a pension if a younger hand undertakes both their turns.
 
 ## A letter from the islands
 The Lower Berths | 4 | 1
-A poor cousin writes that the main line has sold her island with her servants on it. {master} wants {name} to take her appeal across on the royal ferry before the buyer takes possession at noon.
+A poor cousin says the head branch of her family has sold her island with her servants still on it. {master} wants {name} to carry her letter of appeal across on the royal ferry before the buyer takes possession at noon.
 - The servants paid the buyer to free them. They offer their savings to keep the letter on this shore.
 - The appeal is sewn into a mourning coat. The captain recognises the embroidery and refuses to carry clothes stripped from his mother's grave.
 - The buyer is aboard and will tear up the sale if the cousin agrees to acknowledge him as her son.
 
 ## The name under the pier
 The Dipping Piers | 5 | 2
-A drowned retainer has been calling for {master} beneath the pier. Tomorrow the family will drive new piles through the wreck where he lies. {master} asks {name} to bring his body up tonight for his people.
+A drowned servant keeps calling for {master} from beneath the pier. Tomorrow the family will drive new posts through the wreck where his body lies. {master} asks {name} to bring him up tonight so his family can have him back.
 - He died chained to a royal barge. The captain who ordered it is above with a knife against the diving rope.
 - His people have come to sink the pier itself over him. He asked for burial under the place where he served.
 - His coat is caught on the gate of a submerged prison. A living prisoner inside begs the diver to pull it open.
@@ -181,7 +181,7 @@ A drowned retainer has been calling for {master} beneath the pier. Tomorrow the 
 # Duties
 ## Deliver the last words
 The Widows' Stair | 3 | 1
-A listener heard a drowned soldier say where he hid his last pay. Take the directions to his descendants before they board the sledge for Hanwan. They borrowed against the money to come here.
+A drowned soldier's family borrowed money to come here because they counted on finding his last pay. Someone heard the dead man say where he hid it. Take the directions to his descendants before they leave by sledge for Hanwan.
 - Two households claim him as their grandfather. Each has brought half of the same wedding portrait to prove it.
 - The lender has taken their seats on the sledge and will let them leave only after he has seen the hiding place.
 - The pay lies under a Cen tomb. The soldier's granddaughter asks for a witness when she petitions to lift the stone.
@@ -209,7 +209,7 @@ The Queen's tasters have fallen ill after the first course. Fetch the silver ree
 
 ## Keep the lake from opening
 The Blue Floe | 8 | 3
-An imperial regiment is crossing to arrest the Queen's son for treason. The Queen has given the ferry crew until nightfall to turn the soldiers back. After that she will open the ice beneath them.
+The ferry crew have until nightfall to turn back an imperial regiment crossing the frozen lake to arrest the Queen's son for treason. Help them get the soldiers off the ice before the Queen opens it beneath their feet.
 - The colonel has the prince in his ranks already. He will turn back if a royal retainer agrees to stand trial beside him.
 - The prince hired the regiment to depose his mother. He has archers posted on the shore to kill the first soldier who retreats.
 - The regiment is escorting the descendants of the drowned. They will risk the crossing unless the Queen comes out to hear their petition.

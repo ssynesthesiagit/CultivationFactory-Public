@@ -120,7 +120,7 @@ A mason put his claim for unpaid wages under his tongue before he died. To earn 
 
 ## The two processions
 The Court of Surviving Kin | 6 | 2
-Two branches of the Linghu have brought their fathers home to the same vacant grave beside the founder. To sit at table, settle which man lies there before the armed escorts meet on the burial road.
+Two branches of the Linghu family each want to bury a father in the one empty grave beside the founder. Earn your place at the family table by deciding who gets the grave before the armed escorts meet on the burial road.
 - The elder brother gave up his place when he took another name in exile. His sons have brought the pardon that restored it.
 - The founder left the grave to whoever tended him in sickness. The brothers were away. Their old servant washed him every day and now lies dying upstairs.
 - One coffin holds the bones of both brothers. Their captain will admit that he brought home what he could if the escorts lay down their arms.

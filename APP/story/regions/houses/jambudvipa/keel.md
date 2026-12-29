@@ -177,7 +177,7 @@ A human pupil of {master} has spent nine days in cold water tending the fever bo
 # Duties
 ## Bring a son to witness
 The Green Hostels | 3 | 1
-A family has sent rent for another year by boat. The clerk cannot knot the patient's cord without kin at the bedside. Fetch her son from the paper stalls before the evening boat takes her bed away.
+A patient's family sent another year's rent by boat, but the clerk needs a relative beside her bed to witness the knot in her cord that records payment. Fetch her son from the paper stalls before the evening boat takes her bed away.
 - Her son cannot swim and every pilot knows he owes a fare. He asks {name} to carry him across on a wicker back.
 - He wants his mother buried before he marries tomorrow. His bride sent the money because she saw the old woman blink.
 - The Court of Former Lives has named him the woman's father in another life. He will come if the clerk addresses him as her elder.
@@ -191,14 +191,14 @@ The boatman promised his first basket of lotus roots to the god of the hospital 
 
 ## Sound the high water marks
 The Court of Draughts | 5 | 2
-The poorest street owes for a foot of pond water nobody there has seen. Dive beside the channel posts and look for the old cuts before the judge sells their boats for unpaid dues at dusk.
+The poorest street faces a bill for a foot of pond water that never reached it. Dive beside the channel posts and find the old marks showing the water depth before the judge sells the residents' boats at dusk.
 - Kalindri raised the marks to hire boats for the forest doctors. If she gives back the money the fever ward must stay through the fly hatch.
 - The High Water Men who cut the new marks are still below with knives. They want the surveyor's name kept out of the hearing.
 - The marks are true. The water went down a Builders' drain and is dragging the divers after it. A swimmer on the bottom points to the plug.
 
 ## Win back the hospital punts
 The Stranded Bow | 6 | 2
-Vetragrama holds two hospital punts until the clan releases a militia widow's body. Her sons have paid for her bed with her pension for twenty years. Get their consent before the next fever party arrives on foot at dusk.
+The hospital needs its two punts back before the next fever patients arrive on foot at dusk. Vetragrama will hold both boats until the clan releases a militia widow's body. Persuade her sons to agree. They've spent her pension on that bed for twenty years.
 - One son has bought a boat with the money left over. The officers have brought rope to take him home tied to its mast.
 - Her sons have consented in private. Their grandmother sits on the cot with a spear and says she can still feel her daughter breathing.
 - The widow paid for burial in the marsh before she died. The turtle who sold her the grave will fight to keep his word.

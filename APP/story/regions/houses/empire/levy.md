@@ -109,7 +109,7 @@ Leaves: He breaks one arrow over his knee and sends the rest of the sheaf home t
 # Tests
 ## Turn out the sick
 Ninth Hundred | 4 | 2
-To earn a File Mother's knot, bring nine convalescents to the road before the hot pots pass. Any of the nine may demand a demonstration. Give the order to walk on one leg and hop there first.
+Nine soldiers still recovering from illness must reach the road before the hot pots pass. Lead them there to earn a File Mother's knot. Any of them can make you show how to follow your orders, so if you tell them to hop, you hop first.
 - A man with a fever offers to walk if he can lean on his sister. She has orders to stay behind with the dying.
 - Eight have agreed to carry the ninth. Two need the litter and neither will say how badly he hurts while the other can hear.
 - A frightened mule bolts past with the first pot. The cook will turn it round only if {name} takes the reins of its mate.
@@ -117,7 +117,7 @@ To earn a File Mother's knot, bring nine convalescents to the road before the ho
 
 ## Take the army away
 The Field of Relations | 7 | 3
-To become Captain of the Turn, lead a retreat through the millet while the families playing the enemy eat supper. Bring away every tent peg and the last cauldron before an enemy gets up for a second bowl.
+The troops need a Captain of the Turn who can get them away quietly. Prove yourself by leading a retreat through the millet while the families playing the enemy eat supper. Get every tent peg and the last cauldron away before anyone gets up for seconds.
 - The enemy today are the mothers of the rear file. They want a visit and have all asked for very small helpings.
 - A real patrol of imperial horse has taken the field. Their orders are to pursue whoever turns first, all the way to Jiubao.
 - The last peg holds up the awning over a wounded man. His family refuse to let him travel until someone finds a covered cart.
@@ -160,7 +160,7 @@ The accused wears the marshal's sash and the officers fall in with the ranks. Th
 # Asks
 ## A word in the sixth verse
 The Map Train | 3 | 1
-The sixth verse calls the rear file cowards. Before the band sings it at pay parade, {master} asks {name} to unroll the first march map and settle what order those soldiers heard at the sixth turn.
+The soldiers at the back of the column get called cowards in the sixth verse of the marching song. Before the band sings it at pay parade, {master} wants {name} to find out from the first march map what those soldiers were told to do at the sixth turn.
 - The last singer who learnt it from her grandmother remembers an order to run for help. She will testify if the band gives her the lead.
 - The order was to burn a village. The file refused. The officer's grandson offers to pay the band to leave the old words alone.
 - The missing strip of map went to mend the drum that recalls soldiers from leave. The drummer's family served in the file and he will cut it open.
@@ -182,35 +182,35 @@ The Emperor sends his order in a yellow case lined with incense that makes the b
 # Duties
 ## Call the married roll
 Bugle | 3 | 1
-Call the married roll in pairs before drill. Each answer draws a wage and puts one soldier in the ranks. Anyone answering twice must drill twice. When the column moves off, the pay chest closes.
+Married soldiers have to answer in pairs before drill to draw their wages. Call their names while the pay chest is open and send one soldier into the ranks for every answer. Anyone who answers twice drills twice, and pay stops when the column moves off.
 - A couple posted to opposite wings answer together from a flour bin. Their sergeants have each sworn the other one deserted.
 - A widow answers in a fine deep voice and draws her late husband's pay. She can do his drill better than he could.
 - A soldier has listed his two mules as a married couple to get quarters. The farrier runs a shop in their front room and offers free shoeing for silence.
 
 ## Buy the enemy dinner
 Followers' Parade | 4 | 1
-Use money from the small chest to buy millet cakes for the family playing the enemy at drill. Agree which verse of the march means surrender before the column sets off or the family will keep it out all night.
+The troops could be out all night unless the family playing the enemy at drill knows when to surrender. Buy the family millet cakes from the small chest and agree which verse of the march means surrender before the column sets off.
 - An uncle insists on all forty verses. The last orders every soldier home for good and has been sung only once under arms.
 - The family have already bought the cakes on the Levy's credit. They demand the release of two grandmothers from kitchen duty before naming a verse.
 - A barber offers to take the field for half price. He wants the file that ran off with his mirrors drawn up before him unarmed.
 
 ## Bring the colours to bed
 Ninth Hundred | 5 | 2
-Each night a different soldier sleeps under the first flag of the retreat. That soldier chooses the morning route. Deliver the flag by dusk and take the orders to the cooks before they send the mules ahead.
+The cooks need tomorrow's route before they send the mules ahead. A different soldier chooses it each night by right of sleeping under the first flag of the retreat. Deliver the flag to tonight's soldier by dusk and take the orders straight to the cooks.
 - The soldier smells fever in the cloth. He orders it burnt and offers to carry it to the fire himself while the veterans bar the way.
 - The next name belongs to a man lost at the ford. His widow wants to take his turn and lead a search along the bank.
 - A file of veterans follows the flag wherever it goes. Tonight's keeper has leave to go home and his wife has room for just one guest.
 
 ## March the pay through Jiubao
 The Muster Fly | 7 | 2
-Jiubao still lists the Levy among the troops sent to put down its own rebellion. Take the chest to town by handcart under imperial escort. Bring back the wages before parade. The clerk demands proof that the bearers fought the rebels.
+The Levy can still draw wages in Jiubao for putting down the very rebellion it led. Take the pay chest there by handcart under imperial escort and bring the wages back before parade. The clerk wants proof that the people pushing the cart fought the rebels.
 - The escort offers to stage a fight in the street for half the money. The clerk wants to see real bruises.
 - An imperial officer recognises his stolen chest by the dent in its lid. He will let the bearers go if they name the thief.
 - Families who paid to keep their sons at home block the cart. Their sons were taken anyway and they want the clerk's receipts as proof.
 
 ## Answer the yearly order
 The Polite Tent | 8 | 3
-Read the Emperor's yearly order to return from the top of the hill. Carry the Levy's polite refusal back through the ranks on both palms. If the paper touches ground the envoy may arrest the bearer for insulting the Throne.
+The Emperor orders the Levy home every year. Read his order aloud from the hilltop, then carry the Levy's polite refusal back through the ranks on both palms. If the paper touches the ground, the envoy can arrest you for insulting the Throne.
 - This year the Emperor pardons everyone who returns by dawn. The front rank wants the refusal held back until their families have voted.
 - The answer thanks the Emperor for his offer of surrender. The envoy can read it upside down and already has his hand on his sabre.
 - An officer orders the ranks to kneel. A thousand men lower their blades across the path and the bearer must crawl or call on him to kneel first.

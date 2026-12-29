@@ -200,11 +200,11 @@
     "applies_to": "target"
    },
    {
-    "type": "movement",
+    "type": "rider_step",
     "applies_to": "self",
     "distance_ft": 10,
-    "no_opportunity_attacks": true,
-    "optional": true
+    "optional": true,
+    "no_oa_from_target": true
    }
   ],
   "free": true,
@@ -1248,7 +1248,7 @@
        {
         "type": "mark",
         "mark": "Faultline Mark",
-        "applies_to": "enemies_in_area",
+        "applies_to": "creatures_in_area",
         "duration": {
          "kind": "until_end_of_your_next_turn"
         }
@@ -1263,7 +1263,6 @@
    {
     "type": "on_event",
     "event": "turn_end",
-    "by": "enemy",
     "actor": [
      "near contact pane",
      "sheltered"
@@ -1495,18 +1494,21 @@
    "trigger_reading": [
     {
      "kind": "attacked",
-     "range_ft": 120
+     "range_ft": 120,
+     "requires_sight": true
     },
     {
      "kind": "ally_attacked",
-     "range_ft": 120
+     "range_ft": 120,
+     "requires_sight": true
     },
     {
      "kind": "technique_used",
      "range_ft": 120,
      "where": {
       "by": "enemy"
-     }
+     },
+     "requires_sight": true
     }
    ]
   },

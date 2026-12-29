@@ -104,7 +104,7 @@ Leaves: He walks the pupil to the far end of the quay and lets them choose the s
 # Tests
 ## The fee for a refusal
 The Dipping Stair | 4 | 2
-To earn the notched seal, take the next ship's fee and dip before her crew. Read the wet edge aloud and bring the ship safely to the berth it allows before the tide falls below the stair.
+The next ship needs a safe berth before the tide drops below the stair. Earn the notched seal by collecting the fee and measuring the depth in front of the crew. Read the water mark aloud and guide the ship to the berth it allows.
 - The rim is wet on the landward side only. The ship must come back to the kitchens, where her captain owes a season's board.
 - A seaward drop gives leave to pass. The captain's wife begs for another dip because his sick mother has just sent for him.
 - The rim comes up dry. A kitchen man has smeared it with grease and offers to wipe it clean for half the next fee.
@@ -155,7 +155,7 @@ The judge seats the accused in a steering chair facing the sea. Everyone who dep
 # Asks
 ## The dry chair at home
 The House of Long Weather | 3 | 1
-A storm has been named and the driest seat at the inn is occupied by an old pilot with a broken hip. {master} wants {name} to find him a bed before the first cold swimmer comes through the door.
+An old pilot with a broken hip has the driest seat at the inn. Now that the storm has a name, that seat must go to a castaway. {master} wants {name} to find the pilot a bed before the first cold swimmer comes in.
 - The pilot gave his own bed to a sailor fleeing arrest. He will move if the guard outside agrees to honour the storm shelter.
 - The innkeeper sold the pilot that seat for life. He wants her own bed brought down from upstairs so he can see who gets his chair.
 - The swimmer is the pilot's wife. He means to give her the seat himself and needs somebody strong enough to hold him upright until she lands.
@@ -169,7 +169,7 @@ A caller from Shankhapura guided the boats home after the Copper Typhoon. His de
 
 ## The warmth in the lead
 The Deep Run | 5 | 2
-A sounding lead came up too hot to hold. The priests suspect the caster sold them metal that draws heat. Before they close her yard, {master} wants {name} to test a second lead from the same pour aboard a stranded boat.
+A weight for measuring water depth came up too hot to hold. The priests suspect the metal draws heat and may close the caster's yard. {master} wants {name} to test their claim aboard a stranded boat with another weight cast from the same batch.
 - The second lead is holding a split plank in place. The skipper will let it go if somebody takes the weight from inside the flooded hold.
 - The caster's apprentice has gone aboard to exchange the lead for a colder one. He melted a brazier from the fire shrine into the batch.
 - The skipper will surrender the lead for a tow. His crew has seen something under the boat peeling a strip off the keel.
@@ -177,7 +177,7 @@ A sounding lead came up too hot to hold. The priests suspect the caster sold the
 # Duties
 ## Find a living surety
 The Marriage Awning | 3 | 1
-A captain due out this evening has given a dead woman's name for his shelter debt. Find the family who sold him the introduction before the clerks strike his crew off the sailing list.
+A captain named a dead woman to pay his shelter bill if he couldn't. Now the clerks may bar his whole crew from sailing this evening. Find the family who sold him the introduction before the clerks cross the crew off the list.
 - The leaves have two sets of string holes. Vayilan, the list seller's son, added the dead woman and offers a living bride for another fee.
 - The captain married her before three witnesses on his last visit. Her sons kept taking his remittances after she died and fear he will ask for them back.
 - She is alive. The Wide Margin put her among the dead to sell her name twice. She will appear if the priests free her from both debts.
@@ -191,7 +191,7 @@ A kitchen family has sold every seat by its hearth to passengers waiting for pas
 
 ## Escort the scholars' boat
 The Dipping Stair | 5 | 2
-Muktadwipa's pledge scholars seized a seal boat when our priests claimed their harbour shares for ancestral shelter. Their envoy is here to bargain. Collect her outward and return fees in advance and escort her through the outer reef before dark.
+Our priests claimed a share of Muktadwipa's harbour income for sheltering the scholars' ancestors. The island scholars seized a seal boat in reply. Their envoy has come to bargain. Collect her fare both ways in advance and escort her through the outer reef before dark.
 - Her purse holds exactly one fare. She offers the seized boat's seal for the other and her guards have orders to stop her parting with it.
 - The envoy will return as a passenger on a local boat. Its owner has brought six armed cousins to dispute the second charge.
 - The priest whose boat was seized recognises the envoy as the scholar who put a price on his head. He has barred the stair with his crew.
@@ -205,7 +205,7 @@ One skipper used Shankhapura's distress call for a whole fleet. The pilot charge
 
 ## Cut the ships apart
 The Deep Run | 8 | 3
-A captain has copied the Seal Mother's great rescue and tied six ships together for one paid dip. The beast has let the first ship through and caught the second by the keel. Separate them before the turning tide drags all six under.
+A captain lashed six ships together to pay for just one depth reading, copying the Seal Mother's great rescue. The beast let the first ship through and caught the second by the keel. Cut them apart before the turning tide pulls all six under.
 - The last five ships have taken down their sails. The tide will put them on the reef unless the kitchen boats come out to tow.
 - The second ship carries the families of the first crew. The sailors will cut down anybody who parts the rope before the families pass over it.
 - The beast has the rope between its lips. A diver can see a way to draw it free, but the whole weight will come on his line.

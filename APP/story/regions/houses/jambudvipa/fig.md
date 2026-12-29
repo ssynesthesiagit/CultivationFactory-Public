@@ -112,7 +112,7 @@ To earn a Keeper's hook, follow a hundred ripe guavas from stall to vault and na
 
 ## A voice for the hollow fig
 The Rope Courts | 6 | 2
-To earn the white collar, speak from the rope for a tree whose fruit vault was emptied without a tremor. Prove where the fruit went before the owners vote to cut the tree open at dusk.
+The owners of a tree mean to cut it open because all the fruit in its vault vanished without so much as a tremor. Earn the white collar by standing on the rope to defend the tree. Prove where the fruit went before the vote at dusk.
 - The fruit went down through a hole into a resin shed. The dealer will show the hole only if the judges let him keep his house above it.
 - The tree used the fruit to feed a new branch. A dozen monkey families are already sleeping on it and will fight the cutters.
 - An old clerk invented the deposit to keep a widow drawing interest after her sons robbed her. She is coming up the rope to swear for him.
@@ -174,7 +174,7 @@ A runner following the tree that walked off with the elephants' gold has missed 
 # Duties
 ## Pay for the missing plum
 The Lower Exchange | 2 | 1
-A seller insured ten plums for a sick man's supper. Nine arrived. Pay her for one if the bridge keeper can name the plank, or return her fee before she takes the keeper to court.
+A seller insured ten plums for a sick man's supper and only nine arrived. If the bridge keeper can say which plank the plum vanished from, pay her for it. Otherwise return her fee before she takes the keeper to court.
 - The keeper names a board removed last spring. The carpenter has it at home and says it curled up at supper time.
 - The tenth plum was the keeper's fee. The seller gave it gladly until she learnt the usual charge was a single seed in a hundred.
 - The sick man ate it on the way up. His wife begs the keeper to deny seeing him because he has sworn to fast for their son.
@@ -188,7 +188,7 @@ Three women from Kadalivana have come to take young monkeys home before the floo
 
 ## Take the resin off
 The Rope Courts | 4 | 2
-A poor plaintiff keeps falling while a rich defendant stands firm on a hidden second rope. Seize the rope and show the judge the sticky resin marks on his ankles before the judge ends the hearing and awards him the plaintiff's orchard.
+A poor plaintiff keeps falling off the rope in court and may lose an orchard over it. The rich defendant stays upright with a hidden second rope. Seize it and show the judge the sticky resin marks on his ankles before he wins the orchard.
 - Sembari of the Falling School tied the rope. She threatens to let the plaintiff fall through the school nets if anybody names her.
 - The defendant has tied the spare line to the judge's fork. A hard pull will drop a nest of sleeping advocates onto the court.
 - The defendant is the plaintiff's father. The son paid for the rope so his father could stand trial. He wants the orchard back but begs the guards to leave the line.

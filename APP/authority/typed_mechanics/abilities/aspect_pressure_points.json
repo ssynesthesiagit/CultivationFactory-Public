@@ -3347,7 +3347,8 @@
       "flat": -10,
       "expires_on": "START_OF_SOURCE_NEXT_TURN"
      }
-    ]
+    ],
+    "target_choice": true
    }
   ],
   "offered_as": [

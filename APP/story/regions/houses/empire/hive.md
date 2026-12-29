@@ -110,7 +110,7 @@ Leaves: She takes a cutting of their scent and grows a small yellow flower which
 # Tests
 ## A dance for rain
 The Dancing Shelf | 5 | 2
-To become a Field Bee, dance the route to a stand of failing trees and persuade half the Hive to carry water there. The first pail off the shelf ends the vote. Without water the blossom will die by morning.
+The blossom on a grove of dying trees won't last till morning without water. To become a Field Bee, show the Hive the way there by dancing and persuade half of them to carry water. Voting ends the moment the first pail leaves the shelf.
 - Another dancer is describing a much shorter path to the same trees. It goes over a coffin the family has asked to be left in peace.
 - A scout bee dances the way to a fire beyond the trees. Half the water bearers want to save their homes first.
 - The only water left is in the queen's footbath. Her keeper says she is coming down to drink for the first time in days.
@@ -118,7 +118,7 @@ To become a Field Bee, dance the route to a stand of failing trees and persuade 
 
 ## A swarm of one's own
 The Lip | 8 | 3
-To become a Swarm Bearer, carry the first swarm of the rains on your shoulders across the ravine. Lead it into an empty coffin before the storm washes the bees off the cliff. Close the lid only when they follow willingly.
+The first swarm of the rains could be washed off the cliff in the storm. To become a Swarm Bearer, carry the bees across the ravine on your shoulders and lead them into an empty coffin. Wait until they follow willingly before you shut the lid.
 - The family have brought the man who paid for the coffin to inspect it. He is well enough to sit up and object.
 - The swarm keeps flying back to feed a young queen left in the old comb. The last Swarm Bearer refuses to part with her.
 - A salt train is coming over the only bridge. The mules have learnt to roll about on their backs at the first smell of honey.
@@ -168,14 +168,14 @@ A bride wants red honey for the wedding rice. It makes people see things. Before
 
 ## A taste of the first milk
 The Nursery Wall | 4 | 2
-A sick gatherer needs the white milk that feeds a young queen. Before the fever rises tonight, {master} asks {name} to take a spoonful from the long cell on the edge of the comb. Leave enough for the queen.
+A gatherer is ill and needs a spoonful of the white milk the bees feed their young queen. Before the fever rises tonight, {master} asks {name} to take it from the long cell at the edge of the honeycomb. Leave enough for the queen.
 - There are two long cells and only one helping of milk between them. The keeper wants to know which queen to save.
 - The nurse bees have sealed the cell for the night. Opening it will chill the brood unless someone stays to warm it.
 - The gatherer sold the last batch of milk to a dealer. His wife will name the buyer if she can keep the money.
 
 ## Walk the queen's distance
 The Queen's Footbath | 6 | 2
-The queen leaves great prints wherever she walks. The village wants to hang new coffins below her path. At noon {master} asks {name} to follow the dance of the drinking bees and mark where her next step will fall.
+The villagers want to hang new coffins below the queen's path, and her footprints are enormous. They need to know where she'll step next. At noon {master} asks {name} to follow the directions in the drinking bees' dance and mark where her foot will land.
 - The bees point to a fresh grave. The dead man's family are lowering the coffin and refuse to haul it up again.
 - The next step falls in the market. Dealers offer a year of salt to mark the burial row instead so they can finish trading.
 - A hunter is copying the marks to set a snare. He promises to leave the queen alone if his brother gets a burial ledge.
@@ -183,28 +183,28 @@ The queen leaves great prints wherever she walks. The village wants to hang new 
 # Duties
 ## Go round for the births
 Ladder End | 4 | 1
-Take a bowl of millet round Ladder End. Drop a grain for each birth since dawn and tell the bees the count and the names before dark. A missed birth will bring the family before the judge.
+Every family in Ladder End has to tell the bees about a new baby or face the judge. Take a bowl of millet round the village and drop one grain for each birth since dawn. Tell the bees the number and the babies' names before dark.
 - A widow wants a birth kept secret until her husband's brothers divide his land. They have sworn to drive out any rival heir.
 - The midwife has counted six births in a single house. She admits she is claiming six fees for bringing one son into the world.
 - A mother has sold the naming right for a bar of salt. The buyer will come in on the last barge well after dark.
 
 ## Hear the honey sellers out
 The Telling Holes | 3 | 1
-At market close bring the honey sellers to the four holes for lies. Each must tell the bees about every measure sold as full that fell short by a finger or more. Get everyone heard before dark or they face judgement.
+The honey sellers must confess to the bees before dark or face judgement. When the market closes, take them to the four holes where people admit their lies. Make sure the bees hear about every measure sold as full that was short by a finger's width or more.
 - Two sisters used the same short measure. Each wants to take the blame alone so the other can keep their stall.
 - The last dealer has more lies than he can tell by dark. He offers to buy a place at the front of the queue.
 - One seller wants to name the supplier who gave him false measures. The supplier's sons are blocking his way to the holes.
 
 ## Cool the hanging coffins
 The Nursery Wall | 5 | 2
-The sun has reached a row of black coffin lids early. Lay wet moss along the seams before the wax melts. If the combs fall, the families below will lose the honey that pays for the burials.
+The families below the hanging coffins pay for burials with honey from the combs inside. The sun has reached the black lids early today. Pack wet moss along the seams before the wax melts and the combs fall out.
 - The family sealed a thief inside with the dead man's jewels. He calls for help when the wax starts to run.
 - The moss is full of salt crabs that eat wax. A seller offers clean moss for half the honey saved.
 - A strip of wax comes away carrying the marks of a marriage agreement. The two families have been at war since the day it vanished.
 
 ## Bring the bear to judgement
 The Bear's Nose | 6 | 2
-A young black bear has robbed the family hives. Follow the scout's dance to its den and lure it to a hearing before the families set traps that will catch the gatherers too.
+A young black bear has robbed the family hives, and the families are about to set traps that could catch the honey gatherers too. The scout bee's dance shows the way to the den. Follow it and coax the bear out to face judgement before the traps are set.
 - The bear follows a House Bee who has been feeding it. She begs to take the punishment herself before her family find out.
 - The bear has cubs to feed. A hunter is waiting to take them the moment their mother leaves the den.
 - The trail ends under a bed in the Cool Jar. The guest above it has paid for the bear and claims it is trained to guard his cargo.

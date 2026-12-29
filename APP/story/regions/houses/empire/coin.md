@@ -105,14 +105,14 @@ Leaves: She calls in every loan of good footing before they go downstairs. She o
 # Tests
 ## Enough for a wedding
 The Change Window | 5 | 1
-The couple at the window have one silver left for their wedding today. To earn the rank of String, lend them the luck they need for the feast and collect both the silver and some luck the bank can lend again.
+A couple at the bank window have just one silver left to pay for today's wedding feast. Lend them enough luck to make it stretch. To earn the rank of String, come back with their silver and enough luck for the bank to lend again.
 - The groom offers his luck at dice. His mother relies on his winnings for her rent and offers her luck at cards instead. She has never played.
 - The bride's father has lost his memory. She offers every easy day of the marriage for one hour in which he recognises her. The groom begs {name} to refuse.
 - The couple need sunshine until the guests are indoors. The umbrella sellers offer double for rain, provided it starts while the guests are still in the street.
 - The couple are actors hired by a moneylender to bring his debtors together. He offers {name} a share of the takings to keep the guests there until his men arrive.
 ## A run on the house
 The Vault of One | 6 | 3
-A hundred frightened depositors want their luck back. The bank has lent it to the harbour until dawn. To become a Partner of the Saucer, show each depositor where their share is marked on the vault copper and persuade them to wait.
+A hundred frightened people want to withdraw the luck they left at the bank. The bank has lent it to the harbour until dawn. To become a Partner of the Saucer, show each person where their share is marked on the copper in the vault and persuade them to wait.
 - The first depositor needs his luck for an operation tonight. His goldsmith can cut his share from the rim, but the bank can never lend from a broken coin again.
 - A woman recognises the copper she paid an assassin to kill her husband. He failed. Her husband is next in line and knows her private mark. She offers her share to have it filed off.
 - The saucer is empty. The richest depositor has the copper up his sleeve and will return it if {name} lets him withdraw his luck before the rest.
@@ -158,13 +158,13 @@ A spear missed a pupil's heart and struck the silver floor. A smith can cut out 
 - The smith knows the spear missed because its owner aimed at the floor. He offers to sell {name} a worthless dent and split the price.
 ## One decent introduction
 The Bed by the Inch | 2 | 1
-A visiting prince grants a hearing to anyone who can make him smile over supper. {master} needs him to spare a pupil facing execution at dawn. Find out what the prince would take for a smile before the soup arrives.
+A pupil faces execution at dawn and {master} needs a visiting prince to spare them. The prince will hear anyone who makes him smile over supper. Find out how to get a smile out of him before the soup arrives.
 - The prince sold all his smiles to a painter. She will release one if {master} sits for her next portrait of a condemned prisoner.
 - The prince has hired a double to eat for him while he visits the kitchens. The double will show {name} the way if they pay for the supper he must leave.
 - The prince knows why {master} has come. He wants {name} to promise him a day of good luck during his own trial for treason tomorrow.
 ## A sound pair of ankles
 The Falling Roof | 4 | 2
-{master} wants six sure steps to use in old age. A retired tiler offers eight for the price of six. Before the rain makes the tiles slippery, walk beside him and catch each step in a shoe as he lifts his foot.
+{master} wants to save up six steady steps for old age, and a retired tiler will sell eight for the price of six. Walk beside him on the roof and catch each step in a shoe as he lifts his foot, before rain makes the tiles slippery.
 - The tiler needs the last two steps to get down to bed. His wife offers {name} the last of her housekeeping money to leave him those two.
 - The tiler can still walk across thin air between roofs. He insists on proving it and expects {name} to follow him out with the shoes.
 - A bailiff must seize the steps for the tiler's creditors. He offers to take the embroidered shoes instead. They are the only pair {master} owns.
@@ -172,7 +172,7 @@ The Falling Roof | 4 | 2
 # Duties
 ## Buy the morning bows
 Counting Street | 2 | 1
-The palace sends its officials at noon to renew the bank's licence. They turn back if the street fails to bow. Hire neighbours to bow as the party passes. The bank has allowed enough for thirty shallow bows.
+The palace officials coming to renew the bank's licence at noon will turn back if nobody bows to them. Hire neighbours along Counting Street to bow as the officials pass. The bank has given you just enough to pay for thirty shallow bows.
 - There are more than thirty pairs of officials and each pair expects its own bow. One supple man offers to walk backwards ahead of them, bowing all the way, for the entire allowance.
 - The neighbours refuse money. The bank owes them a greeting from the last change of reign and they demand that a partner come down and bow first.
 - A minister tumbles from his chair into the gutter. He offers a gold tael to use up all thirty bows now so nobody sees him climb back in.
@@ -184,19 +184,19 @@ The cooks pawned their great ladle to buy rice. The pot never empties while that
 - The pawnbroker has been feeding six hungry families in his alley with the ladle. He asks {name} to leave it with him until they have all eaten, well after dinner.
 ## Follow the lucky litter
 Counting Street | 5 | 2
-The tax collector borrowed luck so every missile aimed at him will miss. Follow his chair and collect the missiles with the names of those who threw them. Each still carries one lucky escape the bank can sell before sunset.
+The bank lent the tax collector enough luck to dodge everything people throw at him. Follow his chair, pick up each thing that misses him and get the name of whoever threw it. Each miss leaves a lucky escape the bank can sell before sunset.
 - A village spent its last money on a stone certain to hit. It missed. The villagers want {name} to help them claim a refund from the bank that sold both charms.
 - The bearers sold their own luck to pay for the collector's. Stones keep hitting them instead. They will put him down unless {name} lends them the luck in the first stones.
 - A dart hangs in the air beside the collector's throat. His loan expires at noon. He wants {name} to renew it on credit before the dart finishes its flight.
 ## Bring home the change
 The Barrow of Chances | 4 | 2
-A butcher bought a narrow escape on credit and paid only half. The bank can still take back the luck before he uses it. Find him on the barrow's route and collect the balance or get his paper packet back unopened.
+A butcher has paid the bank only half the price of the luck that will save him from a close call. Find him along the barrow's route before he uses it. Collect the rest of the money or take back the unopened paper packet containing his luck.
 - The butcher's ox swallowed the packet whole. The butcher will pay if {name} can catch the ox, which has already escaped halfway down the harbour steps.
 - A condemned man bought the packet from the butcher for a silver. He offers ten more if {name} lets him keep it until the executioner swings.
 - The butcher opened the packet and escaped a knife meant for his back. He knows who paid for the attack and offers the name instead of money. His attacker is following {name}.
 ## Call in the harbour loan
 The Vault of One | 8 | 3
-The harbour borrowed a year of safe arrivals. At high tide turn over the vault copper to give the luck back to the sailors who lent it. They sail on this tide. One last ship is still trying to clear the rocks.
+The sailors who lent the harbour a year of safe arrivals need their luck back when they sail at high tide. Turn the copper coin in the vault over at high tide to return it. One last ship is still trying to get past the rocks.
 - The bank's wreck buyers have paid for the cargo if the ship sinks. They have posted armed men at the vault to make sure {name} turns the coin on time.
 - The harbour master offers his own luck at staying afloat to protect the last ship. He cannot swim and must row out through the breakers to guide her in.
 - A hundred sailors' wives each own a hair's breadth of the rim. They have sewn the copper to the saucer. Their husbands are aboard the last ship and they refuse to cut the stitches.

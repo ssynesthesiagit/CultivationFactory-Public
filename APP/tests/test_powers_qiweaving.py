@@ -63,6 +63,7 @@ def test_after_my_hit():
             (T + "qiweaving.foundation_weave_arts#conductive_touch", [], "Unarmed Strike", 19, False, 1),
             (T + "qiweaving.foundation_weave_arts#conductive_touch", [PULSE], "Source Pulse", 2, False, 0)]:
         f = Fight([ability, *known], cl=10, qi=20)
+        f.e.battlefield_document = {"base_ground": "stone"}
         before = qi(f)
         act(f, button, FOE, 15, save, 3, 3)
         assert has(f, FOE, "mark.qi_bond") == bonded, (button, save)
@@ -79,6 +80,7 @@ def test_after_my_hit():
     try:
         for button, steps in (("Source Pulse", True), ("Unarmed Strike", False)):
             f = Fight([PULSE, T + "source.vein_step_footwork"], cl=10, qi=20)
+            f.e.battlefield_document = {"base_ground": "stone"}
             start = f.me.position
             asked.clear()
             act(f, button, FOE, 18, 4, 4, 4)

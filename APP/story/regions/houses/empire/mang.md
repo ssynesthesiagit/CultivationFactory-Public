@@ -106,14 +106,14 @@ Leaves: He walks with the pupil into daylight by degrees so that their eyes will
 # Tests
 ## A traveller who must arrive
 The Winding Posts | 5 | 2
-Earn a Guide's hook by bringing an old silk merchant across blindfold for his daughter's wedding at dusk. He has paid to be carried and will give his account of the journey to the bride.
+An old silk merchant has paid to be carried across at the Winding Posts wearing a blindfold for his daughter's wedding at dusk. Get him there to earn a Guide's hook. He means to tell the bride exactly how the journey went.
 - The merchant is afraid of heights and has tied himself to the post under his robe. He begs for more time.
 - His other daughter wants him home to prevent the sale of her loom. She has taken the carrying straps.
 - His heart is failing. His physician insists on coming too, though the foot rope is rated for two adults together.
 - The bride sends back the dowry halfway across. The merchant offers double fare to turn round before his creditors see him.
 ## The choice of a road
 The High Pears | 7 | 2
-To sit among the Sixty, lead the people of the highest farm down before tonight's rain brings the slope away. Bring what they need to earn a living through winter or the family will refuse the seat.
+Tonight's rain will bring the hillside down on the highest farm. Lead everyone down and bring what they'll need to earn a living through winter. Leave that behind and the family will deny you a seat among the Sixty.
 - They breed silkworms. The trays must stay level and the only cart road runs under the loosest part of the slope.
 - They raise pack mules. The stallion has caught his foot between two rocks and the mares refuse to leave him.
 - The family earns its keep guarding a grave. The sons have begun to dig up the coffin to carry it down with them.
@@ -173,7 +173,7 @@ A painter who worked on the hall is dying. He wants his wife to see his work bes
 # Duties
 ## Match the halves of silk
 The Watch Gallery | 3 | 1
-A guide has died without saying where to send his last year's pay. Three women claim to hold his half of the silk. Match their pieces to the cut edge on the roll before burial.
+A guide died without telling us where to send his last year's pay. Three women each say they have the piece of silk that proves who should be paid. Before the burial, see whose piece fits the cut edge of the roll.
 - The edges fit all three pieces laid end to end. His sisters divided the silk and the eldest demands the whole sum.
 - The matching half belongs to a moneylender who took it from the guide's mother. His mother offers her loom to redeem it.
 - The guide cut his name from the roll before he died. His wife can show where he sewed it into his shroud.
@@ -197,7 +197,7 @@ A blindfold fighter lost an ear yesterday because somebody muffled the sound of 
 - The armourer made the sheath for an assassin. He will point out the buyer if the guards first bring his wife to safety.
 ## Cut the walk loose
 The Winding Posts | 5 | 3
-The far cliff is coming away. When it falls the ropes will drag the winding drums through Bandage. Get the last chair off the walk and cut the ropes before the posts tear loose.
+The far cliff is giving way and the ropes tied to it will drag the drums they wind round straight through Bandage. Get the last chair off the walkway and cut the ropes before the posts tear loose.
 - The chair carries the governor. His guards hold the posts at spear point until his bearers have crossed with his treasury as well.
 - One bearer is pinned to the foot rope by a broken pole. His daughter offers to climb out if somebody takes her weight.
 - A second rope is tied to the drum below street level. The men hanging from it are bracing the cliff to buy the chair time.

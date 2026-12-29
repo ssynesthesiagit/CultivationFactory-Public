@@ -174,7 +174,7 @@ An injured crane follows {master} into the dining room. Its mate is calling from
 
 ## A moment on the stool
 The Patch of Sky | 5 | 2
-The watcher has spent nine nights looking for the arrow shot eleven years ago. Relieve him for {master}. At sunset send a white stone down the cane if the arrow stays up. Without it the village will pay out the wager.
+A watcher has spent nine nights looking for an arrow that's been in the air for eleven years. Take over for {master}. If it's still up at sunset, send a white stone down the hollow cane to report it or the village must pay out the wager.
 - The bin is full and the bettors demand the cane be split open. The keeper took the only ladder to his boat.
 - A falcon drops an arrow point first above the clearing. A bettor offers a purse for a declaration before anybody has examined its mark.
 - The watcher means to shoot an arrow straight up and claim the stake when it falls. He offers {name} a share to look away.
@@ -196,7 +196,7 @@ An arrow tore through two barley plots. Pay a copper for each pace of crop it ru
 
 ## Keep the noon ferry open
 The Twelve Rides | 5 | 2
-A ferry crosses the long shooting lane every fifty breaths. Show the white paddle only when the way is clear for a shot. If the archers hold the punt until dusk the petitioners waiting on the bank miss their hearing.
+People waiting for the noon ferry will miss their hearing if the archers delay it until dusk. The boat crosses the long shooting lane every fifty breaths. Keep it moving and raise the white paddle to signal the archers only when it's safe to shoot.
 - The marsh men pay the ferryman a copper for every shot he keeps out of their barley. He has wedged his punt broadside on a stake in the mud.
 - A debtor swims into the lane each time the paddle rises. She wants witnesses to see her creditor aim at her before the hearing.
 - Men breathing through hollow reeds are wading towards the steps. The ferryman recognises their captain and wants his family off the bank first.

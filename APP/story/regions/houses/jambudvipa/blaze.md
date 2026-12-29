@@ -103,7 +103,7 @@ Leaves: He saws the pupil's practice spear in half and keeps his end over the do
 # Tests
 ## The right to a morning's milk
 The Milk Mile | 4 | 1
-To earn a Keeper's measure, take a hired cow the length of the dyke and collect the milk due for its upkeep. The farmers can refuse the whole levy if they show one break in the bank before noon.
+The farmers owe milk for the upkeep of the dyke. To earn a Keeper's measure, lead a hired cow along the whole bank and collect what's due. If the farmers can show you a single break before noon, they owe nothing.
 - A farmer has dug a channel to save his dying rice. He offers his own milk for the mile if the channel stays open.
 - A blind woman points out a break below the water by the sound. The outgoing Keeper orders the cow driven on over it.
 - The farmers have paid in advance to a man wearing the king's green. He is still collecting at the far end.
@@ -161,7 +161,7 @@ An elephant who carried the wounded home has been refused her customary bath at 
 
 ## The voice on the roll
 The Elephants' Chests | 3 | 1
-A veteran has lost his sight and the palace will pension him only for campaigns he can name. He remembers the marches by song. Before his hearing {master} wants {name} to match his tunes to the elephants' histories.
+A blind veteran must name each campaign he fought in to get his full palace pension. He remembers a song for each march. {master} wants {name} to find the campaign names in the war elephants' records by matching them to his songs before his hearing.
 - His longest song belongs to the other side. He learnt it in captivity and fears his own men will call him a deserter.
 - His daughter made up two victories to double his pension. She needs the money to pay the neighbour who feeds him while she works.
 - He sings a verse about the king retreating. The elephant who wrote the history left it out and will correct her book only before Udayan himself.
@@ -190,14 +190,14 @@ The old elephant takes the king's milk dues to feed people waiting for their cla
 
 ## Bring back the painted cows
 The Calf Fair | 5 | 2
-Three farmers say they saw their lost cows going to the palace with fresh white blazes on their brows. Get the cows to the royal stool separately before the dairyman mixes them with the king's herd at dusk.
+Three farmers spotted their missing cows on the way to the palace, each with a fresh white mark painted on her forehead. Bring them one at a time to the royal stool so the farmers can identify them before the dairyman mixes them into the king's herd at dusk.
 - The dairyman has hired men with padded hooks to take the cows back through the drain. Each man knows his cow's number.
 - One farmer has rubbed a real blaze raw to make it look painted. He threatens to call the whole herd into the water if exposed.
 - The three work for the Far Bank Choir. Their friends wait on the road to steal each cow as it leaves the herd.
 
 ## Escort the fruit clerk home
 The Court in the Rain | 6 | 2
-A monkey clerk from Vanara-Kosha has testified that Udayan pledged the elephants' wages to buy campaign fruit. Escort her through the unpaid levy to her cart before the gates close. Her troop holds six Kosal carters until she gets home.
+A monkey clerk from Vanara-Kosha told the court that Udayan promised the elephants' wages as payment for fruit for the army. Get her through the unpaid soldiers to her cart before the gates close. Her troop is holding six Kosal carters until she gets home.
 - The clerk has the seal that can release the gold. A captain has sworn to take it even if he has to break her hand.
 - She has asked for the longest route so she can name the officers who sold the fruit. Their archers have gone ahead to the wall.
 - The driver wears a carter's cloth over a soldier's coat. His wife is one of the six and he wants to make the exchange himself.

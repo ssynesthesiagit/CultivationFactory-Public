@@ -114,7 +114,7 @@ To be entrusted with a life, guard a young envoy through his last night here. Hi
 - The envoy has gone out through the wall in a guard's coat. His empty bed is still warm and a rider is following his tracks.
 ## The claim of the heir
 The Quay of Second Service | 5 | 3
-To sit with the Elders, settle the claim of two sons to their late mother's guard. Get the guard aboard the rightful heir's boat before the ice closes the channel and both armed parties winter here.
+Two sons each claim the right to take their late mother's guard home. Earn a seat with the Elders by deciding who has the right and getting the guard onto his boat before ice blocks the channel. Otherwise both armed parties will be here all winter.
 - The elder son was adopted out. His birth mother took him back on her deathbed and only her guard heard her do it.
 - The guard will jump into the lake if sent to either son. She saw them drown their mother and wants to speak to the Queen.
 - The younger son is the heir. He offers to free the guard if she first takes the blame for the elder son's murder of a fisherman.
@@ -174,13 +174,13 @@ A guard died saving a merchant on the ice. His widow says the merchant pushed hi
 # Duties
 ## Bring the mothers together
 Half Step Behind | 3 | 1
-A Wuma girl born this morning has been given as shadow to a princess born across the street. Bring the mothers together before the court leaves tonight so each can learn the other's child by touch.
+A newborn Wuma girl has been chosen to guard a princess born across the street this morning. Bring their mothers together before the court leaves tonight so each can learn to recognise the other's child by touch.
 - The princess's mother wants the Wuma girl raised as her own. The guard's mother will agree only if she goes to court as well.
 - The princess was born a twin. Her father has yet to say which daughter he means to acknowledge before the court.
 - The Wuma mother recognises the crest of the house that sent her husband to his death. She demands his wages before the meeting.
 ## Return the tasting spoon
 The Table of Refusals | 2 | 1
-A guard has died unmarried. Take her silver spoon to the person who ate beside her for thirty years. By supper that person must name the dependant who is to draw her share of food.
+An unmarried guard has died and someone who depended on her can claim her share of food. Take her silver spoon to the person who sat beside her at meals for thirty years. That person must say who gets the food by supper.
 - Her charge names a hound. The guard's sister produces a letter asking that her blind father have the portion instead.
 - Her charge has lost his memory. He recognises the spoon and sets a place for her beside him.
 - She ate beside another guard for thirty years while their charges dined together. Both households want the silver and neither will feed her son.
@@ -192,7 +192,7 @@ Two guards practised at the same lamp until their shadows joined. Each now takes
 - The shadows separate readily. The man who brought the lamp draws his sword. He means to kill the duellist before her brother can intervene.
 ## Hold the bridal sledge
 The Guests' Descent | 5 | 2
-A bride is leaving for Hanwan. Her shadow has failed to appear and the groom's men mean to leave without him. Hold the team until he is found or she will cross the lakes unguarded at night.
+A bride bound for Hanwan will have to cross the lakes unguarded tonight unless someone finds her missing bodyguard. The groom's men want to leave without him. Keep the horses where they are until he turns up.
 - He is under the sledge cutting away a cord that will loose the runners on the first turn. The driver has seen him.
 - The bride has given him money to go home. She wants one night alone with her husband and offers her own knife as surety.
 - He has challenged the groom to single combat for the right to marry her. His brothers are keeping the guests back with drawn bows.

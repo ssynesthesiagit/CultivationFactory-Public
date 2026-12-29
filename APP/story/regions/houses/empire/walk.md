@@ -109,7 +109,7 @@ Leaves: He coils the rope they shared on the first crossing and hands it to the 
 # Tests
 ## The parting of the ways
 The Long Map | 6 | 2
-To become Keeper of the Middle, take twelve dead travellers to the fork above the well. Send six home with the first bell and bring six back for shoes. A wrong turn will cost a family another winter of waiting.
+Twelve dead travellers need a guide to the fork above the well. To become Keeper of the Middle, send six home when the first bell rings and bring the other six back for shoes. Send one the wrong way and a family waits another winter.
 - The front six enlisted together and follow their sergeant everywhere. His widow has come to take him alone down the other road.
 - Six wives dug a false fork to escape the night toll. They offer to show the way if the walker will risk the guards.
 - A customer has live scorpions in his boots. He asks to borrow the walker's boots until the stinging stops.
@@ -160,7 +160,7 @@ The walker retraces the disputed journey on the clay map with two fingers. Witne
 # Asks
 ## A spare pair of legs
 Blister Row | 3 | 1
-The oldest customer has worn out his wooden legs after ninety years on the road. Borrow a pair of willow legs for {master} before tonight's departure. The maker wants a promise of service before he lends them.
+After ninety years on the road the oldest customer has worn out his wooden legs. {master} needs a pair of willow legs for him before he sets out tonight. Borrow them from the maker, who wants a promise of service in return.
 - His wife is trying the legs herself. She has already passed the second well and refuses to spend another day in a chair.
 - He wants a place in the line when he dies and a detour past every house that owes him money so his sons can collect.
 - The maker wants his apprentice taken home for burial tonight. The boy's father blames him for the accident and waits at the gate with a knife.
@@ -182,14 +182,14 @@ The oldest customer has walked for ninety years without recognising his home. He
 # Duties
 ## See the hats off
 The Hat Exchange | 3 | 1
-At the first star the dead follow the bell. Match each hat to the name on the paper across its wearer's brow before then. Families waiting along the road claim their relatives by the names sewn into the brims.
+Families along the road recognise their dead by the names sewn into their hat brims. Make sure each hat bears the same name as the paper on the traveller's forehead before the first star appears and the dead set off after the bell.
 - A second name is sewn inside a tall hat. Two widows have paid to collect the same man and both are waiting at the first well.
 - A gust scatters the hats. One family has put a reward inside the brim and six porters are chasing it towards the road.
 - A merchant wants his father sent out in a drover's hat. The drover's sons will have to pay the dead merchant's tolls if they claim him.
 
 ## Pay the widow her due
 End of the Line | 2 | 1
-The guild pays a woman to play the widow at the practice gate. Settle last night's wages before she leaves for home. She claims an extra welcome for a man who came through the gate on his knees.
+A woman the guild hires to play the widow at the practice gate is waiting for last night's pay. Settle what she's owed before she goes home. She says she's due an extra fee for welcoming a man who came through on his knees.
 - Knee marks lead to the next yard. A second woman welcomed him there and refuses to share her fee.
 - He came to propose to her and she accepted. She wants the journey on the books so the guild will pay the wedding expenses.
 - He came back to complain about his welcome. She will forgo the fee if somebody takes him on to his real family tonight.
@@ -210,7 +210,7 @@ A camel carrying tea wears a funeral bell. A whole line of dead travellers has f
 
 ## Walk the bottom of the ford
 The Buried Bend | 8 | 3
-When the river ran above ground a whole caravan drowned at the ford. A channel opened this morning. Take the bell under the bank and lead them out before the sand settles or their families must bury empty coats.
+A whole caravan drowned at the ford back when the river ran above ground. This morning a channel opened in the sand. Go under the bank and ring the bell to lead the dead out before the sand settles or their families will have only empty coats to bury.
 - The last man clings to the driver who tried to save him. He refuses to let go until he hears the driver answer him.
 - A drowned ferryman roped the line together. He refuses to cut them loose until somebody pays the fare for every passenger.
 - The river has hollowed out the floor of the town well. If the whole line moves at once the sand will give way and drain the well.

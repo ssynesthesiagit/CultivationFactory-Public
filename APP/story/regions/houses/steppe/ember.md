@@ -104,7 +104,7 @@ Leaves: She takes back the cord and carries the pupil's whole load to the next c
 # Tests
 ## What came out of the sleeve
 The Coat Rope | 3 | 1
-A lost driver's coat has come back with a marriage braid in the sleeve. To earn a Keeper's felt, find the woman who tied it before supper. She gets the hire of his team while he is away. Two other wives are waiting.
+A missing driver's coat has come back with a wedding braid tucked inside one sleeve. Whoever tied it gets the money from hiring out his team while he's away. Two other wives are waiting. Find the woman before supper and earn a Keeper's felt.
 - All three married the driver. The first wife paid for the team and the third can show which yak her husband gave her outright.
 - The braid belongs to a packer who lent the driver his coat. The packer's wife wants it back before her second husband recognises it.
 - The knot was tied yesterday. One claimant knows the driver is alive and wants the yaks sold before he comes home to ask for them.
@@ -112,7 +112,7 @@ A lost driver's coat has come back with a marriage braid in the sleeve. To earn 
 
 ## The first ten through
 The Trial Loads | 8 | 3
-A string lost its leader in a storm. To win the right to break trail, take ten laden yaks out to meet it and bring both strings to the fires before dark. Each beast already carries its full weight in salt.
+A caravan of yaks lost its leader in a storm. Take ten laden yaks to meet it and guide both caravans to the campfires before dark to earn the right to lead the way. Every yak already carries all the salt it can bear.
 - The lost drivers can walk only with help. Their employer rides with them and will take a year's wages for each bag thrown away to make room.
 - The leader is lying under a fallen load with both legs trapped. The yaks pull towards home every time they smell the salt on the wind.
 - The first string is walking in a circle to keep wolves off a cow in labour. The calf will need carrying all the way in.
@@ -162,7 +162,7 @@ The last driver Erkhudai saved in the great storm has lost his last tooth. He wa
 
 ## The price of a perch
 The Salt Pinch | 4 | 1
-Sky Eagle flies a bird free for every yak train a day overdue, because Erkhudai saved the hunters' perches from a landslip. A hunter is asking {master} for two sheep before he flies today. Find out why while there is still light.
+Sky Eagle hunters send a bird up free to look for any yak caravan a day late because Erkhudai saved their perches from a landslip. Today a hunter wants two sheep from {master} before he'll send his bird up. Find out why before dark.
 - The hunter means to give the sheep to a family whose dog his eagle killed. They have threatened to shoot her when she goes up.
 - An escort sold the perch Erkhudai saved for this hunter's mother. The hunter will fly for nothing if somebody can tell him who has it now.
 - The hunters have flown for the same string three times. Its leader pays a salt thief to delay the last yak while the rest go on to sell the salt elsewhere.
@@ -177,7 +177,7 @@ A glove has come back frozen solid in a missing driver's coat. His wife can feel
 # Duties
 ## Count the blankets by ear
 The Coat Rope | 3 | 1
-A missing driver's wife heard her wedding song in a pass coat. The White Ewes sing into felt and claim forty stolen blankets. His yak still walks, so his heirs cannot pay. Test each coat before the sellers seize the camp's blankets.
+A missing driver's wife heard her wedding song in a mountain coat. The White Ewes sing into felt and say forty blankets were stolen. His heirs can't pay while his yak still walks. Listen to each coat before the sellers take the camp's blankets instead.
 - The driver cut one blanket into strips for collars. The singers want the whole song put together again before they will settle for one blanket.
 - His wife sold the blankets to pay for his search. She will show the bill if somebody promises to keep her sons from reading it.
 - The sellers have brought forty women to sing behind the stacks. One has lost her voice and asks to be paid for keeping quiet.

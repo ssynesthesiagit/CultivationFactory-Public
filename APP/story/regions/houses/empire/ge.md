@@ -106,14 +106,14 @@ Leaves: He offers to tell the pupil how much time they spent together and accept
 # Tests
 ## A gift under two names
 The Cupboard of Unclaimed Lives | 3 | 1
-Earn the ivory key by finding the month a dying woman left here before her marriage. Match her old name to her married one before nightfall, when her second husband may claim the gift as her widower.
+A dying woman left a month of her life here under the name she used before marriage. Earn the ivory key by matching her old name to her married one and finding that month before nightfall. By then her second husband may claim it as her widower.
 - Her first husband is still alive. He has brought the old register and wants her to name their daughter as heir before he opens it.
 - She married under her sister's name to escape a debt. Her sister needs the month herself and has the right seal.
 - She cannot speak. The clerk who knows her old name was sent away for theft and fears to enter the house.
 - The second husband has paid for another month already. He begs the Keeper to let his wife give the first to their dying son.
 ## The price of a winter
 The Long Consulting Room | 6 | 2
-To become an Elder, persuade the two branches to release a winter's life for the starving bamboo cutters before the relief cart goes out. Neither branch will give a day more than the other.
+The starving bamboo cutters need enough extra days of life to see them through winter. To become an Elder, persuade both branches of the family to give those days before the relief cart leaves. Neither side will give a day more than the other.
 - The main line counts the years its servants gave as its own. The servants want beds for their parents in exchange.
 - The younger branch gave its share last night to keep its last heir alive. He offers to come to the table and return it at the cost of his life.
 - A cousin offers to close the gap with days taken from condemned men. Their appeal is being heard across the yard.
@@ -165,7 +165,7 @@ The seal on a summer of life entrusted to {master} has begun to crack. Find a pa
 - A surgeon will take the summer to work behind the lines. The giver's sons demand proof that she will carry a weapon.
 ## The old man's wages
 The Seven Nights Inn | 3 | 1
-An old servant of {master} sold a month to a broker for the fare home. He has waited here nine nights for payment. Collect what he is owed before the inn takes his coat for the bed.
+An old servant of {master} sold a month of his life to a broker to pay his fare home. He's waited nine nights at the inn for his money. Collect it before the inn takes his coat to pay for his bed.
 - The broker paid the man's son. The son spent it buying back a fortnight for his father and needs a cheaper way home.
 - The innkeeper has the fare. She promised his wife to keep him here until the fever in their village passes.
 - The servant sold the same month twice. Two brokers are coming to collect and he can hardly live to morning as it is.
@@ -173,31 +173,31 @@ An old servant of {master} sold a month to a broker for the fare home. He has wa
 # Duties
 ## Find a place in line
 Hourglass Yard | 2 | 1
-A woman who waited six days went home to bury her mother. Find the two neighbours who can vouch for her before the rows move up at dawn or she begins the week again.
+A woman had spent six days in the queue when she had to leave to bury her mother. Find the two people who stood beside her and can vouch for her place before the queue moves at dawn. Otherwise she'll have to wait another week.
 - One neighbour died in the night. His wife will take his place as witness if somebody helps carry him home.
 - Both neighbours saw her sell her place. She spent the price on a coffin and the buyer has failed to come.
 - The neighbours are her brothers. They will speak for her only if she gives up her share of their mother's land.
 ## Divide the last sweet
 The Sugar Kitchen | 3 | 1
-A grandfather left his six grandchildren equal shares of his last year in a single sugar pill. Have it divided before they leave after the funeral. Each must see the cutting and sign for the gift.
+A grandfather put the last year of his life into one sugar pill and left it to his six grandchildren in equal shares. Have the pill cut into six equal pieces before they leave after the funeral. All six must watch and sign for their shares.
 - The youngest is a grown man adopted yesterday. The other five lock him outside and ask for a fresh division.
 - One granddaughter wants the shell kept whole for her grandmother. The old woman has dressed for her own burial already.
 - The pill maker finds the sweet hollow. The grandfather spent his year to attend his youngest grandson's wedding and asked her to keep quiet.
 ## Fetch the bearer from home
 The Giving Benches | 4 | 2
-The Grandfather's son has gone home to his wife for the first time in a year. Bring him back before the evening round. His father has refused every other bearer and six patients cannot last the night.
+Six patients will die tonight unless the Grandfather makes his evening visits. The only person he'll let carry him is his son, who's just gone home to his wife for the first time in a year. Bring his son back before the visits begin.
 - His wife is one of the six. He wants the Grandfather brought to her first and offers his own last year in payment.
 - His brothers have barred the gate. They mean to force their father to grow up again and take back the management of the estate.
 - The old man fell on the way home. He begs {name} to walk under the back of his gown and take the weight in secret.
 ## Guard the signatures tonight
 The Accounts of the Living | 5 | 2
-A general has taken a year apiece from a hundred wounded men. Tomorrow their families come to read his signatures. Guard the book until dawn against soldiers sent to tear out the pages.
+A general has taken a year of life from each of a hundred wounded men. Their families are coming tomorrow to see where he signed for each year. Guard the book until dawn because soldiers are coming to tear those pages out.
 - The soldiers are the wounded men themselves. They gave willingly and their families will lose their pensions if the gifts are proved.
 - The general made a dying man sign as the recipient in his place. The widow has hired a thief to bring the false entry to court.
 - The clerk has already cut out the pages and bound them into the general's wedding book. His bride is riding away with it.
 ## Take a winter through the pass
 The Garden of Measures | 8 | 3
-The bamboo cutters across the pass have eaten their seed grain. Carry the Ge winter pills through the armed men on the road before dark. Each household needs its share to live until the shoots come up.
+The bamboo cutters across the pass have eaten even the grain they kept for planting. Get the Ge pills past the armed men on the road before dark. Each household needs its share of the extra life in those pills to survive until the bamboo shoots appear.
 - The armed men are starving too. Their captain will let the cart through for the share set aside for his own village.
 - A wheel breaks above a ravine. The driver can save the cart if somebody holds the team while he climbs beneath it.
 - A broker has bought the cutters' winter and hired the escort. He offers the bearers enough years to retire if they turn aside.

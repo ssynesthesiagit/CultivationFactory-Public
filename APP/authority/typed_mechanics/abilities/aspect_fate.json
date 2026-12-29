@@ -1709,6 +1709,12 @@
       "duration": "instant"
      }
     ]
+   },
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "resource_id": "resource:named.heaven_s_notice",
+    "flat": 1
    }
   ],
   "target": {
@@ -4480,7 +4486,6 @@
       "type": "repeat_save",
       "applies_to": "target",
       "conditions": [
-       "charmed",
        "dominated",
        "possessed"
       ],
@@ -4504,7 +4509,6 @@
       "type": "repeat_save",
       "applies_to": "target",
       "conditions": [
-       "charmed",
        "dominated",
        "possessed"
       ],
@@ -4528,7 +4532,6 @@
       "type": "repeat_save",
       "applies_to": "target",
       "conditions": [
-       "charmed",
        "dominated",
        "possessed"
       ],

@@ -162,7 +162,7 @@ A driver who broke a borrowed drum warning the deer off bad ice has died. Help {
 
 ## The wood people's price
 The Tooth Measure | 3 | 1
-The wood people have been paid in ivory to cut a way through the larches for the deer. Their cutter says the tooth is short. Measure it for {master} before he sends his people home and leaves the herd without a road.
+The wood people were paid an ivory tusk to cut a path through the larches for the deer. Their cutter says the tusk is too short. Measure it for {master} before he sends everyone home and leaves the herd with no way through.
 - The tooth comes up short by the length of a hand. The driver who sold the tip offers to make it good with his own tent.
 - He measures along the inner curve and the herders along the outer one. His wife will accept the difference in milk if she gets it today.
 - The cutter's brother used the thinnest end to mend a broken runner. He begs for time to cut the missing length from his own tooth.
@@ -177,7 +177,7 @@ A wedding guide who brought ivory buyers north for the chief's daughter-in-law b
 # Duties
 ## Find the missing thimble
 The Thimble Fire | 2 | 1
-Somebody has taken the milk seller's silver thimble. She has to give every guest a full measure before supper. Find it before the cook reaches for his smallest ladle and the milk meant for the calves goes round the fire.
+The milk seller measures each guest's share with a silver thimble, and somebody has taken it. Find it before supper. Even the cook's smallest ladle holds so much that he'll serve the guests the milk meant for the calves.
 - A guide has it on her thumb. She gave the seller a silver clasp for a second helping and wants her milk or her clasp back.
 - A driver borrowed it to measure medicine for a sick doe. He needs another hour to wash the bitter taste out.
 - The seller's daughter took it to a smith to have the bottom raised. She says the herd can no longer spare a full measure for strangers.

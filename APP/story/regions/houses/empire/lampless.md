@@ -109,7 +109,7 @@ Leaves: He visits them once more in their sleep to show them the way out of a dr
 # Tests
 ## A walk with a full cup
 The Spoken Dinner | 4 | 1
-To become a Reader by Foot, guide a guest carrying hot soup to bed from the next room. Feel his steps through the boards and tug the cord to steer him. He must arrive without a single scald.
+A guest needs to get to bed carrying hot soup, and you must guide him from the room next door. Feel his footsteps through the floorboards and tug the cord to steer him. Get him there without a single scald to become a Reader by Foot.
 - He is carrying the soup to his wife. She was moved to another bed today and the clerk has gone home with the new directions.
 - The guest knows a shortcut under the judge's chair. He says the bowl will fit if turned on its side.
 - A kitchen maid lies on the floor ahead of him. She is hiding from her father and begs the guide to keep quiet.
@@ -117,7 +117,7 @@ To become a Reader by Foot, guide a guest carrying hot soup to bed from the next
 
 ## Give a dream its walking orders
 The Soft Passage | 6 | 2
-To earn the Keeper's gloves, enter a nightmare that has escaped the lamp and is passing from bed to bed. Lead it into daylight up the Bare Stair before the sleepers follow it off the roof.
+A nightmare has escaped from the lamp and is moving from bed to bed. The sleepers may follow it right off the roof. To earn the Keeper's gloves, step into the nightmare and lead it up the Bare Stair into daylight before they do.
 - The sleepers dream of a fire. They are trying to throw each other into the spring and one of them cannot swim.
 - The last sleeper is meeting her dead husband in the dream. She has tied herself to the bed and begs to stay until he finishes his farewell.
 - A dream of a wolf hunt has sent the sleepers after a visitor. He has climbed onto the roof and threatens to jump.
@@ -189,7 +189,7 @@ A blind elder is bringing a witness against the ferry master home from Luzhen. T
 
 ## Bring the end of the sentence
 The Hanging Sentences | 2 | 1
-A visitor claims his knotted pass lets him bring armed men into the Order. Carry the final clause to the judge for a ruling before his escort forces the door.
+A visitor says the knots in his pass give him permission to bring armed men into the Order. Take the end of the cord to the judge to decide what the last knots mean before the visitor's escort forces the door.
 - The end is tied to a burning lamp at the village bench. Pulling the cord tight will tip the lamp into dry leaves.
 - A mouse has eaten the last few knots. The visitor's servant knows the clause by heart but will lose his place if he contradicts his master.
 - The last clause gives the guards leave to arrest the judge. She recognises her own son's knots and asks to speak to him alone.
@@ -203,7 +203,7 @@ A basket of greens from Luzhen contains seeds that catch fire when steamed. Feel
 
 ## Get the sleepers down
 The Bare Stair | 4 | 2
-Six pupils fell asleep drying their hair on the roof. Their eyes have had years in the dark. Bring them down singly under hoods before the rising sun wakes them and blinds them.
+Six pupils who have spent years in darkness fell asleep on the roof while drying their hair. The sunrise could blind them. Cover their heads with hoods and bring them down one at a time before the sun wakes them.
 - They are sharing a dream of a long fall. When one foot leaves the roof every sleeper rolls a foot towards the edge.
 - A keeper took the hoods to clean up spilt oil. The only shade on the shingles comes from the search party's own clothes.
 - A seventh sleeper has joined them. A guard from Luzhen recognises a runaway prisoner and demands the first hood for him.

@@ -104,7 +104,7 @@ Leaves: He pours out the sand in a long line between their beasts and lets the w
 # Tests
 ## The last beast to stand
 The Trying Ground | 5 | 2
-To win a guard's clapper, bring a string of a hundred camels to its feet with every load aboard before the lead bell goes south. The last camel has refused a bundle her driver could lift with one hand.
+A driver can't get his camel to stand with a bundle he could lift in one hand. She's the last of a hundred. To earn a guard's clapper, get all hundred on their feet fully loaded before the lead camel heads south.
 - The driver passed the weight of six bales into the little bundle after the weighers left. He wants a share of the guard's pay to move it back.
 - The bundle holds the skin of her last calf. The buyer wants it for a saddlecloth and will take a live calf in exchange.
 - She is waiting for the man who walks beside her. The porters have caught him running and have just filled his bowl to the brim.
@@ -112,7 +112,7 @@ To win a guard's clapper, bring a string of a hundred camels to its feet with ev
 
 ## The second freight bill
 The Unpaid Row | 4 | 1
-To win the judge's coat, settle the claim of a fur seller whose winter skins stand among the unpaid loads. He has a receipt. The camel's bell says the freight is still owing. His buyer leaves at dusk.
+A fur seller has a receipt for carrying his winter skins, but the camel's bell says he still owes the fee. His skins are being held and his buyer leaves at dusk. Settle his claim in time to earn the judge's coat.
 - A porter swapped the skins for his own unpaid ones. He will fetch the good skins out of his tent if the seller keeps him out of court.
 - The receipt covers the journey out. The seller's wife recalled the goods to keep them out of her husband's hands until he pays her share.
 - The receipt is genuine. The seller hid a letter in the bale and the bell has picked out the one unpaid scrap of paper.
@@ -184,7 +184,7 @@ The cooks refuse to serve dried fish until the lake crews return the boats seize
 
 ## Return the letter to its bag
 The White Letter Bags | 3 | 1
-The Red Door Kin guarantee freight for the dead. Their letters go free in white bags. Two brothers at different forts have the same name. Find out which one the avengers meant to warn before a rider comes for his life.
+The Red Door Kin cover the cost of carrying the dead, so their letters travel free in white bags. One warning from the avengers could go to either of two brothers with the same name at different forts. Find the right brother before a rider comes to kill him.
 - The elder killed a man and paid nine horses in settlement. The avengers dispute the payment. The younger brother can name the witnesses.
 - The killer paid the clerk to leave his age off the letter. The clerk offers a day's caravan wages to put it in his brother's bag.
 - The brothers are both innocent. Their mother killed the man and will give herself up if she sees the seal on the letter.

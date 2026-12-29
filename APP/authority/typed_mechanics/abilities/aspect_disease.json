@@ -3028,7 +3028,8 @@
         "mark": "Contagion Token",
         "applies_to": "target",
         "duration": {
-         "kind": "until_removed"
+         "kind": "minutes",
+         "amount": 1
         },
         "stacking": "PB"
        }
@@ -3237,7 +3238,8 @@
       "stacking": "PB",
       "applies_to": "target",
       "duration": {
-       "kind": "until_removed"
+       "kind": "minutes",
+       "amount": 1
       }
      },
      {
@@ -3246,7 +3248,8 @@
       "stacking": "PB",
       "applies_to": "target",
       "duration": {
-       "kind": "until_removed"
+       "kind": "minutes",
+       "amount": 1
       }
      },
      {
@@ -3496,7 +3499,8 @@
         "duration": {
          "kind": "minutes",
          "amount": 1
-        }
+        },
+        "stacking": "PB"
        }
       ]
      }
@@ -3778,7 +3782,8 @@
               "poisoned",
               "damage:poison"
              ]
-            }
+            },
+            "blocks_mark_from_outside": "Contagion Token"
            },
            "reading": "Allies inside have Advantage on saves against disease and poison."
           }

@@ -104,7 +104,7 @@ Leaves: He cuts the living arch over their ridge and makes the two halves grow a
 # Tests
 ## A path wide enough for a coffin
 The School Acres | 4 | 1
-To earn the measuring cord, mark out the path a family has the right to take through the school barley to their graves. The first funeral in thirty years is at noon. Pay for any needless damage out of your share.
+A family has the right to carry its dead through the school's barley, and at noon they'll hold their first funeral in thirty years. Earn your measuring cord by marking a path wide enough for the coffin. Any barley needlessly trampled comes out of your share.
 - The right is a shoulder's width. The dead man grew very rich in town and his sons have bought him a coffin with side rooms.
 - The path ends at the grave of a woman the family disowned. Her daughter holds the only deed and wants her mother's name restored.
 - The barley belongs to the spirit who owns the buried spring. He agreed to let the dead through. He wants a year's water rent for each bearer.
@@ -181,28 +181,28 @@ An inn at Guaya has sent back twelve turnip cakes light by half. Weigh the repla
 
 ## Bring the two feasts together
 The Parted Goose | 4 | 1
-Each ward has hired the same fiddler for its harvest feast. Seat him astride the pebble line through the inn so both sides get a dance before the geese come out. Either ward can withhold his entire fee for absence.
+Two wards have booked the same fiddler for their harvest feasts, and either can refuse his whole fee if he misses theirs. The pebble line through the inn divides the wards. Sit him with a foot on each side so both get a dance before the geese are served.
 - His wife is leading one dance and the woman he promised to marry tomorrow is leading the other. He offers his fee for a screen.
 - The ward elders have picked different dances to settle which side he favours. The dancers know one tune that fits both and detest it.
 - The spirit under the sill claims the line between the wards as her own. She wants the first dance and needs a partner with very small feet.
 
 ## Clear the oath bench
 The Bitter Well | 4 | 2
-Farmers must sit on the bench to swear a disputed debt away. The Long Bench men charge an egg to sit and another to stay overnight. Get the flooded farmers seated by dusk or the east ward lender takes their homes.
+Farmers who've lost everything to the flood can still save their homes by swearing on the bench that they owe nothing. The Long Bench men charge an egg to sit and another to stay overnight. Get the farmers seated by dusk or the east ward lender takes their homes.
 - The second mayor's husband has orders from the lender to keep the farmers standing until dusk. He offers to stand aside if the farmers swear to spare his wife's name.
 - The bench men have been paid to start a fight. The lender has a clerk ready to close the well at the first blow.
 - The lender has bought the bench for firewood. His men are carrying it to his yard with an old farmer clinging to each end.
 
 ## Save the sleeping crop
 The Thawing Bed | 5 | 2
-The morning breath has failed to come up through the floor. The barley roots are rotting in their felt and six sleepers have yet to stir. Open the vent before the mould reaches their mouths.
+Six people are still asleep beside the barley, and mould is creeping towards their mouths. No air came up through the floor this morning, so the roots are rotting in their felt. Get the vent open before the mould reaches the sleepers.
 - A mole spirit has stopped the vent to keep the mould out of her nursery. She demands a dry ridge for her family first.
 - The sleepers closed it themselves. The last breath brought scalding steam. One wakes long enough to point to the blisters under his arms.
 - The vent opens into a fold full of ripe grain. A gleaner who went through last autumn begs to be pulled out before the next breath buries her.
 
 ## Keep the bank for the widows
 Shuangjing | 8 | 3
-The river is cutting into the last strip of bank where the widows can show Hua Twice the corners of their lost farms. Hold the earth with hurdles until she has heard all twelve or Hedu keeps the island.
+Twelve widows must show Hua Twice where their farms stood or Hedu keeps the island they claim. The river is washing away the last bank where they can point out the corners. Brace it with woven fences until she's heard all twelve.
 - Men from Hedu have hooked the hurdles from a boat and are rowing hard downstream. The first widow has her foot caught in the weave.
 - The river's landlord will spare the bank if the widows renounce the island. He has begun to lift the ground beneath the crowd to show them he can move it anywhere.
 - The last widow has grown a net of roots to hold the bank together. The strain has burst a vein in her eye and she begs somebody to take over.

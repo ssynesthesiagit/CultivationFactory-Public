@@ -109,7 +109,7 @@ Leaves: She unravels the scarf she made during the lessons and gives back the wo
 # Tests
 ## The bell across the gorge
 The Slope of the Small Bells | 7 | 2
-To earn the Striker's glove, carry a bell weighing a hundredweight across the gorge on a single rope and hang it before evening. Bonze Zuo will send the bearer back to the start if he hears it ring.
+To earn the Striker's glove, carry a bell weighing a hundredweight across the gorge on a single rope. Hang it before evening and keep it silent all the way. If Bonze Zuo hears so much as a ring, he'll send you back to the start.
 - The Striker holding the rope has cut through two thirds of it. He fears losing his place treating the sick if another pupil wins the glove.
 - An eagle has nested inside with two young. The mother will attack the bearer the moment either youngster cries out.
 - A woman is giving birth in the house below. Her family beg for a delay because one stroke could bring the snow down on their roof.
@@ -160,7 +160,7 @@ The accused kneels with a bell just above their head. The prior hears them first
 # Asks
 ## A cup of last year's quiet
 Ninth Uncle | 3 | 2
-A sick novice needs a night's sleep. Water left beneath Ninth Uncle for a year takes away every sound until dawn. {master} asks {name} to fetch a cup before dark. One jolt on the stairs spoils the dose.
+A sick novice needs a night's sleep. Water that has stood for a year under the great bell called Ninth Uncle shuts out all sound until dawn. {master} asks {name} to fetch a cup before dark without jolting it on the stairs, or it won't work.
 - The last drinker still hears nothing a year later. She waits on the stairs to warn {name} that the novice may never hear again.
 - Someone has undone seven of the eleven knots that keep the bell still. The tower keeper wants both hands on the rope until help comes.
 - Uncle Tashu needs the last cup. Each night he shouts in his sleep at the sound of falling snow. He has waited eleven years for another trial.
@@ -174,7 +174,7 @@ A dealer demands payment for a crate of bronze ordered in the name of {master}. 
 
 ## Sit with the ox
 The Ox Loft | 6 | 1
-The blind ox came up the ropes with {master} forty years ago. It has refused food for two days. {master} asks {name} to keep it company and coax it to eat tonight or the cook will slaughter it at dawn.
+Forty years ago a blind ox and {master} came up together on ropes. The ox hasn't eaten for two days. {master} asks {name} to sit with it tonight and coax it to eat or the cook will slaughter it at dawn.
 - It wants to go down, to the pasture where it was calved. The lift takes an ox, and at night nobody may call out for the winch.
 - A novice has hidden a wolf cub under the newest mat. The ox smells it. The novice begs for time to carry it down.
 - A drum maker has paid the cook for the hide. The cook takes the hay away each time {name} turns round.
@@ -196,21 +196,21 @@ The monks have brought down the snow onto a farmer's field. Recover two warning 
 
 ## Take the wax to the sentries
 The Slope of the Small Bells | 5 | 2
-Six sentries have spent nine days listening through rods for shifting snow. At dusk the monks ring the slope clear. Deliver fresh beeswax plugs to all six before the first stroke or they will be deaf by morning.
+Six sentries have spent nine days listening through rods for snow beginning to slide. At dusk the monks will ring the bells loud enough to bring the snow down. Take all six fresh beeswax earplugs before the first stroke or they'll be deaf by morning.
 - The fourth sentry has heard a trapped man calling below the ridge. He refuses the wax until somebody else hears exactly where the man lies.
 - One sentry died days ago and still answers signals. He asks for a living replacement before he will leave his post.
 - The sixth is hiding a deserter in his shelter. He begs for a second pair of plugs and wants the shortage kept quiet.
 
 ## Buy back a cracked bell
 The Knocking Market | 3 | 2
-A stolen bell has turned up in the market. It gives a false note that can break a bone during treatment. Listen for the second note and buy it back for forty silver at most before a travelling healer takes it away.
+A travelling healer is about to buy a stolen bell with a crack in it. When it rings during treatment the false note can break a patient's bones. Listen for a second note to find it in the market and buy it back for no more than forty silver.
 - The dealer cracked a cheap copy to claim the forty silver. He has friends with clubs waiting for anyone who says so.
 - A novice sold the bell to pay for medicine. He begs {name} to call it a theft or the prior will expel him.
 - It rings twice only when the dealer stands near it. The travelling healer says the flaw is in his chest and wants to treat him here.
 
 ## Tie the rope of Ninth Uncle
 Ninth Uncle | 5 | 3
-A storm has torn the great bell's rope off its hook. Catch it in the dark and tie all eleven knots before the wind swings the clapper. One stroke of Ninth Uncle could bury Low Rope under snow.
+If the great bell called Ninth Uncle rings even once, the snow could come down and bury Low Rope. A storm tore its rope off the hook. Catch the rope in the dark and tie all eleven knots before the wind swings the clapper.
 - The bell speaks in Dorje's lost voice. It offers to fall silent if she comes inside to sing away the other half.
 - A monk has climbed the beam to hold the clapper. He needs the rope to climb down before his fingers freeze.
 - The Abbot has the rope wound round his wrist. He can keep the bell still until dawn if somebody will cut him free of his frozen sleeve.

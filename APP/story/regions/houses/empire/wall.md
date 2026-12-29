@@ -109,7 +109,7 @@ Leaves: He cuts the willow into little hoops and sends them down the ramp one af
 # Tests
 ## Carry the corner
 The Tip | 5 | 2
-To become a Through Stone, hook your shield to a junior's on either side at the corner of the red line. Stop a cartload of rubble coming down the ramp. If anyone steps back all three lose their posts.
+Two junior guards need you between them at the corner of the red line. Hook your shield to theirs and stop a cartload of rubble rolling down the ramp to earn the rank of Through Stone. If anyone steps back all three lose their posts.
 - The cart holds the stones that bear the names of today's watch. Each blow to a stone knocks its owner one step towards the line.
 - One junior has a stiff knee. She offers to unhook early and take the fall alone rather than pull the corner over.
 - A carter caught in the traces is coming down with the rubble. The only clear patch to turn it onto is the judges' bench.
@@ -117,7 +117,7 @@ To become a Through Stone, hook your shield to a junior's on either side at the 
 
 ## Give the relief
 The Eleventh End | 8 | 3
-To become Keeper of a Length, change two watches at the Eleventh End. Each tired guard must feel a fresh hand on their shoulder before stepping away. Riders are driving a flock straight between the two watches.
+The tired guards at the Eleventh End can't leave until they feel a replacement's hand on their shoulder. Relieve two watches this way to become Keeper of a Length. Riders are driving a flock straight through the gap between them.
 - The beasts can grow human hands. A guard who feels a touch behind him sees his replacement still running up the road.
 - The flock is ordinary woolly sheep. Their owner begs for a gap to get them back on the grass before the fort brands them for tax.
 - A sentry has sunk to the waist in wet mortar. Two shield bearers must leave the line to dig him out before it sets.
@@ -160,7 +160,7 @@ Hou lays a row of loose stones across the hall to mark the line. Each witness ta
 # Asks
 ## The other face of the stone
 The Eleven Plans | 3 | 1
-Every mason cuts a name under their first stone. Find the stone of a friend of {master} on the ninth plan before the mourners set out. His widow wants to lay a wreath where he died on watch.
+A mason's widow wants to lay a wreath where he died on watch. He was a friend of {master} and like every mason he carved his name under the first stone he laid. Locate that stone on the ninth plan before the mourners set out.
 - A mason used the stone for her doorstep. She has drawn the dead man's pay for eight years and threatens to smash the evidence.
 - His stone bridges a drain. A family from the grass uses it to escape the fighting each night and begs the mourners to stay away.
 - Two men cut the same name. The only witness who can tell them apart deserted that night and fears arrest if he comes forward.
@@ -182,7 +182,7 @@ Last night the frontier moved through Mother Grout's kitchen. Help {master} move
 # Duties
 ## Pay the coat watch
 Mortar Camp | 3 | 1
-Laundresses hang coats facing the grass to make the watch look twice as strong. Pay them for every coat that stayed up until relief. The fort wants a count before it decides how many real guards to send tonight.
+The laundresses hang coats facing the grasslands to make the fort look twice as well guarded. Count the coats that stayed up until the next watch came and pay the women for each one. The fort needs that count to decide how many guards to send tonight.
 - One coat faces the village. A wounded guard inside says the beasts came from the kitchens and begs to see the commander.
 - A laundress has hung her missing husband's coat. His pay is still in the sleeve and the clerk wants to take it back.
 - The fort wants the count doubled so it can send fewer guards. The extra money would feed the laundresses all winter.
@@ -203,14 +203,14 @@ The beasts penned here peeled the turf up like a carpet last night. Roll it back
 
 ## Dress the white jaws
 Lime Fair | 4 | 2
-The fort pays for each beast killed according to the width of its bite. Fit the teeth back into last night's jaw before the buyer leaves or the families of the fallen will receive the price of ordinary sheep.
+The families of those killed last night will get only the price of ordinary sheep unless they can show how wide the beast's bite was. Fit the teeth back into its jaw before the buyer leaves so the fort can pay the full sum.
 - The teeth match dents inside a junior's shield. He killed the beast in the village and begs to conceal which way it came through.
 - A dealer has filed the teeth to fit a larger jaw. He offers a share of the difference to anyone who keeps quiet.
 - The jaw calls out the order for relief when the last tooth goes in. Half the watch can hear it and are already lowering their shields.
 
 ## Close the mile again
 The Eleventh End | 9 | 3
-Set the last stone beside the Eleventh End. Stand over the joint until morning and mark the first moving stone in red. Eleven finished walls have vanished here. The masons need to know where to brace this one before it takes the watch along.
+Eleven walls have vanished here as soon as they were finished. The masons need to know where to brace this one before it takes the guards with it. Lay the last stone beside the Eleventh End, watch the joint till morning and mark the first stone that moves in red.
 - The first stone to stir bears {name}'s name. A mason offers to knock it out and save them. Without it they lose their place in the house.
 - The wall holds. The village starts to slide under it instead, beginning with the slaking pits and the sleepers above them.
 - The missing mason returns for his jacket. He needs a running start to strike the thing eating the foundations and begs to step back across the line.

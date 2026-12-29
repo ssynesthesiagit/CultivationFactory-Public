@@ -112,7 +112,7 @@ Leaves: She opens the seam of the pupil's coat and cuts the thread by which she 
 # Tests
 ## The price of a second promise
 The Hall of Five Uncles | 4 | 1
-To earn the silver clasp, settle a boatman's debt before the court rises. He promised a year's service in two languages and so owes two years. His wife has come to fetch him after the first.
+A boatman's wife has come to take him home after a year's service. He made his promise in two languages, so the court counts it twice and says he owes another year. Settle his debt before the court rises to earn the silver clasp.
 - His wife taught him the second language. She admits she told him the words meant that his year was up.
 - The second promise was made to a dying captain. His crew want the year divided among the twelve of them.
 - He gave the second year freely to bring his sister home from service. His wife will take her place if the girl may go to school.
@@ -120,7 +120,7 @@ To earn the silver clasp, settle a boatman's debt before the court rises. He pro
 
 ## The return of a prince
 The Landing of Farewells | 6 | 2
-To sit as an Elder, deliver a prince raised by the Bu to his father's envoys and bring a Bu daughter off their barge. Both must agree to go before the armies break camp at dusk.
+The Bu must return the prince they raised to his father's envoys and get a daughter of their own back from the envoys' barge. To sit as an Elder, persuade both to go and make the exchange before the armies break camp at dusk.
 - The prince has married the ferryman's son. The envoys will take both men if the prince gives up his claim to the throne.
 - The Bu daughter is the only person her foster mother still recognises. The old queen has come aboard in her bed.
 - The envoys bring two daughters. One is the servant sent to keep the other company. The palace claims the servant for life.
@@ -210,7 +210,7 @@ Two interpreters gave different accounts of a surrender. The defeated captain ha
 
 ## Bring the letter boat through
 The Letter Boats | 8 | 3
-Both generals have agreed to withdraw if their sons write home confirming their release. Take the letters down the gorge before the attack at dawn. A chain across the river holds the boat in range of both banks.
+Both generals will withdraw as soon as they have letters from their sons saying they've been set free. Get the letters down the gorge by boat before the attack at dawn. A chain blocks the river where men on either bank can shoot at you.
 - The man holding the chain needs one letter opened. He knows his son's hand and will sink the boat if the signature is false.
 - The letters were written under guard. A swimmer brings a second packet in which the sons beg their fathers to attack.
 - The chain belongs to the Bu. Their commander wants his own son released before the armies go home and take the last prisoners with them.

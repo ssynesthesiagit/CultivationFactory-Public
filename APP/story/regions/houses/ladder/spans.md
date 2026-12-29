@@ -162,7 +162,7 @@ The abbot and the prior of Fengkou shared a cell as imperial hostages. Each keep
 
 ## The man who kept singing
 The Pepper Steamers | 4 | 2
-During a storm somebody lifted the planks under a tea cart. A cook heard one voice singing while the rest drew breath. Before the singers leave after supper, {master} wants {name} to get the cook to point out the thief.
+Somebody stole planks from under a tea cart during a storm. A cook heard one singer carry on while the others paused for breath. Before the singers leave after supper, {master} wants {name} to have the cook pick out the thief.
 - The cook knows his father's voice. He wants a promise that the old man will keep his choir pension if he names the dealer who paid him.
 - The singer has heard about the cook. He stands with a carving knife in his hand between the steamers and the only way out.
 - The voice belonged to a chain. Its landlord kept singing to cover the noise of his daughter taking a plank home for a cradle.
@@ -191,7 +191,7 @@ Ma Ninety sells marriage locks he takes off the rail. A widow found half of hers
 
 ## Relieve the south watch
 The Southern Sockets | 5 | 2
-A Watcher has held two ends of a broken chain together since dawn. The smith needs another hour to bring up a replacement. Take the strain off her hands before the noon salt carts come over on Kou's free passage.
+A Watcher has held a broken bridge chain together with her hands since dawn. The smith needs another hour to bring a new chain up. Take the weight off her hands before noon, when the salt carts cross for free under Kou's agreement.
 - She has welded her palms to the iron to keep her grip. The smith's apprentice can free them if he is allowed to use the last of the charcoal.
 - The landlord of the anchor cave will hold the joint for an hour if he can dance first with the next bride. Her mother has already paid for that honour.
 - The first carter has hidden sixty lengths of bar iron under his salt. He refuses to lighten his load within sight of the toll clerks.
@@ -205,7 +205,7 @@ A Lingjiao dealer paid singers to lift planks under tea carts so the merchants w
 
 ## Get the choir off the chains
 Tiesuo | 8 | 3
-In tonight's storm the Second Voice have prised up six planks and demanded a sack from every cart. The carters have gone after the singers with axes. Get both sides up alive before the next gust takes the planks from under them.
+The singers of the Second Voice have prised six planks off the bridge in tonight's storm and are demanding a sack from every cart. The carters are after them with axes. Get everyone up off the chains alive before the next gust tears away their footing.
 - The old choirmaster has roped his singers to one chain. The carters have cut through the rope between two men and the rest are sliding towards the gap.
 - A carter's axe has opened the iron block the landlord wears to weddings. He is taking the bridge apart to look for the pieces that fell through.
 - The singers have taken refuge in the fold behind an anchor. The carters are driving the anchor deeper to seal them in for good.

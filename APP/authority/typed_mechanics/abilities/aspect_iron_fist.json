@@ -708,7 +708,10 @@
     "by": "any",
     "melee": true,
     "to": "actor",
-    "self": "focused",
+    "self": [
+     "focused",
+     "not heavy_armor"
+    ],
     "effects": [
      {
       "type": "damage",
@@ -792,7 +795,9 @@
    "trigger_reading": {
     "kind": "missed",
     "melee_only": true,
-    "range_ft": 5
+    "where": {
+     "by_within_ft": "reach"
+    }
    }
   },
   "cost": [],
@@ -832,10 +837,10 @@
    "trigger_reading": [
     {
      "kind": "hit",
-     "range_ft": 5,
      "requires_mark": "Opened",
      "where": {
-      "by": "enemy"
+      "by": "enemy",
+      "by_within_ft": "reach"
      }
     }
    ]
@@ -848,10 +853,6 @@
     }
    ]
   ],
-  "range": {
-   "kind": "reach",
-   "feet": 5
-  },
   "duration": {
    "kind": "instant"
   },
@@ -2273,8 +2274,7 @@
          "select": "beneficial",
          "bodily_only": true,
          "choose_instance": true,
-         "on_success": "suppress",
-         "until": "holder",
+         "on_success": "end",
          "spares_secret": true
         },
         {

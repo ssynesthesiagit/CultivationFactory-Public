@@ -110,7 +110,7 @@ Leaves: He stands up to say goodbye. Several neighbours come down to the fence f
 # Tests
 ## The first invitation
 The Garden of Samples | 5 | 2
-To win a yard, help a wild guest choose among six model gardens before sunset. It must enter twice and leave once freely. If it refuses all six, defend its choice before the buyers.
+The buyers want a wild animal to choose a garden before sunset. To earn a yard of your own, offer it six model gardens. A choice counts only if it goes in, leaves and goes back freely. If it refuses all six, defend its decision before the buyers.
 - A buyer has locked the guest in a hollow tree full of meat. His gardener will give up the key if offered work here.
 - A crane wants a pond full of fish from a rival garden. The two owners are enemies at court and each wants the crane for himself.
 - The guest comes out in a pearl collar. A thread runs back into the buyer's sleeve and he pulls when he thinks the judge has turned away.
@@ -118,7 +118,7 @@ To win a yard, help a wild guest choose among six model gardens before sunset. I
 
 ## Settle the quarrel over shade
 The Sitting Tree | 6 | 3
-To become an Elder, settle which of two families gets the last strip of shade at midday. Each councillor drops a fig into one of two baskets. Mark the boundary and keep the peace until the shade moves on.
+Two families want the last patch of shade at midday. To become an Elder, settle the dispute by having each councillor vote with a fig in the basket of the family they favour. Mark out the winner's ground and keep the peace until the shade moves on.
 - The tiger drops a fig in each basket. He wants the families to share. The smaller beasts say they will be eaten in their sleep.
 - A colony of stinging ants loses. They demand to be carried to the next patch of shade inside the mouth of whoever announces the result.
 - A clutch of eggs hatches during the count. The chicks follow the first voter they see and both sides claim their votes.
@@ -183,7 +183,7 @@ A leopard comes back to the Empty Cage at night. {master} wants {name} to leave 
 # Duties
 ## Give the garden party
 The Garden of Samples | 3 | 1
-A nobleman wants a beast for his walled garden. Show him the model and let each beast smell his hand. He pays the house a deposit only if one chooses him with a lick before dinner.
+A nobleman wants a beast for his walled garden, but the beast gets to choose him too. Show him the model garden and let each animal sniff his hand. The house only gets a deposit if one licks him before dinner.
 - He has had the hand painted with a sleepy salve. The guest who licks it will wake up in a travelling basket.
 - A sow offers him truffles to come and dig a pond at her home instead. The steward threatens to have her butchered for the insult.
 - He wants the otter that swallowed his signet ring. His steward has brought a knife to get it back before the next council.
@@ -197,14 +197,14 @@ A buyer claims the two spotted cats staying here have been eating his rare birds
 
 ## Get the cart through
 Gristle | 5 | 2
-Bring the first meat cart past the pigs' wallow before the hungry cats come down to meet it. The pigs have caught the smell of the fat on the axle and blocked the road.
+The first meat cart is stuck because the pigs smelt the fat on the axle and blocked the road. Get the cart past their wallow before the hungry cats come down to meet it.
 - A keeper used the last of a favourite boar for grease. His relations are following the cart two by two in full mourning.
 - A piglet has fallen asleep under the axle. Its mother charges anyone who reaches under the cart and the driver can no longer hold the weight.
 - The pigs own the cart. They will allow it through for a share of the meat taken while the cook is looking the other way.
 
 ## Put the neighbour out
 The Nest Boxes | 4 | 2
-A striped back fills the lowest box. The young keeper who sleeps there has missed breakfast. Get the beast out and find the keeper before his family arrives to take him home.
+The young keeper missed breakfast and there's a striped beast filling the lowest box where he sleeps. Get the beast out and find the lad before his family comes to take him home.
 - The keeper has grown stripes in his sleep. He is afraid his mother will turn him away. She knows him by the patch she sewed on his trousers.
 - The tiger went in to hear what the juniors say about his rule. The keeper has fled in terror after calling for a new chairman.
 - A terrified zebra has escaped a nobleman's garden. The young keeper is underneath it, holding the door shut against the men sent to fetch it.

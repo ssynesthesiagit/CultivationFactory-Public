@@ -1471,7 +1471,7 @@ def test_olddataodrc15_rows_carry_the_bible_forms():
     assert len(aegis_res) == 1
     assert {str(d).lower() for d in aegis_res[0].get("damage_types")} == {"necrotic", "psychic"}
     aegis_imm = _rider_rows("tianxia.talent.radiance.foundation_exorcism_dawn_arts#radiant_aegis_of_the_heart", "immunity", applies_to="target")
-    assert len(aegis_imm) == 1 and set(aegis_imm[0].get("conditions")) == {"frightened", "possession"}
+    assert len(aegis_imm) == 1 and set(aegis_imm[0].get("conditions")) == {"frightened", "possessed"}
     aegis_adv = _rider_rows("tianxia.talent.radiance.foundation_exorcism_dawn_arts#radiant_aegis_of_the_heart", "advantage", applies_to="target")
     assert any("curse" in ((r.get("roll_target") or {}).get("against") or []) for r in aegis_adv)
 
@@ -4140,8 +4140,9 @@ def test_choice_with_one_useful_answer_is_taken_without_a_question(tmp_path):
     from tests.worker2_support import ALLY, candidate, fixture, settle
 
     combat, table, mid = fixture(tmp_path, ["tianxia.talent.music.rallying_song_bonus_action_1_cp_or_expend_focus"])
-    cast = candidate(combat, mid, "Rallying Song", target=ALLY)
-    assert settle(table, mid, cast.candidate_id) == []
+    cast = candidate(combat, mid, "Rallying Song")
+    prompts = settle(table, mid, cast.candidate_id, {"choice:needle.beauty_targets": [ALLY]})
+    assert [asked["context"]["reaction_source_id"] for asked in prompts] == ["choice:needle.beauty_targets"]
     assert combat._load_session(mid).engine.state.actors[ALLY].temporary_hp > 0
 
 

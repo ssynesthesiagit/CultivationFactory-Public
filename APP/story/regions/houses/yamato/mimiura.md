@@ -110,7 +110,7 @@ Leaves: He walks them backwards out of the court, giving every title they could 
 # Tests
 ## Relieve the upper hand
 The Ninth Night | 5 | 2
-To earn the Second String, take over from the man playing the high part behind the blind. The dead have asked for unbroken music. Keep playing while he eats his first bowl of rice in nine nights.
+The dead want music without a pause, and the man playing the high part behind the blind hasn't had a bowl of rice in nine nights. Take over without breaking the tune and play while he eats to earn the Second String.
 - His fingers are swollen round the strings. He begs {name} to cut them loose even if it means breaking the instrument that feeds his family.
 - The caller wants the song the player sang at his wedding. His wife alone can teach it and she wants him sent home first.
 - He is asleep. His daughter has been reaching through the blind to play for him and begs to keep the fee that pays their rent.
@@ -118,7 +118,7 @@ To earn the Second String, take over from the man playing the high part behind t
 
 ## Put the last seat away
 The Lower Audience | 7 | 3
-To become Reader of the Last Seat, hear both sides of the battle and send the dead home in the order they drowned. Bring the last cushion up dry before the current turns or its owner must stay another year.
+The dead from both sides of a sea battle are waiting to be heard. To become Reader of the Last Seat, hear them out and send them home in the order they drowned. Bring the last cushion up dry before the current turns or its owner stays another year.
 - A lord insists on leaving before his servants. They held his head above water until every one of them had drowned.
 - The only dry cushion bears the seal of a family stripped of rank. A man with a knife is cutting it off as the names are read.
 - The order of home going has been sewn on the back of a robe. The guest wearing it will turn round only for a better seat.
@@ -190,21 +190,21 @@ The crabs in today's catch bear the faces of drowned sailors. Read out each man'
 
 ## Carry the little ears round
 Behind the Peonies | 2 | 1
-Tamon has carved tonight's requests on little wooden ears. Deliver them to the players behind the screens before supper. One has writing on both sides and must go to a player who can read it by touch in the dark.
+The musicians behind the screens need to know what to play tonight. Tamon carved the requests on little wooden ears. Deliver them before supper and give the one with writing on both sides to a musician who can read it by touch in the dark.
 - The two sides call for opposite endings at the same hour. A twin is willing to stand in for a promise of the next call.
 - Only one sleeper can read the tiny holes. She offers to take the request if {name} will finish the funeral under her window.
 - A player has hidden the ear under his mat because the request names his dead wife. He asks for one more night before he hears how she died.
 
 ## Lead the blind procession
 The Tuning Walk | 4 | 2
-A caller wants to hear the fleet setting sail. Lead the blind musicians along the rail to the stage in the order their ships left harbour before the rising water cuts off the lowest step.
+A visitor wants the blind musicians to play the sound of the fleet setting sail. Guide them along the rail to the stage in the order their ships left harbour. Hurry before the rising water covers the lowest step.
 - Somebody has turned the carved hands towards the water. The first man trusts the directions under his fingers more than any shouted warning.
 - A lady in full court dress wants to pass between the two drums. Her train will take the last three players clean off their feet.
 - The caller has laid planks out across the boats to make the proper sound. One in the middle of the line is already casting off.
 
 ## Find the missing stroke
 The Drying Ears | 6 | 2
-A brush hair left a gap in the writing on one paper ear guard. Find it among the players at the wall before a drowned caller can order the wearer down into the sea.
+A musician at the wall is wearing a paper ear charm with a gap in the writing where a brush hair caught. Find the faulty charm before one of the drowned can call the musician down into the sea.
 - A player has given the damaged guard to his neighbour. He begs for silence because his blind neighbour earns twice as much as he does.
 - A woman hears her dead mother through the gap. She wants time to ask where her mother left the family's savings before the paper is replaced.
 - The brush maker left the gap on purpose so he could hear his drowned son. He begs to keep the guard until the boy has finished speaking.

@@ -61,7 +61,7 @@ Leaves: He calls the falcon across the pupil's face to take the little leather l
 
 ## The fourth stirrup
 The Colts' Wagon | 6 | 2
-Change riders on a shared horse at full trot until all four have had a sleep in the saddle. Ganzorig counts the changes from the back step with his stick.
+Ganzorig wants all four riders to get some sleep with only one horse between them. Take turns sleeping in the saddle and change riders without slowing the horse from a full trot. Ganzorig will count each change with his stick from the back step.
 - The mare has offered her back to three colts only. The fourth smells of a wolf coat taken in payment yesterday.
 - One sleeper begins slipping out of his body at the canter. A drummer offers to beat him home at a walk.
 - A girth is parting under the blanket. The only sound strap within reach holds the wagon steps up out of the wheels.
@@ -69,7 +69,7 @@ Change riders on a shared horse at full trot until all four have had a sleep in 
 
 ## A shot between rings
 The Arrow Rack | 4 | 2
-Send a blunt shaft through three moving hoops and knock a felt hat off a pole. Dagun rides beside the pole and a boy holds each hoop on a fork.
+Dagun wants a felt hat shot off a pole with a blunt arrow. Send it through three moving hoops first. Mind your aim, because a boy holds each hoop up on a fork and Dagun rides alongside the pole.
 - The last boy has put the hat on for a laugh. The prize mare bolts at the sound of anybody shouting.
 - A gust brings the hoops together once on every circuit over the funeral wagons. The mourners have asked for a quiet passing.
 - The first hoop bears a marriage knot. A girl riding alongside explains what the passage of a shaft through it will mean.
@@ -77,7 +77,7 @@ Send a blunt shaft through three moving hoops and knock a felt hat off a pole. D
 
 ## Bring the slow ones abreast
 The Tail | 8 | 2
-Bring six walkers level with the last kitchen by evening with one pony between them. Zul picks the walkers and Oche holds a ladle out for each at the finish.
+Zul has six people on foot who need to catch up with the last travelling kitchen by evening. Share one pony among them to get all six there in time. Oche will be waiting with a ladle for each of them.
 - The oldest walker has asked to be set down to wave goodbye. His daughters have tied him into a carrying rug.
 - Two walkers share a single long shadow. Whenever the pony takes one ahead the other falls flat on the grass.
 - A child is leading a pregnant ewe by a red string. The ewe lies down in the wheel track to give birth.
@@ -85,7 +85,7 @@ Bring six walkers level with the last kitchen by evening with one pony between t
 
 ## Turn nine beds
 The Ox Floor | 9 | 3
-Get the fighting wagons across a washout in file and lash them abreast again with a bout going on. Saran walks the bank and watches the yokes.
+Saran needs the fighting wagons across a gap washed out of the road while a bout is still going on. Take them across one behind another and tie them side by side again. Saran will watch the yokes from the bank.
 - The fighters have sworn to keep one foot each on the same board. The join under them is the first that must part.
 - The bank gives way under the leading team. There is room to swing wide through a flock marked with a guest's colours.
 - A driver has seen the washout before in grass three days ahead. He offers a shorter way through by closing his eyes.
@@ -93,7 +93,7 @@ Get the fighting wagons across a washout in file and lash them abreast again wit
 
 ## The windward word
 The Kite Baskets | 10 | 3
-From a high basket give the outer riders a road through a grass fire with strips of coloured silk. Tumen hears the account afterwards from the people who took it.
+The outer riders need a safe route through a grass fire. Guide them with coloured silk signals from a high kite basket. Tumen will ask them afterwards how it went.
 - Through the smoke the red strip looks white. The riders are making for the one stretch where the flames run underground.
 - Another host is sheltering in the only clear hollow. Its chief offers room for the horses if the riders go round on foot.
 - The wind drops as the rope catches fire below. Cutting free gives one long glide beyond the reach of the winding crew.
@@ -199,56 +199,56 @@ Saran gives the end of a long rein to the person wronged. The accused takes hold
 
 ## Get the mare's opinion
 The Colts' Wagon | 3 | 1
-{master} needs a quiet mount for a guest with a bad seat. The little bay knows {name} from the pails and will give them a plain answer about the smell of his coat.
+{master} needs a gentle horse for a guest who can barely stay in the saddle. Have {name} let the little bay mare smell his coat and ask if she'll carry him quietly. She knows {name} from the water pails and will answer honestly.
 - The bay knows the coat from a raid on her birth herd. The guest says it came to him last night for a song.
 - She agrees on condition that the guest carry her foal across the next stream. He has only one arm under the coat.
 - The mare points her ears at a riderless saddle keeping pace with the wagon. Somebody has promised her the same hour.
 
 ## Buy back a spoon
 The Tail | 4 | 1
-A horn spoon belonging to {master} has gone over the side. {name} can describe the little tooth marks round the bowl well enough to satisfy Zul's younger collectors.
+{master} dropped a horn spoon over the side of the wagon and wants it bought back. Zul's young collectors will want proof it belongs to {master}. Take {name} along to describe the little tooth marks round the bowl.
 - The spoon has been sold back twice already and keeps coming down full. The children would like to keep it until winter.
 - An old man recognises his own baby teeth in the horn. He offers the whole story of the spoon for one more meal.
 - The finder's hands are full of hot soup and nobody has a spare cup. Zul wants the price agreed before he drinks.
 
 ## Ask for the short descent
 The Singers' Wagon | 5 | 2
-{master} wants the fewest ancestors a rider can name and still claim shelter in a certain tent. {name} has a good enough ear to carry the answer back without adding relations.
+A rider can claim shelter in a certain tent by naming enough ancestors. Ask the singers for the shortest list that will do. {master} trusts {name} to repeat it without adding any relatives.
 - The short descent passes through a woman two families have agreed to forget. Both have children listening beside the wagon today.
 - The singer asks for a father's name to set the pitch. Giving one will put the father into the song for good.
 - A guest claims shelter halfway through the singing. Letting him finish his plea will cost the listeners the rest of the daylight.
 
 ## Bring the wind down warm
 The Kite Baskets | 6 | 2
-{master} has promised a sick rider a breath from above the snow clouds. {name}'s sleeping coat has a double lining that can hold a bladder warm against the ribs.
+{master} promised a sick rider a breath of air from above the snow clouds. Have {name} take a bladder up in a kite basket and fill it, then tuck it inside their coat's double lining to keep it warm.
 - The bladder is full on the way up. A message comes through the neck in the voice of the last person to use it.
 - The sick rider's sister asks for cold air instead. She shows the patch of hide that split at the last warm breath.
 - A white bird begs a lift inside the coat. It has ice on both wings and a ring from a hostile tent.
 
 ## Listen under the dance
 The Ox Floor | 4 | 2
-A driver says one axle knocks in time to a song of {master}'s childhood. {name} knows the tune well enough to pick out a missing beat among the dancers' heels.
+A driver hears a knock in his axle that follows the tune of a song {master} learnt as a child. Have {name} listen beneath the dancers' stamping feet and tell the driver where the axle misses a beat. They know the song by heart.
 - The missing beat comes whenever a certain dancer lands. She wears a little bag of axle pins tied above her left knee.
 - The knocking answers a drum in the next ring. A lost soul is using the axle to find its way to a body.
 - The driver offers a horse for a finding of sound wood. His whole family sleeps above the crack on ordinary nights.
 
 ## Get a hide opened early
 The Marrow Tents | 7 | 3
-A messenger owing {master} an answer is sewn up till tomorrow. {name} heard the question asked and can tell Zaya exactly how much of the mouth needs to come out.
+A messenger owes {master} an answer and is sewn into a hide until tomorrow. Have {name} ask Zaya to uncover just enough of the messenger's mouth to speak. They heard the question and know how much that will take.
 - A second mouth has formed in the wet hide and offers to speak for the first. Zaya wants to hear both separately.
 - The answer is a whistle for an attack. A file of riders has kept level with the tent since the patient went in.
 - The messenger paid in advance for one whole day of being unable to answer. His creditors have brought knives to help.
 
 ## Catch the first ladleful
 The Kettle Wagons | 3 | 2
-{master} wants a taste of the broth set aside for the grass. {name} has the reach to get a bowl underneath from the next wagon as the rings pass.
+{master} wants to taste the first ladleful of broth before it spills onto the grass as an offering. Have {name} lean out from the next wagon with a bowl. They can just reach under the ladle as the two rings of wagons pass.
 - Oche has promised the whole portion to a thirsty stretch of ground. The cracks are opening ahead of the first wheels.
 - A little face appears in the surface looking up at the bowl. The cook's boy recognises a child walking in the Tail.
 - A rival holds a broader pan just below. She will share if somebody tells her why the grass has gone grey behind them.
 
 ## Walk a rein out straight
 The White Tent | 9 | 3
-{master} has been asked for the true distance between two feuding tents. Their drivers will let {name} run a line across because they know the grey cord at their wrist.
+Two tents are feuding and {master} has been asked to settle how far apart they really are. Have {name} stretch a line straight from one tent to the other and measure it. The drivers recognise the grey cord on their wrist and will let them through.
 - The line draws the wagons together as it tightens. The near wheels are already shaving curls off one another's painted rims.
 - A woman steps over it carrying a child. Both drivers call for witnesses to say which family had the longer end at that instant.
 - The line runs through the shadow of the empty saddle. Saran asks whose quarrel the holder intends to bring before the Khan.

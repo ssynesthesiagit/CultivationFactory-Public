@@ -117,7 +117,7 @@ To earn the reversible coat, hinge a double case for two swords due to marry ton
 
 ## Put an edge on a promise
 The Marriage Trough | 5 | 3
-Win the right to witness a quenching. Take the lord's blood through a curtain and harden his sword in the trough. He must wear it to court tonight. Prove the edge by cutting the wet silk from his wrist.
+The lord must wear his sword to court tonight. Take his blood through the curtain and harden the blade in the trough, then prove it's sharp by slicing the wet silk off his wrist. That earns you the right to witness a sword being hardened.
 - The marriage tattoo is on the wrong finger. The lord sent his brother to bleed for him and the lady of the house saw the exchange.
 - The lord is feverish. His physician forbids another drop and brings a solid lump of blood drawn two days ago that must dissolve before the steel cools.
 - A polisher's blood has fallen into the trough. Emptying it will expose the names of the lord's father and his first wife, whose son claims the castle.
@@ -160,7 +160,7 @@ Noritsugu lays the blade beside the sample kept when the work began. Each worker
 # Asks
 ## A little of the first river
 The Oil Library | 3 | 1
-The oldest book records that the first smith pressed sand from his river into its binding. A visitor from the House of Ash claims that river was in Sabiura. Bring {master} a pinch before the visitor claims the prize for older steel.
+A visitor from the House of Ash says the first smith worked beside a river in Sabiura. The smith pressed sand from that river into the binding of the oldest book. Bring {master} a pinch to compare before the visitor claims the prize for older steel.
 - The binding is all that survives of a widow's sword. She will let it be opened if the smiths promise to mend it.
 - The visitor's magnet has pulled the iron pages loose. The librarian wants a witness before he accuses her of damaging the book.
 - The white sand comes from Sabiura. The librarian offers black sand from the fork instead because the prize pays for his winter oil.
@@ -189,28 +189,28 @@ A sword wedding fell through and the families are selling the seven jars of poli
 
 ## Seat the visiting smiths
 The Skewer Room | 2 | 1
-Seat visiting smiths above the soldiers in order of the oldest blade each still has in service. A cook claims a place ahead of a cavalry officer on the strength of a new skewer. Settle it before the fish burns.
+The visiting smiths sit above the soldiers at dinner, with the best seats going to those whose blades have been in use longest. A cook says his new skewer puts him ahead of a cavalry officer. Settle the seating before the fish burns.
 - The officer made the knife that cut the skewer. He claims the cook never paid blood for it and demands its return.
 - The oldest blade belongs to a prisoner in chains. She made the officer's sword and insists he serve her the first fish.
 - A guest from Sabiura gives a date a year earlier than the founding of the House and invites the whole table to count back with him.
 
 ## Clear the left race
 Bellows Slope | 6 | 2
-The sand washers have lost a day's iron to a new weir of pine logs. Take it down one log at a time. Somebody upstream is putting on another length while the order is read.
+A new dam of pine logs has cost the workers who wash iron from the sand a whole day's iron. Take the dam apart one log at a time. Somebody upstream is already adding another length while the order to remove it is read aloud.
 - A charcoal camp has a fire under the roots. The burners need one good head of water and offer their winter wood for another hour.
 - Each log is pinned to the next with a blade. The owner has brought his blood receipt and demands payment for every dent.
 - The builders are searching the exposed riverbed for a lost wedding sword. Its owner must have it back before sunset or forfeit her forge to her husband's family.
 
 ## Carry the mate to judgement
 The Long Vice | 4 | 2
-A sword drew blood after a duel was stopped. The penalty is to break both married blades unless the second owner proves the bond had ended. Bring the mate separately so the judge can hear its owner before the breaking.
+A sword drew blood after a duel was stopped. Both it and the blade it married will be broken unless the other owner proves the marriage had ended. Bring that second blade separately so the judge can hear its owner's case before the swords are broken.
 - The general who stopped the duel carries the mate. He challenges anyone who tries to take it to finish the bout with him.
 - The owner has nailed both hilts to the rack through his own glove. He will lose his fingers if the smiths tear them free.
 - The marriage mark is wax. The real mate is a kitchen knife and its owner needs it to earn his living cooking for the lord.
 
 ## Quench the road sword
 The Marriage Trough | 8 | 3
-Six bearers carry the red blade that bars the toll road. Only its owner may lower it after paying blood. Get the owner to the trough before the handles burn through or the bearers must drop it on the wooden bridge.
+Six bearers are holding a red-hot blade across the toll road. Only its owner may lower it into the trough, and first the owner must give blood. Fetch the owner before the handles burn through and the bearers drop the blade on the wooden bridge.
 - Eighty households bought the toll together. Their elders each paid a drop and demand a hand on the hilt before it goes in.
 - The owner is half a day late. His steward brings a cup of his blood and offers a farm to anyone who will swear he was present.
 - The blade curls back towards the bearers. Enzo needs the great hammer to straighten it and whoever lifts it must choose between the lord's daughters.

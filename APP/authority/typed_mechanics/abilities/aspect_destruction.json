@@ -458,7 +458,25 @@
    "optional": false,
    "limit": "none",
    "add_range_ft": 30
-  }
+  },
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.destruction.blast_shapes#calamity_form",
+     "tianxia.talent.destruction.blast_shapes#calamity_pearl",
+     "tianxia.talent.destruction.persistent_blast_shapes#calamity_curtain",
+     "tianxia.talent.destruction.persistent_blast_shapes#wandering_calamity"
+    ],
+    "change": {
+     "match": {
+      "applies_to": "creatures_in_area"
+     },
+     "set": {
+      "applies_to": "other_creatures_in_area"
+     }
+    }
+   }
+  ]
  },
  "tianxia.talent.destruction.blast_shapes": {
   "activation": {
@@ -500,7 +518,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "other_creatures_in_area",
+    "applies_to": "creatures_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -554,7 +572,7 @@
     "effects": [
      {
       "type": "save",
-      "applies_to": "other_creatures_in_area",
+      "applies_to": "creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -593,7 +611,12 @@
         ]
        }
       ],
-      "on_success": []
+      "on_success": [
+       {
+        "type": "half_damage",
+        "paid_cp": true
+       }
+      ]
      }
     ]
    },
@@ -760,7 +783,7 @@
     "effects": [
      {
       "type": "save",
-      "applies_to": "other_creatures_in_area",
+      "applies_to": "creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -853,7 +876,7 @@
     "effects": [
      {
       "type": "save",
-      "applies_to": "other_creatures_in_area",
+      "applies_to": "creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -925,7 +948,7 @@
     "effects": [
      {
       "type": "save",
-      "applies_to": "other_creatures_in_area",
+      "applies_to": "creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -1062,7 +1085,7 @@
         ]
        }
       ],
-      "applies_to": "other_creatures_in_area"
+      "applies_to": "creatures_in_area"
      },
      {
       "type": "remove_condition",
@@ -1652,7 +1675,12 @@
         ]
        }
       ],
-      "on_success": []
+      "on_success": [
+       {
+        "type": "half_damage",
+        "paid_cp": true
+       }
+      ]
      },
      {
       "type": "teleport",
@@ -4028,7 +4056,7 @@
   "effects": [
    {
     "type": "zone",
-    "applies_to": "other_creatures_in_area",
+    "applies_to": "creatures_in_area",
     "name": "Calamity Curtain",
     "wall": {
      "see_through": true,
@@ -4084,7 +4112,12 @@
           ]
          }
         ],
-        "on_success": []
+        "on_success": [
+         {
+          "type": "half_damage",
+          "paid_cp": true
+         }
+        ]
        }
       ]
      }
@@ -4351,7 +4384,7 @@
       "effects": [
        {
         "type": "save",
-        "applies_to": "enemies_in_area",
+        "applies_to": "creatures_in_area",
         "ability": "dex",
         "dc": "technique_save_dc",
         "on_fail": [
@@ -4390,7 +4423,11 @@
           ]
          }
         ],
-        "on_success": []
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
        }
       ]
      }
@@ -4464,7 +4501,11 @@
         ]
        }
       ],
-      "on_success": []
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
      }
     ]
    }
@@ -4550,12 +4591,6 @@
           ]
          }
         ]
-       },
-       {
-        "type": "deny_temp_hp",
-        "applies_to": "target",
-        "strip": true,
-        "expires_on": "START_OF_SOURCE_NEXT_TURN"
        }
       ],
       "on_success": [
@@ -4650,12 +4685,6 @@
           ]
          }
         ]
-       },
-       {
-        "type": "deny_temp_hp",
-        "applies_to": "target",
-        "strip": true,
-        "expires_on": "START_OF_SOURCE_NEXT_TURN"
        }
       ],
       "on_success": [

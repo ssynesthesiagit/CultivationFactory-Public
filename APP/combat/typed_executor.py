@@ -2313,7 +2313,8 @@ def _half_save_damage(ctx: Context, effects: list[dict[str, Any]], *, success_ef
         elif damage_bonus_available(ctx, row):
             amount, damage_type = damage_roll(ctx, row)
             if least:
-                amount = max(amount, 2 * damage_roll(ctx, {**row, "dice": least})[0])
+                floor = ctx.formula(least) if isinstance(least, str) else damage_roll(ctx, {**row, "dice": least})[0]
+                amount = max(amount, 2 * floor)
             delivery = damage_effect_context(ctx, row)
             _deal(delivery, ctx.target, for_kind(ctx, row, ctx.target, amount), damage_type, divisor=2)
 
@@ -2538,13 +2539,14 @@ def settle_typed_save(ctx: Context, subject: ActorState, choice: str, roll: Roll
     pending = {"roll": roll, "dc": ctx.save_dc, "after_failure": after_failure} if failed and roll and not forced else None
     typed_reactions.on_creature_event(ctx.engine, subject, "creature_save_failed" if failed else "creature_save_succeeded",
                                       source_id=ctx.source, via=ctx.damage_source, by=ctx.actor, ability=choice, against=against, pending_save=pending)
-    if pending and pending.get("escape_area"):
+    if pending and pending.get("escape_area") and ctx.typed.get("area"):
         from .action_geometry import point
         start = point(ctx.engine, ctx.actor)
         aim = ctx.damage_cache.get("_checkpoint_aim") or ctx.intent.destination or start
         if not in_area(ctx.engine, start, aim, subject.position, ctx.typed["area"]):
             return False, None  # left the area: not even the successful save branch
-        pending["roll"] = ctx.engine._roll_save(subject, choice, ctx.save_dc, ctx.source, extra_mode="ADVANTAGE")
+        if pending["escape_area"] == "escape_area":
+            pending["roll"] = ctx.engine._roll_save(subject, choice, ctx.save_dc, ctx.source, extra_mode="ADVANTAGE")
     if pending and pending["roll"] is not roll:
         roll = pending["roll"]
         failed = roll.total < ctx.save_dc

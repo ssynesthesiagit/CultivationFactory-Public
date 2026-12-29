@@ -104,7 +104,7 @@ Leaves: She gives back the leaf on which the pupil told her privately what they 
 # Tests
 ## The depth of a marriage
 Jar Market | 4 | 1
-To earn a Witness's seal, settle how deep a bride may dip her wedding jar. Get both mothers to accept the mark before the kiln is closed at noon or the wedding waits until the next firing.
+A wedding will have to wait another whole firing unless both mothers agree how deep the bride may lower her jar into the well. To earn a Witness's seal, settle the depth and have both mothers approve the mark before the kiln closes at noon.
 - The bride has chosen her husband's shallow draw to escape a debt at home. Her mother will lose the kitchen garden without her share.
 - The potter has made the belly so wide the bride cannot lift a full jar. Her brothers offer to carry it for a fee.
 - The bridegroom has another wife drawing at the same depth. She has brought their jar and wants the measure divided in front of her.
@@ -112,7 +112,7 @@ To earn a Witness's seal, settle how deep a bride may dip her wedding jar. Get b
 
 ## A seat for the seventh
 The Mothers' Table | 6 | 2
-To sit at dinner, win the seventh family a turn at the first rope while masons mend their steps. The first guard will turn them away by force unless the candidate can get four Mothers to agree before supper.
+The seventh family needs water from the first well while masons mend their steps. To earn a seat at dinner, get four Mothers to let them use the first rope before supper. Otherwise the guard there will turn them away by force.
 - The first family owes Neravi's scorpion patrols first water for life. Their captain has brought a stung column in early.
 - A mason offers to swear the steps are sound. His wife guards the first well and has orders to beat back her own sisters.
 - Three Mothers will vote yes if the seventh gives up a day commanding the gate. That day the seventh expects a daughter back from exile.
@@ -174,28 +174,28 @@ A missing carrier went down the drain looking for the lost channel to the sevent
 # Duties
 ## Fit a handle for a widow
 Jar Market | 3 | 1
-A widow must draw at a shallower depth since her husband died. Only a wet handle admits her to dinner beside the Mothers. Find a potter to fit a lower one before she loses her seat tonight.
+A widow can no longer dip her jar as deep as she could when her husband lived. To dine beside the Mothers she must show a wet handle. Find a potter to set it lower before she loses her seat tonight.
 - Her husband's family own the jar and want it back intact for the next bride. They offer to buy her a cup.
 - The only potter free owes the widow a wedding fee. He will work if she forgives the debt in front of his apprentices.
 - The widow wants the handle left high. Her husband's brothers have promised her a house if she stays away from tonight's vote.
 
 ## Find the borrowed grandmother
 The Line of Jars | 3 | 1
-Two newcomers have paid a pair of old women for a poor family's grandmother's name. Find the sellers before the newcomers draw. The water will slow for the real grandchildren, who need their turn to save an onion bed.
+A poor family needs its turn at the well to save a bed of onions. Two newcomers bought the grandmother's name from two old women. Find the sellers before the newcomers draw water under that name or the flow will slow for the real grandchildren.
 - A real granddaughter sold the name to the women first. She offers to pull up her share of the onions to feed the newcomers.
 - The sellers have matching nose rings and seats among the gate singers. They will accuse their pursuer of stealing their song.
 - Kelumi, the retired birth-reader who chose the name for the Ninth Bucket thieves, offers the names of six bath owners for safe conduct.
 
 ## Hold the lodging house
 The Hemp Merchants' Rest | 6 | 2
-Patalakupa took hemp for a daily bucket at noon and sent six empty carts. Jalasreni seized the merchants' inn. Their sons are coming with clubs to take it back. Keep the guests safe until the Mothers hear the claim.
+Patalakupa took hemp in exchange for a bucket of water every noon, then sent six empty carts. Jalasreni seized the merchants' inn over the debt. Their sons are coming with clubs to reclaim it. Protect the guests until the Mothers hear the case.
 - The sons have brought the first full bucket. The keeper has orders to spill it before anyone can witness delivery.
 - The guests are the merchants' wives. They have barred the stairs against their sons until the men pay the drivers for six wasted journeys.
 - A rope merchant has set fire to the hemp under the beds. He means to collect the price of the building from both cities.
 
 ## Keep first water for the Watch
 The Trial Mouths | 5 | 2
-Fort Mother Neravi sent serum through a siege. Her scorpion patrols may drink first for life. Lead one through the practice yard to the first well before the crowd cuts the rope to stop them drawing for a wounded prisoner.
+Fort Mother Neravi sent medicine through a siege, so her scorpion patrols won first turn at the well for life. One patrol needs water for a wounded prisoner. Lead it across the practice yard to the first well before the crowd cuts the rope.
 - The prisoner led the siege. The oldest keeper will honour the promise if the patrol takes him into its ranks before he drinks.
 - The first rope is already cut. The crowd hides a girl who did it to let her father climb out of the shaft.
 - A scorpion captain has sold places in her patrol to bath servants. They carry jars big enough to drain the morning's supply.

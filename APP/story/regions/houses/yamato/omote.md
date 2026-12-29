@@ -109,7 +109,7 @@ Leaves: She breaks the pivot of the better fan and sends the sticks to the pupil
 # Tests
 ## The entrance of the little lord
 The Bridge of Six Boards | 3 | 2
-To earn a Named Part, wear the mask of the youngest lord ever to rule the castle. Bring him across the bridge past his grown sons. Unless he takes his seat by the first petition the family will hear no claims today.
+The family can't hear any claims today unless its youngest ever lord takes his seat before the first petition. Put on his mask and bring him across the bridge past his grown sons in time to earn a Named Part.
 - The lord lost the use of his legs in a fall. Each son offers to carry him, but accepting a son's back names him heir.
 - A son draws his sword to avenge his disinheritance. The lord wants to fight. His mask is slipping and fighting barefaced means disgrace.
 - The sons sold the chair to pay for the funeral. Its buyer demands the price back before he will let the dead lord sit.
@@ -182,7 +182,7 @@ A nose has begun to form on the blank mask in the living tree. At dawn the carve
 # Duties
 ## See the bride across
 The Street of Long Sleeves | 3 | 1
-Escort a bride under the red canopy. Six dancers wear her dead relatives' masks. She may take five weeping mourners to her new home. Return one dry mask to her mother before the wedding or her mother will be left alone.
+Six dancers in the masks of a bride's dead relatives will follow her under the red canopy. Only five weeping mourners may go to her new home. Escort the bride and return one dry mask to her mother before the wedding so she won't be alone.
 - The bride's father begs to go with her. He alone has dry eyes, and his widow is waiting for him at home.
 - Her mother plans to wear the dry mask to challenge the groom at the door. He has come barefaced and cannot fight back.
 - A merchant has bought all the horseradish the dancers use for tears. His price for five wet faces is the bride's wedding silver.

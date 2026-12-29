@@ -107,14 +107,14 @@ Leaves: She rows the pupil out beyond the last headland and gives them the tille
 # Tests
 ## The wet signature
 The Dinner Landing | 4 | 1
-To earn a Witness's boat, get the last promise of a marriage written on water before the tide turns. Both spouses must agree who will care for the groom's mother when they sail.
+A couple about to sail still have one wedding promise to make. Earn a Witness's boat by getting them to agree who will care for the groom's mother and having that promise written on water before the tide turns.
 - The mother wants to go with them. She was captain of the ship before her son and the crew still take their orders from her.
 - A servant has already agreed to stay. Her reflection reaches out of the bowl and begs the bride to ask her again without the groom present.
 - The mother died this morning. Her sons have kept her reflection talking until the wedding because mourning would delay the voyage a year.
 - The bride's father has offered the old woman his house. She will accept if he acknowledges the son they had together before either married.
 ## The first question
 The First Stair | 6 | 3
-To win a place at table, carry the lamp when two cousins ask the first Zhen which of them should inherit the fleet. Bring both back up before the woman in the bowl can exchange places with either of them.
+Two cousins want to ask the founder of the Zhen family which of them should inherit the fleet. Earn a place at the table by carrying their lamp down and bringing both cousins back up before the woman in the bowl can change places with either of them.
 - The first Zhen asks the elder cousin to lean closer. The other cousin sees a hand reach up to pull him in and begs for darkness.
 - The younger cousin can remember faces already. He offers the lamp bearer a ship to keep the elders from asking when he acquired the gift.
 - The first Zhen answers the customary question about tides with a warning of wreck. One cousin wants to run for the harbour before she decides between them.
@@ -186,7 +186,7 @@ A widow is going blind. Make a copy in raised stitches of the promise her husban
 - Her sons have given the clerk a shortened copy. He will fetch the original if the widow agrees to take him in when they dismiss him.
 ## Keep the water still
 The Long Water | 4 | 2
-An admiral has brought the widows of a lost crew to see which men the sea gave back to the Zhen in reflection. Hold the boats off until every woman has looked or the first wake will scatter the men.
+The sea has given the Zhen back some of a lost crew as reflections on the water. An admiral has brought the widows to look for their husbands. Keep the boats away until every woman has looked because the first ripple will scatter the men.
 - A widow has recognised her husband on the admiral's own boat. He deserted the ship and his captain is trying to get him away.
 - The women in the last boat cannot walk. Their daughters demand passage up the channel before the tide takes the reflections out.
 - The first man in the water accuses the admiral of abandoning his crew. His sailors lower their oars to drown the rest of his account.
@@ -198,7 +198,7 @@ A bride came to the water with a reflection that belonged to somebody else. Her 
 - The bride is a servant sent with her mistress's reflection. She begs to be taken out to sea because the magistrate arranged the exchange.
 ## Carry the oldest bowl upstairs
 The Cellar of Eleven Hundred Bowls | 8 | 3
-A pile has given way under the cellar and the sea is coming in. Carry the first Zhen up to the hall without spilling her into the tide or she can take the place of any swimmer in the inlet.
+A post beneath the cellar has collapsed and the sea is pouring in. Carry the bowl holding the first woman of the Zhen family up to the hall. If you spill her into the tide she can take the place of any swimmer in the inlet.
 - The first Zhen offers to keep the sea out if the bearer leans down to her. The water is already at the mouths of the lowest bowls.
 - An heir who came back knowing faces bars the stair. She says the woman in the bowl is her sister and demands the right to carry her alone.
 - Men of the Jade Curtain have cut the pile. They are waiting at the only dry exit with a covered litter and orders to leave no witnesses.

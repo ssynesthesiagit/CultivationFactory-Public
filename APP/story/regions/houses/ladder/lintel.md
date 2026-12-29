@@ -104,7 +104,7 @@ Leaves: He peels the wax off the pupil's coat in one piece and hangs the hollow 
 # Tests
 ## A light at the bend
 The Pillars of the Watch | 5 | 2
-To win a Keeper's cap, lead a new shift safely past a bend where the roof has begun to flake. The two watchmen beside it have one lantern between them. Only the one holding it can see through the salt.
+The salt roof is crumbling at the bend, and the two watchmen there share a lantern. Only the one holding it can see through the salt. Lead the new shift safely round that bend to earn a Keeper's cap.
 - One watchman has his back to the bend. His widow refuses to have him turned because she paid to see his face every day.
 - The two dead men pass the lantern back and forth faster and faster. Each sees the crack lengthen towards the other's family working.
 - One family's year of oil runs out halfway through the shift. The collector is coming down to take back the lamp and has the judge's order.
@@ -112,7 +112,7 @@ To win a Keeper's cap, lead a new shift safely past a bend where the roof has be
 
 ## Wages in a downpour
 The Wage Store | 6 | 2
-For a partner's share, deliver the evening pay to every cutter in a lane where the covered walk blew down. Have each household weigh its salt before the rain stops so the court can hear any claim against you tonight.
+The cutters get paid in salt, and the covered walk over their lane has blown down in the rain. Earn a partner's share by delivering tonight's pay to every cutter. Have each household weigh it before the rain stops so the court can hear complaints tonight.
 - A rain broker brings the missing roof rolled up on a barrow. He will lend it back for half the wages of the lane.
 - One cutter has died since the shift came up. His creditors block his door and his widow needs the salt to pay for the burial.
 - The salt has lost weight before it leaves the scales. The clerk's daughter is passing handfuls through the floor to men below who worked an unpaid shift.
@@ -162,7 +162,7 @@ First Listener Qu won Baikeng a year's grace on rent from the salt spirits in th
 
 ## A wall for the night
 The Cloth Steps | 4 | 1
-The rain has eaten a hole in the wall beside a sick woman's bed. A cloth will keep the rest standing until her sons get home. Before the brokers shut up shop, {master} sends {name} to redeem her deposit for a cover.
+Rain has eaten through the wall beside a sick woman's bed. A cloth over the hole will keep the wall standing until her sons return. Before the brokers close, {master} sends {name} to collect a cover with the deposit she paid.
 - Her receipt is good. Another family is already under her cloth and the broker offers a place in his own house if she will sign away the wall.
 - She paid in salt from Haiwei's rejected shipment. The broker has let it drain away as brine and claims the few grains left are all he got.
 - The woman has moved her bed into the rain herself. She wants her sons to see what they saved by taking back her deposit.
@@ -177,28 +177,28 @@ A crew cutting graves heard picks under their pillar this morning. One deep stro
 # Duties
 ## Divide the burial pay
 The Hall of the Great Vein | 3 | 1
-Two cutters opened a single wide niche for a married pair. The family paid twice the pit rate for one grave. Bring both cutters to terms before they close the back tonight or the family must pay for another day.
+Two cutters can't agree how to divide the pay for a double grave. They cut one wide space for a married couple and the family paid twice the usual rate. Settle the dispute before they seal the back tonight or the family owes another day's pay.
 - One cutter worked alone. The other stayed up all night holding a cloth over the dead couple in the rain while their sons went to find the money.
 - Both agreed to take the wedding gold in place of wages. Now the family wants it back. One cutter has spent his share already.
 - The family wants the cutters to turn the couple away from one another. One cutter is their daughter and refuses to do it at any price.
 
 ## Collect the lantern oil
 The Drove Beds | 2 | 1
-The new hands have promised to pay for a poor watchman's turn with the lantern tonight. Collect a spoonful of oil from each bunk before the family comes to see him or the keeper will pass him by.
+A poor watchman will miss his turn with the lantern tonight unless the new hands make good on their promise to pay for his oil. Collect a spoonful from each bunk before his family comes to see him or the keeper will pass him by.
 - A mule has kicked through the roof. The oil from four bunks below has gone to grease the edge of the hole to free its leg.
 - The dead man's boy has brought down his mother's cooking oil. He wants her to see that he can pay his father's way himself.
 - The hands promised oil for the wrong man. Two brothers stand in the same pillar and the oil was promised to the one whose widow can already afford it.
 
 ## Guard the seized drove
 The Drove Beds | 6 | 2
-A pit mule walked home to Shiqiao with Baikeng salt. The convent returned only the panniers. Short of silver since Haiwei refused his wet salt, Cen seized the next drove. Hold the hungry beasts above the bunks until fodder comes at noon.
+Cen is short of silver because Haiwei refused his wet salt. When a pit mule carried Baikeng salt home to Shiqiao and the convent returned only the baskets, he seized the next herd. Keep the hungry mules above the bunks until feed arrives at noon.
 - A sister has come up with hay. She insists on feeding the beasts herself and each mule has learnt to follow her out at a word.
 - The street is sinking under the weight of the drove. The sleepers below have begun to dig out and the first daylight sends the animals rearing.
 - A buyer from Haiwei offers to pay for the fodder if Cen drops his claim for the wet salt the harbour refused. The reeve has gone below.
 
 ## Clear the rent stair
 The Spirits' Stair | 5 | 2
-A broken litter blocks the salt spirits' stair with a cutter pinned under it. At the evening breath the whole stair belongs to them. Get him and every scrap of wood off before they can claim a living tenant for the year.
+A salt cutter lies trapped under a broken litter on the salt spirits' stair. The whole stair belongs to them when the evening wind rises. Free him and clear every scrap of wood before the spirits can claim a living tenant for the year.
 - The cutter is only pretending to be pinned. His mates have hidden stolen lanterns in the bedding and threatened to kill him if the judge finds them.
 - A spirit has already bought the broken wood from the litter bearers. He wants it left exactly where it lies until his wife can see what he paid for.
 - The litter is all that holds the cracked roof above the man's head. The nearest spare props are in use on the walk where his wife is cutting.

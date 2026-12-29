@@ -105,7 +105,7 @@ Leaves: She calls the pupil's last raft through the gate herself and makes sure 
 # Tests
 ## The fare to sea
 The Mast Yard | 4 | 1
-To earn a Listener's horn, find out who lives in a mast sold for a fishing boat and agree their fare with the captain. He must catch the last tow downriver tonight. Without an agreement the yard must buy the mast back.
+A fishing captain must catch the last tow downriver tonight, and somebody lives inside the mast he bought. Find out who and agree with the captain what they'll pay for passage. That earns you a Listener's horn. Otherwise the yard must buy the mast back.
 - The tenant wants the head of every fish caught. The captain feeds his crew on head soup and has no money for meat.
 - A young man in the mast offers to pay for passage. His mother owns the boat. He sold her catch for drink last time and she refuses to carry him again.
 - The tenant owns the boat the captain lost last winter. She wants him to tell the crew how he managed to get ashore alone.
@@ -113,7 +113,7 @@ To earn a Listener's horn, find out who lives in a mast sold for a fishing boat 
 
 ## A tree across the line
 The Red Crossing | 6 | 2
-To take the seal, lead a crew out to fell a pine whose upper branches hang over the sleeping huts. A gale is coming. Settle the right to the wood and bring everybody home before the first branch falls.
+A gale is coming and a pine hangs over the sleeping huts at the boundary. Earn the seal by leading a crew out to fell it. Settle who owns the timber and get everyone home before the first branch falls.
 - The widows of four lost cutters hear their husbands calling from this pine. They have tied themselves to it with the crew's own ropes.
 - Two crews have bought the same tree. One holds the trunk with a rope and the other has begun to cut through it above them.
 - The tenant has let the upper rooms to the spirit of the gale. He offers to blow the other way if the huts come down instead.
@@ -163,7 +163,7 @@ A sailor who once pulled {master} out of the river has come home to find his hou
 
 ## The other end of a song
 The Cupboard of Voyages | 4 | 1
-A widow hears her husband singing beyond the red line every night. Going out to find him could cost her years in the wood. Before dusk {master} wants {name} to find out from the voyage books who else knows that song.
+A widow hears her husband singing beyond the red boundary every night. If she crosses it to look for him she could spend years finding her way out of the wood. Before dusk {master} wants {name} to search the voyage books for others who know that song.
 - A mast tenant who copies voices taught him the song. He promised her a room in his house. She will stop singing for the use of the pantry.
 - His second wife at Hedu wrote it. She has come to sing him home and will go into the wood too if she hears an answer.
 - The whole crew learnt the song as a call for rescue. It gives their distance from the river in strokes. The widow needs a boat tonight.
@@ -192,7 +192,7 @@ Beyond the red line the trees learn a name as soon as they hear it, so we call a
 
 ## Bring in the red boots
 The Red Crossing | 5 | 2
-The Red Soles stamp false trails in wet boundary paint. A cutter following one can take a season to walk home. Find the stampers and bring in their boots before Sui's deputy sends the next gang out along the prints.
+The Red Soles leave false footprints in the wet paint along the boundary. Cutters who follow them can spend a whole season finding their way home. Find the people making those tracks and seize their boots before Sui's deputy sends the next crew out that way.
 - The deputy leads the stampers for the widows of the lost crews. They still hear their husbands calling from the trees marked for cutting.
 - A stamper has walked into her own trail. She can see home from every bend and begs somebody to come in with a rope.
 - The gang know the way. They want the boots to lay a trail behind them for the timber guard while they fell trees on a neighbour's lot.

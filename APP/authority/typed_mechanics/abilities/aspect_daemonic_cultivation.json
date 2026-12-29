@@ -4330,7 +4330,8 @@
       ]
      }
     ],
-    "applies_to": "enemies_in_area"
+    "applies_to": "enemies_in_area",
+    "difficult": "hostile"
    },
    {
     "type": "on_event",

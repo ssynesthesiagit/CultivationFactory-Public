@@ -109,7 +109,7 @@ Leaves: She snips off the little tuft that sticks out of the pupil's first piece
 # Tests
 ## One dish by the ear
 The Private Tables | 4 | 1
-To earn a Carver's knife, dress a carp for Lady Zhai and season it from her account of a fish dinner fifty years ago. She speaks through the partition. Neither taste the fish nor watch her eat.
+Lady Zhai wants a carp to taste just like one she ate fifty years ago. Listen through the partition as she describes that dinner and prepare the fish from her account to earn a Carver's knife. You may neither taste it nor watch her eat.
 - The taste she remembers was copper from a loose tooth. The cook has a copper pan whose use the physician forbade.
 - The bone she nearly choked on is the only part she remembers. She asks for the same scare and has a physician waiting.
 - A lord's son in the next room begins to answer for her. He will pay handsomely for the fish to come through his slit instead.
@@ -117,7 +117,7 @@ To earn a Carver's knife, dress a carp for Lady Zhai and season it from her acco
 
 ## Set the famine place
 The Locked Larder | 8 | 2
-To become a Keeper, lay a cloth outside the larder and feed the guest behind the brass slide till dawn without looking in. The judges weigh each dish afterwards. Whatever the guest eats comes out of your next meal.
+A guest behind the brass hatch in the larder needs feeding until dawn. To become a Keeper, lay a cloth outside and serve the guest without peeping in. The judges weigh each dish afterwards and deduct everything the guest ate from your next meal.
 - A laundress inside needs the whole cloth to wrap a guest for burial. She pulls at the hem and begs for help before the judges arrive.
 - The guest has lost all appetite to the famine cloth. He will try to eat if somebody describes a dish his wife once made.
 - A tenant has brought the seed he owes in rent. The guest demands it boiled for supper. Without it the tenant has nothing to sow.
@@ -167,7 +167,7 @@ A lord died after a dinner where one dish tasted of snow. His cook faces hanging
 
 ## Let out a napkin
 The Press Room | 4 | 2
-The stewardess fines a washer her whole wage for shrinking a master's linen. A napkin belonging to {master} now fits through a ring. Stretch it back to size before she comes round with her rule.
+A washer will lose a whole wage if the stewardess finds any of a master's linen has shrunk. A napkin belonging to {master} now fits through a ring. Stretch it back to its proper size before the stewardess comes round to measure it.
 - The washer boiled it to get out blood. Her husband was stabbed in the kitchens and she wants the stain kept for the hearing.
 - A lady has hidden a deed to the fields in the hem. Pulling the napkin flat will tear the signatures her tenants need to stay.
 - The washer took in the edges to make cuffs for her son's wedding coat. The stewardess will spot the seams unless he gives them back.
@@ -182,21 +182,21 @@ Each afternoon at the inn {master} dreams of a dinner at home and wakes ready to
 # Duties
 ## Take the measure home
 Bare Board | 3 | 1
-Take a young lord's waist cord to his father before he leaves Bare Board. Compare it with the cord cut on arrival. For every hand's breadth lost the father owes the house a field.
+A young lord's father owes the house a field for every hand's breadth his son has lost round the waist. Take the cord that fits his son now to his father before he leaves Bare Board and compare it with the one cut when he arrived.
 - The father insists on his own great hand as the measure. A servant with a hand the width of a thumb begs to measure for the house.
 - The son brings a longer cord. He wants to save a field where the house plans to turn his tenants out to build another villa.
 - His son died on the road. A hired double is sitting the fast. The father offers a field for silence until he can tell his wife himself.
 
 ## Send the cook her compliments
 The Private Tables | 4 | 1
-The cook may never taste her own bean curd. Collect the diners' comments word for word before a lord comes to offer her a place on the strength of this dish. Her family's keep depends on the wage.
+A cook who must feed her family on her wages is forbidden to taste her own bean curd. A lord is coming to offer her work because of that dish. Get the diners' comments back to her word for word before he arrives.
 - One diner tastes bitter larder herbs in the curd. He knows who stole them and will clear the cook if his own dinner comes early.
 - All the compliments are in the same hand. The lord's steward paid the diners to praise the dish so his daughter can have the cook's place here.
 - The cook served sweet curd yesterday to tempt the diners due to eat today. She wants to report anyone who can compare the two dishes.
 
 ## Lift the cloth at dusk
 The Bleaching Green | 5 | 2
-Bring in the longest cloth before the dew sets the stains. Seven field hands have laid their evening meal on it. Unless they can finish in private the house will dismiss them for eating in company.
+Seven field hands have set their supper on the longest cloth on the green. They'll lose their jobs for eating together unless they can finish in private. Give them their privacy and bring in the cloth before the dew makes the stains permanent.
 - The hands have only one bowl between them. The foreman sold the others and will dock their pay if he catches them telling anybody.
 - A carver is dining behind a fold of the cloth. He calls for a screen to be brought round before anybody looks over the edge.
 - The seven plates bear the marks of estates given to the sect. The tenants have come to claim the supper each deed promises before the table is cleared.
@@ -210,7 +210,7 @@ A strip of millet has ripened overnight. Reap it by moonlight and hang the seed 
 
 ## Return the appetite of Jiubao
 The Locked Larder | 9 | 3
-Someone pulled a yard of the famine cloth through the larder slide. In Jiubao people feel full after one mouthful. Get it back under lock before the sick stop eating altogether and the bakers let their fires go out.
+Everyone in Jiubao feels full after one bite since someone pulled a yard of famine cloth through the larder hatch. Lock the cloth away again before the sick give up eating altogether and the bakers let their fires go out.
 - An old man is sewing the hem to his sleeve. He has a household of twenty to get through a winter on one sack of beans.
 - A hundred cooks have poured hot broth on the cloth to wash the spell away. It will scald whoever handles it before it cools.
 - The old keepers inside refuse to take it back. They remember the last famine and want the town to feel full until the grain carts arrive.

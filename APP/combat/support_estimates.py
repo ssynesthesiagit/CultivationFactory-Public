@@ -67,6 +67,25 @@ def menu_recovery(engine, actor, candidate, action):
     return None
 
 
+def group_recovery(engine, actor, candidate, action):
+    """The same estimate for the allies an `extra_targets` row reaches: as many as it counts, the neediest first."""
+    from .extra_targets import _count
+    from .typed_executor import Context
+    typed = action.parameters.get("typed") or {}
+    row = next((e for e in typed.get("effects") or () if e.get("type") == "extra_targets" and e.get("who") == "ally"), None)
+    if row is None:
+        return None
+    single = action.model_copy(update={"parameters": {**action.parameters, "typed": {**typed, "effects": row["effects"]}}})
+    found = []
+    for ally in engine.state.actors.values():
+        if (ally.team_id == actor.team_id and not (row.get("exclude_self") and ally is actor)
+                and ("range_ft" not in row or engine._distance_actor_to_actor(actor, ally) <= row["range_ft"])):
+            aimed = candidate.model_copy(update={"target_ids": (ally.entity_id,)})
+            found += recovery(engine, actor, aimed, single) or menu_recovery(engine, actor, aimed, single) or ()
+    found.sort(key=lambda gain: -gain["healing_hp"] - gain["temporary_hp"])
+    return found[:_count(Context(engine, actor, action, None, typed, []), row, len(found))] or None
+
+
 def recovery(engine, actor, candidate, action, *, cache=None):
     """Useful integer HP by recipient; None for actions without recovery rows.
 
@@ -82,7 +101,7 @@ def recovery(engine, actor, candidate, action, *, cache=None):
     else:
         effects = prepare(engine, actor, action)
     if effects is None:
-        return None
+        return group_recovery(engine, actor, candidate, action)
     from .typed_executor import Context, effect_subjects, _area_targets, stored_healing_reductions, condition_rules
     from .life_state import is_dead
     typed = action.parameters.get('typed') or {}

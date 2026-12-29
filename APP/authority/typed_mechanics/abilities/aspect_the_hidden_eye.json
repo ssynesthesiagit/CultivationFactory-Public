@@ -1684,17 +1684,14 @@
      "basis": "ten_plus_pb",
      "label": "10 + its Proficiency Bonus"
     },
-    "on_success": [
-     {
-      "type": "mark",
-      "mark": "Analyzed",
-      "applies_to": "target",
-      "duration": {
-       "kind": "hours",
-       "amount": 24
-      }
-     }
-    ],
+    "on_success": {
+     "part_of": "THE_HIDDEN_EYE_BASE_ANALYZE",
+     "part": [
+      "effects",
+      0,
+      "on_success"
+     ]
+    },
     "one_roll": true
    }
   ],
@@ -2556,7 +2553,8 @@
         "select": "beneficial",
         "count": 1,
         "choose_instance": true,
-        "on_success": "end"
+        "on_success": "end",
+        "spares_secret": true
        }
       ]
      }
@@ -2940,7 +2938,8 @@
    "trigger_reading": [
     {
      "kind": "moved",
-     "requires_mark": "Analyzed"
+     "requires_mark": "Analyzed",
+     "requires_sight": true
     }
    ]
   },
@@ -3801,22 +3800,32 @@
       "count": "any",
       "range_ft": 120,
       "sight": true,
-      "prefer": "all_hostile",
       "effects": [
        {
-        "type": "mark",
-        "mark": "Analyzed",
-        "applies_to": "target",
-        "duration": {
-         "kind": "one_minute"
-        }
+        "part_of": "THE_HIDDEN_EYE_BASE_ANALYZE",
+        "part": [
+         "effects",
+         0,
+         "on_success",
+         0
+        ]
+       },
+       {
+        "part_of": "THE_HIDDEN_EYE_BASE_ANALYZE",
+        "part": [
+         "effects",
+         0,
+         "on_success",
+         1
+        ]
        },
        {
         "type": "target_cover_ignored",
         "applies_to": "target",
         "duration": "until_start_of_your_next_turn"
        }
-      ]
+      ],
+      "choose": false
      }
     ]
    },

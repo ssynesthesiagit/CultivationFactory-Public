@@ -109,7 +109,7 @@ Leaves: He sends a file to march them home in good order and brings up the rear 
 # Tests
 ## One place to the right
 The Practice Capital | 5 | 2
-To win a permanent post, move the watch one place to the right round the keep as the marshal passes. Keep a shield above his head at every step against the archers practising overhead. The first guard is still in the privy.
+The marshal must pass under the arrows at practice, and the first guard is still in the privy. Move every guard one place to the right round the keep as he passes. Keep a shield over him at every step and you'll earn a permanent post.
 - The first guard has laid his shield over the hole. A man trapped below begs them to keep him hidden until the marshal passes.
 - The marshal steps out of line to help a fallen archer. Following him will leave the next guard alone under the arrows.
 - A visitor from Hoshigura outranks the marshal and claims the shield. The two men take different roads at the first turning.
@@ -117,7 +117,7 @@ To win a permanent post, move the watch one place to the right round the keep as
 
 ## Bring the rear home
 The Straight Road | 7 | 3
-To win a captain's baton, march an armoured company backwards from the last milestone to the gate before nightfall. Keep every face towards Hoshigura and every file close enough to stop a rider breaking through.
+March a company in armour backwards from the last milestone to the gate before dark to earn a captain's baton. Keep the soldiers facing Hoshigura and the rows so close together that a rider can't break through.
 - A blind company of veterans has fallen in behind. They know the road by the ditches and the cry of the ducks. Both have moved since spring.
 - A messenger needs the middle of the road. His dispatch will stop an execution and he has orders to ride down anyone who delays him.
 - At the milestone a man falls down dead inside his armour. His comrades can walk him between them if they give up their spears.
@@ -182,21 +182,21 @@ A killer struck round a blind corner in Hoshigura. {master} asks {name} to buy t
 # Duties
 ## Relieve the painted guard
 The Practice Capital | 3 | 1
-Replace the painted guards on the cloth keep before the next archery practice. Patch the holes and turn every painted face towards Hoshigura so the recruits can tell which side to defend.
+The recruits learn which side to defend by looking at the guards painted on the cloth fort. Before the next archery practice, patch the holes the arrows left and replace the painted guards with every face turned towards Hoshigura.
 - One face is a good likeness of a deserter. The man's mother has come to buy it before it goes into the rag bag.
 - The painter has reversed the faces to make a better target. He refuses to paint them again unless the archers pay twice.
 - Every arrow struck the same painted eye. The archer asks for the real guard's name and address and offers a week's pay.
 
 ## Read out the footnotes
 The Book Fort | 4 | 1
-Tomorrow the watch changes its footing on the narrow bridges. Read the new orders aloud to the men resting their feet and have one demonstrate each step before someone goes over the rail.
+Tomorrow the guards must cross the narrow bridges with a different step. Read the new orders aloud while the men rest their feet and have one of them show the others each step before somebody goes over the rail.
 - An addition at the very bottom releases the eldest man present from service today. He has nowhere to go and asks for a cough over it.
 - The new step depends on a sound left knee. Every veteran in the aisle was transferred here because of an old wound to that leg.
 - A folded slip in the Shogun's hand orders the bridge cleared tonight. The captain orders {name} to skip it and sends a runner towards the castle.
 
 ## Receive the late relief
 Post Eight Hundred | 6 | 2
-The Shogun removed his standard ninety years ago. Now armed strangers claim to be the relief guard bringing it back. Check their wrist marks before admitting them. Once inside they can command the whole watch under that banner.
+Armed strangers say they've come to relieve the guard and bring back the banner the Shogun took away ninety years ago. Examine the marks on their wrists before you let them in. Inside the gate that banner gives them command of the whole watch.
 - They bring the woman who sewed this copy. She will point out her mark in the hem if somebody gets her clear of the escort.
 - Their wrist marks belong to guards who died in the battle. The sons took their fathers' posts and will fight to keep their pay.
 - They have the right marks and an empty case. They mean to search Tomika's quarters by force and hang her if they find the silk.

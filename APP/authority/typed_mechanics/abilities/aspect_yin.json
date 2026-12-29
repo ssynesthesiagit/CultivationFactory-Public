@@ -1275,7 +1275,7 @@
        {
         "type": "extra_targets",
         "count": 1,
-        "who": "hostile",
+        "who": "any",
         "within_ft_of_first": 30,
         "range_from_user": false,
         "exclude_first": true,
@@ -2001,7 +2001,7 @@
        {
         "type": "extra_targets",
         "count": 1,
-        "who": "hostile",
+        "who": "any",
         "within_ft_of_first": 30,
         "range_from_user": false,
         "exclude_first": true,

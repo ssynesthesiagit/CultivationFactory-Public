@@ -155,14 +155,14 @@ Vina has a cook give the accused a pile of cushions. They must offer one to each
 # Asks
 ## A judge's voice
 The Yard of Red Sand | 3 | 1
-A storm has repeated a judge's promise to award tomorrow's bout to a crippled veteran. Before the veteran stakes his pension, {master} asks {name} to take him behind the cliff to hear a man copy that voice.
+A disabled veteran may stake his pension on tomorrow's bout because a storm repeated a judge's promise to award him the victory. Before he bets, {master} wants {name} to take him behind the cliff to hear a man imitate the judge's voice.
 - The copyist is the veteran's son. He wants his father to enjoy one last night of being certain he will win.
 - The voice was genuine. The judge has hired a mimic to take the blame and offers the veteran the price of his silence in grain.
 - The sand keeper has sent the mimic down the pass. His understudy can copy the judge only when the veteran lends him his false teeth.
 
 ## A man's own service
 The Hall of Bent Spears | 5 | 1
-A judge in Sindurapura freed a novice whose father pledged his labour for a pass debt. The brothers demand the father's own attendance. Before they seize his house, {master} wants {name} to find him work he can still do.
+A father promised his son's labour to pay a debt at the pass. A judge in Sindurapura freed the novice, so the brothers now demand the father work it off himself. {master} wants {name} to find work he can still manage before they seize his house.
 - He went blind on watch. He can tell a loaded mule by its step, but the cook who steals grain keeps refusing him a seat at the pillar.
 - He has a post judging bouts under another name. His son wants him to keep it until he has paid the losing wrestlers what he owes.
 - He has died on the way here. His ghost offers to keep watch below the wall if the brothers will spare his body from the fire.

@@ -379,7 +379,7 @@
    },
    {
     "type": "save",
-    "applies_to": "chosen_enemies_in_area",
+    "applies_to": "creatures_in_area",
     "ability": "str",
     "dc": "technique_save_dc",
     "on_fail": [

@@ -109,7 +109,7 @@ Leaves: She presses a place in the pupil's hand that makes it wave and goes down
 # Tests
 ## Keep the fish in the river
 The Public Elbow | 5 | 2
-To become a Line Holder, steady a boatman's wrist while Tazumi tattoos a river from his palm to his shoulder. Guide his living shoal down it. He earns a silver for each fish delivered unharmed to the sea on his shoulder.
+A boatman earns a silver for every living fish that reaches the sea tattooed on his shoulder unharmed. Steady his wrist as Tazumi tattoos a river up his arm from his palm. Guide the shoal down that river to earn your place as a Line Holder.
 - Small fish stick in the notches marking his debts. A lender offers to cancel every debt if the fish can cross onto his hand.
 - The sea on his shoulder belongs to his old employer. The boatman begs for a new shore so he can keep his earnings.
 - A kingfisher appears on Tazumi's hand. The boatman asks for a cloth to be put over it till the last fish is through.
@@ -117,7 +117,7 @@ To become a Line Holder, steady a boatman's wrist while Tazumi tattoos a river f
 
 ## The missing turn
 The Map Bath | 7 | 3
-To become a Living Plate, read the only map of the tunnel under Sakaitsu on Kageaki's back. Call the turns down the bath drain to a line of runners. Bring the whole party out before the tide floods the tunnel.
+The only map of the tunnel under Sakaitsu is tattooed on Kageaki's back. Read it and call the turns down the bath drain so a line of runners can pass them along. Guide everyone out before the tide floods the tunnel to become a Living Plate.
 - The old man has taken a chill. Every shiver brings the two branches of the road together for the space of a breath.
 - The keeper of the gate below lost his brother on the last expedition. He will open only when somebody tells him where the man died.
 - A fresh gambling debt cuts across the nearest exit on the map. The winner knows the turn and demands a street of shops to reveal it.
@@ -160,21 +160,21 @@ The accused wears the coat in question on the turning stand. Washerwomen pin the
 # Asks
 ## A little grazing
 The Stretching Frames | 3 | 1
-Hidemaru's tattooed ox has stopped eating and he can scarcely lift his arms. Before the next lesson {master} wants {name} to find someone wearing the summer grass from the lord's hunting ground and let the ox graze on it.
+The ox tattooed on Hidemaru has stopped eating and now he can hardly lift his arms. Before the next lesson {master} wants {name} to find someone with a tattoo of summer grass from the lord's hunting ground and let the ox graze there.
 - The grass is inside a fist closed round a dead father's coin for twenty years. The wearer needs a doctor to open his fingers.
 - A tenant wears the whole meadow across her shoulders. She will feed the ox if the lord admits the land yields less than the tax on it.
 - The only grass left grows beneath the feet of tattooed hounds. Their owner warns they will cross with the ox and chase it.
 
 ## A shirt for a confession
 The Coat Peg | 4 | 1
-A prisoner says someone changed the confession on his chest. The tailor cut his shirt while the ink was fresh. Before the scraps go for thread {master} wants {name} to recover the original print for his appeal.
+A prisoner says someone altered the confession written on his chest. His shirt took a print of the original while the ink was wet. The tailor has cut it up, so {master} wants {name} to recover the scraps for his appeal before they're pulled apart for thread.
 - The print names the lord as the buyer of a false rank. The tailor wants safe passage to Sakaitsu for his family before he parts with it.
 - The tailor sold the scrap to a forger. He will admit it if {name} gets back the shirt that proves he cut it.
 - The prisoner died in his cell this morning. His widow wants the print burnt before his sons learn he named them as accomplices.
 
 ## Directions to the right ear
 The Map Bath | 5 | 2
-A rescue party needs the road behind Kageaki's right ear to reach men trapped under the customs house. Before the old man tires {master} asks {name} to get him to undo his plait and trace the road to its end.
+Men trapped under the customs house need rescuing, and the route to them is tattooed behind Kageaki's right ear. Before the old man tires, {master} asks {name} to persuade him to undo his plait and trace the road all the way to its end.
 - The exit is in a lender's cellar. He will unbar it only if somebody takes the trapped men's debts onto their own arm.
 - The first touch makes Kageaki hear the men below. They are dividing up the money taken from the gate and planning to kill the rescuers.
 - The road ends at the grave of Kageaki's wife. To dig down to the men the rescuers will have to lift her coffin.
@@ -203,14 +203,14 @@ The wings of a bird tattoo have settled on two customers. The boatman who wears 
 
 ## Read the winter coats
 Needle Street | 6 | 2
-At the first snow the retainers stamp the washing half bare. A thief has hidden a stolen pension mark under a coat patch for three years. Find the wearer and show the mark before the widow loses another winter's pay.
+A thief has kept a widow's stolen pension mark hidden under a coat patch for three years. At the first snow the retainers strip to the waist to tread the washing. Find the wearer then and expose the mark before the widow loses another winter's pay.
 - The patch is skin bought from the inspector who stole the pension. The reader saw the sale and is afraid to speak in front of him.
 - The patch covers a sleeping bear as well. Last time it woke the whole street had to drag its wearer out of the river.
 - Every coat has the same patch. A washerwoman knows which one was changed this morning but the thief has promised her half the pension.
 
 ## Bring the tiger home
 The Wet Print | 8 | 3
-The house tiger crossed onto a visiting wrestler during the last bout. Find a willing back wide enough to carry it home before he crosses the bridge. Without the tiger the house loses its strongest defender.
+The tiger tattoo that guards the house leapt onto a visiting wrestler during his last bout. Find someone willing to carry it home on a broad enough back before the wrestler crosses the bridge or the house loses its strongest defender.
 - The last wearer offers a gold piece to anyone who keeps it. His ribs show where the hungry beast fed on his strength.
 - The visitor had a mate drawn for the tiger in Sakaitsu. Two little tails show above his collar and he begs to keep the family together.
 - The stripes come apart into prison bars bearing the names of men who escaped. The judge wants the wearer held until she has read them all.

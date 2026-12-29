@@ -1981,7 +1981,9 @@
    "concentration": true
   },
   "target": {
-   "text": "One creature bearing your Dream Seed or currently Drowsy"
+   "requires_mark": "Dream Seed",
+   "requires_condition": "drowsy",
+   "text": "One Seeded or Drowsy foe"
   },
   "effects": [
    {

@@ -1,4 +1,5 @@
 """Trap, Smoke, Verdant Growth, Hunger and Dark powers fire on their printed condition with the printed number. One table per shape."""
+from combat.effect_cover import granted
 from combat.gate2_runtime_models import ActionIntent
 from tests.foundation_fight import *
 from tests.h1_support import use
@@ -193,11 +194,11 @@ def test_growth_marks_pay_for_responses():
         for _ in range(hits):
             assert response != "Bind" or not legal(f, name)
             strike(f)
-        hp, armor, feet = f.foe.current_hp, f.e._ac_modifier(target), f.e._effective_speed(target)
+        hp, feet = f.foe.current_hp, f.e._effective_speed(target)
         script(f.e, [2, 4])
         use(f.e, name, who)
         assert (hp - f.foe.current_hp, sum(c.data["count"] for c in marks(f) if "growth" in c.condition_id), feet - f.e._effective_speed(target)) == (damage, ends, speed if response != "Bind" else feet), response
-        assert (f.e._ac_modifier(target) - armor, target.temporary_hp) == defense, owned
+        assert (granted(f.e, FOE, target), target.temporary_hp) == defense, owned
         strike(f, 3)
         assert not legal(f, "Verdant Response: Thorn")  # one a turn
 

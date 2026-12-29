@@ -110,7 +110,7 @@ Leaves: She draws a fine white wire out of the last needle and stitches the mout
 # Tests
 ## One hand deeper
 Spring Cut | 5 | 2
-To earn a plumb, measure the new depth at the first thaw and bring up an unbroken strip of earth one hand broad. Begin at dusk and keep facing the sky. The riders need the true depth to choose safe camps.
+The riders need to know how deep the crater has sunk at the first thaw so they can camp safely. Earn your plumb weight by taking the depth at dusk and bringing up an unbroken strip of earth a hand wide. Keep your face to the sky throughout.
 - The strip measures half a hand at the village and twice that under the riders' tents. Their chief wants a single figure for the whole rim.
 - Namu moved last year's knot to conceal her brother's illegal dwelling. He begs for time to get his family out before the reading.
 - A crack runs under the best strip. The cut will send earth down on a trapped pony unless somebody holds it up.
@@ -118,7 +118,7 @@ To earn a plumb, measure the new depth at the first thaw and bring up an unbroke
 
 ## A modest return
 The High Side | 7 | 3
-To enter the Assembly send a nail up past the star the members choose. Bring it down on the head of a second nail in the turf before the riders leave. A miss could drive it through a spectator.
+The Assembly will admit you if you can drive one nail with another from beyond a star of their choosing. Send the first nail up and land it on the head of the one in the turf before the riders leave. A miss could go straight through a spectator.
 - A rider has hung his wedding ring on the nail to win a bet. His wife offers double the stake to see it come back whole.
 - The nail stops high over the crowd. Lady Kou sees another piece of iron bearing down on it and orders the ring cleared.
 - The second nail holds down the roof of a pit. The woman asleep below wakes to a point an inch from her nose.
@@ -168,14 +168,14 @@ Long ago a falling star pierced a rider's tent. His grandchildren plan to sell t
 
 ## Take a turn in a chair
 The Rookery of Chairs | 5 | 2
-At dusk the pull lifts anyone sitting too close to an empty chair. Whilst {master} is away tonight, take the watch in that chair. Call out the distance to the next sleeper each time the chairs shift so the guards can move them apart.
+At dusk a strange force lifts people out of their seats if there's an empty chair too close. Sit watch in the empty chair for {master} tonight. Whenever the chairs shift, call out how far away the next sleeper is so the guards can move the chairs apart.
 - A sick woman has slipped out of her chair. Her husband wants her left to sleep on the warm ground whilst he ties her seat to his.
 - The guard has fallen asleep. The two nearest chairs are sliding together and the watchers have tied themselves in for the night.
 - An elder has paid for the chair to be kept empty. He needs the lift to get his crippled horse up the slope.
 
 ## A little more elbow room
 The Tent Peg of Heaven | 6 | 3
-The great iron peg at the bottom bears two thumb marks. At night it softens enough to take a clay cast. Help {master} copy the deeper print before dawn to learn which way the hand was turning when it let go.
+The great iron peg at the bottom of the crater bears two thumbprints. {master} needs to know which way the hand was turning when it let go. Help take a clay copy of the deeper print before dawn while the iron is still soft.
 - The iron closes round a pupil's wrist. Taking the cast out whole means leaving her there until the metal softens again tomorrow night.
 - Smith Xue hears somebody knocking inside. She wants the print kept clear long enough to cut a door through the soft metal.
 - An older cast wedged inside bears the date of the next fall. A rider offers his whole herd to learn it before anyone else.
@@ -204,7 +204,7 @@ Six riders race backwards round the rim after sunset with their faces to the sky
 
 ## Bring up the low chairs
 Spring Cut | 6 | 2
-Three watchers sat down in spring at the foot of the cut to measure how far it sank. Now the grass is turning brown and the first frost will kill them. Bring them up in their chairs still facing the sky.
+Three watchers have sat at the bottom of the crater since spring measuring how far it sinks. The grass is turning brown and the first frost will kill them. Bring them up in their chairs without turning their faces away from the sky.
 - Two have bet their year's pay that the third will turn over first. They refuse the ropes until somebody settles the wager.
 - Their chairs have sunk into soft iron. One watcher offers his chair for firewood if it will get the others free before sunset.
 - The oldest is watching a crack widen beneath the village. She begs for another hour to learn which houses must be moved.

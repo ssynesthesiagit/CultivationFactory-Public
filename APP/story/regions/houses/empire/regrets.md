@@ -110,7 +110,7 @@ Leaves: She takes back her needles and tells the garden staff whose hands they c
 # Tests
 ## A delivery in good time
 The Garden of Bad Sleep | 5 | 2
-To become an Attending Hand, deliver the apology to a sleeping man's wife before he wakes. A senior waits beside his bed to kill him once she has read it. Keep the wife safe and leave the flowers for afterwards.
+A sleeping man is due to die as soon as his wife reads his apology. A senior waits by the bed to kill him. Earn your place as an Attending Hand by delivering the apology before he wakes. Keep her safe and save the flowers for afterwards.
 - The wife sleeps in the next bed with her hand in his. Even in sleep he tightens his grip when she stirs.
 - The husband paid for his own death. His wife has just sold her shop to buy the medicine that could save him.
 - The wife has hired a second assassin to kill the senior. She insists on reading the letter in front of both.
@@ -118,7 +118,7 @@ To become an Attending Hand, deliver the apology to a sleeping man's wife before
 
 ## The satisfied customer
 The Complaints Window | 6 | 3
-To become a Partner at Liberty, settle a complaint before breakfast ends. A client hired the Office to kill her neighbour's husband. She got the funeral flowers herself. Both husbands are away and each wife fears the wrong man is dead.
+A client hired the Office to kill her neighbour's husband, but the funeral flowers came to her own door. Both husbands are away and both wives fear the wrong man died. Settle their complaint before breakfast ends to become a Partner at Liberty.
 - The two men exchanged coats in the rain. The killer followed the coat and begs for time to reach the right man.
 - The client gave her own address to keep her lover safe. Her husband lies dead and she wants the Office to swear it made a mistake.
 - Both men live. The killer has locked them in a hired room and wants a second fee to let either go.
@@ -168,14 +168,14 @@ A widow wants a day to tell her husband's mother how he died. Help {master} pers
 
 ## The unused place
 The Partners' Table | 4 | 2
-Somebody has eaten from the empty place beside Mister Still Expected for years. Last night {master} dusted the plate with flour. Match the fingerprints before dinner or the partners will dismiss the cook for selling their food.
+For years somebody has eaten the food laid out at the empty seat beside Mister Still Expected. The partners blame the cook for selling it. Last night {master} sprinkled flour on the plate, so find whose fingerprints it caught before they sack the cook at dinner.
 - The cook feeds her blind husband from the plate. She will give up her own dinner if he can stay.
 - The marks belong to a junior hiding under the table. He heard a partner sell a client's name and is afraid to come out.
 - Mister Still Expected has been taking two portions. He will clear the cook's name if {name} will take his place at a dinner where the wine has been poisoned.
 
 ## Something easy on the teeth
 The Room of Difficult Digestion | 2 | 2
-A partner and {master} signed together to kill a ferryman. Now they know he is innocent. Before supper, soften the contract so they can each eat half of it. The buyer put a stone seal on the paper.
+A partner and {master} agreed in writing to kill a ferryman they now know is innocent. They need to eat the contract between them before supper. Soften it enough for each to swallow half, stone seal and all.
 - The seal is a jade heirloom held for eleven generations. The buyer's daughter offers her dowry to get it back whole.
 - There are two seals. The second binds the partner's son to kill the ferryman if his father fails. He is already at the landing.
 - The ferryman made the paper from bark that grows back from a shred. A leaf has come up between the partner's teeth and he refuses another bite.
@@ -190,7 +190,7 @@ A widow says the Office took her husband's last words down wrongly. Hear her alo
 
 ## Take back the vases
 Condolence Lane | 4 | 1
-Mrs Zhai lent eleven funeral vases to a family expecting a death. They have yet to receive even a letter of apology. Let them keep one and recover the other ten for tonight's funerals.
+Mrs Zhai needs her funeral vases back tonight. She lent eleven to a family expecting a death, and they're still waiting for so much as a letter of apology. Leave them one vase and fetch the other ten for tonight's funerals.
 - The youngest son hid a contract in one vase. He wants to eat it before his father learns who paid for his death.
 - The mother sold ten vases to pay for medicine. She asks for help getting them back from the buyer before her sons come home.
 - The old man has made peace with his sons. He begs to keep the vases in the window until his creditors have gone.

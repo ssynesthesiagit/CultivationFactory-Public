@@ -104,7 +104,7 @@ Leaves: She takes the studs out of her own shoes and walks the pupil home in the
 # Tests
 ## A dozen for the short bow
 The Double Saddles | 5 | 1
-To earn a Point Cutter's apron, make twelve heads at a walk over the shared hide. A Dun rider with a short bow must buy them before his escort rides home or the Line loses a regular buyer.
+A Dun rider needs twelve flint arrowheads for his short bow before his escort leaves. To earn a Point Cutter's apron, cut them over the shared hide while riding at a walk and make the sale. If he leaves without buying, the Line loses a regular customer.
 - The rider has brought his wife's bow. She comes to take it back just as he is about to try the first point.
 - The Holder across the hide has a fever and needs to lie down. His father has promised the place to his brother if he misses another day.
 - The only flint light enough belongs to a woman keeping it for her first order since her husband died. She asks for half the price.
@@ -177,7 +177,7 @@ A rope snapped at the quarry last summer and a cutter died. His brother blames {
 # Duties
 ## Find the missing right boot
 The Shoe Pairs | 2 | 1
-A widow has sold the last of her points for a pair of boots. The right one vanished while she tried on the left. Find it before the counters clear the ground or the buyer can deny he owes it.
+A widow traded her last flint arrowheads for a pair of boots. The right boot vanished while she tried on the left. Find it before the men counting the goods clear the ground or the buyer can deny he owes her a boot.
 - Her son has taken it to copy the pattern. He wants to earn enough making boots to bring his mother down off the cutting rope.
 - A counter saw the buyer put it down again beside the next heap. His own wife is selling that heap and expects a pair.
 - The buyer's dog fetches back the boots he sells. A drover knows the call that brings it running and wants a share of the recovered boots.
@@ -191,7 +191,7 @@ A driver who cannot read hand signs has come to claim a cow for a tooth lost in 
 
 ## Bring in the late bidders
 The Laughing Path | 5 | 2
-The long points go on sale at noon. Three rival buyers went out laughing with the same guide at dawn. Get them safely back before the biggest buyer takes the lot at his own price.
+Three rival buyers went off laughing with the same guide at dawn. Get them safely back by noon when the long arrowheads go on sale, or the biggest buyer will take the whole lot for whatever he cares to pay.
 - The chief guide took the biggest buyer's silver to lead them into sharp waste. He wears felt over his soles to hide his tracks and waits with a drawn bow.
 - Two bidders have called a duel over the price they agreed to offer together. The third wants to leave them fighting and bid alone.
 - The buyers found a cart of stolen points. Its guards have let one come back for the price of the lives of the other two.
@@ -205,7 +205,7 @@ A wheel has gone through a crust of dry ground. The stone cart is listing over a
 
 ## Keep the last team alive
 Arrowstone | 8 | 3
-Wolf's Side wants nine horses for a wolf wounded by a Flint point. Sil refused. Tonight the pack has cut the last stone team off from camp. Get the drivers and their beasts through till the Dun riders come at dawn.
+Wolf's Side demanded nine horses for a wolf wounded by a Flint arrowhead. Sil refused, and tonight the pack has cut the last team hauling stone off from camp. Keep the drivers and their beasts alive until the Dun riders arrive at dawn.
 - A driver confesses he shot the wolf. The pack parts to let the others through whenever he steps away from the team.
 - Someone has tied a bleeding joint under the cart to draw the wolves. Riders behind them are stripping the unguarded carts of their long points.
 - Nine horses come out of the dark wearing Sil's headstalls. Her youngest guard stole them to pay the claim. The pack wants a witness to the payment.

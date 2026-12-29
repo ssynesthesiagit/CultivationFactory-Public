@@ -117,7 +117,7 @@ A woman woke yesterday after thirty winters in the ice. To become a Keeper of a 
 
 ## A house for the summer
 The Prince's Cut | 8 | 3
-To become a Friend in Spring, seal a sick man's bed against the summer flood before nightfall. His family must hear him breathe through the ice and agree to leave him there until a cure comes.
+A sick man needs to stay frozen until someone finds a cure. To become a Friend in Spring, seal his bed against the summer flood before nightfall. Let his family hear him breathing through the ice so they'll agree to leave him there.
 - His daughter recognises the ragged breathing of a porter caught behind the bed last night. The family demands that the whole bed be opened.
 - He taps a message with his heel. He will pay twice the fee for ice thin enough to melt before his wife's funeral.
 - A spring under his head feeds the herb boxes. Sealing it will kill the year's crop of the root that wakes sleepers.
@@ -167,7 +167,7 @@ After twelve winters of thought {master} has accepted a proposal of marriage. Fi
 
 ## A little more sleeve
 The Prince's Cut | 5 | 2
-The emperor's doctor lies frozen with the dose for a fever cure sewn into his cuff. Uncover another inch for {master} before tonight's round. A missing stitch could mean ten times too much for the patient waiting upstairs.
+A fever patient upstairs needs a cure and the emperor's frozen doctor has the dose stitched into his cuff. Uncover another inch of the cuff for {master} before tonight's round. Miss one stitch and the patient could get ten times too much.
 - The doctor's fingers tug at the loose thread. He knows the dose killed the last patient and wants someone to thaw his lips first.
 - A court visitor has the whole pattern. She will trade it for a chance to thaw the doctor's lips and question him alone.
 - The cuff has frozen to the next bed. Warming it will wake a woman whose family can no longer afford to keep her here.
@@ -182,7 +182,7 @@ A patient asked {master} for a taste of the pears of home when he woke. His vill
 # Duties
 ## Put the replies in order
 The Two Pegs | 3 | 1
-Match yesterday's replies about sleepers to the families who wrote. Send urgent ones by fast sledge before noon or some families will arrive too late to say goodbye.
+Families have written asking after relatives asleep in the ice. Match yesterday's replies to the people who wrote and send the urgent ones by fast sledge before noon. Otherwise some families will arrive too late to say goodbye.
 - One question dates from the last reign. An old soldier has carried it up every year. His captain died last night and the clerk wants another day to find the words.
 - A clerk has sent a wife news of the wrong bed every winter. Her husband woke years ago and married the clerk, who now wants the letter burnt.
 - A rider can save ten days by crossing the high pass. He wants a Keeper's bottled breath in case the climb stops his heart.
@@ -210,7 +210,7 @@ The moving glacier has tipped a sleeping woman head downwards. Finish cutting he
 
 ## Keep the river for tomorrow
 The Weeping Beds | 9 | 3
-Water trapped behind the herb beds is about to break through and sweep away the huts below. Deepen the channel begun yesterday to the marked line. Hold back the rest until the families have moved.
+Families in the huts below the herb beds are in the path of a flood. Water trapped behind the beds is about to break through. Dig yesterday's channel deeper down to the marked line and hold back the rest of the water until the families get clear.
 - The water comes from a hot spring. Each inch let through wakes a row of patients and the ward has run out of beds.
 - The families climbed up to help dig. Their poles come floating down the channel and a man calls for a rope from under the ice.
 - An officer brings twelve soldiers with axes and orders to flood a Steppe camp tonight. The families in the huts are still packing.

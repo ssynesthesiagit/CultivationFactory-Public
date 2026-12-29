@@ -104,7 +104,7 @@ Leaves: She gives back all the heat she has taken from the pupil's hands in one 
 # Tests
 ## The drop in the broken bead
 The Hall of Married Drops | 4 | 1
-To earn the glass bead, save a marriage drop from a cracked bulb before it falls into the trough. The wife needs it to claim the boat she paid for at her wedding. Her husband sails at noon.
+A wife needs the drop of water that records her marriage to claim the boat she paid for at her wedding. Its glass container has cracked. Earn the glass bead by catching the drop before it hits the trough. Her husband sails at noon.
 - Her husband will hold his hand under the crack if she lets him keep the boat till he has paid off his crew.
 - The bead underneath holds the marriage of a couple dead for years. Their daughters still pay to hear the voices. Moving it will break it.
 - A serpent doctor has sealed the crack with her tongue. Her own venom is drawing the drop into her mouth. She beats her tail for help.
@@ -112,7 +112,7 @@ To earn the glass bead, save a marriage drop from a cracked bulb before it falls
 
 ## The price of a new well
 The Coil Courts | 6 | 2
-For a voice on both banks settle the claim of a forest village. Its well was dug on a promise to bring every water case here. Now the well has failed. Get both courts to agree who pays for another before the diggers leave.
+A forest village got its well by promising to bring every dispute over water here. Now the well has failed and two courts must agree who pays for another. Settle it before the diggers leave and you'll have a say on both banks.
 - The village took one case to a turtle on the road. Unless the court recognises him as a judge the village has broken its promise and must pay.
 - The well is dry because a judge turned the spring to his private pool. He offers the village his whole garden if his cousins hear nothing of it.
 - The last digger died below and his widow bars the shaft. She will let them dig when somebody undertakes to bring up his bones.
@@ -159,14 +159,14 @@ A serpent who fostered {master} has gone blind before her first journey by cart.
 
 ## The water at the ford
 The Last Steps of the Tank | 4 | 1
-The turtles of Shaligrama Ford keep birth water against drought. A widow needs her husband's jar to prove he inherited their house. Meet the turtle for {master} before the cousins divide the house at noon.
+A widow needs her husband's jar of water from the day he was born to prove he inherited their house. The turtles at Shaligrama Ford keep these jars for times of drought. Meet the turtle for {master} and fetch his jar before the cousins divide the house at noon.
 - The turtle will release it only against the clean witness water our court promised the ford in case of flood. Its keeper has pawned it.
 - The widow recognises the jar of her husband's twin. The turtle will swim back for the right one if somebody can keep the court sitting.
 - The heir was born a serpent before he won a man's skin. The widow needs the turtle to say so or the human cousins will deny the marriage.
 
 ## A breath for the doctor
 The Last Steps of the Tank | 5 | 2
-A forest pupil once brought {master} round after a drowning. She went under the bottom step this morning to look for a spring and her life line has gone slack. Bring her up before the guards seal the crack against water thieves.
+A pupil from the forest once saved {master} from drowning. This morning she dived beneath the bottom step to look for a spring, and the rope tied to her has gone slack. Pull her out before the guards seal the crack to keep water thieves away.
 - The guards tied the line to a stone to stop her getting away. Their captain thinks she sells the growers news of fresh springs.
 - The crack opens into an air pocket. She has found an old man alive there and wants a second rope before she leaves him.
 - The spring runs hard towards Tilapura. A diver can turn it for a few breaths by breaking the jars that block the growers' channel.
@@ -174,14 +174,14 @@ A forest pupil once brought {master} round after a drowning. She went under the 
 # Duties
 ## Hear the freight money
 The Coil Courts | 3 | 1
-A grain factor washed his debt to six boatmen off in the river. He still owes it in his cistern. Bring a jar of that water to court before the Round Door Men empty it through a hoop into the river tonight.
+Six boatmen need proof that a grain merchant owes them money. He washed the debt away in the river, but the water in his cistern still remembers it. Take a jarful to court before the Round Door Men drain it through a hoop into the river tonight.
 - The men with the hoop are the boatmen's sons. The factor has promised them his boats if their fathers go home unpaid.
 - The cistern supplies a whole lane. The neighbours will let a jar go only if the guards leave them a man to watch the rest.
 - Anjuri, the retired priestess who directs the gang, has rolled her bath chair over the cistern lid. She wants her share of the freight paid first.
 
 ## Collect the second fee
 The Hall of Married Drops | 2 | 1
-A couple contests their marriage every dry season. This year the keeper let them listen to their rain drop on credit. Collect the fee before he loses his post at sundown. The pair have set up separate stalls outside his door.
+The keeper let a couple who dispute their marriage every dry season listen to the raindrop that records it without paying first. Collect his fee before he loses his post at sundown. The two have separate stalls just outside his door.
 - The wife sells the cakes her husband bakes. Neither can pay until the judge rules which of them owns the day's takings.
 - They paid a man wearing the keeper's green silk. He is still collecting along the row and calls the keeper his apprentice.
 - Each has enough for half. Neither will let the coins touch until the keeper tells them whether they are still married.

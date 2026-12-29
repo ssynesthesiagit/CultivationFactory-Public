@@ -107,14 +107,14 @@ Leaves: He eats the whole orange in front of the pupil and tells them who taught
 # Tests
 ## A guest of one's own
 The Carriage Porch | 4 | 1
-To win the right to invite guests, bring a creditor to supper and see him home with a settlement he accepts. He has come to take the silk off the backs of the Duke's musicians.
+A man the Duke owes money to has come to strip the silk off the musicians' backs. Earn the right to invite guests by bringing him to supper and seeing him home with an agreement he'll accept to settle the debt.
 - He wants the musicians for his daughter's wedding tonight. The Duke has promised them the evening off for a friend's burial.
 - He will take a dance with his dead wife in a dream. His new wife has followed him to see where he spends their money.
 - The silk belongs to the musicians. Their leader will show the receipts if somebody explains to the Duke why they had to buy their own coats.
 - He sold the debt to a cousin of the Duke this morning. The cousin wants the company broken up so his son will come home.
 ## The price of a pardon
 The Cabinet of Obligations | 6 | 2
-For a seat beside the Duke, free a village from the interest it has paid since the canals were dug. Before the collectors ride out tonight find another income for the twelve old servants who live on it.
+A village has been paying interest on a debt since the canals were dug. To earn a seat beside the Duke, put an end to those payments. First find another income for the twelve old servants who live on them, before the collectors ride out tonight.
 - The village offers twelve cottages rent free. The servants once collected the interest at sword point and are afraid to go there.
 - A general offers his pension if the servants join his household. His last twelve men went into exile with the Duke's son.
 - The collectors have kept half the interest for years. Their captain offers to give back his share if his men go free.
@@ -180,13 +180,13 @@ A lady of eighty has come to dance with the man she refused sixty years ago. Fin
 - He died last winter. His twin brother offers to take his place if the lady will settle the dead man's bill here.
 ## Dress the new heir
 The Train Market | 2 | 1
-A poor cousin has inherited the right to lead the rites for his branch. Hire him the blue train of a grown son before the procession leaves or his rich uncle will lead it and divide the offerings.
+A poor cousin has inherited the right to lead his family's rites but can't afford the long blue robe a grown son must wear. Hire one with the proper train before the procession leaves or his rich uncle will lead it and divide the offerings.
 - The uncle has hired every blue train in the market. His tailor offers to cut one out of the uncle's curtains.
 - The heir wants to walk in mourning white for his mother. His father never married her and the family refuses her a place among the dead.
 - The broker will lend the train for a dance at the palace tonight. The heir has sworn never to set foot there again.
 ## Escort the Lady's flowers
 The Old Livery | 4 | 2
-Today the Duke sends flowers to Yao Zhaoming as he does every year. Carry them through the crowd to her gate without answering anyone who asks how the province changed hands. One answer costs a retainer their coat.
+The Duke sends flowers to Yao Zhaoming every year and today they need carrying through the crowd to her gate. Keep quiet when people ask how the province changed hands. For every answer a servant loses a coat.
 - A man who lost his father in the palace crush blocks the road with a cart and demands an account of his death.
 - A Yao officer asks for the occasion before she will admit the flowers. Her men have orders to burn anything left outside.
 - The bearer beside {name} begins to tell the crowd how he deserted his post. His sons draw swords to get him away.
@@ -198,7 +198,7 @@ A bride asked to spend the morning of her wedding with her dead mother in a drea
 - The groom has paid the boatman to keep them asleep. His archers wait across the pond to shoot whoever takes the oars.
 ## Bring down the old colours
 The Hall of Summer Rain | 7 | 3
-Officers loyal to the Duke's exiled son have raised the old ducal banner over the hall. Get it down before the Yao guard reaches the palace or every servant in apricot will be taken in arms against the Lady.
+Officers loyal to the Duke's exiled son have flown the old ducal banner over the hall. Take it down before the Yao guard reaches the palace or they'll count every servant dressed in apricot as an armed rebel against the Lady.
 - The officers have tied the hall porter to the foot of the pole. The first man to climb it will draw their fire down on him.
 - The banner is the burial cloth of a captain who died abroad. His men will lower it when the family grants him a grave among the dukes.
 - A cousin has promised the officers a sight of the Duke beneath his colours. They will surrender to him alone and he is still asleep.

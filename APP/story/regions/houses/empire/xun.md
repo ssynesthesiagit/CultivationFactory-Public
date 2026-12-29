@@ -106,14 +106,14 @@ Leaves: She takes the pupil's next passage to the island and has their things de
 # Tests
 ## Three nights in a sleeve
 The Court of Brides | 4 | 1
-To become a Reader, hear a bride's claim that her husband deserted her on their wedding night. Separate three nights of sweat on his gown before the marriage clerk decides whether she may go home with her dowry.
+A bride says her husband deserted her on their wedding night. To become a Reader, hear her story and tell the sweat of that night from the other two nights' sweat on his gown. The marriage clerk needs to decide whether she can take her dowry home.
 - He came back each night to sleep beside his sick father. The old man fears the shame of admitting he needs nursing.
 - His twin wore the gown to make the bride believe her husband had returned. He offers the examiner his share of the dowry.
 - The bride and groom slept apart by agreement. Her father has bought her debts and will take the dowry as soon as she comes home.
 - Her husband died on the way to the wedding chamber. His family kept the gown warm on a servant to secure the inheritance.
 ## The last boat of the season
 The Landing of the Well | 6 | 2
-To win a place at the hearth, choose which passengers from a suspect vessel may land before the river closes to traffic tonight. Find lodging for the rest or spend the flood season aboard with them.
+A boat whose passengers may be sick is waiting for permission to land. Earn a place at the hearth by deciding who can come ashore before the river closes tonight. Find lodgings for the others or spend the flood season aboard with them.
 - The sick man is the only pilot who knows the channel to the island. His daughter begs to steer under his direction.
 - The passengers have exchanged clothes to spare a condemned friend. The guards ashore will hang him if he is identified.
 - The boat carries the dowries of seven sisters. Their husbands refuse to take the women in until the chests are cleared too.
@@ -185,7 +185,7 @@ A boatman left his coat drying here and went to sea. A year's wages are sewn int
 - His mother knows his sweat but says he sent the money home already. The crew are searching for their missing pay.
 ## Stand beside the incense pan
 The Court of Grey Incense | 5 | 2
-An officer accused of abandoning his men has demanded a public examination of his battle coat. Guard the pan until the judge has drawn out the smell of that morning. The widows have brought knives.
+An officer accused of abandoning his men wants his battle coat examined in public. The judge will use a pan to draw out the smell of the morning in question. Guard the pan until the judge is done. The widows have brought knives.
 - The coat smells of the island fever. The officer's men were sent there alive and the ward keeper has come to silence him.
 - The officer wore a common soldier's coat to escape. The soldier who took his place wants the widows to hear him first.
 - A widow put the officer to sleep with a draught to keep him from giving the order to advance. She reaches for the pan.

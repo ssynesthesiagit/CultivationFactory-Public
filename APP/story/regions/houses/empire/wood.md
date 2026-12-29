@@ -109,7 +109,7 @@ Leaves: She asks the stag which of them he wants to follow and accepts his choic
 # Tests
 ## The bequest of a table
 The Standing Deeds | 6 | 2
-A dying father wants his family of twenty to eat together once more. To become a Witness in Leaf, obtain a tree's consent to give them a table before tonight and show the clerk its mark on both ends.
+A dying father wants all twenty of his family at one table for a last meal together. Earn the title of Witness in Leaf by finding a tree willing to give them a table before tonight. Show the clerk the tree's mark of consent at both ends.
 - The oak that holds his late wife offers a bough if the family will bring her down to sit beside him.
 - A timber lord has bought the middle of the table on the strength of a nod in a high wind. He has brought a lawyer for each end.
 - The elm promised its only sound bough to a boatman. He will release it if the family ferries him to work until he can mend his boat.
@@ -117,7 +117,7 @@ A dying father wants his family of twenty to eat together once more. To become a
 
 ## A pace for the inn
 The Forward Acre | 8 | 3
-To become a forester, move the three sledges of the Travelling Hearth one pace towards the capital before the wood advances at dawn. If the roots catch the inn they will tip the hearth into the sleeping rooms.
+The Travelling Hearth is an inn on three sledges and the forest moves closer at dawn. If the roots catch it they'll tip the fire into the sleeping rooms. Earn your place as a forester by shifting all three sledges one pace towards the capital before then.
 - The widow's husband has chained the kitchen to his half of the inn. He will unlock it when she agrees to take him back.
 - A root has grown through the floor under a sick guest. The oak will withdraw it if somebody carries him out without waking him.
 - The trees offer to walk round the inn if one guest stays to tell them about the road for a year. The widow offers her son's services.
@@ -182,7 +182,7 @@ A timber lord claims the widow's missing rooms stood empty when an oak carried t
 # Duties
 ## Move the fair along
 The Iron Fair | 3 | 1
-The leaves will reach the smiths' benches at noon. Shift the fair before the iron comes under the trees and agree a price for each nail the smiths gather from the road so they get paid today.
+The smiths at the fair have until noon before the advancing trees cover their benches. Move the fair so no iron comes under the branches. Agree what to pay the smiths for each nail they pick up off the road so they can collect their money today.
 - A smith demands a bough of beech for every nail. His grandfather kept a letter in which the old warden promised just that.
 - The smiths have moved twice already and refuse to lift another bench until the innkeeper brings the dinner the clerk promised.
 - One bench covers the point of a buried spear. The smith who hid it there begs for time to dig it out before the warden comes.
@@ -196,7 +196,7 @@ A couple from Donglin have received their coffin boards while both are in excell
 
 ## Take the burners their dinner
 Splinter | 6 | 2
-Two charcoal burners missed their dinner before the hunt. Take them food and offer the usual choice of two roads. Anyone who outruns the beaters goes free. Without a head start both men will spend the winter in chains.
+Two charcoal burners face a winter in chains unless they outrun the men hunting them. They missed dinner, so take them food and give them the usual choice of two roads. Make sure they get a head start.
 - Their oak freely gave them the wood. It will speak for them if somebody brings the beaters back to hear it before they set out.
 - They have brought a sack of iron axe heads to surrender. The only clear road between them and the smiths goes under one low branch.
 - One burner has a broken ankle. His brother asks to take both sentences if the beaters will let him carry the injured man home.

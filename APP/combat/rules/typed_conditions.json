@@ -3,6 +3,7 @@
  "mark_aliases": {"resonance_mark": "resonance", "resonance_marked": "resonance"},
  "mark_counts_as": {"resonance": ["soul_wick_mark", "pursuit_mark", "reflection_trace", "dream_spore_mark", "hourglass_mark"]},
  "states": {
+  "mineral_surface": [["grounded", "natural 0 mineral|natural 0 earth|natural 0 stone|on ground stone,metal,mineral,earth"], "marked Source Token"],
   "bloodied_ally": [["ally", "bloodied"]],
   "aligned": ["stars_aligned", "star_map", "outdoors", "star_sovereign_incarnation", "inside court of the celestial compass", "inside world beneath the constellations"],
   "dodging": ["dodge"],

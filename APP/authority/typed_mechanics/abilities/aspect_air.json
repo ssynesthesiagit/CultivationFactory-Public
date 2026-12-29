@@ -3303,8 +3303,7 @@
          }
         ]
        }
-      ],
-      "per_round": true
+      ]
      }
     ]
    }
@@ -3344,7 +3343,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "other_creatures_in_area",
+    "applies_to": "creatures_in_area",
     "ability": "str",
     "dc": "technique_save_dc",
     "on_fail": [

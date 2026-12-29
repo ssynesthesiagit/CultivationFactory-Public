@@ -155,14 +155,14 @@ At the foot of the court steps the judge takes a fare from the accused and gives
 # Asks
 ## A knot below the bed
 The Long Cradle | 3 | 1
-A diver who shared a sling with {master} as a pupil has been missing since the flood. Somebody has tied his private distress knot beneath his old bed. Before the street rises again {master} asks {name} to follow the line down.
+A diver who trained in the same sling as {master} disappeared in the flood. Now a rope under his old bed bears the knot he ties to signal for help. {master} wants {name} to follow it down and look for him before the street rises again.
 - It ends in a pocket of air under the floor. The diver has room to come out only if the whole row gets up.
 - His wife tied it to bring a warden down to see the cut in the street sling. Her husband took the good rope to sell.
 - His ghost has been tying it each night. He will go to the burning ground when somebody finds the man who was holding his line.
 
 ## A seat in the queue
 First Bridge Market | 4 | 1
-The tide turns before a swimmer from Setubandha can reach the pier she was sent to inspect. Her report is due tonight. Before the temple carts take the whole road, {master} asks {name} to get her a place near the front.
+A swimmer from Setubandha is stuck in a queue on the road. At this rate the tide will turn before she can inspect the pier, and her report is due tonight. {master} wants {name} to get her near the front before the temple carts block the road.
 - A man with dry feet and wet rope sells the next place. He wants the swimmer's rope too, to sell her place again when she dives.
 - An old pilgrim offers his turn if somebody will accompany his blind wife across. She has sworn never to take a stranger's hand.
 - The swimmer has lost her fare gambling. She wants to ride in a temple cart under the load of stone that travels free.

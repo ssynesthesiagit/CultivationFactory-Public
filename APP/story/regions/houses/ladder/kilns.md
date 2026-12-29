@@ -104,7 +104,7 @@ Leaves: He sits beside them until the last borrowed pang has gone and serves the
 # Tests
 ## A firing on credit
 The Clay Bank | 6 | 1
-To become a Keeper, hire a gang to open a cooled kiln and sell the contents before the evening breath. Their wages fall due before they lift the turf. The family will lend the money against the candidate's next year's earnings.
+To become a Keeper you must hire a crew to lift the turf off a cold charcoal kiln and sell what's inside before the evening wind rises. The crew want paying before they start. The family will lend you their wages against your earnings next year.
 - The gang can smell burnt clay through the turf, a sign the wood has gone to ash. They offer to call the kiln sound in front of a buyer for double wages.
 - The tenant of the clay bank claims the whole burn for unpaid rent. She will settle for a gang to dig her a new parlour today.
 - A smith has already paid the dead Keeper's wife for the burn. She spent the money on his burial and has come to work it off.
@@ -112,7 +112,7 @@ To become a Keeper, hire a gang to open a cooled kiln and sell the contents befo
 
 ## The fire in the hollow
 The Stump Ground | 5 | 2
-To take an Elder's patrol, stop a fire travelling underground towards six huts. The families will let the candidate cut a new break through their timber if they can show which roots are carrying the fire before the wind turns.
+Fire is spreading underground towards six huts. The families will let you clear a strip through their timber if you show them which roots are burning before the wind turns. Stop the fire and you'll earn command of an Elder's patrol.
 - The heat comes from a seam of coal under the huts. The families have stored their winter food there to keep it dry.
 - A patrol burnt the roots to drive out a family digging without a licence. They are still down there calling for help.
 - One pine carries the fire. The landlord of the hollow has a road through its roots and will cut off the water if the road goes.
@@ -177,7 +177,7 @@ Feng Soot has heard somebody coughing inside the kiln his great-grandfather seal
 # Duties
 ## Pay the cutters on wash day
 The Wood Hall | 3 | 1
-The Washday Brothers wash early and collect other men's wages while the tallymen are still learning the clean faces. Fetch a guard from Muzhai who knows the cutters by their walk before the pay chest opens at noon.
+The cutters are so black with soot that the men paying them hardly know them on wash day. The Washday Brothers wash early and claim other men's pay. Fetch a guard from Muzhai who knows the cutters by their walk before the pay chest opens at noon.
 - The guard has a strip of black cloth tied on for a beard, the sign of the Brothers. He offers to split the morning's takings.
 - The only guard who knows the whole gang has gone lame. She will need carrying and the stair landlord objects to her black uniform going up.
 - The bath owner picked the men to rob for Mo's eldest son. He offers the guard a year's free baths to name six honest men as thieves.
@@ -191,7 +191,7 @@ A smith paid for a basket of the best charcoal to forge his daughter's wedding b
 
 ## Bring home the sixth handle
 The Pelt Rails | 5 | 2
-Linbian seized six axes when our men felled six marked pines. Five handles have floated downriver. Bring the sixth to the watch before they leave tonight. Its owner can name the man who paid for the raid. The watch will go after him.
+Linbian seized six axes when our men cut down six marked pines. Five handles have floated downriver. Bring the sixth to the watch before they leave tonight so they can ask its owner who paid for the raid and go after that man.
 - The handle bears the name of the watch captain. He lent the axe to his son and will drown the evidence to keep his command.
 - The cutter comes ashore holding it. He begs for a soldier's coat because the foreman has sent two men to keep him from naming their employer.
 - Linbian has tied the handle to a raft of stolen pine. Armed men on the far bank are waiting to see who claims the timber.
@@ -205,7 +205,7 @@ A woman on trial for arson says the ground set her house alight. Now smoke is co
 
 ## Hold the northern firebreak
 The Stump Ground | 8 | 3
-A gang back from cutting beyond Linbian's red boundary has fired the brush to stop pursuit. Take the watch from Muzhai up the break and stop the fire before the evening breath pulls it into Heitan's last wood lot.
+Men who cut timber beyond Linbian's red boundary have set fire to the brush to stop anyone following them. Lead the watch from Muzhai up the cleared strip and stop the flames before the evening wind carries them into Heitan's last stand of timber.
 - Mo's eldest son is bringing the gang through the flames. He needs every wet coat on the line to get his men out alive.
 - The watch captain has spotted six deserters among the cutters. He is taking half the watch across the break to bring them back in chains.
 - The fire has reached the hollow roots of a tree whose tenant shelters thirty people. She begs the watch to leave her a passage through the break.

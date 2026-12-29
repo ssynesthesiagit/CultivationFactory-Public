@@ -107,14 +107,14 @@ Leaves: She takes down the pupil's orders and walks with them through every gate
 # Tests
 ## A coat for the hearing
 The Embroidery Hall | 4 | 2
-To wear yellow, take a poor prince's place before his creditors. His house stands surety for his late brother's debts. Come away by noon with his widowed sister-in-law still entitled to sleep under her own roof.
+A poor prince promised that his family would pay his late brother's debts. Take his place at the hearing with the creditors and settle matters by noon so his brother's widow can keep living in her home. That earns you the right to wear yellow.
 - The widow lent the money herself through a broker. She wants the prince out of the house before his creditors discover what she owns.
 - A creditor will release the house in exchange for the prince's yellow collar. He intends to wear it past the palace guard tonight.
 - The brother has come back alive. He begs to be kept outside because the widow has drawn a pension since his reported death.
 - The prince has already sold the roof beams. The buyers have men on the tiles and will take a year's wages to come down.
 ## A lesson in government
 The Court of Little Causes | 6 | 3
-To sit with the blood, defend the tutor of a young cousin against a charge of teaching him to rule. Show the magistrate before the evening hearing ends that every case the boy decided concerned his own household.
+A tutor stands accused of teaching a young cousin to rule because the boy has been settling disputes. To sit with the royal family, defend the tutor at this evening's hearing. Prove to the magistrate before it ends that every dispute was within the boy's own household.
 - A laundress asked the boy to divide the water of a canal. She will withdraw her plea if the houses upstream open their sluice today.
 - The tutor once governed a province. He has been giving the boy his old judgements to correct and paying the servants to act them out.
 - The boy heard a petition from a whole regiment. Its captain says every man in it draws a wage from the boy's mother.
@@ -154,7 +154,7 @@ The judge hears the facts with both parties in plain grey. He says what he would
 # Asks
 ## A lesson in rice
 The Kitchen of Four Thousand | 3 | 1
-A boy of six has asked how long the capital could eat if the barges stopped. Before his tutor returns {master} wants {name} to find a cook who can answer him without being accused of teaching a prince to rule.
+A prince of six wants to know how long the capital could feed itself if the barges stopped coming. Anyone who answers risks being accused of teaching him to rule. {master} asks {name} to find a cook who can answer safely before his tutor returns.
 - The cook who knows the answer has a brother in prison for teaching the same lesson. She asks for his release in writing.
 - A ministry clerk offers to do the sums himself. He wants the name of whoever first asked the boy to consider a siege.
 - The boy learnt the answer from the carters. He wants somebody to tell the Aunt how much grain goes missing between the quay and the bins.
@@ -174,31 +174,31 @@ The cousins exchange cups at a formal visit to show that neither fears poison. A
 # Duties
 ## Pay the lowest door first
 Stipend Lane | 5 | 1
-The ministry has sent only half the copper due this season. Start at the lowest door and pay the households that live entirely on their stipend before the richer cousins send their servants down to collect.
+The poorest cousins live on the coins the ministry sends each season, and only half the money has come. Start at the lowest door in Stipend Lane and pay those families first, before the richer cousins send servants to collect.
 - A rich cousin in a borrowed coat has bought every other claim in his row for half its worth. His neighbours are waiting for the balance he promised.
 - A prince from the top of the lane has sold his last field. He begs for his share before his servants discover that they work for a pauper.
 - The carriers have taken their wages from the first sack. The clerk says the shortage will come out of the last widow's share.
 ## Receive the adopted daughter
 The Door of Unbleached Silk | 2 | 1
-A daughter adopted out to a merchant is coming back into the blood. Announce her in the proper yellow before her birth father dies or her brothers will inherit the shop he bought for her.
+A dying father wants his daughter back in the family after a merchant adopted her. Wear the proper yellow to announce her return before her birth father dies or her brothers will inherit the shop he bought for her.
 - Her adoptive father refuses to give her up. She is the only one of his children who knows how to keep the shop.
 - The brothers have sent a coat one shade too dark. If she wears it the clerk must charge her with claiming their mother's rank.
 - The daughter has brought a husband who cannot enter this lane. He was expelled for standing surety for her father's gambling debts.
 ## Take down the order
 The Court of Little Causes | 4 | 2
-A young cousin wrote an order on silk to keep creditors out of the yard. The gate has shut on a minister whose loan paid for the house. Free him before his guard breaks in and arrests the tutor.
+A young cousin wrote an order on silk to bar creditors from the yard. Now the gate has closed on the very minister who lent the family money for the house. Take down the order and free him before his guard breaks in and arrests the tutor.
 - The minister has his arm through the gate and the silk tightens when he pulls. He will release the debt if somebody cuts him free.
 - The tutor wrote the order himself. He is burning the other lessons before the minister can see how many concern the palace gates.
 - The gate will open for a man who is owed nothing. The minister has the bond in his pocket and refuses to tear it up.
 ## Bring back the yellow sleeves
 The Lane of Allowances | 5 | 2
-Six servants have pawned their patrons' yellow sleeves for food. Buy them back before the audience at the ministry this afternoon or the princes will have to appear in grey and admit they cannot feed their people.
+Six servants pawned their princes' yellow sleeves to buy food. Buy the sleeves back before this afternoon's audience at the ministry. If the princes turn up in grey, they'll have to admit they can't feed their servants.
 - The pawnbroker has stitched the sleeves onto the coats of six men who are entering the ministry by the servants' stair.
 - One sleeve bears an order for the arrest of its owner sewn into the lining. The arresting officer wants it back unopened.
 - The princes pawned the sleeves themselves. They will have the servants flogged for theft if the broker is allowed to speak at the hearing.
 ## Get the register off the cloud
 The Register in Silk | 8 | 3
-Somebody has sewn the separate family rolls into a single line of succession. Take them apart and get them down to the harbour before the inspectors come at dawn. The inspectors will hang the keeper if they find the stitches.
+The keeper will hang if inspectors find that someone has stitched the family lists together to show who inherits the throne after whom. Unpick the stitches and take the separate rolls down to the harbour before the inspectors arrive at dawn.
 - A cousin has locked herself inside the case with the silk. She wants to read far enough to know whether to send her son away.
 - The inspectors have a man at the foot of every stair. A fisherman offers to catch the rolls if dropped over the edge, but things take a day to fall.
 - The join between two rolls is sewn through the hand of the clerk who tried to stop the work. He begs to be taken along as a witness.

@@ -109,7 +109,7 @@ Leaves: He takes out the stool after dark and gives a very fair account of the p
 # Tests
 ## The peach in the litter
 The Upper Stalls | 4 | 2
-To earn the long sleeves, take one sound peach from a closed litter without stopping its four bearers or accepting a gift. The passenger has spent half his life learning to break a wrist with his fan.
+A passenger in a closed litter has spent half his life learning to break wrists with his fan. To earn your long sleeves, take one unbruised peach from inside without stopping the four bearers. It doesn't count if he gives it to you.
 - The gentleman has put the peach on his head under his hat. He is the official come up to see about the hat tax.
 - The passenger has promised his bearers double wages if the peach reaches Qianjie. They turn the litter upside down at each bend to shake off climbers.
 - He offers the peach on a bare palm. Ink Bottom rides on the roof to see whether the pupil takes a gift and breaks the law.
@@ -117,7 +117,7 @@ To earn the long sleeves, take one sound peach from a closed litter without stop
 
 ## The elder's place
 The Two Forks | 6 | 2
-Win the rank of Elder Cousin by racing one to the caged peach. Eat more than half before the six elders. Both runners start with the other's hat pulled down over the eyes.
+An Elder Cousin will race you for the right to join their ranks. Start with each other's hats pulled down over your eyes, race to the peach in the cage and eat more than half of it in front of the six elders.
 - The other hat has a live nest of paper wasps in the crown. A keeper on the ground wants it brought down entire.
 - The peach splits into equal halves when the cage opens. Ink Bottom insists on a winner before either runner may climb down.
 - The Cousin has broken a wrist. He will concede the race if he can take the first bite for his mother, who has never seen him lose.
@@ -160,7 +160,7 @@ The complainant acts out the offence on the bough. The accused may make one chan
 # Asks
 ## The first of the crop
 The Poor Relation | 3 | 1
-The Disconsolate Ape's old pupils turned into apes by copying him. On the anniversary {master} wants {name} to set the first peach on his stool. If he eats it the troop will break their fast too.
+The Disconsolate Ape's pupils copied him so well they turned into apes themselves. Now the whole troop is fasting until he eats. For the anniversary, {master} wants {name} to put the first peach on his stool.
 - He has sworn to fast until he can give the pupils their human faces back. His oldest pupil begs to be allowed to set an example for once.
 - The gardener sold the first peach for a sick man's supper. He will part with it for enough to buy the man a hot meal.
 - A former pupil keeps a knife under the stool. He wants to cut the peach into enough pieces for the troop but the master thinks he means revenge.
@@ -182,28 +182,28 @@ Lo Soft Brim can keep his inn if he makes his creditors laugh at supper. {master
 # Duties
 ## Put the hats in order
 The Last Hat | 3 | 1
-The monkeys have shaken a season's stolen hats out of the trees. Arrange them by the height they fell from before the carts leave. Each traveller gets one attempt to reclaim a hat.
+Travellers have just one chance each to claim the hats the monkeys stole this season. The monkeys have shaken the lot out of the trees. Sort them by how high up they were before the carts leave so travellers can find their own.
 - A bride has come for the travelling hat her father lost. The groom's people say the marriage contract was stitched into the brim.
 - The hat at the bottom is worth a house. The man who wore it owes the innkeeper rent and both have come to claim it.
 - A hat maker has brought a wooden head that fits every hat. He claims them all for his shop and offers the hands a share.
 
 ## Set the price of plums
 The Upper Stalls | 4 | 1
-Three Plums has eaten a sour plum. Find the stall that sold it before she sets today's toll in costly pears instead and the porters have to spend a day's pay to get to work.
+The porters pay their road toll in fruit, and Three Plums has just bitten into a sour plum. Find the stall that sold it before she decides she'll only take pears today. Pears would cost the porters a day's pay just to get to work.
 - A cracked tooth makes every plum taste sour. The tooth man wants a peach in advance and the judge has eaten the last one.
 - All the sellers have dipped their plums in vinegar. The pear men have promised them a share of today's trade in writing.
 - A monkey has been biting into each plum and stuffing the hollow with sour peel. His mother keeps the last pear stall in the pass.
 
 ## Meet the bearers halfway
 Hatless | 5 | 2
-A company of porters has stopped on the cliff road with a load of fruit for the Winter Pile. Get them moving again before the macaques above decide to take the toll by the basket.
+Porters carrying fruit for the Winter Pile have come to a halt on the cliff road. Get them moving before the macaques overhead come down to collect their toll in whole baskets of fruit.
 - The porters have counted the merit nuts thrown to the monkeys for the same journey. They want equal pay before they lift another pole.
 - A porter has fallen asleep standing up after three trips without a rest. His mates will carry him if somebody takes his load.
 - The road has fallen away between two bearers. One is sitting on his basket to hold the other up by the pole.
 
 ## Return the lady's combs
 The Orchard of Mistakes | 6 | 2
-A lady who went under the orchard in a sedan has lost both ivory combs. Fetch them out of the hair of a pair of sisters who have just learnt the use of two hooks apiece.
+A lady lost both ivory combs as her chair passed under the orchard trees. Get them back from the two sisters wearing them in their hair. Each sister has just learnt to wield two hooks at once.
 - The sisters are the lady's daughters and the combs are their wages for picking lice out of her hair for eleven years.
 - Each sister claims the combs as a prize for beating the other to a peach. The only witness is the monkey who ate it.
 - The sisters are macaques combing snakes out of cracks in the cliff. The snakes are dropping straight into the lady's waiting sedan.

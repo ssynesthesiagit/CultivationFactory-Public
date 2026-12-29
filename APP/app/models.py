@@ -299,10 +299,11 @@ class TabletopEquipmentRequest(StrictModel):
 
 
 class TabletopSummonsRequest(StrictModel):
-    """How many of each summoned creature a character brings, and a Tamer's beasts."""
+    """How many of each summoned creature a character brings, a Tamer's beasts and a Rider's mount ("" = on foot)."""
 
     counts: dict[str, int] = Field(default_factory=dict)
     beasts: list[str] | None = Field(default=None, max_length=10)
+    mount: str | None = None
 
 
 class TabletopReactionsRequest(StrictModel):

@@ -109,7 +109,7 @@ Leaves: He fills in their practice hole from the sides and sows the whole patch 
 # Tests
 ## Ten answers to a name
 The Changing Shed | 5 | 2
-To earn a File Leader's coat, copy a year's changes onto ten clay doubles returned from the border. Work from their owners' accounts. At night the men who served beside them must recognise each by touch.
+Ten clay doubles have come back from the border. To earn a File Leader's coat, ask their owners how they've changed in the past year and shape the clay to match. Tonight the men who served beside them must recognise each one by touch.
 - One owner has been pardoned and begs to leave the prison brand off his double. He still bears it on his cheek.
 - Two brothers have been exchanging places on guard. Each claims the same wound and there is a pension for whoever can show it on his man.
 - A robber has sold the ten original heads in the market. Now he offers them back with the names on the bases in exchange for a post.
@@ -117,7 +117,7 @@ To earn a File Leader's coat, copy a year's changes onto ten clay doubles return
 
 ## The relief of the west vault
 The Eight Thousand | 8 | 3
-To become Companion of the Prince, relieve a hundred clay guards holding up a sinking roof. Each must step straight from his footprint as his replacement steps in. The new company are taller by a thumb.
+A hundred clay guards are holding up a sinking roof. To become Companion of the Prince, direct the change of guard. As each guard steps out, his replacement must step straight into his footprints. The new guards are all a thumb taller.
 - The veterans refuse to move until somebody shows them the deeds to the farms the prince promised them.
 - The new company have the prince's own face. The first veteran to see them kneels in his print and tells the others to get down.
 - A robber's gang has found a way to lift the roof one thumb by flooding a practice grave. The grave has been let for a real burial tonight.
@@ -167,14 +167,14 @@ A clay officer's stolen right hand can still sign his name. {master} needs {name
 
 ## A safe thing to say
 The House Without Pots | 4 | 1
-A veteran won leave by citing a promise the officers now deny. {master} asks {name} to learn his exact words from a witness at the inn before the last cart takes the next company away for a year.
+A veteran got leave by reminding the officers of a promise they now deny. The next company could use the same words. {master} asks {name} to get them word for word from a witness at the inn before the last cart takes the men away for a year.
 - A clay ear under the reeds repeats every word. The witness was sworn to silence and will speak only out in the fields.
 - The witness made up the promise to get his brother home. He begs {name} to find out who else has heard it.
 - The witness wants leave too. His farm lies under the inn and the landlord has paid him no rent for a hundred years.
 
 ## A night on the pillow
 The Rammed Bed | 6 | 2
-Somebody has been giving orders in the dead prince's voice. {master} asks {name} to listen through the stone pillow tonight and trace the speaker before the guards obey. Their double must brace the flagstone over the listening hole.
+Somebody is giving orders in the dead prince's voice. Tonight {master} wants {name} to listen through the stone pillow and find the speaker before the guards obey. Have the clay double hold up the paving stone over the listening hole.
 - A potter is ordering the guards to dig a grave. He needs a hundred men out of the way while he steals their weapons.
 - A robber beneath the pillow is calling for help in the only voice the guards obey. His companions left him behind when the tunnel fell in.
 - The orders come from the prince's own clay double. It wants its grave opened and promises the guards their farms if they obey.
@@ -182,28 +182,28 @@ Somebody has been giving orders in the dead prince's voice. {master} asks {name}
 # Duties
 ## Hire a man for digging
 The Broken Acre | 3 | 1
-A tunnel under the west field will break into the vault by nightfall. Find the digger and offer him a paid place in the Robbers' School to turn it away before the roof comes down.
+Someone digging under the west field will break into the vault by nightfall and bring the roof down. Find the digger and offer him a paid place in the Robbers' School if he'll turn his tunnel aside in time.
 - Three diggers tell the same true story before clay. Their tunnels met under the prince's bath and each demands the whole wage.
 - The digger is a badger with a file leader's tally in its sett. Its keeper wants pay at the rate of a man with dependants.
 - The man is digging himself out. A salaried robber walled him up yesterday to keep the best position in the school for a nephew.
 
 ## Carry the good news down
 The Hall of Dependants | 4 | 1
-The clay soldiers have won a day's leave. Collect their wives' thumb marks before the captain draws up the watches or the men whose wives are missing will spend another year underground.
+The clay soldiers have won a day's leave, but each needs his wife's thumb mark to claim it. Collect the marks before the captain makes out the watch list or anyone whose mark is missing will spend another year underground.
 - A wife wants to know where her husband will spend the day. His mark is already down beside the mark of another wife.
 - One wife has waited so long that the floor has set round her ankles. She wants her husband released first to dig her out.
 - The leave expired a reign ago. The captain forged a new date and begs {name} to read it aloud before the clay wives.
 
 ## Take up a chimney
 Kneading Yard | 6 | 2
-A new kitchen flue comes out in the ranks instead of the millet. Take the smoke straight up to the field and leave the cook enough of a fire to finish the funeral meal.
+The cook needs a fire to finish the funeral meal, but the new chimney pours smoke into the ranks of soldiers underground. Extend it straight up into the millet field above while keeping enough fire going to cook the meal.
 - The smoke has blackened the faces of a file on leave. Their families refuse to take them home until the cook pays for repairs.
 - There is a robber in the flue with a bag of ears. He offers the whole bag to anybody who can get him past his former pupils.
 - The cook is driving a witness out of the next cave with smoke. He saw her brother strike the fatal blow.
 
 ## Fit the captain for burial
 The Changing Shed | 5 | 2
-A captain died on the road. Copy his wounds onto his double. The family may take either body home in their short western coffin. If they choose the double, find a volunteer to stand his watch tonight.
+A captain died on the road and his family can take either him or his clay double home in their short western coffin. Copy his wounds onto the double before they choose. If they take the double, find someone willing to stand his watch tonight.
 - The captain was stabbed in the back. His brother wants the wound moved to the front on the double so the family will think he died facing the enemy.
 - The man wakes on the slab. He begs to be sent home in the coffin so his wife can keep the death pension.
 - The family want the clay captain to work their farm. The widow insists on taking her husband's body for burial.

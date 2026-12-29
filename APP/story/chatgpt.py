@@ -1,7 +1,7 @@
 """OpenAI's models as game masters, on somebody's own ChatGPT plan, through the official Codex program.
 
 ``codex app-server`` stays open for as long as the game does and answers several questions at once. It has a sign-in of its own, in
-``story/codex`` in the data folder, so that nothing of the player's own Codex, no instructions and no tools, gets into the story.
+``story/codex`` in the data folder (a second account in ``story/codex-2``), so that nothing of the player's own Codex, no instructions and no tools, gets into the story.
 Signing in is done once: ``mkdir -p <that folder> && CODEX_HOME=<that folder> codex login``.
 """
 from __future__ import annotations
@@ -71,7 +71,7 @@ def _program(home: Path) -> _Program:
         return _programs[home]
 
 
-def ask(home: Path, model: str, system: str, talk: list[str], on_text) -> str:
+def ask(home: Path, model: str, effort: str, system: str, talk: list[str], on_text) -> str:
     """The answer to ``talk``, as ``models.ask`` gives it."""
     program, asker, text = _program(home), SimpleQueue(), ""
     thread = program.call(asker, "thread/start", model=model, ephemeral=True, baseInstructions=system, developerInstructions="", sandbox="read-only", approvalPolicy="never", config=WORDS)["thread"]["id"]
@@ -80,7 +80,7 @@ def ask(home: Path, model: str, system: str, talk: list[str], on_text) -> str:
         if talk[1:]:
             program.call(asker, "thread/inject_items", threadId=thread, items=[
                 {"type": "message", "role": ("user", "assistant")[turn % 2], "content": [{"type": ("input_text", "output_text")[turn % 2], "text": said}]} for turn, said in enumerate(talk[:-1])])
-        turn = program.call(asker, "turn/start", threadId=thread, input=[{"type": "text", "text": talk[-1], "text_elements": []}], effort="low", summary="none")["turn"]["id"]
+        turn = program.call(asker, "turn/start", threadId=thread, input=[{"type": "text", "text": talk[-1], "text_elements": []}], effort=effort, summary="none")["turn"]["id"]
         while (said := _next(asker)).get("method") != "turn/completed":
             if said.get("method") == "item/agentMessage/delta":
                 text += said["params"]["delta"].translate(PLAIN)

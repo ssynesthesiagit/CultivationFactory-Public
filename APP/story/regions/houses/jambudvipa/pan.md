@@ -104,7 +104,7 @@ Leaves: He walks the pupil round the fort and points out every trap he has laid 
 # Tests
 ## A halt for the lame
 The Bowl Court | 3 | 1
-To win the Finder's pin, move the shade screens across a court of occupied bowls so twelve injured soldiers can rest at noon. Tap twice before shifting each screen. A scorpion caught in full sun costs the candidate the pin.
+Twelve wounded soldiers need shade to rest at noon. To earn a Finder's pin, move the screens across the courtyard where the scorpions lie in bowls. Tap twice before moving each screen. Let one scorpion catch the full sun and you lose the pin.
 - A mother carrying a brood on her back needs the whole width of a screen to get them under cover.
 - The men on the first six stretchers refuse to lie beside the soldiers whose carelessness cost them the use of their feet.
 - A gaoler has turned a bowl over a hole into the prison. The prisoner below offers his last silver to keep it covered until dusk.
@@ -112,7 +112,7 @@ To win the Finder's pin, move the shade screens across a court of occupied bowls
 
 ## The last pair across
 The Floor of Terms | 6 | 2
-To take command of the road, guide a patrol across the hot stones outside the wall by drum calls alone. The captain must stay in the hall and account for every pair before the gates close.
+To take command of the road, guide a patrol across the hot stones outside the wall by drum calls alone. The captain has to stay in the hall and account for every pair before the gates close.
 - The tail of the file is in loose sand where no call carries. A runner can reach them only by crossing a nest.
 - The patrol has found a deserter in irons. His irons drum on the stone at every step, drowning out the orders to halt.
 - A second drummer calls a retreat in the Fort Mother's own measure. The oldest soldiers turn back towards the dry wells.
@@ -166,7 +166,7 @@ A scorpion officer cannot finish his wedding dance with a missing claw. His brid
 
 ## What the sentry felt
 The Road in Clay | 5 | 2
-A sentry swears the patrol that burnt the millet hedge at Renuvasin had orders to do it. He faces the lash at dusk for lying. {master} asks {name} to recover the tile he scratched the drum calls on that night.
+A sentry faces the lash at dusk for saying the patrol had orders to burn the millet hedge at Renuvasin. {master} needs {name} to find the tile where he scratched down that night's drum calls. They could prove what orders the patrol heard.
 - The patrol leader has taken the tile for his doorstep. His brothers are waiting there with staffs for anyone who lifts it.
 - A potter recognises the marks on a tile she sold as scrap. It forms the lid of a nest of quiet scorpions.
 - The sentry's daughter has the tile. It proves her father gave the order himself, and she wants his promise to come home before she surrenders it.

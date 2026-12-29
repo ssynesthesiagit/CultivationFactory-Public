@@ -436,7 +436,8 @@
   "activation": {
    "economy": "bonus_action",
    "requirement": null,
-   "trigger": null
+   "trigger": null,
+   "needs_target": "my beast_ally"
   },
   "cost": [],
   "use_limit": null,
@@ -450,7 +451,10 @@
    "concentration": false,
    "kind": "instant"
   },
-  "target": null,
+  "target": {
+   "kind": "ally",
+   "requires_state": "my beast_ally"
+  },
   "effects": [],
   "options": [
    {
@@ -1229,7 +1233,8 @@
   "activation": {
    "economy": "bonus_action",
    "requirement": null,
-   "trigger": null
+   "trigger": null,
+   "needs": "with 30 beast_ally"
   },
   "cost": [],
   "use_limit": null,

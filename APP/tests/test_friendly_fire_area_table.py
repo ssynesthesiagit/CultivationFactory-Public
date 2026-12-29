@@ -48,21 +48,15 @@ def test_generic_creature_aspect_hits_ally_and_replays_after_reload(tmp_path):
     assert replays(loaded)
 
 
-def test_hostile_area_prompts_only_for_enemy_and_spares_ally_after_reload(tmp_path):
+def test_burial_hits_enemies_without_a_choice_and_spares_ally_after_reload(tmp_path):
     combat, table, mid = table_fight(tmp_path, ["tianxia.talent.sand.sovereign_desert_cataclysms#burial_of_the_nameless_army"])
-    result, option = _commit_area_action(table, mid, "Burial of the Nameless Army", {"x": 4, "y": 2})
-    assert result["status"] == "REACTION_REQUIRED", result
-    prompt = result["reaction"]
-    assert "Right" in prompt["moment"] and "Ally" not in prompt["moment"]
-    state = table.state(mid)
-    committed = table.act(mid, option["candidate_id"], state["menu"]["decision_id"], state["menu"]["state_version"],
-                          state["last_sequence"], [{**prompt["context"], "selection": "USE", "option_ids": [RIGHT]}])
-    assert committed["status"] == "COMMITTED", committed
+    result, _ = _commit_area_action(table, mid, "Burial of the Nameless Army", {"x": 4, "y": 2})
+    assert result["status"] == "COMMITTED", result
 
     loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
     saves = [event.actor_id for event in loaded.engine.events
              if event.event_type == "SAVE_ROLLED" and "burial_of_the_nameless_army" in (event.source_definition_id or "")]
-    assert saves == [RIGHT]  # Printed text: “Hostile creatures of your choice in the area make a Strength saving throw.”
+    assert saves == [RIGHT]
     assert replays(loaded)
 
 
@@ -166,7 +160,7 @@ def test_effect_recipient_scope_commits_reloads_and_replays(tmp_path, monkeypatc
 
 
 @pytest.mark.parametrize("automatic", [True, False])
-def test_an_area_of_creatures_you_choose_harms_enemies_only(tmp_path, automatic):
+def test_collapsing_gap_allows_any_creature_but_automatically_chooses_enemies(tmp_path, automatic):
     ability = "tianxia.talent.void.core_void_nullification#collapsing_gap"
     combat, table, mid = table_fight(tmp_path, [ability], ask=not automatic, ally_talents=[])
     if automatic:
@@ -186,11 +180,11 @@ def test_an_area_of_creatures_you_choose_harms_enemies_only(tmp_path, automatic)
     else:
         result, option = _commit_area_action(table, mid, "Collapsing Gap", {"x": 4, "y": 2})
         prompt = result["reaction"]
-        assert [row["id"] for row in prompt["choice"]["options"]] == [RIGHT]
+        assert {row["id"] for row in prompt["choice"]["options"]} == {LEFT, ALLY, RIGHT}
         state = table.state(mid)
         result = table.act(mid, option["candidate_id"], state["menu"]["decision_id"], state["menu"]["state_version"], state["last_sequence"],
-                           [{**prompt["context"], "selection": "USE", "option_ids": [RIGHT]}])
+                           [{**prompt["context"], "selection": "USE", "option_ids": [ALLY]}])
     assert result["status"] == "COMMITTED", result
     loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
     saves = [event.actor_id for event in loaded.engine.events if event.event_type == "SAVE_ROLLED" and ability in event.source_definition_id]
-    assert saves == [RIGHT]
+    assert saves == [RIGHT if automatic else ALLY]

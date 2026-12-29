@@ -119,7 +119,7 @@ To become a Second, find a person a dying potter will trust with his kiln until 
 
 ## The second grave
 The Double Garden | 6 | 2
-To sit at table, find somebody willing to lie beside a dead bearer whose family have yet to claim him. The ground is already open. At dusk the creditors take back any unused plot to sell to the town.
+Nobody has claimed a dead bearer's body and his grave already lies open. Earn your place at the table by finding someone willing to lie beside him. At dusk the creditors will take back any unused burial ground and sell it to the town.
 - A woman brings a lock of hair from his wife. Her second husband comes with a knife to get it back.
 - His partner of thirty years is willing. The man's sons will stop feeding him if he gives up his place in the family tomb.
 - The other bearers offer a little hair apiece. The creditors insist on a whole grave and have brought a buyer.
@@ -181,7 +181,7 @@ A woman in labour has sent to {master} for help. The page with directions to her
 # Duties
 ## Take supper to the bearers
 The Asking Step | 2 | 1
-Two bearers have been waiting since morning for a patient who can pay. Take supper down and sit with them so that if one gets a call the other can finish eating before the inn shuts.
+Two bearers have waited since morning for a paying patient and neither can leave for supper. Take food down and keep them company. If one gets called away, stay so the other can finish eating before the inn shuts.
 - A creditor has offered to hire just one bearer to carry away a bed for debt. The other man's mother sleeps in it.
 - The bearers quarrelled over a fee and have sworn never to eat together again. Each has been saving the better half for the other.
 - Their patient has walked down alone to spare them the climb. He has fallen on the last stair and wants them to finish eating first.

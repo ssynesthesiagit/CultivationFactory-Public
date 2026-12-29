@@ -152,14 +152,14 @@ After noon the judge has the complainant give the charge in signs. The accused m
 # Asks
 ## The missing finger
 The Hands in Clay | 2 | 1
-A storm broke a finger off the clay sign for sanctuary. A fugitive crew will have to make that sign at dawn or face arrest. {master} asks {name} to find the potter tonight and learn the sign.
+A fugitive crew must make the hand sign for sanctuary at dawn to escape arrest. A storm broke a finger off the clay hand that shows how. {master} wants {name} to find the potter tonight and learn the whole sign to teach the crew.
 - The potter sheltered the same men last year. They stole her nets and she wants them back before she gives another lesson.
 - His daughter made the hand. He will name her if the temple admits women to the potters' bench where he sits.
 - He made two versions for rival claimants to the harbour. He will show both but asks {name} to choose whose law holds tonight.
 
 ## A morning without her song
 The Flag Loft | 3 | 1
-At noon Ezhil usually sings after recording which families the sea god says owe him land. Today she rolled herself up in a flag instead. {master} wants {name} to learn what she heard before the families come for the list.
+Ezhil usually sings at noon after writing down which families owe the sea god land. Today she wrapped herself in a flag instead. {master} wants {name} to learn exactly what the god told her before the families come for the list.
 - The god named her mother's family twice. Ezhil fears a double rent and wants a second listener to check her work.
 - Ezhil heard her own name among the witnesses of forty years ago. She needs somebody to go with her to a birth-reader.
 - She missed a name when the striker dropped his mallet. He offered her a gold piece to put his landlord's in the gap.
@@ -174,7 +174,7 @@ A voice under the new slabs has warned the masons to leave before dark. They wil
 # Duties
 ## Give the bakers first hearing
 The Market on the Sand | 2 | 1
-Ilanji sheltered the shore families after the wave, so its bakers speak first at noon. Find out which of two visiting bakers speaks for their ovens today before the buyers walk away with the morning's disputed lots.
+Two bakers from Ilanji are here, and the buyers dispute this morning's sales. Ilanji sheltered the shore families after the wave, so its bakers get first say at noon. Find out which baker speaks for them before the buyers leave with the goods.
 - One speaks for the bakers who gave up their beds. The other speaks for those who gave bread and have yet to be paid.
 - The elder has come to denounce the fish as rotten. The younger bought it for a feast and will lose his shop if it is condemned.
 - Both have instructions to give way to the other. A fish buyer paid their masters to hold up the hearing until his cart leaves.
@@ -195,7 +195,7 @@ Port crews now charge for waiting until three voices confirm a sale. A buyer has
 
 ## Follow the salt fish uphill
 The New Fish Hill | 5 | 2
-Visitors whose names the Broom Court changed are carrying the rent collector's salted fish uphill to pay strangers' debts. Follow the next load and get the carriers their wages before Ponnavan shuts his store at dusk.
+The Broom Court changed some visitors' names and left them owing other people's debts. Now they're hauling the rent collector's salted fish uphill to pay them off. Follow the next load and get the visitors paid before Ponnavan shuts his store at dusk.
 - Ponnavan offers the wages in fish. The visitors recognise the marks of the boats they left at anchor this morning.
 - His men have locked the first carriers in the store to keep them from the noon judge. One is trying to fire the door.
 - The head sweeper will swear that Ponnavan supplied every debtor's name if the carriers agree to let her family keep the store.

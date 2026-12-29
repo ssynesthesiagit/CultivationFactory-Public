@@ -2549,7 +2549,7 @@
       "type": "state",
       "applies_to": "self",
       "name": "ruin_channel",
-      "duration": "until_end_of_your_next_turn",
+      "duration": "until_start_of_your_next_turn",
       "on_expire": {
        "part_of": "TAL_UNMAKING_RUIN_CHANNEL",
        "part": [

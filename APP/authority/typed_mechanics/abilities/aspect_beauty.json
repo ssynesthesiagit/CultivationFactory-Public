@@ -1009,10 +1009,9 @@
     "type": "extra_targets",
     "count": "pb",
     "range_ft": 1000,
-    "who": "hostile",
-    "prefer": "all_hostile",
-    "requires_perception": true,
-    "sight": false,
+    "who": "any",
+    "prefer": "hostile_or_decline",
+    "sight": true,
     "effects": [
      {
       "type": "mark",

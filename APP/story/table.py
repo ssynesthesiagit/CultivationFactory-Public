@@ -440,15 +440,17 @@ class Table:
                     text = said
                 if kind in ("rest", "sleep", "cultivate") and walls.barred(scene):
                     kind = "gate"
-                if (free or kind == "cultivate") and (spring := springs.deed(scene, said, self._judge)):
+                words = said
+                if kind == "cultivate" and not meant:  # what the form on the page says, as a sentence
+                    hours, _, _, words = (text + "|||").split("|", 3)
+                    words = f"I cultivate for {hours.strip()} hours. {words.strip('| ')}"
+                if (free or kind == "cultivate") and (spring := springs.deed(scene, words, self._judge)):
                     kind, text, meant = "peace", spring, True
                 elif free and kind == "you" and not deep and not threat and (answer := groves.judge(scene, said, self._judge)):
                     kind, text, meant = "grove", answer, True
                 if kind == "know":
                     text = f"{self._judge(dao.HOLDS, dao.claim(scene.actor, text), dao.VERDICT)} {text}"
                 if kind == "cultivate":
-                    hours, _, _, words = (text + "|||").split("|", 3)
-                    words = said if meant else f"I cultivate for {hours.strip()} hours. {words.strip('| ')}"
                     text = (f"{standing.called(scene, text, self._judge)} | {text}", groves.judge(scene, words, self._judge, sits=True))
                 if kind == "homework":
                     text = f"{self._judge(courses.SKILL, f'Work: {text}\nAnswer:', 'root ::= ' + danger.SKILL)} | {text}"

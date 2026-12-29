@@ -112,7 +112,7 @@ To win the iron link, pack a weaver's best cloth for both mule and ship. Sink th
 
 ## The first rice inland
 The Warehouse Sea | 7 | 3
-For a captain's mantles, supply a village cut off by water at the old price. Get a full load off a rising floor and across the flooded road by dark. The villagers have eaten their seed.
+A village cut off by floods has eaten even the rice meant for planting. To earn a captain's mantles, get a full load of rice off the rising floor and across the flooded road by dark. Sell it to the villagers at the old price.
 - The merchant doubled his price this morning. The only security he will take for the difference is the candidate's own team of mules.
 - The villagers have come out in boats to meet the wagon. Armed men in the first boat have orders to take everything for the garrison.
 - A diver below has caught his leg between a post and the floor. He needs the wagon rope to get free. Cutting it will send the wagon away empty.
@@ -159,14 +159,14 @@ An old captain taught {master} to steer by the trees on a flooded road. His sons
 
 ## An honest verse for a thief
 The Salvage Steps | 4 | 1
-A smuggler saved {master} in a wreck. His cloth goes to auction unless the salvage choir sings his name today. Get him into the song so his wife can claim the bale for their shop.
+A smuggler once saved {master} in a wreck. Now his wife needs his bale of cloth for their shop. The salvage choir names the owners of goods saved from wrecks, so get them to sing his name today or the cloth goes to auction.
 - His wife paid the choir to leave him out. She has bought the next shop with his creditors' money and needs him declared penniless.
 - The smuggler gave his name away in a wager. Its new owner offers to come up the steps for half the cloth.
 - The choir leader will sing if a judge lets her daughter inherit a drain key. The judge fears losing the only way into the tunnels.
 
 ## The wind from the hills
 The Eye of the Squall | 5 | 2
-A ship carrying the sister of {master} is caught against the reef. At dusk the wind shifts inland. Help {master} turn it out to sea from the mast before the ship breaks up. Two men already sent up have come down bleeding.
+A ship carrying the sister of {master} is pinned against a reef. At dusk the wind will blow inland and break her ship apart. Climb the mast and help {master} turn the wind back out to sea. Two men have already come down bleeding.
 - A customs guard on the mast is defending his brother's salvage rights with a boat hook. He offers a share of the wreck.
 - The sailmaker has tied herself across the ladder. Her son's boat is coming in under a torn sail and the change will drive him back out.
 - The mast has split at the foot. The carpenters will brace it with a warehouse post if somebody will take the blame for sinking the floor.

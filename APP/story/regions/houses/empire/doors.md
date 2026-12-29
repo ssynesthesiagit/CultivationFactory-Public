@@ -109,7 +109,7 @@ Leaves: He comes back, takes the tray quite gently out of their hands and gives 
 # Tests
 ## A room with a draught
 The Bed Passage | 5 | 2
-To earn a House Guest's knob, put six friends in adjoining rooms before they retire. Walk from the first bed to the last without letting a draught blow out the candle. Shut each door before opening the next.
+Six friends need rooms next to one another before bedtime. To earn a House Guest's knob, settle them in and carry a lit candle from the first bed to the last. Close each door before opening the next or a draught will put the candle out.
 - One friend needs to hear her sick sister breathing in the next room. She insists on a door left open between them.
 - A guest demands a bed beside his horse. Every time he pictures the stable he brings in a gale off the fields.
 - The last bed opens into a cell in Zhangmu. A guard asleep on it will recognise Jin as an escaped prisoner if he wakes.
@@ -117,7 +117,7 @@ To earn a House Guest's knob, put six friends in adjoining rooms before they ret
 
 ## Have the family in
 The Dining Room | 7 | 3
-To become a Member of the Family, bring the lost cook to the head of his family's table before his soup goes cold. When dinner ends, send each guest home through the door they came in by.
+A cook has lost his way to dinner with his own family. To become a Member of the Family, get him to the head of their table before his soup goes cold. After dinner, see that every guest goes home through the same door they came in by.
 - The cook can smell the soup through the crack under the door. Every time someone opens it he is back in his kitchen.
 - A cousin brought his own door from the quarry. The men holding it up at the edge of the cliff have gone home.
 - Six guests turn up twice, young and old, from visits twenty years apart. The cook's young wife sees herself dressed in mourning and refuses to leave.
@@ -167,7 +167,7 @@ A farmer left tomorrow's seed potatoes by the privy because it was the only door
 
 ## A little fresh flour
 The Spare Leaf | 3 | 1
-The Man Who Came for Flour can picture his old kitchen only with a full bowl in his hands. {master} wants {name} to buy fresh flour from a chest that opens into his mill before the miller shuts for winter.
+The Man Who Came for Flour can't picture his old kitchen unless he's holding a full bowl of flour. {master} wants {name} to fill it with fresh flour bought through a chest that opens into his mill. Hurry before the miller closes for winter.
 - The miller wants a receipt dated in the last reign. He was paid to deliver this flour twenty years ago and fears a charge of theft.
 - A whole sack comes down the chute. The lid will never shut over it and the miller will charge for every handful spilt.
 - The chest opens too close to the turning millstones. The miller's daughter will stop the wheel if somebody helps finish the grinding by hand.
@@ -182,7 +182,7 @@ A friend of {master} has spent years looking for the road home to Zhangmu. He ca
 # Duties
 ## Get breakfast to the landing
 The Turn of the Stair | 2 | 1
-A joiner repairing the third stair is trapped on the landing because the bottom steps keep changing places. Follow his string with hot cakes before he faints and drops the plank holding up the flight.
+A joiner fixing the third stair can't get down from the landing because the lower steps keep changing places. Follow the string he's laid and bring him hot cakes before he faints. He's holding the plank that keeps the whole staircase up.
 - The string goes through an old lady's knitting on the landing. She wants to finish the heel before letting anybody follow it through.
 - The string ends at a door too narrow for the tray. The joiner can reach one cake at a time if he lets go with one hand.
 - The joiner cut the string when he saw a creditor climbing it. He will lower the end again if the man leaves.

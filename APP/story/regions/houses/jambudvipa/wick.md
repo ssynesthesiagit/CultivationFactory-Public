@@ -104,7 +104,7 @@ Leaves: He calls the pupil by name each time they pass him in the street, howeve
 # Tests
 ## Stop the night tow
 The Black Reach | 4 | 2
-To become a Keeper, stop a loaded barge short of the bend and show the towmen the snag under the water by bending a single beam. They will pull again at the next change of watch.
+The towmen are hauling a loaded barge towards a hidden snag. To become a Keeper, stop them before the bend and bend a single beam of light to show them what's underwater. They'll start pulling again when the watch changes.
 - The snag is a swimmer tied by the ankle to a stone. A man on the barge calls out that the court condemned him.
 - The towmen can see the snag already. The owner promises them a season's wages if they get his pepper to market first.
 - A fishing family set the stake for their net with the leave of the last Keeper. They demand another fishing place before they lift it.
@@ -155,14 +155,14 @@ White Underneath has the clerk seat the accused where the injured person stood. 
 # Asks
 ## The reader at the sickbed
 The Tables of Six | 3 | 1
-A former pupil of {master} is losing her sight. Tonight she wants to read her son's first letter from sea herself. Bring her the broad reading glass before the school shuts and it goes under lock.
+A former pupil of {master} is going blind and wants to read her son's first letter from sea herself tonight. Fetch the broad glass that makes the writing look bigger before the school closes and locks it away.
 - The other five readers paid for the glass between them. One has his last chance at the clerk's examination tomorrow.
 - Her son died on the voyage. The man who wrote the letter for him asks to be there when she gets to the last line.
 - She sold the glass to pay her son's passage and promised never to borrow it back. The buyer will take a night of lessons instead.
 
 ## The wedding scent
 The Dust Porch | 4 | 1
-Two moths who intend to marry have found their dust mixed already. At their request {master} sends {name} to find the witnesses to the earlier wedding before the new guests arrive or both families will cry fraud.
+Two moths about to marry found their wing dust already mixed, a sign they've been married before. They've asked {master} for help. Have {name} find witnesses to the earlier wedding before the new guests arrive and both families accuse them of cheating.
 - The witnesses attended a wedding in the couple's last life. One will swear the bride swore off her husband for the next two.
 - The groom married the bride's twin and the clerk entered the wrong sister. His first wife will come before the guests if somebody carries her there out of the wind.
 - Their fathers mixed the dust while arranging the match. Both meant to keep the money set aside for a feast and have already bought a boat.
@@ -184,7 +184,7 @@ The last gourds of oil from Tumbapura came in half empty. The owners of the fram
 
 ## Divide the butter from Godhuli
 The Tables of Six | 2 | 1
-The herd of Godhuli repays an old loan of oil from the cattle fever in butter for study lamps. Tonight there is enough for half the tables. Settle who reads before tomorrow's examination.
+The herd of Godhuli borrowed oil during the cattle fever and now repays the debt in butter for study lamps. Tonight there's only enough to light half the tables. Decide who gets to study before tomorrow's examination.
 - The cleaners have sold the last clear hour before dawn twice over. Both sets of buyers have paid with a full day's wages.
 - One table has a blind reader who knows the whole book by heart. She will teach the others if the examiners let her sit with them tomorrow.
 - The cow who brought the butter wants a place for her son. His teacher has told him the school door is too narrow.

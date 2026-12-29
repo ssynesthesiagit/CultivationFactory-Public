@@ -110,7 +110,7 @@ Leaves: He sends the pupil away with two invitations for the same evening and le
 # Tests
 ## Supper in a son's place
 The Supper Stage | 4 | 1
-The youngest son has torn the only court coat his brothers share. Earn a Deputy's train by taking his place opposite a marriage broker tonight. Keep the match open without promising the bride a fortune the Rui lack.
+The youngest Rui son tore the only court coat he and his brothers share, so somebody must meet the marriage broker in his place tonight. Earn a Deputy's train by keeping the marriage talks going without promising the bride money the Rui don't have.
 - The broker is the bride in her aunt's dress. She wants to see the young man in whatever he wears at home.
 - The broker offers to mend the coat for the right to choose which brother marries. The eldest has already pledged himself elsewhere.
 - The bride's father needs silver tonight to save his shop. He will accept the coat itself in pledge if the other sons consent.
@@ -118,7 +118,7 @@ The youngest son has torn the only court coat his brothers share. Earn a Deputy'
 
 ## A knock at the gate
 The Chamber of Precedence | 5 | 2
-Win a seat among the cousins by receiving the officer sent to count the village sons under Rui protection. Send him away by sunset with a reason his commander will accept for taking nobody.
+An officer is coming to count the village boys the Rui are sheltering from military service. Earn a seat among the cousins by receiving him and sending him away by sunset with a reason his commander will accept for leaving every boy behind.
 - His own son has taken refuge here. He will spare the others if the boy comes home and begs his pardon.
 - The officer has orders to bring back one servant from each household instead. The borrowed footmen at the gate all live in different streets.
 - He needs six men to bring his wounded home. The retainers will volunteer if the family pays their dependants until they return.
@@ -158,7 +158,7 @@ The eldest son has the room set out exactly as it was when the offence took plac
 # Asks
 ## A place in the portrait
 The Eleven Chapel Doors | 3 | 1
-The painter has room for one more face beside the late Marchioness. Before her sons arrive to sit, {master} asks {name} to find which woman kept her company in the lodgings where she died.
+The painter can fit just one more face beside the late Marchioness in her portrait. Before her sons arrive to sit for him, {master} wants {name} to find out which woman stayed with her in the rooms where she died.
 - Her landlady sat up with her through the last week. She will sit for the painter if the sons settle the rent.
 - The woman was the warlord's wife. She wants her face painted plainly so that her husband will have to explain their friendship.
 - She died alone. The maid paid to attend her will confess to {name} if her sick mother can keep the wages.
@@ -180,7 +180,7 @@ One of the four sons gambled away their only court coat. A governor arrives toni
 # Duties
 ## Borrow a household for dinner
 The Street of Hire | 3 | 1
-The Marquis has invited a hundred village sons to dinner under his protection. Hire twelve servants before the inns open for the evening or the boys will see the four sons of the house waiting on them.
+The Marquis has promised a hundred village boys his protection and invited them to dinner. Hire twelve servants before the inns open this evening or the four sons of the house will have to wait on the boys themselves.
 - The servants will come for a promise that their own sons can dine. The steward has counted out exactly a hundred portions.
 - The innkeepers want the Marquis to wait on them in return at their annual feast. His eldest son refuses to let him hear the offer.
 - A retired steward offers his whole household free. He expects his daughter to be introduced as the youngest son's intended wife.

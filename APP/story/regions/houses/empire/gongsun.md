@@ -111,7 +111,7 @@ Leaves: He walks the riverbank with the pupil to show them where they can still 
 # Tests
 ## A span for the night
 The South Gate Works | 6 | 2
-To win command of a span, take the south gate through a change of tide. Get the last stone boat inside and close both leaves before salt water reaches the wells of Second Tide.
+The people of Second Tide need their wells kept free of salt water as the tide turns. To win command of a section of the wall, take charge of the south gate tonight. Let the last boat carrying stone through and close both halves before the sea reaches the wells.
 - The boat is towing a broken fishing craft. Its crew refuse to cut loose because their families live aboard.
 - One gate sticks on a coffin weighted with stone. A voice inside calls for the judge by her childhood name.
 - The pilot has brought the wrong stone. The builders demand he turn back in a channel scarcely wider than his boat.
@@ -119,7 +119,7 @@ To win command of a span, take the south gate through a change of tide. Get the 
 
 ## Draw the next hundred years
 The Long Drawing Room | 8 | 2
-To earn a voice at the plans, mark a course for the new wall before the quarry contracts are sealed tonight. Save the inner harbour and obtain the consent of the households that must move.
+Families will have to move to make room for the new wall. To earn a say in the plans, mark out a route that saves the inner harbour and get every household along it to agree to move before the quarry contracts are sealed tonight.
 - The straight course cuts through the main line's graves. The eldest cousin will admit the builders only over his body.
 - The tenants have agreed to move to high ground. The landowner has just sold it for a marriage portion.
 - A widow has a plan that saves every house by closing the harbour to warships. The admiral calls it treason.
@@ -159,7 +159,7 @@ The judge asks the accused to lay a stone on the table for every household their
 # Asks
 ## The builder in the arch
 The South Gate Works | 4 | 2
-A stone has slipped above a builder in the hinge stair. He has held it on his back since morning. {master} wants {name} to take his place long enough to shore up the arch before the gate moves.
+Since morning a builder has held a fallen stone on his back on the stairs by the gate hinge. {master} asks {name} to take his place under the stone long enough to prop up the arch before the gate moves.
 - The builder has already taken the weight off his son. He begs for the boy's work mark to be cut away before the inspector arrives.
 - The foreman sold the timber for the props. He offers his own back if the pupil keeps quiet until payday.
 - The gate keeper has a ship of wounded men coming in and will start opening the gate as soon as he sees the sail.
@@ -195,7 +195,7 @@ A bride has held the tide at the pillar since dawn to win her husband command of
 
 ## Free the quarry boats
 Second Tide | 6 | 2
-The closing stones of the new wall go in tonight. Four quarry boats are trapped on the wrong side with their crews aboard. Get them through the gap before the cranes lower the last course.
+Four crews are trapped in their quarry boats on the wrong side of the new wall. Tonight the cranes will lower the last row of stones into place. Get all four boats through the gap while it's still open.
 - The crews mean to block the gap until the family pays the wages it owes their fathers.
 - A chain runs under all four keels to hold a cracked pier together. The pier carries the only road out of town.
 - The nearest boat has sprung a leak. Her owner orders the other three to tow her through abreast and threatens to disown any son who goes ahead.
@@ -209,7 +209,7 @@ Tomorrow the family will widen the practice yard to train a hundred new hands. D
 
 ## Hold the gate for Yanpu
 The South Gate Works | 9 | 3
-The sea has lifted one gate clear of its bottom hinge. Hold the bronze leaf upright until the tide falls far enough to seat it or the river will take the flood straight into Yanpu.
+The sea has lifted one side of the bronze gate off its bottom hinge. Hold it upright until the tide falls enough to fit it back on the hinge. Otherwise the river will carry the flood straight into Yanpu.
 - The Slow Lord has taken most of the weight from his bed. His wife begs the crew to cover the window before it kills him.
 - A boatload of refugees is caught between the leaves. To let them through the crew must take the full weight on one shoulder.
 - The bottom hinge is gone. A diver saw men in family coats towing it away towards the houses of the younger branch.

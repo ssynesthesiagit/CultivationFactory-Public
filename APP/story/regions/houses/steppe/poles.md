@@ -104,7 +104,7 @@ Leaves: He buys back everything the pupil has left at the first price they name,
 # Tests
 ## The mare in the wedding train
 The Comb Rope | 5 | 2
-To become a Night Rider, recover a stolen mare before a wedding party carries her away as a gift to the groom. Show both families a match between a hair taken from her here and one from the seller's hank.
+A wedding party is about to give the groom a stolen mare. Match a hair taken from her here with one from the bunch of horsehair the seller keeps, and show both families. Recover her before the party leaves and you'll become a Night Rider.
 - The bride took the mare herself. She bought her with her own wages and her father gave her away a second time.
 - The bride's brothers have shaved the mare's tail. The woman who brushes the mare kept a combful of hair. She wants a place in the wedding train for her trouble.
 - The seller's hank is at the bottom of a wash tub. The woman who dropped it begs for silence while she tries to sort out the hairs of fifty mares.
@@ -112,7 +112,7 @@ To become a Night Rider, recover a stolen mare before a wedding party carries he
 
 ## The price of a cough
 The Mouth Rope | 4 | 2
-To speak for a pole, judge a fort buyer's claim that six remounts have the cough that kills a whole line. He wants his tea back by evening and the dealer wants the horses out of camp at once.
+A fort buyer says six horses he bought have a cough that can kill a whole line of horses. He wants his tea back by evening and the dealer wants the horses out of camp now. Judge the claim to earn the right to speak for a fair pole.
 - Dolgorma finds pepper under each nose. The buyer's groom admits to putting it there and asks for work before he names the man who paid him.
 - The dealer knew about the cough. His grown daughter slept beside the horses to keep them quiet. The healers want her kept away from the buyers.
 - Only the buyer is coughing. He and his new horse share a breath and the other five horses refuse to come near him.
@@ -152,7 +152,7 @@ The accused holds one end of the long rein and the accuser the other. After hear
 # Asks
 ## A song for a living woman
 The Spare Poles | 3 | 1
-The singers say a widow has gone three years without selling a horse. They will sing her family out of the fair at supper. Find last summer's buyer for {master} and bring him to testify before she loses her place.
+A widow will lose her family's place at the fair if the singers announce at supper that she's gone three years without selling a horse. Find the man who bought from her last summer for {master} and bring him to speak up for her.
 - He is her son. He paid out of the family purse and the singers say the mare never left the rope.
 - He took the mare back next day because she kept returning to her foal. He offers to buy them both tonight for the original price.
 - He paid with stolen silver. He will speak in front of the singers if somebody promises to pay the widow again when the night riders come to collect.
@@ -174,14 +174,14 @@ The khan's sister has sent tea from Tea Gate, where she answers for every sick h
 # Duties
 ## Take the hair in public
 The Finger Fair | 2 | 1
-An old dealer with shaking hands has sold his last mare. Take a hair from her tail in the buyer's sight before she rides away. Without a witness to the taking the family will have to feed her for another winter.
+An old dealer's hands shake too much to pull a hair from the tail of the last mare he sold. Do it for him while the buyer watches. Without a witness to that part of the sale, his family must feed her another winter.
 - The buyer is blind. She offers to hold the mare's tail herself if the dealer will let her son put his hand over hers.
 - The dealer leads out a younger mare just before the taking. He cannot bear to let the old one go. The buyer recognises the change.
 - The dealer's wife comes running with the money. She will pay the buyer double for the mare if she can stop the sale before the hair comes out.
 
 ## Return the six shoes
 The Six Anvils | 3 | 1
-Iron Hoof took back a retired dun mare after a sale. The fair seized six anvil carts for the price. Return the six shoes left open side out at our tents this morning before a cook accepts a challenge to fight.
+Iron Hoof took back a retired dun mare after selling her, so the fair seized six anvil carts to cover the price. Six horseshoes appeared outside our tents this morning, open side out to challenge us. Return them before a cook accepts a fight.
 - A retired smith wants to win his tools back. He has borrowed his granddaughter's riding boots to hide the fact he can barely walk.
 - The cook puts them out to keep the fair from settling. If the carts go home he loses his living.
 - Six young smiths have ridden here in pairs. Each intends to fight one cook and take an anvil home in triumph.
@@ -195,7 +195,7 @@ After rain the Mud Swimmers lie flat in the muck and slit purses as dealers wade
 
 ## Bring the rope round again
 The First Coil | 5 | 2
-Two families at the end of the fair line have quarrelled over a stallion. They mean to take their ropes home at sunset. Replace both lengths and move the horses before the stallion gets loose among the mares.
+Two families quarrelling over a stallion mean to take their ropes home at sunset. Those ropes hold the horses in at the far end of the fair. Replace both lengths and move the horses before the stallion gets loose among the mares.
 - The stallion was the prize in a wrestling match between the heads of the two families. One has the judge's word and the other has the horse by the mane.
 - Neither family has a claim. A buyer has ridden in with proof that both sold him the same stallion and now wants his money from each.
 - The stallion goes quietly to a woman who sleeps among the spare coils. She stole him from her husband to make him come looking for her.

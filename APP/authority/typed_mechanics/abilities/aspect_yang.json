@@ -320,7 +320,9 @@
     "includes_self": true,
     "requires_mark": "Kindled Mark",
     "where": {
-     "subject": "out_of_reach"
+     "auto": {
+      "subject": "out_of_reach"
+     }
     }
    }
   },
@@ -360,7 +362,8 @@
   "free": true,
   "once": "round",
   "once_group": "TAL_YANG_SPENDING_A_RISING_MARK",
-  "options": []
+  "options": [],
+  "optional": true
  },
  "TAL_YANG_OVERBRIGHT_TRAIL": {
   "activation": {
@@ -1642,7 +1645,9 @@
       "includes_self": true,
       "requires_mark": "Kindled Mark",
       "where": {
-       "subject": "out_of_reach"
+       "auto": {
+        "subject": "out_of_reach"
+       }
       }
      }
     },
@@ -1864,7 +1869,10 @@
    "concentration": false,
    "kind": "instant"
   },
-  "target": null,
+  "target": {
+   "kind": "ally",
+   "requires_state": "not down"
+  },
   "effects": [
    {
     "type": "healing",

@@ -119,7 +119,7 @@ To win a captain's boat lead a crew of six, counting yourself, across to a stran
 
 ## The ground for the tenth mound
 The Nine Mounds | 7 | 3
-To take a seat at the family table, find high ground for the Red Lady's fallen grandson before the flood reaches his bier tonight. His mother insists on a grave beside her brothers and sisters.
+The Red Lady's grandson is dead and tonight's flood will reach the platform where his body lies. Earn a seat at the family table by finding him a grave on high ground. His mother insists he lie beside her brothers and sisters.
 - His wife has brought his written wish to lie beside her clan's dead. His mother calls the writing a forgery.
 - The only dry ground covers the spring that supplies the fort. The diggers refuse to foul the water with a fever burial.
 - His bearers saw him breathe under the shroud. His younger brother has already inherited his command and posted armed men round the bier.
@@ -166,14 +166,14 @@ A homesick young cousin went to the old lord for tea and counsel yesterday. His 
 
 ## The price of a song
 The General's Schoolroom | 4 | 1
-The Sun lodge in the south has sent home a song for teaching light tomorrow. A clan singer claims it as her mother's cure for blindness. {master} wants {name} to settle her claim before the lesson.
+A clan singer says the song the southern Sun lodge sent home for tomorrow's lesson on light is her mother's cure for blindness. {master} wants {name} to settle who has the right to use the song before the lesson starts.
 - The lodge bought the song for one mirror. The singer wants enough mirrors for all the women who taught it to her mother.
 - A young lord has written the names of the healers in the margin. He begs for the page before his elders see what he knows.
 - The singer asks to hear the last verse. Her mother died before teaching it to her and her brother is going blind.
 
 ## The company that cannot rest
 The Red Pavilion | 5 | 2
-The Red Lady gave a wounded company the strength to walk home. Their hearts are still racing with hers on campaign. {master} asks {name} to slow them before they die of exhaustion tonight.
+The Red Lady gave a company of wounded soldiers strength to walk home, but their hearts still beat as fast as hers while she's away at war. {master} asks {name} to slow their hearts before they die of exhaustion tonight.
 - Their captain refuses to let go of her strength until his wife reaches the fort to see him stand.
 - A clan healer can quiet them with a drum. The wounded men have orders to arrest him for sounding the charge against them.
 - One of the company is still in the hills. His mother says the strength keeping him alive will end when the others fall asleep.
@@ -181,7 +181,7 @@ The Red Lady gave a wounded company the strength to walk home. Their hearts are 
 # Duties
 ## Pay the nurses in salt
 The Salt Planks | 3 | 1
-The women who nursed the youngest Suns have come for their year's salt. A flood spoilt half the store. Win them over to a division before the boats leave or they will take service upriver.
+The women who nursed the youngest Suns have come for their year's supply of salt and a flood has ruined half of it. Get them to agree on how to share what's left before the boats go or they'll take work upriver.
 - The eldest nurse wants her whole share to buy back the orchard where the family buried its first captain.
 - The storekeeper hid the dry salt to pay a ransom. His brother is tied to a post in sight of the planks.
 - The nurses offer to stay for a seat at the next wedding where the children they raised will paint their hands.
@@ -209,7 +209,7 @@ Once a year the clans bring water to a grave behind the last fort. Escort them p
 
 ## Bring the missing company home
 The Lamp Raft | 9 | 3
-A company went up the night path without a lamp and the clans took them at the ford. Bring them back before sunrise, when the Red Lady will send fire boats against every village on that bank.
+The clans captured a company of soldiers at the ford after they took the night path without a lamp. Get the soldiers home before sunrise or the Red Lady will send burning boats against every village on that bank.
 - The soldiers crossed to surrender. Their captain offers the rescue party their weapons and begs them to report the whole company dead.
 - The clan chief will exchange them for the fever bark in the fort. The physician has enough left for one night's sick.
 - The captives are holding up the roof of a collapsed hall while the villagers dig their families out. The river is rising through the floor.

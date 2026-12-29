@@ -1004,7 +1004,7 @@
          "conditions": [
           "invisible"
          ],
-         "select": "hostile",
+         "select": "any",
          "check": {
           "name": "Cultivation Check"
          }
@@ -1467,7 +1467,7 @@
           "rule": {
            "save_to_cross": {
             "ability": "cha",
-            "way": "in"
+            "way": "any"
            }
           },
           "kinds": [
@@ -1493,7 +1493,7 @@
           "rule": {
            "save_to_cross": {
             "ability": "cha",
-            "way": "in"
+            "way": "any"
            }
           },
           "kinds": [
@@ -1519,7 +1519,7 @@
           "rule": {
            "save_to_cross": {
             "ability": "cha",
-            "way": "in"
+            "way": "any"
            }
           },
           "kinds": [
@@ -1545,7 +1545,7 @@
           "rule": {
            "save_to_cross": {
             "ability": "cha",
-            "way": "in"
+            "way": "any"
            }
           },
           "kinds": [
@@ -1640,7 +1640,7 @@
          "kinds": [
           "any"
          ],
-         "select": "hostile",
+         "select": "any",
          "check": {
           "name": "Cultivation Check"
          }
@@ -2215,7 +2215,8 @@
          "next": false,
          "against": [
           "poisoned",
-          "sickened"
+          "disease",
+          "diseased"
          ],
          "abilities": [],
          "preview": {
@@ -2263,7 +2264,8 @@
             "mode": "ADVANTAGE",
             "against": [
              "poisoned",
-             "disease"
+             "disease",
+             "diseased"
             ]
            }
           }

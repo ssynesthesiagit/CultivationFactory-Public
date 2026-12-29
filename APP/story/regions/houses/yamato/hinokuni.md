@@ -109,7 +109,7 @@ Leaves: He patches the last hole beside the pupil and asks his brother to take t
 # Tests
 ## Share out the bad ground
 The Raking Beds | 5 | 2
-A vent has opened between two growers' beds. To become a Hand Between, divide the heat fairly and walk both owners over the sand before sunset. If either refuses the division the rising heat will burn both crops.
+Heat is pouring through a new opening in the sand between two growers' plots. Unless they agree to share it, both crops will burn. Divide the heat fairly and walk both growers over the sand before sunset to earn the title of Hand Between.
 - One owner has a wooden foot and feels only half the heat. He wants the other man to walk barefoot twice to prove his claim.
 - A line of purple shoots has come up down the middle. The widow who planted them wants her husband's last crop out before anybody treads there.
 - The shorter man keeps accusing his neighbour of theft. Every accusation heats his own bed and he refuses to listen to the measurements.
@@ -174,7 +174,7 @@ Two brothers agreed to share a bathhouse and each took half the towel on which t
 
 ## Put the lid on the tooth
 Uncle's Bad Tooth | 6 | 3
-Smoke from Uncle's vent is driving both families away from the peace table. {master} asks {name} to cover the vent with an iron lid for an hour until the white cloth comes off the balcony. The last lid blew apart.
+Smoke from the mountain vent they call Uncle's Bad Tooth is driving both families away from the peace talks. {master} asks {name} to cover it with an iron lid for an hour until the white cloth comes off the balcony. The last lid blew apart.
 - The mountain wants to speak at the settlement. He will hold his breath only if somebody reads him every term before the families sign.
 - The smoke comes out in a potato field instead. A digger runs up with a basket of scorched roots and begs for her winter crop.
 - The white cloth signals surrender to the enemy. A retainer wants the smoke left thick enough to hide it until he rescues his brother from their camp.
@@ -196,7 +196,7 @@ The feud enters its fortieth year today. Open the guest house and beat the damp 
 
 ## Hold the sunset ferry
 Hot Sand | 5 | 2
-Two crews claim the right to fish the cool edge of the boiling pool. Their vote on the last ferry settles it for a year. The boat takes six and each crew was promised a majority. Settle the seats before sunset.
+Two crews want to fish the cool edge of the boiling pool. Whoever wins the vote aboard the last ferry gets the fishing for a year. The boat seats six and both crews were promised more than half the seats. Settle who boards before sunset.
 - Both crews claim the ferryman has a casting vote. He wants the cool edge kept clear for swimmers and will vote against them both.
 - Three swimmers have tied their boat to the rudder. They lost their nets when the pool boiled over and demand seats for the old fishing families.
 - One crew has brought the other captain bound in a basket. He will surrender his vote if they let his crew fish until winter.

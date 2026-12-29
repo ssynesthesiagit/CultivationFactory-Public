@@ -112,7 +112,7 @@ To take charge of a gang, find out why a counter woke with one wet foot under a 
 
 ## The last boat of the reach
 The Clear Water Stage | 6 | 2
-To command the flood boats, bring the last six people off a sinking stage in a boat that holds five besides the crew. Find dry shelter for all six before dark without taking a traveller's strip from another family.
+Six people are stranded on a sinking landing and the rescue boat has room for only five besides the crew. Earn command of the flood boats by rescuing all six and finding them dry shelter before dark without taking another family's space for travellers.
 - One passenger is a counter who has to sleep under the new roof on the stage tonight or the builders forfeit their claim to it.
 - A Kanavur porter can swim beside the boat. He has promised to keep a full pot of clean water upright on his head all the way to the sick house.
 - A woman has bought two places, one for her husband who went to fetch their street god. She will hold the boat till he gets back.
@@ -152,7 +152,7 @@ The judge sleeps where the complainant slept, with the accused under the same ro
 # Asks
 ## The roof that travelled
 The Drip Line | 3 | 1
-A boat widow has brought a strip of roof stitched across the grain to {master}. She says it came from her house. Find the rest of her roof on the stalls before the buyer poles away or she loses her claim.
+A boatman's widow has brought {master} a strip of roofing she says came from her home. Look for the same stitching across the grain on the market stalls. Find the rest of her roof before the buyer poles away or she loses her claim.
 - The buyer has been sleeping wet for a week. He will let the widow take the roof back if she gives him a dry place tonight.
 - The widow recognised her own stitches because she worked for the Little Eaves. She wants to pull out her mark before the judge sees it.
 - The strip came from the widow's first house. Her second husband lost it at dice and the winner has come to claim the post as well.
@@ -166,7 +166,7 @@ A counter taught {master} to fold a roof at night by touch. Now she wakes with o
 
 ## A place for the god
 The Folding Pens | 5 | 2
-The god of the street where {master} grew up is being turned out for letting the flood in. Get his little house off the only marked post before the families pull it down for a shelter tonight.
+The families on the street where {master} grew up blame their god for letting the flood in. Tonight they mean to tear down the only marked post for shelter. Lift his little shrine off it first so he'll still have a home.
 - He has been holding the post upright since the foot rotted. He asks for two strong swimmers to take his place before he steps away.
 - A family has put its claim to the post inside the god's house. They will fight anyone who takes it down before the judge arrives.
 - The god keeps pointing downstream. His old priest went to fetch a boat yesterday and is still hanging by his coat from the next post.
@@ -195,14 +195,14 @@ The Little Eaves have cut a hand's breadth off six family roofs and stitched the
 
 ## Tow the marked post home
 The Folding Pens | 5 | 2
-A flood has lifted the oldest post of the pens out of its bed. Catch it at the marsh fence and tow it home before somebody folds a leaf round it elsewhere and takes the gang's practice ground.
+The gang will lose its practice ground if somebody wraps a leaf round its oldest post and claims the ground elsewhere. The flood tore the post out of the pens. Catch it at the marsh fence and tow it back into place.
 - A woman from the huts has already tied her first leaf to it. She needs the high patch where the gang keeps its spare poles.
 - The post has caught under a funeral boat. The eldest son will let the gang lift the body if somebody stays to help him light the wet wood.
 - A marsh bird is standing on it asleep. The men who lost a boat to its bill want to set the whole post alight.
 
 ## Float the egg clear
 The High Shed | 7 | 3
-The roofers are undoing one knot an hour to take the pilgrims' shed back from a merchant. Between its roofs a bird big enough to carry it off has laid an egg. Float it clear before the last knot goes.
+The roofers are taking the pilgrims' shed back from a merchant by untying one knot an hour. A bird big enough to carry the shed away has laid an egg between the roofs. Float the egg out safely before the last knot comes loose.
 - The merchant has sold the egg to the bath court that awarded him the shed. Armed men wait with a net under the eaves.
 - A crack opens at the pointed end. The chick calls once and the mother takes hold of the ridge with both feet.
 - Prabhat saw Ilai paying the merchant to block the door with bales. He will cut straight through the ridge unless she tells the pilgrims why.

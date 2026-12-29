@@ -105,7 +105,7 @@ Leaves: She offers the pupil a place in the door guard under a captain who teach
 # Tests
 ## The cook's second
 The Rose Lawn | 3 | 2
-To earn the green silk, defend a cook who refused a visitor the best dish in the kitchen. Settle the challenge by a single visible scratch before the water boils or the cook must fight in person.
+A cook faces a duel for refusing a visitor the best dish in the kitchen. Fight in the cook's place to earn the green silk. Settle it with one visible scratch before the water boils or the cook must take over.
 - The visitor has hired the finest surgeon in the city to close each cut before the judge can see it.
 - The cook's wife is the challenger. She wants him dismissed so he can come home to run their failing inn.
 - The visitor is a yaksha who has already eaten the scent of the dish. Three kitchen hands saw him and want to charge him with bringing a false complaint.
@@ -163,14 +163,14 @@ The general has begun ordering breakfast for a hundred armed men. The cook fears
 
 ## The bride's looking glass
 The Bed Parade | 4 | 1
-A bride from Indrajal sent her reflection to fight. It came back scarred and the groom calls her a coward. Before he breaks the match, {master} asks {name} to find the surgeon who dressed the scratch.
+A bride from Indrajal sent her reflection to fight in her place. It came home scarred and the groom calls her a coward. {master} wants {name} to find the surgeon who treated the cut so the groom can hear what happened before he breaks off the wedding.
 - The surgeon saw the groom pull the reflection from the glass himself. He wants the bride to know before she marries him.
 - The surgeon saw the reflection fight alone. He will testify if the judge lets him keep the mirror to treat wounds through it.
 - The surgeon served in the war. He saw the bride lose the use of her sword hand defending the groom's father. The old man forbade him to tell.
 
 ## A pot for the first guest
 The Lower Tea Stair | 4 | 2
-Whenever somebody serves cold rice, the first guest buried under the palace lifts the paving. The throne is tipping. Take tea downstairs for {master} and ask the guest whom the kitchen must feed to get him to stop.
+The throne is tipping because the first guest buried under the palace heaves up the paving whenever anyone serves cold rice. {master} needs to know whose meal will quiet him. Take tea downstairs and ask him who needs feeding.
 - He wants the traveller who got the cold rice. He slipped through the stone door when it lifted and begs for help before the weight comes down again.
 - The buried guest calls for the men who buried him alive. One still serves in the palace and offers to carry the pot himself.
 - He wants the cook fed. She eats the cold leavings herself to keep the back lane supplied. She begs {name} to keep her secret.

@@ -121,7 +121,7 @@ To become a Painter of a Span, hang from the chains above the spice shops and me
 
 ## A house for the night
 The Hall of Five Doors | 6 | 3
-To earn a Keeper's key, bring twelve households from the flooded Drip into the temple shelter before dark. The judge gives the candidate the house for one night. Only its holder may ask anyone in. Callers from the far bank use the voice of the last person through the gate. An invitation lets them through the shield and into every room in the house.
+To earn a Keeper's key, invite twelve households from the flooded Drip into the temple shelter before dark. The judge gives you sole power to invite people tonight. Callers across the river mimic the last arrival. Invite one and it can enter every room through the shield.
 - One family has sold its place to a stranger for enough to rebuild. The stranger brings his whole company of spearmen and demands the front room.
 - The last man through the gate is still on his way up the steps when his voice calls from the dark behind the candidate. His wife reaches for the bolt.
 - The former Keeper has gone back for his mother. The flood has swept her off her feet. He calls for the rope that holds the shelter door against the water.
@@ -161,14 +161,14 @@ The judge draws a doorstep in flour. The accused stands inside and the injured p
 # Asks
 ## The bell from upriver
 The House of Many Grandmothers | 4 | 1
-The temple of Navadvara sends its cracked bells downriver for the pupils here to mend for nothing. The boat goes home tonight. A bell sent back sound last week has come down again in two pieces. Now {master} needs {name} to find out why before the boat takes word upriver that the school cheats its friends.
+Our pupils mend Navadvara temple's bells for free. One we sent home sound last week has come back downriver in two pieces. {master} needs {name} to find out why before tonight's boat takes word upriver that our school cheats its friends.
 - The boatman dropped it. He will work off the price if the school lets him keep his boat. His father is going to sell it at noon to pay the temple.
 - A pupil used the school repair money to buy his mother a harness. He glued the bell together with rice. His mother brings the harness back and asks to take his punishment.
 - The two halves belong to different bells. A bell founder upriver has been selling the mended ones and sending broken bells back in their stead. His apprentice will name the buyers if the school takes him in tonight.
 
 ## The bride's first husband
 The Lower Court of Kin | 3 | 1
-A bride remembers living with a man who died in the siege. His family claims she was his wife in a former life and owes them a dowry. The debt falls due at her wedding today. At the bride's request {master} sends {name} to find out whether the memory came from a spirit ancestor instead.
+A bride remembers living with a man killed in the siege. His family say she was his wife in a past life and demand a dowry at today's wedding. She asked {master} for help. Send {name} to learn whether the memory came from an ancestral spirit.
 - Her cousins remember the same kitchen from under the hearthstone. Their foremother was the spirit of the fire. The eldest cousin will testify if the family lets her marry outside the house too.
 - She really was his wife. The groom has the dowry ready to pay, but it will leave the couple living with his parents. He wants a week to tell her.
 - The claimant sold the bride a dream of the marriage at the fair. The jar seller can prove it if somebody gets his jars out of the claimant's locked shop.
@@ -183,14 +183,14 @@ The Crane's Shadow wants to admit a school of young thunder. These are storms le
 # Duties
 ## Pay the paint grinders
 The Lane on Chains | 3 | 1
-The watch pays the grinders by the jar. Yesterday a shelf gave way and a day's blue went down through the floor. Measure the stain on the awnings below and settle the wages before the grinders leave for the Drip at dusk.
+The watch pays the grinders by the jar of blue pigment, and yesterday a shelf collapsed under a whole day's work. Measure the blue stain on the awnings below to settle their wages before they leave for the Drip at dusk.
 - The awning seller stretched a second sheet under the first and wants both counted. His daughters did the grinding. The youngest needs the money to buy her own stone.
 - The blue has soaked through a wedding cloth. The bride likes it better now. Her father wants the price of a new one taken out of the wages.
 - The shelf belonged to a grinder who died yesterday. The others poured their shares through the hole so his widow could draw one last full day's pay in his name.
 
 ## Find a fifth crier
 The Hall of Five Doors | 3 | 1
-At First Rain each family sends a cultivator to sit in council for a year. Mortal criers announce the names in the square, where anyone can challenge a choice and make the family choose again by winning the argument. The crier for the Guest at Dusk has lost his voice. Find a deputy before the square empties at noon or the old man keeps his seat unheard.
+The crier for the Guest at Dusk has lost his voice. At First Rain the crowd can challenge each family's choice for the council only when the name is called. Find another crier before the square empties at noon or the old man keeps his seat unchallenged.
 - The crier is saving his voice for a challenge of his own. He will name a deputy if {name} promises to take him home afterwards through a crowd of the old speaker's friends.
 - The old speaker's doctor has offered to cry the name and then tell the square how ill his patient is. The speaker begs for someone who will stop at his name.
 - The only willing deputy has the heat of a cultivator and keeps it quiet to get work as a mortal. Her first teacher is sitting in the square.

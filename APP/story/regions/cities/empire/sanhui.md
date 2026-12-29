@@ -81,7 +81,7 @@ With: The Third Place Setting | Ban feeds mourners who come down the red steps. 
 # Tables
 ## Mixed Brood
 The Third Place Setting | 1 | 8
-Lay five red and five blue fish tiles face down. Mix them thoroughly and deal them round a brass dish in a ring. Stake before turning them up. The last fish touches the first. A shoal is an unbroken run of red fish between two blues.
+The dealer mixes five red and five blue fish tiles face down and lays them in a ring round a brass dish. Place your bets before the fish turn over. Count each run of reds between two blues as one shoal, even where the last tile meets the first.
 - All five reds in one shoal | 22 | 3.968254
 - Red and blue all the way round by turns | 110 | 0.793651
 

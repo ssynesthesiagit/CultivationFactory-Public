@@ -159,14 +159,14 @@ A surgeon paid {master} to introduce her to a herb that stops bleeding. It will 
 
 ## The last viewing
 The Viewing Garden | 4 | 1
-A flower last seen when the wood took three wards will open tonight. An old friend of {master} raised it. Get her through the wicket before the crowd arrives. The clerk has sold every place to pay her nursing bills.
+An old friend of {master} grew a flower last seen when the forest swallowed three districts. It opens tonight, and she deserves to see it. Get her through the little gate before the crowd arrives. The clerk sold even her place to pay for her care.
 - She wants to see which visitors recognise the scent. She believes her husband went through the hedge last year and will come back for the flower he taught her to grow.
 - Her nurses never received the money. They will carry her in on her bed if {name} helps them corner the clerk inside.
 - The gardener asked to be kept out. She raised the flower from a stolen cutting and the heir has come to collect his share.
 
 ## The price of a road
 The Free Strip | 5 | 2
-Kushapura owes Tulasi a road of floating mats for sheltering its sick cutters. One cutter stayed to marry a pupil of {master}. Fetch him from the strip before his guild sails. Without him they cannot plait the first span.
+Kushapura promised Tulasi a floating road of woven mats for sheltering its sick cutters. The guild can't weave the first stretch without a cutter who stayed behind to marry a pupil of {master}. Fetch him from the strip before the guild sails.
 - His wife has taken root in his lap during the night. He wants a gardener to lift them together before the boatmen separate them by force.
 - He has seen where the road will land. He refuses to lead his friends into the wood until Tulasi gives her word to bring them out.
 - He is waiting beside a sprung snare for the poacher who set it. His brother died in another just like it yesterday.
@@ -188,7 +188,7 @@ A traveller left a cutting with a stranger at the garden sluice. The stranger sa
 
 ## Bring the gatherers inside
 The Free Strip | 5 | 2
-The gatherers who breathe on Tulasi's sick boundary trees have been detained for a search. One tree has already shed half its leaves. Get the gatherers past the gardeners before it loses the rest and cannot point towards living kin.
+Tulasi's sick boundary trees need the breath of the gatherers to stay alive, but the gardeners have stopped them for a search. Get them inside quickly. One tree has lost half its leaves already, and without them it can no longer point the way to living relatives.
 - A guard has found a seed in a sandal. The gatherer says his whole village will pay for it unless somebody names the tree it fell from.
 - The gatherers have refused the search. Last time the guards sold a drawing of their blue wrist marks to a school in Tasila.
 - A judge ordered the delay. She saw the leaves point into her own household when a woman searching for a stolen daughter touched the tree.

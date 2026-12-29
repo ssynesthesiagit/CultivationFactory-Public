@@ -2679,7 +2679,8 @@
      }
     ]
    }
-  ]
+  ],
+  "replaces_attack": true
  },
  "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#meridian_stitch": {
   "activation": {

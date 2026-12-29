@@ -105,7 +105,7 @@ Leaves: She finds them a dry post on the upper landing and takes their remaining
 # Tests
 ## The bench at the gate
 The Outer Petition | 4 | 1
-To win a seat, bring in a bench of petitioners and get three recognised witnesses to hear their claim to a doorstep before the south gate shuts. Every witness must stand where they can see both parties to the grant.
+A group needs three recognised witnesses to hear its claim to a doorstep before the south gate shuts. To win a seat, bring the petitioners in on their bench and put each witness where they can see both people making the agreement.
 - The landlord has offered the doorstep to two families. He will stand in sight of only one and the other has brought his old mother to see him do it.
 - A crow on the lintel witnessed the first grant. She wants the family to feed her as an ancestor before she will give her name.
 - The bench belongs to the elected witnesses outside. They refuse to let it pass unless one of their own is counted among the three.
@@ -156,7 +156,7 @@ Both Banks has the accused and the complainant wade out to the places where they
 # Asks
 ## An answer under water
 The High Water Copies | 4 | 1
-A diver has sworn under water that his boat belongs to his wife. His brothers plan to sell it at dusk. Find the ruling from Ghatika for {master} that lets a submerged witness give evidence before the sale.
+A diver's brothers mean to sell his boat at dusk, though he swore under water it belongs to his wife. {master} needs to prove his oath counts. Find the ruling from Ghatika that allows witnesses to give evidence under water before the sale goes through.
 - Velluri of Ghatika cut the ruling himself when he lived with the otters. He put it below the water so divers could read it at work.
 - The ruling holds only while the witness stays under. The witness is an old turtle who has been trying to get up for air since morning.
 - The diver has two wives. The one who heard him swear will pay for the search to stop before the name of the other comes out.
@@ -170,7 +170,7 @@ An interpreter earns a copper each time he interrupts a bargain. Today he broke 
 
 ## The name in the reed
 The Outer Petition | 5 | 2
-A woman waiting for a witness heard her own voice pledging her house for a loan inside the gate. Bring the man who spoke through the reed to {master} before the lender puts her family out tonight.
+A woman waiting outside the gate heard her own voice inside offering her house as security for a loan. A man was copying her voice through a reed. Bring him to {master} to expose the trick before the lender puts her family out tonight.
 - The man has lost his own voice to the Borrowed Throats. He will come if someone gives him a way to name his employer without speaking.
 - Her brother pledged the house to pay a ransom she still owes from a former life. He wants the family out before the ransom collectors arrive.
 - Muddali bought the voice from the Soft Hands. He offers {name} the names of six insurers who pay him to get the elected witnesses outside into debt.
@@ -178,7 +178,7 @@ A woman waiting for a witness heard her own voice pledging her house for a loan 
 # Duties
 ## Bring the arms together
 The Stick Sellers' Shade | 3 | 1
-The crew has detained a cotton boat because a thousand arms of lock cloth from Karpasapura came up short. Find the stick cut to the agreed arm and measure the cloth again before the crew takes the boat as payment.
+The lock crew say a cotton boat from Karpasapura delivered less than the thousand arm lengths of cloth they ordered. Find the stick both sides agreed was one arm long and measure again before the crew keeps the boat to cover the shortage.
 - The shortest seller in Karpasapura cut the stick to her own arm in front of three boatmen. The crew has paid two to go fishing today.
 - The stick fits the captain's arm. The cloth shrank in the wash and the woman who boiled it will have to pay for a boat.
 - An otter cut the measure across both forelegs at full stretch. He wants the crew to see how far apart a swimmer can put his paws.
@@ -192,7 +192,7 @@ A woman brought a flood warning from Mahanadi Watch and saved the boats. The cle
 
 ## Catch the second voice
 The Beast Steps | 4 | 2
-The Borrowed Throats have pledged the houses of three elected witnesses from outside the gate. Catch the man with the reed when he speaks in the fourth one's voice today or the insurers can bar every debtor from the vote.
+The Borrowed Throats have copied three elected witnesses' voices from outside the gate to pledge their houses against loans. Catch the man using a reed to imitate the fourth witness today or the insurers can stop every debtor voting.
 - He speaks from under the steps through a hollow cane. The lock guard has been paid to drop the water gate as soon as somebody dives.
 - The fourth witness sold his own voice to feed his family. He has a knife and wants to stop the speaker naming him as a willing seller.
 - The man with the reed is repeating an order from the guard captain. The captain will have him drowned if he comes within reach of the watch.

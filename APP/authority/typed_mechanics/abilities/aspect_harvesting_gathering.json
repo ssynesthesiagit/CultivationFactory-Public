@@ -454,22 +454,6 @@
     "event": "initiative",
     "effects": [
      {
-      "type": "advantage",
-      "applies_to": "self",
-      "on": "the next save against poison, disease or travel exhaustion",
-      "roll_target": {
-       "kind": "save",
-       "next": true,
-       "against": [
-        "poisoned",
-        "disease",
-        "exhaustion"
-       ],
-       "abilities": []
-      },
-      "duration": "until_removed"
-     },
-     {
       "type": "extra_targets",
       "count": "pb",
       "who": "ally",

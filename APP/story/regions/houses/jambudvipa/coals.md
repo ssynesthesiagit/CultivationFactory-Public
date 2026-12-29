@@ -155,14 +155,14 @@ The priestess sits down with the accused at the end of the meal line. She gives 
 # Asks
 ## The cook who lost the salt
 The Great Hearths | 3 | 1
-A cook who once fed {master} through a lean year has dropped the last handful of salt into a pot of washing water. Before the priestesses taste the meal, {master} asks {name} to save her place at the fire.
+A cook who fed {master} through a lean year may lose her job tonight. She dropped the last handful of salt into the washing water. {master} wants {name} to find a way to season the meal before the priestesses taste it.
 - The washers have already put the kings' table linen in to soak. The cook wants to boil it all dry and scrape the pot.
 - A press hand has salt to spare. He wants the cook to acknowledge before witnesses how much the temple still owes Tilapura.
 - The cook poured the salt away so her father could eat with his old company. His physician has forbidden him salt and his comrades tease him about his separate pot.
 
 ## A lid with two thumbs
 Potter Smoke | 4 | 1
-A dealer has a lid bearing the seal of {master} beside that of a potter dismissed for selling cracked work. Before the kings' buyer sees it at noon, {master} asks {name} to find out who pressed the two marks together.
+A dealer has a pot lid stamped with two seals. One belongs to {master} and the other to a potter dismissed for selling cracked pots. {master} needs {name} to find out who made it look as though they worked together before the kings' buyer sees it at noon.
 - The potter kept a cast from the day the two learnt sealing. He will hand it over in return for a hearing about his dismissal.
 - The dealer paid a pupil to copy the mark. The pupil has brought the money back and wants the casts broken in the street.
 - The lid dates from a year of hunger when {master} passed every jar brought up the hill. A widow wants a name to put to the seal that failed her household.
@@ -177,21 +177,21 @@ Two soldiers who ate from one pot when Vennali ended the war have quarrelled ove
 # Duties
 ## Keep the woodmen moving
 The Mended Flight | 3 | 1
-A bearer has put his bundle down across the mended flight and refuses to move until he gets yesterday's supper. Get the line up the steps before the cooks run out of wood for today's meal.
+The cooks are running out of firewood because a wood bearer has laid his load across the newly mended steps. He won't budge until he gets yesterday's supper. Get the line of bearers moving again or nobody eats today.
 - His employer carried the load the last two steps and took the meal. He has come back for today's portion with four men to help him.
 - The bearer gave his supper to a woman sent away by the clerk. He has walked all night to bring up another load and can barely stand.
 - He has been paid to hold up the queue until the king's carts get through the other gate. He wants his supper in hand before he names the buyer.
 
 ## Give Tilapura the first bowl
 The Great Hearths | 2 | 1
-The press hands of Tilapura sent oil cakes on credit when the salt ran out. Until repayment the first meal is theirs. Find the hand entitled to it today before the waiting woodmen break the lid off the pot.
+The workers who press oil in Tilapura sent oil cakes on credit when the salt ran out. They get the first bowl at every meal until they're paid back. Find whose turn it is today before the hungry woodmen break the lid off the pot.
 - The oldest creditor died on the road. His widow asks for the meal to put out for him while the crows are still here.
 - The press hands sold the next hundred meals to a king. His envoy wants all hundred today to feed the escort waiting on the road.
 - A girl has walked from the press with her mother's bowl. The clerk insists on seeing the oil stains on the hands of whoever claims it.
 
 ## Follow the chicken cart
 Potter Smoke | 5 | 2
-The Bow Roots frighten owners into selling sprouted rice for chicken feed. The same grain turns up cooked on the steps by evening. Follow today's cart and get a potter to test the seals before anybody eats poisoned grain.
+The Bow Roots scare people into selling sprouted rice cheap as chicken feed. By evening someone is serving it on the steps, and it may be poisonous. Follow today's cart and have a potter test the seals on the pots before anyone eats.
 - Taviru, the dismissed potter who runs the gang, will show how he grew the shoots without spoiling the rice if given his old post back.
 - The wood village elders hired the gang. They feed those the clerk turned away and charge the kings for storing the same grain. Their guards have spotted the tail.
 - The cart is going to a real poultry yard. The farmer shows a yard full of dead hens and asks for help stopping the supper carts.

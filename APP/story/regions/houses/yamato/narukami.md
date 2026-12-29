@@ -109,7 +109,7 @@ Leaves: He has the last pear pickled whole and sets it beside the pupil's bowl o
 # Tests
 ## Bring a shower down the stair
 Fair Weather Steps | 5 | 2
-A storm missed the farms below the market. To earn the rank of Shower, lead twelve Drips down the steps with full tubs between the first two claps this afternoon. Each must keep a hand free to answer thunder on their belly.
+The farms below the market missed the rain. To earn the rank of Shower, lead twelve helpers called Drips down the steps with full tubs between the first two thunderclaps this afternoon. Each must keep one hand free to drum an answer on their belly.
 - A fish seller has spread his stock over the bottom steps to catch the rain. He wants payment for every carp trampled.
 - The first clap comes from a drum beyond the ridge. The men at the back have answered and started before the men at the front.
 - A farmer has tied a cord to the plug in one tub. He means to pull it as the line passes his onions.
@@ -160,7 +160,7 @@ The accused gives the answer they claim to have shouted when the thunder sounded
 # Asks
 ## Get the right answer
 The Indoor Voice | 3 | 1
-A farmer says nobody answered the last clap and his field went dry. {master} wants {name} to listen under the quiet plank at the inn tonight. The men who were there will be dividing the money they took for answering.
+A farmer says his field dried up because nobody beat an answer to the last thunderclap. The men paid to answer will divide the money at the inn tonight. {master} wants {name} to listen under the quiet floorboard and hear what they say.
 - One man feels every movement through his wooden leg. He will expose the listener unless his share goes straight to his wife instead of his creditors.
 - The men paid Tamaki to answer while they ate. She wants a witness to her claim for the full fee before they divide it.
 - They answered with a call for fine weather. The farmer who lost his seedlings has come to demand the price of a new crop.
@@ -182,14 +182,14 @@ Dirt on the Hill Drum muffles the answer to thunder. Before the midsummer stroke
 # Duties
 ## Count the dry doorways
 Split Pine | 3 | 1
-A shower paid for from the common purse missed a strip of houses down the middle. Walk the strip with a dry rag and pay back the households with dust on the sill.
+Everyone paid towards a shower of rain, but a whole strip of houses in the middle stayed dry. Take a dry rag along that strip and wipe each sill. Give every household where you find dust its money back.
 - The first woman has put her best powder on the sill. She paid double on the understanding that she would have rain for her wedding.
 - The richest household stretched a roof over the sill before the rain. Their maid saw it and will say so if she can find another post.
 - The clerk has been wetting dry sills with a watering pot to save the house money. He offers to buy the rag before the count is finished.
 
 ## Fit the summer bands
 Fair Weather Steps | 4 | 1
-Field callers believe thunder steals bare navels. Issue red bands to cover them before the summer storms. Collect the old cloth by length or the weaver will charge the missing length against the callers' pay.
+The people who call rain over the fields believe thunder steals uncovered navels. Give them red bands to wear over their bellies before the summer storms. Measure the old cloth as you collect it or the weaver will take anything missing out of their pay.
 - The champion caller has grown a good deal over winter. He wants two bands sewn together before his rival gets to the top step.
 - The old bands are tied end to end round a travelling rain seller. The farmers want to hear him make good on a promise first.
 - A widow brings her husband's band to settle his last debt. His measurements on it show the house still owes his field six inches of rain.
@@ -203,7 +203,7 @@ The far valley refuses to pay for the last shower. Their farmers say their own d
 
 ## Stop the rolling barrels
 The Boot Pull | 6 | 2
-Six rain barrels have broken loose above the village. Turn them down the dry ditch before they hit the market. At the next clap everyone on the ropes must free one hand to answer thunder.
+Six rain barrels are rolling downhill towards the village market. Use the ropes to turn them into the dry ditch before they hit the stalls. When thunder sounds everyone on the ropes must free one hand to drum an answer on their belly.
 - A voice inside one barrel answers every clap. An old woman recognises her missing son and begs the crew to save him from the ditch.
 - The dry ditch is full of visiting wrestlers buried to the neck in warm mud. Their heads are just coming into view through the rain.
 - The barrel ropes are still tied to the roof of the store. A good pull will bring the whole winter's dry rice out into the weather.

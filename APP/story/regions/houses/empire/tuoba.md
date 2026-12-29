@@ -119,7 +119,7 @@ To earn a Rider's clasp, bring a family and its sheep through a gate barely wide
 
 ## The right to water
 The Hall of the Great Tent | 6 | 2
-To win a seat in the tent, put a treaty on the drum that will let two camps water their horses at one well by tonight. Both chiefs have brought their daughters to seal the bargain in marriage.
+Two camps need to water their horses at the same well tonight. Earn a seat in the tent by getting an agreement to share it written down and laid on the drum. Both chiefs have brought their daughters to seal the bargain in marriage.
 - The daughters married each other last winter. They want their own camp and a third share of the water written into the treaty.
 - One chief has filled the well with stones to keep an army out. He needs the other camp's men to help clear it.
 - The well lies south of the wall since the last rebuilding. Its keeper will let the horses through if both chiefs surrender their bows.
@@ -181,7 +181,7 @@ A poor cousin of {master} has staked her winter grazing on a race. Her rider has
 # Duties
 ## Read the old drumskin
 The Gallery of Hides | 3 | 1
-A widow from the grass claims the house promised her a mare for every son lost guarding the markets. Find the treaty and read her the terms before the last remounts are sold at noon.
+A widow from the grasslands says the house promised her a mare for each son she lost guarding the markets. Find the treaty and read her what it promises before the last spare horses are sold at noon.
 - Her sons served under their wives' names to escape a blood feud. The wives are in the gallery and afraid to claim them.
 - The promise covers daughters too. Her eldest daughter died in a coat meant for a son. The captain will deny she served unless her comrades speak up.
 - The men who witnessed the treaty promised their own mares. One still rides his to sell milk and asks to pay in butter.
@@ -202,7 +202,7 @@ A lame hound has come back from patrol with a man's belt in its jaws. Let it lea
 
 ## Stop the muster drum
 The Hall of the Great Tent | 2 | 2
-A captain has ordered the treaty drum beaten to call the levy out. The Warden has refused him a war. Reach the drummer before the third stroke sends the riders through the north gate.
+The Warden refused to let a captain go to war, so the captain ordered the treaty drum beaten to summon the troops. Stop the drummer before the third beat sends the riders through the north gate.
 - The captain's men have barred the tent. The old drummer can hear his daughter outside and will stop for her wedding song.
 - The Warden's refusal came on the wind in the voice of a known mimic. The captain will wait if the hound recognises her scent on a written order.
 - The men outside are calling for help against a grass fire. The drummer knows the levy will come faster for war.

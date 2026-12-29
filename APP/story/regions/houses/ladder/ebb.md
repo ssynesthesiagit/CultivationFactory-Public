@@ -105,7 +105,7 @@ Leaves: She fills the pupil's water skin at the mouth of the river and drinks fr
 # Tests
 ## The signal to stay in
 The Lantern Stair | 4 | 1
-To wear copper shutters, decide whether the salt fleet can leave on this tide. A bar of fog hides the headland and the herring boats they supply have salt for one more catch. Signal every skipper and make sure each answers.
+The herring boats have salt for just one more catch, but fog hides the headland. Decide whether the fleet bringing them salt can sail on this tide. To earn your copper shutters, signal your decision to every skipper and get an answer from each.
 - The leading skipper is blind. His daughter has been reading the signals for him for years. She is on shore having her first baby.
 - A light in the fog answers for a ship lying broken on the beach. The skipper's wife begs the candidate to ask who has her lamp.
 - The salt merchant pays wages only once the ships cast off. His men offer to leave the harbour and anchor just beyond the wall.
@@ -153,7 +153,7 @@ The accuser and the accused stand on the lowest dry step of the lantern stair. E
 # Asks
 ## A piece of sail
 The Long Table | 2 | 1
-A widow lent {master} the canvas for a sail when the fog came down. It has washed up this morning with the convent mark still on it. Return it to her before the breakfast crowd can claim it by the weave.
+A widow lent {master} sailcloth in the fog. It washed up this morning, still bearing the convent mark. Get it back to her before the breakfast crowd arrive with scraps of matching cloth to pass it off as theirs.
 - Her husband used that weave on two boats. The other skipper can match the tear along the foot to the half sail on his mast.
 - She has already sold the sail to pay her winter rent. She asks {name} to cut the convent mark out before the buyer sees whose sail he paid for.
 - A man with a matching strip admits he got it from the loft mistress. He wants the canvas for a roof over his family tonight.
@@ -175,35 +175,35 @@ One boat Hedu lent in the fog has come back downriver alone. A friend of {master
 # Duties
 ## Seat the wrecked families first
 The Long Table | 3 | 1
-The Breakfast Guests bring strips of every sailcloth sold in Haiwei and claim the best sails by matching the weave. Bring the wrecked families to the table before breakfast so they can name their own patches and get their canvas back.
+Families who lost their boats can still get their sails back if you bring them to the table before breakfast to point out their own patches. The Breakfast Guests carry samples of every sailcloth sold in Haiwei and use them to claim the best sails.
 - The loft mistress's husband gives the best cloth to the convent bursar. She has promised him the next vacant berth on a salt boat and is already at the table.
 - A family has come down with the sailmaker who sewed their patch. He now wants half the cloth for his unpaid work.
 - The guests have hired every litter in the harbour. The oldest skipper knows the patches by touch and needs a strong back to get him here.
 
 ## Pack the ford widows' share
 The Herring Walk | 4 | 1
-Hedu lent the convent six boats in the fog. Each autumn its widows get the first barrels of herring. Fill the last twelve before the river boat leaves at noon. Half the fleet is idle for want of salt to trade.
+Hedu's widows get the first herring each autumn because Hedu lent the convent six boats in the fog. Half the fleet sits idle for lack of salt to trade. Fill the last twelve barrels before the river boat leaves at noon.
 - The cook has kept twelve barrels back for the sisters. She will give them up if somebody can promise the novices a winter of hot meals.
 - Twelve new widows have sent a letter on the morning boat. The skippers offer to pack the barrels half full and make up the weight with brine.
 - A crew has landed enough fish to fill the order. They want the guard to turn a blind eye to the nets they cut across the river mouth.
 
 ## Fetch the salt cloths
 The Beached Swan | 5 | 2
-Rain spoilt a cargo under Baikeng's pit cloths. Haiwei refused to pay and the pits demand silver in advance. Prove the cloths leak before the salt men sail or half the fleet stays idle. The innkeeper has them on his roof.
+Half the fleet can't sail without salt. Rain ruined a cargo and Haiwei refused to pay, so Baikeng now wants silver in advance. Fetch the cloths that covered the salt from the innkeeper's roof and prove they leak before the salt men sail.
 - The innkeeper patched every hole with scraps of sail. He wants a roof over his guests before he lets anybody pick out the stitches.
 - A skipper cut the cloths himself to hide a shortage. He has hired three caulkers to put the inn out into the bay with {name} aboard.
 - The cloths are sound. The water came in through a rotten hull. The carpenter who passed it fit has brought an axe to keep the cloths where they are.
 
 ## Get the lamps ashore
 The Walk of Keels | 5 | 2
-A sudden sea is coming up the gut between two rows of boats. Six keel lamps still burn on the mud side. Find the people underneath and get them up the beach before the boats swing together.
+People are still working under the boats on the mud side. Six lamps are burning there, and the sea is rushing in between the two rows of boats. Find everyone by the lamps and get them up the beach before the boats swing together.
 - The caulkers have tied themselves in pairs to work against the pull of the mud. One is caught under a broken spar and his mate has lost the knife.
 - A salvage crew lit the lamps to keep the skippers away while they stripped copper from the keels. They have set a watch with iron bars.
 - The lady of the flats lit all six to call the convent. She has found a man alive in the belly of an overturned boat and somebody must crawl in.
 
 ## Follow the trail through the net
 The Mending Net | 7 | 3
-Tonight the thief who carried three cargoes through Qiong's net caught a foot in the hooks she sewed into the patch. Follow the blood inland to the buyer and bring the Tide Mother back before the sea closes the way home.
+A thief has carried three cargoes through Qiong's net, so she sewed hooks into a patch. Tonight they caught the thief by the foot. Follow the blood inland to whoever buys the stolen goods and bring the Tide Mother back before the sea cuts you off.
 - Six porters are washing blood off their feet in a pool. They split up with a bale apiece. Fei sets off after the one who walks lame.
 - The blood leads to a fold in the bank. A man inside offers to give up the buyer if the sisters cut his feet free before the seam shuts.
 - The buyer is waiting with bowmen in a dry creek. He has laid a second trail with fish blood and the first drops have already brought Fei into range.

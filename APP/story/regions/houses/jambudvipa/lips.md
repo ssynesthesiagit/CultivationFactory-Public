@@ -104,7 +104,7 @@ Leaves: She takes the front pole for the journey back and gives the pupil her pl
 # Tests
 ## The baker's steady hand
 The Village Landing | 5 | 2
-To earn a shell clasp, bring a baker of Ilanji round the walls until he can hold his bread shovel steady. Find the person who takes his shaking before the free bread goes out to the bearers at noon.
+An Ilanji baker's hands shake too much to hold his bread shovel. To earn a shell clasp, walk him round the walls until his hands are steady. Find out who gets his shakes instead before the bearers collect their free bread at noon.
 - The baker's wife has followed him from gate to gate to take his shaking herself. She earns the family's keep painting eyes on little gods.
 - Three bearers are shaking in time. Their captain will send them back to work unless the pupil can show whose hand went first.
 - The baker sold his steadiness to a letter cutter yesterday. The cutter has a licence and the baker has already spent the fee.
@@ -112,7 +112,7 @@ To earn a shell clasp, bring a baker of Ilanji round the walls until he can hold
 
 ## A licence for two
 The Hall of Borrowed Strength | 6 | 2
-To win the white mantle, hear a couple's petition to lend each other strength on alternate days. Tell the council whether to mark the pole before one of them has to carry the other home tonight.
+A couple want permission to lend each other strength on alternate days. To earn the white mantle, hear them out and tell the council whether to mark its approval on the pole. Decide before one of them has to carry the other home tonight.
 - The husband is a chair man. His wife needs his strength to walk on the very days he must work to keep their bed at the inn.
 - The wife is a serpent about to shed. Her husband has promised her every other day but it takes her three nights to get clear of her skin.
 - They are still married in the book of former lives. Each has a living spouse who depends on the same strength and wants a hearing.
@@ -159,14 +159,14 @@ An old serpent has stayed at a dead man's mouth since morning. His family need h
 
 ## An inch of good cloth
 The Street of Long Hems | 4 | 1
-Velunni, the council's robe cutter, has shortened one woman's hem three times. {master} believes the Tall Brothers are selling her height by the finger and asks {name} to fetch her first measure before tonight's buyers arrive.
+Velunni, who cuts robes for the council, has shortened one woman's hem three times. {master} suspects the Tall Brothers are selling her height a finger's breadth at a time. Have {name} fetch Velunni's first measurement to prove how much she's shrunk before tonight's buyers arrive.
 - Velunni keeps the true measures for Midwife Veni. She needs a witness to carry them past the hawkers who watch her stall.
 - The woman sells an inch whenever the rent falls due. She will deny everything if the cutter tells her husband.
 - The buyer is a chair man who needs another inch to match his partner. He offers to lend it back at night if he can keep his place.
 
 ## A chair at the first bridge
 The Village Landing | 6 | 2
-Saptasetu bars temple chairs until three divers crippled by the gates get lifelong keep. A patient of {master} lies stranded on the far bank. {master} asks {name} to bring her back before the flood rises tonight.
+A patient of {master} is stranded across the river. Saptasetu won't let temple chairs cross until three divers crippled by the gates are promised care for life. {master} needs {name} to find a way to bring her back before tonight's flood.
 - The patient is the bridge warden who gave the order. She refuses to make the first exception for herself.
 - The divers will carry her across in a fishing boat if the pupil gives a year's service towards their keep.
 - Her sons have cut the council mark off the chair. The bridge guards will let it pass but the school can now deny she ever paid for treatment.
@@ -174,7 +174,7 @@ Saptasetu bars temple chairs until three divers crippled by the gates get lifelo
 # Duties
 ## Feed the returning file
 The Warm Milk Court | 2 | 1
-The bakers of Ilanji feed any bearer with a council mark because the order saved their hands from palsy. Count the returning chairs and collect bread for both poles before the ovens close.
+The bakers of Ilanji give free bread to bearers with a council mark because the order cured their shaking hands. Count the chairs as they come back and collect enough bread for the bearers at both ends before the ovens close.
 - The captain left the rear bearers off the list. He takes their loaves to the widows of men who died in his service.
 - A serpent did the work of two men by coiling round both poles. She wants her two loaves sent to the men she replaced.
 - The whole file turned back at the bridge. The bakers will give bread for the outward journey only if somebody pays for yesterday's wasted batch.
@@ -188,7 +188,7 @@ Two brothers at the licence window each claim the other took a finger's height f
 
 ## Carry the counts inside
 The Hall of Borrowed Strength | 4 | 2
-Six times the village heads sent Veni's count of people hurt by cures to the council. The clerk filed it unread. Bring a living witness from each count to the open hearing before the gates change tonight.
+Veni has counted the people hurt by cures six times. Each time the village heads sent the figures to the council, the clerk put them away unread. Bring one survivor from each count to speak at the public hearing before the gates change tonight.
 - The Tall Brothers have paid a witness to name the midwife as the woman who sold his strength. He needs the fee to eat.
 - The last witness is too weak to cross the sill. A councillor offers him strength for the crossing if he names another villager to repay it.
 - Only one witness named in all six counts still lives. Each gate gave her another hurt. The council insists on six separate voices.
@@ -202,7 +202,7 @@ At a serpent wedding the pair coil round one another to give their vows. One has
 
 ## Shut the road to the divers
 The South Turn | 7 | 3
-The doors are turning south. A line of sick pilgrims is halfway round the walls and the last gate points straight at the divers' village. Stop the next hurt crossing before the village loses its last walking men.
+The sick pilgrims stretch halfway round the walls and the doors are turning south. The last gate now points straight at the divers' village. Stop the next pilgrim's injury passing through that gate or the last men there who can walk will lose the use of their legs.
 - A chair captain has taken two fares for every passenger. His men will force the gate rather than give back the money for the journey out.
 - The Preceptor wants the passage left open so he can send the next hurt into the great snake's cast skin. The skin has begun to stir.
 - The village heads have come to take the hurts themselves in return for seed rice. The carts are under guard until the last chair passes.

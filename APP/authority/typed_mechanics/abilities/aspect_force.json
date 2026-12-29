@@ -2546,7 +2546,7 @@
    {
     "type": "origin_choice",
     "mark": "Pressure Anchor",
-    "reach_ft": 60,
+    "reach_ft": 120,
     "applies_to": "area"
    },
    {
@@ -2882,13 +2882,15 @@
      "kind": "attacked",
      "where": {
       "within_ft": 120
-     }
+     },
+     "requires_sight": true
     },
     {
      "kind": "ally_attacked",
      "where": {
       "within_ft": 120
-     }
+     },
+     "requires_sight": true
     },
     {
      "kind": "technique_used",
@@ -2903,7 +2905,8 @@
        "square"
       ],
       "within_ft": 120
-     }
+     },
+     "requires_sight": true
     }
    ],
    "trigger_qualifiers": {

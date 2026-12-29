@@ -104,7 +104,7 @@ Leaves: He opens the link the pupil has been practising on and makes two hooks o
 # Tests
 ## The morning line
 The Slanting Flags | 3 | 1
-To earn a Walker's ring, take the twelve paces from the idol's smile across the flooded yard and collect the right rent before the boats sail. The owner of a travelling kitchen has set up on yesterday's mark.
+A travelling cook has set up on yesterday's rent line, and the yard is flooded. To earn a Walker's ring, measure twelve paces from the idol's smile to find today's line. Collect the right rent before the boats sail.
 - The cook has sold breakfast at a loss to the bearers in return for a free pitch. Their captain denies the bargain.
 - The line falls between her stove and her diners. She offers to move the fire onto a boat if the crew will wait.
 - A pole boy has borrowed the measuring cane to reach his father in a sinking boat. The tide is washing out yesterday's mark.
@@ -155,7 +155,7 @@ Uncle Silt lays a ferry pole across two shoulders or two shells. The injured par
 # Asks
 ## A shell for a wedding
 The Rack of Old Banks | 3 | 1
-A crab couple must join their burrows before sunset to marry. The bride's mother claims a drain runs between them. Find the old map for {master} before the groom digs through and floods both homes.
+Two crabs must dig a passage between their burrows by sunset to marry. The bride's mother says there's a drain in the way. {master} needs the old map to show where the drain runs. Fetch it before the groom digs through and floods both homes.
 - The drain was stopped up years ago. The bride paid her mother to object because she dreads telling the groom she has changed her mind.
 - The map shows a public drain under the bride's house. Her mother built over it and begs {name} to keep it from the surveyors.
 - The only map is on the bride's father's back. He has refused to speak to the groom since a quarrel over the wedding food.
@@ -169,7 +169,7 @@ A ferryman has started charging a second fare for a passenger carried aboard on 
 
 ## Save the roots of the bank
 The Sleeping Bank | 5 | 2
-The roots holding up the sleeping bank have begun to tear. A barge is moored to the fig tree above. For the sleepers' sake {master} asks {name} to move the barge before the tide turns.
+People are asleep on a riverbank held together by fig roots. A barge is tied to the tree above them and the strain is tearing the roots loose. {master} wants {name} to moor the barge elsewhere before the tide turns.
 - The barge is a floating infirmary. Its keeper needs six backs to steady the beds while she brings the patients ashore.
 - The skipper has died at his post. His creditors have chained the barge to the tree and set a guard on the key.
 - The roots have grown through a hole in the hull. Cutting them will sink the boatman's home with the family's rice inside.
@@ -184,7 +184,7 @@ Two Walkers lost their rings washing off the mud. Without seals they cannot mark
 
 ## Honour the roofers' bargain
 The Sandal Walk | 4 | 1
-Parnashala roofed the bonesetters' shops after the breach. In return a broken ankle from the marsh is set free. A bonesetter took a marsh woman's boat as his fee. Get it back before the evening sale.
+The bonesetters owe marsh folk free treatment for broken ankles because Parnashala roofed their shops after the breach. One took a marsh woman's boat as payment. Get it back before the evening sale.
 - She broke the ankle on a dry road outside the marsh. Her crew will swear otherwise to get home tonight.
 - The bonesetter took the boat for six weeks of meals. His apprentice saw the woman pay for those meals in full.
 - The boat is already promised to a crab widow whose sons ferried the woman in. She offers to share it if the woman stays.

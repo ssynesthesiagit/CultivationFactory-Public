@@ -109,7 +109,7 @@ Leaves: She sends them the stone by boat, with the long order on it in her best 
 # Tests
 ## The petition of the laundresses
 The Water Desks | 5 | 2
-To become a Reader, give the laundresses an hour of clear water at noon. Write an order in the current to divert the furnace ash before they spread out a daughter's wedding linen. The family can afford only one set.
+The laundresses have just one set of wedding linen for a daughter and furnace ash is coming down the river. To earn a Reader's place, write an order in the moving water to send the ash elsewhere. Give them an hour of clean water at noon.
 - The only other channel feeds the paper makers' vats. Ash in the pulp will cost them a whole winter's wages.
 - A fisherman pays to salvage orders from the soot. He produces a signed order forbidding any change to the current until his lease ends.
 - The bride has sewn a stolen essay into the hem in soluble thread. She needs time to copy it before the washing begins.
@@ -117,7 +117,7 @@ To become a Reader, give the laundresses an hour of clear water at noon. Write a
 
 ## A correction to the map
 The Long Index | 8 | 3
-To become a Hand of the Throne, settle a dispute over the county ferry map before the boats set out tonight. The official brush can move the river to fit the map. Every village must still have a crossing.
+The county can't agree where the ferries should cross tonight. To become a Hand of the Throne, settle the dispute before the boats leave. Whatever line you draw on the map with the official brush can move the river itself, so leave every village a crossing.
 - The surveyor left out a village to hide his seizure of its landing. He will burn the old map if asked for proof.
 - A merchant fleet bought the right to cut through a bean field. The farmer has a written promise that it will stay dry until harvest.
 - The ferryman runs both crossings at low water. At high water he can reach only one and each village has a market tomorrow.
@@ -167,14 +167,14 @@ A printer on Sleeve Boat is about to publish the life of an examiner who sold hi
 
 ## A place in the Comb
 The Examination Comb | 4 | 2
-A dead scholar still sits the paper of the Great Drought. His ghost must give up the seat before tonight's examination or a living candidate loses her chance. {master} asks {name} to find the mistake that keeps him here.
+A young woman will lose her place in tonight's examination because a dead scholar is still sitting the exam he took during the Great Drought. {master} asks {name} to find the mistake that keeps his ghost at the desk so he'll give up the seat.
 - He ordered rain in his first draft and fears it will fall when he burns the sheet. His village now lies under a full reservoir.
 - The question gave the wrong year. Proving it will release a whole class of dead scholars to claim posts held by living officials.
 - He put his wife's name in the square by habit. She has held the post for years and comes each night to rub out his corrections.
 
 ## A quiet footnote
 The Lower Margin | 2 | 2
-A scholar accused a ferryman of theft in a footnote on the terrace. {master} found the missing money tonight and asks {name} to lift the accusation off the stone with a damp cuff before tomorrow's reading costs the ferryman his boat.
+A scholar wrote on the stone terrace that a ferryman stole some money. Tonight {master} found the money and asks {name} to wipe the words away with a damp cuff. If anyone reads that footnote aloud tomorrow, the ferryman could lose his boat.
 - The ferryman has already challenged the author to a duel. Whoever lifts the note takes the author's place on the sand.
 - The author is the thief. He wants the accusation removed too and offers a purse to leave the missing money where it was.
 - The ferryman's daughter carved the note to force him into court. He took her marriage money as well and she needs witnesses.
@@ -182,14 +182,14 @@ A scholar accused a ferryman of theft in a footnote on the terrace. {master} fou
 # Duties
 ## Issue the order to rise
 The Pigeonholes | 2 | 1
-Nobody gets up on a spoken order here. Someone sorted all six hundred written orders by the beauty of the hand. Match the first shift to their berths before dawn or the grain boats will miss the tide.
+The grain boat crews won't get out of bed without written orders, and someone has sorted all six hundred by prettiest handwriting. Find the orders for the first shift and get each to the right bed before dawn or the boats will miss the tide.
 - A scholar has spent his last copper on a handsome order to sleep in. The man hired to row for him has a broken wrist.
 - The hundred finest orders call up men who died last winter. The widows have been drawing their pay and beg to row in their stead.
 - A mouse ate the names off the bottom row. Two scholars claim the same place on the only boat going home.
 
 ## Read out the marriage places
 Inkstone Row | 3 | 1
-Fifth Aunt Rongbi matches couples in order of examination marks. Read the results from her boat before the families sign the contracts tonight. Once she dips a pair of portraits in red dye the match is binding.
+The families need to hear the examination results before they sign tonight's marriage contracts. Read the marks aloud from Fifth Aunt Rongbi's boat. She pairs couples in order of their marks, and once she dips two portraits in red dye, those two must marry.
 - Two scholars tied for seventh want the same husband. He is under the boards offering good money to be moved down to eighth.
 - A woman at the back holds up a correction giving her first choice. {name} recognises the writing of a master whose son is waiting to marry her.
 - Fifth Aunt has paired her own portrait with a boatman's. His wife is on the bank with their marriage papers.
@@ -210,7 +210,7 @@ The eighth furnace is throwing out half-burnt orders that appoint whoever catche
 
 ## Keep the cut in its bed
 The Examination Comb | 7 | 3
-A class of dead scholars has finally passed its flood paper. Their order lifts the canal over Baizha to spare the fields. The brickwork is giving way. Get them a written order to stop before the whole canal falls on the town.
+The dead scholars finally passed their examination on floods. Their written order has lifted the canal over Baizha to save the fields, and now the brickwork is cracking. Bring them written orders to stop before the canal falls on the town.
 - Their examiner is alive and on the other bank. He will rescind the marks for a promise to leave his name out of the report.
 - They will obey only an order addressed to the whole class by name. Somebody scraped the poorest candidates off the roll.
 - The rising water has exposed a lower row of cells. The living scholars inside offer to hold it up until dawn for full marks.

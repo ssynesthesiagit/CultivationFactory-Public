@@ -104,7 +104,7 @@ Leaves: She sews up the cuts in the pupil's coat to show how many times she coul
 # Tests
 ## Nine volunteers
 The Bride's Carts | 5 | 2
-To be made Keeper, get nine riders to volunteer before the Flint train leaves at noon and bring it safe through the grass. Wolves have followed the cutters since they refused to pay for a wounded wolf.
+Wolves have followed the Flint cutters ever since they refused to pay for a wounded wolf. Find nine riders willing to escort the carts before they leave at noon. Bring the caravan safely through the grass and you'll be made Keeper.
 - The nine will ride if the cutters give up the man who shot the wolf. He is driving the lead cart.
 - The last volunteer has a fever. His mother offers to go if her son gets his share of the pay.
 - Nine riders come ready armed. The chief driver recognises the men who robbed his train last time and starts unhitching his oxen.
@@ -184,14 +184,14 @@ A Flint bride paid to have her wedding mare picked out after the morning race. T
 
 ## Carry the counter's pardon
 The Counter's Fire | 2 | 1
-The insult counter has forgiven a herdsman for saying that a captain sits her horse like a sack of curds. Get his pardon to the captain before she calls her hundred together to watch him apologise on foot.
+A herdsman said a captain sits her horse like a sack of curds. The man who keeps count of insults has pardoned him. Bring the pardon to the captain before she gathers her hundred riders to watch the herdsman apologise on foot.
 - The herdsman wants the hundred there. He will show them how the captain had herself tied upright because she was drunk on watch.
 - The captain paid for a feast to follow the apology. Her cook refuses to waste an ox and asks for a fresh insult.
 - The counter pardoned the wrong herdsman. The real speaker offers a horse if his twin will walk the length of the hundred for him.
 
 ## Ride out for the widow
 The Gap for the Riderless | 5 | 2
-Three days ago the ten laid a rider out on the grass with a stone under his head. His widow wants to know whether the birds took him. Follow the cart tracks back before rain washes them away.
+A widow wants to know whether the birds took her husband's body. Three days ago the ten riders in his company laid him out on the grass with a stone under his head. Follow the cart tracks back before the rain washes them away.
 - Two men are moving the body to a mound. They expect the khan to pay well for a grave with a saddle missing.
 - The birds are circling wide of the spot. His wounded killer is keeping them off until somebody hears his account of the fight.
 - The stone lies beside an empty coat. The rider's tracks go on barefoot towards the men who swore they saw him die.
@@ -205,7 +205,7 @@ A hundred spare horses broke loose when the Mare Feeders opened their hay bundle
 
 ## Get the cutters into the circle
 The Bride's Carts | 8 | 3
-The first thousand rode out to meet a Flint train and found its oxen dead. The cutters have hauled their carts within sight of camp. Take fresh teams to them before the wolves return at dark.
+The first thousand riders went out to meet a Flint caravan and found its oxen dead. The cutters have dragged their carts close enough to see camp. Bring them fresh teams before the wolves come back at dark.
 - The cutters are carrying a live wolf as a hostage. It is calling the pack in and the drivers will fight to keep it.
 - The oxen ate poisoned bait laid for the pack. The chief cutter sees the new teams nosing the same dried meat and knows who laid it.
 - Riders in wolfskins killed the oxen for their hides. The first thousand are chasing real wolves and the raiders are coming back for the flint.

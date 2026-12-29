@@ -110,7 +110,7 @@ Leaves: She takes the pupil home on the easiest water and charges them the full 
 # Tests
 ## Take the old customer
 The Aftermost Link | 5 | 2
-To earn Hook and Half, board the bean ship before she reaches the chain. The family pays the rate their grandfather agreed. Show the flag before shooting and get the head of the family to sign the receipt.
+The family shipping beans still pays the toll their grandfather agreed to. To earn Hook and Half, board their ship before it reaches the chain, collect that rate and get the head of the family to sign the receipt. Show the flag before you shoot.
 - Grandfather lost a leg in the first boarding. His son wants the price of a lifetime's crutches taken off the bill.
 - The ship flies a flag showing the toll was paid at Funazu. The daughters want a sham boarding to keep their father's custom alive.
 - A rival boat is already alongside under the retired captain's colours. He is ninety and wants one last tub of beans.
@@ -175,7 +175,7 @@ A grain ship has lost her rudder off Toll Rock. {master} needs {name} to get Pil
 
 ## A place for a very small ship
 The Widows' Shelf | 3 | 1
-A widow draws a share of toll while her husband's model ship stands on the Widows' Shelf. There is no space for the latest loss. {master} wants {name} to persuade one widow to give up her place before the division tonight.
+Each widow gets a share of the toll while a model of her husband's ship stands on the Widows' Shelf. The newest widow needs a space. Before tonight's money is divided, {master} wants {name} to persuade another widow to give up hers.
 - The richest widow will surrender her place if the clan pays the crew's widows the arrears she has been covering for years.
 - A widow offers the biggest ship if {name} will walk her missing husband home in daylight. She knows which inn he hides in.
 - The new widow's husband is alive. He wants his wife paid before he flees and has offered the shelf keeper a hundred silver to keep quiet.
@@ -183,21 +183,21 @@ A widow draws a share of toll while her husband's model ship stands on the Widow
 # Duties
 ## Put the right name on it
 The Division Shed | 3 | 1
-Make a receipt for every ship that paid toll last night. Burn the name and price across two matching halves of a plank. Give the merchant one and file the other so the next crew cannot charge twice.
+Merchants who paid last night need proof or the next crew could charge them again. For each ship, burn its name and the toll paid across the matching halves of a plank. Give one half to the merchant and keep the other on file.
 - Two captains present identical halves and claim the same payment. The carpenter who cut them is leaving on the next ferry.
 - A widow wants the receipt made out for a cargo of rice. Her relatives will ask where she got the forty bronze mirrors.
 - The payer has no timber left except his father's memorial tablet. He offers a day's work to anyone who can find him a plank.
 
 ## Give Last Laugh her dinner
 The Aftermost Link | 2 | 1
-The current called Last Laugh turns back against Toll Rock. Set out a string of fish heads to test it. If most come back with their mouths open the water is too swift and the pilots must stop the ferries.
+The ferry pilots need to know whether the current called Last Laugh is safe as it sweeps back towards Toll Rock. Test it with a string of fish heads. If most come back with their mouths open the pilots must stop the ferries.
 - A customer has tied the jaws shut with silk. His cargo of cut flowers has to be in Susaki by dark.
 - The heads come back tangled in painted sailcloth. A crew trapped on the far bank are cutting down their mast to make a raft.
 - A trained seal eats the heads. Its owner offers a safe crossing for a silver and refuses to say who paid him to spoil the test.
 
 ## Recover the paid flag
 The Second Catch | 5 | 2
-A Funazu captain's flag proves he paid the toll. Somebody has stolen it and put it up for sale on a fish bench. Get it back aboard before the eastern bowmen take his ship for a toll runner.
+Somebody stole a Funazu captain's flag and put it up for sale on a fish stall. It's his proof that he paid the toll. Get it aboard again before the eastern bowmen mistake him for someone trying to slip through without paying.
 - The dealer has cut it into squares to wrap the fish. Six of the customers are making good speed in different directions.
 - The captain pawned it for supper. He wants {name} to steal a second flag from a fishing boat whose crew are all ashore.
 - The flag is genuine. The ship turns broadside to show a painted row of passengers concealing a rack of bows.

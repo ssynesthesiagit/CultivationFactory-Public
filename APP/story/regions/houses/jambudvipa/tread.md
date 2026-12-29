@@ -163,14 +163,14 @@ An old bull who taught {master} to listen through stone can no longer sleep stan
 
 ## The date of the fall
 The Sloping Shelves | 4 | 1
-A cutter who lost his oxen in a slip has been refused payment because the herd settled an earlier claim. Help {master} find the shadow measurements from Ujjaya that prove there were two falls before the man's creditors take his house tonight.
+A quarryman lost his oxen in a rockfall. The herd refuses to pay because it already paid for an earlier fall. Help {master} find the records of shadows measured at Ujjaya that prove the falls happened at different times before his creditors take his house tonight.
 - The astronomer carved both shadows over a marriage grant. The bride wants that grant read aloud first because her husband's family denies the marriage.
 - The measurements show a single fall. The cutter will admit he sold the team if {name} helps him tell his wife where the money went.
 - A clerk has taken the stone leaf home to shore up the roof. The family will let it go as soon as somebody takes the weight.
 
 ## A shield for the widow
 The Listeners' Walk | 5 | 2
-The Second Mallets strike a block and charge to catch its answering blow. A widow says the gang has trapped her behind her stock. Bring her out to {master} before the buyers come and set the blows off.
+A widow is trapped behind her stock of stone. The Second Mallets strike the blocks and charge to catch the blows when the stone hits back. Get her out to {master} before the buyers arrive and set off the blows.
 - She has hired the gang herself to keep her husband's brothers from selling her stock. She needs one more hour to find his will.
 - Pelavan, the gang's shield maker, needs her dead. She saw the elder of the sledge owners pay him to strike the stones of independent drivers.
 - Her son has come with a shield just big enough for one. He wants to go in first to show his mother what he has learnt.
@@ -178,7 +178,7 @@ The Second Mallets strike a block and charge to catch its answering blow. A wido
 # Duties
 ## Find the missing fork
 The Cane Run | 2 | 1
-Two families feed the quarry crews. The wooden fork that sends the cane down one chute or the other has gone missing. Get both kitchens their share by noon or the lower crew will walk off hungry.
+Two kitchens feed the quarry crews, and somebody has taken the wooden fork that steers cane into one chute or the other. Find a way to divide the cane fairly by noon or the lower crew will go hungry and walk off the job.
 - The upper cooks have burnt the fork for fuel. They offer their own dinner to anybody who can split a new one in time.
 - A bull took it to prop up a calving shed. He will pull it out if the cooks come and hold the roof.
 - The lower crew sold the fork for salt. Their cook wants the stolen wood charged against his own pay to save their places.
@@ -192,7 +192,7 @@ The god of the old quarry road witnesses every marriage on the landing. His bear
 
 ## Guard the free sledges
 The Weighing Floor | 5 | 2
-Three brothers who haul their own stone have found white flowers in their load. The Second Mallets leave one wherever a blow is due back. Catch the blows before weighing or the brothers must pay the gang a season's earnings.
+Three brothers hauling their own stone found white flowers in the load. The Second Mallets mark each spot where a blow is owed with a flower. Stop those blows before the stone is weighed or the brothers will owe the gang a season's earnings.
 - The youngest brother has already paid Pelavan. The shield maker strikes each stone again as soon as the brothers turn their backs. The youngest wants a witness.
 - The flowers mark harmless cracks. The real blow waits in the ramp where the men stand with their shields down to take payment.
 - The sledge owners' elder offers her own guard to catch the blows if the brothers agree to pay for return journeys for life.
@@ -206,7 +206,7 @@ The bridge piers remember a wider river and are drawing apart. Bind them with qu
 
 ## Hold the face till dark
 The Yard of Spare Shoulders | 8 | 3
-A crack has opened above the stone Hira leaves unmarked. It bears a city's weight until nightfall. Take a relief crew up from the yard and hold the rock in place until dark or the whole lower cutting goes with it.
+A whole city rests until nightfall on the one stone Hira leaves unmarked. Now there's a crack above it. Take a fresh crew up from the yard and hold that stone in place until dark or the lower quarry will collapse.
 - Hira has heard the weight coming off early. The men propping up the rock will drive it through the roof if they keep pushing.
 - An envoy from Rajagriha offers to bring Kiruvai's captive niece home tonight if the relief crew lets him split the stone along the crack.
 - A bull pinned behind the face calls for the crew to heave together. Each time he speaks a fresh seam opens under the men below.

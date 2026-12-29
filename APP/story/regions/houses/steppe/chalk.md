@@ -104,7 +104,7 @@ Leaves: He shuts his eyes and lets the pupil take one last brick from his privat
 # Tests
 ## The strength of the second pot
 The Common Kettle | 3 | 1
-To judge stamps, show a buyer from the steppe which of his new bricks have been made with used leaves under a good face. He has to pay at sunset and one bad brick will cost his wife a day's work.
+A buyer from the steppe has until sunset to pay for his bricks of tea. Each bad brick costs his wife a day's work. Earn the right to judge tea stamps by showing him which bricks hide used leaves under a layer of good tea.
 - His wife pressed the lot to pay off a debt to the fort. She begs for time to buy back the good tea before her husband learns what she did.
 - A fort guard has orders to seize any brick that is cut open before payment. He watches the knife in the cook's hand.
 - The whole bale is sound. The interpreter got a better offer after the bargain and has been putting cold water in the second pot.
@@ -112,7 +112,7 @@ To judge stamps, show a buyer from the steppe which of his new bricks have been 
 
 ## A line for two brothers
 The Long Chalk | 6 | 2
-To keep the chalk, broker a sale between two brothers who fought on opposite sides. One commands the fort buyers. The other brings their father's horses. At dusk the old man will take back any that remain unsold.
+Two brothers fought on opposite sides and now one buys horses for the fort while the other sells their father's herd. Get them to agree a sale if you want to keep the market chalk. At dusk their father takes back every horse left unsold.
 - The commander's men have orders to arrest his brother for desertion. Their father has put a halter round his own neck to go in his stead.
 - The soldier sees his dead wife's saddle on the other man's mare. He offers a hundred bricks for the name of the man who took it from her.
 - The horse dealer has come to buy his brother out of the army. His brother's men will draw on anyone who offers the price before they get their wages.
@@ -152,14 +152,14 @@ At the seam of the two awnings the judge has each witness speak once in their ow
 # Asks
 ## A place at the scales
 The Dealers' Scales | 4 | 1
-A catcher so good he never breaks a brick earns nothing in crumbs. Tonight he expected promotion to judge of stamps, with meals. Find out for {master} why the clerk struck his name out before he sells his coat for supper.
+The men who catch bricks of tea get the crumbs to eat. One never breaks a brick, so he's starving. Tonight he was due a job judging tea stamps, with meals. Find out for {master} why the clerk crossed him off before he sells his coat for supper.
 - The clerk is his wife. A judge must stand behind every stamp passed, and she has seen how badly he sees in the evening.
 - He has been handing whole bricks to the catchers behind him to drop in their own names. He offers a share of the crumbs for silence.
 - The clerk took an officer's word that the catcher could read neither tongue. The man taught the officer his letters and can produce the first exercise.
 
 ## A buyer for the skins
 The Refused Skins | 3 | 1
-A Sky Eagle bird brought down the courier carrying a fort's offer for remounts. Until the letter comes back sealed, the market refuses the hunters' fox skins. Find a use for a bale going bad today before {master} has to burn it.
+The hunters can't sell their fox skins because a Sky Eagle bird brought down a courier with a fort's offer for horses. The market wants the letter back with its seal intact. Find a use for a bale that's spoiling today before {master} has to burn it.
 - The hunters offer it for a dead catcher's winding cloth. His wife wants him laid out on his right side in his blue coat alone.
 - A soldier needs the skins to line his comrades' boots. He offers to carry letters for the hunters if somebody helps him hide the trade.
 - A catcher has sewn her wedding money into a pelt. She wants the whole bale opened in secret before her husband-to-be takes it away.
@@ -174,35 +174,35 @@ A clerk at the fort has been condemned for short measure. He learnt his weights 
 # Duties
 ## Sweep the line for supper
 The Common Kettle | 2 | 1
-The last mare has gone across and the men of the fort are coming for their share of the common tea. Get every crumb off the chalk into the kettle before they arrive. Somebody has swept half the line already.
+The horse sale is over and the fort men are coming for their share of the tea. We brew it from the crumbs left along the chalk line where the tea bricks change hands. Sweep every crumb into the kettle before they arrive. Someone's already swept half the line.
 - A new catcher thinks the sweepings go to the hungry. She has invited six families to tea and the first is taking off its boots.
 - A soldier has taken the crumbs to a sick friend who cannot come out to drink with the horsemen. He offers his own ration of whole leaves instead.
 - The interpreters saw the wind carry a sheet of crumbs into a bale of wool. Its owner is asking the price of a day's work for picking them out.
 
 ## Weigh the lame mare's price
 The Two Prices | 3 | 1
-Boruldai's sister from Thousand Poles shares the khan's tent and guarantees the remounts. A buyer wants forty bricks back for a lame mare. Weigh out the refund before he goes or she must give him her own riding horse.
+Boruldai's sister from Thousand Poles shares the khan's tent and answers for the horses sold here. A buyer wants his forty bricks of tea back for a lame mare. Weigh them out before he leaves or she'll have to give him her own riding horse.
 - The buyer will only take bricks bearing the last fort's stamp. The catchers have broken the corners off all but thirty-nine for dinner.
 - The mare walks soundly on the fair side of the chalk. The buyer has put sharp gravel under the felt on his side.
 - The mare has gone lame carrying the buyer's brother home wounded. The buyer wants half the price for a healer and asks to keep the mare as well.
 
 ## Search the widows' wagons
 The Short Flight | 5 | 2
-The Split Stamps press good tea faces onto bricks of spent leaves. The first pot tastes right. Search the interpreters' widows for tea stains under both thumbnails and find the press before our catchers buy the rest of the load.
+The Split Stamps hide used leaves under good tea pressed onto each brick, so the first pot tastes fine. Search the interpreters' widows for stains under both thumbnails and find the tea press before our catchers buy the rest of the load.
 - The eldest widow runs the press for the fort paymaster. He pays his soldiers with the good middles because the Empire has sent no wages this winter. They guard her wagon.
 - The youngest widow has stolen the press to make her mother give up the trade. She wants an escort past the guards who are searching for it.
 - The press is on the move between two horses. The driver will stop if the company promises his wife immunity for every brick she stamped.
 
 ## Get the interpreter off the chalk
 The Long Chalk | 4 | 2
-An interpreter has fallen between the lines under a horse whose reins came across too soon. The fort guard will take the first foot over the chalk for an attack. Get the interpreter breathing and the mare up before the bidding resumes.
+A mare's reins changed hands too soon and an interpreter lies under her between the chalk lines. The fort guard will take one foot across the chalk as an attack. Get the interpreter breathing and the mare standing before the bidding starts again.
 - The thrower has the reins round his wrist on the other side. The mare will roll on the interpreter if he lets them slip.
 - The interpreter was carrying a deserter's wages home. His purse burst when he fell. The guard wants every coin back before anybody moves the mare.
 - The officer commanding the guard recognised the interpreter as the man who sold his son a dying horse. He has ordered the next throw aimed low.
 
 ## Catch the last offer
 The Thrower's Mark | 7 | 3
-Two forts have bid for the same hundred remounts. The losing captain has sent archers to stand among the throwers. Take delivery of the winning bid and send the horses through before the archers get a clear shot at the buyers.
+Two forts bid for the same hundred horses and the losing captain has posted archers among the men who throw the bids across. Catch the winning offer and send the horses through before the archers get a clear shot at the buyers.
 - The losing captain is the only one who can pay. The first brick across is solid clay with a coat of tea stuck to it.
 - The archers have orders to shoot the woman who translated the bids. She promised the horses twice to get enough tea to pay for her sons' release from the army.
 - Both captains have been ordered to take the horses by force the moment the first rein crosses the chalk. A soldier throws the order over wrapped round a brick.

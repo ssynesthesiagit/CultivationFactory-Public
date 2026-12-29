@@ -118,7 +118,7 @@ The lower porch fell in the night. To earn the bar, fit a spare door before the 
 
 ## The first day of green
 The Winter Bench | 7 | 3
-To become Keeper, judge whether the road is bare to the first post. If it is, unlock the weapons and get the last pair of enemies down the slope alive. If snow remains, hold the keys against everyone demanding a sword.
+Two enemies are waiting for the snow to melt so they can have their weapons back. To become Keeper, inspect the road to the first post. If it's clear, unlock the weapons and get both down the slope alive. If snow remains, refuse everyone who demands a sword.
 - A guest laid green silk over the snow to bring the thaw early. His archer waits below the silk for the other man.
 - Snow remains only under a woman's boots. Her pursuer offers her a hand up so he can take his sword back.
 - The first man down returns carrying his wounded pursuer. He knocks as fresh snow falls and refuses to surrender either blade until a doctor comes.
@@ -183,7 +183,7 @@ The drift is sealing the vent above the Cold Seat. Keep it open for {master} unt
 # Duties
 ## Give the messenger a hand
 Door in the Drift | 3 | 1
-Dig out Etsuro's post sled and get the letters to the Melt Hole before the steam wets the seals. The old man sits fast on the mail and the villagers are threatening to tip him off.
+Etsuro is sitting tight on the letters in his snowbound post sledge and the villagers are threatening to tip him off. Dig out the sledge and get the letters to the Melt Hole before the steam wets the seals.
 - The dogs chewed the name off a pardon. Etsuro fears giving it to the wrong guest but the lead dog knows the smell of the owner's mitten.
 - The sled is on a roof. A woman below hears the timbers crack whenever Etsuro moves and begs him to keep still until her family gets out.
 - His beard is frozen across the mail. He promised the last hand's breadth to a wig maker in payment for his winter boots.

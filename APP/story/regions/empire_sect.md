@@ -61,7 +61,7 @@ Leaves: He weighs the pupil's sickle and pays them the going price for old iron.
 
 ## A level field
 The Lower Terraces | 6 | 2
-Give six holdings an equal depth of water from a single sluice. Kuang goes barefoot along the banks with a red thread tied round each ankle to show the depth.
+Six farms share one sluice, and Kuang wants the water just as deep in the last field as in the first. Work the sluice until all six are even. Kuang will walk the banks barefoot with red threads round his ankles to measure the depth.
 - The last bank is slipping. The families below have got their bedding out already and beg for the field to be left dry.
 - A tenant has planted a second crop under the water. Letting his surplus out will wash a fortune in little white bulbs over the edge.
 - The water carries the sleeping sickness of carp. A breeder offers his whole winter store of lime if given time to net his fish.
@@ -69,7 +69,7 @@ Give six holdings an equal depth of water from a single sluice. Kuang goes baref
 
 ## The narrow circle
 The Threshing Floor | 4 | 2
-Keep a porter on his feet inside a chalk ring through three changes of opponent. Elder Fan sits on the scale beam and calls a halt whenever either of the porter's heels lifts.
+A porter has to face three changes of opponent inside a chalk ring. Help him stay on his feet and inside the ring throughout. Elder Fan watches from the scale beam and stops the bout the moment either heel leaves the ground.
 - The porter has been promised an inner berth himself if he can put his escort down. He used to wrestle for a living.
 - Somebody has drawn the circle in bone ash. Each time a foot scuffs the line a little more of the ring closes round the porter's throat.
 - The second opponent is coughing blood into a sleeve. The dispensary boy will stop the bout on a word from anybody inside the chalk.
@@ -77,7 +77,7 @@ Keep a porter on his feet inside a chalk ring through three changes of opponent.
 
 ## The borrowed summer
 Medicine Fields | 8 | 2
-Bring a tray of winter seedlings into flower in time for the afternoon physic. Hua gives out the warmth in stoppered gourds and sits down to watch the bees.
+Hua needs flowers for this afternoon's medicine and the winter seedlings haven't even bloomed yet. Use the warmth Hua hands out in sealed gourds to make a whole tray flower while Hua watches the bees.
 - There is enough warmth for half the tray. The keeper of the fever beds will lend the rest against a promise of fresh ice tonight.
 - Bees from the adjoining roof carry a yellow dust that makes the flowers barren. The beekeeper's little boy is up there gathering honey.
 - A patient has come to buy the unopened buds. She shows where her jaw locked the last time she drank the full blossom.
@@ -85,7 +85,7 @@ Bring a tray of winter seedlings into flower in time for the afternoon physic. H
 
 ## The city's portion
 The Kitchens | 10 | 3
-Feed the carters of a whole city from one cauldron while their beasts are changed. Dou names the allowance of grain. Two city fathers eat the first bowl and the last.
+A whole city's carters need feeding in the time it takes to change their beasts. Cook for them in one cauldron with just the grain Dou allows. Two city fathers will taste the first bowl and the last to see how far you stretched it.
 - The carters have brought their families out of a flooded ward. The fathers will recognise every extra mouth by the colour of the lips.
 - The cauldron has begun to draw on the bellies nearest the fire. The stokers are fastening their belts on the innermost hole.
 - A salt merchant offers a sack of his best for a pinch of the scrapings. He has a copy of the imperial ban on selling them.
@@ -93,7 +93,7 @@ Feed the carters of a whole city from one cauldron while their beasts are change
 
 ## The long beat
 The Count Tower | 12 | 3
-Take the weight of a drifting terrace on the beat of the drum while a crew changes its ropes. Fan stands a cup of hot tea on the lowest plank and watches it.
+The crew need both hands free to change the ropes on a drifting terrace. Take its weight as the drum sounds and hold it steady while they work. Fan will be watching the hot tea in a cup on the lowest plank.
 - A funeral below has taken up the same beat. With each stroke the coffin rises a little higher and the bearers hang on.
 - The rope crew have cut loose a field with a man in it. They can still reach him if the whole terrace dips.
 - A crack in the hide will take a patch cut from a grey robe. The only spare belongs to a junior under sentence of expulsion.
@@ -199,56 +199,56 @@ A square of clean paper lies under the measure. Fan has the complainant fill it 
 
 ## Get the first impression
 Merit Hall | 3 | 1
-{master} needs a rubbing of the duty board before Bo hangs the slips. {name} can get close enough to lay paper on it when they put up the turns for their room.
+{master} wants a paper copy of the marks on the duty board before Bo covers it with slips. When {name} goes to post the room's duties, they can press paper against the board and take a rubbing.
 - An old promise of marriage comes up through the paper. The girl named in it is waiting by the door with a brazier.
 - Bo wants the rubbing witnessed and filed. The last impression proved that the board was once the lid of a pauper's coffin.
 - A rival has greased the board to take a print of every hand laid on it. A glove will spoil the finer cuts.
 
 ## Bring a bowl uphill
 The Kitchens | 4 | 2
-A convalescent wants the thin skin off the first pot of milk. {master} has promised it warm and whole. The kitchen hands know {name} by the sound of their sandals on the boards.
+Someone recovering from an illness has asked for the skin that forms on the first pot of hot milk. {master} promised it would arrive warm and whole. Have {name} fetch it and carry it uphill in a bowl. The kitchen hands will know those footsteps.
 - The skin has a face on it which opens its mouth for milk. Each spoonful makes it look more like the patient.
 - Another pupil has a prior claim in writing for a burn dressing. There is time to boil again if somebody pays for charcoal.
 - Dou will let the skin go in exchange for the patient's bowl unwashed. The sickroom burns everything that has touched a mouth.
 
 ## Find the dry hour
 Disciples' Terrace | 6 | 1
-{master} wants an hour under the eaves to speak privately with a visitor from town. {name} sleeps close enough to the drain to know when the patter stops.
+{master} needs a quiet hour under the eaves for a private talk with a visitor from town. The rain rattles down the drain there. Have {name} pick the hour, since they sleep beside the drain and know when it falls quiet.
 - A dormitory boy rents the dry boards to a paper maker. He will clear them early if somebody buys the wet sheets.
 - The visitor has given the same hour to a man with a warrant. He is asking which end of the terrace has stairs.
 - A junior listens through the drain with a reed. She offers to show where the other end comes out in the elders' quarters.
 
 ## Borrow a length of shade
 Medicine Fields | 5 | 2
-{master} needs the shade of a medicinal plum spread over a sickbed. {name} has the right length of sleeping mat to catch it all in one piece at noon.
+{master} wants to soothe a sick patient by covering the bed with the shade of a medicinal plum tree. At noon have {name} spread their sleeping mat under the tree and carry the shade back. The mat is just long enough to catch it whole.
 - A nestling has fallen into the shadow and goes flat when lifted. The mother bird is already striking at the gardener's eyes.
 - The shade covers a patch of roots that walk in sunlight. Hua can keep them down if told whose bed needs it.
 - A second shadow lies exactly under the first. The last mat to carry both is still hanging heavy from a funeral pole.
 
 ## Count the breaths between strokes
 The Count Tower | 4 | 2
-A lesson of {master}'s keeps going wrong at the change of watch. {name} learnt the morning count quite recently and can still give the length of a beginner's breath.
+A lesson keeps going wrong when the watch changes, and {master} needs to know how many breaths fit between drumbeats. Have {name} count them, since they learnt the morning count recently enough to breathe like a beginner.
 - The drummer draws an extra breath for his brother with a crushed chest. Correcting the interval will leave the brother gasping.
 - A little drum under the boards answers a stroke early. Pulling it out will break the wax of the Audit on its cord.
 - The beats agree perfectly up here. Below, a whole planting crew loses a breath whenever the shadow of the tower crosses them.
 
 ## Fetch the reader's weight
 Scripture Pavilion | 3 | 1
-{master} left a bronze carp holding a book open at a difficult passage. They want it back. The reader in possession sits opposite {name} at the noon meal and will recognise them.
+{master} lent a reader a bronze carp to hold a book open at a difficult passage and now wants the weight back. Have {name} ask for it over the noon meal. The reader sits just opposite and will know who's asking.
 - The carp has bitten through to a locked commentary several floors above. The keeper will have to account for the missing words.
 - The reader will lose the use of his eyes again when the weight comes off. He asks for the passage learnt aloud.
 - Three identical fish lie on the desk. A pawnbroker has come up with a ticket for one and a hammer to find the hollow belly.
 
 ## Stand in for the wind
 The Seventh Fence | 7 | 3
-{master} wants to know which seals will hold in a gale. {name} can stand on the public side with a winnowing fan and give an honest account of what comes loose.
+{master} wants to test the seals before a gale tears them loose. Have {name} stand on the side open to the public and beat a big grain fan as hard as they can. Tell {master} exactly which seals came away.
 - A guard has written his daughter's name on the backs for luck. She begins to blow about on the path below.
 - The first loose seal exposes a hole through which a harvest hand holds out a pay chit several years overdue.
 - Something blows back in the intervals. The guard can shut the gap with his body if somebody promises to pull him clear.
 
 ## Return the hired night
 The Spirit Chambers | 8 | 3
-{master} owes a night of quiet breathing to an old acquaintance. The debt can pass through a pupil. {name} will fit the narrow recess where the lender used to sit.
+{master} owes an old acquaintance a night of quiet breathing. A pupil can repay the debt, and {name} is small enough to spend the night breathing quietly in the narrow space where the lender used to sit.
 - The lender has died and two sons have come to collect. Each wants the whole night breathed into his father's share of the estate.
 - The recess gives on to a second occupied cell. With every long breath the other door moves a little further towards its jamb.
 - The lender asks for the night of the trial in particular. In return he offers to take away everything that happened in the dark.

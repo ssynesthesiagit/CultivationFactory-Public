@@ -109,7 +109,7 @@ Leaves: From the far side of the square she pushes the pupil gently over the lin
 # Tests
 ## Take the head off
 The Small Quarry | 5 | 2
-To become a Plain Face, cut your own carved head free of the quarry wall before the dealers leave tonight. They buy only whole faces. Damage a neighbour's stone and you must spend another winter carving beside them.
+The dealers leave tonight and they'll only buy a stone face in one piece. To become a Plain Face, cut the head you've carved free of the quarry wall. Chip your neighbour's stone and you'll spend another winter carving beside them.
 - The two heads share an ear. The other pupil needs the price of a horse for her journey home and refuses to sell a damaged face.
 - A frost crack runs up the neck. Sister Paring offers to seal it if the candidate will tell the buyer where it runs.
 - The quarryman sold this piece of chalk twice. His widow brings the other buyer, a mason who needs it for a grave today.
@@ -160,7 +160,7 @@ The accused planes a shaving off a pine board for each thing they admit doing. A
 # Asks
 ## A little off the top
 The Following Carts | 4 | 1
-The seventh elder gave up his body and left his straw hat to {master}. A poor hatter needs work. Get him to trim it to a sweatband today so he can earn his rent before the landlord comes.
+A poor hatter needs to earn his rent today before the landlord comes. When the seventh elder gave up his body he left his straw hat to {master}. Give the hatter the job of trimming it down until only the sweatband remains.
 - The elder writes in the grass that he only lent the hat. The hatter has already spent the advance and begs for other work.
 - The hatter's hands shake. His daughter can make the cut, but her father will lose his guild pension if he lets an outsider do it.
 - An old soldier recognises his belt in the chin strap. He wants it back intact to prove he served beside the elder and earned a pension.
@@ -189,14 +189,14 @@ Two families dismantled their houses when they joined the temple. Their nails ha
 
 ## Load the little vanities
 The Following Carts | 3 | 1
-Dealers buy the brows that monks give up on becoming Plain Faces. Collect the price of each pair by sundown or the candidates who failed today will have to walk back to the Iron Gate.
+The monks who become Plain Faces give up their eyebrows and dealers buy them by the pair. Collect the money by sundown because the candidates who failed today need it for the journey back to the Iron Gate. Otherwise they'll have to walk.
 - The driver has tried on a pair and refuses to give them back. He offers to carry two passengers in payment.
 - A young monk promised his brows to his mother after a fire burnt hers away. He offers to pull a cart himself instead.
 - The dealer pays by the hair. His assistant sweeps the shortest ones into his lap to keep the count low.
 
 ## Bring the stair down whole
 The Foot of the Stair | 5 | 2
-A monk has given up the stair to his room. Lower it on two greased poles before the buyer leaves or the monk must repay the money he spent on his father's funeral.
+A monk sold the stairs to his room to pay for his father's funeral. Slide the staircase down on two greased poles before the buyer leaves or the monk will have to give back money he's already spent.
 - A mason hangs by his fingers in the gap left by the missing step. He begs the crew to stop pushing.
 - The lower steps form the roof of a family tomb. The dead man's sons have come with clubs to keep it closed.
 - The monk is still at the top. He offers his remaining possessions for a ride down on the moving stair.
@@ -210,7 +210,7 @@ A shepherd gave up his warning cry here. It still circles the hollow and his dog
 
 ## Take the weight off
 The Last Square | 8 | 3
-Seven elders share a stone that seals a deep well under the ring. Six gave up their share of its weight this morning. Hold it down against the rising water until the seventh agrees to let the town drain the well.
+Rising water is pushing against the stone that seals the deep well under the ring. Seven elders shared its weight until six gave up their shares this morning. Hold the stone down until the seventh agrees to let the town drain the well.
 - The seventh needs the water for the lower farms. He will consent only if somebody gets the farmers out before the flood reaches them.
 - Collectors have chained the stone to a cart to haul it away. The driver is deaf and a party of old women has boarded for market.
 - The well has broken through into the quarry. A mason trapped there begs the elders to lift the stone so he can swim out.

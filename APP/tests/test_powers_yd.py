@@ -100,14 +100,22 @@ def test_a_hit_is_turned_on_the_attackers_side(monkeypatch):
 
 
 def test_the_hidden_step_spares_only_this_save():
-    """Thousand-Chimney Escape: a failed Dexterity save costs nothing, and the next one is taken in full."""
-    f = fight("SMOKE_BASE_SMOKE_VEIL", SMOKE + "sovereign_smoke_arts#thousand_chimney_escape")
-    press(f, "Smoke Veil", at=(0, 0))
-    assert sum(damage(foe_technique(f, FIREBALL, ME, [1] + [1] * 30), ME)) == 0
-    f.e.state.round_number += 1
-    f.me.resources["resource:core.qi"] = 0
-    f.me.current_hp = f.me.maximum_hp
-    assert sum(damage(foe_technique(f, FIREBALL, ME, [1] + [1] * 30), ME)) >= 10
+    """Thousand-Chimney Escape avoids damage only if the landing leaves the area."""
+    from combat import typed_executor
+
+    for radius in (5, 30):
+        f = fight("SMOKE_BASE_SMOKE_VEIL", SMOKE + "sovereign_smoke_arts#thousand_chimney_escape")
+        press(f, "Smoke Veil", at=(0, 0))
+        f.e.state.current_actor_id = FOE
+        start, hp = f.me.position, f.me.current_hp
+        intent = f.e._active_intent = f._intent(FOE, ME).model_copy(update={"destination": start})
+        action = _typed_action(f.e, FOE, FIREBALL, save_dc=14)
+        typed = {**action.parameters["typed"], "area": {"shape": "sphere", "size_ft": radius}}
+        ctx = typed_executor.Context(f.e, f.foe, action, intent, typed, [f.me], f.me, {})
+        script(f.e, [1] * 32)
+        typed_executor.block_save(ctx, FIREBALL[0])
+        assert f.me.position != start and f.pool("qi") == 15
+        assert hp - f.me.current_hp == (0 if radius == 5 else 10)
 
 
 def test_what_a_state_looks_past():

@@ -104,7 +104,7 @@ Leaves: She gives the pupil a list of the people whose lives they saved together
 # Tests
 ## The boat that answers last
 The Cry Watch | 4 | 2
-To become Stroke Oar, take the last rescue boat out into fog after two crews that answered the same cry. Bring both crews back before the fog lifts and the village of floating tents goes out of sight.
+Two rescue crews rowed into the fog after the same cry for help. Take the last boat out and bring both crews back before the fog lifts and the floating village of tents slips out of sight. That earns you the place of Stroke Oar.
 - The first crew found a woman giving birth on a floating tent. She will come if they take her bed without tipping it.
 - The Fog Ferrymen have tied the crews up. They want the judge to let them take paying passengers again before they will let anybody go.
 - Both crews have tied their boats to a floating tent to keep it from sinking. The owner will come out only if they take her horses too.
@@ -169,7 +169,7 @@ The Cranes send archers to guard the fish racks in return for rescue in a flood.
 
 ## An expensive passage
 The Tasting Racks | 4 | 2
-The khan means to forgive the winter fish debts if he can gather all the borrowers. A rack keeper sent to fetch the biggest debtor has vanished in fog. Find him for {master} before the family loads the camels and leaves tonight.
+The khan will forgive everyone's winter fish debts if all the borrowers gather together. The keeper of the drying racks went into the fog to fetch the man who owes most and never came back. Find the keeper for {master} before the family packs the camels and leaves tonight.
 - The debtor's wife thinks Zagas wants the money. She pays the senior Fog Ferryman to row the keeper round the shore until her family is safely away.
 - The keeper has pocketed the khan's pay and hired the boat to visit his lover. He offers the list in return for a little more time.
 - The keeper found the family. Riders who want Zagas to trade the debt for votes have bows trained on their boat to keep them apart from him.
@@ -198,14 +198,14 @@ A man from Camel Rest has come to take back the boats held against his clan's fa
 
 ## Send the two teams home
 The Paired Lines | 6 | 2
-Two teams have tangled their traces round a horse floating on her side. Free all four swimmers before they tire. The rider of the stricken mare is clinging to her mane. He has cut the first rope thrown to him.
+A rider is clinging to the mane of a mare floating on her side. Two teams of swimming horses have tangled their harness round her. Free all four before they tire, and mind the rider. He cut the first rope thrown to him.
 - The rider shares breath with his horse. He can still feel her trying to breathe and begs for somebody to dive and free her mouth.
 - The rider stole the horse from a guest. His father holds the other end of the rope. He has promised to deliver the thief to the guest alive.
 - A sturgeon big enough to overturn a boat is towing the mare by a swallowed rein. The rider wants a knife long enough to reach the leather.
 
 ## Take the cry from inland
 The Cry Watch | 8 | 3
-In fog the whole camp hears a cry from the grass behind the drying racks. By law a crew must put out. Draw water overland for the rescue boat and find the caller before the rising water reaches the sleeping tents.
+The whole camp can hear someone crying out in the fog behind the fish racks. The call comes from inland, but the law says a rescue boat must go. Draw water across the grass to float the boat and find the caller before the water reaches the sleeping tents.
 - A ferryman has shut twelve strangers under an upturned boat for refusing to pay their fares. More water will drown them unless somebody lifts it clear.
 - Every new hand hears their own voice calling from a different place. One has already jumped out to follow it and is sinking in the mud.
 - A floating tent has run aground and caught fire. The woman inside begs for a wave high enough to wash her clear across the camp.

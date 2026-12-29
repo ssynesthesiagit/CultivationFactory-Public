@@ -907,8 +907,7 @@
      {
       "type": "extra_targets",
       "count": "any",
-      "within_ft": 60,
-      "who": "hostile",
+      "who": "any",
       "sight": false,
       "choose": false,
       "effects": [
@@ -944,7 +943,9 @@
          }
         ]
        }
-      ]
+      ],
+      "range_ft": 60,
+      "exclude_self": true
      }
     ]
    },
@@ -960,8 +961,7 @@
      {
       "type": "extra_targets",
       "count": "any",
-      "within_ft": 60,
-      "who": "hostile",
+      "who": "any",
       "sight": false,
       "choose": false,
       "effects": [
@@ -997,7 +997,9 @@
          }
         ]
        }
-      ]
+      ],
+      "range_ft": 60,
+      "exclude_self": true
      }
     ]
    }

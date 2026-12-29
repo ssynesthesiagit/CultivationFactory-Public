@@ -155,21 +155,21 @@ The accused must answer once in the flesh and once as a shadow so both ranks can
 # Asks
 ## An empty berth for a letter
 The Courier Rooms | 3 | 1
-A teacher from Uttarmath has claimed his free dark room. The keeper wants payment for his letter too. Before the teacher leaves in anger, {master} asks {name} to find the terms sworn when Uttarmath sent bearers to the closed gate.
+A teacher from Uttarmath gets a dark room free, but the keeper wants a fee for his letter. {master} needs {name} to find the agreement made when Uttarmath sent bearers to the closed gate. See if it covers the letter before the teacher leaves in anger.
 - The grant covers only news of the dead. The teacher will break the seal to prove his claim if the keeper agrees to tell him privately which brother died.
 - The bearer who heard the grant lost her hearing that night. She wants the school that shut the gate to pay her pension before she testifies.
 - The letter is addressed to the keeper. Her father sent it to forgive her debt and she fears her brothers will demand their shares.
 
 ## A name under the bed
 The Last Dry Heel | 4 | 1
-The captain pays for news of the lost oil caravan's toll. An inn servant has found a driver's name under a bed. Before the boards go for fuel, {master} asks {name} to buy the entry with a week's escort pay.
+The captain will pay for news of the toll paid by the missing oil caravan. An inn servant found a driver's name recorded under a bed. {master} asks {name} to buy the record for a week's escort wages before the boards are burnt for fuel.
 - The servant can only point to the board. He cannot read, and the innkeeper offers him a permanent post to point elsewhere.
 - The driver paid for two shadows. His widow will buy the board to keep the second family from claiming a share of his goods.
 - The entry is the driver's last message, scratched on the underside. The servant will lose his job if he lets anyone see whose knife the driver feared.
 
 ## The right to turn over
 The Muster Wall | 5 | 2
-A drowned guard with an oil cart on her back has lain face down for six nights. At roll call {master} asks {name} to take the weight long enough to turn her over before the plaster takes her face off.
+A drowned guard has lain face down on plaster for six nights under the weight of an oil cart. When the names are called, {master} wants {name} to lift the cart long enough to turn her over before the plaster tears off her face.
 - The driver wants to unhitch his oxen on {name}'s back. He says the beasts will stampede if he has to turn them again.
 - The guard can bear the weight herself. Her new husband has nailed her sash to the wall to keep her from reporting his desertion.
 - A wheel has gone through to the armoury. The sentry there has orders to strike at anything coming through the wall.
@@ -191,7 +191,7 @@ Uttarmath sent bearers when the Night Gate shut. Four have come back as teachers
 
 ## Recover the stolen pleas
 The Courier Rooms | 5 | 2
-The Bed Cord thieves have pulled letters under the partitions on knotted string. Recover the pleas for compensation before the school that shut the Night Gate can buy the names of the bereaved and settle cheaply tonight.
+Bereaved families have lost their letters asking for compensation. The Bed Cord thieves fished them out from under the partitions with knotted string. Recover them before the school that shut the Night Gate buys the families' names tonight and talks them into taking less.
 - Pottiri in the linen cupboard has the pleas. She offers the lot in exchange for the letter naming her son as the thief.
 - A widow has brought the thieves her own letter. She needs the school's quick payment to keep the moneylender out of her house tomorrow.
 - The thieves have knotted the cord round a sleeper's throat. Their lookout will pull if anybody calls the watch.

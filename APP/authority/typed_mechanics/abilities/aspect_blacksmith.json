@@ -344,7 +344,8 @@
       "mark": "Forge Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_removed"
+       "kind": "minutes",
+       "amount": 1
       },
       "stacking": "PB"
      }
@@ -1486,7 +1487,7 @@
      },
      {
       "type": "extra_targets",
-      "count": "pb",
+      "count": "pb-1",
       "who": "ally",
       "choose": false,
       "sight": false,
@@ -2674,8 +2675,7 @@
               "amount": "2d6",
               "scope": {
                "weapon": true
-              },
-              "once_per_turn": "thousand_spear"
+              }
              }
             ]
            }
@@ -3091,7 +3091,7 @@
      },
      {
       "type": "extra_targets",
-      "count": "any",
+      "count": "pb+key-1",
       "who": "ally",
       "choose": false,
       "sight": false,

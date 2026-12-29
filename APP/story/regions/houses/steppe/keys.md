@@ -104,7 +104,7 @@ Leaves: He stands the pupil's next watch himself and gives the reason to each of
 # Tests
 ## A present that eats
 The Dismounting Felt | 4 | 1
-To be a Receiver, take delivery of twelve hounds promised to the court for tracking lost sleepers. Count them before the envoy's dogs go to join the guard at dusk. The driver wants a receipt for thirteen.
+An envoy promised the court twelve hounds trained to track down missing sleepers, but the driver wants a receipt for thirteen. Earn a Receiver's place by taking delivery and counting the dogs before they join the guard at dusk.
 - One bitch gave birth on the road. The driver has kept a pup for his own daughter and wants its rations too.
 - The thirteenth hound followed a sleeper out of camp last night. The sleeper's wife will take the searchers to the tracks if she can go with them.
 - The old dog on the cart is blind. The driver paid for a replacement himself and needs the extra dog on the receipt to get his money back.
@@ -177,7 +177,7 @@ A carpet beater has woken in strange places ever since {master} gave her a scrap
 # Duties
 ## Find a buyer for yesterday's silk
 The Silk Scales | 3 | 1
-An embassy went home yesterday with its answer. Thirty hired beaters have lost their daily strip of silk. Sell the last bolt for enough to feed them until the next embassy arrives in five days.
+Thirty hired carpet beaters were paid a strip of silk a day while the embassy was here. Yesterday the envoys took their answer home. Sell the last bolt of silk for enough to feed the beaters until the next embassy arrives in five days.
 - The best bidder wants the flag sewn to the end of the bolt as well. The envoy's mother made it and has sent him back for it.
 - The silk has rotted where it lay round a damp pole. A dealer will take it at full price for the lining of the guards' winter coats.
 - The weaver recognises a bolt she was never paid for. She offers to employ half the beaters if the judge gives it back.
@@ -191,7 +191,7 @@ Ten guards promised to keep a place for the ruler of Wolf's Side because her mot
 
 ## Bring the mourners back together
 The Wide Mouth | 5 | 2
-A dead beater lies in the grass on her right side with a stone for a pillow. Her sons have closed their circle against a sister who refused her mother's oaths. Open a way in for her before they ride away.
+A woman who beat carpets has died and lies on her right side in the grass with a stone for a pillow. Her sons have closed their circle against their sister because she refused her mother's oaths. Make room for her to mourn before they ride away.
 - Their sister has brought a black bead her mother wore for a promised killing. The man she has come to kill is kneeling by the stone.
 - The sons say their mother was murdered for her wages. Their sister can name the thief only by admitting she held his horse.
 - Their sister refused the oaths to spare her brothers a blood feud. The injured family has come to collect nine horses from the brothers instead.
@@ -205,7 +205,7 @@ The Dream Grooms sell beds in the great tent and steal the horses of travellers 
 
 ## Ride out for the embassy
 The Dismounting Felt | 8 | 3
-Since Sorkhag kept the Great Khan's buckle on the winning bridle from Dun Meadow, Khan Jirgal has withdrawn his escort. An embassy is under attack two hours out. Get the envoys to the red felt alive with their presents.
+Khan Jirgal withdrew his escort after Sorkhag kept the Great Khan's buckle on the winning bridle from Dun Meadow. Now an embassy is under attack two hours' ride from camp. Bring the envoys safely to the red felt where they dismount, with all their presents.
 - The present is the groom who saddled the winning horse. The riders chasing him have orders to kill him before he can say who rode it.
 - The envoys carry a letter giving their prince command of Jirgal's first thousand. Men of that thousand have come to burn it and hang the bearer.
 - The attackers are the envoys' own guards. Their lord sent their pay ahead as a gift. They will let the embassy through for the weight of a man in silver.

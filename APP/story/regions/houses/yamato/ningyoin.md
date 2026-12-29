@@ -109,7 +109,7 @@ Leaves: She opens every sluice and makes her former pupil watch the little town 
 # Tests
 ## The long wait at the door
 The Gallant Company | 5 | 2
-To become a Joint Maker, wear the strings of a sentry under repair. Keep strangers out until sunset, when the puppeteer above must be able to lift the strings off without finding a single tangle.
+A wooden sentry needs repairs, so take its place at the door and wear its strings until sunset. Keep strangers out and earn the title of Joint Maker by letting the puppeteer above lift off the strings without finding a single tangle.
 - A merchant pays the wooden guards a copper apiece to let him in. He pushes a nail against the new sentry's chest when the coins run out.
 - The puppeteer falls asleep over the crosspiece. Each time he rolls over he pulls the sentry's spear up under a guest's chin.
 - An officer claims his pass is pinned to the guard under repair. He orders the sentry to leave the gate to fetch it.
@@ -117,7 +117,7 @@ To become a Joint Maker, wear the strings of a sentry under repair. Keep strange
 
 ## The debtor goes home
 The Room of Good Security | 6 | 3
-To become a First Hand, escort a wooden debtor to the quay. Its owner has paid the last instalment. Guide the doll's knife across the matching debt mark on his arm to show that he is free before his ship sails.
+A man has paid his last instalment and needs proof he's free of debt before his ship sails. To become a First Hand, take the wooden doll that records his debt to the quay and guide its knife across the matching mark on his arm.
 - The owner has died. His eldest son wants the cut on his own arm, which already carries an identical debt to another lender.
 - The lender has added a notch since the last payment. He wants the owner kept ashore to testify against the captain.
 - A creditor has tied on a line of his own from the roof across the street. As soon as the feet move he pulls for home.
@@ -182,7 +182,7 @@ The lord nods to grant a petition and shakes his head to refuse. His usual puppe
 # Duties
 ## Call in the loose feet
 Glue and Hair | 4 | 1
-Children leave the sound feet of buried dolls on the grave posts for the castle to use again. Collect them before high water or the shoemaker cannot fit out the new wooden archers in time for muster.
+When children bury dolls they leave any feet still fit for use on the grave posts for the castle. Gather those feet before the tide comes in or the shoemaker won't have the new wooden archers ready when the guard assembles.
 - Each foot has a copper under the instep for the journey. The shoemaker counts that in the price and the grave digger counts it in his.
 - A cabbage grower has collected every pair. He wants payment for the cabbages the mourners trampled before he gives them up.
 - An old man sits at the last grave stringing the parts together again. He needs one sound ankle to get his shop assistant back.
@@ -203,14 +203,14 @@ The stream that drives the toy wedding has risen overnight. Lift the lower bridg
 
 ## Recover a pair of eyes
 The Loose Joint | 6 | 2
-A thief paid for a bed at the inn with the shell eyes of a sentry. Its puppeteer sees through those eyes. Recover them before tonight's watch or the sea gate will be blind.
+A thief paid for a bed at the inn with the shell eyes of a wooden sentry. Its puppeteer needs those eyes to see who's coming through the sea gate. Recover them before tonight's watch or nobody will see a thing.
 - The eyes are in the window looking out. Otsune uses them to watch the approach of a man who has twice tried to burn the inn.
 - Otsune sold the eyes to a blind broker. He has had them fitted and begs to see his wife's face before giving them back.
 - A wounded puppeteer pawned them for a bed. She needs a surgeon and Otsune will give them back only when her bill is paid.
 
 ## Stop the sale of the garrison
 The Room of Good Security | 8 | 3
-The house owes a broker enough to buy the whole seaward guard. He will take the right to collect one equally large debt instead. Find the wooden debtor with enough cuts on its arm before his armed men strip the walls.
+A broker can take all the wooden guards on the sea wall for what the house owes him. He'll accept another debt of the same value to collect instead. Find a debtor doll whose arm bears enough cuts to cover the sum before his armed men strip the walls.
 - The only doll worth enough bears the lord's face. The broker could demand the lord work for him until he dies.
 - A clerk split the debt among a hundred fishermen to spare them prison. Putting it back on one arm will send their captain to gaol.
 - The broker wants a particular widow's doll so he can seize her home. He has promised the guards a year's wages to fetch it.

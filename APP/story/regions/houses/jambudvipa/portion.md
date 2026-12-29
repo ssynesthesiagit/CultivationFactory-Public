@@ -104,7 +104,7 @@ Leaves: She counts the pupil's teeth in front of the kitchen staff so nobody can
 # Tests
 ## The covered cart
 The Escort Lines | 5 | 2
-For a Road Patron's clasp get a covered cart from Kapalika Hold through a fight on the western road. The Covenant witnessed the ending of the feud. Even in battle its drivers have a right to the house's protection.
+The drivers of a covered cart from Kapalika Hold are caught in a fight on the western road. The Covenant witnessed the end of the feud, so the house owes them protection even in battle. Get them through to earn a Road Patron's clasp.
 - An exile recognises the cart that took his brother to prison. He will let it through if he can put one question to the man inside.
 - The driver has sold his injuries to both armies. Each side has brought a witness and hopes the other will strike him first.
 - The cover is genuine. The woman driving stole it to get her wounded husband past the guards who have orders to take him alive.
@@ -112,7 +112,7 @@ For a Road Patron's clasp get a covered cart from Kapalika Hold through a fight 
 
 ## A place at the high table
 The Measured Feast | 7 | 3
-To become a Host, settle the claims of a family that wants to leave its patron tonight. He has taken every wound for three generations. Before the stones collect his price, find out what the family still owes him.
+A family wants to leave its patron tonight after three generations in which he took every wound meant for them. To become a Host, hear their claim and work out what they still owe him before the stones come to collect.
 - He wants the scars taken back. The oldest living member offers her back for all of them rather than leave a debt to the next generation.
 - The patron has been paid twice, once by the family and once by the men who attacked them. His hired witnesses are reaching for their knives.
 - The family's grandmother is his wife. He will let the others go free if she will say before the court that she married him willingly.
@@ -155,21 +155,21 @@ The judge asks the injured party to name the person who felt the hurt. If a patr
 # Asks
 ## The finger of a string player
 The Books of Hands | 3 | 1
-A string player has been offered the price of a labourer's lost finger. Before he says yes for want of supper, {master} asks {name} to find his old bookings and show the court what his smallest finger earned.
+A musician who lost his little finger has been offered what a labourer would get for losing one. He's hungry enough to accept. {master} asks {name} to find his old bookings first and show the court what that finger earned him playing strings.
 - He earned most by teaching. His pupils offer to play for him if he gives them the use of his name for a year.
 - His wife played behind a screen for the last two seasons. She needs the fee in her own name to buy her freedom from a patron.
 - The books show his old wages but he is due to marry into the family that struck him. His bride begs for a private settlement.
 
 ## A meal for the absent
 The Pepper Hearth | 4 | 1
-A stranger wears a cousin's mask at supper. Feed one of these impostors, the Second Guests, and the house must protect their whole caravan. Before the liver comes, {master} asks {name} to find out who hired the mask.
+A stranger has come to supper wearing a cousin's mask. If the house feeds one of these impostors, called Second Guests, it owes protection to a whole caravan. {master} wants {name} to discover who hired the mask before the liver is served.
 - The cousin lent his mask to a driver the house abandoned on the western road. Six more wait outside for a signal to come in.
 - Kavurri, a dismissed escort, chose the name from yesterday's returns. She will name her buyer if the cooks match his offer of liver.
 - It is the cousin. He has sold his familiar face to a spirit for the price of the journey and wants the family to buy it back.
 
 ## Ten years of cold
 The Court of Cold Hands | 6 | 2
-A refugee claims that the master took ten years of warmth for shelter. The treasury says one. Before the electors arrive at dusk, {master} asks {name} to bring the woman and her receipt to the court under guard.
+A refugee says the master took ten years of warmth from her in return for shelter. The treasury says she paid just one. {master} wants {name} to escort her under guard to court with her receipt to prove the price before the electors arrive at dusk.
 - The receipt is in her husband's hand. He worked for the treasury and has brought a brazier to burn his work before she speaks.
 - She sold the other nine years to pay for her mother's release. The buyer has sent men to stop her naming him in court.
 - The clerk took nine years for himself and one for the master. He has hired the escort captain to exchange the receipt for a fresh one.
@@ -177,7 +177,7 @@ A refugee claims that the master took ten years of warmth for shelter. The treas
 # Duties
 ## Read the charges first
 The Returns Counter | 2 | 1
-An exile needs a hired name before the next escort leaves. The only one he can afford comes with a charge the clerk cannot read. Find a witness on the paving or he loses his place and a season's wages.
+An exile must hire a name to join the next escort. The only name he can afford carries a charge even the clerk can't read. Find a witness on the paving who can tell him what he'd answer for before he loses his place and a season's wages.
 - The name owes a marriage. The intended bride has paid three witnesses to sit here until she gets a look at the next wearer.
 - The last wearer paid the charge in full and went blind doing it. He needs a guide to bring him back to the stone.
 - The clerk can read it perfectly. The name belongs to his brother and he has sworn to keep it in the family until he comes home.
@@ -191,7 +191,7 @@ A widow wants payment for her husband's last journey. The stones remember three 
 
 ## Guard the forty drivers
 The Pepper Hearth | 5 | 2
-Impostors called the Second Guests ate at court under the hired names of absent kin. At midnight the house takes on the wounds of forty abandoned drivers. Find them beds under guard before their old patron hires men to cut them and cripple the court.
+Forty abandoned drivers came under the court's protection when impostors called Second Guests ate there using absent relatives' names. From midnight the court will suffer every wound the drivers take. Get them into guarded beds before their old patron pays men to cut them.
 - The western caravan master arranged the supper. He will give up the drivers' camp in return for his own place under protection.
 - The drivers are still outside Black Banyan Ward. The school's monks will shelter them if our escorts let the bedding carts pass.
 - Half the drivers have hired on with the attackers. They mean to take the blows themselves and see how the house likes it.

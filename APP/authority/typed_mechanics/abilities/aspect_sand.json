@@ -1695,7 +1695,8 @@
    ],
    "shape": "square",
    "size_ft": 10,
-   "centered_on_self": false
+   "centered_on_self": false,
+   "on_own": "sand terrain"
   },
   "duration": {
    "kind": "minutes",
@@ -1990,7 +1991,8 @@
   "activation": {
    "economy": "bonus_action",
    "trigger": null,
-   "requirement": "Sink into Sand Terrain"
+   "requirement": "Sink into Sand Terrain",
+   "needs": "inside sand terrain"
   },
   "cost": [
    [
@@ -2449,7 +2451,9 @@
    "concentration": false
   },
   "target": {
-   "text": "One creature standing on Sand Terrain you control"
+   "text": "One creature standing on Sand Terrain you control",
+   "kind": "enemy",
+   "requires_state": "inside sand terrain"
   },
   "effects": [
    {
@@ -2988,11 +2992,6 @@
   },
   "effects": [
    {
-    "type": "rider_choose_area_recipients",
-    "hostile_only": true,
-    "applies_to": "area"
-   },
-   {
     "type": "save",
     "applies_to": "enemies_in_area",
     "ability": "str",
@@ -3402,7 +3401,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "enemies_in_area",
+    "applies_to": "creatures_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
     "on_fail": [

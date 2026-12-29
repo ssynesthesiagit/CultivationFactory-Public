@@ -105,14 +105,14 @@ Leaves: He tells each soldier they are free to go and leaves the pupil to count 
 # Tests
 ## The long step home
 The Great Board | 5 | 2
-To earn the horsehair tufts, get six tired Feet across the river before the enemy takes the bridge. Promise each a safe square for the night before touching the first shoulder. A player caught on landing goes away for a year.
+Six tired players called Feet must cross the river on the board before the enemy takes the bridge. Anyone caught on landing goes away for a year. To earn the horsehair tufts, promise each a safe square for tonight before touching anyone's shoulder to move them.
 - One Foot has sworn to sleep beside his wife across the river. She guards the square the enemy plan to take first.
 - The bridge now leads straight to the gate of exile. The carpenter can swing it round, but only with all six balancing on the planks.
 - A company of spearmen is crossing a real bridge the other way. Each step the six take drives the soldiers back towards their pursuers.
 - All six are asleep on their feet. One has promised in her sleep to hold the bridge against any who try to cross.
 ## The founders' supper
 The Gallery of Fingers | 6 | 3
-To become a Hand at the Rail, play both colours in turn until supper. Two real armies follow their moves. Get both armies home without moving the founders' horse, or the soldiers will spend winter in the hills.
+Two real armies march wherever the pieces on this board go. To become a Hand at the Rail, take turns playing both sides until supper. Get both armies home without moving the founders' wooden horse or the soldiers will spend winter in the hills.
 - The cavalry are dying of thirst. The only ford is two squares away and the horse stands across the road to it.
 - Black's captain promised his wife in White that he would withdraw only at her command. She has just been taken off the board for a year.
 - White's road crosses a clan burial wood. Armed mourners will let the soldiers through if they leave their weapons behind.
@@ -158,13 +158,13 @@ A lost patrol still obeys a captain's last order to guard an oak. Before tomorro
 - The guards have families in the wood now. They fear a charge of desertion if they admit they could have come home.
 ## The far end of the duck
 The Joining Room | 2 | 1
-The last three diners served the duck's neck were captured on the board and sent away for a year. Tonight {master} wants {name} to watch the carving and warn the next victim before play.
+The last three people served the duck's neck at dinner were all captured in the game afterwards. Each had to go away for a year. Tonight {master} asks {name} to watch who gets the neck and warn them before the game begins.
 - Peng Long Fork marks the strongest White player for Black to take. Tonight he sets the neck beside {name}'s bowl.
 - A married couple have paid Peng to serve them half each. They want a year together where they can speak of their marriage.
 - The last three took the neck to an old man outside the gate. He is a former captain who showed them how to lose on purpose.
 ## The relief of the little horse
 The Gallery of Fingers | 5 | 3
-Water poured on the square under the founders' horse reaches a real cavalry regiment dying of thirst. Before dark {master} wants {name} to water the horses without touching the wooden piece. One touch commits them to moving the regiment.
+A cavalry regiment is dying of thirst. Water poured onto the square beneath the founders' wooden horse reaches the real horses. {master} asks {name} to water them before dark without touching the piece. One touch means the regiment must move.
 - The first horse drinks a saucer dry. A hundred more need water and the only supply near the gallery is the infirmary's.
 - A White officer has paid the guards to keep the square dry. His own men are trying to outrun the cavalry.
 - The horse is loose on its base. The carpenter must hold it steady while the water runs past, and he knows what touching it will cost.
@@ -172,25 +172,25 @@ Water poured on the square under the founders' horse reaches a real cavalry regi
 # Duties
 ## Take the newlyweds round
 Black and White Inns | 3 | 1
-Black and White may marry but cannot speak of it. Lead both wedding parties past the village as hunters and bring them together under the walks before the bride's father can stop them.
+Players on the Black and White sides may marry each other as long as they keep quiet about it. Disguise both wedding parties as hunters and lead them past the village. Bring them together under the walkways before the bride's father can stop them.
 - The father has joined the hunt. He insists the bride come with him to beat the bushes for a stag.
 - Each lover has promised to cross the chalk first. Both families are ready to carry their favourite over by force.
 - A rejected suitor has brought the bride's father a written invitation. He will surrender it for a place at the feast.
 ## Find a place for Grandfather
 The Openings | 2 | 1
-An old Foot has come back after his year to find his square occupied. Look up the move that took him and show him where he can put his stool before play begins.
+An old player called a Foot was captured in the game a year ago. Now he's back and someone's sitting on his square. Look up the move that got him captured and show him where to put his stool before play starts.
 - His old square was given to the captain who sent him out. The captain has torn the page from the book and keeps it in his sleeve.
 - His grandson occupies the square. He promised his dying mother to keep the old man off the board for good.
 - The record shows the old man was never captured. He demands that the judge who sent him out spend a year away in his place.
 ## Turn the column east
 The Great Board | 6 | 2
-At breakfast a practice move sent a company marching round the same oak. Turn the players east on the board before the soldiers miss their chance to reinforce the eastern forts tonight.
+A practice move on the board at breakfast sent a whole company of real soldiers marching round and round an oak. Turn the players on the board towards the east so the soldiers can still reach the eastern forts in time to help tonight.
 - Going east will take the men across a flooded bridge. The bridge keeper begs for time to string a rope across it.
 - The sergeant begs for one more circuit. He has a deserter to pick up on the far side and the captain is counting heads.
 - A Black Foot has undertaken to face west till relieved. The relief is marching round the oak with the rest of the company.
 ## Fetch the taken coats
 The Taken Gate | 5 | 2
-Bring the travelling cloaks in for mending before the afternoon game. Anyone captured must leave at once for a year. Keep enough dry cloaks at the gate to see them through tonight's storm.
+Anyone captured in this afternoon's game has to leave at once for a year, and there's a storm coming tonight. Bring the travelling cloaks in for mending before the game and leave enough dry ones at the gate for everyone sent away.
 - Six returning players still need their cloaks until sunset. One has a fever and begs to come inside early.
 - The mender has taken the warm linings home for her bedridden father. She offers her own wedding silk to replace them.
 - The only dry cloth left is the awning over the wicket. A White Horse has sworn to keep the rain off a particular visitor.

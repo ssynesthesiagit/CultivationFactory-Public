@@ -6835,7 +6835,8 @@
       "distance_ft": 120,
       "where": "sovereign of the world-diagram"
      }
-    ]
+    ],
+    "use_limit": "once_per_turn"
    },
    {
     "name": "Pulse the third Layer",

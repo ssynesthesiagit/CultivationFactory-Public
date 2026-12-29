@@ -110,7 +110,7 @@ Leaves: He returns the pupil's first coat, washed and pressed, with little plum 
 # Tests
 ## An introduction at noon
 The Hall of Presentations | 4 | 2
-To become an Offered Hand, present a drawn sword to a visiting lord and earn his recommendation before two hundred cousins. Make the required cut and put the blade away without giving the family cause for a duel.
+A visiting lord expects you to present a drawn sword and make the customary cut in front of two hundred cousins. To become an Offered Hand, win his recommendation and get the sword back in its sheath without giving the family any reason to fight a duel.
 - The visitor has brought a padded thumb to offer for the cut. His cousins will take any mark on the padding for a declaration of war.
 - The sword once rejected the visitor in public. It leaps from {name}'s hands towards him and he dares it to refuse him again.
 - The case is an inch too short. Fang offers a longer one if {name} will put his nephew's name on the recommendation.
@@ -118,7 +118,7 @@ To become an Offered Hand, present a drawn sword to a visiting lord and earn his
 
 ## A place among the chairs
 The Audience of Forty Years | 6 | 3
-To earn a Keeper's chair, escort a man who drew by mistake across the court. Find him something to cut before tea. If a seated Keeper draws to stop him, that Keeper loses forty years and the test is over.
+A man drew his sword by mistake and now he has to cut something. To earn a Keeper's chair, escort him across the court and find him something to cut before tea. If a seated Keeper draws a sword to stop him, they lose forty years and the test ends.
 - He drew in his sleep. His point rests in a Keeper's lap and his wife swears he lashes out when woken.
 - There is blood on the blade. A Keeper will swear the cut already took place if he learns who was hurt.
 - The Keepers recognise the man who murdered their teacher. They are prepared to lose forty years to avenge her.
@@ -161,21 +161,21 @@ The bearer kneels on the square cushion and lays the sword on the long one. Tu h
 # Asks
 ## The courtesy cut
 The Second Hand | 3 | 1
-A prince must draw in greeting today. He fears the customary nick to his thumb. Before he arrives, {master} wants {name} to buy silk that will bleed red when cut so he can wrap his thumb in it.
+A prince must draw his sword in greeting today, and he's afraid to nick his thumb as custom demands. Before he arrives, {master} wants {name} to buy silk that bleeds red when cut. He can wrap it round his thumb and cut the silk instead.
 - Only the executioner has any left. He will lend it if his son gets an introduction to the prince.
 - A rival pupil used the last roll to bind a wound the prince gave her. She wants a public apology before she parts with it.
 - The seller has promised the silk to a musician who also has to draw today. One cut could cost him his living.
 
 ## An old appointment
 The Hill of Bequests | 5 | 2
-A lady's sword still issues challenges thirty years after her burial. Before dawn {master} wants {name} to put a written refusal under its guard on the hill. An unanswered challenge binds the recipient to fight.
+A lady's sword still challenges people to duels thirty years after her burial. Anyone who leaves a challenge unanswered has to fight. Before dawn {master} asks {name} to go up the hill and tuck a written refusal under the guard of the sword.
 - The lady's family have put a guard on the grave. They want the duel fought by her daughter to restore their name.
 - The sword is gone. A candidate is carrying it downhill and will inherit the duel when he reaches the school.
 - The last messenger agreed to fight in his master's place. The sword pins the new card to the earth and demands the same terms.
 
 ## The first inch
 The Tempering Bath | 4 | 3
-A Keeper claims forty years without drawing. The oil in the bath preserves the last draw it reflected. Before he takes an inner chair, {master} asks {name} to stretch white silk over the pool and bring back the cut as proof.
+A Keeper says he hasn't drawn his sword in forty years. The oil in the bath remembers the last sword it saw drawn. Before he takes a seat among the inner Keepers, {master} asks {name} to spread white silk over the oil and bring back the cut as proof.
 - The Keeper drew an inch to cut a drowning man's belt free. The man begs to have his own name put on the silk.
 - The screen round the bath is thin enough to show the cut to every spectator. The Keeper's family are waiting outside with stones.
 - The reflection strikes at every witness. A bather holds up his bandaged wrists and offers to take the far end for a purse of silver.
@@ -190,7 +190,7 @@ A sword has leapt from its bearer's hand in the middle of a formal bow. Seat the
 
 ## Collect the little debts
 Honourable Retirement | 4 | 1
-Collect the silk lent to yesterday's climbers before the ladies of Whetstone choose their champions at noon. A lady whose sleeve comes back cut may send its borrower to fight for her today.
+The ladies of Whetstone lent silk sleeves to yesterday's climbers. Collect the sleeves before the ladies choose their champions at noon. If a sleeve comes back with a cut in it, its owner can send the person who borrowed it to fight for her today.
 - A candidate burnt his torn strip rather than fight his brother. The lady has brought the matching cuff and a witness.
 - A lady cut her silk before lending it. Her maid saw her do it and wants a new post before she speaks.
 - Every scrap fits the same cuff. The lady who lent it means to put an entire class into the field against her sister's champion.
@@ -204,7 +204,7 @@ Two swords have fought in the drawers all night. Slide copper between them befor
 
 ## Ferry a blade downstairs
 The Court of Plum Rain | 4 | 2
-A sword has rejected the loser of a public bout. Take it down the inner stair to the bath before the crowd sees. Keep the point facing back at each turn or the guards will take it for a challenge.
+A swordsman lost a public fight and now his own sword refuses to serve him. Get it down the inner stairs to the bath before the crowd notices. Keep the tip pointing back the way you came at every turn or the guards will think you're challenging them.
 - The loser offers his thumb for a farewell cut. He has a loop of cord ready to snare the guard and pull the sword back.
 - A rival waits on the lower landing with a mirror. He wants the guards to see a point coming straight at them.
 - A gate stands open to the public seats. A row of hands reaches out to seize the blade and claim the victory.

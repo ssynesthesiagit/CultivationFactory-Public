@@ -156,21 +156,21 @@ The judge rises at noon. A turnkey puts a brimming pot on the accused's head and
 # Asks
 ## A second funeral
 The Lip of the Upper Cistern | 3 | 1
-A queen whose husband has gone on to his next life wants to follow him. Her daughters have ordered tomorrow's water already. Before the carriers set out, {master} asks {name} to get her a day alone to dry out.
+A dead queen wants to follow her husband into his next life. She needs a day to dry out, but her daughters have already ordered tomorrow's water. {master} wants {name} to arrange for her to be left alone before the water carriers set out.
 - Her daughters have promised her vote to the guard in return for pensions. The captain offers her a last hearing if she will rise once more.
 - Her husband has come back as one of the carriers. He remembers her and is racing upstairs to ask her to wait.
 - A crack in her jar lets the next queen's water through. The neighbour will have to miss the wedding of her last living son.
 
 ## A measure for Arka
 The Market of Props | 4 | 1
-Spear Aunt Arka's tower throws the shadow of a much taller one. The masons keep her off the roof. At noon {master} wants {name} to measure the missing floors from the market before Arka tries the sheer outside wall.
+Spear Aunt Arka wants to know how many storeys her tower would need to cast such a long shadow. The masons won't let her on the roof. At noon {master} wants {name} to measure the shadow from the market and work it out before Arka climbs the sheer wall.
 - The High Queen pays the masons to keep a hidden tenant safe. They offer to open the stair if Arka comes up blindfolded.
 - The extra storeys stand in the shadow of the fifth tower. A mason who went in to count them this morning has come out an old man.
 - A prop seller has hung matting from the next tower to cast the extra shadow. He offers to refund the street if Arka leaves his name out of court.
 
 ## The flower runners' price
 The Flower Runners' Tank | 5 | 2
-Pushpusti sends fresh funeral strings for ever in return for a cistern at the ramp. Today the runners refuse to climb. If the flowers fail the queens will close the tank. {master} asks {name} to settle before noon.
+Pushpusti promised fresh funeral garlands for ever in exchange for a cistern at the ramp. Today the flower carriers refuse to climb and the queens will close the tank if the flowers fail to arrive. {master} asks {name} to settle the dispute before noon.
 - The Little Shoulders have filled the tank with dirty head pads for hire. Their guards have driven the runners out with sticks.
 - A princess ordered enough flowers to cover the prison wall and charged them to the treaty. The runners want her own neck under the load.
 - One runner died on the hot stair yesterday. His friends want the guard to let them use the shaded stair before they risk the climb.
@@ -178,21 +178,21 @@ Pushpusti sends fresh funeral strings for ever in return for a cistern at the ra
 # Duties
 ## Seat the real carriers first
 The Hall of the Sun Spear | 3 | 1
-The Little Shoulders rent empty pots and wet head pads to people who want the first word with a judge. Find the women with full jars and get them a hearing before the queen sinks back into hers.
+Women who carry water get to speak to the judge first. The Little Shoulders rent out empty pots and wet head pads so others can pass for carriers. Find the women with full jars and get them heard before the queen sinks back into hers.
 - The first pot is empty because the carrier gave her water to a man who collapsed on the ramp. He has come up to thank her.
 - Ravuka, who rents the pads, has paid the clerk to give his customers the bench. She offers her own stool to the oldest carrier.
 - The youngest carrier is bringing a complaint against her mother for renting her pad. Her mother has a full pot now and insists on speaking first.
 
 ## Find the potter's floor
 The Tables of Ascent | 4 | 1
-A potter's mother died leaving him the room in which he was born. A new stair has changed the numbers. Read the marriage leaves to find his door before his cousins move her funeral jar in and claim it.
+A potter inherited the room where he was born, but a new staircase has changed all the door numbers. Find his door in the marriage records before his cousins put his mother's funeral jar in the room and claim it.
 - The same bridal chamber appears twice in the rolls because the masons raised the whole floor. The cousins want the room now standing underneath as well.
 - The mother came down from her husband's high floor to give birth in the cool prison. A turnkey has lived there ever since.
 - The cousins have cut a marriage leaf out for a lamp wick. An elderly aunt knows the place but demands a bed for life before she speaks.
 
 ## Guard the visiting judges' litters
 The Flower Runners' Tank | 5 | 2
-A judge in Sindurapura freed a widower from bringing his dead mother water. The queens impounded the visiting judges' litters in reply. Keep them safe until noon when the dead mother herself will hear the judges' appeal.
+A judge in Sindurapura ruled that a widower could stop bringing water to his dead mother. In protest the queens seized the visiting judges' litters. Guard the litters until noon, when the dead mother herself will hear the judges' appeal.
 - The bearers need their wages. They are taking the poles to sell and have threatened to tip the first guard who objects into the tank.
 - One judge has hidden in his litter to avoid touching the hot spear in court. His escort have orders to fight anyone who draws the curtain.
 - The mother wants to ride home with the judges to see her son. Her daughters will chop up the litters rather than let her leave.
@@ -206,7 +206,7 @@ Families waiting for the promised carriers' floor have made beds in the market. 
 
 ## Break through the prison wall
 The Prison of the Short Oath | 8 | 3
-Atapini has offered the carriers a whole floor in the prison instead of the sealed floor above. Open the cells into rooms before dark. The first blow has sent a crack up the stone supporting the royal jars.
+The carriers can't move into the sealed floor above, so Atapini has offered them a floor of the prison. Knock through the cell walls to make rooms before dark. Mind the stone holding up the royal jars. The first blow cracked it.
 - The mason who marked the safe cuts works for the queen's grandson. He wants a collapse that will bury the stair to his master's hiding place.
 - The queens will be light enough to move when their hour ends. A second gang has orders to start on the far wall while they still sit in judgement.
 - The carriers' eldest has climbed into the crack to shore it up with her back. She demands the floor originally promised before she will come out.

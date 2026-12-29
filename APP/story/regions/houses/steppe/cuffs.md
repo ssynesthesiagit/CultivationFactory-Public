@@ -104,7 +104,7 @@ Leaves: He offers the pupil his open hand for any difference they believe still 
 # Tests
 ## A greeting in the fog
 The Pressing Line | 4 | 2
-Naran defended an avenger who killed a miner within sight of the Black Kettles' smoke by saying fog hid it. To earn a Rider's cuffs, escort the avenger to a second hearing before the cooks lay hands on him.
+An avenger killed a miner where he could see smoke from the Black Kettles. Naran argued in his defence that fog hid the smoke. The cooks are after him now, so get him safely to his second hearing to earn a Rider's cuffs.
 - The avenger wants to admit that the fog came down after the greeting. His escort on the day has drawn a bow to keep him quiet.
 - A cook carried a smoking pan after the miner to protect him. The avenger wants to know whether smoke from a pan counts before he answers.
 - The dead man's brother has the same name and has come to greet the avenger in clean white. He offers to settle the matter outside.
@@ -112,7 +112,7 @@ Naran defended an avenger who killed a miner within sight of the Black Kettles' 
 
 ## A last look at the teeth
 The Nine Halters | 6 | 2
-To close a claim between two herding families, deliver nine horses for a killing and bring both parties to the book before sunset. The dead man's sons will ride for blood in the morning if the payment falls short.
+One herding family owes another nine horses for a killing. Deliver the horses and get both families to record the settlement in the book before sunset. If the payment falls short the dead man's sons will ride out for revenge in the morning.
 - The ninth horse walks with the herd of her own accord. Her rider is dead and the law forbids anybody to catch her again.
 - The sons recognise a horse taken in the raid that killed their father. They want her back and another in her place.
 - The widow will accept eight if the youngest rider stays to help her on the road. His own mother wants the deal witnessed as a marriage.
@@ -155,7 +155,7 @@ The accused sits between the complainant and the open book. Grandmother Ulaan ha
 # Asks
 ## A clean copy for the forge
 The Paired Bags | 3 | 1
-Naran's sister married the heir to the forges of Iron Hoof and both families laid down their last blood claims at the wedding meal. Her husband wants a copy of the settlement. Make one for {master} before the smiths' courier leaves.
+When Naran's sister married the heir to the Iron Hoof forges, both families agreed at the wedding meal to forgive the last killings between them. Her husband wants a copy of that agreement. Make one for {master} before the smiths' courier leaves.
 - The couple signed while they were still tied together by the hair. The groom's father says his son's hand was pulled and refuses to recognise the signature.
 - A guest set down a hot pot on the open book. The bride's mother can recite the burnt part, including a promise to send her a new anvil.
 - The courier is the last man named in the settlement. He wants two copies because his first wife's family still send a rider after him every autumn.
@@ -169,7 +169,7 @@ The father of a man killed by mistake has come for his son's last letter. It was
 
 ## The price of teaching a hand
 The Writing Sleeve | 5 | 2
-An old woman paid to feel her dead son's hand write his name again. She felt a knife in it instead. Before she accuses the teacher of selling a false signature, {master} asks {name} to try the same line.
+An old woman paid a teacher to let her feel her dead son's hand writing his name again. Instead she felt him holding a knife. Before she accuses the teacher of faking the signature, {master} asks {name} to try writing the same name.
 - Her son signed his claim with a cut on his thumb and the knife still in his palm. He was being made to sign and his guard is listening outside.
 - The teacher lends the same dead hand to all his customers. He offers a year of lessons if {name} will name the woman's son as a knife maker.
 - The son had the paper on a saddle and was cutting a strap to free a fallen horse with his other hand. His mother wants to know who rode away on it.
@@ -177,7 +177,7 @@ An old woman paid to feel her dead son's hand write his name again. She felt a k
 # Duties
 ## Fit the thirty coats
 The Thirty Pegs | 3 | 1
-The City's singers threw back thirty blood claims entered in a second hand. Grandmother Ulaan ordered thirty white coats all the same. Have the hems turned up to fit the riders before the tailors send the bill to the singers' wagon.
+The City's singers rejected thirty claims for deaths because two people had written the entries. Grandmother Ulaan has ordered identical white coats for all thirty riders. Get the tailors to hem each coat to fit before they send the bill to the singers' wagon.
 - The tailors have sewn a different man's name into each hem. A Sleeve Reader offers a sheep to have one name read out before the ride.
 - The shortest rider is the clerk who copied all thirty claims. He wants a long coat so he can go unrecognised among the escorts.
 - The tailors will take nothing off the hems until they are paid for the thread. The singers have returned the last bill sewn into a purse containing a single copper.
@@ -191,7 +191,7 @@ A herdsman returned his hired coat with the left cuff missing. His deposit would
 
 ## Bring home the dead man's letters
 The Tent of the Great Book | 5 | 2
-The Red Door Kin answer for the cost of carrying bodies home and the Slow Camels carry their letters free. A porter has come to claim nine horses for one body. Get the letters that went with it before the porter collects.
+The Red Door Kin pay to bring the dead home, and the Slow Camels carry their letters free. A porter wants nine horses for bringing back one body. Fetch the letters that travelled with it before he collects so we can see what he's owed.
 - The man died at the wall. His last letter asks to be laid out there. The porter has carried him for twelve days against his wishes.
 - A clerk changed the freight charge from nine sheep to nine horses and sent his brother to collect. The porter has the clean copy and a knife at his back.
 - A dead avenger's right hand signed for the delivery. The porters are afraid to untie the man until a copyist shows them how he did it.

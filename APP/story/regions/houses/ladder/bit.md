@@ -105,7 +105,7 @@ Leaves: He asks the pupil what the lessons were worth, takes the first sum they 
 # Tests
 ## A mule for the night post
 The Mountain Street | 4 | 1
-To win a Buying Factor's sleeve, buy a beast for the night post with thirty silver. A new rider sets out at dusk with a summons for the frontier and needs a mule that knows the mountain stair in the dark.
+A new post rider must carry a summons to the frontier at dusk. He needs a mule that knows the mountain stairs in the dark. Buy him one with thirty silver and you'll earn the right to wear a Buying Factor's sleeve.
 - The mule trained for this run will follow a lamp anywhere. The men the summons names have been seen on the high path with lanterns.
 - There are only plain mules left. A dealer will send a guide along, the last man put off the post for reading other people's letters.
 - The mule that knows the stair is standing in the wrong stall. A widow has bought her for the price of a worn plough beast and means to keep her.
@@ -163,7 +163,7 @@ The woman who taught {master} to drive died owing the inn for her keep. The innk
 
 ## A hand to bargain with
 The Sleeve Stalls | 4 | 1
-An old friend of {master} lost the use of both hands in the service of the post. Today he must sell his riding mule to pay his rent. Take his place in the sleeve and get him enough to stay through winter.
+An old friend of {master} lost the use of both hands working for the post. He must sell his riding mule today, and here people bargain by hand inside a sleeve. Do the bargaining for him and get enough to pay his rent through winter.
 - The only bidder is his landlord. He names the rent to the copper and expects the old man to pay for the sleeve as well.
 - The mule has knelt beside the old man's chair so that he can mount. He begs {name} to run the price up until nobody can afford her.
 - A stranger offers twice the rent if he can take the old man's rounds as well. He wants the letters one soldier's wife has been writing to another soldier.
@@ -178,21 +178,21 @@ A soldier who saved the life of {master} is serving beyond the ditch. He has sen
 # Duties
 ## Feed the waiting riders
 The Gallows Griddle | 2 | 1
-The riders have first call on Fengkou flour because Ding lent the millers four hundred mules after the siege. Today the flour has come to the bank in a locked chest. Get it out before the afternoon post leaves hungry.
+The post riders will go hungry this afternoon unless you get their flour out of a locked chest at the bank before they leave. They're entitled to the first flour from Fengkou because Ding lent the millers four hundred mules after the siege.
 - The millers have pledged this flour to the bank for a loan. The priest will let the riders have it if another house stands surety for the debt.
 - The spirit who owns the bank floor has taken the key in place of overdue rent. He will trade for a stack of hot cakes delivered before the riders eat.
 - The chest belongs to a bride. Her father hid the flour under her dresses to save the pass toll. The collectors are at the bank door and the wedding starts in an hour.
 
 ## Separate the two bargains
 The Long Counter | 3 | 1
-A drover says he got twenty silver for a mule that cost the buyer twenty-three. The broker who held out his sleeve has gone to dinner. Recover the missing three silver before the drover goes home short of a week's hire.
+A drover is short a week's wages. The buyer paid twenty-three silver for his mule, but the drover got only twenty and the broker who handled the bargain has gone to dinner. Recover the missing three before the drover goes home.
 - The buyer gave the three silver to the broker to keep quiet about a fault on the far flank. He wants the mule for a second sale this afternoon.
 - The broker has passed the silver to the priest's senior cashier. The cashier teaches the Cuff Cutters to agree two prices and uses the difference to pay interest on the magistrate's secret loan.
 - The drover agreed to the full price. He wants his creditors to think the broker cheated him so his wife can keep the three silver for the winter.
 
 ## Get the warrant across
 The Remount Stair | 6 | 2
-A Lingjiao dealer paid singers to lift planks under tea carts at Tiesuo. Now the monks bar our trains. Find a rider they will let across the bridge with a warrant freeing the chief witness before he goes to the mines.
+Our chief witness will go to the mines unless a rider gets the order for his release across Tiesuo bridge in time. The monks bar our caravans because a Lingjiao dealer paid singers to lift planks under tea carts. Find a rider they'll let through.
 - The witness is a carter who saw the dealer pay the singers. Two riders in the yard have orders to kill whoever carries the warrant.
 - A monk buying grain here will carry the order himself if {name} tells him which house shelters the dealer. Ding has sworn to protect the man.
 - The witness's sister stole the seal to write the order. She offers the seal to {name} if they find a rider willing to swear the magistrate sent him.
@@ -206,7 +206,7 @@ A regiment has come to take the best mountain mules at the old army price. The d
 
 ## Bring home the second pay
 The Old Ditch | 8 | 3
-The man who brings the frontier pay out of the ditch has brought silver for a second garrison. Take it to the priest for marking. Riders on both banks claim the money and each side has orders to shoot thieves.
+The man who carries the frontier pay out of the ditch has brought enough silver for a second garrison. Take the extra silver to the priest to have it marked. Riders on both banks say it's theirs, and both have orders to shoot thieves.
 - Ding's wife commands the frontier guard. She has come to stop payment on the other side until Ding tells her which army he wants her to fight.
 - The man in the ditch has packed the silver on a mule trained to come to a whistle. A rider is climbing the bank with a whistle between his teeth.
 - Both captains have orders in Ding's own hand. One offers an escort back to the bank. The other warns {name} that the priest is paying men to kill Ding tonight.

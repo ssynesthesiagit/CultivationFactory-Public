@@ -109,7 +109,7 @@ Leaves: She wishes them good fortune on the road and sends a shower after them a
 # Tests
 ## A sound pair of legs
 The Returning Bridge | 5 | 2
-To earn a speaking part, take over the puppet of a fugitive halfway across the bridge. Keep his limp steady so the audience cannot tell when the players change. The magistrate pays for any likeness that helps catch him.
+The magistrate pays for any likeness that helps catch a fugitive, and the players have made a puppet of him. Earn a speaking part by taking over the puppet halfway across the bridge. Keep the limp exactly the same so nobody spots the change of hands.
 - The fugitive has been sitting in the pit for two nights. He begs for a change of limp before the magistrate's runner arrives.
 - The returning player has strapped her crooked fingers to the rods to keep her grip. Undoing the straps will take the whole crossing.
 - The puppet has learnt what happens to the man at the end of the play. It throws its rods into the gully and runs.
@@ -117,7 +117,7 @@ To earn a speaking part, take over the puppet of a fugitive halfway across the b
 
 ## A full house on credit
 The White Calico | 7 | 3
-To win the lamp, play the last act of The Landlord of the Rain for the tailors before midnight. They will forgive two hundred years of bills if every tailor stays for the last line. Otherwise they take the costumes.
+The players owe the tailors two hundred years' worth of bills. Win the lamp by performing the last act of The Landlord of the Rain for them before midnight. If every tailor stays to hear the last line they'll forgive the debt, otherwise they'll take the costumes.
 - The tailors take back a yard of cloth at every change of scene. By the drowning there will be just enough screen left for a hat.
 - The Landlord refuses to come out of his little room. He wants a tailor to mend the hole in his umbrella first.
 - A rival troupe promises the tailors double the debt if they leave early. The youngest tailor needs his share tonight to save his shop.
@@ -203,14 +203,14 @@ The travelling players need both hands to keep the blue silk river stretched tig
 
 ## Take a bow for two
 The White Calico | 5 | 2
-A woman's travelling puppet married a merchant in her name whilst she stayed home. Tonight he has come for his bride. Work both her puppets through their wedding bows so he can recognise his wife before he takes the woman herself.
+A merchant has come for his bride, but he married a travelling puppet acting for a woman who stayed home. Make both her puppets perform their wedding bows tonight so he can recognise the one he married before he takes the woman herself.
 - Both puppets know the bow. The merchant admits he bought two wedding feasts and demands his money back for one.
 - The travelling puppet refuses to bow until the merchant pays the woman the price he promised for her shop.
 - The woman married him herself to escape her debts. Her puppet offers to take her place if she gives it her ring.
 
 ## Bring the Landlord home
 The Landlord's Lodging | 8 | 3
-For two hundred years the same puppet has played the villain in The Landlord of the Rain. Tonight his umbrella came on alone. Find him before the tenants drown his collector or the crowd will demand its money back.
+The puppet who plays the villain in The Landlord of the Rain has missed his first entrance in two hundred years. Only his umbrella appeared. Find him before the scene where the tenants drown his rent collector or the audience will want its money back.
 - He is up the hill collecting real rain in the folds of his gown. The gully has run dry and a crowd below has put a price on the first drop.
 - The travelling players have put him up for a night in the town where his original lived. He wants a day to see what became of the tenants.
 - He is in the pit with a ticket. He wants to hear the end of the play from this side and has brought a figure of {name} to collect in his place.
