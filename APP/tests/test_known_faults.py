@@ -130,7 +130,7 @@ def test_one_secondary_skips_a_success_even_if_it_dealt_damage():
     a = next(a for a in f.e.action_catalog.values() if a.owner_id == ME)
     f.e._active_intent = f._intent(ME, FOE)
     ctx = tx.Context(f.e, f.me, a, f.e._active_intent, {}, [f.ally, f.foe], None,
-                     {'_secondary': {'type': 'condition', 'condition': 'prone', 'applies_to': 'target'}})
+                     {'_secondary': [({'type': 'condition', 'condition': 'prone', 'applies_to': 'target'}, {})]})
     f.foe.saving_throws['WIS'], f.ally.saving_throws['WIS'] = -40, 40
     tx.block_save(ctx, {'ability': 'wis', 'applies_to': 'creatures_in_area', 'on_success': [{'type': 'half_damage'}],
                         'on_fail': [{'type': 'damage', 'flat': 8, 'damage_types': ['fire'], 'applies_to': 'target'}]})

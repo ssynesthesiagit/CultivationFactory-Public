@@ -226,8 +226,8 @@
    {
     "type": "on_event",
     "event": "creature_save_failed",
-    "by": "self",
-    "on": "enemy",
+    "by": "any",
+    "on": "any",
     "limit": "once_per_round",
     "subject": "marked beauty mark",
     "abilities": [
@@ -2032,9 +2032,9 @@
     "who": "ally",
     "count": "any",
     "choose": false,
-    "exclude_self": true,
     "sight": false,
     "range_ft": null,
+    "each": true,
     "requires_state": "inside $territory",
     "effects": [
      {
@@ -2099,7 +2099,8 @@
        }
       ]
      }
-    ]
+    ],
+    "exclude_self": true
    }
   ],
   "options": []
@@ -5617,12 +5618,24 @@
    "economy": "reaction",
    "trigger": "A Resonance Marked creature within 60 feet moves at least 15 feet, teleports, or is forcibly moved",
    "requirement": null,
-   "trigger_reading": {
-    "kind": "moved",
-    "range_ft": 60,
-    "min_move_ft": 15,
-    "requires_mark": "Resonance"
-   }
+   "trigger_reading": [
+    {
+     "kind": "moved",
+     "range_ft": 60,
+     "min_move_ft": 15,
+     "requires_mark": "Resonance"
+    },
+    {
+     "kind": "teleported",
+     "range_ft": 60,
+     "requires_mark": "Resonance"
+    },
+    {
+     "kind": "displaced",
+     "range_ft": 60,
+     "requires_mark": "Resonance"
+    }
+   ]
   },
   "cost": [
    [
@@ -6011,7 +6024,6 @@
    {
     "name": "Black Current: slip the hold",
     "economy": "no_action",
-    "use_limit": "once_per_turn",
     "activation": {
      "economy": "no_action",
      "needs": "grappled|restrained"
@@ -6149,10 +6161,34 @@
         "expires_on": "START_OF_SOURCE_NEXT_TURN"
        },
        {
-        "type": "forced_movement",
-        "applies_to": "target",
-        "direction": "away",
-        "distance_ft": 10
+        "type": "choose_effects",
+        "name": "Hostile Banks",
+        "count": 1,
+        "allow_decline": false,
+        "options": [
+         {
+          "label": "Push 10 feet",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "direction": "away",
+            "distance_ft": 10
+           }
+          ]
+         },
+         {
+          "label": "Pull 10 feet",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "direction": "toward",
+            "distance_ft": 10
+           }
+          ]
+         }
+        ]
        }
       ],
       "on_success": [
@@ -6187,7 +6223,8 @@
     ],
     "limit": "once_per_round",
     "once_group": "procession_of_the_black_river.1",
-    "applies_to": "area"
+    "applies_to": "area",
+    "each_target": true
    },
    {
     "type": "on_event",
@@ -7207,8 +7244,7 @@
       "effects": [
        {
         "type": "spatial_absence",
-        "duration": "minutes",
-        "amount": 1,
+        "duration": "until_removed",
         "repeat_save": {
          "ability": "CHA",
          "when": "end",
@@ -7239,14 +7275,14 @@
           "applies_to": "target",
           "flat": -10,
           "on": "walk",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "START_OF_HOLDER_NEXT_TURN",
           "option": "Heavy Soul",
           "menu": "spiritual_pressure_pair"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "START_OF_HOLDER_NEXT_TURN",
           "option": "Stilled Intent",
           "menu": "spiritual_pressure_pair"
          },
@@ -7261,7 +7297,7 @@
            }
           },
           "on": "its next attack roll",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "START_OF_HOLDER_NEXT_TURN",
           "option": "Shaken Purpose",
           "menu": "spiritual_pressure_pair"
          },
@@ -7269,7 +7305,7 @@
           "type": "held_at_distance",
           "applies_to": "target",
           "mode": "closer",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "START_OF_HOLDER_NEXT_TURN",
           "option": "Repelled Heart",
           "menu": "spiritual_pressure_pair"
          },
@@ -7289,7 +7325,7 @@
            ]
           },
           "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "START_OF_HOLDER_NEXT_TURN",
           "option": "Opened Spirit",
           "menu": "spiritual_pressure_pair"
          }
@@ -7304,8 +7340,7 @@
       "effects": [
        {
         "type": "spatial_absence",
-        "duration": "minutes",
-        "amount": 1,
+        "duration": "until_removed",
         "repeat_save": {
          "ability": "CHA",
          "when": "end",
@@ -7336,14 +7371,14 @@
           "applies_to": "target",
           "flat": -10,
           "on": "walk",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "START_OF_HOLDER_NEXT_TURN",
           "option": "Heavy Soul",
           "menu": "spiritual_pressure_pair"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "START_OF_HOLDER_NEXT_TURN",
           "option": "Stilled Intent",
           "menu": "spiritual_pressure_pair"
          },
@@ -7358,7 +7393,7 @@
            }
           },
           "on": "its next attack roll",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "START_OF_HOLDER_NEXT_TURN",
           "option": "Shaken Purpose",
           "menu": "spiritual_pressure_pair"
          },
@@ -7366,7 +7401,7 @@
           "type": "held_at_distance",
           "applies_to": "target",
           "mode": "closer",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "START_OF_HOLDER_NEXT_TURN",
           "option": "Repelled Heart",
           "menu": "spiritual_pressure_pair"
          },
@@ -7386,7 +7421,7 @@
            ]
           },
           "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "START_OF_HOLDER_NEXT_TURN",
           "option": "Opened Spirit",
           "menu": "spiritual_pressure_pair"
          }
@@ -8698,7 +8733,9 @@
         ]
        }
       ],
-      "sight": false
+      "sight": false,
+      "range_from_user": false,
+      "requires_state": "inside thousand year lantern"
      }
     ],
     "applies_to": "area"
@@ -8742,7 +8779,7 @@
     "use_limit": "once per scene",
     "range": {
      "kind": "feet",
-     "feet": 30
+     "feet": 330
     },
     "activation": {
      "economy": "action",
@@ -9900,13 +9937,15 @@
     ],
     "on_success": []
    }
-  ]
+  ],
+  "requires_hearing": true
  },
  "tianxia.tradition.spirit.choir_of_the_unopened_eye.feature.hymn_of_stillness": {
   "activation": {
    "economy": "action",
    "trigger": null,
-   "requirement": null
+   "requirement": null,
+   "needs_target": "hears|marked Witness Note"
   },
   "cost": [
    [
@@ -10107,7 +10146,6 @@
     ]
    }
   ],
-  "requires_hearing": true,
   "while_active": [
    {
     "name": "Sustained Refrain",
@@ -10417,8 +10455,8 @@
    {
     "type": "zone",
     "name": "Threshold Notation",
-    "at_once": "pb",
-    "applies_to": "area"
+    "applies_to": "area",
+    "at_once": "pb"
    }
   ],
   "modifier": {
@@ -12511,14 +12549,14 @@
     ],
     "subject": [
      "marked False North",
-     "not marked Pole"
+     "not marked Original Pole"
     ],
     "effects": [
      {
       "type": "extra_targets",
       "count": 1,
       "who": "hostile",
-      "bearing_mark": "Pole",
+      "bearing_mark": "Original Pole",
       "range_ft": null,
       "effects": [
        {
@@ -13008,6 +13046,15 @@
      {
       "type": "mark",
       "mark": "Pole",
+      "applies_to": "target",
+      "exclusive": true,
+      "duration": {
+       "kind": "until_removed"
+      }
+     },
+     {
+      "type": "mark",
+      "mark": "Original Pole",
       "applies_to": "target",
       "exclusive": true,
       "duration": {
@@ -13628,6 +13675,29 @@
               "expires_on": "END_OF_HOLDER_NEXT_TURN"
              }
             ]
+           },
+           {
+            "label": "Opened Spirit",
+            "effects": [
+             {
+              "type": "disadvantage",
+              "applies_to": "target",
+              "roll_target": {
+               "kind": "save",
+               "next": true,
+               "abilities": [
+                "INT",
+                "WIS",
+                "CHA"
+               ],
+               "against": [
+                "category:spirit_feature"
+               ]
+              },
+              "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
+              "expires_on": "END_OF_HOLDER_NEXT_TURN"
+             }
+            ]
            }
           ]
          }
@@ -14176,10 +14246,24 @@
       ],
       "effects": [
        {
-        "type": "gain_resource",
-        "resource_id": "resource:named.dream_morsel",
-        "amount": 1,
-        "applies_to": "self"
+        "type": "if_not_marked",
+        "mark": "Morsel taken",
+        "effects": [
+         {
+          "type": "gain_resource",
+          "resource_id": "resource:named.dream_morsel",
+          "applies_to": "self",
+          "flat": 1
+         },
+         {
+          "type": "mark",
+          "mark": "Morsel taken",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_removed"
+          }
+         }
+        ]
        }
       ]
      },
@@ -14343,10 +14427,24 @@
       ],
       "effects": [
        {
-        "type": "gain_resource",
-        "resource_id": "resource:named.dream_morsel",
-        "amount": 1,
-        "applies_to": "self"
+        "type": "if_not_marked",
+        "mark": "Morsel taken",
+        "effects": [
+         {
+          "type": "gain_resource",
+          "resource_id": "resource:named.dream_morsel",
+          "applies_to": "self",
+          "flat": 1
+         },
+         {
+          "type": "mark",
+          "mark": "Morsel taken",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_removed"
+          }
+         }
+        ]
        }
       ]
      },
@@ -14589,7 +14687,8 @@
        "Heavy Soul",
        "Stilled Intent",
        "Shaken Purpose",
-       "Repelled Heart"
+       "Repelled Heart",
+       "Opened Spirit"
       ],
       "default": [
        "Heavy Soul"
@@ -14633,6 +14732,26 @@
       "mode": "closer",
       "expires_on": "END_OF_HOLDER_NEXT_TURN",
       "option": "Repelled Heart",
+      "menu": "spiritual_pressure"
+     },
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "save",
+       "next": true,
+       "abilities": [
+        "INT",
+        "WIS",
+        "CHA"
+       ],
+       "against": [
+        "category:spirit_feature"
+       ]
+      },
+      "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
+      "expires_on": "END_OF_HOLDER_NEXT_TURN",
+      "option": "Opened Spirit",
       "menu": "spiritual_pressure"
      }
     ]
@@ -14859,7 +14978,14 @@
     "on": "enemy",
     "mark": "Nightmare Scar",
     "of": [
-     "path_feature"
+     "tianxia.path.spirit_awakening.feature.mind_spike",
+     "tianxia.path.spirit_awakening.feature.domain_pressure",
+     "tianxia.tradition.spirit.dream_eater.feature.a_taste_of_waking",
+     "tianxia.tradition.spirit.dream_eater.feature.dream_eater_ascension",
+     "tianxia.tradition.spirit.dream_eater.feature.dream_walker",
+     "tianxia.tradition.spirit.dream_eater.feature.eat_the_hour_before_dawn",
+     "tianxia.tradition.spirit.dream_eater.feature.nightmare_touch",
+     "tianxia.tradition.spirit.dream_eater.feature.sleeping_curse"
     ],
     "effects": [
      {
@@ -15749,7 +15875,6 @@
       "range_from_user": false,
       "within_ft_of_first": 30,
       "exclude_first": true,
-      "exclude_self": true,
       "effects": [
        {
         "type": "save",
@@ -16328,7 +16453,7 @@
        "Living Entry: the failure",
        "Living Entry: the save"
       ],
-      "entry": "$event:sequence",
+      "entry": "$event:source_id",
       "separate": true
      }
     ]
@@ -16507,10 +16632,6 @@
     },
     "use_limit": "once per turn",
     "once_group": "rewrite_margin",
-    "range": {
-     "kind": "feet",
-     "feet": 60
-    },
     "target": {
      "text": "A Recorded Soul",
      "any_side": true,
@@ -16579,10 +16700,6 @@
     },
     "use_limit": "once per turn",
     "once_group": "rewrite_margin",
-    "range": {
-     "kind": "feet",
-     "feet": 60
-    },
     "target": {
      "text": "A Recorded Soul",
      "any_side": true,
@@ -16640,10 +16757,6 @@
     },
     "use_limit": "once per turn",
     "once_group": "rewrite_margin",
-    "range": {
-     "kind": "feet",
-     "feet": 60
-    },
     "target": {
      "text": "A Recorded Soul",
      "any_side": true,
@@ -16701,10 +16814,6 @@
     },
     "use_limit": "once per turn",
     "once_group": "rewrite_margin",
-    "range": {
-     "kind": "feet",
-     "feet": 60
-    },
     "target": {
      "text": "A Recorded Soul",
      "any_side": true,
@@ -16747,6 +16856,63 @@
       "applies_to": "target",
       "reroll": true,
       "separate": true
+     }
+    ]
+   },
+   {
+    "name": "Rewrite the Margin: cast again",
+    "economy": "no_action",
+    "duration": {
+     "kind": "instant"
+    },
+    "use_limit": "once per turn",
+    "once_group": "rewrite_margin",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "text": "A Recorded Soul",
+     "any_side": true,
+     "requires_mark": "Living Entry: lost concentration"
+    },
+    "options": [
+     {
+      "label": "Keep it within you",
+      "needs": [
+       "chronicle_internal"
+      ],
+      "cost": [
+       [
+        {
+         "resource": "resonance",
+         "amount": 5
+        }
+       ]
+      ]
+     },
+     {
+      "label": "Set it beside you",
+      "needs": [
+       "chronicle_external"
+      ],
+      "cost": [
+       [
+        {
+         "resource": "resonance",
+         "amount": 4
+        }
+       ]
+      ]
+     }
+    ],
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Living Entry: lost concentration",
+      "applies_to": "target",
+      "separate": true,
+      "recast": true
      }
     ]
    }
@@ -17043,6 +17209,14 @@
         ],
         "select": "any",
         "count": "all"
+       },
+       {
+        "type": "mark",
+        "mark": "Echo Entry",
+        "duration": {
+         "kind": "scene"
+        },
+        "applies_to": "self"
        }
       ]
      }
@@ -17060,7 +17234,6 @@
     ],
     "on": "any",
     "to": "actor",
-    "least": 10,
     "effects": [
      {
       "type": "choose_effects",
@@ -17737,29 +17910,10 @@
   "effects": [
    {
     "type": "on_event",
-    "event": "missed",
-    "by": "self",
-    "of": [
-     "tianxia.tradition.spirit.echo_step_disciple.feature.three_step_soul_execution"
-    ],
-    "effects": [
-     {
-      "type": "mark",
-      "mark": "Unspent Footfall",
-      "applies_to": "target",
-      "duration": {
-       "kind": "until_end_of_your_next_turn"
-      }
-     }
-    ]
-   },
-   {
-    "type": "on_event",
     "event": "moved",
     "by": "enemy",
     "subject": [
-     "marked Unspent Footfall",
-     "near 5 echo position",
+     "near origin 5 Unspent Footfall",
      "not inside echo position"
     ],
     "effects": [
@@ -17775,7 +17929,8 @@
          {
           "type": "spend_mark",
           "mark": "Unspent Footfall",
-          "applies_to": "target"
+          "applies_to": "target",
+          "consume_origin": true
          },
          {
           "type": "save",
@@ -17786,7 +17941,8 @@
            {
             "type": "speed",
             "applies_to": "target",
-            "duration": "until_end_of_turn"
+            "duration": "until_end_of_turn",
+            "becomes": 0
            },
            {
             "type": "mark",
@@ -17810,10 +17966,34 @@
        }
       ]
      }
-    ]
+    ],
+    "limit": "once_per_turn_per_target",
+    "once_group": "blade_hum"
    }
   ],
-  "options": []
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.tradition.spirit.echo_step_disciple.feature.three_step_soul_execution"
+    ],
+    "rows": {
+     "each_area": {
+      "keep_on_miss": [
+       {
+        "type": "mark",
+        "mark": "Unspent Footfall",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        },
+        "keep_origin": true
+       }
+      ]
+     }
+    }
+   }
+  ]
  },
  "tianxia.tradition.spirit.echo_step_disciple.feature.afterimage_edge": {
   "activation": {
@@ -18096,7 +18276,7 @@
     "by": "enemy",
     "on": "any",
     "subject": "inside echo position",
-    "limit": "turn_per_target",
+    "limit": "once_per_turn_per_target",
     "effects": [
      {
       "type": "choose_effects",
@@ -18149,7 +18329,8 @@
        }
       ]
      }
-    ]
+    ],
+    "once_group": "blade_hum"
    }
   ]
  },
@@ -18791,192 +18972,194 @@
      },
      {
       "type": "same_effects",
-      "of": "tianxia.path.spirit_awakening.feature.mind_spike"
-     },
-     {
-      "type": "maximize",
-      "damage_types": [
-       "psychic"
+      "of": "tianxia.path.spirit_awakening.feature.mind_spike",
+      "add_on_fail": [
+       {
+        "type": "maximize",
+        "damage_types": [
+         "psychic"
+        ]
+       },
+       {
+        "type": "save",
+        "ability": "cha",
+        "dc": "technique_save_dc",
+        "save_categories": [
+         "spirit_feature"
+        ],
+        "on_fail": [
+         {
+          "type": "choose_effects",
+          "name": "The Final Edge",
+          "count": 2,
+          "options": [
+           {
+            "label": "No Reactions",
+            "effects": [
+             {
+              "type": "reaction_denied",
+              "applies_to": "target",
+              "expires_on": "END_OF_SOURCE_NEXT_TURN"
+             }
+            ]
+           },
+           {
+            "label": "Speed 0",
+            "effects": [
+             {
+              "type": "speed",
+              "becomes": 0,
+              "applies_to": "target",
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+             }
+            ]
+           },
+           {
+            "label": "No healing",
+            "effects": [
+             {
+              "type": "healing_reduction",
+              "amount": "none",
+              "applies_to": "target",
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+             }
+            ]
+           },
+           {
+            "label": "End one movement or concealment effect",
+            "effects": [
+             {
+              "type": "end_effect",
+              "applies_to": "target",
+              "conditions": [
+               "invisible",
+               "hidden",
+               "fly",
+               "speed"
+              ],
+              "select": "any",
+              "count": 1,
+              "by_cl_gap": [
+               [
+                1,
+                "end"
+               ]
+              ]
+             }
+            ]
+           },
+           {
+            "label": "Prone",
+            "effects": [
+             {
+              "type": "condition",
+              "applies_to": "target",
+              "condition": "prone"
+             }
+            ]
+           },
+           {
+            "label": "Moved 20 feet",
+            "effects": [
+             {
+              "type": "forced_movement",
+              "applies_to": "target",
+              "direction": "any",
+              "distance_ft": 20
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "choose_effects",
+          "name": "The Final Edge",
+          "count": 1,
+          "options": [
+           {
+            "label": "No Reactions",
+            "effects": [
+             {
+              "type": "reaction_denied",
+              "applies_to": "target",
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+             }
+            ]
+           },
+           {
+            "label": "Speed 0",
+            "effects": [
+             {
+              "type": "speed",
+              "becomes": 0,
+              "applies_to": "target",
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+             }
+            ]
+           },
+           {
+            "label": "No healing",
+            "effects": [
+             {
+              "type": "healing_reduction",
+              "amount": "none",
+              "applies_to": "target",
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+             }
+            ]
+           },
+           {
+            "label": "End one movement or concealment effect",
+            "effects": [
+             {
+              "type": "end_effect",
+              "applies_to": "target",
+              "conditions": [
+               "invisible",
+               "hidden",
+               "fly",
+               "speed"
+              ],
+              "select": "any",
+              "count": 1,
+              "by_cl_gap": [
+               [
+                1,
+                "end"
+               ]
+              ]
+             }
+            ]
+           },
+           {
+            "label": "Prone",
+            "effects": [
+             {
+              "type": "condition",
+              "applies_to": "target",
+              "condition": "prone"
+             }
+            ]
+           },
+           {
+            "label": "Moved 20 feet",
+            "effects": [
+             {
+              "type": "forced_movement",
+              "applies_to": "target",
+              "direction": "any",
+              "distance_ft": 20
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "applies_to": "target"
+       }
       ]
-     },
-     {
-      "type": "save",
-      "ability": "cha",
-      "dc": "technique_save_dc",
-      "save_categories": [
-       "spirit_feature"
-      ],
-      "on_fail": [
-       {
-        "type": "choose_effects",
-        "name": "The Final Edge",
-        "count": 2,
-        "options": [
-         {
-          "label": "No Reactions",
-          "effects": [
-           {
-            "type": "reaction_denied",
-            "applies_to": "target",
-            "expires_on": "END_OF_SOURCE_NEXT_TURN"
-           }
-          ]
-         },
-         {
-          "label": "Speed 0",
-          "effects": [
-           {
-            "type": "speed",
-            "becomes": 0,
-            "applies_to": "target",
-            "expires_on": "START_OF_TARGET_NEXT_TURN"
-           }
-          ]
-         },
-         {
-          "label": "No healing",
-          "effects": [
-           {
-            "type": "healing_reduction",
-            "amount": "none",
-            "applies_to": "target",
-            "expires_on": "START_OF_TARGET_NEXT_TURN"
-           }
-          ]
-         },
-         {
-          "label": "End one movement or concealment effect",
-          "effects": [
-           {
-            "type": "end_effect",
-            "applies_to": "target",
-            "conditions": [
-             "invisible",
-             "hidden",
-             "fly",
-             "speed"
-            ],
-            "select": "any",
-            "count": 1,
-            "by_cl_gap": [
-             [
-              1,
-              "end"
-             ]
-            ]
-           }
-          ]
-         },
-         {
-          "label": "Prone",
-          "effects": [
-           {
-            "type": "condition",
-            "applies_to": "target",
-            "condition": "prone"
-           }
-          ]
-         },
-         {
-          "label": "Moved 20 feet",
-          "effects": [
-           {
-            "type": "forced_movement",
-            "applies_to": "target",
-            "direction": "any",
-            "distance_ft": 20
-           }
-          ]
-         }
-        ]
-       }
-      ],
-      "on_success": [
-       {
-        "type": "choose_effects",
-        "name": "The Final Edge",
-        "count": 1,
-        "options": [
-         {
-          "label": "No Reactions",
-          "effects": [
-           {
-            "type": "reaction_denied",
-            "applies_to": "target",
-            "expires_on": "START_OF_TARGET_NEXT_TURN"
-           }
-          ]
-         },
-         {
-          "label": "Speed 0",
-          "effects": [
-           {
-            "type": "speed",
-            "becomes": 0,
-            "applies_to": "target",
-            "expires_on": "START_OF_TARGET_NEXT_TURN"
-           }
-          ]
-         },
-         {
-          "label": "No healing",
-          "effects": [
-           {
-            "type": "healing_reduction",
-            "amount": "none",
-            "applies_to": "target",
-            "expires_on": "START_OF_TARGET_NEXT_TURN"
-           }
-          ]
-         },
-         {
-          "label": "End one movement or concealment effect",
-          "effects": [
-           {
-            "type": "end_effect",
-            "applies_to": "target",
-            "conditions": [
-             "invisible",
-             "hidden",
-             "fly",
-             "speed"
-            ],
-            "select": "any",
-            "count": 1,
-            "by_cl_gap": [
-             [
-              1,
-              "end"
-             ]
-            ]
-           }
-          ]
-         },
-         {
-          "label": "Prone",
-          "effects": [
-           {
-            "type": "condition",
-            "applies_to": "target",
-            "condition": "prone"
-           }
-          ]
-         },
-         {
-          "label": "Moved 20 feet",
-          "effects": [
-           {
-            "type": "forced_movement",
-            "applies_to": "target",
-            "direction": "any",
-            "distance_ft": 20
-           }
-          ]
-         }
-        ]
-       }
-      ],
-      "applies_to": "target"
      },
      {
       "type": "end_effect",
@@ -19376,7 +19559,6 @@
      "marked resonance",
      "not marked pursuit mark"
     ],
-    "limit": "once_per_turn",
     "effects": [
      {
       "type": "paid_option",
@@ -19552,7 +19734,8 @@
        "of": [
         "weapon",
         "unarmed",
-        "tianxia.tradition.spirit.echo_step_disciple.feature.three_step_soul_execution"
+        "tianxia.tradition.spirit.echo_step_disciple.feature.three_step_soul_execution",
+        "tianxia.path.spirit_awakening.feature.mind_spike"
        ],
        "uses_up": true,
        "then": [
@@ -19775,13 +19958,13 @@
                {
                 "type": "reaction_denied",
                 "applies_to": "target",
-                "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                "expires_on": "END_OF_SOURCE_NEXT_TURN"
                },
                {
                 "type": "speed",
                 "applies_to": "target",
                 "halved": true,
-                "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                "expires_on": "END_OF_SOURCE_NEXT_TURN"
                },
                {
                 "type": "disadvantage",
@@ -19797,7 +19980,7 @@
                 },
                 "on": "its next saves",
                 "harmful": true,
-                "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                "expires_on": "END_OF_SOURCE_NEXT_TURN"
                }
               ],
               "on_success": [
@@ -19961,13 +20144,13 @@
                  {
                   "type": "reaction_denied",
                   "applies_to": "target",
-                  "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                  "expires_on": "END_OF_SOURCE_NEXT_TURN"
                  },
                  {
                   "type": "speed",
                   "applies_to": "target",
                   "halved": true,
-                  "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                  "expires_on": "END_OF_SOURCE_NEXT_TURN"
                  },
                  {
                   "type": "disadvantage",
@@ -19983,7 +20166,7 @@
                   },
                   "on": "its next saves",
                   "harmful": true,
-                  "expires_on": "START_OF_SOURCE_NEXT_TURN"
+                  "expires_on": "END_OF_SOURCE_NEXT_TURN"
                  }
                 ],
                 "on_success": [
@@ -20227,7 +20410,10 @@
      }
     ],
     "limit": "once_per_round",
-    "applies_to": "enemies_in_area"
+    "applies_to": "enemies_in_area",
+    "each_creature": "actor",
+    "subject": "inside court of equal heaven",
+    "least": "pb"
    },
    {
     "type": "on_event",
@@ -20254,7 +20440,9 @@
      }
     ],
     "limit": "once_per_round",
-    "applies_to": "enemies_in_area"
+    "applies_to": "enemies_in_area",
+    "each_creature": "actor",
+    "subject": "inside court of equal heaven"
    },
    {
     "type": "on_event",
@@ -20277,7 +20465,9 @@
       "applies_to": "target"
      }
     ],
-    "applies_to": "enemies_in_area"
+    "applies_to": "enemies_in_area",
+    "each_creature": "actor",
+    "subject": "inside court of equal heaven"
    },
    {
     "type": "on_event",
@@ -20300,7 +20490,9 @@
       "applies_to": "target"
      }
     ],
-    "applies_to": "enemies_in_area"
+    "applies_to": "enemies_in_area",
+    "each_creature": "actor",
+    "subject": "inside court of equal heaven"
    },
    {
     "type": "on_event",
@@ -20323,7 +20515,9 @@
       "applies_to": "target"
      }
     ],
-    "applies_to": "enemies_in_area"
+    "applies_to": "enemies_in_area",
+    "each_creature": "actor",
+    "subject": "inside court of equal heaven"
    },
    {
     "type": "on_event",
@@ -20346,7 +20540,9 @@
       "applies_to": "target"
      }
     ],
-    "applies_to": "enemies_in_area"
+    "applies_to": "enemies_in_area",
+    "each_creature": "actor",
+    "subject": "inside court of equal heaven"
    },
    {
     "type": "on_event",
@@ -20390,7 +20586,9 @@
       ]
      }
     ],
-    "applies_to": "area"
+    "applies_to": "area",
+    "each_creature": "actor",
+    "subject": "inside court of equal heaven"
    },
    {
     "type": "on_event",
@@ -20413,10 +20611,7 @@
         "label": "Whoever struck moves 15 feet",
         "effects": [
          {
-          "type": "extra_targets",
-          "count": 1,
-          "who": "ally",
-          "range_ft": 60,
+          "type": "on_doer",
           "effects": [
            {
             "type": "movement",
@@ -20424,8 +20619,7 @@
             "distance_ft": 15,
             "no_opportunity_attacks": true
            }
-          ],
-          "exclude_self": false
+          ]
          },
          {
           "type": "spend_mark",
@@ -20469,7 +20663,9 @@
       ]
      }
     ],
-    "applies_to": "area"
+    "applies_to": "area",
+    "each_creature": "actor",
+    "subject": "inside court of equal heaven"
    },
    {
     "type": "on_event",
@@ -20569,10 +20765,7 @@
           "menu": "court_pressure"
          },
          {
-          "type": "extra_targets",
-          "count": 1,
-          "who": "ally",
-          "range_ft": 60,
+          "type": "on_doer",
           "effects": [
            {
             "type": "advantage",
@@ -20589,8 +20782,7 @@
             "on": "its next INT, WIS or CHA save",
             "expires_on": "START_OF_TARGET_NEXT_TURN"
            }
-          ],
-          "exclude_self": false
+          ]
          },
          {
           "type": "spend_mark",
@@ -20602,7 +20794,9 @@
       ]
      }
     ],
-    "applies_to": "area"
+    "applies_to": "area",
+    "each_creature": "actor",
+    "subject": "inside court of equal heaven"
    },
    {
     "type": "on_event",
@@ -20837,7 +21031,8 @@
          "force"
         ],
         "applies_to": "target",
-        "on_hit_bonus": null
+        "on_hit_bonus": null,
+        "bypass_temporary_hp": "spend_impact"
        },
        {
         "type": "if_state",
@@ -20856,7 +21051,7 @@
            "psychic",
            "force"
           ],
-          "bypass_temporary_hp": true,
+          "bypass_temporary_hp": "spend_impact",
           "applies_to": "target",
           "on_hit_bonus": null
          }
@@ -20880,7 +21075,8 @@
            "force"
           ],
           "applies_to": "target",
-          "on_hit_bonus": null
+          "on_hit_bonus": null,
+          "bypass_temporary_hp": "spend_impact"
          },
          {
           "type": "choose_effects",
@@ -20939,7 +21135,8 @@
            "force"
           ],
           "applies_to": "target",
-          "on_hit_bonus": null
+          "on_hit_bonus": null,
+          "bypass_temporary_hp": "spend_impact"
          },
          {
           "type": "menu",
@@ -21354,7 +21551,8 @@
         "damage_types": [
          "psychic",
          "force"
-        ]
+        ],
+        "bypass_temporary_hp": "spend_impact"
        },
        {
         "type": "if_state",
@@ -21374,7 +21572,7 @@
            "psychic",
            "force"
           ],
-          "bypass_temporary_hp": true
+          "bypass_temporary_hp": "spend_impact"
          }
         ]
        },
@@ -21395,7 +21593,8 @@
           "damage_types": [
            "psychic",
            "force"
-          ]
+          ],
+          "bypass_temporary_hp": "spend_impact"
          },
          {
           "type": "choose_effects",
@@ -21453,7 +21652,8 @@
           "damage_types": [
            "psychic",
            "force"
-          ]
+          ],
+          "bypass_temporary_hp": "spend_impact"
          },
          {
           "type": "menu",
@@ -22299,7 +22499,8 @@
         "charmed",
         "frightened",
         "stunned",
-        "incapacitated"
+        "incapacitated",
+        "possessed"
        ]
       },
       {
@@ -22312,7 +22513,8 @@
         "charmed",
         "frightened",
         "stunned",
-        "incapacitated"
+        "incapacitated",
+        "possessed"
        ]
       }
      ],
@@ -22334,7 +22536,8 @@
        "charmed",
        "frightened",
        "stunned",
-       "incapacitated"
+       "incapacitated",
+       "possessed"
       ],
       "select": "any",
       "count": 1,
@@ -22458,7 +22661,8 @@
         "charmed",
         "frightened",
         "stunned",
-        "incapacitated"
+        "incapacitated",
+        "possessed"
        ],
        "requires_mark": "Debt: Intent"
       },
@@ -22472,7 +22676,8 @@
         "charmed",
         "frightened",
         "stunned",
-        "incapacitated"
+        "incapacitated",
+        "possessed"
        ],
        "requires_mark": "Debt: Intent"
       }
@@ -22496,7 +22701,8 @@
        "charmed",
        "frightened",
        "stunned",
-       "incapacitated"
+       "incapacitated",
+       "possessed"
       ],
       "select": "any",
       "count": 1,
@@ -22737,7 +22943,7 @@
     "event": "damaged",
     "once_group": "measure_received",
     "by": "enemy",
-    "on": "self",
+    "on": "team",
     "least": "pb",
     "effects": [
      {
@@ -22748,14 +22954,36 @@
       "duration": "special"
      }
     ],
-    "limit": "once_per_round"
+    "limit": "once_per_round",
+    "subject": "self|marked resonance",
+    "range_ft": 30
+   },
+   {
+    "type": "on_event",
+    "event": "forced_moved",
+    "once_group": "measure_received",
+    "by": "enemy",
+    "on": "team",
+    "effects": [
+     {
+      "type": "state",
+      "name": "measure_motion",
+      "label": "Measure: Motion",
+      "applies_to": "self",
+      "duration": "special"
+     }
+    ],
+    "limit": "once_per_round",
+    "least": 5,
+    "subject": "self|marked resonance",
+    "range_ft": 30
    },
    {
     "type": "on_event",
     "event": "condition_gained",
     "once_group": "measure_received",
     "by": "enemy",
-    "on": "self",
+    "on": "team",
     "condition": "prone",
     "effects": [
      {
@@ -22766,14 +22994,16 @@
       "duration": "special"
      }
     ],
-    "limit": "once_per_round"
+    "limit": "once_per_round",
+    "subject": "self|marked resonance",
+    "range_ft": 30
    },
    {
     "type": "on_event",
     "event": "condition_gained",
     "once_group": "measure_received",
     "by": "enemy",
-    "on": "self",
+    "on": "team",
     "condition": "grappled",
     "effects": [
      {
@@ -22784,14 +23014,16 @@
       "duration": "special"
      }
     ],
-    "limit": "once_per_round"
+    "limit": "once_per_round",
+    "subject": "self|marked resonance",
+    "range_ft": 30
    },
    {
     "type": "on_event",
     "event": "condition_gained",
     "once_group": "measure_received",
     "by": "enemy",
-    "on": "self",
+    "on": "team",
     "condition": "restrained",
     "effects": [
      {
@@ -22802,14 +23034,16 @@
       "duration": "special"
      }
     ],
-    "limit": "once_per_round"
+    "limit": "once_per_round",
+    "subject": "self|marked resonance",
+    "range_ft": 30
    },
    {
     "type": "on_event",
     "event": "creature_save_failed",
     "once_group": "measure_received",
     "by": "enemy",
-    "on": "self",
+    "on": "team",
     "abilities": [
      "INT",
      "WIS",
@@ -22824,14 +23058,16 @@
       "duration": "special"
      }
     ],
-    "limit": "once_per_round"
+    "limit": "once_per_round",
+    "subject": "self|marked resonance",
+    "range_ft": 30
    },
    {
     "type": "on_event",
     "event": "condition_gained",
     "once_group": "measure_received",
     "by": "enemy",
-    "on": "self",
+    "on": "team",
     "condition": "frightened",
     "effects": [
      {
@@ -22842,14 +23078,16 @@
       "duration": "special"
      }
     ],
-    "limit": "once_per_round"
+    "limit": "once_per_round",
+    "subject": "self|marked resonance",
+    "range_ft": 30
    },
    {
     "type": "on_event",
     "event": "condition_gained",
     "once_group": "measure_received",
     "by": "enemy",
-    "on": "self",
+    "on": "team",
     "condition": "charmed",
     "effects": [
      {
@@ -22860,7 +23098,9 @@
       "duration": "special"
      }
     ],
-    "limit": "once_per_round"
+    "limit": "once_per_round",
+    "subject": "self|marked resonance",
+    "range_ft": 30
    },
    {
     "type": "on_event",
@@ -22914,7 +23154,11 @@
       ]
      }
     ],
-    "limit": "once_per_turn"
+    "limit": "once_per_turn",
+    "of": [
+     "weapon",
+     "unarmed"
+    ]
    },
    {
     "type": "on_event",
@@ -22996,7 +23240,11 @@
       ]
      }
     ],
-    "limit": "once_per_turn"
+    "limit": "once_per_turn",
+    "of": [
+     "weapon",
+     "unarmed"
+    ]
    },
    {
     "type": "on_event",
@@ -23118,7 +23366,11 @@
       ]
      }
     ],
-    "limit": "once_per_turn"
+    "limit": "once_per_turn",
+    "of": [
+     "weapon",
+     "unarmed"
+    ]
    },
    {
     "type": "on_event",
@@ -23688,7 +23940,8 @@
        "charmed",
        "frightened",
        "stunned",
-       "incapacitated"
+       "incapacitated",
+       "possessed"
       ]
      }
     },
@@ -23708,7 +23961,8 @@
        "charmed",
        "frightened",
        "stunned",
-       "incapacitated"
+       "incapacitated",
+       "possessed"
       ],
       "select": "any",
       "count": 1,
@@ -24241,7 +24495,8 @@
         "charmed",
         "frightened",
         "stunned",
-        "incapacitated"
+        "incapacitated",
+        "possessed"
        ],
        "where": {
         "subject": "with 30 soul_fragment"
@@ -24260,7 +24515,8 @@
         "charmed",
         "frightened",
         "stunned",
-        "incapacitated"
+        "incapacitated",
+        "possessed"
        ]
       }
      ],
@@ -24282,7 +24538,8 @@
        "charmed",
        "frightened",
        "stunned",
-       "incapacitated"
+       "incapacitated",
+       "possessed"
       ],
       "select": "any",
       "count": 1,
@@ -24762,7 +25019,8 @@
          "force"
         ],
         "applies_to": "target",
-        "on_hit_bonus": null
+        "on_hit_bonus": null,
+        "bypass_temporary_hp": "spend_impact"
        },
        {
         "type": "if_state",
@@ -24781,7 +25039,7 @@
            "psychic",
            "force"
           ],
-          "bypass_temporary_hp": true,
+          "bypass_temporary_hp": "spend_impact",
           "applies_to": "target",
           "on_hit_bonus": null
          }
@@ -24805,7 +25063,8 @@
            "force"
           ],
           "applies_to": "target",
-          "on_hit_bonus": null
+          "on_hit_bonus": null,
+          "bypass_temporary_hp": "spend_impact"
          },
          {
           "type": "choose_effects",
@@ -24864,7 +25123,8 @@
            "force"
           ],
           "applies_to": "target",
-          "on_hit_bonus": null
+          "on_hit_bonus": null,
+          "bypass_temporary_hp": "spend_impact"
          },
          {
           "type": "menu",
@@ -25100,7 +25360,8 @@
         "damage_types": [
          "psychic",
          "force"
-        ]
+        ],
+        "bypass_temporary_hp": "spend_impact"
        },
        {
         "type": "if_state",
@@ -25120,7 +25381,7 @@
            "psychic",
            "force"
           ],
-          "bypass_temporary_hp": true
+          "bypass_temporary_hp": "spend_impact"
          }
         ]
        },
@@ -25141,7 +25402,8 @@
           "damage_types": [
            "psychic",
            "force"
-          ]
+          ],
+          "bypass_temporary_hp": "spend_impact"
          },
          {
           "type": "choose_effects",
@@ -25199,7 +25461,8 @@
           "damage_types": [
            "psychic",
            "force"
-          ]
+          ],
+          "bypass_temporary_hp": "spend_impact"
          },
          {
           "type": "menu",
@@ -25371,6 +25634,17 @@
                 "label": "Host",
                 "effects": [
                  {
+                  "type": "repeat_save",
+                  "applies_to": "target",
+                  "conditions": [
+                   "possessed",
+                   "possession",
+                   "cursed"
+                  ],
+                  "count": 1,
+                  "advantage": true
+                 },
+                 {
                   "type": "end_effect",
                   "applies_to": "target",
                   "conditions": [
@@ -25409,7 +25683,8 @@
               "applies_to": "target",
               "kinds": [
                "undead",
-               "ghost"
+               "ghost",
+               "restless dead"
               ],
               "effects": [
                {
@@ -25421,12 +25696,6 @@
                  "ability": "CHA",
                  "when": "end"
                 }
-               },
-               {
-                "type": "held_at_distance",
-                "applies_to": "target",
-                "mode": "closer",
-                "expires_on": "END_OF_HOLDER_NEXT_TURN"
                }
               ],
               "else": [
@@ -25437,7 +25706,7 @@
                  {
                   "type": "spatial_absence",
                   "applies_to": "target",
-                  "duration": "one_minute"
+                  "duration": "scene"
                  }
                 ]
                },
@@ -25535,6 +25804,19 @@
             "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Opened Spirit",
             "menu": "spiritual_pressure"
+           },
+           {
+            "type": "ongoing",
+            "applies_to": "target",
+            "condition": "spiritual_outline",
+            "condition_label": "Seen as a spiritual outline",
+            "rule": {
+             "no_invisible": true,
+             "hiding_denied": [
+              "visual_concealment"
+             ]
+            },
+            "duration": "until_start_of_your_next_turn"
            }
           ]
          }
@@ -25543,9 +25825,7 @@
       ]
      }
     ],
-    "limit": "once_per_turn",
-    "once_group": "banishment_strike.1",
-    "subject": "possessed|kind spirit|kind fiend|kind demon|kind possessing entity|kind undead|kind ghost"
+    "subject": "possessed|kind spirit|kind fiend|kind demon|kind possessing entity|kind undead|kind ghost|kind intruder|kind restless dead"
    }
   ]
  },
@@ -25669,7 +25949,7 @@
   "target": {
    "text": "One spirit, undead, possessed or cursed creature you perceive",
    "kind": "any_creature",
-   "requires_state": "kind spirit|kind ghost|kind haunt|kind yokai|kind projected soul|kind spirit parasite|kind possession entity|kind undead|possessed|cursed"
+   "requires_state": "kind spirit|kind ghost|kind haunt|kind yokai|kind projected soul|kind spirit parasite|kind possession entity|kind undead|possessed|cursed|kind intruder|kind curse source|kind restless dead|marked Resonance"
   },
   "effects": [
    {
@@ -25822,7 +26102,8 @@
      {
       "type": "if_creature_kind",
       "kinds": [
-       "ghost"
+       "ghost",
+       "restless dead"
       ],
       "effects": [
        {
@@ -25831,7 +26112,7 @@
         "count": 1,
         "options": [
          {
-          "label": "Destroy it, or send it onward",
+          "label": "Send onward or reduce to 0 HP",
           "effects": [
            {
             "type": "damage",
@@ -25877,7 +26158,8 @@
        "Heavy Soul",
        "Stilled Intent",
        "Shaken Purpose",
-       "Repelled Heart"
+       "Repelled Heart",
+       "Opened Spirit"
       ],
       "default": [
        "Heavy Soul"
@@ -25887,7 +26169,6 @@
       "type": "speed",
       "applies_to": "target",
       "flat": -10,
-      "formula": "none",
       "on": "walk",
       "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Heavy Soul",
@@ -25901,6 +26182,8 @@
       "menu": "spiritual_pressure"
      },
      {
+      "type": "disadvantage",
+      "applies_to": "target",
       "roll_target": {
        "kind": "attack",
        "preview": {
@@ -25908,8 +26191,6 @@
         "group": "attack"
        }
       },
-      "type": "disadvantage",
-      "applies_to": "target",
       "on": "its next attack roll",
       "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Shaken Purpose",
@@ -25921,6 +26202,26 @@
       "mode": "closer",
       "expires_on": "START_OF_SOURCE_NEXT_TURN",
       "option": "Repelled Heart",
+      "menu": "spiritual_pressure"
+     },
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "save",
+       "next": true,
+       "abilities": [
+        "INT",
+        "WIS",
+        "CHA"
+       ],
+       "against": [
+        "category:spirit_feature"
+       ]
+      },
+      "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN",
+      "option": "Opened Spirit",
       "menu": "spiritual_pressure"
      }
     ],
@@ -26136,7 +26437,10 @@
        "fiend",
        "demon",
        "undead spirit",
-       "possessing entity"
+       "possessing entity",
+       "ghost",
+       "undead",
+       "spirit parasite"
       ]
      },
      {
@@ -26292,7 +26596,7 @@
   },
   "target": {
    "kind": "any_creature",
-   "requires_state": "kind spirit|kind ghost|kind haunt|kind yokai|kind projected soul|kind spirit parasite|kind possession entity|kind possessing entity|kind undead|kind fiend|kind demon|possessed|cursed"
+   "requires_state": "kind spirit|kind ghost|kind haunt|kind yokai|kind projected soul|kind spirit parasite|kind possession entity|kind possessing entity|kind undead|kind fiend|kind demon|possessed|cursed|kind intruder|kind curse source|kind restless dead|kind spirit asset"
   },
   "effects": [
    {
@@ -27217,7 +27521,10 @@
       "conditions": [
        "possessed"
       ]
-     }
+     },
+     "needs": [
+      "not full of fate_tension"
+     ]
     },
     "cost": [
      [
@@ -27617,7 +27924,7 @@
     ]
    },
    {
-    "name": "Hold the Door: charm, fear or possession waits",
+    "name": "Hold the Door",
     "after": "condition_applied",
     "activation": {
      "economy": "reaction",
@@ -27628,7 +27935,11 @@
       "conditions": [
        "charmed",
        "frightened",
-       "possessed"
+       "possessed",
+       "dream_sleep",
+       "despair",
+       "memory_emotion_wound",
+       "identity_pressure"
       ]
      }
     },
@@ -27653,7 +27964,11 @@
       "conditions": [
        "charmed",
        "frightened",
-       "possessed"
+       "possessed",
+       "dream_sleep",
+       "despair",
+       "memory_emotion_wound",
+       "identity_pressure"
       ],
       "on_success": "suppress",
       "until": "target"
@@ -27731,9 +28046,36 @@
             "applies_to": "target",
             "conditions": [
              "charmed",
-             "frightened"
+             "frightened",
+             "nightmare_scar",
+             "despair",
+             "grief_paralysis",
+             "emotional_corruption",
+             "memory_emotion_wound",
+             "mark:nightmare scar"
             ],
             "on_success": "end",
+            "choose_instance": true,
+            "ended": [
+             {
+              "type": "gain_resource",
+              "applies_to": "self",
+              "resource_id": "resource:named.sorrow_burden",
+              "flat": 1
+             },
+             {
+              "type": "damage",
+              "applies_to": "self",
+              "dice": {
+               "count": 1,
+               "sides": 8
+              },
+              "damage_types": [
+               "psychic"
+              ],
+              "unreducible": true
+             }
+            ],
             "to_maker": [
              {
               "type": "mark",
@@ -27752,26 +28094,7 @@
               }
              }
             ],
-            "choose_instance": true,
             "maker_if": "$event:instance"
-           },
-           {
-            "type": "gain_resource",
-            "applies_to": "self",
-            "resource_id": "resource:named.sorrow_burden",
-            "flat": 1
-           },
-           {
-            "type": "damage",
-            "applies_to": "self",
-            "dice": {
-             "count": 1,
-             "sides": 8
-            },
-            "damage_types": [
-             "psychic"
-            ],
-            "ignore_resistance": true
            }
           ]
          },
@@ -27783,7 +28106,13 @@
             "applies_to": "target",
             "conditions": [
              "charmed",
-             "frightened"
+             "frightened",
+             "nightmare_scar",
+             "despair",
+             "grief_paralysis",
+             "emotional_corruption",
+             "memory_emotion_wound",
+             "mark:nightmare scar"
             ],
             "choose_instance": true,
             "on_success": "suppress",
@@ -27818,7 +28147,7 @@
             "damage_types": [
              "psychic"
             ],
-            "ignore_resistance": true
+            "unreducible": true
            },
            {
             "type": "advantage",
@@ -27829,8 +28158,10 @@
              "against": [
               "charmed",
               "frightened"
-             ]
-            }
+             ],
+             "abilities": []
+            },
+            "on": "its next saves"
            }
           ]
          }
@@ -27951,13 +28282,11 @@
             "duration": "special"
            },
            {
-            "type": "save",
-            "ability": "wis",
-            "dc": "technique_save_dc",
-            "save_categories": [
-             "spirit_feature"
+            "type": "if_state",
+            "target_states": [
+             "team"
             ],
-            "on_fail": [
+            "effects": [
              {
               "type": "mark",
               "mark": "Resonance",
@@ -27967,7 +28296,27 @@
               "applies_to": "target"
              }
             ],
-            "applies_to": "target"
+            "otherwise": [
+             {
+              "type": "save",
+              "ability": "wis",
+              "dc": "technique_save_dc",
+              "save_categories": [
+               "spirit_feature"
+              ],
+              "on_fail": [
+               {
+                "type": "mark",
+                "mark": "Resonance",
+                "duration": {
+                 "kind": "until_end_of_your_next_turn"
+                },
+                "applies_to": "target"
+               }
+              ],
+              "applies_to": "target"
+             }
+            ]
            }
           ]
          }
@@ -28009,20 +28358,11 @@
             "flat": 1
            },
            {
-            "type": "state",
-            "name": "tasted",
-            "label": "Its fall into grief is tasted",
-            "applies_to": "target",
-            "duration": "special"
-           },
-           {
-            "type": "save",
-            "ability": "wis",
-            "dc": "technique_save_dc",
-            "save_categories": [
-             "spirit_feature"
+            "type": "if_state",
+            "target_states": [
+             "team"
             ],
-            "on_fail": [
+            "effects": [
              {
               "type": "mark",
               "mark": "Resonance",
@@ -28032,7 +28372,27 @@
               "applies_to": "target"
              }
             ],
-            "applies_to": "target"
+            "otherwise": [
+             {
+              "type": "save",
+              "ability": "wis",
+              "dc": "technique_save_dc",
+              "save_categories": [
+               "spirit_feature"
+              ],
+              "on_fail": [
+               {
+                "type": "mark",
+                "mark": "Resonance",
+                "duration": {
+                 "kind": "until_end_of_your_next_turn"
+                },
+                "applies_to": "target"
+               }
+              ],
+              "applies_to": "target"
+             }
+            ]
            }
           ]
          }
@@ -28067,6 +28427,43 @@
             "applies_to": "self",
             "resource_id": "resource:named.sorrow_burden",
             "flat": 1
+           },
+           {
+            "type": "if_state",
+            "target_states": [
+             "team"
+            ],
+            "effects": [
+             {
+              "type": "mark",
+              "mark": "Resonance",
+              "duration": {
+               "kind": "until_end_of_your_next_turn"
+              },
+              "applies_to": "target"
+             }
+            ],
+            "otherwise": [
+             {
+              "type": "save",
+              "ability": "wis",
+              "dc": "technique_save_dc",
+              "save_categories": [
+               "spirit_feature"
+              ],
+              "on_fail": [
+               {
+                "type": "mark",
+                "mark": "Resonance",
+                "duration": {
+                 "kind": "until_end_of_your_next_turn"
+                },
+                "applies_to": "target"
+               }
+              ],
+              "applies_to": "target"
+             }
+            ]
            }
           ]
          }
@@ -28240,7 +28637,7 @@
     "type": "on_event",
     "event": "damaged",
     "by": "enemy",
-    "on": "team",
+    "on": "any",
     "types": [
      "psychic",
      "necrotic"
@@ -28268,7 +28665,8 @@
     ],
     "limit": "once_per_round",
     "once_group": "vessel_of_ten_thousand_sorrows.1",
-    "applies_to": "enemies_in_area"
+    "applies_to": "enemies_in_area",
+    "each_creature": "actor"
    },
    {
     "type": "choose_effects",
@@ -28417,7 +28815,7 @@
   "while_active": [
    {
     "name": "Mourner's Embrace",
-    "economy": "action",
+    "economy": "no_action",
     "effects": [
      {
       "type": "save",
@@ -29306,7 +29704,8 @@
     ],
     "limit": "once_per_round",
     "once_group": "crown_of_borrowed_light.2",
-    "applies_to": "enemies_in_area"
+    "applies_to": "enemies_in_area",
+    "each_creature": true
    },
    {
     "type": "on_event",
@@ -29335,7 +29734,8 @@
     ],
     "limit": "once_per_round",
     "once_group": "crown_of_borrowed_light.2",
-    "applies_to": "enemies_in_area"
+    "applies_to": "enemies_in_area",
+    "each_creature": true
    }
   ],
   "answers": [
@@ -29483,7 +29883,8 @@
        }
       ]
      }
-    ]
+    ],
+    "each_creature": true
    },
    {
     "type": "on_event",
@@ -29563,7 +29964,8 @@
        }
       ]
      }
-    ]
+    ],
+    "each_creature": true
    }
   ],
   "options": [
@@ -30983,28 +31385,10 @@
       "duration": "special"
      },
      {
-      "type": "state",
-      "name": "chain_link",
-      "label": "Devotion Chain",
-      "applies_to": "self",
-      "duration": "special",
-      "rule": {
-       "save_bonus": {
-        "bonus": 1,
-        "abilities": [
-         "INT",
-         "WIS",
-         "CHA"
-        ]
-       }
-      }
-     },
-     {
       "type": "extra_targets",
       "count": "pb",
       "who": "ally",
       "range_ft": 60,
-      "exclude_self": true,
       "bearing_mark": "Vow Mark",
       "effects": [
        {
@@ -31039,28 +31423,10 @@
       "duration": "special"
      },
      {
-      "type": "state",
-      "name": "chain_link",
-      "label": "Devotion Chain",
-      "applies_to": "self",
-      "duration": "special",
-      "rule": {
-       "save_bonus": {
-        "bonus": 1,
-        "abilities": [
-         "INT",
-         "WIS",
-         "CHA"
-        ]
-       }
-      }
-     },
-     {
       "type": "extra_targets",
       "count": "pb",
       "who": "ally",
       "range_ft": 60,
-      "exclude_self": true,
       "bearing_mark": "Vow Mark",
       "effects": [
        {
@@ -31304,7 +31670,16 @@
      "kind": "ally_condition_gained",
      "conditions": [
       "charmed",
-      "frightened"
+      "frightened",
+      "possession",
+      "possessed",
+      "spirit_scar",
+      "soul_wound",
+      "defining_memory_injury",
+      "identity_injury",
+      "grief",
+      "despair",
+      "emotional_wound"
      ],
      "any_subject": true,
      "mark_on": "subject",
@@ -31430,9 +31805,9 @@
       "menu": "heart_s_rebuke"
      },
      {
-      "type": "teleport",
+      "type": "movement",
       "applies_to": "ally",
-      "distance_ft": 15,
+      "distance_ft": "half_speed",
       "optional": true,
       "no_opportunity_attacks": true,
       "option": "Shared Alarm",
@@ -31638,7 +32013,8 @@
     "range_ft": 60,
     "where": {
      "subject": "marked Vow Mark"
-    }
+    },
+    "includes_self": true
    }
   },
   "cost": [
@@ -32062,16 +32438,28 @@
           "type": "temp_hp",
           "applies_to": "target",
           "formula": "pb+key"
+         },
+         {
+          "type": "state",
+          "name": "stood_together",
+          "label": "Stand Together",
+          "applies_to": "target",
+          "duration": {
+           "kind": "rounds",
+           "amount": 1
+          }
          }
         ],
-        "requires_mark": "Vow Mark",
-        "exclude_self": false
+        "exclude_self": false,
+        "bearing_mark": "Vow Mark",
+        "requires_state": [
+         "not stood_together"
+        ]
        }
       ]
      }
     ],
-    "limit": "once_per_round",
-    "once_group": "vow_mark.1"
+    "actor": "self|marked Vow Mark"
    }
   ]
  },
@@ -32185,9 +32573,10 @@
       "WIS": "ADVANTAGE",
       "CHA": "ADVANTAGE"
      },
-     "condition_immunities": [
+     "condition_immunities_below": [
       "possessed",
-      "possession"
+      "possession",
+      "soul_displacement"
      ]
     }
    },
@@ -32255,6 +32644,12 @@
     "duration": {
      "kind": "scene"
     }
+   },
+   {
+    "type": "gain_sense",
+    "sense": "truesight",
+    "range_ft": 30,
+    "applies_to": "self"
    }
   ]
  },
@@ -32301,7 +32696,8 @@
      "dream_sleep",
      "captivated",
      "grief",
-     "despair"
+     "despair",
+     "dream_intrusion"
     ],
     "select": "hostile",
     "choose_instance": true,
@@ -32848,7 +33244,8 @@
       "against": [
        "charmed",
        "frightened",
-       "emotional_domination"
+       "emotional_domination",
+       "emotional_corruption"
       ],
       "limit": "once_per_turn",
       "while": "sacral_opening",
@@ -33028,56 +33425,8 @@
     "limit": "once_per_turn",
     "once_group": "solar_opening",
     "of": [
-     "tianxia.path.spirit_awakening.feature.mind_spike"
+     "path_feature"
     ],
-    "while": "Solar Opening",
-    "effects": [
-     {
-      "type": "menu",
-      "id": "solar_pressure",
-      "name": "Solar Opening",
-      "label": "Solar Opening",
-      "count": 1,
-      "cast_only": true,
-      "options": [
-       "Stilled Intent",
-       "Repelled Heart"
-      ],
-      "default": [
-       "Stilled Intent"
-      ]
-     },
-     {
-      "type": "reaction_denied",
-      "applies_to": "target",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
-      "option": "Stilled Intent",
-      "menu": "solar_pressure"
-     },
-     {
-      "type": "held_at_distance",
-      "applies_to": "target",
-      "mode": "closer",
-      "expires_on": "START_OF_SOURCE_NEXT_TURN",
-      "option": "Repelled Heart",
-      "menu": "solar_pressure"
-     }
-    ],
-    "optional": true
-   },
-   {
-    "type": "on_event",
-    "event": "damaged",
-    "by": "self",
-    "on": "enemy",
-    "own_turn": true,
-    "types": [
-     "psychic",
-     "radiant"
-    ],
-    "limit": "once_per_turn",
-    "once_group": "solar_opening",
-    "spent": "resource:core.resonance",
     "while": "Solar Opening",
     "effects": [
      {
@@ -33226,7 +33575,7 @@
       "type": "extra_targets",
       "count": 1,
       "who": "any",
-      "range_ft": 600,
+      "range_ft": 0,
       "choose": false,
       "sight": false,
       "exclude_first": true,
@@ -33249,7 +33598,10 @@
     "event": "turn_end",
     "by": "any",
     "mark": "Distance Knot",
-    "subject": "not partner 60 Distance Knot",
+    "subject": [
+     "partner 600 Distance Knot",
+     "not partner 60 Distance Knot"
+    ],
     "to": "actor",
     "effects": [
      {
@@ -33370,13 +33722,11 @@
       "duration": "special"
      },
      {
-      "type": "save",
-      "ability": "CHA",
-      "dc": "technique_save_dc",
-      "save_categories": [
-       "spirit_feature"
+      "type": "if_state",
+      "target_states": [
+       "team"
       ],
-      "on_fail": [
+      "effects": [
        {
         "type": "mark",
         "mark": "Burden Knot",
@@ -33387,17 +33737,7 @@
         "applies_to": "target"
        }
       ],
-      "applies_to": "target"
-     },
-     {
-      "type": "extra_targets",
-      "count": 1,
-      "who": "any",
-      "range_ft": 60,
-      "range_from_user": false,
-      "exclude_first": true,
-      "sight": false,
-      "effects": [
+      "otherwise": [
        {
         "type": "save",
         "ability": "CHA",
@@ -33418,6 +33758,56 @@
         ],
         "applies_to": "target"
        }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "any",
+      "range_ft": 60,
+      "range_from_user": true,
+      "exclude_first": true,
+      "sight": false,
+      "effects": [
+       {
+        "type": "if_state",
+        "target_states": [
+         "team"
+        ],
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Burden Knot",
+          "duration": {
+           "kind": "until_removed"
+          },
+          "harmful": true,
+          "applies_to": "target"
+         }
+        ],
+        "otherwise": [
+         {
+          "type": "save",
+          "ability": "CHA",
+          "dc": "technique_save_dc",
+          "save_categories": [
+           "spirit_feature"
+          ],
+          "on_fail": [
+           {
+            "type": "mark",
+            "mark": "Burden Knot",
+            "duration": {
+             "kind": "until_removed"
+            },
+            "harmful": true,
+            "applies_to": "target"
+           }
+          ],
+          "applies_to": "target"
+         }
+        ]
+       }
       ],
       "bearing_mark": "Observed Tie"
      }
@@ -33434,13 +33824,11 @@
       "duration": "special"
      },
      {
-      "type": "save",
-      "ability": "CHA",
-      "dc": "technique_save_dc",
-      "save_categories": [
-       "spirit_feature"
+      "type": "if_state",
+      "target_states": [
+       "team"
       ],
-      "on_fail": [
+      "effects": [
        {
         "type": "mark",
         "mark": "Distance Knot",
@@ -33451,17 +33839,7 @@
         "applies_to": "target"
        }
       ],
-      "applies_to": "target"
-     },
-     {
-      "type": "extra_targets",
-      "count": 1,
-      "who": "any",
-      "range_ft": 60,
-      "range_from_user": false,
-      "exclude_first": true,
-      "sight": false,
-      "effects": [
+      "otherwise": [
        {
         "type": "save",
         "ability": "CHA",
@@ -33482,6 +33860,56 @@
         ],
         "applies_to": "target"
        }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "any",
+      "range_ft": 60,
+      "range_from_user": true,
+      "exclude_first": true,
+      "sight": false,
+      "effects": [
+       {
+        "type": "if_state",
+        "target_states": [
+         "team"
+        ],
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Distance Knot",
+          "duration": {
+           "kind": "until_removed"
+          },
+          "harmful": true,
+          "applies_to": "target"
+         }
+        ],
+        "otherwise": [
+         {
+          "type": "save",
+          "ability": "CHA",
+          "dc": "technique_save_dc",
+          "save_categories": [
+           "spirit_feature"
+          ],
+          "on_fail": [
+           {
+            "type": "mark",
+            "mark": "Distance Knot",
+            "duration": {
+             "kind": "until_removed"
+            },
+            "harmful": true,
+            "applies_to": "target"
+           }
+          ],
+          "applies_to": "target"
+         }
+        ]
+       }
       ],
       "bearing_mark": "Observed Tie"
      }
@@ -33498,13 +33926,11 @@
       "duration": "special"
      },
      {
-      "type": "save",
-      "ability": "CHA",
-      "dc": "technique_save_dc",
-      "save_categories": [
-       "spirit_feature"
+      "type": "if_state",
+      "target_states": [
+       "team"
       ],
-      "on_fail": [
+      "effects": [
        {
         "type": "mark",
         "mark": "Guardian Knot",
@@ -33515,17 +33941,7 @@
         "applies_to": "target"
        }
       ],
-      "applies_to": "target"
-     },
-     {
-      "type": "extra_targets",
-      "count": 1,
-      "who": "any",
-      "range_ft": 60,
-      "range_from_user": false,
-      "exclude_first": true,
-      "sight": false,
-      "effects": [
+      "otherwise": [
        {
         "type": "save",
         "ability": "CHA",
@@ -33546,6 +33962,56 @@
         ],
         "applies_to": "target"
        }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "any",
+      "range_ft": 60,
+      "range_from_user": true,
+      "exclude_first": true,
+      "sight": false,
+      "effects": [
+       {
+        "type": "if_state",
+        "target_states": [
+         "team"
+        ],
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Guardian Knot",
+          "duration": {
+           "kind": "until_removed"
+          },
+          "harmful": true,
+          "applies_to": "target"
+         }
+        ],
+        "otherwise": [
+         {
+          "type": "save",
+          "ability": "CHA",
+          "dc": "technique_save_dc",
+          "save_categories": [
+           "spirit_feature"
+          ],
+          "on_fail": [
+           {
+            "type": "mark",
+            "mark": "Guardian Knot",
+            "duration": {
+             "kind": "until_removed"
+            },
+            "harmful": true,
+            "applies_to": "target"
+           }
+          ],
+          "applies_to": "target"
+         }
+        ]
+       }
       ],
       "bearing_mark": "Observed Tie"
      }
@@ -33565,7 +34031,9 @@
       "range_ft": 600,
       "where": {
        "subject": "marked guardian knot"
-      }
+      },
+      "any_subject": true,
+      "includes_self": true
      }
     },
     "effects": [
@@ -35962,7 +36430,7 @@
     "type": "on_event",
     "event": "mark_applied",
     "by": "self",
-    "on": "enemy",
+    "on": "any",
     "mark": "Resonance",
     "subject": "marked observed tie",
     "effects": [
@@ -36061,7 +36529,13 @@
        "frightened",
        "possessed",
        "dominated",
-       "compelled"
+       "compelled",
+       "possession",
+       "compulsion",
+       "emotional_corruption",
+       "emotional_domination",
+       "false_memory",
+       "sympathetic_link"
       ],
       "check": {
        "name": "Cultivation Check"
@@ -36070,9 +36544,19 @@
       "failure_advantage": {
        "against": [
         "charmed",
-        "frightened"
+        "frightened",
+        "possessed",
+        "dominated",
+        "compelled",
+        "possession",
+        "compulsion",
+        "emotional_corruption",
+        "emotional_domination",
+        "false_memory",
+        "sympathetic_link"
        ]
-      }
+      },
+      "choose_instance": true
      }
     ]
    },
@@ -36087,7 +36571,13 @@
        "frightened",
        "possessed",
        "dominated",
-       "compelled"
+       "compelled",
+       "possession",
+       "compulsion",
+       "emotional_corruption",
+       "emotional_domination",
+       "false_memory",
+       "sympathetic_link"
       ],
       "check": {
        "name": "Cultivation Check"
@@ -36096,11 +36586,21 @@
       "failure_advantage": {
        "against": [
         "charmed",
-        "frightened"
+        "frightened",
+        "possessed",
+        "dominated",
+        "compelled",
+        "possession",
+        "compulsion",
+        "emotional_corruption",
+        "emotional_domination",
+        "false_memory",
+        "sympathetic_link"
        ]
       },
       "success_rounds": 10,
-      "until": "actor"
+      "until": "actor",
+      "choose_instance": true
      }
     ]
    },
@@ -36115,7 +36615,13 @@
        "frightened",
        "possessed",
        "dominated",
-       "compelled"
+       "compelled",
+       "possession",
+       "compulsion",
+       "emotional_corruption",
+       "emotional_domination",
+       "false_memory",
+       "sympathetic_link"
       ],
       "check": {
        "name": "Cultivation Check"
@@ -36124,11 +36630,21 @@
       "failure_advantage": {
        "against": [
         "charmed",
-        "frightened"
+        "frightened",
+        "possessed",
+        "dominated",
+        "compelled",
+        "possession",
+        "compulsion",
+        "emotional_corruption",
+        "emotional_domination",
+        "false_memory",
+        "sympathetic_link"
        ]
       },
       "success_rounds": 1,
-      "until": "actor"
+      "until": "actor",
+      "choose_instance": true
      }
     ]
    }
@@ -36176,19 +36692,41 @@
           "sight": false,
           "effects": [
            {
-            "type": "save",
-            "ability": "cha",
-            "applies_to": "target",
-            "dc": "technique_save_dc",
-            "on_fail": [
+            "type": "if_state",
+            "target_states": [
+             "team"
+            ],
+            "effects": [
              {
               "type": "mark",
               "mark": "Spliced Guardian Knot",
-              "applies_to": "target",
-              "harmful": true,
               "duration": {
                "kind": "until_removed"
-              }
+              },
+              "harmful": true,
+              "applies_to": "target"
+             }
+            ],
+            "otherwise": [
+             {
+              "type": "save",
+              "ability": "CHA",
+              "dc": "technique_save_dc",
+              "save_categories": [
+               "spirit_feature"
+              ],
+              "on_fail": [
+               {
+                "type": "mark",
+                "mark": "Spliced Guardian Knot",
+                "duration": {
+                 "kind": "until_removed"
+                },
+                "harmful": true,
+                "applies_to": "target"
+               }
+              ],
+              "applies_to": "target"
              }
             ]
            }
@@ -36218,27 +36756,138 @@
           "sight": false,
           "effects": [
            {
-            "type": "save",
-            "ability": "cha",
-            "applies_to": "target",
-            "dc": "technique_save_dc",
-            "on_fail": [
+            "type": "if_state",
+            "target_states": [
+             "team"
+            ],
+            "effects": [
              {
               "type": "mark",
-              "mark": "Burden Knot",
-              "applies_to": "target",
-              "harmful": true,
+              "mark": "Spliced Burden Knot",
               "duration": {
                "kind": "until_removed"
-              }
+              },
+              "harmful": true,
+              "applies_to": "target"
+             }
+            ],
+            "otherwise": [
+             {
+              "type": "save",
+              "ability": "CHA",
+              "dc": "technique_save_dc",
+              "save_categories": [
+               "spirit_feature"
+              ],
+              "on_fail": [
+               {
+                "type": "mark",
+                "mark": "Spliced Burden Knot",
+                "duration": {
+                 "kind": "until_removed"
+                },
+                "harmful": true,
+                "applies_to": "target"
+               }
+              ],
+              "applies_to": "target"
              }
             ]
            }
-          ]
+          ],
+          "each": true
          }
         ]
        }
       ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "any",
+    "on": "any",
+    "mark": "Spliced Burden Knot",
+    "types": [
+     "psychic",
+     "force",
+     "necrotic"
+    ],
+    "limit": "once_per_turn",
+    "once_group": "spliced_burden",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "any",
+      "range_ft": 0,
+      "choose": false,
+      "sight": false,
+      "exclude_first": true,
+      "bearing_mark": "Spliced Burden Knot",
+      "effects": [
+       {
+        "type": "damage",
+        "damage_types": [
+         "psychic"
+        ],
+        "formula": "pb+key",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "enemy",
+    "mark": "Spliced Burden Knot",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "CHA",
+      "dc": "technique_save_dc",
+      "save_categories": [
+       "spirit_feature"
+      ],
+      "on_fail": [],
+      "on_success": [
+       {
+        "type": "spend_mark",
+        "mark": "Spliced Burden Knot",
+        "applies_to": "target"
+       }
+      ],
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "enemy",
+    "mark": "Spliced Guardian Knot",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "CHA",
+      "dc": "technique_save_dc",
+      "save_categories": [
+       "spirit_feature"
+      ],
+      "on_fail": [],
+      "on_success": [
+       {
+        "type": "spend_mark",
+        "mark": "Spliced Guardian Knot",
+        "applies_to": "target"
+       }
+      ],
+      "applies_to": "target"
      }
     ]
    }
@@ -36257,7 +36906,9 @@
       "range_ft": 600,
       "where": {
        "subject": "marked Spliced Guardian Knot"
-      }
+      },
+      "any_subject": true,
+      "includes_self": true
      }
     },
     "effects": [
@@ -36652,14 +37303,20 @@
      "restrained",
      "possessed",
      "swallowed",
-     "engulfed"
+     "engulfed",
+     "pinned",
+     "bound"
     ],
     "select": "any",
     "count": 1,
     "check": {
      "name": "Cultivation Check"
     },
-    "on_success": "end"
+    "on_success": "end",
+    "maker": [
+     "marked Handspan Subject"
+    ],
+    "choose_instance": true
    },
    {
     "type": "on_event",
@@ -36928,14 +37585,14 @@
             "applies_to": "target",
             "flat": -10,
             "on": "walk",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
+            "expires_on": "START_OF_TARGET_NEXT_TURN",
             "option": "Heavy Soul",
             "menu": "spiritual_pressure"
            },
            {
             "type": "reaction_denied",
             "applies_to": "target",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
+            "expires_on": "START_OF_TARGET_NEXT_TURN",
             "option": "Stilled Intent",
             "menu": "spiritual_pressure"
            },
@@ -36950,7 +37607,7 @@
              }
             },
             "on": "its next attack roll",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
+            "expires_on": "START_OF_TARGET_NEXT_TURN",
             "option": "Shaken Purpose",
             "menu": "spiritual_pressure"
            },
@@ -36958,7 +37615,7 @@
             "type": "held_at_distance",
             "applies_to": "target",
             "mode": "closer",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
+            "expires_on": "START_OF_TARGET_NEXT_TURN",
             "option": "Repelled Heart",
             "menu": "spiritual_pressure"
            },
@@ -36978,7 +37635,7 @@
              ]
             },
             "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
+            "expires_on": "START_OF_TARGET_NEXT_TURN",
             "option": "Opened Spirit",
             "menu": "spiritual_pressure"
            }
@@ -37170,14 +37827,14 @@
           "applies_to": "target",
           "flat": -10,
           "on": "walk",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Heavy Soul",
           "menu": "spiritual_pressure"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Stilled Intent",
           "menu": "spiritual_pressure"
          },
@@ -37192,7 +37849,7 @@
            }
           },
           "on": "its next attack roll",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Shaken Purpose",
           "menu": "spiritual_pressure"
          },
@@ -37200,7 +37857,7 @@
           "type": "held_at_distance",
           "applies_to": "target",
           "mode": "closer",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Repelled Heart",
           "menu": "spiritual_pressure"
          },
@@ -37220,7 +37877,7 @@
            ]
           },
           "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Opened Spirit",
           "menu": "spiritual_pressure"
          }
@@ -37513,7 +38170,15 @@
         "count": 1,
         "choose_instance": true,
         "on_success": "suppress",
-        "until": "actor"
+        "until": "actor",
+        "conditions": [
+         "possessed",
+         "possession",
+         "controlled",
+         "incorporeal",
+         "disguised",
+         "dominated"
+        ]
        }
       ],
       "on_success": [
@@ -37743,14 +38408,14 @@
           "applies_to": "target",
           "flat": -10,
           "on": "walk",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Heavy Soul",
           "menu": "last_inch"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Stilled Intent",
           "menu": "last_inch"
          }
@@ -37903,7 +38568,7 @@
     "actor": "marked handspan subject",
     "by_within_ft": 30,
     "while": "one_handspan",
-    "limit": "once_per_turn",
+    "limit": "once_per_round",
     "effects": [
      {
       "type": "save",
@@ -37934,7 +38599,8 @@
       "applies_to": "target"
      }
     ],
-    "applies_to": "creatures_in_area"
+    "applies_to": "creatures_in_area",
+    "each_creature": "actor"
    }
   ],
   "answers": [
@@ -37945,7 +38611,8 @@
      "trigger_reading": {
       "kind": "ally_drop_to_zero",
       "range_ft": 30,
-      "melee_only": true
+      "melee_only": true,
+      "includes_self": true
      },
      "trigger": "A creature in the Domain would be reduced to 0 Hit Points by a melee attack",
      "requires_state": "one_handspan"
@@ -38010,10 +38677,40 @@
         }
        },
        {
-        "type": "forced_movement",
-        "applies_to": "target",
-        "direction": "toward",
-        "distance_ft": 30
+        "type": "size_gate",
+        "larger_by": 1,
+        "if_larger": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "direction": "toward",
+            "distance_ft": 30
+           }
+          ],
+          "on_success": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "direction": "toward",
+            "distance_ft": 10
+           }
+          ]
+         }
+        ],
+        "otherwise": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "toward",
+          "distance_ft": 30
+         }
+        ]
        }
       ],
       "on_success": [
@@ -38042,10 +38739,14 @@
      "feet": 30
     },
     "target": {
-     "text": "A creature with your Handspan Subject mark",
-     "requires_mark": "Handspan Subject"
+     "text": "Your Handspan Subject or a creature with your Resonance mark",
+     "requires_mark": [
+      "Handspan Subject",
+      "Resonance"
+     ]
     },
-    "once_group": "ten_thousand_hands"
+    "once_group": "ten_thousand_hands",
+    "use_limit": "once per turn"
    },
    {
     "name": "Palm Across Emptiness: Cast Beyond Contact",
@@ -38083,7 +38784,8 @@
         "type": "forced_movement",
         "applies_to": "target",
         "direction": "away",
-        "distance_ft": 20
+        "distance_ft": 20,
+        "optional_distance_ft": true
        }
       ],
       "on_success": [
@@ -38112,10 +38814,14 @@
      "feet": 30
     },
     "target": {
-     "text": "A creature with your Handspan Subject mark",
-     "requires_mark": "Handspan Subject"
+     "text": "Your Handspan Subject or a creature with your Resonance mark",
+     "requires_mark": [
+      "Handspan Subject",
+      "Resonance"
+     ]
     },
-    "once_group": "ten_thousand_hands"
+    "once_group": "ten_thousand_hands",
+    "use_limit": "once per turn"
    },
    {
     "name": "Palm Across Emptiness: Hold at the Last Inch",
@@ -38191,10 +38897,14 @@
      "feet": 30
     },
     "target": {
-     "text": "A creature with your Handspan Subject mark",
-     "requires_mark": "Handspan Subject"
+     "text": "Your Handspan Subject or a creature with your Resonance mark",
+     "requires_mark": [
+      "Handspan Subject",
+      "Resonance"
+     ]
     },
-    "once_group": "ten_thousand_hands"
+    "once_group": "ten_thousand_hands",
+    "use_limit": "once per turn"
    },
    {
     "name": "Ten Thousand Hands: strike each",
@@ -38240,7 +38950,8 @@
     "once_group": "ten_thousand_hands",
     "range": {
      "kind": "self"
-    }
+    },
+    "use_limit": "once per turn"
    },
    {
     "name": "Ten Thousand Hands: carry an ally",
@@ -38266,7 +38977,8 @@
     "target": {
      "text": "A willing creature in the Domain",
      "kind": "ally"
-    }
+    },
+    "use_limit": "once per turn"
    },
    {
     "name": "Ten Thousand Hands: move a foe",
@@ -38358,7 +39070,8 @@
      "text": "A creature with your Handspan Subject mark",
      "requires_mark": "Handspan Subject"
     },
-    "once_group": "ten_thousand_hands"
+    "once_group": "ten_thousand_hands",
+    "use_limit": "once per turn"
    }
   ]
  },
@@ -38674,6 +39387,87 @@
     "range": {
      "kind": "self"
     }
+   },
+   {
+    "label": "Action: Yourself",
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": 120,
+      "no_opportunity_attacks": true,
+      "where": "marked:Near"
+     },
+     {
+      "type": "paid_option",
+      "name": "Interval Strike",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:core.resonance",
+         "amount": 2
+        }
+       ]
+      ],
+      "limit": "once_per_turn",
+      "effects": [
+       {
+        "type": "choose_effects",
+        "name": "Interval Strike",
+        "count": 1,
+        "options": [
+         {
+          "label": "One weapon attack",
+          "effects": [
+           {
+            "type": "granted_weapon_attack"
+           }
+          ]
+         },
+         {
+          "label": "Mind Spike",
+          "effects": [
+           {
+            "type": "extra_targets",
+            "count": 1,
+            "who": "hostile",
+            "range_ft": 60,
+            "stance": "helpful",
+            "effects": [
+             {
+              "type": "use_now",
+              "of": "tianxia.path.spirit_awakening.feature.mind_spike",
+              "free": true
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "range": {
+     "kind": "self"
+    },
+    "economy": "action"
+   },
+   {
+    "label": "Action: One willing creature you touch",
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "target",
+      "distance_ft": 120,
+      "no_opportunity_attacks": true,
+      "where": "marked:Near"
+     }
+    ],
+    "target": {
+     "kind": "ally"
+    },
+    "economy": "action"
    }
   ],
   "answers": [
@@ -38685,7 +39479,10 @@
      "trigger_reading": {
       "kind": "starts_falling",
       "range_ft": 120,
-      "includes_self": true
+      "includes_self": true,
+      "where": {
+       "subject": "self|marked near"
+      }
      }
     },
     "cost": [
@@ -39098,7 +39895,6 @@
       {
        "kind": "moved",
        "toward": true,
-       "range_ft": 10,
        "at_step": true,
        "where": {
         "by": "enemy"
@@ -39271,7 +40067,8 @@
     "mark": "Near",
     "applies_to": "allies_in_area",
     "duration": {
-     "kind": "until_removed"
+     "kind": "minutes",
+     "amount": 1
     }
    },
    {
@@ -39291,7 +40088,7 @@
    {
     "type": "on_event",
     "event": "turn_start",
-    "by": "ally",
+    "by": "team",
     "actor": "marked near",
     "to": "actor",
     "while": "world_without_between",
@@ -39323,9 +40120,8 @@
     "type": "on_event",
     "event": "attacked",
     "by": "enemy",
-    "on": "ally",
+    "on": "team",
     "subject": "marked near",
-    "limit": "once_per_round",
     "while": "world_without_between",
     "effects": [
      {
@@ -39388,7 +40184,8 @@
       "range_ft": 120,
       "requires_mark": "Near",
       "mark_on": "subject",
-      "any_subject": true
+      "any_subject": true,
+      "includes_self": true
      },
      "trigger": "A Near creature would be reduced to 0 Hit Points",
      "requires_state": "world_without_between"
@@ -39563,7 +40360,8 @@
       "type": "mark",
       "mark": "Near",
       "duration": {
-       "kind": "scene"
+       "kind": "minutes",
+       "amount": 1
       },
       "applies_to": "ally"
      },
@@ -39641,36 +40439,14 @@
     "economy": "action",
     "effects": [
      {
-      "type": "save",
-      "ability": "wis",
-      "dc": "technique_save_dc",
-      "applies_to": "target",
-      "on_fail": [
+      "type": "same_effects",
+      "of": "tianxia.path.spirit_awakening.feature.mind_spike",
+      "add_on_fail": [
        {
-        "type": "damage",
-        "applies_to": "target",
+        "type": "maximize",
         "damage_types": [
          "psychic"
-        ],
-        "formula": "key_ability_modifier",
-        "flat_by_cl": [
-         [
-          1,
-          19,
-          32
-         ],
-         [
-          20,
-          40,
-          40
-         ]
         ]
-       }
-      ],
-      "on_success": [
-       {
-        "type": "half_damage",
-        "applies_to": "target"
        }
       ]
      }
@@ -39688,8 +40464,11 @@
     "once_group": "no_distance",
     "target": {
      "kind": "enemy",
-     "text": "A creature in the field that is Far",
-     "requires_state": "far_constellation"
+     "text": "A Near or Far creature in the field",
+     "requires_state": [
+      "inside world without between",
+      "far_constellation|marked Near"
+     ]
     }
    },
    {
@@ -39725,8 +40504,11 @@
     "once_group": "no_distance",
     "target": {
      "kind": "enemy",
-     "text": "A creature in the field that is Far",
-     "requires_state": "far_constellation"
+     "text": "A Near or Far creature in the field",
+     "requires_state": [
+      "inside world without between",
+      "far_constellation|marked Near"
+     ]
     }
    },
    {
@@ -39744,8 +40526,11 @@
     },
     "target": {
      "kind": "enemy",
-     "text": "A creature in the field that is Far",
-     "requires_state": "far_constellation"
+     "text": "A Near or Far creature in the field",
+     "requires_state": [
+      "inside world without between",
+      "far_constellation|marked Near"
+     ]
     },
     "effects": [
      {
@@ -39799,19 +40584,23 @@
   "effects": [],
   "options": [
    {
-    "label": "Ease Pain: suppress fear for the scene",
+    "label": "Ease Pain",
     "effects": [
      {
       "type": "end_effect",
       "applies_to": "target",
       "conditions": [
-       "frightened"
+       "frightened",
+       "pain",
+       "despair",
+       "spiritual_contamination"
       ],
       "select": "any",
       "count": 1,
       "on_success": "suppress",
       "success_rounds": 10,
-      "until": "actor"
+      "until": "actor",
+      "choose_instance": true
      },
      {
       "type": "choose_effects",
@@ -39824,11 +40613,11 @@
          {
           "type": "damage",
           "applies_to": "self",
+          "formula": "pb",
           "damage_types": [
            "psychic"
           ],
-          "formula": "pb",
-          "ignore_resistance": true
+          "unreducible": true
          }
         ]
        },
@@ -39864,11 +40653,13 @@
       "roll_target": {
        "kind": "save",
        "against": [
-        "frightened"
+        "frightened",
+        "spiritual_pressure"
        ],
        "next": true
       },
-      "on": "its next saving throw against Frightened or Spiritual Pressure before the end of your next turn"
+      "on": "its next saving throw against Frightened or Spiritual Pressure before the end of your next turn",
+      "expires_on": "END_OF_SOURCE_NEXT_TURN"
      },
      {
       "type": "damage",
@@ -39904,11 +40695,11 @@
          {
           "type": "damage",
           "applies_to": "self",
+          "formula": "pb",
           "damage_types": [
            "psychic"
           ],
-          "formula": "pb",
-          "ignore_resistance": true
+          "unreducible": true
          }
         ]
        },
@@ -39955,11 +40746,11 @@
          {
           "type": "damage",
           "applies_to": "self",
+          "formula": "pb",
           "damage_types": [
            "psychic"
           ],
-          "formula": "pb",
-          "ignore_resistance": true
+          "unreducible": true
          }
         ]
        },
@@ -40651,7 +41442,13 @@
         "poisoned",
         "diseased",
         "cursed",
-        "possessed"
+        "possessed",
+        "reaction_denied",
+        "held_at_distance",
+        "save_against",
+        "nightmare_scar",
+        "devoured_dream",
+        "spiritual_contamination"
        ]
       },
       "failed": [
@@ -40701,7 +41498,13 @@
         "poisoned",
         "diseased",
         "cursed",
-        "possessed"
+        "possessed",
+        "reaction_denied",
+        "held_at_distance",
+        "save_against",
+        "nightmare_scar",
+        "devoured_dream",
+        "spiritual_contamination"
        ]
       },
       "failed": [
@@ -41003,7 +41806,12 @@
              "frightened",
              "possessed",
              "spiritual_contamination",
-             "despair"
+             "despair",
+             "pain",
+             "memory",
+             "identity",
+             "memory_wound",
+             "identity_wound"
             ],
             "count": 1
            }
@@ -41027,7 +41835,8 @@
      "trigger_reading": {
       "kind": "ally_drop_to_zero",
       "range_ft": 30,
-      "includes_self": true
+      "includes_self": true,
+      "any_subject": true
      },
      "requires_state": "white_room"
     },
@@ -41207,14 +42016,15 @@
       "label": "Heavenly Flight: fly 60 feet",
       "effects": [
        {
-        "type": "general_flight",
+        "type": "state",
+        "name": "descent_movement",
+        "label": "Descent Movement",
         "applies_to": "self",
-        "speed_ft": 60,
-        "hover": true,
         "duration": {
-         "kind": "minutes",
-         "amount": 10
-        }
+         "kind": "scene"
+        },
+        "fly_speed_ft": 60,
+        "flight_hover": 1
        }
       ]
      },
@@ -41229,7 +42039,8 @@
         "duration": {
          "kind": "scene"
         },
-        "climb_speed_ft": 60
+        "climb_speed_ft": 60,
+        "climb_ceiling": 1
        }
       ]
      },
@@ -41312,7 +42123,7 @@
          {
           "id": "descent_protection",
           "name": "Descent of Protection",
-          "who": "ally",
+          "who": "team",
           "reading": "Resistance to Psychic and Necrotic damage.",
           "modifiers": [
            {
@@ -41580,7 +42391,7 @@
     "state": "kami_descent_protection",
     "use_limit": "once per scene",
     "duration": {
-     "kind": "instant"
+     "kind": "scene"
     },
     "range": {
      "kind": "self"
@@ -42097,7 +42908,7 @@
     "effects": [
      {
       "type": "ongoing",
-      "applies_to": "enemies_in_area",
+      "applies_to": "creatures_in_area",
       "condition": "lantern_light",
       "condition_label": "Lantern Light",
       "rule": {
@@ -42107,11 +42918,12 @@
         "sound_reliance"
        ]
       },
-      "harmful": true
+      "harmful": true,
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
      }
     ],
     "duration": {
-     "kind": "instant"
+     "kind": "until_start_of_your_next_turn"
     },
     "cost": [
      [
@@ -42313,7 +43125,7 @@
     ]
    },
    {
-    "label": "Advantage on its next save against disease, curse, possession, fear, dream or contamination",
+    "label": "Ward the next save",
     "effects": [
      {
       "roll_target": {
@@ -42363,7 +43175,7 @@
     ]
    },
    {
-    "label": "Remove a mark, curse-sign or contamination of lower Source CL",
+    "label": "Remove a lesser mark or taint",
     "effects": [
      {
       "type": "end_effect",
@@ -42383,6 +43195,12 @@
         -99,
         0
        ]
+      ],
+      "conditions": [
+       "spiritual_contamination",
+       "spiritual_scent",
+       "curse_sign",
+       "tracking_mark"
       ]
      }
     ]
@@ -43062,14 +43880,14 @@
           "applies_to": "target",
           "flat": -10,
           "on": "walk",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Heavy Soul",
           "menu": "spiritual_pressure"
          },
          {
           "type": "reaction_denied",
           "applies_to": "target",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Stilled Intent",
           "menu": "spiritual_pressure"
          },
@@ -43084,7 +43902,7 @@
            }
           },
           "on": "its next attack roll",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Shaken Purpose",
           "menu": "spiritual_pressure"
          },
@@ -43092,7 +43910,7 @@
           "type": "held_at_distance",
           "applies_to": "target",
           "mode": "closer",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Repelled Heart",
           "menu": "spiritual_pressure"
          },
@@ -43112,7 +43930,7 @@
            ]
           },
           "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "expires_on": "START_OF_TARGET_NEXT_TURN",
           "option": "Opened Spirit",
           "menu": "spiritual_pressure"
          }
@@ -43231,12 +44049,15 @@
        {
         "type": "end_effect",
         "applies_to": "target",
-        "select": "beneficial",
+        "select": "any",
         "categories": [
          "disguise",
          "illusion",
          "invisible",
-         "transformation"
+         "transformation",
+         "possession",
+         "identity",
+         "emotional_concealment"
         ],
         "choose_instance": true,
         "by_cl_gap": [
@@ -43290,8 +44111,7 @@
    ]
   ],
   "range": {
-   "kind": "feet",
-   "feet": 60
+   "kind": "sight"
   },
   "duration": {
    "kind": "until_end_of_your_next_turn",
@@ -43334,7 +44154,11 @@
        "kind": "until_removed"
       }
      }
-    ]
+    ],
+    "target": {
+     "kind": "ally",
+     "text": "One willing creature"
+    }
    }
   ]
  },
@@ -44228,7 +45052,8 @@
         },
         "expires_on": "START_OF_SOURCE_NEXT_TURN"
        }
-      ]
+      ],
+      "requires_state": "size Large"
      }
     ]
    },
@@ -44302,7 +45127,9 @@
          "spirit",
          "ghost",
          "undead",
-         "fiend"
+         "fiend",
+         "possessed",
+         "incorporeal_undead"
         ],
         "effects": [
          {
@@ -44395,6 +45222,16 @@
             "expires_on": "START_OF_SOURCE_NEXT_TURN",
             "option": "Opened Spirit",
             "menu": "spiritual_pressure"
+           },
+           {
+            "type": "end_effect",
+            "applies_to": "target",
+            "conditions": [
+             "possessed",
+             "possession"
+            ],
+            "select": "any",
+            "count": 1
            }
           ],
           "on_success": [
@@ -45101,7 +45938,10 @@
       "only_kind": [
        "spirit",
        "ghost",
-       "undead"
+       "undead",
+       "projected_soul",
+       "possessing_entity",
+       "incorporeal_undead"
       ]
      },
      {
@@ -45239,6 +46079,19 @@
               "duration": "special",
               "label": "Hosted Trait: Movement",
               "fly_speed_ft": 30
+             }
+            ]
+           },
+           {
+            "label": "Movement: swim 30 feet",
+            "effects": [
+             {
+              "type": "state",
+              "name": "hosted_heavy",
+              "applies_to": "self",
+              "duration": "special",
+              "label": "Hosted Trait: Movement",
+              "swim_speed_ft": 30
              }
             ]
            },
@@ -45522,7 +46375,10 @@
       "only_kind": [
        "spirit",
        "ghost",
-       "undead"
+       "undead",
+       "projected_soul",
+       "possessing_entity",
+       "incorporeal_undead"
       ]
      }
     ],
@@ -45555,6 +46411,19 @@
           "duration": "special",
           "label": "Hosted Trait: Movement",
           "fly_speed_ft": 30
+         }
+        ]
+       },
+       {
+        "label": "Movement: swim 30 feet",
+        "effects": [
+         {
+          "type": "state",
+          "name": "hosted_heavy",
+          "applies_to": "self",
+          "duration": "special",
+          "label": "Hosted Trait: Movement",
+          "swim_speed_ft": 30
          }
         ]
        },
@@ -45992,7 +46861,9 @@
       "only_kind": [
        "spirit",
        "ghost",
-       "undead"
+       "undead",
+       "hosted_entity",
+       "incorporeal_undead"
       ]
      }
     ],
@@ -46008,11 +46879,13 @@
      ]
     ],
     "range": {
-     "kind": "feet",
-     "feet": 60
+     "kind": "sight"
     },
     "target": {
-     "text": "A spirit, ghost, hosted entity or incorporeal undead"
+     "text": "A spirit, ghost, hosted entity or incorporeal undead",
+     "requires_state": [
+      "inside gut circle"
+     ]
     },
     "state": "gut_circle"
    }
@@ -46844,7 +47717,7 @@
       "type": "extra_targets",
       "count": 1,
       "who": "ally",
-      "range_ft": 60,
+      "range_ft": 0,
       "effects": [
        {
         "type": "choose_effects",
@@ -46883,7 +47756,8 @@
         ]
        }
       ],
-      "exclude_self": false
+      "exclude_self": false,
+      "requires_state": "inside fruiting body of the dream"
      }
     ],
     "limit": "once_per_turn",
@@ -46895,7 +47769,7 @@
     "watcher": "any_creature",
     "on": "enemy",
     "subject": [
-     "marked dream-spore mark",
+     "marked 3 Dream-Spore Mark",
      "inside fruiting body of the dream"
     ],
     "limit": "once_per_scene",
@@ -46929,6 +47803,21 @@
            },
            {
             "type": "stabilize",
+            "applies_to": "target"
+           },
+           {
+            "type": "ongoing",
+            "condition": "dream_sleep",
+            "condition_label": "Merciful Fruiting",
+            "rule": {
+             "no_actions": true,
+             "no_reactions": true,
+             "speed_zero": true
+            },
+            "duration": {
+             "kind": "hours",
+             "amount": 1
+            },
             "applies_to": "target"
            }
           ]
@@ -46998,7 +47887,7 @@
      {
       "type": "origin_choice",
       "mark": "Mycelial Node",
-      "reach_ft": 120,
+      "reach_ft": 60,
       "applies_to": "area"
      },
      {
@@ -47067,9 +47956,10 @@
         "mark": "Dream-Spore Mark",
         "applies_to": "target",
         "duration": {
-         "kind": "until_removed"
+         "kind": "scene"
         },
-        "stacking": 3
+        "stacking": 3,
+        "once_per_turn_per_target": true
        }
       ],
       "on_success": []
@@ -47083,7 +47973,43 @@
     "range": {
      "kind": "feet",
      "feet": 30
-    }
+    },
+    "once_group": "free_spore_touch"
+   },
+   {
+    "name": "Spore Touch: willing ally",
+    "economy": "no_action",
+    "effects": [
+     {
+      "type": "origin_choice",
+      "mark": "Mycelial Node",
+      "reach_ft": 120
+     },
+     {
+      "type": "mark",
+      "mark": "Dream-Spore Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "scene"
+      },
+      "stacking": 3,
+      "once_per_turn_per_target": true
+     }
+    ],
+    "duration": {
+     "kind": "instant"
+    },
+    "state": "fruiting_body",
+    "use_limit": "once per turn",
+    "range": {
+     "kind": "feet",
+     "feet": 30
+    },
+    "target": {
+     "kind": "ally",
+     "text": "A willing creature"
+    },
+    "once_group": "free_spore_touch"
    }
   ]
  },
@@ -47312,23 +48238,44 @@
           "applies_to": "target",
           "effects": [
            {
-            "type": "extra_targets",
+            "type": "choose_effects",
+            "name": "Pass a spore",
             "count": 1,
-            "who": "hostile",
-            "range_ft": 300,
-            "effects": [
+            "allow_decline": true,
+            "options": [
              {
-              "type": "mark",
-              "mark": "Dream-Spore Mark",
-              "applies_to": "target",
-              "stacking": 3,
-              "duration": {
-               "kind": "until_removed"
-              }
+              "label": "Spend one Dream-Spore Mark",
+              "effects": [
+               {
+                "type": "spend_mark",
+                "mark": "Dream-Spore Mark",
+                "count": 1,
+                "applies_to": "target"
+               },
+               {
+                "type": "extra_targets",
+                "count": 1,
+                "who": "any",
+                "range_ft": 0,
+                "effects": [
+                 {
+                  "type": "mark",
+                  "mark": "Dream-Spore Mark",
+                  "applies_to": "target",
+                  "stacking": 3,
+                  "duration": {
+                   "kind": "scene"
+                  },
+                  "once_per_turn_per_target": true
+                 }
+                ],
+                "within_ft_of_first": 10,
+                "exclude_first": true,
+                "exclude_self": false
+               }
+              ]
              }
-            ],
-            "within_ft_of_first": 10,
-            "exclude_first": true
+            ]
            }
           ],
           "least": 3
@@ -47439,9 +48386,10 @@
         "mark": "Dream-Spore Mark",
         "applies_to": "target",
         "duration": {
-         "kind": "until_removed"
+         "kind": "scene"
         },
-        "stacking": 3
+        "stacking": 3,
+        "once_per_turn_per_target": true
        }
       ],
       "on_success": []
@@ -47461,11 +48409,16 @@
       "mark": "Dream-Spore Mark",
       "applies_to": "target",
       "duration": {
-       "kind": "until_removed"
+       "kind": "scene"
       },
-      "stacking": 3
+      "stacking": 3,
+      "once_per_turn_per_target": true
      }
-    ]
+    ],
+    "target": {
+     "kind": "ally",
+     "text": "A willing creature"
+    }
    }
   ]
  },
@@ -47518,8 +48471,8 @@
          {
           "type": "extra_targets",
           "count": 1,
-          "who": "hostile",
-          "range_ft": 300,
+          "who": "any",
+          "range_ft": 0,
           "effects": [
            {
             "type": "save",
@@ -47533,8 +48486,9 @@
               "applies_to": "target",
               "stacking": 3,
               "duration": {
-               "kind": "until_removed"
-              }
+               "kind": "scene"
+              },
+              "once_per_turn_per_target": true
              },
              {
               "type": "damage",
@@ -47549,7 +48503,8 @@
            }
           ],
           "within_ft_of_first": 10,
-          "exclude_first": true
+          "exclude_first": true,
+          "exclude_self": false
          }
         ],
         "least": 2
@@ -47639,9 +48594,10 @@
         "mark": "Dream-Spore Mark",
         "applies_to": "target",
         "duration": {
-         "kind": "until_removed"
+         "kind": "scene"
         },
-        "stacking": 3
+        "stacking": 3,
+        "once_per_turn_per_target": true
        }
       ],
       "on_success": [
@@ -47679,8 +48635,8 @@
          {
           "type": "extra_targets",
           "count": 1,
-          "who": "hostile",
-          "range_ft": 300,
+          "who": "any",
+          "range_ft": 0,
           "effects": [
            {
             "type": "save",
@@ -47694,8 +48650,9 @@
               "applies_to": "target",
               "stacking": 3,
               "duration": {
-               "kind": "until_removed"
-              }
+               "kind": "scene"
+              },
+              "once_per_turn_per_target": true
              },
              {
               "type": "damage",
@@ -47710,7 +48667,8 @@
            }
           ],
           "within_ft_of_first": 10,
-          "exclude_first": true
+          "exclude_first": true,
+          "exclude_self": false
          }
         ],
         "least": 2
@@ -47800,9 +48758,10 @@
         "mark": "Dream-Spore Mark",
         "applies_to": "target",
         "duration": {
-         "kind": "until_removed"
+         "kind": "scene"
         },
-        "stacking": 3
+        "stacking": 3,
+        "once_per_turn_per_target": true
        }
       ],
       "on_success": [
@@ -48877,7 +49836,9 @@
           "on": "its next saves",
           "expires_on": "START_OF_SOURCE_NEXT_TURN"
          }
-        ]
+        ],
+        "exclude_self": false,
+        "range_from_user": true
        },
        {
         "type": "mark",
@@ -48993,7 +49954,9 @@
           "on": "its next saves",
           "expires_on": "START_OF_SOURCE_NEXT_TURN"
          }
-        ]
+        ],
+        "exclude_self": false,
+        "range_from_user": true
        },
        {
         "type": "mark",
@@ -49109,7 +50072,9 @@
           "on": "its next saves",
           "expires_on": "START_OF_SOURCE_NEXT_TURN"
          }
-        ]
+        ],
+        "exclude_self": false,
+        "range_from_user": true
        },
        {
         "type": "mark",
@@ -49208,7 +50173,7 @@
           "end"
          ],
          [
-          -20,
+          0,
           1
          ]
         ]
@@ -49310,7 +50275,7 @@
           "end"
          ],
          [
-          -20,
+          0,
           1
          ]
         ]
@@ -49412,7 +50377,7 @@
           "end"
          ],
          [
-          -20,
+          0,
           1
          ]
         ]
@@ -50268,7 +51233,7 @@
     "actor": "vow_challenge",
     "to": "actor",
     "once_group": "willing_declaration",
-    "limit": "turn_per_target",
+    "limit": "once_per_turn",
     "while": "hall_of_spoken_deeds",
     "on": "enemy",
     "effects": [
@@ -50362,7 +51327,8 @@
       "stance": "helpful"
      }
     ],
-    "applies_to": "area"
+    "applies_to": "area",
+    "each_creature": "actor"
    },
    {
     "type": "on_event",
@@ -50371,7 +51337,7 @@
     "actor": "vow_break",
     "to": "actor",
     "once_group": "willing_declaration",
-    "limit": "turn_per_target",
+    "limit": "once_per_turn",
     "while": "hall_of_spoken_deeds",
     "on": "enemy",
     "effects": [
@@ -50465,7 +51431,8 @@
       "stance": "helpful"
      }
     ],
-    "applies_to": "area"
+    "applies_to": "area",
+    "each_creature": "actor"
    },
    {
     "type": "on_event",
@@ -50474,7 +51441,7 @@
     "actor": "vow_pursuit",
     "to": "actor",
     "once_group": "willing_declaration",
-    "limit": "turn_per_target",
+    "limit": "once_per_turn",
     "while": "hall_of_spoken_deeds",
     "least": 15,
     "effects": [
@@ -50568,7 +51535,8 @@
       "stance": "helpful"
      }
     ],
-    "applies_to": "area"
+    "applies_to": "area",
+    "each_creature": "actor"
    },
    {
     "type": "on_event",
@@ -50577,7 +51545,7 @@
     "actor": "vow_guard",
     "to": "actor",
     "once_group": "willing_declaration",
-    "limit": "turn_per_target",
+    "limit": "once_per_turn",
     "while": "hall_of_spoken_deeds",
     "on": "team",
     "effects": [
@@ -50671,7 +51639,8 @@
       "stance": "helpful"
      }
     ],
-    "applies_to": "area"
+    "applies_to": "area",
+    "each_creature": "actor"
    },
    {
     "type": "on_event",
@@ -50680,7 +51649,7 @@
     "actor": "vow_hold",
     "to": "actor",
     "once_group": "willing_declaration",
-    "limit": "turn_per_target",
+    "limit": "once_per_turn",
     "while": "hall_of_spoken_deeds",
     "subject": "unmoved",
     "effects": [
@@ -50774,7 +51743,8 @@
       "stance": "helpful"
      }
     ],
-    "applies_to": "area"
+    "applies_to": "area",
+    "each_creature": "actor"
    },
    {
     "type": "on_event",
@@ -50794,7 +51764,8 @@
       "resource_id": "resource:named.credence"
      }
     ],
-    "applies_to": "area"
+    "applies_to": "area",
+    "subject": "inside hall of spoken deeds"
    },
    {
     "type": "on_event",
@@ -50814,7 +51785,8 @@
       "resource_id": "resource:named.credence"
      }
     ],
-    "applies_to": "area"
+    "applies_to": "area",
+    "subject": "inside hall of spoken deeds"
    }
   ],
   "while_active": [
@@ -50924,12 +51896,13 @@
     "state": "hall_of_spoken_deeds",
     "use_limit": "once per scene",
     "range": {
-     "kind": "feet",
-     "feet": 100
+     "kind": "sight"
     },
     "target": {
      "text": "A creature with your Resonance mark",
-     "requires_mark": "Resonance"
+     "requires_mark": "Resonance",
+     "relation": "enemy",
+     "requires_state": "inside hall of spoken deeds"
     },
     "once_group": "final_pronouncement"
    },
@@ -51047,12 +52020,13 @@
     "state": "hall_of_spoken_deeds",
     "use_limit": "once per scene",
     "range": {
-     "kind": "feet",
-     "feet": 100
+     "kind": "sight"
     },
     "target": {
      "text": "A creature with your Resonance mark",
-     "requires_mark": "Resonance"
+     "requires_mark": "Resonance",
+     "relation": "enemy",
+     "requires_state": "inside hall of spoken deeds"
     },
     "once_group": "final_pronouncement"
    },
@@ -51162,18 +52136,19 @@
     "state": "hall_of_spoken_deeds",
     "use_limit": "once per scene",
     "range": {
-     "kind": "feet",
-     "feet": 100
+     "kind": "sight"
     },
     "target": {
      "text": "A creature with your Resonance mark",
-     "requires_mark": "Resonance"
+     "requires_mark": "Resonance",
+     "relation": "enemy",
+     "requires_state": "inside hall of spoken deeds"
     },
     "once_group": "final_pronouncement"
    },
    {
     "name": "Deed Without Hesitation: Challenge, 1 Credence",
-    "economy": "no_action",
+    "economy": "action",
     "effects": [
      {
       "type": "end_effect",
@@ -51280,7 +52255,7 @@
    },
    {
     "name": "Deed Without Hesitation: Challenge, 2 Credence",
-    "economy": "no_action",
+    "economy": "action",
     "effects": [
      {
       "type": "end_effect",
@@ -51387,7 +52362,7 @@
    },
    {
     "name": "Deed Without Hesitation: Challenge, 3 Credence",
-    "economy": "no_action",
+    "economy": "action",
     "effects": [
      {
       "type": "end_effect",
@@ -51494,7 +52469,7 @@
    },
    {
     "name": "Deed Without Hesitation: Pursuit, 1 Credence",
-    "economy": "no_action",
+    "economy": "action",
     "effects": [
      {
       "type": "end_effect",
@@ -51603,7 +52578,7 @@
    },
    {
     "name": "Deed Without Hesitation: Pursuit, 2 Credence",
-    "economy": "no_action",
+    "economy": "action",
     "effects": [
      {
       "type": "end_effect",
@@ -51712,7 +52687,7 @@
    },
    {
     "name": "Deed Without Hesitation: Pursuit, 3 Credence",
-    "economy": "no_action",
+    "economy": "action",
     "effects": [
      {
       "type": "end_effect",
@@ -51821,7 +52796,7 @@
    },
    {
     "name": "Deed Without Hesitation: Guard, 1 Credence",
-    "economy": "no_action",
+    "economy": "action",
     "effects": [
      {
       "type": "end_effect",
@@ -51900,7 +52875,9 @@
           "on": "its next saves",
           "expires_on": "START_OF_SOURCE_NEXT_TURN"
          }
-        ]
+        ],
+        "exclude_self": false,
+        "range_from_user": true
        },
        {
         "type": "mark",
@@ -51946,7 +52923,7 @@
    },
    {
     "name": "Deed Without Hesitation: Guard, 2 Credence",
-    "economy": "no_action",
+    "economy": "action",
     "effects": [
      {
       "type": "end_effect",
@@ -52025,7 +53002,9 @@
           "on": "its next saves",
           "expires_on": "START_OF_SOURCE_NEXT_TURN"
          }
-        ]
+        ],
+        "exclude_self": false,
+        "range_from_user": true
        },
        {
         "type": "mark",
@@ -52071,7 +53050,7 @@
    },
    {
     "name": "Deed Without Hesitation: Guard, 3 Credence",
-    "economy": "no_action",
+    "economy": "action",
     "effects": [
      {
       "type": "end_effect",
@@ -52150,7 +53129,9 @@
           "on": "its next saves",
           "expires_on": "START_OF_SOURCE_NEXT_TURN"
          }
-        ]
+        ],
+        "exclude_self": false,
+        "range_from_user": true
        },
        {
         "type": "mark",
@@ -52196,7 +53177,7 @@
    },
    {
     "name": "Deed Without Hesitation: Break, 1 Credence",
-    "economy": "no_action",
+    "economy": "action",
     "effects": [
      {
       "type": "end_effect",
@@ -52258,7 +53239,7 @@
           "end"
          ],
          [
-          -20,
+          0,
           1
          ]
         ]
@@ -52307,7 +53288,7 @@
    },
    {
     "name": "Deed Without Hesitation: Break, 2 Credence",
-    "economy": "no_action",
+    "economy": "action",
     "effects": [
      {
       "type": "end_effect",
@@ -52369,7 +53350,7 @@
           "end"
          ],
          [
-          -20,
+          0,
           1
          ]
         ]
@@ -52418,7 +53399,7 @@
    },
    {
     "name": "Deed Without Hesitation: Break, 3 Credence",
-    "economy": "no_action",
+    "economy": "action",
     "effects": [
      {
       "type": "end_effect",
@@ -52480,7 +53461,7 @@
           "end"
          ],
          [
-          -20,
+          0,
           1
          ]
         ]
@@ -52555,12 +53536,21 @@
   },
   "effects": [
    {
+    "type": "origin_choice",
+    "summon": "soul_fragment"
+   },
+   {
     "type": "end_effect",
     "applies_to": "target",
     "harmful": true,
     "conditions": [
      "invisible",
-     "disguised"
+     "disguised",
+     "illusion",
+     "duplicate",
+     "decoy",
+     "misdirection",
+     "false_target"
     ],
     "select": "any",
     "count": 1,
@@ -52919,7 +53909,8 @@
        "Heavy Soul",
        "Stilled Intent",
        "Shaken Purpose",
-       "Repelled Heart"
+       "Repelled Heart",
+       "Opened Spirit"
       ],
       "default": [
        "Heavy Soul"
@@ -52929,7 +53920,6 @@
       "type": "speed",
       "applies_to": "target",
       "flat": -10,
-      "formula": "none",
       "on": "walk",
       "expires_on": "START_OF_TARGET_NEXT_TURN",
       "option": "Heavy Soul",
@@ -52943,6 +53933,8 @@
       "menu": "spiritual_pressure"
      },
      {
+      "type": "disadvantage",
+      "applies_to": "target",
       "roll_target": {
        "kind": "attack",
        "preview": {
@@ -52950,8 +53942,6 @@
         "group": "attack"
        }
       },
-      "type": "disadvantage",
-      "applies_to": "target",
       "on": "its next attack roll",
       "expires_on": "START_OF_TARGET_NEXT_TURN",
       "option": "Shaken Purpose",
@@ -52963,6 +53953,26 @@
       "mode": "closer",
       "expires_on": "START_OF_TARGET_NEXT_TURN",
       "option": "Repelled Heart",
+      "menu": "spiritual_pressure"
+     },
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "save",
+       "next": true,
+       "abilities": [
+        "INT",
+        "WIS",
+        "CHA"
+       ],
+       "against": [
+        "category:spirit_feature"
+       ]
+      },
+      "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
+      "expires_on": "START_OF_TARGET_NEXT_TURN",
+      "option": "Opened Spirit",
       "menu": "spiritual_pressure"
      }
     ],
@@ -53826,7 +54836,11 @@
       ]
      }
     ],
-    "limit": "once_per_turn"
+    "limit": "once_per_turn",
+    "of": [
+     "weapon",
+     "unarmed"
+    ]
    },
    {
     "type": "on_event",
@@ -53858,7 +54872,11 @@
       ]
      }
     ],
-    "limit": "once_per_turn"
+    "limit": "once_per_turn",
+    "of": [
+     "weapon",
+     "unarmed"
+    ]
    },
    {
     "type": "on_event",
@@ -53885,7 +54903,7 @@
         "type": "extra_targets",
         "count": 1,
         "who": "ally",
-        "range_ft": 60,
+        "range_ft": 0,
         "effects": [
          {
           "type": "temp_hp",
@@ -53897,12 +54915,17 @@
           "applies_to": "target"
          }
         ],
-        "bearing_mark": "Declared Subject"
+        "bearing_mark": "Declared Subject",
+        "exclude_self": false
        }
       ]
      }
     ],
-    "limit": "once_per_turn"
+    "limit": "once_per_turn",
+    "of": [
+     "weapon",
+     "unarmed"
+    ]
    },
    {
     "type": "on_event",
@@ -53955,7 +54978,11 @@
       ]
      }
     ],
-    "limit": "once_per_turn"
+    "limit": "once_per_turn",
+    "of": [
+     "weapon",
+     "unarmed"
+    ]
    },
    {
     "type": "on_event",
@@ -53983,7 +55010,11 @@
       }
      }
     ],
-    "limit": "once_per_turn"
+    "limit": "once_per_turn",
+    "of": [
+     "weapon",
+     "unarmed"
+    ]
    },
    {
     "type": "on_event",
@@ -54020,7 +55051,7 @@
     "by": "self",
     "own_turn": true,
     "while": "declared_guard",
-    "on": "ally",
+    "on": "team",
     "effects": [
      {
       "type": "gain_resource",
@@ -54038,7 +55069,9 @@
       }
      }
     ],
-    "limit": "once_per_turn"
+    "limit": "once_per_turn",
+    "subject": "marked declared subject",
+    "within_ft": 10
    },
    {
     "type": "on_event",
@@ -54047,7 +55080,7 @@
     "by": "self",
     "own_turn": true,
     "while": "declared_guard",
-    "on": "ally",
+    "on": "team",
     "effects": [
      {
       "type": "gain_resource",
@@ -54065,7 +55098,9 @@
       }
      }
     ],
-    "limit": "once_per_turn"
+    "limit": "once_per_turn",
+    "subject": "marked declared subject",
+    "within_ft": 10
    },
    {
     "type": "on_event",
@@ -54121,6 +55156,221 @@
      }
     ],
     "limit": "once_per_turn"
+   },
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "once_group": "truth_forged",
+    "by": "self",
+    "on": "enemy",
+    "own_turn": true,
+    "while": "truth_challenge",
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "Truth-Forged Strike: Challenge",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:named.credence",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "psychic"
+        ],
+        "dice": {
+         "count": 1,
+         "sides": 8
+        }
+       },
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       }
+      ]
+     }
+    ],
+    "limit": "once_per_turn",
+    "of": [
+     "tianxia.path.spirit_awakening.feature.mind_spike"
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "once_group": "truth_forged",
+    "by": "self",
+    "on": "enemy",
+    "own_turn": true,
+    "while": "truth_pursuit",
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "Truth-Forged Strike: Pursuit",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:named.credence",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "rider_step",
+        "distance_ft": 10,
+        "no_oa": true,
+        "applies_to": "self"
+       }
+      ]
+     }
+    ],
+    "limit": "once_per_turn",
+    "of": [
+     "tianxia.path.spirit_awakening.feature.mind_spike"
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "once_group": "truth_forged",
+    "by": "self",
+    "on": "enemy",
+    "own_turn": true,
+    "while": "truth_guard",
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "Truth-Forged Strike: Guard",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:named.credence",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "extra_targets",
+        "count": 1,
+        "who": "ally",
+        "range_ft": 0,
+        "effects": [
+         {
+          "type": "temp_hp",
+          "applies_to": "target",
+          "formula": "pb+key"
+         },
+         {
+          "type": "stand_up",
+          "applies_to": "target"
+         }
+        ],
+        "bearing_mark": "Declared Subject",
+        "exclude_self": false
+       }
+      ]
+     }
+    ],
+    "limit": "once_per_turn",
+    "of": [
+     "tianxia.path.spirit_awakening.feature.mind_spike"
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "once_group": "truth_forged",
+    "by": "self",
+    "on": "enemy",
+    "own_turn": true,
+    "while": "truth_break",
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "Truth-Forged Strike: Break",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:named.credence",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "ongoing",
+        "applies_to": "target",
+        "condition": "concentration_shaken",
+        "condition_label": "Concentration shaken",
+        "rule": {
+         "save_against": {
+          "mode": "DISADVANTAGE",
+          "against": [
+           "concentration"
+          ]
+         }
+        },
+        "expires_on": "END_OF_CURRENT_TURN"
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "psychic",
+         "force"
+        ],
+        "dice": {
+         "count": 2,
+         "sides": 8
+        }
+       }
+      ]
+     }
+    ],
+    "limit": "once_per_turn",
+    "of": [
+     "tianxia.path.spirit_awakening.feature.mind_spike"
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "once_group": "credence",
+    "by": "self",
+    "own_turn": true,
+    "while": "declared_challenge",
+    "on": "enemy",
+    "subject": "marked declared subject",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource": "credence",
+      "flat": 1,
+      "resource_id": "resource:named.credence"
+     },
+     {
+      "type": "mark",
+      "mark": "Deed Kept",
+      "applies_to": "self",
+      "duration": {
+       "kind": "until_end_of_turn"
+      }
+     }
+    ],
+    "limit": "once_per_turn",
+    "of": [
+     "tianxia.path.spirit_awakening.feature.mind_spike"
+    ]
    }
   ],
   "while_active": [
@@ -54168,8 +55418,7 @@
     },
     "use_limit": "once per turn",
     "range": {
-     "kind": "feet",
-     "feet": 60
+     "kind": "sight"
     },
     "once_group": "open_declaration",
     "target": {
@@ -54221,8 +55470,7 @@
     },
     "use_limit": "once per turn",
     "range": {
-     "kind": "feet",
-     "feet": 60
+     "kind": "sight"
     },
     "once_group": "open_declaration",
     "target": {
@@ -54318,8 +55566,7 @@
     },
     "use_limit": "once per turn",
     "range": {
-     "kind": "feet",
-     "feet": 60
+     "kind": "sight"
     },
     "once_group": "open_declaration",
     "target": {
@@ -54651,7 +55898,8 @@
       "option": "Opened Spirit",
       "menu": "spiritual_pressure"
      }
-    ]
+    ],
+    "by_within_ft": 60
    },
    {
     "type": "on_event",
@@ -54739,7 +55987,8 @@
       "option": "Opened Spirit",
       "menu": "spiritual_pressure"
      }
-    ]
+    ],
+    "within_ft": 60
    },
    {
     "type": "on_event",
@@ -55119,21 +56368,13 @@
       "label": "Throne Wings",
       "effects": [
        {
-        "type": "general_flight",
-        "applies_to": "self",
-        "speed_ft": 60,
-        "hover": true,
-        "duration": {
-         "kind": "minutes",
-         "amount": 10
-        }
-       },
-       {
         "type": "state",
         "name": "anatomy_wings",
         "label": "Throne Wings",
         "applies_to": "self",
-        "duration": "special"
+        "duration": "special",
+        "fly_speed_ft": 60,
+        "flight_hover": 1
        },
        {
         "type": "ongoing",
@@ -55249,7 +56490,7 @@
    {
     "type": "on_event",
     "event": "damaged",
-    "by": "enemy",
+    "by": "any",
     "on": "self",
     "types": [
      "psychic",
@@ -55354,7 +56595,7 @@
       "menu": "spiritual_pressure"
      }
     ],
-    "on": "enemy",
+    "on": "any",
     "within_ft": 60
    },
    {
@@ -55372,7 +56613,9 @@
        "poisoned",
        "diseased",
        "cursed",
-       "possessed"
+       "possessed",
+       "spiritual_contamination",
+       "emotional_corruption"
       ],
       "select": "any",
       "count": 1,
@@ -55383,9 +56626,18 @@
        ],
        [
         -99,
-        1
+        {
+         "check": {
+          "name": "Cultivation Check",
+          "default_dc": 15
+         },
+         "on_success": "suppress",
+         "success_rounds": 1,
+         "until": "holder_start"
+        }
        ]
-      ]
+      ],
+      "choose_instance": true
      }
     ]
    },
@@ -55859,10 +57111,9 @@
     }
    ]
   ],
-  "use_limit": "once per scene",
   "range": {
-   "kind": "self",
-   "feet": null
+   "kind": "feet",
+   "feet": 30
   },
   "duration": {
    "kind": "until_end_of_scene",
@@ -56029,7 +57280,7 @@
     "activation": {
      "economy": "bonus_action",
      "needs_target": [
-      "kind spirit|kind undead|kind ghost|possessed|possessing"
+      "kind spirit|kind undead|kind ghost|possessed|possessing|kind projected_soul|kind incorporeal_undead"
      ]
     },
     "effects": [
@@ -56207,7 +57458,13 @@
        ],
        [
         -99,
-        1
+        {
+         "check": {
+          "name": "Cultivation Check",
+          "default_dc": 15
+         },
+         "on_success": "end"
+        }
        ]
       ]
      }
@@ -56405,7 +57662,8 @@
        "against": [
         "possessed",
         "possession",
-        "displacement"
+        "displacement",
+        "soul_displacement"
        ]
       },
       "expires_on": "START_OF_SOURCE_NEXT_TURN"
@@ -56429,7 +57687,7 @@
     "activation": {
      "economy": "bonus_action",
      "needs_target": [
-      "kind spirit|kind undead|possessed|marked Resonance"
+      "kind spirit|kind undead|possessed|marked Resonance|kind ghost|kind incorporeal_undead"
      ]
     },
     "effects": [
@@ -56673,6 +57931,15 @@
        {
         "label": "Stabilize it under Death Custody",
         "effects": [
+         {
+          "type": "state",
+          "name": "death_custody",
+          "applies_to": "target",
+          "rule": {
+           "stable": true
+          },
+          "duration": "scene"
+         },
          {
           "type": "stabilize",
           "applies_to": "target"
@@ -57273,15 +58540,6 @@
      },
      "replace": [
       {
-       "type": "state",
-       "name": "death_custody",
-       "applies_to": "target",
-       "expires_on": "END_OF_CURRENT_TURN",
-       "rule": {
-        "stable": true
-       }
-      },
-      {
        "type": "stabilize",
        "applies_to": "target"
       },
@@ -57392,7 +58650,9 @@
                "next": true,
                "against": [
                 "possessed",
-                "soul_displacement"
+                "soul_displacement",
+                "possession",
+                "displacement"
                ]
               },
               "expires_on": "START_OF_SOURCE_NEXT_TURN"
@@ -57436,7 +58696,8 @@
                 },
                 "formula": "key_ability_modifier",
                 "damage_types": [
-                 "necrotic"
+                 "necrotic",
+                 "psychic"
                 ]
                }
               ]
@@ -57783,7 +59044,6 @@
         "range_ft": 30,
         "requires_mark": "Choreography String",
         "sight": false,
-        "choose": false,
         "choice_name": "Marionette Defense",
         "effects": [
          {
@@ -58443,7 +59703,7 @@
      {
       "id": "theater",
       "name": "Theater of Strings",
-      "who": "ally",
+      "who": "team",
       "reading": "Standing up costs 5 feet of movement; the first 10 feet of difficult terrain each turn cost nothing extra",
       "rule": {
        "standing_cost_ft": 5
@@ -58531,7 +59791,9 @@
       ]
      }
     ],
-    "applies_to": "area"
+    "applies_to": "area",
+    "limit": "once_per_round",
+    "each_creature": "actor"
    },
    {
     "type": "on_event",
@@ -58575,8 +59837,8 @@
      {
       "type": "extra_targets",
       "count": 1,
-      "who": "hostile",
-      "range_ft": 30,
+      "who": "any",
+      "range_ft": 0,
       "requires_mark": "Choreography String",
       "exclude_first": true,
       "sight": false,
@@ -58589,7 +59851,8 @@
         "distance_ft": 5,
         "no_opportunity_attacks": true
        }
-      ]
+      ],
+      "exclude_self": false
      }
     ],
     "applies_to": "area"
@@ -58607,8 +59870,8 @@
      {
       "type": "extra_targets",
       "count": 1,
-      "who": "hostile",
-      "range_ft": 30,
+      "who": "any",
+      "range_ft": 0,
       "requires_mark": "Choreography String",
       "exclude_first": true,
       "sight": false,
@@ -58621,7 +59884,8 @@
         "distance_ft": 5,
         "no_opportunity_attacks": true
        }
-      ]
+      ],
+      "exclude_self": false
      }
     ],
     "applies_to": "area"
@@ -58640,8 +59904,8 @@
      {
       "type": "extra_targets",
       "count": 1,
-      "who": "hostile",
-      "range_ft": 30,
+      "who": "any",
+      "range_ft": 0,
       "requires_mark": "Choreography String",
       "exclude_first": true,
       "sight": false,
@@ -58654,7 +59918,8 @@
         "distance_ft": 5,
         "no_opportunity_attacks": true
        }
-      ]
+      ],
+      "exclude_self": false
      }
     ],
     "applies_to": "area"
@@ -58675,8 +59940,8 @@
      {
       "type": "extra_targets",
       "count": 1,
-      "who": "hostile",
-      "range_ft": 30,
+      "who": "any",
+      "range_ft": 0,
       "requires_mark": "Choreography String",
       "exclude_first": true,
       "sight": false,
@@ -58689,7 +59954,8 @@
         "distance_ft": 5,
         "no_opportunity_attacks": true
        }
-      ]
+      ],
+      "exclude_self": false
      }
     ],
     "applies_to": "area"
@@ -58924,14 +60190,14 @@
         "applies_to": "target",
         "flat": -10,
         "on": "walk",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
+        "expires_on": "START_OF_TARGET_NEXT_TURN",
         "option": "Heavy Soul",
         "menu": "spiritual_pressure_pair"
        },
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
+        "expires_on": "START_OF_TARGET_NEXT_TURN",
         "option": "Stilled Intent",
         "menu": "spiritual_pressure_pair"
        },
@@ -58946,7 +60212,7 @@
          }
         },
         "on": "its next attack roll",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
+        "expires_on": "START_OF_TARGET_NEXT_TURN",
         "option": "Shaken Purpose",
         "menu": "spiritual_pressure_pair"
        },
@@ -58954,7 +60220,7 @@
         "type": "held_at_distance",
         "applies_to": "target",
         "mode": "closer",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
+        "expires_on": "START_OF_TARGET_NEXT_TURN",
         "option": "Repelled Heart",
         "menu": "spiritual_pressure_pair"
        },
@@ -58974,7 +60240,7 @@
          ]
         },
         "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN",
+        "expires_on": "START_OF_TARGET_NEXT_TURN",
         "option": "Opened Spirit",
         "menu": "spiritual_pressure_pair"
        }
@@ -59661,6 +60927,85 @@
       "applies_to": "target"
      }
     ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "by": "any",
+    "subject": "marked ordered to drop",
+    "effects": [
+     {
+      "type": "drop_item",
+      "applies_to": "target"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Ordered to drop",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "by": "any",
+    "subject": "marked ordered to halt",
+    "effects": [
+     {
+      "type": "speed",
+      "becomes": 0,
+      "applies_to": "target",
+      "expires_on": "END_OF_CURRENT_TURN"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Ordered to halt",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "by": "any",
+    "subject": "marked ordered to kneel",
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "prone",
+      "applies_to": "target"
+     },
+     {
+      "type": "cannot_stand",
+      "applies_to": "target",
+      "expires_on": "END_OF_CURRENT_TURN",
+      "label": "Commanding Voice: cannot stand up this turn"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Ordered to kneel",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "by": "any",
+    "subject": "marked ordered to silence",
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "silenced",
+      "applies_to": "target",
+      "expires_on": "END_OF_CURRENT_TURN"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Ordered to silence",
+      "applies_to": "target"
+     }
+    ]
    }
   ],
   "requires_hearing": true,
@@ -59788,9 +61133,12 @@
       ],
       "on_fail": [
        {
-        "type": "condition",
-        "condition": "disarmed",
-        "applies_to": "target"
+        "type": "mark",
+        "mark": "Ordered to drop",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_next_turn"
+        }
        },
        {
         "type": "mark",
@@ -60007,10 +61355,12 @@
       ],
       "on_fail": [
        {
-        "type": "speed",
-        "becomes": 0,
+        "type": "mark",
+        "mark": "Ordered to halt",
         "applies_to": "target",
-        "expires_on": "END_OF_HOLDER_NEXT_TURN"
+        "duration": {
+         "kind": "until_end_of_next_turn"
+        }
        },
        {
         "type": "mark",
@@ -60116,15 +61466,12 @@
       ],
       "on_fail": [
        {
-        "type": "condition",
-        "condition": "prone",
-        "applies_to": "target"
-       },
-       {
-        "type": "cannot_stand",
+        "type": "mark",
+        "mark": "Ordered to kneel",
         "applies_to": "target",
-        "expires_on": "END_OF_HOLDER_NEXT_TURN",
-        "label": "Commanding Voice: cannot stand up this turn"
+        "duration": {
+         "kind": "until_end_of_next_turn"
+        }
        },
        {
         "type": "mark",
@@ -60230,10 +61577,12 @@
       ],
       "on_fail": [
        {
-        "type": "condition",
-        "condition": "silenced",
+        "type": "mark",
+        "mark": "Ordered to silence",
         "applies_to": "target",
-        "expires_on": "END_OF_HOLDER_NEXT_TURN"
+        "duration": {
+         "kind": "until_end_of_next_turn"
+        }
        },
        {
         "type": "mark",
@@ -60584,7 +61933,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "enemies_in_area"
+      "applies_to": "creatures_in_area"
      }
     ]
    },
@@ -60692,7 +62041,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "enemies_in_area"
+      "applies_to": "creatures_in_area"
      }
     ]
    },
@@ -60798,7 +62147,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "enemies_in_area"
+      "applies_to": "creatures_in_area"
      }
     ]
    },
@@ -60909,7 +62258,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "enemies_in_area"
+      "applies_to": "creatures_in_area"
      }
     ]
    },
@@ -61016,7 +62365,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "enemies_in_area"
+      "applies_to": "creatures_in_area"
      }
     ]
    },
@@ -61128,7 +62477,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "enemies_in_area"
+      "applies_to": "creatures_in_area"
      }
     ]
    },
@@ -61252,7 +62601,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "enemies_in_area"
+      "applies_to": "creatures_in_area"
      }
     ]
    }
@@ -61338,7 +62687,6 @@
         "type": "mark",
         "mark": "Court Tax",
         "applies_to": "target",
-        "exclusive": true,
         "duration": {
          "kind": "until_end_of_next_turn"
         }
@@ -61492,7 +62840,6 @@
      "kind": "instant"
     },
     "state": "absolute_edict",
-    "use_limit": "once per scene",
     "area": {
      "shape": "emanation",
      "size_ft": 60,
@@ -61601,7 +62948,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "enemies_in_area"
+      "applies_to": "creatures_in_area"
      },
      {
       "type": "end_effect",
@@ -61621,7 +62968,6 @@
      "kind": "instant"
     },
     "state": "absolute_edict",
-    "use_limit": "once per scene",
     "area": {
      "shape": "emanation",
      "size_ft": 60,
@@ -61730,7 +63076,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "enemies_in_area"
+      "applies_to": "creatures_in_area"
      },
      {
       "type": "end_effect",
@@ -61750,7 +63096,6 @@
      "kind": "instant"
     },
     "state": "absolute_edict",
-    "use_limit": "once per scene",
     "area": {
      "shape": "emanation",
      "size_ft": 60,
@@ -61857,7 +63202,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "enemies_in_area"
+      "applies_to": "creatures_in_area"
      },
      {
       "type": "end_effect",
@@ -61877,7 +63222,6 @@
      "kind": "instant"
     },
     "state": "absolute_edict",
-    "use_limit": "once per scene",
     "area": {
      "shape": "emanation",
      "size_ft": 60,
@@ -61989,7 +63333,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "enemies_in_area"
+      "applies_to": "creatures_in_area"
      },
      {
       "type": "end_effect",
@@ -62009,7 +63353,6 @@
      "kind": "instant"
     },
     "state": "absolute_edict",
-    "use_limit": "once per scene",
     "area": {
      "shape": "emanation",
      "size_ft": 60,
@@ -62117,7 +63460,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "enemies_in_area"
+      "applies_to": "creatures_in_area"
      },
      {
       "type": "end_effect",
@@ -62137,7 +63480,6 @@
      "kind": "instant"
     },
     "state": "absolute_edict",
-    "use_limit": "once per scene",
     "area": {
      "shape": "emanation",
      "size_ft": 60,
@@ -62250,7 +63592,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "enemies_in_area"
+      "applies_to": "creatures_in_area"
      },
      {
       "type": "end_effect",
@@ -62270,7 +63612,6 @@
      "kind": "instant"
     },
     "state": "absolute_edict",
-    "use_limit": "once per scene",
     "area": {
      "shape": "emanation",
      "size_ft": 60,
@@ -62395,7 +63736,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "enemies_in_area"
+      "applies_to": "creatures_in_area"
      },
      {
       "type": "end_effect",
@@ -62425,7 +63766,6 @@
     }
    ]
   ],
-  "use_limit": "once per scene",
   "range": {
    "kind": "feet",
    "feet": 30
@@ -62505,7 +63845,7 @@
           "type": "extra_targets",
           "count": 1,
           "who": "hostile",
-          "range_ft": 600,
+          "range_ft": 0,
           "near_summon": {
            "summon": "empty_throne_retainer",
            "within_ft": 30
@@ -62555,7 +63895,7 @@
           "count": 1,
           "who": "ally",
           "exclude_self": false,
-          "range_ft": 600,
+          "range_ft": 0,
           "near_summon": {
            "summon": "empty_throne_retainer",
            "within_ft": 5
@@ -62612,7 +63952,7 @@
           "type": "extra_targets",
           "count": 1,
           "who": "hostile",
-          "range_ft": 600,
+          "range_ft": 0,
           "near_summon": {
            "summon": "empty_throne_retainer",
            "within_ft": 30
@@ -62662,7 +64002,7 @@
           "count": 1,
           "who": "ally",
           "exclude_self": false,
-          "range_ft": 600,
+          "range_ft": 0,
           "near_summon": {
            "summon": "empty_throne_retainer",
            "within_ft": 5
@@ -62747,7 +64087,14 @@
      "text": "A creature with your Resonance mark",
      "requires_mark": "Resonance"
     },
-    "once_group": "fragment_expression"
+    "once_group": "fragment_expression",
+    "activation": {
+     "economy": "no_action",
+     "needs": [
+      "my empty_throne_retainer",
+      "my soul_fragment"
+     ]
+    }
    }
   ]
  },
@@ -62886,7 +64233,7 @@
           "exclude_first": true,
           "count": "any",
           "choose": false,
-          "range_ft": 120,
+          "range_ft": 0,
           "effects": [
            {
             "type": "damage",
@@ -63253,7 +64600,9 @@
          "possessed",
          "marked resonance",
          "frightened",
-         "down"
+         "down",
+         "down",
+         "death_sustained"
         ],
         "effects": [
          {
@@ -63327,8 +64676,7 @@
     ],
     "use_limit": "once per turn",
     "range": {
-     "kind": "feet",
-     "feet": 300
+     "kind": "sight"
     },
     "target": {
      "kind": "enemy"
@@ -63699,7 +65047,7 @@
    "economy": "action",
    "trigger": null,
    "requirement": null,
-   "needs_target": "marked resonance|kind undead|not flying"
+   "needs_target": "marked resonance|kind undead|not flying|kind haunt"
   },
   "cost": [
    [
@@ -63943,7 +65291,9 @@
           ],
           "applies_to": "target"
          }
-        ]
+        ],
+        "requires_state": "marked resonance|kind undead|not flying|kind haunt",
+        "sight": false
        }
       ],
       "costs": [
@@ -64166,7 +65516,9 @@
           ],
           "applies_to": "target"
          }
-        ]
+        ],
+        "requires_state": "marked resonance|kind undead|not flying|kind haunt",
+        "sight": false
        }
       ],
       "costs": [
@@ -64504,7 +65856,7 @@
     "event": "damaged",
     "by": "self",
     "on": "enemy",
-    "subject": "marked",
+    "subject": "marked resonance",
     "types": [
      "psychic"
     ],
@@ -64527,7 +65879,7 @@
     "event": "damaged",
     "by": "self",
     "on": "enemy",
-    "subject": "marked",
+    "subject": "marked resonance",
     "types": [
      "necrotic"
     ],
@@ -64590,7 +65942,7 @@
       "who": "hostile",
       "range_ft": 60,
       "within_ft_of_first": 10,
-      "exclude_first": true,
+      "exclude_first": false,
       "allow_decline": true,
       "choice_name": "Resonance Mark",
       "effects": [
@@ -64753,6 +66105,27 @@
       ]
      }
     ]
+   },
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "by": "any",
+    "on": "self",
+    "while": "Gravebeat",
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "self",
+      "conditions": [
+       "state.Gravebeat"
+      ],
+      "select": "any",
+      "count": "all"
+     }
+    ],
+    "conditions": [
+     "unconscious"
+    ]
    }
   ]
  },
@@ -64761,7 +66134,10 @@
    "economy": "action",
    "trigger": null,
    "requirement": null,
-   "needs_target": "bloodied|marked resonance"
+   "needs_target": [
+    "grounded",
+    "bloodied|marked resonance"
+   ]
   },
   "cost": [
    [
@@ -64896,7 +66272,9 @@
             "name": "Grave Fracture",
             "difficult": true,
             "follows_owner": false,
-            "duration": "special",
+            "duration": {
+             "kind": "scene"
+            },
             "area": {
              "shape": "sphere",
              "size_ft": 10
@@ -64919,7 +66297,9 @@
             "target_states": [
              "kind undead",
              "kind ghost",
-             "possessed"
+             "possessed",
+             "kind haunt",
+             "soul_sustained"
             ],
             "effects": [
              {
@@ -65002,7 +66382,9 @@
         ],
         "applies_to": "target"
        }
-      ]
+      ],
+      "requires_state": "grounded",
+      "sight": false
      }
     ]
    },
@@ -65116,7 +66498,9 @@
             "name": "Grave Fracture",
             "difficult": true,
             "follows_owner": false,
-            "duration": "special",
+            "duration": {
+             "kind": "scene"
+            },
             "area": {
              "shape": "sphere",
              "size_ft": 10
@@ -65139,7 +66523,9 @@
             "target_states": [
              "kind undead",
              "kind ghost",
-             "possessed"
+             "possessed",
+             "kind haunt",
+             "soul_sustained"
             ],
             "effects": [
              {
@@ -65222,7 +66608,9 @@
         ],
         "applies_to": "target"
        }
-      ]
+      ],
+      "requires_state": "grounded",
+      "sight": false
      }
     ]
    }
@@ -65460,7 +66848,6 @@
     "by": "self",
     "on": "self",
     "least": 5,
-    "own_turn": true,
     "limit": "once_per_turn",
     "once_group": "unrecorded",
     "while": "missing_footstep",
@@ -65506,7 +66893,8 @@
         ],
         "applies_to": "target"
        }
-      ]
+      ],
+      "sight": false
      }
     ],
     "applies_to": "creatures_in_area"
@@ -65527,7 +66915,7 @@
       "count": "any",
       "choose": false,
       "who": "hostile",
-      "range_ft": 600,
+      "range_ft": 0,
       "requires_state": [
        "unwritten"
       ],
@@ -65540,7 +66928,8 @@
         ],
         "select": "any"
        }
-      ]
+      ],
+      "sight": false
      }
     ],
     "applies_to": "area"
@@ -65553,13 +66942,13 @@
     "once_group": "cut_action",
     "while": "missing_footstep",
     "by": "self",
-    "on": "enemy",
+    "on": "any",
     "effects": [
      {
       "type": "extra_targets",
       "count": 1,
       "who": "hostile",
-      "range_ft": 40,
+      "range_ft": 0,
       "effects": [
        {
         "type": "choose_effects",
@@ -65601,7 +66990,8 @@
        }
       ],
       "bearing_mark": "Witness",
-      "choice_name": "Cut Action From Witness"
+      "choice_name": "Cut Action From Witness",
+      "sight": false
      }
     ],
     "applies_to": "area"
@@ -65622,7 +67012,7 @@
       "type": "extra_targets",
       "count": 1,
       "who": "hostile",
-      "range_ft": 40,
+      "range_ft": 0,
       "effects": [
        {
         "type": "choose_effects",
@@ -65664,7 +67054,8 @@
        }
       ],
       "bearing_mark": "Witness",
-      "choice_name": "Cut Action From Witness"
+      "choice_name": "Cut Action From Witness",
+      "sight": false
      }
     ],
     "applies_to": "area"
@@ -65694,7 +67085,7 @@
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      "duration": "until_end_of_your_next_turn"
      },
      {
       "type": "spend_mark",
@@ -65765,7 +67156,7 @@
      {
       "type": "reaction_denied",
       "applies_to": "target",
-      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+      "duration": "until_end_of_your_next_turn"
      },
      {
       "type": "spend_mark",
@@ -65774,6 +67165,13 @@
      }
     ],
     "applies_to": "creatures_in_area"
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "assassination_ready",
+    "label": "Empty Space Assassination ready",
+    "duration": "special"
    }
   ],
   "while_active": [
@@ -65806,16 +67204,24 @@
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "END_OF_HOLDER_NEXT_TURN"
+        "duration": "until_end_of_your_next_turn"
        }
       ]
+     },
+     {
+      "type": "end_effect",
+      "applies_to": "self",
+      "conditions": [
+       "state.assassination_ready"
+      ],
+      "select": "any",
+      "count": "all"
      }
     ],
     "duration": {
      "kind": "instant"
     },
     "state": "missing_footstep",
-    "use_limit": "once per scene",
     "once_group": "assassination",
     "range": {
      "kind": "feet",
@@ -65825,6 +67231,11 @@
      "text": "A creature that does not notice you",
      "requires_condition": "unwritten",
      "kind": "enemy"
+    },
+    "activation": {
+     "needs": [
+      "assassination_ready"
+     ]
     }
    },
    {
@@ -65865,6 +67276,104 @@
         ]
        },
        {
+        "type": "if_marked",
+        "mark": "Resonance",
+        "applies_to": "target",
+        "effects": [
+         {
+          "type": "menu",
+          "id": "spiritual_pressure",
+          "name": "Spiritual Pressure",
+          "label": "Choose one Spiritual Pressure effect",
+          "count": 1,
+          "cast_only": true,
+          "options": [
+           "Heavy Soul",
+           "Stilled Intent",
+           "Shaken Purpose",
+           "Repelled Heart",
+           "Opened Spirit"
+          ],
+          "default": [
+           "Heavy Soul"
+          ],
+          "min_cl": 5
+         },
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": -10,
+          "formula": "none",
+          "on": "walk",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "option": "Heavy Soul",
+          "menu": "spiritual_pressure",
+          "min_cl": 5
+         },
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "option": "Stilled Intent",
+          "menu": "spiritual_pressure",
+          "min_cl": 5
+         },
+         {
+          "roll_target": {
+           "kind": "attack",
+           "preview": {
+            "kind": "attack",
+            "group": "attack"
+           }
+          },
+          "type": "disadvantage",
+          "applies_to": "target",
+          "on": "its next attack roll",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "option": "Shaken Purpose",
+          "menu": "spiritual_pressure",
+          "min_cl": 5
+         },
+         {
+          "type": "held_at_distance",
+          "applies_to": "target",
+          "mode": "closer",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "option": "Repelled Heart",
+          "menu": "spiritual_pressure",
+          "min_cl": 5
+         },
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "save",
+           "next": true,
+           "abilities": [
+            "INT",
+            "WIS",
+            "CHA"
+           ],
+           "against": [
+            "category:spirit_feature"
+           ]
+          },
+          "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "option": "Opened Spirit",
+          "menu": "spiritual_pressure"
+         }
+        ]
+       },
+       {
+        "type": "mark",
+        "mark": "Resonance",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       },
+       {
         "type": "damage",
         "applies_to": "target",
         "damage_types": [
@@ -65878,10 +67387,13 @@
        {
         "type": "reaction_denied",
         "applies_to": "target",
-        "expires_on": "END_OF_HOLDER_NEXT_TURN"
+        "duration": "until_end_of_your_next_turn"
        }
       ],
       "on_success": [
+       {
+        "type": "half_damage"
+       },
        {
         "type": "damage",
         "applies_to": "target",
@@ -65889,18 +67401,35 @@
          "psychic"
         ],
         "dice": {
-         "count": 3,
+         "count": 6,
          "sides": 8
-        }
+        },
+        "half": true
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "conditions": [
+         "unwritten"
+        ],
+        "select": "any"
        }
       ]
+     },
+     {
+      "type": "end_effect",
+      "applies_to": "self",
+      "conditions": [
+       "state.assassination_ready"
+      ],
+      "select": "any",
+      "count": "all"
      }
     ],
     "duration": {
      "kind": "instant"
     },
     "state": "missing_footstep",
-    "use_limit": "once per scene",
     "range": {
      "kind": "feet",
      "feet": 40
@@ -65909,6 +67438,11 @@
     "target": {
      "text": "A creature that does not notice you",
      "requires_condition": "unwritten"
+    },
+    "activation": {
+     "needs": [
+      "assassination_ready"
+     ]
     }
    },
    {
@@ -65918,7 +67452,6 @@
      "kind": "instant"
     },
     "state": "missing_footstep",
-    "use_limit": "once per scene",
     "range": {
      "kind": "feet",
      "feet": 40
@@ -65963,8 +67496,22 @@
         }
        ]
       }
+     },
+     {
+      "type": "end_effect",
+      "applies_to": "self",
+      "conditions": [
+       "state.assassination_ready"
+      ],
+      "select": "any",
+      "count": "all"
      }
-    ]
+    ],
+    "activation": {
+     "needs": [
+      "assassination_ready"
+     ]
+    }
    }
   ]
  },
@@ -66442,7 +67989,12 @@
   },
   "target": {
    "text": "A creature that can perceive you or bears your Unwritten Trace",
-   "kind": "enemy"
+   "kind": "enemy",
+   "unseen_exception": {
+    "mark": "Unwritten Trace",
+    "owner": "caster",
+    "range_ft": 60
+   }
   },
   "effects": [
    {
@@ -66700,6 +68252,32 @@
               "type": "basic_action",
               "action": "search",
               "applies_to": "self"
+             }
+            ]
+           },
+           {
+            "label": "Soul Gaze",
+            "effects": [
+             {
+              "type": "extra_targets",
+              "count": 1,
+              "who": "any",
+              "range_ft": 60,
+              "sight": false,
+              "effects": [
+               {
+                "type": "read_creature",
+                "applies_to": "target",
+                "facts": [
+                 "hp",
+                 "creature_type",
+                 "path",
+                 "compared_cl",
+                 "defenses",
+                 "effects"
+                ]
+               }
+              ]
              }
             ]
            }
@@ -66997,6 +68575,45 @@
       "label": "Time Debt gained or a Well feature used this turn"
      }
     ]
+   },
+   {
+    "label": "Soul Gaze",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "any",
+      "range_ft": 60,
+      "sight": false,
+      "effects": [
+       {
+        "type": "read_creature",
+        "applies_to": "target",
+        "facts": [
+         "hp",
+         "creature_type",
+         "path",
+         "compared_cl",
+         "defenses",
+         "effects"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.time_debt",
+      "flat": 1
+     },
+     {
+      "type": "state",
+      "name": "debt_taken",
+      "applies_to": "self",
+      "duration": "special",
+      "label": "Time Debt gained or a Well feature used this turn"
+     }
+    ]
    }
   ]
  },
@@ -67071,7 +68688,8 @@
             ]
            }
           ],
-          "range_from_user": false
+          "range_from_user": false,
+          "exclude_self": false
          }
         ],
         "states": [
@@ -67461,7 +69079,11 @@
        "prone",
        "restrained",
        "stunned",
-       "unconscious"
+       "unconscious",
+       "possessed",
+       "silenced",
+       "confused",
+       "exhaustion"
       ]
      }
     },
@@ -67501,6 +69123,52 @@
      }
     ],
     "after": "condition_applied"
+   },
+   {
+    "name": "Refuse the Moment: a fall to zero waits",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "Refuse the Moment: a fall to zero waits",
+     "trigger_reading": {
+      "kind": "ally_condition_gained",
+      "range_ft": 30,
+      "includes_self": true,
+      "conditions": [
+       "reduce_to_zero"
+      ]
+     }
+    },
+    "cost": [
+     [
+      {
+       "resource": "resonance",
+       "amount": 6
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "release_delayed",
+      "applies_to": "self"
+     },
+     {
+      "type": "prevent_condition",
+      "applies_to": "ally"
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.time_debt",
+      "flat": 2
+     },
+     {
+      "type": "state",
+      "name": "debt_taken",
+      "applies_to": "self",
+      "duration": "special",
+      "label": "Time Debt gained or a Well feature used this turn"
+     }
+    ]
    },
    {
     "name": "Soul Splitting — Hold This Breath",
@@ -67552,7 +69220,8 @@
       "duration": "special",
       "label": "Time Debt gained or a Well feature used this turn"
      }
-    ]
+    ],
+    "once_group": "fragment_expression"
    }
   ]
  },
@@ -68008,6 +69677,323 @@
         "applies_to": "allies_in_area"
        }
       ]
+     },
+     {
+      "on": [
+       "move"
+      ],
+      "name": "Hostile Undertow",
+      "id": "undertow",
+      "per_round": true,
+      "who": "hostile",
+      "is": "not marked 2 undertow",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "save_categories": [
+         "spirit_feature"
+        ],
+        "on_fail": [
+         {
+          "type": "speed",
+          "flat": -15,
+          "applies_to": "target",
+          "expires_on": "END_OF_CURRENT_TURN"
+         },
+         {
+          "type": "mark",
+          "mark": "Resonance",
+          "duration": {
+           "kind": "until_end_of_next_turn"
+          },
+          "applies_to": "target"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "mark",
+          "mark": "Undertow",
+          "duration": {
+           "kind": "until_removed"
+          },
+          "harmful": true,
+          "applies_to": "target",
+          "stacking": 2
+         },
+         {
+          "type": "choose_effects",
+          "name": "Hostile Undertow",
+          "count": 1,
+          "options": [
+           {
+            "label": "10 feet slower",
+            "effects": [
+             {
+              "type": "speed",
+              "flat": -10,
+              "applies_to": "target",
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+             }
+            ]
+           },
+           {
+            "label": "No Reactions",
+            "effects": [
+             {
+              "type": "reaction_denied",
+              "applies_to": "target",
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "applies_to": "enemies_in_area"
+       }
+      ]
+     },
+     {
+      "on": [
+       "attack"
+      ],
+      "name": "Hostile Undertow",
+      "id": "undertow",
+      "per_round": true,
+      "who": "hostile",
+      "is": "not marked 2 undertow",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "save_categories": [
+         "spirit_feature"
+        ],
+        "on_fail": [
+         {
+          "type": "mark",
+          "mark": "Delayed Strike",
+          "duration": {
+           "kind": "until_start_of_next_turn"
+          },
+          "harmful": true,
+          "applies_to": "target"
+         },
+         {
+          "type": "mark",
+          "mark": "Resonance",
+          "duration": {
+           "kind": "until_end_of_next_turn"
+          },
+          "applies_to": "target"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "mark",
+          "mark": "Undertow",
+          "duration": {
+           "kind": "until_removed"
+          },
+          "harmful": true,
+          "applies_to": "target",
+          "stacking": 2
+         },
+         {
+          "type": "choose_effects",
+          "name": "Hostile Undertow",
+          "count": 1,
+          "options": [
+           {
+            "label": "10 feet slower",
+            "effects": [
+             {
+              "type": "speed",
+              "flat": -10,
+              "applies_to": "target",
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+             }
+            ]
+           },
+           {
+            "label": "No Reactions",
+            "effects": [
+             {
+              "type": "reaction_denied",
+              "applies_to": "target",
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "applies_to": "enemies_in_area"
+       }
+      ]
+     },
+     {
+      "on": [
+       "technique"
+      ],
+      "name": "Hostile Undertow",
+      "id": "undertow",
+      "per_round": true,
+      "who": "hostile",
+      "is": "not marked 2 undertow",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "save_categories": [
+         "spirit_feature"
+        ],
+        "on_fail": [
+         {
+          "type": "mark",
+          "mark": "Delayed Technique",
+          "duration": {
+           "kind": "until_start_of_next_turn"
+          },
+          "harmful": true,
+          "applies_to": "target"
+         },
+         {
+          "type": "mark",
+          "mark": "Resonance",
+          "duration": {
+           "kind": "until_end_of_next_turn"
+          },
+          "applies_to": "target"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "mark",
+          "mark": "Undertow",
+          "duration": {
+           "kind": "until_removed"
+          },
+          "harmful": true,
+          "applies_to": "target",
+          "stacking": 2
+         },
+         {
+          "type": "choose_effects",
+          "name": "Hostile Undertow",
+          "count": 1,
+          "options": [
+           {
+            "label": "10 feet slower",
+            "effects": [
+             {
+              "type": "speed",
+              "flat": -10,
+              "applies_to": "target",
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+             }
+            ]
+           },
+           {
+            "label": "No Reactions",
+            "effects": [
+             {
+              "type": "reaction_denied",
+              "applies_to": "target",
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "applies_to": "enemies_in_area"
+       }
+      ]
+     },
+     {
+      "on": [
+       "reaction"
+      ],
+      "name": "Hostile Undertow",
+      "id": "undertow",
+      "per_round": true,
+      "who": "hostile",
+      "is": "not marked 2 undertow",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "save_categories": [
+         "spirit_feature"
+        ],
+        "on_fail": [
+         {
+          "type": "mark",
+          "mark": "Delayed Reaction",
+          "duration": {
+           "kind": "until_start_of_next_turn"
+          },
+          "harmful": true,
+          "applies_to": "target"
+         },
+         {
+          "type": "mark",
+          "mark": "Resonance",
+          "duration": {
+           "kind": "until_end_of_next_turn"
+          },
+          "applies_to": "target"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "mark",
+          "mark": "Undertow",
+          "duration": {
+           "kind": "until_removed"
+          },
+          "harmful": true,
+          "applies_to": "target",
+          "stacking": 2
+         },
+         {
+          "type": "choose_effects",
+          "name": "Hostile Undertow",
+          "count": 1,
+          "options": [
+           {
+            "label": "10 feet slower",
+            "effects": [
+             {
+              "type": "speed",
+              "flat": -10,
+              "applies_to": "target",
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+             }
+            ]
+           },
+           {
+            "label": "No Reactions",
+            "effects": [
+             {
+              "type": "reaction_denied",
+              "applies_to": "target",
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "applies_to": "enemies_in_area"
+       }
+      ]
      }
     ]
    },
@@ -68015,9 +70001,9 @@
     "type": "extra_targets",
     "count": "any",
     "choose": false,
-    "who": "ally",
+    "who": "any",
     "exclude_self": false,
-    "range_ft": 600,
+    "range_ft": 0,
     "requires_state": [
      "inside the well has no bottom"
     ],
@@ -68028,7 +70014,8 @@
       "expires_on": "END_OF_SOURCE_NEXT_TURN"
      }
     ],
-    "applies_to": "area"
+    "applies_to": "area",
+    "sight": false
    },
    {
     "type": "on_event",
@@ -68040,9 +70027,9 @@
       "type": "extra_targets",
       "count": "any",
       "choose": false,
-      "who": "ally",
+      "who": "any",
       "exclude_self": false,
-      "range_ft": 600,
+      "range_ft": 0,
       "requires_state": [
        "inside the well has no bottom"
       ],
@@ -68052,154 +70039,19 @@
         "applies_to": "target",
         "expires_on": "END_OF_SOURCE_NEXT_TURN"
        }
-      ]
+      ],
+      "sight": false
      }
     ],
     "applies_to": "area"
    },
    {
     "type": "on_event",
-    "event": "creature_turn_start",
-    "by": "enemy",
-    "subject": [
-     "inside the well has no bottom",
-     "not marked 2 undertow endured"
-    ],
-    "limit": "once_per_round",
-    "once_group": "undertow",
-    "each_creature": true,
-    "while": "the_well_has_no_bottom",
-    "effects": [
-     {
-      "type": "save",
-      "ability": "wis",
-      "dc": "technique_save_dc",
-      "save_categories": [
-       "spirit_feature"
-      ],
-      "on_fail": [
-       {
-        "type": "choose_effects",
-        "name": "Hostile Undertow",
-        "count": 1,
-        "options": [
-         {
-          "label": "Delayed Movement: 15 feet less this turn",
-          "effects": [
-           {
-            "type": "speed",
-            "flat": -15,
-            "applies_to": "target",
-            "expires_on": "END_OF_CURRENT_TURN"
-           }
-          ]
-         },
-         {
-          "label": "Delayed Strike: 1d6 off its next attack roll",
-          "effects": [
-           {
-            "type": "mark",
-            "mark": "Delayed Strike",
-            "duration": {
-             "kind": "until_start_of_next_turn"
-            },
-            "harmful": true,
-            "applies_to": "target"
-           }
-          ]
-         },
-         {
-          "label": "Delayed Technique: 1d6 more on one save it forces",
-          "effects": [
-           {
-            "type": "mark",
-            "mark": "Delayed Technique",
-            "duration": {
-             "kind": "until_start_of_next_turn"
-            },
-            "harmful": true,
-            "applies_to": "target"
-           }
-          ]
-         },
-         {
-          "label": "Delayed Reaction: its next Reaction comes too late",
-          "effects": [
-           {
-            "type": "mark",
-            "mark": "Delayed Reaction",
-            "duration": {
-             "kind": "until_start_of_next_turn"
-            },
-            "harmful": true,
-            "applies_to": "target"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "type": "mark",
-        "mark": "Resonance",
-        "duration": {
-         "kind": "until_end_of_your_next_turn"
-        },
-        "applies_to": "target"
-       }
-      ],
-      "on_success": [
-       {
-        "type": "mark",
-        "mark": "Undertow Endured",
-        "duration": {
-         "kind": "until_removed"
-        },
-        "harmful": true,
-        "applies_to": "target",
-        "stacking": 2
-       },
-       {
-        "type": "choose_effects",
-        "name": "Hostile Undertow",
-        "count": 1,
-        "options": [
-         {
-          "label": "10 feet slower",
-          "effects": [
-           {
-            "type": "speed",
-            "flat": -10,
-            "applies_to": "target",
-            "expires_on": "START_OF_TARGET_NEXT_TURN"
-           }
-          ]
-         },
-         {
-          "label": "No Reactions",
-          "effects": [
-           {
-            "type": "reaction_denied",
-            "applies_to": "target",
-            "expires_on": "START_OF_TARGET_NEXT_TURN"
-           }
-          ]
-         }
-        ]
-       }
-      ],
-      "applies_to": "target"
-     }
-    ],
-    "applies_to": "enemies_in_area"
-   },
-   {
-    "type": "on_event",
     "event": "damaged",
-    "on": "team",
+    "on": "any",
     "subject": [
      "inside the well has no bottom",
-     "round_image",
-     "bloodied"
+     "round_image"
     ],
     "self": [
      "bell_waits",
@@ -68271,7 +70123,7 @@
    {
     "type": "on_event",
     "event": "any_drop_to_zero",
-    "on": "team",
+    "on": "any",
     "subject": [
      "inside the well has no bottom",
      "round_image"
@@ -68346,7 +70198,7 @@
    {
     "type": "on_event",
     "event": "condition_gained",
-    "on": "team",
+    "on": "any",
     "subject": [
      "inside the well has no bottom",
      "round_image"
@@ -68435,8 +70287,12 @@
    },
    {
     "type": "on_event",
-    "event": "forced_moved",
-    "on": "team",
+    "event": [
+     "forced_moved",
+     "moved",
+     "creature_save_failed"
+    ],
+    "on": "any",
     "subject": [
      "inside the well has no bottom",
      "round_image"
@@ -68827,6 +70683,55 @@
       "label": "Time Debt gained or a Well feature used this turn"
      }
     ]
+   },
+   {
+    "name": "Drink the Unlived Hour: Soul Gaze",
+    "economy": "bonus_action",
+    "state": "the_well_has_no_bottom",
+    "once_group": "unlived_hour",
+    "use_limit": "once per turn",
+    "range": {
+     "kind": "self"
+    },
+    "duration": {
+     "kind": "instant"
+    },
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "any",
+      "range_ft": 60,
+      "sight": false,
+      "effects": [
+       {
+        "type": "read_creature",
+        "applies_to": "target",
+        "facts": [
+         "hp",
+         "creature_type",
+         "path",
+         "compared_cl",
+         "defenses",
+         "effects"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.time_debt",
+      "flat": 2
+     },
+     {
+      "type": "state",
+      "name": "debt_taken",
+      "applies_to": "self",
+      "duration": "special",
+      "label": "Time Debt gained or a Well feature used this turn"
+     }
+    ]
    }
   ]
  },
@@ -68894,7 +70799,7 @@
       "type": "extra_targets",
       "who": "servant",
       "requires_state": "my foxfire_double",
-      "range_ft": null,
+      "range_ft": 0,
       "count": 3,
       "prefer": "all",
       "effects": [
@@ -68920,7 +70825,9 @@
          }
         ]
        }
-      ]
+      ],
+      "sight": false,
+      "each": true
      }
     ]
    },
@@ -68943,7 +70850,8 @@
         "of": "tianxia.tradition.spirit.yokai_channeler.feature.unmasking+jorogumo_natural_weapon",
         "free": true
        }
-      ]
+      ],
+      "each": true
      }
     ]
    }
@@ -69624,7 +71532,7 @@
      },
      {
       "type": "zone",
-      "applies_to": "enemies_in_area",
+      "applies_to": "creatures_in_area",
       "name": "Grand Silk",
       "difficult": "hostile",
       "duration": "special",
@@ -69634,7 +71542,7 @@
          "enter",
          "start"
         ],
-        "who": "other",
+        "who": "any",
         "effects": [
          {
           "type": "save",
@@ -70004,7 +71912,6 @@
     "once_group": "river_grip",
     "by": "self",
     "on": "enemy",
-    "own_turn": true,
     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#kappa",
     "while": "unmasked_kappa",
     "limit": "once_per_turn",
@@ -70050,7 +71957,6 @@
     "once_group": "silk",
     "by": "self",
     "on": "enemy",
-    "own_turn": true,
     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#jorogumo",
     "while": "unmasked_jorogumo",
     "limit": "once_per_turn",
@@ -71088,6 +72994,13 @@
       "applies_to": "self",
       "duration": "special",
       "label": "Yokai Lord: Kitsune"
+     },
+     {
+      "type": "state",
+      "name": "apotheosis_ready",
+      "label": "Lineage Apotheosis ready",
+      "applies_to": "self",
+      "duration": "special"
      }
     ],
     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#kitsune"
@@ -71314,6 +73227,13 @@
       "applies_to": "self",
       "duration": "special",
       "label": "Yokai Lord: Kitsune"
+     },
+     {
+      "type": "state",
+      "name": "apotheosis_ready",
+      "label": "Lineage Apotheosis ready",
+      "applies_to": "self",
+      "duration": "special"
      }
     ],
     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#kitsune"
@@ -71539,6 +73459,13 @@
       "applies_to": "self",
       "duration": "special",
       "label": "Yokai Lord: Tengu"
+     },
+     {
+      "type": "state",
+      "name": "apotheosis_ready",
+      "label": "Lineage Apotheosis ready",
+      "applies_to": "self",
+      "duration": "special"
      }
     ],
     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#tengu"
@@ -71764,6 +73691,13 @@
       "applies_to": "self",
       "duration": "special",
       "label": "Yokai Lord: Tengu"
+     },
+     {
+      "type": "state",
+      "name": "apotheosis_ready",
+      "label": "Lineage Apotheosis ready",
+      "applies_to": "self",
+      "duration": "special"
      }
     ],
     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#tengu"
@@ -71999,6 +73933,13 @@
       "applies_to": "self",
       "duration": "special",
       "label": "Yokai Lord: Kappa"
+     },
+     {
+      "type": "state",
+      "name": "apotheosis_ready",
+      "label": "Lineage Apotheosis ready",
+      "applies_to": "self",
+      "duration": "special"
      }
     ],
     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#kappa"
@@ -72234,6 +74175,13 @@
       "applies_to": "self",
       "duration": "special",
       "label": "Yokai Lord: Kappa"
+     },
+     {
+      "type": "state",
+      "name": "apotheosis_ready",
+      "label": "Lineage Apotheosis ready",
+      "applies_to": "self",
+      "duration": "special"
      }
     ],
     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#kappa"
@@ -72460,6 +74408,13 @@
       "applies_to": "self",
       "duration": "special",
       "label": "Yokai Lord: Jorogumo"
+     },
+     {
+      "type": "state",
+      "name": "apotheosis_ready",
+      "label": "Lineage Apotheosis ready",
+      "applies_to": "self",
+      "duration": "special"
      }
     ],
     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#jorogumo"
@@ -72686,6 +74641,13 @@
       "applies_to": "self",
       "duration": "special",
       "label": "Yokai Lord: Jorogumo"
+     },
+     {
+      "type": "state",
+      "name": "apotheosis_ready",
+      "label": "Lineage Apotheosis ready",
+      "applies_to": "self",
+      "duration": "special"
      }
     ],
     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#jorogumo"
@@ -73775,7 +75737,6 @@
     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#kitsune",
     "economy": "no_action",
     "state": "lord_kitsune",
-    "use_limit": "once per scene",
     "duration": {
      "kind": "instant"
     },
@@ -73807,15 +75768,28 @@
        ],
        "friendly": true
       }
+     },
+     {
+      "type": "end_effect",
+      "conditions": [
+       "state.apotheosis_ready"
+      ],
+      "applies_to": "self",
+      "count": "all",
+      "select": "any"
      }
-    ]
+    ],
+    "activation": {
+     "needs": [
+      "apotheosis_ready"
+     ]
+    }
    },
    {
     "name": "Heaven-Scouring Descent",
     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#tengu",
     "economy": "no_action",
     "state": "lord_tengu",
-    "use_limit": "once per scene",
     "duration": {
      "kind": "instant"
     },
@@ -73844,16 +75818,29 @@
       ],
       "select": "any",
       "count": "all"
+     },
+     {
+      "type": "end_effect",
+      "conditions": [
+       "state.apotheosis_ready"
+      ],
+      "applies_to": "self",
+      "count": "all",
+      "select": "any"
      }
     ],
-    "harmful": true
+    "harmful": true,
+    "activation": {
+     "needs": [
+      "apotheosis_ready"
+     ]
+    }
    },
    {
     "name": "Court Beneath the River",
     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#kappa",
     "economy": "no_action",
     "state": "lord_kappa",
-    "use_limit": "once per scene",
     "duration": {
      "kind": "instant"
     },
@@ -73879,12 +75866,26 @@
         }
        }
       ]
+     },
+     {
+      "type": "end_effect",
+      "conditions": [
+       "state.apotheosis_ready"
+      ],
+      "applies_to": "self",
+      "count": "all",
+      "select": "any"
      }
     ],
     "area": {
      "shape": "sphere",
      "size_ft": 30,
      "centered_on_self": false
+    },
+    "activation": {
+     "needs": [
+      "apotheosis_ready"
+     ]
     }
    },
    {
@@ -73892,7 +75893,6 @@
     "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#jorogumo",
     "economy": "no_action",
     "state": "lord_jorogumo",
-    "use_limit": "once per scene",
     "duration": {
      "kind": "instant"
     },
@@ -73903,7 +75903,7 @@
      {
       "type": "extra_targets",
       "count": "pb",
-      "who": "hostile",
+      "who": "any",
       "range_ft": 60,
       "prefer": "all_hostile",
       "effects": [
@@ -73951,9 +75951,25 @@
         ],
         "applies_to": "target"
        }
-      ]
+      ],
+      "requires_perception": true,
+      "sight": false
+     },
+     {
+      "type": "end_effect",
+      "conditions": [
+       "state.apotheosis_ready"
+      ],
+      "applies_to": "self",
+      "count": "all",
+      "select": "any"
      }
-    ]
+    ],
+    "activation": {
+     "needs": [
+      "apotheosis_ready"
+     ]
+    }
    }
   ]
  },
@@ -74335,6 +76351,42 @@
        {
         "label": "A benefit outside the fight (a skill, telepathy, a passage)",
         "effects": []
+       },
+       {
+        "label": "10 feet more fly Speed toward the goal",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "self",
+          "flat": 10,
+          "on": "fly",
+          "duration": "special"
+         }
+        ]
+       },
+       {
+        "label": "10 feet more swim Speed toward the goal",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "self",
+          "flat": 10,
+          "on": "swim",
+          "duration": "special"
+         }
+        ]
+       },
+       {
+        "label": "10 feet more climb Speed toward the goal",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "self",
+          "flat": 10,
+          "on": "climb",
+          "duration": "special"
+         }
+        ]
        }
       ],
       "applies_to": "self"
@@ -74369,6 +76421,42 @@
        {
         "label": "A benefit outside the fight (a skill, telepathy, a passage)",
         "effects": []
+       },
+       {
+        "label": "10 feet more fly Speed toward the goal",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": 10,
+          "on": "fly",
+          "duration": "special"
+         }
+        ]
+       },
+       {
+        "label": "10 feet more swim Speed toward the goal",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": 10,
+          "on": "swim",
+          "duration": "special"
+         }
+        ]
+       },
+       {
+        "label": "10 feet more climb Speed toward the goal",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": 10,
+          "on": "climb",
+          "duration": "special"
+         }
+        ]
        }
       ]
      }
@@ -74514,6 +76602,42 @@
            {
             "label": "A benefit outside the fight (a skill, telepathy, a passage)",
             "effects": []
+           },
+           {
+            "label": "10 feet more fly Speed toward the goal",
+            "effects": [
+             {
+              "type": "speed",
+              "applies_to": "self",
+              "flat": 10,
+              "on": "fly",
+              "duration": "special"
+             }
+            ]
+           },
+           {
+            "label": "10 feet more swim Speed toward the goal",
+            "effects": [
+             {
+              "type": "speed",
+              "applies_to": "self",
+              "flat": 10,
+              "on": "swim",
+              "duration": "special"
+             }
+            ]
+           },
+           {
+            "label": "10 feet more climb Speed toward the goal",
+            "effects": [
+             {
+              "type": "speed",
+              "applies_to": "self",
+              "flat": 10,
+              "on": "climb",
+              "duration": "special"
+             }
+            ]
            }
           ],
           "applies_to": "self"
@@ -74548,6 +76672,42 @@
            {
             "label": "A benefit outside the fight (a skill, telepathy, a passage)",
             "effects": []
+           },
+           {
+            "label": "10 feet more fly Speed toward the goal",
+            "effects": [
+             {
+              "type": "speed",
+              "applies_to": "target",
+              "flat": 10,
+              "on": "fly",
+              "duration": "special"
+             }
+            ]
+           },
+           {
+            "label": "10 feet more swim Speed toward the goal",
+            "effects": [
+             {
+              "type": "speed",
+              "applies_to": "target",
+              "flat": 10,
+              "on": "swim",
+              "duration": "special"
+             }
+            ]
+           },
+           {
+            "label": "10 feet more climb Speed toward the goal",
+            "effects": [
+             {
+              "type": "speed",
+              "applies_to": "target",
+              "flat": 10,
+              "on": "climb",
+              "duration": "special"
+             }
+            ]
            }
           ]
          }

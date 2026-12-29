@@ -1581,6 +1581,12 @@ def _hooked_zones(engine: Any) -> list[ZoneState]:
     return [zone for rows in (aura_zones(engine), blocking_zones(engine)) for zone in rows or []]
 
 
+def suspended(engine, zone):
+    condition = (zone.trigger_profile.get('profile') or {}).get('inactive_during')
+    return condition and any(c.condition_id == condition and c.source_actor_id == zone.owner_id
+                             for a in engine.state.actors.values() for c in a.conditions.values())
+
+
 def _inside(engine: Any, actor: ActorState, zone: ZoneState, position: Position | None = None) -> bool:
     """Membership for one unchanged projected creature and one area.
 
@@ -1592,10 +1598,8 @@ def _inside(engine: Any, actor: ActorState, zone: ZoneState, position: Position 
     stay referenced for the frame; outside a frame every call computes afresh.
     """
     profile = zone.trigger_profile.get('profile') or {}
-    if condition := profile.get('inactive_during'):
-        if any(c.condition_id == condition and c.source_actor_id == zone.owner_id
-               for a in engine.state.actors.values() for c in a.conditions.values()):
-            return False
+    if suspended(engine, zone):
+        return False
     if voices := profile.get('sustained_by'):
         from .speech import silenced
         if silenced(engine.state.actors[zone.owner_id]) and not any(
@@ -1909,6 +1913,9 @@ def _run_trigger(engine: Any, zone: ZoneState, creature: ActorState, trigger: di
         # one creature a round for the whole area, not one per creature.
         key, when = f"{base}:first", -engine.state.round_number
     if marks.get(key) == when or trigger.get("once_per_creature") and key in marks:
+        return
+    if trigger.get("once_per_creature") == "pb" and sum(
+            k.startswith(f"{base}:") for k in marks) >= engine.state.actors[zone.owner_id].proficiency_bonus:
         return
     if trigger.get("all_areas") and any(_runtime_marks(other, creature).get(key) == when  # once a turn for all its owner's areas of this name
                                         for other in owned(engine, engine.state.actors[zone.owner_id],
@@ -2846,6 +2853,10 @@ def funded_action(engine, actor, action, *, spend=False):
         typed = action.parameters.get("typed") or {}
         terms = typed.get("lent")
         if isinstance(terms, dict):
+            if group := terms.get("summon"):
+                from .summons import commandable
+                if actor not in commandable(engine, engine.state.actors[action.owner_id], group):
+                    return False
             if "bearer" in terms:
                 from .event_filters import _in_state
                 return _in_state(engine, engine.state.actors[action.owner_id], actor, terms["bearer"])

@@ -500,7 +500,7 @@ Invisible writing, talisman ink, and formation marks within the Bright Light bec
 ### Armor Enhancements (60)
 
 #### Adaptation (1)
-- **Elemental Conversion Shell** *(+3 eq · Min Sovereign · *Fits: Any armor or shield*):* At the end of each Short or Long Rest, choose acid, cold, fire, lightning, or poison. You have Resistance to that type, and when you take damage of that type, you can change it to another type from the list before applying Resistance.
+- **Elemental Conversion Shell** *(+3 eq · Min Sovereign · *Fits: Any armor or shield*):* After each Short or Long Rest, or when you roll Initiative, choose acid, cold, fire, lightning, or poison and gain Resistance to it. As a Reaction, reduce damage of any of these types by your PB. Outside combat, you may change your chosen type to another of them before Resistance.
 
 #### Ally Protection (2)
 - **Guardian Intercession Harness** *(+2 eq · Min Saint · *Fits: Medium or heavy armor*):* When an ally within 5 feet is hit by an attack, you can use your Reaction to exchange spaces with that ally if both spaces can hold you. You become the target of the attack, which is resolved against your Armor Class.
@@ -615,7 +615,7 @@ Invisible writing, talisman ink, and formation marks within the Bright Light bec
 - **Calamity-Sheltering Shell** *(+4 eq · Min Imperial · *Fits: Any armor or shield*):* When you fail a saving throw, you can choose to succeed instead. Afterward, this enhancement becomes dormant until you complete a Long Rest. While dormant, it provides no benefit.
 
 #### Shield Apex (1)
-- **Heaven-Turning Shield Face** *(+4 eq · Min Imperial · *Fits: Shield only*):* The shield has 3 Turning charges and regains 1 charge after a Long Rest. When a line, cone, or ranged attack would affect you, use your Reaction and expend 1 charge. You gain Total Cover against that effect until it resolves. If it is a line or ranged attack, choose a new legal direction or target for the effect from your space.
+- **Heaven-Turning Shield Face** *(+4 eq · Min Imperial · *Fits: Shield only*):* The shield has 3 Turning charges and regains 1 charge after a Long Rest. Use your Reaction and expend 1 charge to do one of these: turn a ranged hit on you against a foe within that attack's range; gain Total Cover against a cone; or stop a line that would strike you, so that it strikes nobody.
 
 #### Shield Reaction (1)
 - **Deflecting Shield Face** *(+2 eq · Min Saint · *Fits: Shield only*):* When you or an ally within 5 feet takes damage from an attack, use your Reaction and spend 1 CP to reduce the damage by `2d8 + your Proficiency Bonus`.

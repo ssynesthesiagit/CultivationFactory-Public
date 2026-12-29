@@ -119,7 +119,12 @@ def test_overdrive_lends_attunement_but_not_possession():
     assert not suppressed(f.e, ME, 'wondrous.1', 'refinement') and not available()
     f.me_uses('Retrieve Item')
     assert available()
+    def accelerated():
+        return any(c.display_name.startswith(fan + ' (bonus action)') for c in f.e.legal_candidates())
+
+    assert accelerated()
     f.me_uses(fan + ' at 4,6')
+    assert not accelerated()
     assert f.me.resources['resource:item.wind_reading_travel_fan'] == 2
     f.e.state.round_number += 10
     turn_started(f.e, f.me)

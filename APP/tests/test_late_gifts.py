@@ -173,3 +173,64 @@ def test_a_missed_paid_delivery_stays_in_its_saber_until_the_other_hits():
     typed_executor.run_effects(ctx.on_hit_context(f.foe, damage_cache={}), counter)
     assert not effect_kinds.held_deliveries(f.me) and f.pool('qi') == 19
     assert sum(v.event_type == 'DAMAGE_COMMITTED' and v.source_definition_id == held.data['delivery'] for v in e.events) == 2
+
+
+def test_the_first_anchor_is_enough_to_lay_the_road_and_travel_it():
+    from combat import zones
+    prefix = "tianxia.subpath.qi.dragon_vein_geomancer.feature."
+    abilities = ("read_the_dragon_vein", "ley_line_circuit", "dragon_vein_network", "dragon_road_passage", "lay_the_road_as_you_go")
+    f = Fight([prefix + k for k in abilities], cl=23, qi=15)
+    f.me_uses("Dragon-Vein Network")
+    f.next_round()
+    assert not any("Lay the Road" in c.display_name for c in f.e.legal_candidates())
+    f.me_uses("Read the Dragon Vein: Earth Circuit at 3,5")
+    foundation_fight.use(f.e, "Read the Dragon Vein: Earth Circuit: Lay the Road at 9,5")
+    assert f.me.bonus_action_available and not f.me.action_available
+    assert not any("Lay the Road" in c.display_name for c in f.e.legal_candidates())
+    foundation_fight.use(f.e, "Dragon-Road Passage: Alone to 9,6")
+    assert (f.me.position.x, f.me.position.y, f.pool("qi")) == (9, 6, 6)
+    f.next_round()
+    assert {(z.center.x, z.center.y) for z in zones.owned(f.e, f.me, "read the dragon vein")} == {(3, 5), (9, 5)}
+
+
+def test_ending_the_fray_in_a_burst_releases_its_concentration():
+    f = Fight(_aspect("imbuement", "tianxia.talent.imbuement.a_vessel_can_hold_only_so_much"), cl=33, qi=20)
+    foundation_fight.script(f.e, [1] * 60)
+    f.me_uses("Fray Mandate", FOE)
+    assert f.me.concentration
+    from combat.event_filters import needs_met
+    burst = next(a for a in f.e.action_catalog.values() if a.display_name == "A Vessel Can Hold Only So Much")
+    f.e.state.current_actor_id = FOE
+    assert needs_met(f.e, f.me, None, burst) is False
+    before = f.foe.current_hp
+    f.me_uses(burst.display_name, FOE)
+    assert before - f.foe.current_hp == 30 and not f.me.concentration
+
+
+def test_a_lost_concentration_entry_gives_the_ally_a_free_cast(monkeypatch):
+    from combat import needle, save_context
+    from tests.foundation_fight import ME
+    name = "tianxia.tradition.spirit.echo_scribe.feature.chronicle_of_the_living_soul"
+    rain = "tianxia.subpath.qi.raincaller_cultivator.feature.monsoon_sovereign"
+    f = Fight([name], allies=["IMBUEMENT_BASE_PLACE_MANDATE", rain], cl=33, primary="Resonance", resonance=25)
+    with foundation_fight.picking("Keep it within you"):
+        f.me_uses("Chronicle of the Living Soul")
+    f.e.state.current_actor_id = ALLY
+    f.ally.action_available = True
+    foundation_fight.use(f.e, "Place Mandate", ME, actor_id=ALLY)
+    first = f.ally.concentration.source_definition_id
+    f.e._end_concentration(f.ally, "DAMAGE")
+    f.ally.action_available = True
+    f.ally.resources["resource:core.qi"] = f.ally.resource_maximums["resource:core.qi"] = 8
+    foundation_fight.use(f.e, "Monsoon Sovereign at 5,5", actor_id=ALLY)
+    original = f.ally.concentration
+    f.e._end_concentration(f.ally, "DAMAGE")
+    costs = f.e.action_catalog[original.source_definition_id].costs
+    assert len(costs) == 2 and all(f.ally.resources[key] == 0 for key, _ in costs)
+    with foundation_fight.picking("Monsoon Sovereign"):
+        monkeypatch.setattr(save_context, "ask", needle.ask)
+        f.me_uses("Rewrite the Margin: cast again: Keep it within you", ALLY)
+    assert f.ally.concentration.source_definition_id == original.source_definition_id
+    assert all(f.ally.resources[key] == 0 for key, _ in costs)
+    assert f.pool("resonance") == 10 and not f.ally.action_available
+    assert [c.data["entry"] for c in f.ally.conditions.values() if "lost_concentration" in c.condition_id] == [first]

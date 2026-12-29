@@ -1,3 +1,20 @@
 {
-  "features": {}
+  "features": {
+    "tianxia.subpath.body.flesh_crucible.feature.crushing_grip": {
+      "block": "passive_traits",
+      "keeps_compiling": true,
+      "passive_traits": [
+        {
+          "kind": "effective_size",
+          "steps": 3,
+          "roles": [
+            "act"
+          ],
+          "purposes": [
+            "dragging"
+          ]
+        }
+      ]
+    }
+  }
 }

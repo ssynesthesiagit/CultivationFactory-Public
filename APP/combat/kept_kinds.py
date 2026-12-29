@@ -36,7 +36,7 @@ def kept(engine: Any, actor: Any, pool: str) -> list[str]:
     return list(held.data["kinds"]) if held else []
 
 
-def store(engine: Any, actor: Any, pool: str, kinds: list[str], source: str, *, trait=None, owners=None) -> None:
+def store(engine: Any, actor: Any, pool: str, kinds: list[str], source: str, *, trait=None, owners=None, patterns=None) -> None:
     name = pool.rsplit(".", 1)[-1]
     held = active(engine, actor, "kept_" + name)
     if not kinds:
@@ -48,6 +48,8 @@ def store(engine: Any, actor: Any, pool: str, kinds: list[str], source: str, *, 
         if held:
             data.update(held.data, kinds=kinds)
         data["owners"] = owners
+    if patterns:
+        data["patterns"] = {kind: patterns[kind] for kind in kinds if kind in patterns}
     if trait:
         data["trait"] = trait
         what = "shape" if "shape" in trait else "effect"
@@ -131,10 +133,12 @@ def keep(ctx: Any, row: dict[str, Any]) -> None:
                            and str(typed.get("aspect")).startswith("tianxia.aspect.")}
                 fixed = list(dict.fromkeys(aspects[key] for key in row["including"] if key in aspects))
                 among = sorted(set(aspects.values()) - set(fixed))
+            patterns = {key.upper(): value for key, value in row.get("patterns", {}).items()}
+            among.extend(patterns)
             chosen = ask(engine, ctx.intent, checkpoint_id(engine, "KEPT_KIND", ctx.source), ctx.actor, CHOICE + "kept_kind", among,
                          labels={kind: kind.replace("_", " ").title() for kind in among}, maximum=ctx.formula(row["up_to"]) - len(fixed),
                          allow_decline=True, default="decline", prompt=row["prompt"], name=ctx.action.display_name)
-            store(engine, ctx.actor, row["into"], fixed + chosen, ctx.source)
+            store(engine, ctx.actor, row["into"], fixed + chosen, ctx.source, patterns=patterns)
             return
         kinds = among
     elif words and row["from"] not in ("damage", "technique"):
@@ -176,19 +180,27 @@ def keep(ctx: Any, row: dict[str, Any]) -> None:
 
 def use(ctx: Any, row: dict[str, Any]) -> None:
     """``among`` limits which units can pay, e.g. ["fire", "cold"]; ``distinct`` takes at most one of each kind."""
+    if row.get("secondary"):
+        flight = ctx.engine._typed_pending_technique["context"]
+        flight.damage_cache.setdefault("_secondary", []).append(({**row["secondary"], "applies_to": "target"}, {}))
+        return
     pool = row["resource_id"]
     owner = ctx.target if row.get("from") == "target" else ctx.actor
     if row.get("from") == "origin":
         from .action_geometry import record_for
 
         owner = ctx.engine.state.actors[record_for(ctx.engine, ctx.actor)["id"]]
-    if row.get("stays") and (entry := active(ctx.engine, owner, "kept_" + pool.rsplit(".", 1)[-1])) and (trait := entry.data.get("trait")):
+    entry = active(ctx.engine, owner, "kept_" + pool.rsplit(".", 1)[-1])
+    trait = entry and entry.data.get("trait")
+    if row.get("stays") and trait and not row.get("into"):
+        if trait.get("applies_to") == "self":
+            return _run_effects_in_chain(ctx, [trait])
         from .typed_executor import _area_targets, area_cells, point, save_context
         from .movement_costs import DIRECTIONS
 
         flight = ctx.engine._typed_pending_technique["context"]
         if "shape" not in trait:
-            flight.damage_cache["_secondary"] = {**trait, "applies_to": "target"}
+            flight.damage_cache.setdefault("_secondary", []).append(({**trait, "applies_to": "target"}, {}))
             return
         typed, shape = flight.typed, trait["shape"]
         area, origin = typed["area"], point(ctx.engine, flight.actor)
@@ -213,7 +225,6 @@ def use(ctx: Any, row: dict[str, Any]) -> None:
         return
     held = row["paid_kinds"] if "paid_kinds" in row else kept(ctx.engine, owner, pool)
     options = [kind for kind in held if kind.lower() in row["among"]] if row.get("among") else held
-    entry = active(ctx.engine, owner, "kept_" + pool.rsplit(".", 1)[-1])
     owners = list(entry.data.get("owners", [])) if entry else []
     if row.get("original"):
         options = [k for k, who in zip(held, owners) if who == ctx.target.entity_id]
@@ -223,7 +234,7 @@ def use(ctx: Any, row: dict[str, Any]) -> None:
     if row.get("except_aspect"):
         options = [kind for kind in options if kind != row["except_aspect"].split(".")[-1].upper()]
     if row.get("stays") and row["count"] != "all":
-        taken = _ask(ctx, list(dict.fromkeys(options)), 1, f"{ctx.action.display_name}: choose a damage type.")
+        taken = _ask(ctx, list(dict.fromkeys(options)), 1, f"{ctx.action.display_name}: choose what to use.")
     elif row.get("matching"):
         taken = [str(ctx.engine._typed_pending_damage_type).upper()] * count
     elif len(set(options)) > 1 and count < len(options):
@@ -245,7 +256,9 @@ def use(ctx: Any, row: dict[str, Any]) -> None:
     if row.get("into"):
         holder = ctx.target if row.get("applies_to") == "target" else ctx.actor
         prior = kept(ctx.engine, holder, row["into"]) if row.get("append") else []
-        store(ctx.engine, holder, row["into"], prior + taken, ctx.source)
+        if entry and len(taken) == 1:
+            trait = entry.data.get("patterns", {}).get(taken[0], trait)
+        store(ctx.engine, holder, row["into"], prior + taken, ctx.source, trait=trait)
     if row.get("second_aim_at") and len(set(taken)) >= row["second_aim_at"]:
         from .typed_executor import _area_targets, save_context
 

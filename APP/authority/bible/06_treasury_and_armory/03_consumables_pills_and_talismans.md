@@ -320,7 +320,7 @@ A magical fire effect entering or appearing in the area is suppressed until the 
 
 Throw three flags and an Eye to create a 10-foot-radius array centered on a point within 30 feet for 1 minute. The Eye has AC 13 and 15 Hit Points.
 A hostile creature entering the area for the first time on a turn or starting its turn there makes a DC 13 Strength saving throw.
-On a failed save, its Speed becomes 0 until the start of its next turn. On a successful save, the area is Difficult Terrain for it until then.
+Until the start of its next turn, its Speed is 0 on a failed save or halved on a success.
 
 ### Mist-Hiding Array Plates
 **Grade:** Spiritual · **Family:** Formation Consumables · **Activation:** 10-minute Setup · **Price:** 200 GT per 1 kit · *Aspects: Formations, Illusion, Water*

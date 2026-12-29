@@ -54,7 +54,7 @@
       "success": [
        {
         "type": "temp_hp",
-        "applies_to": "target",
+        "applies_to": "ally",
         "formula": "pb"
        }
       ]

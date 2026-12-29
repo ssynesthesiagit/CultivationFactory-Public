@@ -281,7 +281,7 @@ def _sources(engine: Any, *, include_projected_zones: bool = True) -> list[Light
     for zone in area_zones:
         profile = zone.trigger_profile or {}
         light = (profile.get("visual") or {}).get("light")
-        if not isinstance(light, dict):
+        if not isinstance(light, dict) or zones.suspended(engine, zone):
             continue
         bright, dim = radii(light)
         # The area is the effect footprint, not a collection of light emitters.

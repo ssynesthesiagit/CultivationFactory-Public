@@ -1223,7 +1223,11 @@
    "block": "object_damage",
    "on": "attack",
    "weapon": "$item",
-   "ignore_resistance": true,
+   "ignore_resistance": [
+    "bludgeoning",
+    "piercing",
+    "slashing"
+   ],
    "add_dice": {
     "count": 1,
     "sides": 6
@@ -1351,9 +1355,7 @@
       {
        "kind": "ignore_resistance",
        "damage_types": [
-        "bludgeoning",
-        "piercing",
-        "slashing"
+        "all"
        ],
        "where": {
         "with": [
@@ -1365,9 +1367,7 @@
       {
        "kind": "ignore_resistance",
        "damage_types": [
-        "bludgeoning",
-        "piercing",
-        "slashing"
+        "all"
        ],
        "where": {
         "with": [

@@ -1002,7 +1002,7 @@
    },
    {
     "type": "advantage",
-    "applies_to": "target",
+    "applies_to": "ally",
     "duration": "until_start_of_your_next_turn",
     "on": "the next saving throw",
     "roll_target": {
@@ -8204,7 +8204,7 @@
       "success": [
        {
         "type": "temp_hp",
-        "applies_to": "target",
+        "applies_to": "ally",
         "formula": "pb"
        }
       ]
@@ -10610,7 +10610,7 @@
       "success": [
        {
         "type": "movement",
-        "applies_to": "target",
+        "applies_to": "ally",
         "unwilling": false,
         "distance_ft": 10,
         "no_opportunity_attacks": true
@@ -23612,7 +23612,8 @@
       "label": "Bud",
       "duration": "until_end_of_your_next_turn"
      }
-    ]
+    ],
+    "to": "subject"
    },
    {
     "type": "on_event",
@@ -23876,7 +23877,8 @@
       "type": "forced_movement",
       "applies_to": "target",
       "direction": "toward",
-      "distance_ft": 10
+      "distance_ft": 10,
+      "optional_distance_ft": true
      },
      {
       "type": "state",
@@ -30904,7 +30906,8 @@
     "by": "self",
     "on": "enemy",
     "of": [
-     "weapon"
+     "weapon",
+     "unarmed"
     ],
     "other_weapon": true,
     "limit": "once_per_round",
@@ -31456,7 +31459,8 @@
         "chooser": "target",
         "applies_to": "target",
         "distance_ft": 10,
-        "no_opportunity_attacks": true
+        "no_opportunity_attacks": true,
+        "optional": true
        }
       ]
      }

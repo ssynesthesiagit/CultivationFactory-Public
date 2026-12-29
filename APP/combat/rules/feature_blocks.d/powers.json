@@ -605,7 +605,8 @@
    "passive_traits": [
     {
      "kind": "forced_movement_reduction",
-     "distance_ft": 5
+     "distance_ft": 5,
+     "self": "1 of armored|shielded"
     }
    ]
   },
@@ -686,7 +687,10 @@
       "check"
      ],
      "op": "succeed",
-     "limit": "fight"
+     "limit": "fight",
+     "skills": [
+      "cultivation"
+     ]
     }
    ]
   },
@@ -765,9 +769,11 @@
      "bonus": [
       "pb"
      ],
-     "limit": "fight"
+     "limit": "fight",
+     "self": "wielding sword"
     }
-   ]
+   ],
+   "keeps_compiling": true
   },
   "insight.no-rout-commander": {
    "block": "d20_rewrite",
@@ -787,10 +793,12 @@
      "then": {
       "always": [
        {
-        "type": "forced_movement",
+        "type": "movement",
         "applies_to": "target",
-        "direction": "toward",
-        "distance_ft": 10
+        "distance_ft": 10,
+        "optional": true,
+        "no_opportunity_attacks": true,
+        "heading": "toward"
        }
       ]
      }
@@ -1810,7 +1818,9 @@
    "block": "condition_immunity",
    "conditions": [
     "charmed",
-    "frightened"
+    "frightened",
+    "possessed",
+    "possession"
    ],
    "source_below_cl": true
   },
@@ -1823,7 +1833,7 @@
       "save"
      ],
      "who": "ally",
-     "roller": "marked",
+     "roller": "marked Vessel Imprint",
      "abilities": [
       "INT",
       "WIS",
@@ -2828,7 +2838,8 @@
       "category:ward",
       "category:trap",
       "category:spiritual_barrier"
-     ]
+     ],
+     "other": "lower 0"
     }
    ],
    "keeps_compiling": true
@@ -5208,7 +5219,9 @@
         "forced_movement",
         "possession",
         "possessed",
-        "soul_displacement"
+        "soul_displacement",
+        "grappled+spirit_feature",
+        "restrained+spirit_feature"
        ],
        "costs": [
         {
@@ -5450,7 +5463,8 @@
      "range_ft": 60,
      "against": [
       "charmed",
-      "frightened"
+      "frightened",
+      "emotion"
      ],
      "bonus": [
       "pb"
@@ -6717,8 +6731,7 @@
     {
      "rolls": [
       "attack",
-      "save",
-      "check"
+      "save"
      ],
      "who": "enemy",
      "range_ft": 60,
@@ -6925,14 +6938,14 @@
             "applies_to": "target",
             "flat": -10,
             "on": "walk",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
+            "expires_on": "START_OF_TARGET_NEXT_TURN",
             "option": "Heavy Soul",
             "menu": "spiritual_pressure"
            },
            {
             "type": "reaction_denied",
             "applies_to": "target",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
+            "expires_on": "START_OF_TARGET_NEXT_TURN",
             "option": "Stilled Intent",
             "menu": "spiritual_pressure"
            },
@@ -6947,7 +6960,7 @@
              }
             },
             "on": "its next attack roll",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
+            "expires_on": "START_OF_TARGET_NEXT_TURN",
             "option": "Shaken Purpose",
             "menu": "spiritual_pressure"
            },
@@ -6955,7 +6968,7 @@
             "type": "held_at_distance",
             "applies_to": "target",
             "mode": "closer",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
+            "expires_on": "START_OF_TARGET_NEXT_TURN",
             "option": "Repelled Heart",
             "menu": "spiritual_pressure"
            },
@@ -6975,7 +6988,7 @@
              ]
             },
             "on": "its next INT, WIS, or CHA save against your Spirit Awakening feature",
-            "expires_on": "START_OF_SOURCE_NEXT_TURN",
+            "expires_on": "START_OF_TARGET_NEXT_TURN",
             "option": "Opened Spirit",
             "menu": "spiritual_pressure"
            }
@@ -7015,7 +7028,11 @@
       "restrained",
       "frightened",
       "charmed",
-      "forced_movement"
+      "forced_movement",
+      "command",
+      "compulsion",
+      "redirect",
+      "immobilized"
      ],
      "while": "declared_challenge",
      "op": "advantage",
@@ -7040,7 +7057,11 @@
       "restrained",
       "frightened",
       "charmed",
-      "forced_movement"
+      "forced_movement",
+      "command",
+      "compulsion",
+      "redirect",
+      "immobilized"
      ],
      "while": "declared_pursuit",
      "op": "advantage",
@@ -7065,7 +7086,11 @@
       "restrained",
       "frightened",
       "charmed",
-      "forced_movement"
+      "forced_movement",
+      "command",
+      "compulsion",
+      "redirect",
+      "immobilized"
      ],
      "while": "declared_guard",
      "op": "advantage",
@@ -7090,7 +7115,11 @@
       "restrained",
       "frightened",
       "charmed",
-      "forced_movement"
+      "forced_movement",
+      "command",
+      "compulsion",
+      "redirect",
+      "immobilized"
      ],
      "while": "declared_break",
      "op": "advantage",
@@ -7132,7 +7161,12 @@
      "against": [
       "category:possession",
       "category:soul_displacement",
-      "possessed"
+      "possessed",
+      "soul_displacement",
+      "soul_bound",
+      "soul_consumption",
+      "soul_imprisonment",
+      "undeath"
      ],
      "op": "advantage",
      "costs": [
@@ -7263,6 +7297,24 @@
      "basis": "walk",
      "numerator": 1,
      "denominator": 1
+    },
+    {
+     "kind": "climb_capability",
+     "climb_virtual_wall": false,
+     "climb_virtual_hold_condition": "",
+     "climb_virtual_hold_turns": 0,
+     "climb_virtual_hold_label": "",
+     "climb_ceiling": true,
+     "climb_live_test": "",
+     "climb_check_modes": [],
+     "climb_check_abilities": [],
+     "climb_check_choice_name": "",
+     "climb_check_choice_source": "",
+     "climb_without_check": true,
+     "climb_as_difficult_ground": false,
+     "requires_owned_ids": [
+      "tianxia.talent.athletics.wall_stunt_sure_grip_technique"
+     ]
     }
    ]
   },
@@ -12176,7 +12228,8 @@
              "charmed",
              "frightened"
             ],
-            "count": 1
+            "count": 1,
+            "source_cl_at_most_mine": true
            }
           ]
          }
@@ -13640,7 +13693,7 @@
      "rolls": [
       "attack"
      ],
-     "who": "enemy",
+     "who": "any",
      "range_ft": 60,
      "see": true,
      "costs": [
@@ -13697,7 +13750,7 @@
      "rolls": [
       "attack"
      ],
-     "who": "enemy",
+     "who": "any",
      "range_ft": 60,
      "see": true,
      "costs": [
@@ -13835,7 +13888,7 @@
      "name": "Make the Blow Far",
      "who": "team",
      "range_ft": 120,
-     "roller": "marked near",
+     "roller": "self|marked near",
      "rolls": [
       "save"
      ],
@@ -13941,7 +13994,6 @@
      ],
      "op": "advantage",
      "who": "team",
-     "range_ft": 60,
      "roller": "marked recorded soul",
      "costs": [
       {
@@ -13960,7 +14012,6 @@
      "concentration": true,
      "op": "succeed",
      "who": "team",
-     "range_ft": 60,
      "roller": "marked recorded soul",
      "costs": [
       {
@@ -13983,7 +14034,6 @@
      ],
      "op": "advantage",
      "who": "team",
-     "range_ft": 60,
      "roller": "marked recorded soul",
      "costs": [
       {
@@ -14002,7 +14052,6 @@
      "concentration": true,
      "op": "succeed",
      "who": "team",
-     "range_ft": 60,
      "roller": "marked recorded soul",
      "costs": [
       {
@@ -14525,7 +14574,7 @@
      "rolls": [
       "attack"
      ],
-     "who": "enemy",
+     "who": "any",
      "range_ft": 30,
      "other": "my foxfire_double",
      "op": "disadvantage",
@@ -14547,6 +14596,37 @@
        }
       ]
      }
+    },
+    {
+     "name": "Foxfire Misdirection",
+     "rolls": [
+      "check"
+     ],
+     "who": "any",
+     "range_ft": 30,
+     "other": "self",
+     "op": "disadvantage",
+     "reaction": true,
+     "costs": [
+      {
+       "resonance": 1
+      }
+     ],
+     "then": {
+      "failure": [
+       {
+        "type": "mark",
+        "mark": "Resonance",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        },
+        "applies_to": "target"
+       }
+      ]
+     },
+     "skills": [
+      "insight"
+     ]
     }
    ],
    "keeps_compiling": true
@@ -14775,7 +14855,8 @@
       "tianxia.talent.flowing_river.soft_body_hard_floor_current_carries_the_ally_river_crossing_two_currents",
       "tianxia.talent.flowing_river.ten_thousand_edges_find_no_center_empty_bank_evasion",
       "tianxia.talent.flowing_river.wave_breaker_river_takes_the_spear_response"
-     ]
+     ],
+     "limit": "turn"
     }
    ],
    "keeps_compiling": true
@@ -16646,32 +16727,11 @@
    "damage_type": "force",
    "label": "Calamity-Star Pellet"
   },
-  "tianxia.treasure.consumable.087.formation_breaking_arrowheads": {
-   "block": "object_damage",
-   "on": "attack",
-   "weapon": "ranged_or_thrown",
-   "needs_condition": "condition:typed.state.formation_breaking",
-   "needs_any": [
-    "formation_anchor",
-    "barrier",
-    "temporary_barrier",
-    "created"
-   ],
-   "add_dice": {
-    "count": 5,
-    "sides": 6
-   },
-   "damage_type": "force",
-   "ignore_resistance": true,
-   "once_per_turn": true,
-   "label": "Formation-Breaking Arrowhead"
-  },
   "insight.formation-piercer": {
    "block": "object_damage",
    "on": "attack",
    "thrown": true,
    "add_pb": 1,
-   "once_per_turn": true,
    "needs_any": [
     "formation_anchor"
    ],
@@ -16774,6 +16834,65 @@
       ],
       "subject": "marked Stellar Mark"
      }
+    }
+   ]
+  },
+  "insight.pulse-thread-memory": {
+   "block": "mark_caps",
+   "more": {
+    "pulse seal": 1
+   },
+   "keeps_compiling": true
+  },
+  "tianxia.talent.life.the_unbroken_spring_sutra": {
+   "block": "mark_caps",
+   "more": {
+    "pulse seal": 2
+   },
+   "keeps_compiling": true
+   },
+  "tianxia.subpath.qi.divination_cultivator.feature.rewrite_fate": {
+   "block": "d20_rewrite",
+   "rules": [
+    {
+     "name": "Rewrite Fate: critical hit",
+     "rolls": [
+      "attack"
+     ],
+     "who": "team",
+     "range_ft": 60,
+     "see": true,
+     "reaction": true,
+     "costs": [
+      {
+       "qi": 10
+      }
+     ],
+     "limit": "fight",
+     "shared": true,
+     "op": "set",
+     "when": "can_crit"
+    },
+    {
+     "name": "Rewrite Fate",
+     "rolls": [
+      "attack",
+      "save",
+      "check"
+     ],
+     "who": "any",
+     "range_ft": 60,
+     "see": true,
+     "reaction": true,
+     "costs": [
+      {
+       "qi": 8
+      }
+     ],
+     "limit": "fight",
+     "shared": true,
+     "op": "succeed",
+     "when": "bad"
     }
    ]
   }

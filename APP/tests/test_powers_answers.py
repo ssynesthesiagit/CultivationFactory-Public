@@ -645,3 +645,26 @@ def test_doll_spares_the_wearer_from_a_tagged_curse():
     use(f.e, 'Jinxed Name', ME, actor_id=ALLY)
     assert not f.me.resources['resource:item.doll_that_answers_for_you']
     assert not any(c.condition_id.endswith('.jinxed_name') for c in f.me.conditions.values())
+
+
+def test_coated_weapon_spends_the_same_three_hits_on_objects_and_creatures():
+    from tests.test_powers_wc_body import wall
+    f = treasure_fight('090', **SWORD_KIT["starting_kit"])
+    wall(f, 2, 500)
+    f.me_uses('Imperial Heaven-Splitting Weapon Oil')
+    for _ in range(2):
+        ready(f.e)
+        script(f.e, [15, 2])
+        take(f, lambda c: 'wall6' in c.target_ids)
+    f.me_hits('Jian (Straight Sword) attack')
+    assert not any(m.target_field == 'typed_on_hit' for m in f.me.modifiers.values())
+    assert f.e.state.objects['wall6'].current_hp <= 500 - 128
+
+
+def test_a_miss_spends_the_ammunition_on_that_bow():
+    f = treasure_fight('083', items=[{"item_id": "tianxia.mortal.weapon.duan_gong", "name": "Duan Gong", "quantity": 1}])
+    f.me_uses('Thunderburst Ammunition')
+    assert any(m.target_field == 'typed_on_hit' for m in f.me.modifiers.values())
+    script(f.e, [1, 1])
+    f.me_uses('Duan Gong (Shortbow) attack', FOE)
+    assert not any(m.target_field == 'typed_on_hit' for m in f.me.modifiers.values())

@@ -267,6 +267,9 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
         return []  # a down creature cannot be asked to choose
     entries: dict[str, dict[str, Any]] = {}
     offered = spec.get("options") or []
+    if spec.get("secondary"):
+        from .borrowed_abilities import secondaries
+        offered = secondaries(ctx, spec["secondary"])
     if spec.get("learn"):
         from .effect_eligibility import MENU, _stored
 

@@ -17,7 +17,7 @@ in its state and can ``gather`` marks from failed recipients onto one of them be
 The aimed creature is the default, not an instruction to affect additional creatures. A
 target that cannot perceive the user is left out (the aimed one too: nothing happens to it).  Nothing else about the effects changes, so each target
 makes its own saving throw.  ``within_ft_of_first`` additionally requires each chosen creature to stand within that many feet of the aimed creature
-(and never to be it), for a clause that picks the extra creature next to the first one rather than next to the user; the aimed creature keeps its
+(excluding it unless ``exclude_first`` is false), for a clause that picks the extra creature next to the first one rather than next to the user; the aimed creature keeps its
 own effects either way. ``first: "host"`` measures from the old host on return, not from where the user emerges.  ``mark_reach`` ({"mark", "ft"}): so much farther when either of the two bears that mark of the user.  ``within_ft_of_first_by_cl`` replaces that distance in a Cultivation Level band ("15 feet at CL 11"), read the same way as
 ``range_ft_by_cl``.  ``choose``: false takes every one of them unasked ("creatures within 10 feet of it": a burst).  ``behind_first``
 ({"shape": "cone", "size_ft": 15}) takes the creatures in that area running on behind the aimed one, away from the user; ``half_damage``: they
@@ -456,8 +456,12 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None) -> 
 
     shielded = ctx.typed.get("protects") if row.get("after_protected") else None
 
+    stamp = f"once_per_round:recipient:{ctx.source}"
+
     def eligible(other: Any) -> bool:
         from .effect_eligibility import resists, ability_id
+        if row.get("once_per_round") and other.turn_flags.get(stamp) == engine.state.round_number:
+            return False
         if row.get("passed") and other.entity_id not in ctx.damage_cache.get("_passed", ()):
             return False
         if behind is not None and (other is first or not behind(other)):
@@ -496,7 +500,7 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None) -> 
         # No "who" test here: the pool below already went through the one selector (target_selection),
         # which is the single relation filter for hostile/ally/self/any.
         return other.active and not resists(actor.entity_id, other, ability_id(ctx), "immune") and (not from_user or not reach or away(other) <= reach) and (
-            not near_first or (first is not None and other is not first and (
+            not near_first or (first is not None and (other is not first or not row.get("exclude_first", True)) and (
                 engine._distance_actor_to_actor(first, other) <= jump(other) or row.get("or_near_summon") and any(
                     engine._distance_actor_to_actor(center, other) <= jump(other) for center in centers)))) and (
             not sight or other is actor or (stealth.sees(engine, other, actor) and engine._line_of_sight_actor_to_actor(actor, other)))
@@ -604,6 +608,9 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None) -> 
         saved.update(target=chosen[0] if chosen else first, effects=row["effects"] if chosen else [], who=row["who"])
     if len(chosen) < row.get("fewest", 0):
         return []
+    if row.get("once_per_round"):
+        for other in chosen:
+            other.turn_flags[stamp] = engine.state.round_number
     if chosen and row.get("remember_as"):
         engine._event_told[row["remember_as"]] = chosen[0]
     spend_extras(ctx, row, len(chosen))

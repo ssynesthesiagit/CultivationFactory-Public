@@ -1998,6 +1998,8 @@ def publish_reaction_used(engine: Any, actor: Any, row: dict[str, Any]) -> None:
         with trigger_scope(engine, 'REACTION_USED', actor_id=actor.entity_id,
                            target_id=next(iter(row.get('target_ids') or ()), actor.entity_id),
                            source_id=row['feature_id'], roll_kind='reaction', action_name=row.get('name')):
+            from .zones import on_moment
+            on_moment(engine, actor, 'reaction')
             on_creature_event(engine, actor, 'reaction_used')
     finally:
         frames[(actor.entity_id, row['feature_id'])] = frame
@@ -3744,7 +3746,7 @@ def _commit_damage_reduction_values(engine, actor, protected, row, pending, redu
         from .deferred_damage import defer
         if any(e.get("one_at_a_time") for e in row["effects"] if isinstance(e, dict)):  # what it held back before arrives first
             from .held_moments import release
-            release(engine, row["feature_id"])
+            release(generic_reaction_context(engine, actor, attacker, row), {})
         defer(engine, actor if delay.get("applies_to") == "self" else protected, pending - reduced, row["feature_id"], actor.entity_id, row["name"])
     elif reduced < pending:
         on_amount(engine, {"kind": "damage_reduced", "actor": actor, "subject": protected, "amount": pending - reduced, "left": reduced,
@@ -4688,6 +4690,19 @@ def _offer_ally_attacked(engine: Any, target: Any, attacker: Any, spec: dict[str
 
 
 def attack_event(engine, attacker, target, spec, kind):
+    if kind == "attacked":
+        from .zones import on_moment
+        on_moment(engine, attacker, "attack")
+        if _spec_ranged(spec):
+            from .action_geometry import point
+            from .typed_executor import condition_rule_instances
+            for held, rule in condition_rule_instances(target):
+                if cover := rule.get("cover_across_center"):
+                    center = engine.state.zones[held.data["zone_id"]].center
+                    if ((center.x, center.y) in engine.grid.ray_cells(point(engine, attacker), target.position)[1:-1]
+                            and held.data.get("covered_round") != engine.state.round_number):
+                        held.data["covered_round"] = engine.state.round_number
+                        spec["declaration_cover"] = max(spec.get("declaration_cover", 0), cover)
     on_event(engine, {"kind": kind, "actor": attacker, "subject": target, "ranged": _spec_ranged(spec),
                       "source_id": spec.get("source_definition_id"), "attack_spec": spec})
 
@@ -5229,7 +5244,7 @@ def on_event(engine: Any, event: dict[str, Any]) -> None:
     global _ON_EVENT_DEPTH
     if not event.get("kind") or _ON_EVENT_DEPTH >= _ON_EVENT_MAX_DEPTH:
         return
-    from .event_filters import arms_used, fits
+    from .event_filters import _in_state, arms_used, fits
     from .pressure import generate
     from . import mythic, zones
     from .turn_uses import reaction_allowed
@@ -5257,7 +5272,22 @@ def on_event(engine: Any, event: dict[str, Any]) -> None:
                 with _row_guard(engine, owner, event.get("subject") or event.get("actor"), row):
                     if any(cost_dict(cost)["resource_id"] == "cp" for cost in row.get("costs") or []):
                         row = {**row, "costs": [_path_cost(owner, cost_dict(cost)) for cost in row["costs"]]}  # "1 CP": their own pool
-                    if row.get("held_back") or not _on_event_matches(engine, owner, row, event):
+                    if distance := row.get("after_move"):
+                        if event.get("actor") is not owner:
+                            continue
+                        key = "before_move:" + row["once_group"]
+                        if event["kind"] == "moved":
+                            previous = owner.turn_flags.get(key)
+                            if not previous or previous[0] != zones._turn_key(engine):
+                                continue
+                            event = {**event, "subject": engine.state.actors[previous[1]]}
+                        elif _on_event_matches(engine, owner, row, event):
+                            owner.turn_flags[key] = [zones._turn_key(engine), event["subject"].entity_id]
+                        else:
+                            continue
+                        if not _in_state(engine, owner, owner, f"moved {distance}"):
+                            continue
+                    elif row.get("held_back") or not _on_event_matches(engine, owner, row, event):
                         continue
                     if (row.get("each_creature") or row.get("each_target")) and event.get("subject"):
                         counted = event["actor" if row.get("each_creature") == "actor" else "subject"]
@@ -6259,7 +6289,7 @@ def _of_event(effects: Any, event: dict[str, Any], key: str = "") -> Any:
     return effects
 
 
-def offer_condition_gained(engine: Any, subject: Any, source_actor: Any | None, condition_name: str, *, applied: bool = False, transfer: Any = None) -> bool:
+def offer_condition_gained(engine: Any, subject: Any, source_actor: Any | None, condition_name: str, *, applied: bool = False, transfer: Any = None, consequence=None) -> bool:
     """Generic before/after condition seam: typed after="condition_applied" rows
     run from the executor's condition_applied hook; prevention markers always
     answer CONDITION_ABOUT_TO_APPLY. No marker retains the legacy moment.
@@ -6273,6 +6303,8 @@ def offer_condition_gained(engine: Any, subject: Any, source_actor: Any | None, 
     checkpoint = "CONDITION_APPLIED" if applied else "CONDITION_ABOUT_TO_APPLY"
 
     def at_this_moment(row):
+        if consequence and condition_name not in (row.get("conditions") or ()):
+            return False
         prevents = any(isinstance(e, dict) and e.get("type") == "prevent_condition" for e in row.get("effects") or [])
         return applied == (row.get("after") == "condition_applied" and not prevents)
 
@@ -6349,6 +6381,9 @@ def offer_condition_gained(engine: Any, subject: Any, source_actor: Any | None, 
                     engine._append_event("REACTION_RESOLVED", row["feature_id"], actor_id=bystander.entity_id, target_ids=(other.entity_id,),
                                          payload={"checkpoint": checkpoint, "condition": condition_name, "prevented": prevents})
                     if prevents:
+                        if consequence:
+                            from .held_moments import delay
+                            delay(engine, subject, row["feature_id"], source_actor.entity_id, row["name"], consequence)
                         if any(e.get("take") for e in effects if e.get("type") == "prevent_condition"):
                             transfer(bystander)
                         return True

@@ -182,7 +182,7 @@ While your Demon Seed is active, plant an offshoot in one enemy. It makes a **Ch
 - **Inner Demon Scripture:** Use WIS; Advantage reading emotional weakness; failed *Dread Appetite* heals `PB` HP. **Restriction:** Failing a hostile Wisdom save adds **+1 Corruption**.
 - **Blood Demon Scripture:** Damaging Bloodied foes grants `PB` Temp HP (1/turn); *Bloodless Devouring* heals `+1d8`. **Restriction:** Healing without damaging a foe since your last turn is reduced by `PB`.
 - **Corpse Demon Scripture:** Resistance to Necrotic while Seed active; free *Devour Essence* on deaths within 30 ft (1/round). **Restriction:** Disadvantage on checks/saves inside consecrated ancestor/funeral halls.
-- **Beast Demon Scripture:** Hold **two** *Borrow the Monster's Shape* traits; `+1` Essence from slain beasts/fiends/monstrosities. **Restriction:** At Corruption 6+, Disadvantage resisting blood/prey bait.
+- **Beast Demon Scripture:** Hold **two** *Borrow the Monster's Shape* traits. Gain `+1` Essence from slain beasts, fiends or monstrosities. **Restriction:** At Corruption 6+, resist blood or prey bait with Disadvantage in story scenes.
 - **Heavenly Demon Scripture:** Deal **Radiant or Psychic** instead of Necrotic; *Corrupt the Righteous Law* also blocks Advantage on the foe's next save. **Restriction:** Righteous wards and heavenly tribulations spot and target you harder.
 - **Quiet Demon Scripture:** Visible signs delay until Corruption 6; Advantage concealing signs (1/SR); *Demon-Shadow Step* works from any shadow/dim light. **Restriction:** Overt Domains cost `+1 CP`, and public exposure triggers severe backlash.
 

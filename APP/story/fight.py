@@ -194,13 +194,15 @@ def strikes(scene, words: str, ask) -> str:
     if not near(scene) or not (BLOWS.search(words) or arts.harms(scene.actor, words)):
         return ""
     # mortals and whoever is named but elsewhere as well, or a blow at one of them would be taken for one at the cultivator who is here
-    far = [one["name"] for one in scene.elsewhere(words)]
+    away = scene.elsewhere(words)
+    far = [one["name"] for one in away]
     seen = lambda one: f"{one['name']} ({beasts.on(scene, one)['look']})" if "beast" in one["data"] else one["name"]  # it is told as "the white back"
     question = lambda before: ASKED.format(there=", ".join([*(one["name"] for one in scene.living if one is not scene.actor), *map(seen, scene.people()), *far]) or "nobody", before=before, now=words)
     if ask(JUDGE, question(" ".join(scene.last.split()[-60:])), 'root ::= "BLOWS" | "NO"') == "NO":
         return ""
     who, whom, kind = ask(SIDES, question(scene.last), AGAINST).removeprefix("Answer: ").split(" | ")
-    if any(name in who + whom for name in far):
+    if any(name in who + whom for name in far):  # whoever is a match for them has to be found first: the passage stops before the first blow, and what it records begins the fight
+        scene.hunts = any(one["name"] in who + whom and level(one) for one in away)
         return ""
     able = [part for part in PARTS.split(who) + PARTS.split(whom) if (known := _mortal(scene, part)) and
             ask(ABLE, f"Land: {scene.land['name']}\nBefore: {' '.join(scene.last.split()[-60:])}\nWho: {known}\nAnswer:", 'root ::= "YES" | "NO"') == "YES"]

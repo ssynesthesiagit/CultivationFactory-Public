@@ -185,3 +185,16 @@ def test_motion_measure_only_evades_the_target():
             press(f, button, FOE, (15,) + (1,) * 7)
         assert f.me.position.y == 5
         assert f.foe.reaction_available and not f.ally.reaction_available
+
+
+def test_undertow_waits_for_the_first_attack_and_only_asks_once():
+    f = fight("well_of_hours", "the_well_has_no_bottom")
+    f.me_uses("The Well Has No Bottom at 7,6")
+    f.foe.saving_throws["WIS"] = -40
+    turn_start(f, FOE)
+    def saves():
+        return [e for e in f.e.events if e.event_type == "SAVE_ROLLED" and e.actor_id == FOE]
+    assert not saves()
+    f.foe_hits(5)
+    f.foe_hits(5)
+    assert len(saves()) == 1 and named(f, FOE, "mark.delayed_strike")

@@ -800,6 +800,11 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
     if state[:1].isdigit():  # "3 of <state>|<state>|..."
         least, _, some = state.partition(" of ")
         return sum(_in_state(engine, owner, who, one) for one in some.split("|")) >= int(least)
+    if state.startswith("near origin "):
+        from .typed_executor import mark_condition_id
+        _, _, feet, name = state.split(" ", 3)
+        return any(c.condition_id == mark_condition_id(name, owner.entity_id) and (zone := engine.state.zones[c.data["origin_zone"]]).active
+                   and engine._distance_actor_to_cell(who, zone.center) <= int(feet) for c in who.conditions.values())
     if state.startswith("original of "):
         from .typed_executor import active
         entry = active(engine, owner, "kept_" + state[12:])
@@ -884,6 +889,9 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return who.entity_id in _foes_damaged(engine, owner)
     if state == "hit this turn" or state.startswith("hit this turn with "):
         return bool(arms_used(engine, owner, who, this_turn=True, with_weapon=state.removeprefix("hit this turn").removeprefix(" with ")))
+    if state == "damaged this fight":
+        return any(e.event_type == "DAMAGE_COMMITTED" and e.actor_id == owner.entity_id and who.entity_id in e.target_ids
+                   and e.payload.get("hp_damage") for e in engine.events)
     if state in HIT_WITHIN:  # an attack of the owner hit it since that many of the owner's turns began
         return _hit_within(engine, owner, who, HIT_WITHIN[state])
     if state.startswith("descended "):
@@ -1365,6 +1373,9 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
     if state.startswith("standing "):  # the owner's area of that name is there ("Requirement: Command Banner active")
         from . import zones
 
+        least, _, name = state[9:].partition(" ")
+        if least.isdigit():
+            return len(zones.owned(engine, owner, name)) >= int(least)
         return bool(zones.owned(engine, owner, state[9:]))
     if state.startswith("closed "):  # the lines between the owner's areas of this name close in some ground
         from .joined_areas import ground_within
@@ -1530,9 +1541,9 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
     if state.startswith("with "):
         from .summons import in_command, nearest
 
-        _, feet, group = state.split(" ")
+        _, feet, group, *minimum = state.split(" ")
         if feet == "command":
-            return bool(in_command(engine, owner, group))
+            return len(in_command(engine, owner, group)) >= (int(minimum[0]) if minimum else 1)
         return nearest(engine, owner, group, who, int(feet)) is not None
     if state.startswith("size "):  # "size Large": Large or smaller, as it stands now
         from .dynamic_size import CATEGORIES, current_category
@@ -2111,9 +2122,10 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         if pool := line.get("expresses"):
             entry = active(engine, owner, "kept_" + pool)
             area = used.get("area") or {}
-            shape = entry and entry.data.get("trait", {}).get("shape")
+            trait = entry.data.get("trait", {}) if entry else {}
+            shape = trait.get("shape")
             suitable = area.get("size_ft") and area.get("shape") != shape if shape else _technique_types(used)
-            if not entry or not suitable:
+            if not entry or not suitable and trait.get("applies_to") != "self":
                 return False
     if line.get("carries") and not _carries(engine, line["carries"], event):
         return False

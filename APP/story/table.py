@@ -451,7 +451,7 @@ class Table:
                 if free and not (market or deep or threat or found or great.busy(scene)) and (teacher := tales.afternoon(scene, text, self._judge)):
                     meant = "course", teacher
                 if free and not (meant or market or deep or threat or found):
-                    meant = walking.meant(scene, text)
+                    meant = walking.meant(scene, text, self._judge)
                 meant = meant or not (market or deep or threat or found) and (kind == "you" and souls.reached(scene, text, self._judge) or free and pace.climbs(scene, text, self._judge) or free and self._next(scene, plan, [], self._named))
                 if meant and kind == "you":
                     kind, text = meant
@@ -833,7 +833,7 @@ class Table:
                 rolls.append(missed[0])
             elif tried is realm and not blows:
                 rolls.append(realm.meets(scene, text, realm.judged(scene, text, self._judge), bool(deed.get("with"))))
-            elif not blows and not forbidden.clear(scene) and not (beat.get("masking") and not threat and not scene.leads) and not scene.find and "mercy" not in scene.party["data"] and (tried is not trial or trial.answered(scene, text, self._judge)) and (what := danger.asked(scene, text, self._judge, sure=bool(tried or scene.far and "next" not in beat or threat))):
+            elif not blows and not forbidden.clear(scene) and not (beat.get("masking") and not threat and not scene.leads) and not (scene.find or scene.hunts) and "mercy" not in scene.party["data"] and (tried is not trial or trial.answered(scene, text, self._judge)) and (what := danger.asked(scene, text, self._judge, sure=bool(tried or scene.far and "next" not in beat or threat))):
                 if deed.get("with"):
                     what[4] = "plain" if what[4].startswith("dis") else "advantage"
                 roll, blows = danger.rolled(scene, what, threat, text)

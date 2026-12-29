@@ -75,7 +75,10 @@
             "poisoned",
             "disease",
             "sickened",
-            "exhaustion"
+            "exhaustion",
+            "bad_air",
+            "suffocation",
+            "meridian_disruption"
           ]
         }
       ]

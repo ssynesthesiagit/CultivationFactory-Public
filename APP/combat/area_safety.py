@@ -958,8 +958,14 @@ def end_areas(ctx: Any, row: dict[str, Any]) -> None:
             mine = [zone for zone in mine if zones._inside(ctx.engine, ctx.target, zone)]
         if row.get("touching"):  # one of those the triggering creature stands in ("destroy that Stone")
             mine = [zone for zone in mine if zones._inside(ctx.engine, who, zone)]
-        if row.get("touching") or row.get("one"):
-            mine = zones._given_up(ctx, mine, 1) if len(mine) > 1 else mine
+        if row.get("touching") or row.get("one") or row.get("count"):
+            spent = []
+            if row.get("at_aim"):
+                aim = ctx.damage_cache["_checkpoint_aim"]
+                spent.append(next(z for z in mine if z.center == aim))
+                mine.remove(spent[0])
+            count = row.get("count", 1) - len(spent)
+            mine = spent + (zones._given_up(ctx, mine, count) if 0 < count < len(mine) else mine[:count])
         for zone in mine:
             if row.get("until"):
                 suppress(ctx.engine, ctx.actor, zone, _until(ctx.engine, who if row["until"] == "its_next_turn" else ctx.actor, row["until"])[0], ctx.source)

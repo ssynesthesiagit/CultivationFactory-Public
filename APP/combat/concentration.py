@@ -67,36 +67,43 @@ def _spare_rule(actor: Any) -> dict[str, Any] | None:
     return next((row["spare_concentration"] for row in condition_rules(actor) if "spare_concentration" in row), None)
 
 
-def _fits_spare(engine: Any, source_id: str, rule: dict[str, Any]) -> bool:
+def _fits_spare(engine: Any, actor: Any, source_id: str, rule: dict[str, Any]) -> bool:
     action = (getattr(engine, "action_catalog", {}) or {}).get(source_id)
     if action is None:
         return False
     typed = (action.parameters or {}).get("typed") or {}
     length = typed.get("duration") or {}
     short = length.get("kind") == "rounds" or length.get("kind") == "minutes" and (length.get("amount") or 1) <= rule["max_minutes"]
-    return bool(short and typed.get("qi_powered")) and dict(action.costs).get(rule["resource_id"], 0) <= rule["max_cost"]
+    from .activation_settlement import profile
+    return short and profile(engine, actor, action)["qi_powered"] and dict(action.costs).get(rule["resource_id"], 0) <= rule["max_cost"]
 
 
-def upkeep(engine: Any, actor: Any) -> None:
-    """A turn begins while it holds more than usual by its spare slot: pay for that, or end one the slot covers."""
+def upkeep(engine: Any, actor: Any, *, failed: bool = False) -> bool:
+    """Pay for the spare slot or end one copy. A failed save costs both copies, or just one while upkeep is waived."""
     rule = _spare_rule(actor)
     if rule is None or len(sources(actor)) <= limit(engine, actor, spare=False):
-        return
+        return False
+    from .event_filters import _in_state
     from .save_context import pick
 
-    covered = [source for source in dict.fromkeys(sources(actor)) if _fits_spare(engine, source, rule)]
-    options = [*(["pay"] if actor.resources.get(rule["resource_id"], 0) >= rule["upkeep"] else []), *covered]
-    if not options:
-        return
+    waived = rule.get("free_while") and _in_state(engine, actor, actor, rule["free_while"])
+    if failed and not waived:
+        end_held(engine, actor, held(actor)[-1][0], "FAILED_DAMAGE_CHECK")
+        return False
+    if waived and not failed:
+        return False
+    covered = sources(actor)[-2:]
+    options = [*(["pay"] if not failed and actor.resources.get(rule["resource_id"], 0) >= rule["upkeep"] else []), *covered]
     chosen = pick(engine, actor, "spare_concentration", rule["name"], options, subject=actor, optional=False, preferred=options[:1],
                   labels={"pay": f"Spend {rule['upkeep']} Qi and keep them all", **{source: f"End {_name(engine, source)}" for source in covered}},
-                  trigger=f"{rule['name']}: your turn begins")
+                  trigger="Failed Concentration save" if failed else f"{rule['name']}: your turn begins")
     if chosen[0] == "pay":
         engine._spend_resource(actor, rule["resource_id"], rule["upkeep"], sources(actor)[-1])
-        return
+        return False
     started = next(state.started_sequence for state in (*(state for _iid, state in held(actor)), actor.concentration)
                    if state and state.source_definition_id == chosen[0])
-    end_copy(engine, actor, started, "DISMISSED")
+    end_copy(engine, actor, started, "FAILED_DAMAGE_CHECK" if failed else "DISMISSED")
+    return True
 
 
 def limit(engine: Any, actor: Any, starting: str | None = None, *, spare: bool = True) -> int:
@@ -133,7 +140,7 @@ def limit(engine: Any, actor: Any, starting: str | None = None, *, spare: bool =
         held_aspects = {_aspect(technique_of(engine, source)) for source in (*sources(actor), *([starting] if starting else []))}
         capacity += sum(rule.get("free_concentration") in held_aspects for rule in condition_rules(actor))
         extra = _spare_rule(actor) if spare else None
-        if extra and all(_fits_spare(engine, source, extra) for source in (*sources(actor), *([starting] if starting else []))) \
+        if extra and all(_fits_spare(engine, actor, source, extra) for source in (*sources(actor), *([starting] if starting else []))) \
                 and technique_of(engine, starting or "") not in {technique_of(engine, source) for source in sources(actor)}:  # not the same one twice
             capacity += 1
     return max(2, len(sources(actor)) + 1) if capacity is None else capacity

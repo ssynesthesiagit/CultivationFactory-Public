@@ -211,14 +211,14 @@ def crack(engine: Any, holder: Any, *, source: str, other: Any = None, shield_fi
     item = carry.item_of(carry.carried_identity(engine, holder.entity_id), key=key or "", weapon_action=weapon) or {}
     if item.get("artifact"):
         return False
-    event = {"actor": holder, "subject": other or holder, "source_id": weapon or None}
+    condition_id = CRACK + (key or weapon).replace("action:typed.", "")
+    old = next((c for c in holder.conditions.values() if c.condition_id == condition_id), None)
+    count = 1 + (int(old.data["count"]) if old else 0)
+    event = {"amount": count, "actor": holder, "subject": other or holder, "source_id": weapon or None}
     holder.turn_flags.pop("crack_prevented", None)
     typed_reactions.on_event(engine, {"kind": "would_crack", **event})
     if holder.turn_flags.pop("crack_prevented", False):
         return False
-    condition_id = CRACK + (key or weapon).replace("action:typed.", "")
-    old = next((c for c in holder.conditions.values() if c.condition_id == condition_id), None)
-    count = 1 + (int(old.data["count"]) if old else 0)
     limit = 2 + max(1, int((profile or {}).get("refinement") or 0))
     name = str(item.get("name") or (action.display_name if action is not None else "Weapon")).removesuffix(" attack")
     if key and count >= limit:

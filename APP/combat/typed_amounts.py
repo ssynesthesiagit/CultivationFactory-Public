@@ -107,7 +107,7 @@ def formula_value(name, numbers, *, trigger_damage=0, unknown=0, attack_ability_
         # An amount states a sum the same way a modifier does (static_bonus below): the printed
         # "your Proficiency Bonus + your key ability modifier" is one quantity, typed "pb+key".
         # A name outside that vocabulary is still unknown.
-        value = _expression_value(name, numbers, ability_mods=ability_mods)
+        value = _expression_value(name, {**numbers, 'trigger_damage': trigger_damage}, ability_mods=ability_mods)
         if value is not None:
             return value, None
     # ``unknown=None`` means the caller has no default to offer: the value is None, so a
@@ -214,7 +214,7 @@ def _name_values(numbers=None, ability_mods=None, weapon=None, *, execution=Fals
     # movement and target-count readers supply from the actor's effective Speed. Each resolves only
     # when supplied: absent, it stays unknown here exactly as an untyped name does, never a silent zero. ``squares_left`` is
     # the movement a collision cut short (typed_reactions.on_event).
-    for name in ('pool_spent', 'speed', 'squares_left'):
+    for name in ('pool_spent', 'speed', 'squares_left', 'trigger_damage'):
         if name in numbers:
             values[name] = convert(numbers[name])
     for ability, value in (ability_mods or {}).items():

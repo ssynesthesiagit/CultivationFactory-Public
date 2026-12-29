@@ -42,10 +42,13 @@ def press(f, name, target=None, dice=(2,), who=ME, best=lambda c: 0):
 @pytest.mark.parametrize("nature,kind", [("fire", "FIRE"), ("ice", "COLD")])
 def test_a_spirit_acts_through_the_nature_chosen_for_it(nature, kind):
     """Catches: a bonded spirit offered another Aspect's abilities, its bolt dealing another Nature's damage, or a learned talent missing."""
-    f = fight(CALL, "first_nature_expression_repeatable", nature=nature)
+    f = fight(CALL, "first_nature_expression_repeatable", "an_offering_of_breath", nature=nature)
     ids = {a.source_definition_id for a in f.e.action_catalog.values() if a.owner_id == ME and "::" in (a.source_definition_id or "")}
     aspects = {mechanics()[key.split("::")[2].partition("#opt")[0]]["aspect_id"].rpartition(".")[2] for key in ids}
     assert aspects == {nature} and any("first_nature" in key for key in ids)
+    offering = next(f.e.action_catalog[k] for k in f.me.action_ids if f.e.action_catalog[k].display_name == "An Offering of Breath")
+    simple = offering.parameters["typed"]["effects"][-1]["of"]
+    assert CALL in simple and len(simple) > 1 and all("first_nature" not in key for key in simple)
     press(f, "Manifest the Spirit Nature", FOE, (15, 4, 4, 4, 4))
     assert {e.payload["damage_type"] for e in f.e.events if e.event_type == "DAMAGE_COMMITTED"} == {kind}
 

@@ -217,11 +217,17 @@
        "trigger_reading": [
         {
          "kind": "attacked",
-         "range_ft": 30
+         "range_ft": 30,
+         "where": {
+          "actor": "1 of not unseen|not unheard"
+         }
         },
         {
          "kind": "ally_attacked",
-         "range_ft": 30
+         "range_ft": 30,
+         "where": {
+          "actor": "1 of not unseen|not unheard"
+         }
         }
        ]
       },
@@ -868,7 +874,8 @@
       "next": true,
       "expires_on": "START_OF_SOURCE_NEXT_TURN"
      }
-    ]
+    ],
+    "self": "1 of armored|shielded"
    }
   ]
  },
@@ -1474,15 +1481,17 @@
     "on": "self",
     "by": "enemy",
     "mark": "Beauty Mark",
-    "limit": "once_per_turn",
     "effects": [
      {
-      "type": "movement",
+      "type": "rider_step",
       "applies_to": "self",
       "distance_ft": 5,
-      "no_opportunity_attacks": true
+      "no_oa_from_target": true
      }
-    ]
+    ],
+    "disadvantage": true,
+    "optional": true,
+    "to": "actor"
    }
   ]
  },
@@ -1532,13 +1541,18 @@
         ]
        },
        {
-        "label": "End Grappled or Restrained",
+        "label": "End Grappled",
         "effects": [
          {
           "applies_to": "self",
           "type": "remove_condition",
           "condition": "grappled"
-         },
+         }
+        ]
+       },
+       {
+        "label": "End Restrained",
+        "effects": [
          {
           "applies_to": "self",
           "type": "remove_condition",
@@ -1660,7 +1674,8 @@
        }
       ]
      }
-    ]
+    ],
+    "spent": "resource:core.stamina"
    }
   ]
  },
@@ -1685,7 +1700,6 @@
      "tianxia.subpath.qi.bloodline_cultivator.feature.true_ancestor_manifestation",
      "tianxia.subpath.qi.bloodline_cultivator.feature.bloodline_art"
     ],
-    "limit": "once_per_turn",
     "effects": [
      {
       "type": "choose_effects",
@@ -1750,7 +1764,7 @@
            "frightened",
            "charmed"
           ],
-          "source_cl_at_most_mine": true
+          "source_cl_below_mine": true
          }
         ]
        },
@@ -2700,7 +2714,9 @@
      }
     ],
     "about": "attacker",
-    "within_ft": 60
+    "within_ft": 60,
+    "subject": "not unseen",
+    "optional": true
    }
   ]
  },
@@ -2917,7 +2933,8 @@
        "kind": "until_removed"
       }
      }
-    ]
+    ],
+    "subject": "not unseen"
    }
   ],
   "upgrades": [
@@ -3526,11 +3543,9 @@
     "event": "missed",
     "on": "self",
     "by": "enemy",
-    "weapon": true,
     "melee": true,
-    "actor": "grappled",
+    "actor": "held",
     "to": "actor",
-    "limit": "once_per_turn",
     "effects": [
      {
       "type": "speed",
@@ -3833,34 +3848,19 @@
    "options": [
     {
      "label": "One target",
-     "effects": [
-      {
-       "type": "extra_damage",
-       "applies_to": "target",
-       "formula": "pb",
-       "inherit_damage_type": true,
-       "on_hit_bonus": null
-      }
-     ],
+     "effects": [],
      "modifier": {
       "dc_plus": 1,
       "target_requires": {
        "qi_powered": true,
        "one_target": true
-      }
+      },
+      "amount_plus": "pb"
      }
     },
     {
      "label": "Smaller area",
-     "effects": [
-      {
-       "type": "extra_damage",
-       "applies_to": "target",
-       "formula": "pb",
-       "inherit_damage_type": true,
-       "on_hit_bonus": null
-      }
-     ],
+     "effects": [],
      "modifier": {
       "dc_plus": 1,
       "area_grows": {
@@ -3871,7 +3871,8 @@
       "target_requires": {
        "qi_powered": true,
        "min_area_ft": 10
-      }
+      },
+      "amount_plus": "pb"
      }
     },
     {
@@ -4310,7 +4311,7 @@
     ],
     "optional": true,
     "name": "Conceptual Edge",
-    "limit": "once_per_turn",
+    "limit": "once_per_use",
     "costs": [
      {
       "resource_id": "resource:core.qi",
@@ -4775,7 +4776,22 @@
    "amount": null,
    "concentration": false
   },
-  "effects": []
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "self",
+    "weapon": true,
+    "limit": "once_per_scene",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "formula": "pb",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
  },
  "insight.constellation-keeper": {
   "activation": {
@@ -5202,7 +5218,7 @@
     "by": "self",
     "on": "enemy",
     "spent": "resource:core.qi",
-    "limit": "once_per_turn",
+    "limit": "once_per_use",
     "effects": [
      {
       "type": "choose_effects",
@@ -5327,14 +5343,15 @@
        }
       ]
      }
-    ]
+    ],
+    "once_group": "spend_ash_charge"
    },
    {
     "type": "on_event",
     "event": "paid",
     "by": "self",
     "spent": "resource:core.qi",
-    "limit": "once_per_turn",
+    "limit": "once_per_use",
     "effects": [
      {
       "type": "choose_effects",
@@ -5396,14 +5413,14 @@
        }
       ]
      }
-    ]
+    ],
+    "once_group": "spend_ash_charge"
    },
    {
     "type": "on_event",
     "event": "damaged",
     "by": "self",
     "on": "enemy",
-    "within_ft": 30,
     "types": [
      "fire",
      "radiant"
@@ -5424,7 +5441,6 @@
     "event": "damaged",
     "by": "self",
     "on": "enemy",
-    "within_ft": 30,
     "aspects": [
      "tianxia.aspect.ash"
     ],
@@ -5740,7 +5756,8 @@
        }
       ]
      }
-    ]
+    ],
+    "melee": true
    },
    {
     "type": "on_event",
@@ -5953,7 +5970,10 @@
        }
       ],
       "economy": "bonus_action",
-      "use_limit": "once_per_scene"
+      "use_limit": "once_per_scene",
+      "target": {
+       "kind": "ally_or_self"
+      }
      }
     ],
     "by_label": {
@@ -6291,7 +6311,7 @@
   "effects": [
    {
     "type": "on_event",
-    "event": "own_hit",
+    "event": "damaged",
     "by": "self",
     "kinds": [
      "fiend",
@@ -6872,12 +6892,6 @@
      "lightning",
      "thunder"
     ],
-    "of": [
-     "tianxia.subpath.body.ryujin.feature.dragon_s_breath",
-     "tianxia.subpath.body.ryujin.feature.dragon_s_roar",
-     "tianxia.subpath.body.ryujin.feature.storm_step",
-     "tianxia.subpath.body.ryujin.feature.ryujin_ascendant_form"
-    ],
     "limit": "once_per_scene",
     "optional": true,
     "effects": [
@@ -6926,6 +6940,34 @@
        }
       ]
      }
+    ],
+    "aspects": [
+     "tianxia.subpath.body.ryujin",
+     "tianxia.path.body_refining.feature.a_world_worn_as_skin",
+     "tianxia.path.body_refining.feature.ability_score_improvement_or_cultivation_insight",
+     "tianxia.path.body_refining.feature.blood_pump",
+     "tianxia.path.body_refining.feature.body_refining_subpath",
+     "tianxia.path.body_refining.feature.body_tempering",
+     "tianxia.path.body_refining.feature.core_tempering_expression",
+     "tianxia.path.body_refining.feature.extra_attack",
+     "tianxia.path.body_refining.feature.extra_attack_improvement",
+     "tianxia.path.body_refining.feature.heavenly_fist",
+     "tianxia.path.body_refining.feature.immortal_body",
+     "tianxia.path.body_refining.feature.indomitable_body",
+     "tianxia.path.body_refining.feature.iron_fist",
+     "tianxia.path.body_refining.feature.iron_voice",
+     "tianxia.path.body_refining.feature.judgment_by_hand",
+     "tianxia.path.body_refining.feature.meridian_reinforcement",
+     "tianxia.path.body_refining.feature.perfected_core_tempering",
+     "tianxia.path.body_refining.feature.refined_iron_fist",
+     "tianxia.path.body_refining.feature.second_core_tempering_expression",
+     "tianxia.path.body_refining.feature.stamina_guard",
+     "tianxia.path.body_refining.feature.stomping_step",
+     "tianxia.path.body_refining.feature.subpath_feature",
+     "tianxia.path.body_refining.feature.tempered_response",
+     "tianxia.path.body_refining.feature.the_ground_walks_with_you",
+     "tianxia.path.body_refining.feature.unarmored_defense",
+     "tianxia.path.body_refining.feature.what_struck_you_breaks"
     ]
    }
   ]
@@ -7480,9 +7522,10 @@
     "keep": 1
    },
    {
-    "type": "teleport",
+    "type": "reaction_teleport",
     "applies_to": "self",
-    "distance_ft": 30
+    "distance_ft": 30,
+    "where": "gather sand"
    }
   ],
   "upgrades": [
@@ -7516,21 +7559,21 @@
           "applies_to": "target",
           "condition": "silenced",
           "duration": "until_end_of_your_next_turn"
+         },
+         {
+          "type": "condition",
+          "condition": "preserved_in_sand",
+          "applies_to": "target",
+          "duration": "until_end_of_your_next_turn",
+          "condition_data": {
+           "label": "Preserved in the sand: it breathes, and has Advantage on death saves",
+           "rule": {
+            "death_saves": "ADVANTAGE"
+           }
+          }
          }
         ],
         "on_success": []
-       },
-       {
-        "type": "condition",
-        "condition": "preserved_in_sand",
-        "applies_to": "target",
-        "duration": "until_removed",
-        "condition_data": {
-         "label": "Preserved in the sand: it breathes, and has Advantage on death saves",
-         "rule": {
-          "death_saves": "ADVANTAGE"
-         }
-        }
        }
       ]
      }
@@ -7571,7 +7614,8 @@
               "DEX"
              ],
              "next": false
-            }
+            },
+            "death_saves": "ADVANTAGE"
            }
           },
           "condition": "buried",
@@ -7602,7 +7646,8 @@
               "DEX"
              ],
              "next": false
-            }
+            },
+            "death_saves": "ADVANTAGE"
            }
           },
           "condition": "buried",
@@ -7637,18 +7682,6 @@
           ]
          }
         ]
-       },
-       {
-        "type": "condition",
-        "condition": "preserved_in_sand",
-        "applies_to": "enemies_in_area",
-        "duration": "until_removed",
-        "condition_data": {
-         "label": "Preserved in the sand: it breathes, and has Advantage on death saves",
-         "rule": {
-          "death_saves": "ADVANTAGE"
-         }
-        }
        }
       ]
      }
@@ -8861,7 +8894,9 @@
         "distance_ft": 5,
         "no_opportunity_attacks": true
        }
-      ]
+      ],
+      "range_from_user": false,
+      "exclude_doer": true
      }
     ]
    }
@@ -8892,7 +8927,7 @@
       "type": "extra_targets",
       "who": "ally",
       "prefer": "all",
-      "count": 2,
+      "count": 1,
       "range_ft": 30,
       "allow_decline": true,
       "effects": [
@@ -8904,7 +8939,9 @@
          "kind": "until_start_of_your_next_turn"
         }
        }
-      ]
+      ],
+      "exclude_self": true,
+      "exclude_first": true
      }
     ]
    }
@@ -9460,28 +9497,32 @@
     "of": [
      "TAL_GRAVITY_WEIGHT_SHIFT_BASE"
     ],
-    "effects": [
-     {
-      "type": "condition",
-      "condition": "falling_star_footwork",
-      "applies_to": "self",
-      "duration": "until_end_of_turn",
-      "condition_data": {
-       "label": "Falling-Star Footwork",
-       "passive_traits": [
-        {
-         "kind": "walk_on_liquids"
+    "by_label": {
+     "Body Lightening": {
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "falling_star_footwork",
+        "applies_to": "self",
+        "duration": "until_end_of_turn",
+        "condition_data": {
+         "label": "Falling-Star Footwork",
+         "passive_traits": [
+          {
+           "kind": "walk_on_liquids"
+          }
+         ]
         }
-       ]
-      }
-     },
-     {
-      "type": "move_without_provoking",
-      "applies_to": "self",
-      "distance_ft": 10,
-      "optional": false
+       },
+       {
+        "type": "move_without_provoking",
+        "applies_to": "self",
+        "distance_ft": 10,
+        "optional": false
+       }
+      ]
      }
-    ]
+    }
    }
   ]
  },
@@ -10070,7 +10111,6 @@
     "event": "paid",
     "by": "self",
     "spent": "resource:core.qi",
-    "limit": "once_per_turn",
     "effects": [
      {
       "type": "choose_effects",
@@ -10170,7 +10210,8 @@
        }
       ]
      }
-    ]
+    ],
+    "powered": true
    },
    {
     "type": "on_event",
@@ -12976,7 +13017,12 @@
       "charmed",
       "frightened",
       "dream",
-      "illusion"
+      "illusion",
+      "emotional_domination",
+      "identity_fracture",
+      "category:emotion",
+      "category:emotional_corruption",
+      "category:memory_emotion"
      ],
      "abilities": [],
      "preview": {
@@ -13067,7 +13113,10 @@
     "on": "enemy",
     "against": [
      "charmed",
-     "frightened"
+     "frightened",
+     "emotional_domination",
+     "category:emotion",
+     "category:emotional_corruption"
     ],
     "costs": [
      {
@@ -13089,7 +13138,8 @@
       },
       "duration": "until_end_of_your_next_turn"
      }
-    ]
+    ],
+    "optional": true
    }
   ]
  },
@@ -13214,6 +13264,12 @@
    "concentration": false
   },
   "effects": [
+   {
+    "type": "resource_capacity",
+    "resource_id": "resource:core.qi",
+    "bonus": 10,
+    "duration": "until_end_of_turn"
+   },
    {
     "type": "gain_resource",
     "applies_to": "self",
@@ -13679,7 +13735,8 @@
       "duration": "turn"
      }
     ],
-    "unless": "hollow_gap"
+    "unless": "hollow_gap",
+    "own_turn": true
    }
   ],
   "modifier": {
@@ -13737,20 +13794,14 @@
     "limit": "once_per_long_rest",
     "effects": [
      {
-      "type": "if_target_state",
-      "conditions": [
-       "hollowed"
-      ],
-      "effects": [
-       {
-        "type": "condition",
-        "condition": "hollowed",
-        "applies_to": "target",
-        "expires_on": "END_OF_SOURCE_NEXT_TURN"
-       }
-      ]
+      "type": "condition",
+      "condition": "hollowed",
+      "applies_to": "target",
+      "expires_on": "END_OF_SOURCE_NEXT_TURN"
      }
-    ]
+    ],
+    "optional": true,
+    "subject": "hollowed"
    }
   ]
  },
@@ -14157,7 +14208,8 @@
         {
          "kind": "attacked",
          "where": {
-          "self": "speed 0"
+          "self": "speed 0",
+          "actor": "not unseen"
          }
         }
        ]
@@ -14335,7 +14387,31 @@
    "amount": null,
    "concentration": false
   },
-  "effects": []
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "by": "self",
+    "on": "self",
+    "of": [
+     "LIFE_BASE_PURIFY_THE_PULSE"
+    ],
+    "conditions": [
+     "blinded",
+     "deafened",
+     "paralyzed",
+     "poisoned",
+     "diseased"
+    ],
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "pb+key"
+     }
+    ]
+   }
+  ]
  },
  "insight.iron-shirt-adept": {
   "activation": {
@@ -14497,7 +14573,8 @@
       },
       "stacking": 9
      }
-    ]
+    ],
+    "actor": "1 of not unseen|not unheard"
    },
    {
     "type": "on_event",
@@ -14517,7 +14594,8 @@
       },
       "stacking": 9
      }
-    ]
+    ],
+    "actor": "1 of not unseen|not unheard"
    },
    {
     "type": "on_event",
@@ -14525,7 +14603,6 @@
     "by": "self",
     "on": "enemy",
     "subject": "marked karmic mark",
-    "limit": "once_per_turn",
     "effects": [
      {
       "type": "choose_effects",
@@ -14606,7 +14683,6 @@
     "on": "ally",
     "support": "healing",
     "subject": "marked karmic mark",
-    "limit": "once_per_turn",
     "effects": [
      {
       "type": "choose_effects",
@@ -14921,7 +14997,6 @@
     "on": "enemy",
     "weapon": true,
     "melee": true,
-    "walked_ft": 10,
     "limit": "once_per_turn",
     "costs": [
      {
@@ -14960,7 +15035,8 @@
        }
       ]
      }
-    ]
+    ],
+    "approached_ft": 10
    }
   ]
  },
@@ -15039,41 +15115,8 @@
  },
  "insight.legacy-blood-reversal": {
   "activation": {
-   "economy": "no_action",
-   "trigger": null,
-   "requirement": null,
-   "trigger_reading": [
-    {
-     "kind": "own_hit",
-     "where": {
-      "aspects": [
-       "tianxia.aspect.blood"
-      ]
-     }
-    },
-    {
-     "kind": "creature_save_failed",
-     "where": {
-      "by": "self",
-      "aspects": [
-       "tianxia.aspect.blood"
-      ]
-     }
-    }
-   ],
-   "trigger_kind": null,
-   "modifies": null,
-   "trigger_events": null
+   "economy": "passive"
   },
-  "cost": [
-   [
-    {
-     "resource": "cp",
-     "amount": 2
-    }
-   ]
-  ],
-  "use_limit": "once_per_turn",
   "duration": {
    "kind": "instant",
    "amount": null,
@@ -15081,33 +15124,51 @@
   },
   "effects": [
    {
-    "type": "choose_effects",
-    "name": "Blood Reversal",
-    "count": 1,
-    "options": [
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "aspects": [
+     "tianxia.aspect.blood"
+    ],
+    "limit": "once_per_turn",
+    "costs": [
      {
-      "label": "Yourself",
-      "effects": [
-       {
-        "type": "healing",
-        "applies_to": "self",
-        "formula": "pb+key"
-       }
-      ]
-     },
+      "resource_id": "cp",
+      "amount": 2
+     }
+    ],
+    "effects": [
      {
-      "label": "Another creature within 30 feet",
-      "effects": [
+      "type": "choose_effects",
+      "name": "Blood Reversal",
+      "count": 1,
+      "options": [
        {
-        "type": "extra_targets",
-        "count": 1,
-        "who": "ally",
-        "range_ft": 30,
+        "label": "Yourself",
         "effects": [
          {
           "type": "healing",
-          "applies_to": "target",
+          "applies_to": "self",
           "formula": "pb+key"
+         }
+        ]
+       },
+       {
+        "label": "Another creature within 30 feet",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "count": 1,
+          "who": "any",
+          "range_ft": 30,
+          "effects": [
+           {
+            "type": "healing",
+            "applies_to": "target",
+            "formula": "pb+key"
+           }
+          ],
+          "exclude_self": true
          }
         ]
        }
@@ -15115,8 +15176,7 @@
      }
     ]
    }
-  ],
-  "free": true
+  ]
  },
  "insight.legacy-bone-lock": {
   "activation": {
@@ -15777,7 +15837,10 @@
     "type": "on_event",
     "event": "own_turn_start",
     "by": "self",
-    "self": "below_half",
+    "self": [
+     "below_half",
+     "not down"
+    ],
     "costs": [
      {
       "resource_id": "resource:core.stamina",
@@ -15793,7 +15856,8 @@
       "formula": "none",
       "flat": 5
      }
-    ]
+    ],
+    "optional": true
    }
   ]
  },
@@ -16403,15 +16467,28 @@
    {
     "type": "on_event",
     "event": "technique_paid",
-    "watcher": "self",
-    "cause": "music",
-    "once": "round",
+    "by": "self",
+    "aspects": [
+     "tianxia.aspect.music"
+    ],
     "effects": [
      {
-      "type": "temp_hp",
-      "applies_to": "ally",
-      "formula": "pb",
-      "evidence": "one ally within 30 feet"
+      "type": "extra_targets",
+      "count": 1,
+      "who": "ally",
+      "requires_state": "hears",
+      "sight": false,
+      "range_ft": 30,
+      "once_per_round": true,
+      "choice_name": "Musical Resonance",
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "pb"
+       }
+      ],
+      "exclude_self": true
      }
     ]
    }
@@ -16807,7 +16884,6 @@
     "type": "on_event",
     "event": "damaged",
     "by": "self",
-    "on": "enemy",
     "damage_type": "psychic",
     "own_turn": true,
     "limit": "once_per_turn",
@@ -16851,7 +16927,8 @@
                 "count": 1,
                 "choose_instance": true,
                 "on_success": "suppress",
-                "until": "END_OF_SOURCE_NEXT_TURN"
+                "until": "END_OF_SOURCE_NEXT_TURN",
+                "source_cl_at_most_mine": true
                }
               ]
              },
@@ -16938,7 +17015,30 @@
    "trigger_kind": null,
    "modifies": null
   },
-  "effects": []
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "optional": true,
+    "name": "Last session in a spiritually rich location",
+    "limit": "once_per_scene",
+    "effects": [
+     {
+      "type": "resource_capacity",
+      "resource_id": "resource:core.qi",
+      "bonus": "2*pb",
+      "duration": "until_removed"
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:core.qi",
+      "formula": "2*pb"
+     }
+    ]
+   }
+  ]
  },
  "insight.legacy-stable-meridians": {
   "activation": {
@@ -17007,7 +17107,26 @@
    "amount": null,
    "concentration": false
   },
-  "effects": []
+  "effects": [],
+  "while_active": [
+   {
+    "name": "Call your sword",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "recover_weapon",
+      "applies_to": "self",
+      "within_ft": 5280,
+      "with": [
+       "sword"
+      ]
+     }
+    ]
+   }
+  ]
  },
  "insight.legacy-tempered-organs": {
   "activation": {
@@ -17287,7 +17406,8 @@
       ],
       "on_hit_bonus": null
      }
-    ]
+    ],
+    "once_group": "shock"
    },
    {
     "type": "on_event",
@@ -17311,7 +17431,8 @@
       ],
       "on_hit_bonus": null
      }
-    ]
+    ],
+    "once_group": "shock"
    }
   ],
   "upgrades": [
@@ -17459,7 +17580,8 @@
       "applies_to": "target",
       "distance_ft": 5,
       "direction": "toward",
-      "no_opportunity_attacks": true
+      "no_opportunity_attacks": true,
+      "optional": true
      }
     ]
    }
@@ -17999,7 +18121,33 @@
    "trigger_kind": null,
    "modifies": null
   },
-  "effects": []
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "name": "seal_engraver",
+      "label": "Master Seal Engraver",
+      "applies_to": "self",
+      "duration": "until_removed",
+      "free_use": [
+       {
+        "of": [
+         "Press Seal: Witness Seal",
+         "Press Seal: Witness Seal on an ally"
+        ],
+        "once": "fight",
+        "costless": true,
+        "keep_economy": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  "insight.medicine-field-steward": {
   "activation": {
@@ -18118,9 +18266,21 @@
   },
   "effects": [
    {
-    "type": "temp_hp",
-    "applies_to": "ally",
-    "formula": "pb"
+    "type": "extra_targets",
+    "count": 1,
+    "who": "ally",
+    "requires_state": "hears",
+    "sight": false,
+    "range_ft": 1000,
+    "choice_name": "Merciful Reaper",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "formula": "pb"
+     }
+    ],
+    "exclude_self": true
    }
   ],
   "subject_relation": "any"
@@ -19730,7 +19890,8 @@
    "requirement": null,
    "trigger_reading": [
     {
-     "kind": "hit"
+     "kind": "attacked",
+     "self_only": true
     },
     {
      "kind": "technique_targets",
@@ -19876,7 +20037,10 @@
      {
       "type": "recover_weapon",
       "applies_to": "self",
-      "within_ft": 600
+      "within_ft": 600,
+      "with": [
+       "thrown"
+      ]
      }
     ]
    }
@@ -20005,7 +20169,10 @@
     "of": [
      "TAL_GRAVITY_WEIGHT_SHIFT_BASE"
     ],
-    "self": "body_heavying",
+    "self": [
+     "body_heavying",
+     "grounded"
+    ],
     "effects": [
      {
       "type": "condition",
@@ -20621,6 +20788,30 @@
      "tianxia.subpath.qi.nightmare_dream_qi_cultivator"
     ],
     "limit": "once_per_round"
+   },
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "pb",
+      "duration": "special"
+     }
+    ],
+    "by": "self",
+    "watcher": "any_creature",
+    "limit": "once_per_round",
+    "against": [
+     "frightened",
+     "dream_sleep",
+     "sleep",
+     "nightmare",
+     "category:fear",
+     "category:sleep",
+     "category:dream_intrusion"
+    ]
    }
   ]
  },
@@ -20715,7 +20906,8 @@
        }
       ]
      }
-    ]
+    ],
+    "self": "with command puppet_vessel 2"
    },
    {
     "type": "on_event",
@@ -20939,7 +21131,9 @@
        }
       ]
      }
-    ]
+    ],
+    "optional": true,
+    "name": "Last session at your observatory"
    }
   ]
  },
@@ -21561,15 +21755,6 @@
        "label": "Repeat save vs an Infection",
        "effects": [
         {
-         "type": "advantage",
-         "applies_to": "target",
-         "roll_target": {
-          "kind": "save",
-          "next": true
-         },
-         "duration": "until_end_of_turn"
-        },
-        {
          "type": "repeat_save",
          "applies_to": "target",
          "conditions": [
@@ -21581,7 +21766,8 @@
           "weakening_sickness",
           "symptom_cascade"
          ],
-         "count": "1"
+         "count": "1",
+         "advantage": true
         }
        ]
       },
@@ -22243,12 +22429,23 @@
            "distance_ft": 0,
            "on": "",
            "duration": "until_start_of_next_turn"
+          },
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target"
           }
          ],
          "on_success": [
           {
            "type": "half_damage"
           }
+         ],
+         "only_kind": [
+          "ghost",
+          "undead",
+          "undead creature",
+          "possessing entity"
          ]
         }
        ]
@@ -22272,9 +22469,20 @@
            "distance_ft": 0,
            "on": "",
            "duration": "until_start_of_next_turn"
+          },
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target"
           }
          ],
-         "on_success": []
+         "on_success": [],
+         "only_kind": [
+          "ghost",
+          "undead",
+          "undead creature",
+          "possessing entity"
+         ]
         }
        ]
       },
@@ -22297,10 +22505,21 @@
            "distance_ft": 0,
            "on": "",
            "duration": "until_start_of_next_turn"
+          },
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target"
           }
          ],
          "on_success": [],
-         "mode": "DISADVANTAGE"
+         "mode": "DISADVANTAGE",
+         "only_kind": [
+          "ghost",
+          "undead",
+          "undead creature",
+          "possessing entity"
+         ]
         }
        ]
       }
@@ -22328,7 +22547,11 @@
           "count": 2,
           "sides": 8
          },
-         "formula": "key_ability_modifier"
+         "formula": "key_ability_modifier",
+         "only_kind": [
+          "ghost",
+          "undead"
+         ]
         }
        ]
       },
@@ -22357,7 +22580,30 @@
    "requirement": null,
    "modifies": null
   },
-  "effects": []
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "LIFE_BASE_READ_THE_PULSE"
+    ],
+    "effects": [
+     {
+      "type": "if_marked",
+      "mark": "Pulse Seal",
+      "applies_to": "target",
+      "effects": [
+       {
+        "type": "read_creature",
+        "applies_to": "target",
+        "facts": [
+         "bled"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  "insight.puppet-artisan": {
   "activation": {
@@ -22408,7 +22654,7 @@
     "type": "on_event",
     "event": "any_drop_to_zero",
     "by": "self",
-    "on": "enemy",
+    "on": "other",
     "within_ft": 60,
     "limit": "once_per_round",
     "effects": [
@@ -22418,14 +22664,27 @@
       "resource_id": "resource:core.qi",
       "formula": "pb",
       "most": "target_cl"
+     },
+     {
+      "type": "mark",
+      "mark": "Spent Essence",
+      "applies_to": "target",
+      "duration": "until_removed"
      }
     ],
-    "once_group": "qi_devourer"
+    "once_group": "qi_devourer",
+    "subject": [
+     "not kind construct",
+     "not kind illusion",
+     "not summoned",
+     "not marked spent essence"
+    ],
+    "optional": true
    },
    {
     "type": "on_event",
     "event": "any_drop_to_zero",
-    "on": "enemy",
+    "on": "other",
     "within_ft": 60,
     "limit": "once_per_round",
     "effects": [
@@ -22435,10 +22694,23 @@
       "resource_id": "resource:core.qi",
       "formula": "pb",
       "most": "target_cl"
+     },
+     {
+      "type": "mark",
+      "mark": "Spent Essence",
+      "applies_to": "target",
+      "duration": "until_removed"
      }
     ],
     "once_group": "qi_devourer",
-    "subject": "hit this fight"
+    "subject": [
+     "not kind construct",
+     "not kind illusion",
+     "not summoned",
+     "not marked spent essence",
+     "damaged this fight"
+    ],
+    "optional": true
    }
   ]
  },
@@ -22484,126 +22756,31 @@
     "of": [
      "DISEASE_BASE_RAISE_THE_QUARANTINE_VEIL"
     ],
-    "set": {
-     "options": [
-      {
-       "label": "Containment Mode",
-       "area": {
-        "shape": "sphere",
-        "size_ft": 10
-       },
-       "effects": [
-        {
-         "type": "zone",
-         "name": "Containment Mode",
-         "applies_to": "creatures_in_area",
-         "distance_ft": 10,
-         "duration": "one_minute",
-         "inside": [
-          {
-           "id": "containment",
-           "who": "ally",
-           "name": "Containment Mode",
-           "rule": {
-            "save_against": {
-             "mode": "ADVANTAGE",
-             "against": [
-              "disease",
-              "diseased",
-              "poison",
-              "poisoned",
-              "damage:poison"
-             ]
-            }
-           },
-           "reading": "Allies inside have Advantage on saves against disease and poison."
-          }
-         ]
-        }
-       ],
-       "duration": {
-        "kind": "minutes",
-        "amount": 1,
-        "concentration": false
-       }
-      },
-      {
-       "label": "Outbreak Mode",
-       "area": {
-        "shape": "sphere",
-        "size_ft": 10
-       },
-       "effects": [
-        {
-         "type": "zone",
-         "name": "Outbreak Mode",
-         "triggers": [
-          {
-           "on": [
-            "enter",
-            "start"
-           ],
-           "effects": [
-            {
-             "type": "save",
-             "ability": "con",
-             "applies_to": "enemies_in_area",
-             "on_fail": [
-              {
-               "type": "damage",
-               "applies_to": "target",
-               "damage_types": [
-                "necrotic",
-                "poison",
-                "psychic"
-               ],
-               "dice": {
-                "count": 1,
-                "sides": 8
-               },
-               "dice_by_cl": [
-                [
-                 1,
-                 4,
-                 1,
-                 8
-                ],
-                [
-                 5,
-                 14,
-                 3,
-                 8
-                ],
-                [
-                 15,
-                 40,
-                 4,
-                 8
-                ]
-               ]
-              },
-              {
-               "type": "condition",
-               "applies_to": "target",
-               "condition": "sickened",
-               "duration": "until_start_of_next_turn"
-              }
-             ],
-             "on_success": [
-              {
-               "type": "half_damage",
-               "applies_to": "target"
-              }
-             ]
-            }
-           ]
-          }
-         ],
-         "applies_to": "enemies_in_area"
-        }
-       ]
+    "change": {
+     "match": {
+      "label": "Containment Mode"
+     },
+     "set": {
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
       }
-     ]
+     }
+    }
+   },
+   {
+    "of": [
+     "DISEASE_BASE_RAISE_THE_QUARANTINE_VEIL"
+    ],
+    "change": {
+     "match": {
+      "type": "zone",
+      "mode": "containment"
+     },
+     "set": {
+      "duration": "one_minute"
+     }
     }
    }
   ]
@@ -22848,14 +23025,11 @@
     "of": [
      "tianxia.talent.sabers.red_trail_pursuit_pursuit_reaction_when_a_foe_you_hit_this_round_moves_away_0_cp"
     ],
-    "effects": [
-     {
-      "type": "movement",
-      "applies_to": "self",
-      "distance_ft": 5,
-      "no_opportunity_attacks": false
+    "rows": {
+     "move_then_attack": {
+      "plus_ft": 5
      }
-    ]
+    }
    }
   ]
  },
@@ -22891,7 +23065,7 @@
       ]
      }
     ],
-    "limit": "once_per_turn",
+    "limit": "once_per_use",
     "repeat": false
    }
   ]
@@ -23618,7 +23792,29 @@
    "requirement": null
   },
   "cost": [],
-  "effects": []
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#bouncing_shot"
+    ],
+    "for_event": "missed",
+    "before_events": [
+     {
+      "type": "paid_option",
+      "name": "Recover Focus",
+      "limit": "once_per_scene",
+      "talent": "insight.ricochet-savant",
+      "effects": [
+       {
+        "type": "martial_focus_regain",
+        "applies_to": "self"
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  "insight.river-without-edges": {
   "activation": {
@@ -23798,7 +23994,8 @@
       "type": "prevent_crack",
       "at_least": 5
      }
-    ]
+    ],
+    "below": 2
    }
   ],
   "upgrades": [
@@ -23818,7 +24015,8 @@
          "type": "prevent_crack",
          "at_least": 4
         }
-       ]
+       ],
+       "below": 2
       }
      ]
     }
@@ -24300,7 +24498,14 @@
    "trigger_reading": [
     {
      "kind": "ally_damaged",
-     "range_ft": 30
+     "range_ft": 30,
+     "subject_summon_groups": [
+      "bonded_spirit",
+      "second_bonded_spirit",
+      "third_bonded_spirit",
+      "hosted_vessel",
+      "covenant_beast"
+     ]
     }
    ]
   },
@@ -24319,8 +24524,7 @@
     "type": "redirect_damage_to_self",
     "half": true
    }
-  ],
-  "subject_relation": "own_summon"
+  ]
  },
  "insight.shared-breath-method": {
   "activation": {
@@ -24768,7 +24972,9 @@
        }
       ]
      }
-    ]
+    ],
+    "limit": "once_per_use",
+    "once_group": "solar_heart"
    },
    {
     "type": "on_event",
@@ -24861,7 +25067,9 @@
        }
       ]
      }
-    ]
+    ],
+    "limit": "once_per_use",
+    "once_group": "solar_heart"
    },
    {
     "type": "on_event",
@@ -24953,7 +25161,9 @@
        }
       ]
      }
-    ]
+    ],
+    "limit": "once_per_use",
+    "once_group": "solar_heart"
    }
   ]
  },
@@ -24965,11 +25175,9 @@
    "trigger_kind": null,
    "modifies": null
   },
-  "effects": [
+  "effects": [],
+  "upgrades": [
    {
-    "type": "on_event",
-    "event": "technique_paid",
-    "by": "self",
     "of": [
      "tianxia.talent.music.harmonic_meridian_opening_war_song#war_song"
     ],
@@ -24983,16 +25191,28 @@
         "label": "Advantage on its next save against Frightened",
         "effects": [
          {
-          "type": "advantage",
-          "applies_to": "ally",
-          "roll_target": {
-           "kind": "save",
-           "next": true,
-           "against": [
-            "frightened"
-           ]
-          },
-          "duration": "until_end_of_your_next_turn"
+          "type": "extra_targets",
+          "who": "ally",
+          "count": 1,
+          "requires_state": "inside war song",
+          "sight": false,
+          "range_ft": 120,
+          "choice_name": "Share a burden",
+          "effects": [
+           {
+            "type": "advantage",
+            "applies_to": "target",
+            "roll_target": {
+             "kind": "save",
+             "next": true,
+             "against": [
+              "frightened"
+             ]
+            },
+            "duration": "until_end_of_next_turn"
+           }
+          ],
+          "exclude_self": true
          }
         ]
        },
@@ -25000,9 +25220,21 @@
         "label": "Temporary Hit Points",
         "effects": [
          {
-          "type": "temp_hp",
-          "applies_to": "ally",
-          "formula": "double_pb"
+          "type": "extra_targets",
+          "who": "ally",
+          "count": 1,
+          "requires_state": "inside war song",
+          "sight": false,
+          "range_ft": 120,
+          "choice_name": "Share a burden",
+          "effects": [
+           {
+            "type": "temp_hp",
+            "applies_to": "target",
+            "formula": "double_pb"
+           }
+          ],
+          "exclude_self": true
          }
         ]
        },
@@ -25023,7 +25255,10 @@
          }
         ]
        }
-      ]
+      ],
+      "allow_decline": true,
+      "applies_to": "self",
+      "limit": "activation"
      }
     ]
    }
@@ -25041,49 +25276,59 @@
    "amount": null,
    "concentration": false
   },
-  "effects": [
+  "effects": [],
+  "upgrades": [
    {
-    "type": "on_event",
-    "event": "any_drop_to_zero",
-    "by": "self",
-    "on": "enemy",
-    "within_ft": 60,
-    "limit": "once_per_round",
-    "effects": [
+    "of": [
+     "insight.qi-devourer"
+    ],
+    "to_events": [
      {
-      "type": "choose_effects",
-      "name": "Take a deeper soul fragment",
-      "count": 1,
-      "options": [
-       {
-        "label": "Regain 4 Qi; the victim suffers Soul Depletion",
-        "effects": [
-         {
-          "type": "gain_resource",
-          "applies_to": "self",
-          "resource_id": "resource:core.qi",
-          "flat": 4
-         },
-         {
-          "type": "disadvantage",
-          "applies_to": "target",
-          "roll_target": {
-           "kind": "save",
-           "next": true,
-           "against": [
-            "possessed",
-            "possession",
-            "dream",
-            "emotion",
-            "soul"
-           ]
-          },
-          "duration": "until_removed"
-         }
-        ]
-       }
+      "type": "if_target_state",
+      "states": [
+       "not int 3"
       ],
-      "allow_decline": true
+      "effects": [
+       {
+        "type": "choose_effects",
+        "name": "Take a deeper soul fragment",
+        "count": 1,
+        "options": [
+         {
+          "label": "Regain 4 Qi; the victim suffers Soul Depletion",
+          "effects": [
+           {
+            "type": "gain_resource",
+            "applies_to": "self",
+            "resource_id": "resource:core.qi",
+            "flat": 4
+           },
+           {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "roll_target": {
+             "kind": "save",
+             "next": true,
+             "against": [
+              "possessed",
+              "possession",
+              "dream",
+              "emotion",
+              "soul",
+              "category:possession",
+              "category:dream_intrusion",
+              "category:emotion",
+              "soul_damage"
+             ]
+            },
+            "duration": "until_removed"
+           }
+          ]
+         }
+        ],
+        "allow_decline": true
+       }
+      ]
      }
     ]
    }
@@ -25341,7 +25586,8 @@
         "applies_to": "target",
         "duration": "until_start_of_your_next_turn"
        }
-      ]
+      ],
+      "requires_state": "1 of not unseen|not unheard"
      }
     ]
    }
@@ -25570,6 +25816,23 @@
      {
       "type": "prevent_crack"
      }
+    ],
+    "once_group": "prepared_channel"
+   },
+   {
+    "type": "on_event",
+    "event": "pool_raised",
+    "pool": "resource:named.black_vein_strain",
+    "by": "self",
+    "limit": "once_per_scene",
+    "once_group": "prepared_channel",
+    "effects": [
+     {
+      "type": "spend_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.black_vein_strain",
+      "flat": 1
+     }
     ]
    }
   ],
@@ -25702,12 +25965,14 @@
              "kind": "until_end_of_turn"
             }
            }
-          ]
+          ],
+          "requires_state": "not larger 1"
          }
-        ]
+        ],
+        "once_group": "star_carried",
+        "once": "scene"
        }
       ],
-      "limit": "once_per_scene",
       "allow_decline": true
      }
     ],
@@ -25783,7 +26048,6 @@
      {
       "type": "extra_targets",
       "who": "ally",
-      "exclude_self": true,
       "count": 1,
       "range_ft": 60,
       "choice_name": "Storm-Eye Disciple",
@@ -25795,16 +26059,22 @@
         "applies_to": "target",
         "duration": "one_minute",
         "rule": {
-         "unharmed_by": [
-          "court of the four winds",
-          "air current",
-          "storm without direction",
-          "sky road",
-          "cyclone prison"
-         ]
+         "terrain_immunity": {
+          "parts": [
+           "difficult"
+          ],
+          "names": [
+           "court of the four winds",
+           "air current",
+           "storm without direction",
+           "sky road",
+           "cyclone prison"
+          ]
+         }
         }
        }
-      ]
+      ],
+      "exclude_self": true
      }
     ]
    }
@@ -25892,7 +26162,10 @@
         },
         "duration": "until_start_of_your_next_turn"
        }
-      ]
+      ],
+      "sight": false,
+      "requires_state": "hears",
+      "exclude_self": true
      }
     ]
    }
@@ -25915,7 +26188,6 @@
     "type": "on_event",
     "event": "damaged",
     "by": "self",
-    "on": "enemy",
     "aspects": [
      "tianxia.aspect.lightning"
     ],
@@ -25930,7 +26202,8 @@
        "kind": "until_start_of_your_next_turn"
       }
      }
-    ]
+    ],
+    "optional": true
    }
   ]
  },
@@ -26393,32 +26666,34 @@
    "amount": null,
    "concentration": false
   },
-  "effects": [
+  "effects": [],
+  "options": [],
+  "upgrades": [
    {
-    "type": "on_event",
-    "event": "technique_used",
-    "effects": [
-     {
-      "type": "advantage",
-      "applies_to": "self",
-      "on": "your next Dexterity save",
-      "roll_target": {
-       "kind": "save",
-       "abilities": [
-        "DEX"
-       ],
-       "next": true
-      },
-      "duration": "until_start_of_your_next_turn"
-     }
-    ],
-    "by": "self",
     "of": [
      "tianxia.path.body_refining.feature.stomping_step"
-    ]
+    ],
+    "by_label": {
+     "Disengage": {
+      "effects": [
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "on": "your next Dexterity save",
+        "roll_target": {
+         "kind": "save",
+         "abilities": [
+          "DEX"
+         ],
+         "next": true
+        },
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     }
+    }
    }
-  ],
-  "options": []
+  ]
  },
  "insight.ten-thousand-step-pilgrimage": {
   "activation": {
@@ -26447,20 +26722,15 @@
       "rule": {
        "ignore_difficult": true
       }
-     }
-    ]
-   },
-   {
-    "type": "on_event",
-    "event": "initiative",
-    "by": "self",
-    "effects": [
+     },
      {
       "type": "temp_hp",
       "applies_to": "self",
       "formula": "2*pb"
      }
-    ]
+    ],
+    "optional": true,
+    "name": "Last session in nature"
    }
   ]
  },
@@ -26476,7 +26746,28 @@
    "amount": null,
    "concentration": false
   },
-  "effects": []
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "optional": true,
+    "limit": "once_per_scene",
+    "name": "Swap kit",
+    "self": "wielding not unarmed",
+    "effects": [
+     {
+      "type": "handle_item",
+      "applies_to": "self",
+      "ways": [
+       "draw",
+       "stow"
+      ],
+      "kit": true
+     }
+    ]
+   }
+  ]
  },
  "insight.the-hand-that-pays": {
   "activation": {
@@ -26810,7 +27101,6 @@
       "type": "extra_targets",
       "who": "any",
       "exclude_first": true,
-      "exclude_self": true,
       "count": 1,
       "within_ft_of_first": 10,
       "range_ft": 1000,
@@ -27482,7 +27772,10 @@
           "applies_to": "target",
           "expires_on": "START_OF_SOURCE_NEXT_TURN"
          }
-        ]
+        ],
+        "once": "round",
+        "once_group": "void_pressure",
+        "while_target": "within 60"
        },
        {
         "label": "Void Needle: cannot turn Invisible",
@@ -27492,7 +27785,10 @@
           "applies_to": "target",
           "expires_on": "START_OF_SOURCE_NEXT_TURN"
          }
-        ]
+        ],
+        "once": "round",
+        "once_group": "void_pressure",
+        "while_target": "within 60"
        },
        {
         "label": "Void Needle: Cost Lock",
@@ -27507,9 +27803,14 @@
            "no_cost_reduction": true
           }
          }
-        ]
+        ],
+        "once": "round",
+        "once_group": "void_pressure",
+        "while_target": "within 60"
        }
-      ]
+      ],
+      "allow_decline": true,
+      "name": "Void Pressure"
      }
     ]
    }
@@ -27543,7 +27844,7 @@
     "first": [
      {
       "type": "extra_targets",
-      "who": "ally",
+      "who": "any",
       "prefer": "all",
       "count": "pb",
       "range_ft": 120,
@@ -27557,12 +27858,18 @@
         "applies_to": "target",
         "duration": "until_start_of_your_next_turn",
         "rule": {
-         "unharmed_by": [
-          "molten terrain"
-         ]
+         "terrain_immunity": {
+          "names": [
+           "molten terrain"
+          ],
+          "parts": [
+           "damage"
+          ]
+         }
         }
        }
-      ]
+      ],
+      "sight": false
      }
     ]
    }
@@ -27701,11 +28008,10 @@
     "weapon": true,
     "effects": [
      {
-      "type": "movement",
+      "type": "rider_step",
       "applies_to": "self",
       "distance_ft": 5,
-      "no_opportunity_attacks": true,
-      "optional": true
+      "no_oa_from_target": true
      }
     ]
    }
@@ -27723,7 +28029,53 @@
    "amount": null,
    "concentration": false
   },
-  "effects": []
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "by": "self",
+    "limit": "once_per_turn",
+    "once_group": "weapon_exchange",
+    "optional": true,
+    "effects": [
+     {
+      "type": "handle_item",
+      "applies_to": "self",
+      "ways": [
+       "draw",
+       "stow"
+      ],
+      "with": [
+       "not unarmed"
+      ]
+     }
+    ],
+    "aspects": [
+     "tianxia.aspect.weapons"
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "weapon_method",
+    "by": "self",
+    "limit": "once_per_turn",
+    "once_group": "weapon_exchange",
+    "optional": true,
+    "effects": [
+     {
+      "type": "handle_item",
+      "applies_to": "self",
+      "ways": [
+       "draw",
+       "stow"
+      ],
+      "with": [
+       "not unarmed"
+      ]
+     }
+    ]
+   }
+  ]
  },
  "insight.wheel-refuses-the-end": {
   "activation": {
@@ -27867,14 +28219,22 @@
       "condition": "prone"
      }
     ]
-   }
-  ],
-  "upgrades": [
+   },
    {
-    "of": [
-     "tianxia.talent.ice.frost_sheathed_guard_bonus_action_30_ft_1_min_1_cp"
+    "type": "on_event",
+    "event": "temp_hp_gained",
+    "on": "self",
+    "aspects": [
+     "tianxia.aspect.ice"
     ],
-    "plus": "pb"
+    "limit": "once_per_use",
+    "effects": [
+     {
+      "type": "recovery_bonus",
+      "applies_to": "self",
+      "formula": "pb"
+     }
+    ]
    }
   ]
  },
@@ -28577,12 +28937,13 @@
     "event": "turn_end",
     "by": "enemy",
     "actor": [
-     "not marked Watched"
+     "not unseen",
+     "not marked Read the Scabbard"
     ],
     "effects": [
      {
       "type": "mark",
-      "mark": "Watched",
+      "mark": "Read the Scabbard",
       "applies_to": "target",
       "duration": {
        "kind": "until_removed"
@@ -28874,7 +29235,8 @@
     "event": "turn_end",
     "by": "enemy",
     "actor": [
-     "not marked Watched"
+     "not marked Watched",
+     "not unseen"
     ],
     "effects": [
      {
@@ -28900,7 +29262,8 @@
     "by": "enemy",
     "actor": [
      "marked Watched",
-     "bloodied"
+     "bloodied",
+     "not unseen"
     ],
     "effects": [
      {

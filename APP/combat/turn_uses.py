@@ -396,6 +396,9 @@ def _free_copies(info: dict[str, Any], reactions: Any) -> list[Any] | None:
                     else action.economy.value == "BONUS_ACTION" and "typed" in (action.parameters or {}) if spec.get("bonus_actions")
                     else any(want in (name, source) or name.startswith(want + ":") for want in wanted)):
                 continue
+            if spec.get("distinct_source"):
+                # Both orders count. Two ordinary uses are still governed by the property itself.
+                action.parameters["distinct_source"] = source
             feet = (spec.get("range_for") or {}).get(typed.get("source"))
             if feet is not None:
                 typed["range_ft"] = int(feet)
@@ -463,6 +466,10 @@ def _available_grant(engine: Any, actor: Any, rule: dict[str, Any]) -> dict[str,
 
 def _offered_while_the_state_lasts(engine: Any, actor: Any, candidate: Any, action: Any) -> bool | None:
     rule = ((action.parameters or {}).get("free_use") if action is not None else None)
+    if action and (source := action.parameters.get("distinct_source")):
+        used = actor.turn_flags.get(f"typed_once_turn:source:{source}")
+        if used == "grant" or used and rule:
+            return False
     if not rule:
         return None
     return False if _available_grant(engine, actor, rule) is None else None
@@ -470,6 +477,8 @@ def _offered_while_the_state_lasts(engine: Any, actor: Any, candidate: Any, acti
 
 def _spend_the_free_use(ctx: Any) -> None:
     rule = (ctx.action.parameters or {}).get("free_use")
+    if source := ctx.action.parameters.get("distinct_source"):
+        ctx.actor.turn_flags[f"typed_once_turn:source:{source}"] = "grant" if rule else "ordinary"
     if rule:
         from .needle import ask
         available = [grant for grant in rule.get('grants', [rule]) if grant['once'] and _live(ctx.engine, ctx.actor, grant)]

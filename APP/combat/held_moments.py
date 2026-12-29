@@ -15,8 +15,12 @@ def delay_push(ctx: Any, row: dict[str, Any]) -> None:
     engine, target, feet = ctx.engine, ctx.target, ctx.engine._typed_trigger_damage
     pusher = ctx.typed.get("triggering_source_id") or target.entity_id
     push = {"type": "forced_movement", "applies_to": "target", "distance_ft": feet, "direction": getattr(engine, "_push_direction", "away")}
-    engine._apply_condition(target, DELAYED, ctx.source, pusher, expires_on="END_OF_HOLDER_NEXT_TURN", unavoidable=True,
-                            data={"label": f"{ctx.action.display_name}: {feet} feet of push waiting", "on_expire": [push], "numbers": dict(ctx.numbers)})
+    delay(engine, target, ctx.source, pusher, f"{ctx.action.display_name}: {feet} feet of push waiting", push)
+
+
+def delay(engine, target, source, cause, label, effect):
+    engine._apply_condition(target, DELAYED, source, cause, expires_on="END_OF_HOLDER_NEXT_TURN", unavoidable=True,
+                            data={"label": label, "on_expire": [effect]})
 
 
 def release(ctx: Any, row: dict[str, Any]) -> None:

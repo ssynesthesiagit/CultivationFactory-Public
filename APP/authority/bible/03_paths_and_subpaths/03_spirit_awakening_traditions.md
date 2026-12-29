@@ -4792,9 +4792,9 @@ You can maintain a number of Living Entries equal to your Proficiency Bonus. Rec
 Once on each of your turns, you may spend 4 Resonance and consume one relevant Living Entry to rewrite the recorded event into one lesser result:
 
 - erase one failed death saving throw;
-- reduce damage that reduced the creature to 0 Hit Points by `2 × Spirit Awakening CL`, potentially leaving it above 0;
+- restore `2 × Spirit Awakening CL` Hit Points to the creature that fell to 0;
 - suppress one Charmed, Frightened, possession, ordinary transformation, or identity-wound expression until the end of the creature’s next turn;
-- restore Concentration if the creature has not begun another Concentration effect and the original effect’s duration has not expired;
+- let the creature use the technique it lost Concentration on again, at once, for free and without spending another use of it;
 - allow the creature to reroll the recorded Intelligence, Wisdom, or Charisma saving throw with Advantage;
 - convert a recorded betrayal, confession, or vow into undeniable spiritual evidence without changing whether it occurred.
 

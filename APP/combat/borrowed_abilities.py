@@ -69,6 +69,35 @@ def _repeatable(action: Any) -> bool:
 def take_ability(ctx: Any, eff: dict[str, Any]) -> None:
     from .typed_executor import run_effects
 
+    if eff.get("record"):
+        from .pending_damage import current
+        from .event_filters import in_flight
+        from .save_context import pick
+        from .source_expressions import cultivation_check
+        from .factory_compiler import _every_row
+        from .observer_information import is_secret_inheritance
+
+        packet = current(ctx.engine)
+        action = ctx.engine.action_catalog.get(packet.source_id)
+        typed = action and action.parameters.get("typed")
+        if not typed or not typed.get("aspect"):
+            return
+        rows = list(_every_row(typed["effects"]))
+        source = ctx.engine.state.actors[packet.source_actor_id]
+        numbers = typed["numbers"]
+        flight = in_flight(ctx.engine)
+        points = flight.numbers["_cp_cost"] if flight and flight.source == packet.source_id else 0
+        cost = max(2, (points + 1) // 2)
+        severe = any((e.get("condition") or e.get("type")) in eff["severe"] for e in rows)
+        if any(e.get("type") in {"take_ability", "summon", "reduce_to_zero", "gain_resource"} for e in rows):
+            severe = False
+        if severe and ctx.actor.resources[QI] >= cost and pick(ctx.engine, ctx.actor, "copy", eff["name"], ["copy"], subject=source,
+                labels={"copy": f"{eff['name']} ({cost} Qi)"}, preferred=["copy"]):
+            if (numbers["cl"] <= ctx.numbers["cl"] and not is_secret_inheritance(action)
+                    or cultivation_check(ctx.engine, ctx.actor, ctx.numbers, numbers["save_dc"], ctx.source)):
+                ctx.engine._spend_resource(ctx.actor, QI, cost, ctx.source)
+                return run_effects(ctx, [{**eff["record"], "condition_data": {**eff["record"]["condition_data"], "copied": packet.source_id}}])
+        return run_effects(ctx, [eff["area" if typed.get("area") else "single"]])
     if eff.get("seen"):
         from .action_availability import key_of, lock, used
 
@@ -252,6 +281,30 @@ def witnesses(engine, actor, reach):
     return seen
 
 
+def secondaries(ctx, spec):
+    """Borrow one effect from a known technique of another Aspect, paying its price and surcharge."""
+    from .kept_kinds import traits
+    from .typed_reactions import _technique_types
+
+    flight = ctx.engine._typed_pending_technique["context"]
+    for action in techniques(ctx.engine, ctx.actor, {**spec, "type": "cast_technique", "economies": ["ACTION", "BONUS_ACTION"]}):
+        typed = action.parameters["typed"]
+        if typed["aspect"] == flight.typed["aspect"] or any(pool != QI for pool, _ in action.costs):
+            continue
+        if (need := action.parameters.get("requires_condition")) and not ctx.engine._has_condition(ctx.actor, need):
+            continue
+        price = dict(action.costs).get(QI, 0) + spec["surcharge"]
+        options = list(spec["guard"])
+        if _technique_types(flight.typed):
+            parts = {kind: {"type": "damage", "damage_types": [kind], "dice": spec["damage"]} for kind in _technique_types(typed)}
+            for name, trait in traits(typed).items():
+                if trait.get("type") == "forced_movement" and isinstance(trait["distance_ft"], int):
+                    parts[name] = {**trait, "distance_ft": min(trait["distance_ft"], spec["distance_ft"])}
+            options.extend({"label": name.title(), "effects": [{"type": "use_kept", "secondary": part}]} for name, part in parts.items())
+        for option in options:
+            yield {**option, "label": f"{action.display_name}: {option['label']} ({price} Qi)", "costs": [[QI, price]]}
+
+
 def witnessed(ctx, row):
     from .typed_executor import run_effects
     from .save_context import pick
@@ -333,6 +386,11 @@ def cast_technique(ctx: Any, row: dict[str, Any]) -> None:
 
     from .typed_reactions import can_react, spend_reaction
 
+    if held := row.get("held_by_origin"):
+        origin = action_geometry.record_for(ctx.engine, ctx.actor)
+        carrier = ctx.engine.state.actors[origin["id"]]
+        record = next(c for c in carrier.conditions.values() if c.condition_id == "condition:typed." + held)
+        row = {**row, "readied": record.data["copied"], "origin": origin}
     if pool := row.get("readied_from"):
         row = {**row, "readied": ctx.typed["payment"][pool]}
     if row.get("at") == "here":  # place it exactly where this effect starts, even on empty ground
@@ -376,9 +434,9 @@ def cast_technique(ctx: Any, row: dict[str, Any]) -> None:
         if row.get("persist"):
             from . import concentration
             concentration.hold_current(engine, actor)
-        if row.get("own_numbers"):
-            action = action.model_copy(update={"owner_id": actor.entity_id, "parameters": {**action.parameters, "typed": {**action.parameters["typed"], "numbers": ctx.numbers}}})
         go_off(ctx, action, start, [target], spot)
+        if row.get("held_by_origin"):
+            engine._remove_condition_instance(carrier, record.instance_id, ctx.source)
         if row.get("persist"):
             from .effect_kinds import persist
             if actor.concentration and actor.concentration.source_definition_id == action.source_definition_id:
@@ -449,6 +507,8 @@ def _aimed(ctx: Any, row: dict[str, Any], before: list[Any]) -> tuple[Any, dict[
         starts = [dict(_start(origin.position), id=origin.entity_id, label=origin.display_name)]
     else:
         starts = [_start(zones.zone_center(ctx, {"center": row["from"]}, None))] if row.get("from") else None
+    if row.get("held_by_origin"):
+        starts = [{**row["origin"], "fixed": 1}]
     if row.get("panels"):
         starts = [_start(p) for p in row["panels"]]
     if row.get("summon"):  # issue the technique from the summoned creature, not the user's own position
@@ -506,7 +566,7 @@ def _aimed(ctx: Any, row: dict[str, Any], before: list[Any]) -> tuple[Any, dict[
                 if costs == action.costs:
                     continue
                 action = action.model_copy(update={"costs": costs})
-        if row.get("again"):  # repeat the activation, not a command of its summoned creature or a free copy
+        if row.get("again") and not row.get("readied"):  # repeat the activation, not a command of its summoned creature or a free copy
             if action.parameters.get("summon_command") or action.parameters.get("free_use"):
                 continue
             action = action.model_copy(update={"costs": tuple(cost for cost in action.costs if not cost[0].startswith("resource:uses."))})
@@ -541,6 +601,15 @@ def _aimed(ctx: Any, row: dict[str, Any], before: list[Any]) -> tuple[Any, dict[
         if reach_ft := row.get("reach_ft"):
             action = action.model_copy(update={"range_ft": reach_ft, "parameters": copy.deepcopy(action.parameters)})
             action.parameters["typed"]["range_ft"] = reach_ft
+        if row.get("own_numbers"):
+            action = action.model_copy(deep=True, update={"owner_id": actor.entity_id, "costs": ()})
+            copied = action.parameters["typed"]
+            copied["numbers"].update(ctx.numbers)
+            for part in [copied, *_every_row(copied["effects"])]:
+                duration = part.get("duration")
+                if isinstance(duration, dict) and (duration.get("kind") in ("hours", "days", "permanent")
+                        or duration.get("kind") == "minutes" and duration["amount"] > 1):
+                    part["duration"] = {"kind": "minutes", "amount": 1}
         ways[source] = action
         free = action.model_copy(update={"economy": EconomyKind.NONE, **({"costs": ()} if row.get("paid") else {}), "parameters": {
             **action.parameters, "free_primary": True, **({"blocked_by_turn_flag": None} if row.get("again") else {})}})
@@ -691,9 +760,9 @@ def install(engine: Any) -> None:
 
     actions = list(engine.action_catalog.values())
     takers = {action.owner_id: (action.parameters["typed"]["numbers"], bool(row.get("seen"))) for action in actions
-              for row in _every_row(((action.parameters or {}).get("typed") or {}).get("effects")) if row.get("type") == "take_ability"}
+              for row in _every_row(((action.parameters or {}).get("typed") or {}).get("effects")) if row.get("type") == "take_ability" and not row.get("record")}
     for owner, rows in getattr(engine, "typed_reaction_rows", {}).items():
-        takers.update({owner: (row["numbers"], bool(e.get("seen"))) for row in rows for e in _every_row(row.get("effects")) if e.get("type") == "take_ability"})
+        takers.update({owner: (row["numbers"], bool(e.get("seen"))) for row in rows for e in _every_row(row.get("effects")) if e.get("type") == "take_ability" and not e.get("record")})
         for row in [*rows, *engine.typed_passive_rows.get(owner, ())]:
             for effect in _every_row(row.get("effects")):
                 if effect.get("type") == "prepare_technique" and not effect.get("exchange"):
@@ -838,6 +907,8 @@ def with_expressions(ids: list[str], mechanics: dict[str, Any], sheet: dict[str,
                 {"type": "choose_effects", "applies_to": "self", "count": min(len(options), max(1, learned.count(key))), "name": mechanics[key]["name"], "options": options}]}]
 
     def also(node: Any) -> Any:
+        if isinstance(node, dict) and node.get("realms") and calls in node.get("of", []):
+            return {**node, "of": [*node["of"], *(key for key, record in added.items() if _realm(record) in node["realms"])]}
         if isinstance(node, list):
             return [*node, *added] if calls in node else [also(value) for value in node]
         return {name: also(value) for name, value in node.items()} if isinstance(node, dict) else node
@@ -853,13 +924,18 @@ def with_imprints(ids: list[str], mechanics: dict[str, Any]) -> tuple[list[str],
     known = {(mechanics.get(key) or {}).get("aspect_id") for key in ids} - {None}
     added, mechanics = [], dict(mechanics)
     for key in keys:
+        from .typed_numbers import cost
+        imprint = mechanics[key]["imprint"]
+        rotating = isinstance(imprint, dict)
         menu: dict[str, list[dict[str, Any]]] = {}
         for talent, record in list(mechanics.items()):
-            if talent in ids or "::" in talent or record.get("aspect_id") not in known or not _button_of_its_own(record):
+            if talent in ids or "::" in talent or record.get("aspect_id") not in known or not (_button_of_its_own(record) or rotating and _button_of_its_own(record, "base_ability")):
+                continue
+            if rotating and (_realm(record) not in imprint["realms"] or record.get("cost") and cost(record, "cp") not in range(imprint["max_cp"] + 1)):
                 continue
             state = f"imprint_{len(added)}"
-            spent = [{"type": "remove_condition", "applies_to": "self", "condition": "state." + state}, *mechanics[key]["imprint"]]
-            copied = {**copy.deepcopy(record), "name": f"{record['name']} (imprinted)", "use_limit": None, "granted_with": None}
+            spent = [] if rotating else [{"type": "remove_condition", "applies_to": "self", "condition": "state." + state}, *imprint]
+            copied = held_record(record, {}) if rotating else {**copy.deepcopy(record), "name": f"{record['name']} (imprinted)", "use_limit": None, "granted_with": None}
             copied["activation"]["requires_state"] = state
             if copied.get("options"):
                 copied["options"] = [{**option, "effects": [*spent, *(option.get("effects") or [])]} for option in copied["options"]]
@@ -867,13 +943,21 @@ def with_imprints(ids: list[str], mechanics: dict[str, Any]) -> tuple[list[str],
             added.append(f"{key}::{talent}")
             mechanics[added[-1]] = copied
             menu.setdefault(record["aspect_id"].rpartition(".")[2].replace("_", " ").title(), []).append(
-                {"label": record["name"], "effects": [{"type": "state", "name": state, "applies_to": "self", "duration": "until_removed",
-                                                        "label": f"Imprinted: {record['name']}"}]})
+                {"label": record["name"], "effects": [{"type": "state", "name": state, "applies_to": "self", "duration": "until_start_of_your_next_turn" if rotating else "until_removed",
+                                                        "label": record["name"] if rotating else f"Imprinted: {record['name']}"}]})
         pick = {"type": "choose_effects", "applies_to": "self", "count": 1}
-        mechanics[key] = {**mechanics[key], "effects": [*(mechanics[key].get("effects") or []), {
-            "type": "on_event", "event": "initiative", "by": "self", "effects": [
-                {**pick, "name": "Imprint: which Aspect", "options": [
-                    {"label": aspect, "effects": [{**pick, "name": "Imprint: which talent", "options": options}]} for aspect, options in sorted(menu.items())]}]}]}
+        choice = {**pick, "name": imprint["name"] if rotating else "Imprint: which Aspect", "options": []}
+        for aspect, options in sorted(menu.items()):
+            lesson = {**pick, "name": f"{aspect}: which talent" if rotating else "Imprint: which talent", "options": options}
+            option = {"label": aspect, "effects": [lesson]}
+            if rotating:
+                option["while"] = f"kept {aspect.lower().replace(' ', '_')} {imprint['pool']}"
+                lesson["learn"] = 2
+            choice["options"].append(option)
+        event = {"type": "on_event", "event": "initiative", "by": "self", "effects": [choice]}
+        if rotating:
+            event.update(event="own_turn_start", **{"while": imprint["while"]})
+        mechanics[key] = {**mechanics[key], "effects": [*(mechanics[key].get("effects") or []), event]}
     return [*ids, *added], mechanics
 
 

@@ -138,7 +138,7 @@ Fold up to four willing allies bearing your **Shadow Mark** into your silhouette
 
 ## Variant Scriptures
 
-- **Cast by Light:** Every visible Cast Shadow in **Bright Light** counts as a Shadowed Space and your Cast-Shadow Anchors last **8 hours** (Advantage detecting silhouettes); pure Lightless Darkness without a Cast Shadow doesn't count unless you placed an Anchor or Mark there.
+- **Cast by Light:** Visible Cast Shadows in **Bright Light** count as Shadowed Spaces. Your Cast-Shadow Anchors last **8 hours**. In exploration, spot silhouettes with Advantage. Lightless Darkness needs a Cast Shadow, Anchor or Mark.
 - **Born in Absence:** Dim Light and Darkness *always* count as Shadowed Spaces (including your own supernatural Darkness) and grant permanent **Stealth Advantage** in dim/dark areas; Bright-Light Cast Shadows cannot be targeted remotely without a Mark or Anchor.
 
 ---

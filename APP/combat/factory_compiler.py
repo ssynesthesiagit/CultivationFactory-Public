@@ -1294,7 +1294,7 @@ def _grown(record: dict[str, Any], way: dict[str, Any], more: dict[str, Any]) ->
             if row.get("type") == "damage":
                 row["per_extra_target"] = True
     return {**way, "grown": True, "range": reach, "area": area, "cost": cost,
-            **{key: more[key] for key in ("needs", "one_a_turn") if key in more}, "label": more["label"] if way["label"] == "Usual" else f"{way['label']}: {more['label']}",
+            **{key: more[key] for key in ("needs", "one_a_turn", "economy") if key in more}, "label": more["label"] if way["label"] == "Usual" else f"{way['label']}: {more['label']}",
             "effects": effects}
 
 
@@ -1355,6 +1355,24 @@ def upgraded(ids: list[str], mechanics: dict[str, Any], cl: int) -> dict[str, An
                     amount["parts"].append({"formula": upgrade["plus"]})
                 elif amount:
                     amount["formula"] = f"{amount['formula']}+{upgrade['plus']}" if amount.get("formula") not in (None, "none") else upgrade["plus"]
+        if pay := upgrade.get("pay_with_areas"):
+            # Each area replaces one point. Spending the place aimed at also changes the price and roll.
+            price, = record["cost"]
+            name = pay["area"]
+            points = next(p for p in price if p["resource"] == pay["replaces"])
+            record["options"] = [{"label": "Usual", "effects": record["effects"]}]
+            for count in range(1, points["amount"] + 1):
+                for land in (False, True):
+                    cost = [{**p, "amount": p["amount"] - (count if p is points else 0)}
+                            for p in price if not (land and p["resource"] == pay["waive"] or p is points and count == p["amount"])]
+                    effects = copy.deepcopy(record["effects"])
+                    if land:
+                        next(e for e in _walk(effects) if e["type"] == "damage")["dice"] = pay["landing_dice"]
+                    record["options"].append({"label": f"{'Land' if land else 'Spend'} · {count} {name}",
+                        "cost": [cost] if cost else [], "needs": [f"standing {count} {name}"],
+                        "area": {**record["area"], **({"on_own": name} if land else {})},
+                        "effects": [{"type": "end_areas", "own": name, "count": count, "at_aim": land}, *effects]})
+            record["effects"] = []
         if pay := upgrade.get("or_pays"):
             old, new, once = (pay.get("replaces", "cp"), pay["with"], pay.get("one_a_turn")) if isinstance(pay, dict) else ("cp", pay, None)
             for part in [part for part in (record, *(record.get("options") or [])) if part.get("cost")]:
@@ -1738,10 +1756,11 @@ def with_repeats(ids: list[str], mechanics: dict[str, Any]) -> dict[str, Any]:
                 for grant in _every_row(rows) if row.get("lend") else ():
                     if grant.get("applies_to") == "self":
                         grant.update(applies_to="target", duration=row["lend"])
-                if rider := row.get("add_on_hit"):
-                    for attack in rows:
-                        if attack["type"] == "attack":
-                            attack["on_hit"].extend(rider)
+                for kind, branch in (("attack", "on_hit"), ("save", "on_fail")):
+                    if rider := row.get("add_" + branch):
+                        for effect in rows:
+                            if effect["type"] == kind:
+                                effect[branch].extend(rider)
                 filled += lessened(rows, row.get("fewer_dice", 0))
                 if row.get("at_least"):
                     at_least(filled, row["at_least"])
@@ -7717,7 +7736,8 @@ def _action_definition(row: dict[str, Any], actor_id: str, numbers: dict[str, An
         # Pressed on its user's turn, costing no Action, once a turn.
         parameters["free_primary"] = True
         if not mechanic.get("any_times"):  # "up to four of these": its own pool is the limit
-            parameters.update(once_a_turn=True, blocked_by_turn_flag=f"typed_once_turn:{row['action_id']}")
+            parameters["once_a_turn"] = True
+            parameters.setdefault("blocked_by_turn_flag", f"typed_once_turn:{row['action_id']}")
     if row.get("loadout"):
         parameters["augment_loadout"] = row["loadout"]  # the ability's augments and the action for each combination
     if row["typed"].get("augments"):

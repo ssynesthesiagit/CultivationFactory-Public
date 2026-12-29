@@ -23,7 +23,7 @@ def reserve_mark_slot(ctx, condition_ids, capacity):
     engine, source = ctx.engine, ctx.source
     placed = [(c.applied_sequence, bearer, c)
               for bearer in engine.state.actors.values()
-              for c in bearer.conditions.values() if c.condition_id in condition_ids]
+              for c in bearer.conditions.values() if c.condition_id in condition_ids and not c.data.get("outside_limit")]
     placed.extend((int(zone.zone_id.rsplit(":", 1)[1]), None, zone) for zone in engine.state.zones.values()
                   if zone.active and (name := zone.trigger_profile.get("mark")) and _mark_id(name, zone.owner_id) in condition_ids)
     placed.sort(key=lambda row: row[0])

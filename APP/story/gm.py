@@ -358,6 +358,7 @@ class Scene:
         self.texts: dict[str, dict] = {}  # what the player has asked for that stands in a library, and in which
         self.marks: list[dict] = []  # what the dice have cost, for the player to see once it is told
         self.find: dict | None = None  # what they have come upon in this turn, for tales.keeps()
+        self.hunts = False  # whether they go after somebody in this turn whom they mean to fight
         self.stopped = ""  # what the game master is told of the search that has stopped them at a gate in this turn
         self.homes: dict[tuple, set[int]] = {}  # the first town of a land and its house, once they have been looked up by name
 

@@ -10,7 +10,12 @@
             "charmed",
             "frightened",
             "dream",
-            "illusion"
+            "illusion",
+            "emotional_domination",
+            "identity_fracture",
+            "category:emotion",
+            "category:emotional_corruption",
+            "category:memory_emotion"
           ],
           "costs": [
             {
@@ -31,7 +36,12 @@
                 "charmed",
                 "frightened",
                 "dream",
-                "illusion"
+                "illusion",
+                "emotional_domination",
+                "identity_fracture",
+                "category:emotion",
+                "category:emotional_corruption",
+                "category:memory_emotion"
               ]
             }
           ]

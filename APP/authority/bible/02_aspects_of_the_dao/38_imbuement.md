@@ -141,8 +141,8 @@ Turn the rejected command into an Imbue on a willing ally within 60 feet, free o
 ## Heavenly Emperor Realm Talents (CL 31+)
 
 ### A Vessel Can Hold Only So Much *(Heavenly Emperor Realm, CL 31+)*
-**When you exceed your Mandate Load** | **Range:** 120 ft | **Cost:** 9 CP | **Use Limit:** Once per turn
-Choose one of your active Fray Mandates in range to end in place of the oldest Mandate. Its last command bursts from the Vessel. Enemies within 20 feet of it make a **Wisdom save**, taking `30d10` Force damage on a failure or half on a success. The Vessel's bearer saves with Disadvantage.
+**No Action** | **Range:** 120 ft | **Cost:** 9 CP | **Use Limit:** Once on each of your turns
+End one of your active Fray Mandates on an enemy in range. That enemy and each enemy within 20 feet of it make a **Wisdom save**, taking `30d10` Force damage on a failure or half on a success. The Frayed enemy saves with Disadvantage.
 
 ---
 

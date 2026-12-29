@@ -92,3 +92,26 @@ def test_a_refused_moment_comes_later():
     for _ in range(2):  # the user's turn, then the ally's
         use(f.e, "End turn", actor_id=f.e.state.current_actor_id)
     assert has(f, ALLY, "condition:typed.prone")
+
+
+def test_refused_damage_waits_until_the_next_refusal():
+    """Catches: refusing a blow stopping the fight with an error, or the held damage never landing."""
+    f = fight("well_of_hours", "refuse_the_moment")
+    f.foe_hits(1)
+    assert f.me.current_hp == f.me.maximum_hp
+    f.next_round()
+    f.me.reaction_available = True
+    f.foe_hits(1)
+    assert f.me.current_hp == f.me.maximum_hp - 1
+
+
+def test_non_damage_fall_waits_once_then_lands_on_the_protected_creature():
+    f = fight("well_of_hours", "refuse_the_moment")
+    f.e.state.rules["zero_hp"] = "dying_2024"
+    before = f.pool("resonance")
+    f.save(ALLY, "WIS", False, on_fail=[{"type": "reduce_to_zero", "applies_to": "target", "failures": 1}])
+    assert f.pool("resonance") == before - 6 and f.ally.current_hp == f.ally.maximum_hp
+    f.e.state.current_actor_id = ME
+    for _ in range(2):
+        use(f.e, "End turn", actor_id=f.e.state.current_actor_id)
+    assert f.ally.life_state == "DYING" and f.me.current_hp == f.me.maximum_hp

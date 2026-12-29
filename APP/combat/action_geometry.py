@@ -216,6 +216,15 @@ def origins(engine, actor, action):
                     other = engine.state.actors[key]
                     if engine._distance_actor_to_actor(actor, other) <= row['carried']:
                         out.append({'id': 'carried:' + key, 'label': other.display_name, 'position': actor.position.model_dump(), 'carried': key, 'fixed': 1})
+            if step := row.get('spacing_ft'):
+                from .gate2_runtime_models import Position
+                center = Position(**row['position'])
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        x, y = center.x + dx * step // engine.grid.square_size_ft, center.y + dy * step // engine.grid.square_size_ft
+                        if 0 <= x < engine.grid.width and 0 <= y < engine.grid.height:
+                            out.append({'id': f"saved:{x},{y}", 'label': f"{row['label']} {x},{y}", 'position': {**row['position'], 'x': x, 'y': y}, 'fixed': 1})
+                continue
             out.append({'id': 'saved:' + row['label'], 'label': row['label'], 'position': row['position'], **({'fixed': 1} if 'carried' in row else {})})
             continue
         if row.get('object'):

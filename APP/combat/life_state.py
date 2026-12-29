@@ -1169,6 +1169,9 @@ def reduce_to_zero(ctx: Any, eff: dict[str, Any]) -> None:
     for subject in typed_executor.effect_subjects(ctx, eff, harmful=True):
         if subject is None or not subject.active or is_dead(subject):
             continue
+        if not eff.get("dies") and not eff.get("delayed") and typed_reactions.offer_condition_gained(
+                ctx.engine, subject, ctx.actor, "reduce_to_zero", consequence={**eff, "delayed": True, "applies_to": "target"}):
+            continue
         if eff.get("dies") and typed_reactions.offer_condition_gained(ctx.engine, subject, ctx.actor, "slain"):
             continue
         if eff.get("dies") or not wants_dying(ctx.engine, subject):

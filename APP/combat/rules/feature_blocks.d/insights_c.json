@@ -6,7 +6,8 @@
         {
           "kind": "resistance",
           "damage_types": [
-            "radiant"
+            "radiant",
+            "fire"
           ]
         }
       ],

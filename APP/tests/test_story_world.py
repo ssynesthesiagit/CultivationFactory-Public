@@ -18,7 +18,7 @@ import pytest
 from combat import aspect_versions, immortal
 from creation.forging import PIECES
 from creation.ways import Ways
-from story import afar, arts, atlas, bands, beasts, bets, body, book, calling, cargo, caves, cities, cores, courses, crossing, danger, dao, days, doors, families, fight, folds, forbidden, forming, fresh, gm, great, ground, groves, halls, heaven, heights, herbs, hidden, houses, insight, journal, lanes, libraries, manuals, masterworks, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, purse, realm, roads, roots, routes, sales, scars, sect, signs, slip, souls, standing, stones, table, tales, treasures, trial, voice, walls, war, wilds
+from story import afar, arts, atlas, bands, beasts, bets, body, book, calling, cargo, caves, cities, cores, courses, crossing, danger, dao, days, doors, families, fight, folds, forbidden, forming, fresh, gm, great, ground, groves, halls, heaven, heights, herbs, hidden, houses, insight, journal, lanes, libraries, manuals, masterworks, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, purse, realm, roads, roots, routes, sales, scars, sect, signs, slip, souls, standing, stones, table, tales, treasures, trial, voice, walking, walls, war, wilds
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 QI = "Qi Cultivation"  # the path that everybody walks here who wakes
@@ -196,7 +196,7 @@ def play(tmp_path, monkeypatch):
             return "\n".join(f"{name} | It is yours." for name in re.findall(r"^(Way of .+?) \(", talk[-1], re.M)[:calling.MANY])
         for judge, said, otherwise in ((heights.MANNER, "MORTAL WEAKER SHOW", "NO"), (pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (fight.ABLE, "YES", "NO"), (realm.JUDGE, "OWNED PAID MET", "TURNED"), (souls.JUDGE, "YES", "NO"), (folds.FITS, "YES", "NO"), (beasts.EASED, "BREAKS SUITS", "NO"), (calling.ANSWERED, "ASK", "ANSWER"), (trial.ANSWERS, "WORD OUT", "BODY"), (trial.GOES, "OUT", "IN"), (danger.JUDGE, "Athletics Stealth Constitution Persuasion Insight", "NO"), (danger.GETS, "NO YES", "YES"), (gm.PRESENT, "YES", "NO"), (fight.KILLED, "YES", "NO"), (dao.JUDGE, " ".join(dao.WAYS), "NONE"), (dao.HOLDS, "CARRIED", "HOLLOW"), (sect.FITS, "FITS AGAINST", "NEITHER"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
                                        (treasures.SEARCHES, "THE Old", "NO"), (tales.REACHES, "YES", "NO"), (tales.ATTENDS, "NO", "YES"), (treasures.USED, "Nine-Breath Minor", "NOTHING"), (treasures.WHOSE, "now", "now used up | NOBODY" if "burns away" in talk[-1] else "still there | NO"), (great.BIDS, "BID", "NOTHING"),
-                                       (pace.LEAVES, "YES", "NO"), (pace.STARTS, "BEGINS", "ELSE"), (pace.SLEEPS, "YES", "NO"), (pace.SEEKS, "YES", "NO"), (pace.MEDITATES, "YES", "NO"), (insight.NAMES, "Cold", "Two Stones in the Sleeve"), (cores.GAVE, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay, or what was used
+                                       (pace.LEAVES, "YES", "NO"), (pace.STARTS, "BEGINS", "ELSE"), (pace.SLEEPS, "YES", "NO"), (pace.SEEKS, "YES", "NO"), (walking.SETS_OUT, "YES", "NO"), (pace.MEDITATES, "YES", "NO"), (insight.NAMES, "Cold", "Two Stones in the Sleeve"), (cores.GAVE, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay, or what was used
             if system == judge and coming not in said.split():
                 return otherwise
         if system == pace.TURNS_TO:
@@ -2625,6 +2625,11 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     assert "can hardly stand" in play.asked[-2]  # whoever was beaten in earnest is not up and about at once
     later()
     with world.saving():
+        world.change(ren["id"], place=world.named("Merit Hall", "place")["id"])
+    with monkeypatch.context() as now:
+        now.setattr(danger, "asked", lambda *_, **__: pytest.fail("A roll stood in for the fight"))
+        play.act(who, "BLOWS", "Answer: me | Kuang Ren | blood", "He sees you coming.", "TIME | 1 minute", text="I look for Kuang Ren in the hall and stab him.")
+    with world.saving():
         world.change(ren["id"], place=None)
     play.act(who, "A boy looks on. Kuang Ren leans on the gate.", "TIME | 1 minute\nPERSON | Tan Yuzhong | seventeen, thin | | here", "YES")  # nobody wrote down that he came
     seen = play.act(who, "BLOWS", "Answer: me | Tan Yuzhong | bout", "Tan Yuzhong ducks in his new grey robe.", "TIME | 1 minute", "new disciple", text="I hit Tan Yuzhong.")
@@ -4565,7 +4570,11 @@ def test_four_days_north_then_a_job_and_a_bed(play, monkeypatch):
     who, world = disciple(play, coin=100)
     world.seed, world.country = 5, {}
     start = world.now
-    seen = play.act(who, "Smoke over the fields.", "TIME | 1 hour", text="I walk north for four days.")
+    near = play.act(who, "The gate is shut.", "TIME | 5 minutes", text="I go to the north gate and wait until it opens.")
+    assert world.now == start + 5 and near["place"] == play.game.view(who["party"], who["player"])["place"]  # a gate is no march of a day
+    with world.saving():
+        world.set("clock", start)
+    seen = play.act(who, "YES", "Smoke over the fields.", "TIME | 1 hour", text="I walk north for four days.")
     site = country.here(gm.Scene(world, who["party"], who["player"]))
     assert world.now == start + 4 * 1440 and site["souls"] and seen["country"]["signs"]
     assert site["title"] in play.asked[-2] and site["looks"] in play.asked[-2] and site["trouble"] in play.asked[-2]

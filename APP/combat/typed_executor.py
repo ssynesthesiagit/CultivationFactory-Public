@@ -1995,8 +1995,9 @@ def _notify_damage_dealt(ctx: Context, subject: ActorState, first_event: int, la
         from .relations import judged
 
         judged(ctx, subject, amount)
-        if "_secondary" in ctx.damage_cache and ctx.failed_save is not False:
-            ctx.damage_cache.setdefault("_damaged_targets", {})[subject.entity_id] = subject.display_name
+        for secondary, targets in ctx.damage_cache.get("_secondary", ()):
+            if ctx.failed_save is not False or secondary["type"] == "damage":
+                targets[subject.entity_id] = subject.display_name
         if claimant := ctx.damage_cache.pop(("heal_claimant", subject.entity_id), None):
             ctx.engine._heal(ctx.engine.state.actors[claimant], amount, ctx.source, ctx.actor.entity_id, notify_healed=True)
 
@@ -2308,7 +2309,7 @@ def _half_save_damage(ctx: Context, effects: list[dict[str, Any]], *, success_ef
         # half_damage today, so existing records are unaffected).
         if row.get("type") not in ("damage", "extra_damage"):
             continue
-        if row.get("damage_bonus_packet") or row.get("bypass_temporary_hp") is True:
+        if row.get("damage_bonus_packet") or row.get("bypass_temporary_hp"):
             run_effects(replace(ctx, damage_divisor=2), [row])
         elif damage_bonus_available(ctx, row):
             amount, damage_type = damage_roll(ctx, row)
@@ -3678,6 +3679,9 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
                     from .path_numbers import consume_unarmed_damage
                     consume_unarmed_damage(resolved_ctx, target, bool(hit), effect)  # a path's next-unarmed-damage bonus is spent
                 consequence(resolved_ctx, resolved)
+                if not hit and ctx.actor.modifiers:
+                    from .weapon_delivery import weapon_identity
+                    weapon_riders(ctx, weapon_identity(ctx.engine, ctx.action.source_definition_id, ctx.typed, ctx.action.parameters))
                 if not hit and target.active and target.entity_id in getattr(ctx.engine, "typed_actor_ids", set()):
                     from . import typed_reactions
                     typed_reactions.on_attack_missed(ctx.engine, ctx.actor, target, spec, ctx.intent)
@@ -4008,6 +4012,35 @@ def named_hit_method(ctx: Context, target: ActorState, name: str) -> None:
         _on_hit_bonuses(ctx, target, ctx.attack_effect or {}, "", method_name=name)
 
 
+def _spend_hit(ctx, mid, modifier):
+    bound, evidence, weapon_id, left = (str(modifier.value).split("|") + ["", ""])[:4]
+    del ctx.actor.modifiers[mid]
+    ctx.engine._append_event("MODIFIER_REMOVED", modifier.source_definition_id, actor_id=ctx.actor.entity_id,
+                             payload={"modifier_id": mid, "reason": "CONSUMED"})
+    if left and int(left) > 1:
+        ctx.engine._add_modifier(ctx.actor, modifier.source_definition_id, "typed_on_hit", "ADD", f"{bound}|{evidence}|{weapon_id}|{int(left) - 1}",
+                                 "SELF", expires_on=modifier.expires_on)
+
+
+def weapon_riders(ctx, weapon, obj=None):
+    """A miss spends ammunition. An object hit also spends the weapon's coatings."""
+    from .objects import allows
+    rows = []
+    for mid, modifier in list(ctx.actor.modifiers.items()):
+        if modifier.target_field != "typed_on_hit":
+            continue
+        bound, evidence, key, left = (str(modifier.value).split("|") + ["", ""])[:4]
+        if not key or key != weapon or bound:
+            continue
+        effect = _registered_effect(ctx.engine, modifier.source_definition_id, evidence)
+        if effect.get("ammunition") or obj is not None and left:
+            _spend_hit(ctx, mid, modifier)
+            if obj is not None:
+                rows.extend(dict(row, feature_id=modifier.source_definition_id, cl=ctx.numbers["cl"])
+                            for row in effect.get("object_hit", ()) if allows(obj, row))
+    return rows
+
+
 def _on_hit_bonuses(ctx: Context, target: ActorState, attack: dict[str, Any], damage_type: str, *, damage_only: bool = False,
                     method_name: str = "") -> None:
     """``damage_only``: damage dealt without an attack roll -- only a "when you damage it"/"deal damage" bonus counts."""
@@ -4044,12 +4077,7 @@ def _on_hit_bonuses(ctx: Context, target: ActorState, attack: dict[str, Any], da
             if not spend_on_hit_rider(ctx.engine, ctx.actor, key, turn, target.entity_id):
                 continue
         elif on_hit["limit"] == "next" or left:
-            del ctx.actor.modifiers[mid]
-            ctx.engine._append_event("MODIFIER_REMOVED", modifier.source_definition_id, actor_id=ctx.actor.entity_id,
-                                     payload={"modifier_id": mid, "reason": "CONSUMED"})
-            if left and int(left) > 1:
-                ctx.engine._add_modifier(ctx.actor, modifier.source_definition_id, "typed_on_hit", "ADD", f"{bound}|{evidence}|{weapon_id}|{int(left) - 1}",
-                                         "SELF", expires_on=modifier.expires_on)
+            _spend_hit(ctx, mid, modifier)
         source_action = ctx.engine.action_catalog.get(modifier.source_definition_id)
         typed = ((source_action.parameters or {}).get("typed") or ctx.typed) if source_action is not None else ctx.typed
         if effect.get("weapon_damage"):  # "damage of the weapon's type": the weapon that hit
@@ -4434,9 +4462,13 @@ def block_mark(ctx: Context, effect: dict[str, Any]) -> None:
     if effect.get("bar"):
         data = {**(data or {}), "bar": effect["bar"]}  # what the marked creature may not do freely (combat/relations.py)
     # What the mark does to its bearer for as long as it stays: a condition rule row and a Speed change.
-    held = {key: effect[key] for key in ("rule", "speed_delta") if effect.get(key)}
+    held = {key: effect[key] for key in ("rule", "speed_delta", "outside_limit") if effect.get(key)}
     if held:
         data = {**(data or {}), **held}
+    if effect.get("keep_origin"):
+        from .action_geometry import record_for
+        origin = record_for(ctx.engine, ctx.actor)
+        data = {**(data or {}), "origin_zone": origin["id"]}
     if effect.get("resist_attacker"):
         data = {**(data or {}), "rule": {**(effect.get("rule") or {}), "resist_from": ctx.typed["triggering_source_id"]}}
     if effect.get("repeat_save"):  # its bearer may shake it off
@@ -4512,7 +4544,7 @@ def block_mark(ctx: Context, effect: dict[str, Any]) -> None:
             ctx.engine._remove_condition(subject, condition_id, ctx.source)
         for other_id in family_ids - {condition_id}:
             ctx.engine._remove_condition(subject, other_id, ctx.source)  # "only one Rising Mark from you at a time"
-        if cap and moving is None:
+        if cap and moving is None and not effect.get("outside_limit"):
             # "Maintain up to N": a new one past the limit ends the oldest. Shared with
             # object mark placement (combat/mark_limits.py): one slot is one condition instance, including when
             # several connected objects store marks on one bearer. A moving mark takes back the slot it frees.
@@ -4562,6 +4594,10 @@ def block_spend_mark(ctx: Context, effect: dict[str, Any]) -> None:
     ``party``: the target and enough willing bearers of the same grant to reach ``count`` each pay one before ``effects``.
     "or_wall": a ring enclosing the bearer can pay instead (e.g. "2*cl" Hit Points)."""
     name = effect["mark"]
+    if effect.get("consume_origin"):
+        from .zones import remove
+        mark = next(c for c in ctx.target.conditions.values() if c.condition_id == mark_condition_id(name, ctx.actor.entity_id))
+        remove(ctx.engine, ctx.engine.state.zones[mark.data["origin_zone"]], "USED")
     if party := effect.get("party"):
         from .mark_limits import contributors
         from .targeting import asks_consent
@@ -4627,8 +4663,16 @@ def block_spend_mark(ctx: Context, effect: dict[str, Any]) -> None:
         if result is False:
             continue  # a counted mark cannot pay this cost; nothing was spent
         if effect.get("separate"):
-            entry = next(c for c in subject.conditions.values() if c.condition_id == condition_id)
+            entries = {c.instance_id: c for c in subject.conditions.values() if c.condition_id == condition_id}
+            entry = next(iter(entries.values()))
+            if effect.get("recast") and len(entries) > 1:
+                labels = {key: ctx.engine.action_catalog[c.data["entry"]].display_name for key, c in entries.items()}
+                choice, = save_context.pick(ctx.engine, ctx.actor, "entry", name, list(entries), subject=subject, labels=labels, optional=False)
+                entry = entries[choice]
             ctx.engine._remove_condition_instance(subject, entry.instance_id, ctx.source)
+            if effect.get("recast"):
+                from .borrowed_abilities import cast_technique
+                cast_technique(ctx.on_hit_context(subject, actor=subject), {"readied": entry.data["entry"], "again": True, "paid": True})
             if effect.get("reroll"):
                 saved = next(e for e in reversed(ctx.engine.events) if e.sequence == entry.data["entry"])
                 ability = saved.payload["reason"].rsplit(":", 1)[-1]
@@ -5097,6 +5141,10 @@ def _on_collision(ctx: Context, pushed: ActorState, blocked: Position, rows: lis
     rows = [{**row, "flat": int(row.get("flat") or 0) - less} if less and row["type"] == "damage" else row for row in rows]
     inner = replace(ctx, target=pushed, targets=[pushed],
                     typed={**ctx.typed, "_collision_creature_id": hit.entity_id if hit is not None else None})
+    if surface := next((row for row in rows if row.get("applies_to") == "collided_surface"), None):
+        from .objects import impact
+        impact(inner, blocked, surface)
+        rows = [row for row in rows if row is not surface]
     run_effects(inner, rows)
 
 
@@ -7181,8 +7229,9 @@ def block_spend_resource(ctx: Context, effect: dict[str, Any]) -> None:
             paid = ctx.engine._typed_pending_technique["context"].numbers["_cp_cost"]
             block_counter_technique(ctx, {"against": "nothing"})
             ctx.engine._gain_resource(subject, resource_id, paid, ctx.source)
+        from .source_expressions import numbers_of
         left = effect.get("down_to")  # "becomes no higher than": what is above this many is lost
-        spend = max(0, subject.resources.get(resource_id, 0) - int(ctx.formula(left))) if left is not None else min(amount, subject.resources.get(resource_id, 0))
+        spend = max(0, subject.resources.get(resource_id, 0) - formula_value(left, numbers_of(ctx.engine, subject))[0]) if left is not None else min(amount, subject.resources.get(resource_id, 0))
         if spend and subject.team_id != ctx.actor.team_id:
             from .path_numbers import drain_reduction
 
@@ -8141,6 +8190,8 @@ def _run_effects_in_chain(ctx: Context, effects: list[dict[str, Any]]) -> None:
             from .effect_eligibility import eligible, modifier_gate
             if not eligible(ctx, effect, include_deferred=True):
                 continue
+            if isinstance(effect.get("bypass_temporary_hp"), str):
+                effect = {**effect, "bypass_temporary_hp": bool(active(ctx.engine, ctx.actor, effect["bypass_temporary_hp"]))}
             if effect.get("deferred"):
                 # A later trigger is not an effect of using the ability.
                 if effect.get("type") == "extra_damage" and require_on_hit(effect, ctx.source) is not None:
@@ -8564,8 +8615,8 @@ def _technique_used(ctx: Context) -> None:
     from .asset_anchor_runtime import areas_damage_assets
     from .factory_compiler import spent_on_these_creatures
 
-    if secondary := ctx.damage_cache.pop("_secondary", None):
-        choices = {key: label for key, label in ctx.damage_cache.pop("_damaged_targets", {}).items() if ctx.engine.state.actors[key].active}
+    for secondary, targets in ctx.damage_cache.pop("_secondary", ()):
+        choices = {key: label for key, label in targets.items() if ctx.engine.state.actors[key].active}
         if choices:
             target, = save_context.pick(ctx.engine, ctx.actor, "secondary", ctx.action.display_name, list(choices), labels=choices,
                                         subject=ctx.actor, optional=False, choose="Choose one damaged target.",
@@ -10326,7 +10377,12 @@ def state(ctx: Any, eff: dict[str, Any]) -> None:
         eff = {**eff, "rule": {"records": sources[-ctx.formula(eff["most"]):]}}
     if place := (eff.get("lends_origin") or {}).get("saved_cell"):
         from .zones import zone_center
-        at = engine.state.zones[engine._event_told["zone_id"]].center if place == "trigger" else zone_center(ctx, {"center": place}, None)
+        if place == "trigger":
+            at = engine.state.zones[engine._event_told["zone_id"]].center
+        elif place == "aim":
+            at = ctx.damage_cache.get("_checkpoint_aim") or ctx.intent.destination
+        else:
+            at = zone_center(ctx, {"center": place}, None)
         eff = {**eff, "lends_origin": {**eff["lends_origin"], "position": at.model_dump(), "label": eff["label"]}}
     if isinstance(eff.get("holds"), dict):
         from .typed_reactions import _typed

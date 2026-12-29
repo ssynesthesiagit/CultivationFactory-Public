@@ -671,7 +671,10 @@
    "trigger_reading": {
     "kind": "ally_damaged",
     "includes_self": true,
-    "range_ft": 5
+    "range_ft": 5,
+    "where": {
+     "attack": true
+    }
    }
   },
   "cost": [
@@ -774,7 +777,33 @@
     ]
    }
   ],
-  "free": true
+  "free": true,
+  "answers": [
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger": "You take acid, cold, fire, lightning or poison damage",
+     "trigger_reading": {
+      "kind": "damaged",
+      "self_only": true,
+      "damage_types": [
+       "acid",
+       "cold",
+       "fire",
+       "lightning",
+       "poison"
+      ]
+     }
+    },
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "self",
+      "formula": "pb"
+     }
+    ]
+   }
+  ]
  },
  "tianxia.treasure.armor_enhancement.elemental_resistance_weave": {
   "activation": {
@@ -1024,10 +1053,10 @@
  "tianxia.treasure.armor_enhancement.heaven_turning_shield_face": {
   "activation": {
    "economy": "reaction",
-   "trigger": "A ranged attack would affect you",
+   "trigger": "A ranged attack hits you",
    "requirement": null,
    "trigger_reading": {
-    "kind": "attacked",
+    "kind": "hit",
     "self_only": true,
     "ranged_only": true
    }
@@ -1045,10 +1074,70 @@
   },
   "effects": [
    {
-    "type": "negate_attack"
+    "type": "redirect_hit",
+    "range_ft": "attack"
    }
   ],
-  "charges": 3
+  "charges": 3,
+  "answers": [
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A cone would affect you",
+     "trigger_reading": {
+      "kind": "technique_targets",
+      "where": {
+       "area": [
+        "cone"
+       ]
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "lessen_technique",
+      "spares": true
+     }
+    ],
+    "cost": [
+     [
+      {
+       "resource": "Heaven-Turning Shield Face charge",
+       "amount": 1
+      }
+     ]
+    ]
+   },
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A line would affect you",
+     "trigger_reading": {
+      "kind": "technique_targets",
+      "where": {
+       "area": [
+        "line"
+       ]
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "pending_technique_result",
+      "cancel": true,
+      "answers_hostile": true
+     }
+    ],
+    "cost": [
+     [
+      {
+       "resource": "Heaven-Turning Shield Face charge",
+       "amount": 1
+      }
+     ]
+    ]
+   }
+  ]
  },
  "tianxia.treasure.armor_enhancement.heaven_veil_imperial_robe": {
   "activation": {
@@ -1844,9 +1933,12 @@
   },
   "effects": [
    {
-    "type": "temp_hp",
+    "type": "state",
+    "name": "$item barrier",
+    "label": "Walking Barrier",
     "applies_to": "self",
-    "flat": 30,
+    "absorbs": 30,
+    "most": 30,
     "duration": "one_minute"
    }
   ],
@@ -2004,7 +2096,10 @@
    "requirement": null
   },
   "cost": [],
-  "effects": []
+  "effects": [],
+  "item_profile": {
+   "weight_times": 0.25
+  }
  },
  "tianxia.treasure.armor_material.cloud_void_crystal": {
   "activation": {
@@ -2326,7 +2421,10 @@
    "requirement": null
   },
   "cost": [],
-  "effects": []
+  "effects": [],
+  "item_profile": {
+   "weight_times": 0.5
+  }
  },
  "tianxia.treasure.armor_material.river_jade_scales": {
   "activation": {
@@ -2518,7 +2616,10 @@
     "duration": "until_removed"
    }
   ],
-  "free": true
+  "free": true,
+  "item_profile": {
+   "weight_times": 2
+  }
  },
  "tianxia.treasure.consumable.001.nine_breath_recovery_pill": {
   "activation": {
@@ -2827,7 +2928,8 @@
         "piercing",
         "slashing"
        ],
-       "mundane_only": true
+       "mundane_only": true,
+       "attacks_only": true
       },
       {
        "kind": "reduction",
@@ -2970,7 +3072,7 @@
       "applies_to": "target"
      }
     ],
-    "applies_to": "other_creatures_in_area"
+    "applies_to": "creatures_in_area"
    }
   ]
  },
@@ -3175,7 +3277,7 @@
       "applies_to": "target"
      }
     ],
-    "applies_to": "other_creatures_in_area"
+    "applies_to": "creatures_in_area"
    }
   ]
  },
@@ -3349,7 +3451,7 @@
     "type": "save",
     "ability": "wis",
     "dc": 15,
-    "applies_to": "other_creatures_in_area",
+    "applies_to": "creatures_in_area",
     "on_fail": [
      {
       "type": "damage",
@@ -3409,7 +3511,7 @@
     "type": "save",
     "ability": "str",
     "dc": 15,
-    "applies_to": "other_creatures_in_area",
+    "applies_to": "creatures_in_area",
     "on_fail": [
      {
       "type": "damage",
@@ -3511,7 +3613,7 @@
       "applies_to": "target"
      }
     ],
-    "applies_to": "other_creatures_in_area"
+    "applies_to": "creatures_in_area"
    }
   ]
  },
@@ -3540,7 +3642,7 @@
     "type": "save",
     "ability": "dex",
     "dc": 19,
-    "applies_to": "other_creatures_in_area",
+    "applies_to": "creatures_in_area",
     "on_fail": [
      {
       "type": "damage",
@@ -3926,7 +4028,10 @@
    "requirement": null,
    "trigger_reading": {
     "kind": "damaged",
-    "self_only": true
+    "self_only": true,
+    "where": {
+     "attack": true
+    }
    }
   },
   "cost": [],
@@ -9018,7 +9123,10 @@
    "requirement": null,
    "trigger_reading": {
     "kind": "hit",
-    "self_only": true
+    "self_only": true,
+    "where": {
+     "actor": "misled"
+    }
    }
   },
   "cost": [],
@@ -9413,6 +9521,16 @@
          }
         ]
        }
+      ],
+      "ammunition": true,
+      "object_hit": [
+       {
+        "add_dice": {
+         "count": 2,
+         "sides": 6
+        },
+        "damage_type": "lightning"
+       }
       ]
      }
     ],
@@ -9560,6 +9678,16 @@
          }
         ]
        }
+      ],
+      "object_hit": [
+       {
+        "add_dice": {
+         "count": 1,
+         "sides": 6
+        },
+        "damage_type": "acid",
+        "maximize": true
+       }
       ]
      }
     ]
@@ -9673,11 +9801,40 @@
     "held": true,
     "effects": [
      {
-      "type": "state",
-      "name": "formation_breaking",
-      "label": "Formation-Breaking Arrowhead nocked",
+      "type": "extra_damage",
       "applies_to": "self",
-      "duration": "until_end_of_turn"
+      "duration": "until_end_of_turn",
+      "deferred": true,
+      "on_hit_bonus": {
+       "trigger": "hit",
+       "limit": "next",
+       "bound": false,
+       "named": false,
+       "clause": "",
+       "attach_to_attack": true
+      },
+      "evidence": "coating 087",
+      "formula": "0",
+      "damage_types": [
+       "force"
+      ],
+      "ammunition": true,
+      "object_hit": [
+       {
+        "add_dice": {
+         "count": 5,
+         "sides": 6
+        },
+        "damage_type": "force",
+        "needs_any": [
+         "formation_anchor",
+         "barrier",
+         "temporary_barrier",
+         "created"
+        ],
+        "ignore_resistance": true
+       }
+      ]
      }
     ],
     "weapon_words": [
@@ -9833,6 +9990,23 @@
          }
         ]
        }
+      ],
+      "ammunition": true,
+      "object_hit": [
+       {
+        "add_dice": {
+         "count": 6,
+         "sides": 8
+        },
+        "damage_type": "lightning"
+       },
+       {
+        "add_dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "damage_type": "thunder"
+       }
       ]
      }
     ],
@@ -9886,7 +10060,23 @@
       "dice": {
        "count": 4,
        "sides": 8
-      }
+      },
+      "object_hit": [
+       {
+        "add_dice": {
+         "count": 8,
+         "sides": 8
+        },
+        "damage_type": "force",
+        "maximize": true,
+        "ignore_resistance": [
+         "bludgeoning",
+         "piercing",
+         "slashing",
+         "force"
+        ]
+       }
+      ]
      }
     ]
    }
@@ -10690,7 +10880,7 @@
   "effects": [
    {
     "type": "if_creature_kind",
-    "applies_to": "other_creatures_in_area",
+    "applies_to": "creatures_in_area",
     "kinds": [
      "beast",
      "ghost",
@@ -11597,7 +11787,7 @@
   "effects": [
    {
     "type": "zone",
-    "applies_to": "other_creatures_in_area",
+    "applies_to": "creatures_in_area",
     "name": "Frog Weather",
     "duration": "one_minute",
     "difficult": "all",
@@ -12392,9 +12582,11 @@
      "damage:force",
      "damage:necrotic",
      "damage:psychic",
-     "damage:radiant"
+     "damage:radiant",
+     "damage:bludgeoning",
+     "damage:piercing",
+     "damage:slashing"
     ],
-    "limit": "once_per_turn",
     "effects": [
      {
       "type": "keep_kind",
@@ -13364,7 +13556,10 @@
    "requirement": null,
    "trigger_reading": {
     "kind": "hit",
-    "self_only": true
+    "self_only": true,
+    "where": {
+     "actor": "not unseen"
+    }
    }
   },
   "cost": [
@@ -13836,7 +14031,10 @@
    "requirement": null,
    "trigger_reading": {
     "kind": "hit",
-    "self_only": true
+    "self_only": true,
+    "where": {
+     "actor": "not unseen"
+    }
    }
   },
   "cost": [
@@ -13890,7 +14088,10 @@
    "requirement": null,
    "trigger_reading": {
     "kind": "missed",
-    "melee_only": true
+    "melee_only": true,
+    "where": {
+     "actor": "not unseen"
+    }
    }
   },
   "cost": [
@@ -14889,14 +15090,15 @@
    "feet": 60
   },
   "target": {
-   "kind": "enemy"
+   "kind": "enemy",
+   "text": "one creature you can see"
   },
   "effects": [
    {
     "type": "extra_targets",
     "who": "hostile",
     "count": "pb",
-    "sight": false,
+    "sight": true,
     "prefer": "all_hostile",
     "effects": [
      {
@@ -14935,7 +15137,7 @@
     "type": "if_target_state",
     "applies_to": "target",
     "states": [
-     "bears_metal"
+     "in_metal"
     ],
     "effects": [
      {
@@ -15114,17 +15316,18 @@
       }
      }
     ],
-    "otherwise": []
-   },
-   {
-    "type": "ongoing",
-    "condition": "void_nail",
-    "applies_to": "target",
-    "duration": "until_start_of_your_next_turn",
-    "rule": {
-     "no_teleport": true
-    },
-    "turn_start_effects": []
+    "otherwise": [
+     {
+      "type": "ongoing",
+      "condition": "void_nail",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn",
+      "rule": {
+       "no_teleport": true
+      },
+      "turn_start_effects": []
+     }
+    ]
    }
   ]
  },
@@ -16086,7 +16289,7 @@
     "type": "if_target_state",
     "applies_to": "target",
     "states": [
-     "bears_metal"
+     "in_metal"
     ],
     "effects": [
      {
@@ -16191,32 +16394,46 @@
     "event": "own_save_succeeded",
     "by": "self",
     "against": [
-     "damage:lightning"
-    ],
-    "effects": [
-     {
-      "type": "state",
-      "applies_to": "self",
-      "name": "storm_charged_lightning",
-      "label": "Tribulation-charged (lightning)",
-      "duration": "until_end_of_your_next_turn"
-     }
-    ]
-   },
-   {
-    "type": "on_event",
-    "event": "own_save_succeeded",
-    "by": "self",
-    "against": [
+     "damage:lightning",
      "damage:thunder"
     ],
     "effects": [
      {
-      "type": "state",
-      "applies_to": "self",
-      "name": "storm_charged_thunder",
-      "label": "Tribulation-charged (thunder)",
-      "duration": "until_end_of_your_next_turn"
+      "type": "choose_effects",
+      "name": "Calamity Memory",
+      "count": 1,
+      "options": [
+       {
+        "label": "Lightning",
+        "effects": [
+         {
+          "type": "state",
+          "applies_to": "self",
+          "name": "storm_charged_lightning",
+          "label": "Tribulation-charged (lightning)",
+          "duration": "until_end_of_your_next_turn",
+          "ends": [
+           "storm_charged_thunder"
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Thunder",
+        "effects": [
+         {
+          "type": "state",
+          "applies_to": "self",
+          "name": "storm_charged_thunder",
+          "label": "Tribulation-charged (thunder)",
+          "duration": "until_end_of_your_next_turn",
+          "ends": [
+           "storm_charged_lightning"
+          ]
+         }
+        ]
+       }
+      ]
      }
     ]
    }
@@ -17182,7 +17399,10 @@
     "applies_to": "self",
     "duration": "until_end_of_turn",
     "rule": {
-     "jump_ft": 5
+     "jump_ft": {
+      "long": 15,
+      "high": 5
+     }
     }
    }
   ]
@@ -17334,7 +17554,7 @@
     "type": "on_event",
     "event": "initiative",
     "by": "self",
-    "self": "free_hand",
+    "self": "empty_handed",
     "effects": [
      {
       "type": "state",
@@ -17350,7 +17570,7 @@
     "type": "on_event",
     "event": "own_turn_start",
     "by": "self",
-    "self": "free_hand",
+    "self": "empty_handed",
     "effects": [
      {
       "type": "state",
@@ -17994,7 +18214,11 @@
    "requirement": null,
    "trigger_reading": {
     "kind": "damaged",
-    "self_only": true
+    "self_only": true,
+    "where": {
+     "actor": "not unseen",
+     "attack": true
+    }
    }
   },
   "cost": [
@@ -18634,46 +18858,61 @@
      {
       "type": "if_target_state",
       "states": [
-       "bears chimed"
+       [
+        "hears",
+        "kind beast"
+       ],
+       [
+        "hears",
+        "int 5"
+       ]
       ],
-      "effects": [],
-      "otherwise": [
+      "effects": [
        {
-        "type": "save",
-        "ability": "wis",
-        "dc": 13,
-        "applies_to": "target",
-        "on_fail": [
-         {
-          "type": "state",
-          "name": "chime_calm",
-          "label": "Calmed by the chime: no Reactions",
-          "applies_to": "target",
-          "duration": "until_start_of_your_next_turn",
-          "rule": {
-           "no_reactions": true
-          },
-          "expires_on": "START_OF_SOURCE_NEXT_TURN"
-         },
-         {
-          "type": "disadvantage",
-          "applies_to": "target",
-          "on": "its next attack roll",
-          "roll_target": {
-           "kind": "attack",
-           "next": true
-          },
-          "duration": "until_start_of_your_next_turn"
-         }
+        "type": "if_target_state",
+        "states": [
+         "bears chimed"
         ],
-        "on_success": [
+        "effects": [],
+        "otherwise": [
          {
-          "type": "mark",
-          "mark": "Chimed",
+          "type": "save",
+          "ability": "wis",
+          "dc": 13,
           "applies_to": "target",
-          "duration": {
-           "kind": "until_long_rest"
-          }
+          "on_fail": [
+           {
+            "type": "state",
+            "name": "chime_calm",
+            "label": "Calmed by the chime: no Reactions",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn",
+            "rule": {
+             "no_reactions": true
+            },
+            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           },
+           {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "on": "its next attack roll",
+            "roll_target": {
+             "kind": "attack",
+             "next": true
+            },
+            "duration": "until_start_of_your_next_turn"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "mark",
+            "mark": "Chimed",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_long_rest"
+            }
+           }
+          ]
          }
         ]
        }
@@ -18758,7 +18997,8 @@
    "concentration": false
   },
   "target": {
-   "kind": "enemy"
+   "kind": "enemy",
+   "text": "one creature you can see"
   },
   "effects": [
    {
@@ -19085,7 +19325,10 @@
    "requirement": null,
    "trigger_reading": {
     "kind": "attacked",
-    "self_only": true
+    "self_only": true,
+    "where": {
+     "actor": "not unseen"
+    }
    }
   },
   "cost": [
@@ -19632,7 +19875,10 @@
    "requirement": null,
    "trigger_reading": {
     "kind": "ally_drop_to_zero",
-    "range_ft": 60
+    "range_ft": 60,
+    "where": {
+     "subject": "not unseen"
+    }
    }
   },
   "cost": [
@@ -20835,6 +21081,11 @@
     "label": "Release the weights",
     "effects": [
      {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.rings_load"
+     },
+     {
       "type": "state",
       "name": "rings_released",
       "label": "Weights released: +15 Speed, triple jumps",
@@ -21131,14 +21382,31 @@
     "label": "End a poison or disease",
     "effects": [
      {
-      "type": "remove_condition",
-      "applies_to": "target",
-      "condition": "poisoned"
-     },
-     {
-      "type": "remove_condition",
-      "applies_to": "target",
-      "condition": "diseased"
+      "type": "choose_effects",
+      "name": "Cure",
+      "count": 1,
+      "options": [
+       {
+        "label": "Poison",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "poisoned"
+         }
+        ]
+       },
+       {
+        "label": "Disease",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "diseased"
+         }
+        ]
+       }
+      ]
      }
     ],
     "cost": [
@@ -21542,11 +21810,11 @@
             "name": "mountain_pinned",
             "label": "Pinned: Speed 0",
             "applies_to": "target",
-            "duration": "until_start_of_your_next_turn",
+            "duration": "until_start_of_next_turn",
             "rule": {
              "speed_zero": true
             },
-            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
            }
           ]
          }
@@ -21677,67 +21945,75 @@
      {
       "type": "if_target_state",
       "states": [
-       "friend"
+       "hears"
       ],
       "effects": [
        {
-        "type": "temp_hp",
-        "applies_to": "target",
-        "formula": "4*pb"
-       },
-       {
-        "type": "advantage",
-        "applies_to": "target",
-        "on": "attack rolls",
-        "roll_target": {
-         "kind": "attack"
-        },
-        "duration": "until_start_of_your_next_turn",
-        "expires_on": "START_OF_SOURCE_NEXT_TURN"
-       }
-      ],
-      "otherwise": [
-       {
         "type": "if_target_state",
         "states": [
-         "int 7"
+         "friend"
         ],
         "effects": [
          {
+          "type": "temp_hp",
+          "applies_to": "target",
+          "formula": "4*pb"
+         },
+         {
+          "type": "advantage",
+          "applies_to": "target",
+          "on": "attack rolls",
+          "roll_target": {
+           "kind": "attack"
+          },
+          "duration": "until_start_of_your_next_turn",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ],
+        "otherwise": [
+         {
           "type": "if_target_state",
           "states": [
-           "bears belled"
+           "int 7"
           ],
-          "effects": [],
-          "otherwise": [
+          "effects": [
            {
-            "type": "save",
-            "ability": "wis",
-            "applies_to": "target",
-            "on_fail": [
-             {
-              "type": "condition",
-              "condition": "charmed",
-              "applies_to": "target",
-              "duration": {
-               "kind": "minutes",
-               "amount": 1,
-               "concentration": true
-              },
-              "repeat_save": {
-               "ability": "WIS",
-               "when": "damaged"
-              }
-             }
+            "type": "if_target_state",
+            "states": [
+             "bears belled"
             ],
-            "on_success": [
+            "effects": [],
+            "otherwise": [
              {
-              "type": "mark",
-              "mark": "Belled",
+              "type": "save",
+              "ability": "wis",
               "applies_to": "target",
-              "duration": {
-               "kind": "until_long_rest"
-              }
+              "on_fail": [
+               {
+                "type": "condition",
+                "condition": "charmed",
+                "applies_to": "target",
+                "duration": {
+                 "kind": "minutes",
+                 "amount": 1,
+                 "concentration": true
+                },
+                "repeat_save": {
+                 "ability": "WIS",
+                 "when": "damaged"
+                }
+               }
+              ],
+              "on_success": [
+               {
+                "type": "mark",
+                "mark": "Belled",
+                "applies_to": "target",
+                "duration": {
+                 "kind": "until_long_rest"
+                }
+               }
+              ]
              }
             ]
            }
@@ -22186,7 +22462,7 @@
      {
       "type": "save",
       "ability": "dex",
-      "applies_to": "other_creatures_in_area",
+      "applies_to": "creatures_in_area",
       "on_fail": [
        {
         "type": "damage",
@@ -22446,7 +22722,8 @@
    "concentration": true
   },
   "target": {
-   "kind": "enemy"
+   "kind": "enemy",
+   "text": "one creature you can see"
   },
   "effects": [
    {
@@ -23505,14 +23782,31 @@
     "label": "End a poison or disease",
     "effects": [
      {
-      "type": "remove_condition",
-      "applies_to": "target",
-      "condition": "poisoned"
-     },
-     {
-      "type": "remove_condition",
-      "applies_to": "target",
-      "condition": "diseased"
+      "type": "choose_effects",
+      "name": "Cure",
+      "count": 1,
+      "options": [
+       {
+        "label": "Poison",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "poisoned"
+         }
+        ]
+       },
+       {
+        "label": "Disease",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "diseased"
+         }
+        ]
+       }
+      ]
      }
     ],
     "cost": [
@@ -24531,7 +24825,8 @@
    "concentration": false
   },
   "target": {
-   "kind": "any_creature"
+   "kind": "any_creature",
+   "text": "one creature you can see"
   },
   "effects": [
    {
@@ -25028,6 +25323,13 @@
     ],
     "profile": {
      "counts_as": "trigram gate"
+    },
+    "visual": {
+     "light": {
+      "bright_ft": 30,
+      "dim_ft": 30,
+      "magical": true
+     }
     }
    }
   ]
@@ -27384,7 +27686,8 @@
      }
     ]
    }
-  ]
+  ],
+  "use_limit": "once_per_turn"
  },
  "tianxia.treasure.wondrous.333.grandmother_s_pot_lid": {
   "activation": {
@@ -27414,7 +27717,8 @@
       "on": "against ranged attacks",
       "duration": "until_removed"
      }
-    ]
+    ],
+    "self": "free_hand"
    }
   ]
  },
@@ -27457,7 +27761,10 @@
    "trigger": null,
    "requirement": null,
    "button": true,
-   "free": true
+   "free": true,
+   "needs": [
+    "before attacks"
+   ]
   },
   "cost": [],
   "range": {
@@ -27554,7 +27861,7 @@
        "kind": "attack",
        "next": true
       },
-      "duration": "one_minute"
+      "duration": "until_removed"
      }
     ]
    }
@@ -27597,7 +27904,11 @@
   "activation": {
    "economy": "action",
    "trigger": null,
-   "requirement": null
+   "requirement": null,
+   "needs_target": [
+    "not self",
+    "hears"
+   ]
   },
   "cost": [],
   "range": {
@@ -29285,7 +29596,7 @@
    "requirement": null,
    "free": true,
    "trigger_reading": {
-    "kind": "starts_falling",
+    "kind": "descends",
     "self_only": true,
     "includes_self": true
    }
@@ -29310,6 +29621,13 @@
      "fall_damage_immune": true,
      "fall_lands_upright": true
     }
+   },
+   {
+    "type": "rider_step",
+    "applies_to": "self",
+    "distance_ft": "2*trigger_damage",
+    "no_oa": true,
+    "label": "Glide"
    }
   ]
  },
@@ -29624,7 +29942,8 @@
       "flat": 2,
       "duration": "until_removed"
      }
-    ]
+    ],
+    "self": "free_hand"
    }
   ]
  },
@@ -29672,7 +29991,8 @@
      "types": [
       "lightning"
      ]
-    }
+    },
+    "any_subject": true
    }
   },
   "cost": [],
@@ -29689,7 +30009,8 @@
     "type": "redirect_damage_to_self"
    }
   ],
-  "free": true
+  "free": true,
+  "allow_self_source": true
  },
  "tianxia.treasure.wondrous.426.skin_that_snake_auntie_left": {
   "activation": {
@@ -29983,7 +30304,10 @@
    "free": true,
    "trigger_reading": {
     "kind": "damaged",
-    "self_only": true
+    "self_only": true,
+    "where": {
+     "attack": true
+    }
    }
   },
   "cost": [],
@@ -30092,7 +30416,10 @@
   "activation": {
    "economy": "action",
    "trigger": null,
-   "requirement": null
+   "requirement": null,
+   "needs": [
+    "empty_handed"
+   ]
   },
   "cost": [],
   "range": {
@@ -30179,7 +30506,7 @@
     "inside": [
      {
       "id": "ember",
-      "who": "hostile",
+      "who": "any",
       "kinds": [
        "ghost",
        "undead"
