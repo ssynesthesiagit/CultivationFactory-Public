@@ -691,99 +691,51 @@ class CombatService:
     def _candidate_for_click(self, session: Gate4PersistentSession, candidate_id: str, *,
                              decision_id: str | None = None, state_version: int | None = None,
                              actor_id: str | None = None, target_ids: tuple[str, ...] | None = None,
-                             destination: Any = None):
-        """The one row of the legal menu carrying ``candidate_id``, or None when the menu does not hold it.
-
-        The single-candidate twin of ``_legal_candidates``: same cache keys
-        (``_candidate_keys``) and the same progress guard, but when the
-        cached menu for this exact state is absent the row is regenerated for
-        this intent alone (``Gate4ControllerEngine.candidate_for_click``,
-        which prunes generation by the intent's identity hints and applies
-        the engine's one per-row filter predicate) instead of building the
-        whole menu. Only a miss (a stale or illegal click) reads the full
-        menu, because the empty-menu recovery rescue is decided there and
-        nowhere else: the clicked id is matched against those exact rows. A
-        hit never writes the derived candidate/availability entries; the next
-        full menu read still builds and caches them. The returned row is the
-        native candidate; callers compare it with the full menu's row field
-        for field.
-        """
-        key, candidate_key, availability_key, query_key, routes_key, table_routes, lazy = \
-            self._candidate_keys(session)
-        engine = session.engine
-        if key is not None:
-            hit = self._derived_get(key, candidate_key)
-            if hit is not None:
-                if table_routes:
-                    engine._cf_menu_routes = self._derived_get(key, routes_key) or ()
-                engine._cf_availability = self._derived_get(key, availability_key)
-                row = next((c for c in hit if c.candidate_id == candidate_id), None)
-                if row is not None:
-                    return row
-                # The warm menu does not hold this id; the row may still be a
-                # native cell the guarded menu omits (the table's legacy/clipboard
-                # acceptance). Regenerate just this candidate natively, under
-                # the same progress guard as the cold path below, so a warm
-                # and a cold click agree on the row.
-                row = self._native_candidate_for_click(engine, candidate_id, decision_id=decision_id,
-                                                       state_version=state_version, actor_id=actor_id,
-                                                       target_ids=target_ids, destination=destination)
-                if row is None:
-                    return None
-                from .turn_progress import narrow
-                if narrow(session, (row,), verified_records=session.mechanical._records) != (row,):
-                    return None
-                return row
-            expanded = self._derived_get(key, ('expanded', candidate_id))
-            if expanded is not None:
-                return expanded
-        # No warm menu for this state: regenerate the one clicked candidate.
-        # The table's route summaries are presentation rows, never legality;
-        # native generation decides this row, exactly as the full menu's
-        # native pass does when no cached query exists. Do not wrap in
-        # placement_query(): candidate_for_click binds placement-picker roots
-        # under placement_menu.query() itself and must also regenerate concrete
-        # CELL rows (composed actions, expanded cells, legacy exact-cell ids).
-        row = engine.candidate_for_click(candidate_id, decision_id=decision_id,
-                                         state_version=state_version, actor_id=actor_id,
-                                         target_ids=target_ids, destination=destination)
-        if row is None:
-            # A miss is stale or illegal, so this is the one place a click
-            # pays for the full menu. That menu is also the only place that
-            # decides the empty-menu rescue (a live table whose plug-ins
-            # narrowed every native row away keeps its system bookkeeping
-            # choice, setup or End Turn). Matching the click against those
-            # exact rows keeps a cold click and the warm menu agreeing: a
-            # vetoed End Turn is refused while another action stays legal,
-            # and the rescue row is accepted only when the menu is empty.
-            return next((c for c in self._legal_candidates(session)
-                         if c.candidate_id == candidate_id
-                         and (decision_id is None or c.decision_id == decision_id)
-                         and (state_version is None or c.state_version == state_version)), None)
+                             destination=None, source=None):
+        """Use an issued row or regenerate only the quoted action at its chosen square."""
+        from . import lazy_menu, placement_menu
+        from .gate2_engine import SYSTEM_TURN
+        from .read_queries import candidate_pass
         from .turn_progress import narrow
-        if narrow(session, (row,), verified_records=session.mechanical._records) != (row,):
-            return None
-        # The full menu distinguishes teleport heights by label only; the
-        # clicked row carries the same identity, destination and metadata
-        # either way, so no list-wide labelling is needed here.
-        return row
 
-    def _native_candidate_for_click(self, engine, candidate_id: str, *, decision_id=None,
-                                    state_version=None, actor_id=None, target_ids=None, destination=None):
-        """One native row for ``candidate_id`` outside the guarded menu, destination cells only.
-
-        The table's legacy/clipboard acceptance: exact native cell ids the
-        guarded player menu omits (for example a shape on the actor's own
-        square) stay clickable. Same regeneration and per-row predicate as
-        the click check; the destination requirement matches the table's
-        existing native-cell search.
-        """
-        row = engine.candidate_for_click(candidate_id, decision_id=decision_id,
-                                         state_version=state_version, actor_id=actor_id,
-                                         target_ids=target_ids, destination=destination)
-        if row is None or row.destination is None:
+        engine = session.engine
+        key, name, *_ = self._candidate_keys(session)
+        if key is not None:
+            row = self._derived_get(key, ('expanded', candidate_id))
+            if row is not None:
+                return row
+            rows = self._derived_get(key, name) or ()
+            row = next((c for c in rows if c.candidate_id == candidate_id), None)
+            if row is not None:
+                return row
+        actor = engine.deciding_actor()
+        if actor is None:
             return None
-        return row
+        at = Position.model_validate(destination) if destination is not None else None
+        action = engine.action_catalog.get(source)
+        cell = action and action.target_kind == "CELL"
+        wall = cell and ((action.parameters.get("typed") or {}).get("zone_spec") or {}).get("wall")
+        with candidate_pass(engine), lazy_menu.query(False):
+            if target_ids is not None or (at is not None and not wall and (cell or not action)):
+                hint = ActionIntent(intent_id='intent:click', candidate_id=candidate_id,
+                    decision_id=decision_id, state_version=state_version, actor_id=actor_id or actor.entity_id,
+                    target_ids=target_ids or (), destination=at)
+                # A service preview already quotes a full intent. Table clicks quote the source.
+                rows = (engine.candidates_for_intent(hint) if target_ids is not None else
+                        engine._generate_legal_candidates(hint, sources=frozenset((source,))))
+            elif cell and at is None:
+                with placement_menu.query():
+                    rows = engine._generate_legal_candidates(sources=frozenset((source,)))
+            else:
+                rows = engine.action_candidates_for_sources((source,))
+        row = next((c for c in rows if c.candidate_id == candidate_id), None)
+        if row is None and source == SYSTEM_TURN:
+            return next((c for c in self._legal_candidates(session) if c.candidate_id == candidate_id), None)
+        if row is not None and narrow(session, (row,), verified_records=session.mechanical._records):
+            if key is not None:
+                self._derived_put(key, ('expanded', candidate_id), row)
+            return row
+        return None
 
     def decision_header(self, match_id: str, session: Gate4PersistentSession) -> dict[str, Any] | None:
         """The table's identity-only decision document, or None when the full menu is required.
@@ -2322,6 +2274,12 @@ class CombatService:
                 status_code=422,
             )
 
+    @staticmethod
+    def _landing(engine, exact):
+        from .paid_relocation import chooses_landing
+        if exact and exact[0].metadata.get("teleport") and chooses_landing(engine.action_catalog[exact[0].source_definition_id]):
+            return exact[0]
+
     def _reaction_provider(
         self,
         engine: Gate4ControllerEngine,
@@ -2329,7 +2287,7 @@ class CombatService:
         metadata: dict[str, Any],
         supplied_reactions: tuple[ReactionDecision, ...],
         *,
-        menu_probe: Any = None,
+        menu_probe: Any = None, landing=None,
     ):
         """The reaction provider shared by preview (on a clone) and commit (on the live engine).
 
@@ -2356,6 +2314,7 @@ class CombatService:
         records: list[dict[str, Any]] = []
 
         def provider(request: dict[str, Any]):
+            nonlocal landing
             from .reaction_trigger import contextual_request
 
             request = contextual_request(engine, request)
@@ -2363,6 +2322,12 @@ class CombatService:
             context = build_reaction_context(engine, policy, request)
             key = (context.checkpoint, context.reactor_id, context.reaction_source_id)
             mode = self._mode_for_actor(metadata, session, context.reactor_id)
+            if (landing is not None and context.reactor_id == landing.actor_id
+                    and context.reaction_source_id == "choice:needle.teleport_destination" and key not in supplied):
+                from .needle import cell_id
+                supplied[key] = ReactionDecision(checkpoint=context.checkpoint, reactor_id=context.reactor_id,
+                    reaction_source_id=context.reaction_source_id, selection="USE", option_ids=(cell_id(landing.destination),))
+                landing = None
             if key in supplied:
                 decision = supplied[key]
                 self._validate_supplied(context, decision)
@@ -2404,7 +2369,7 @@ class CombatService:
     ) -> dict[str, Any]:
         probe = self._clone_engine(self.source_root, session.engine)
         provider, supplied, resolved, records = self._reaction_provider(
-            probe, session, metadata, supplied_reactions, menu_probe=_menu_probe)
+            probe, session, metadata, supplied_reactions, menu_probe=_menu_probe, landing=self._landing(probe, exact))
 
         from .placement_menu import CHOICE as PLACEMENT_CHOICE, bind_preview_aim
 
@@ -2619,7 +2584,7 @@ class CombatService:
                             base_intent = base_intent.model_copy(update={
                                 "placement_destination": Position.model_validate(cell)})
             provider, _supplied, resolved, records = self._reaction_provider(
-                session.engine, session, metadata, reactions)
+                session.engine, session, metadata, reactions, landing=self._landing(session.engine, exact))
             from .placement_menu import bind_preview_aim
             executing_intent = base_intent.model_copy(update={"reaction_decisions": ()})
             bound: list[Position] = []

@@ -4,6 +4,7 @@ These tests exercise attack effects across several carried weapons. Prepare the
 requested weapon through ordinary free equipment actions; never release a hold,
 drop a shield, change hand counts, or bypass an eligibility hook.
 """
+from tests.table_act_support import row_aim
 from combat.gate2_runtime_models import ActionIntent
 from combat.carry import weapon_allowed, weapon_requirement
 
@@ -29,7 +30,7 @@ def ready_table_weapon(table, match_id, source):
                                        if grip["weapon"] != identity and not grip["held"]), None)
         assert candidate is not None, "No legal equipment action can ready the requested weapon"
         result = table.act(match_id, candidate.candidate_id, candidate.decision_id,
-                           candidate.state_version, state["last_sequence"])
+                           candidate.state_version, state["last_sequence"], **row_aim(candidate))
         assert result["status"] == "COMMITTED"
     raise AssertionError("The requested weapon was not ready after legal equipment actions")
 

@@ -1,4 +1,5 @@
 """Real table-action transport shared by R10 consent and lifetime regressions."""
+from tests.table_act_support import row_aim
 from contextlib import contextmanager
 from combat.gate4_engine import Gate4ControllerEngine
 from tests.h1_support import script
@@ -40,7 +41,7 @@ def cast_sender(combat, table, mid, name, *, at=None, target=None, contains=""):
                   and (target is None or target in c.target_ids)]
     assert candidates, (name, contains, at, target)
     c = min(candidates, key=lambda c: len(c.display_name))
-    return lambda answers=(): table.act(mid, c.candidate_id, c.decision_id, c.state_version, state["last_sequence"], list(answers))
+    return lambda answers=(): table.act(mid, c.candidate_id, c.decision_id, c.state_version, state["last_sequence"], list(answers), **row_aim(c))
 
 
 def answer(prompt, option=None, use=True):

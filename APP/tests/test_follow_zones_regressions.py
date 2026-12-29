@@ -20,6 +20,7 @@ The two authority/compiler checks separately pin the data that enables following
 
 from __future__ import annotations
 
+from tests.table_act_support import menu_aim
 import copy
 import json
 
@@ -105,7 +106,7 @@ def press(table, mid, label, *, target=None, at=None):
                   if (target is None or target in (o.get("target_ids") or []))
                   and (at is None or o.get("destination") == at))
     return table.act(mid, option["candidate_id"], menu["decision_id"], menu["state_version"],
-                     state["last_sequence"], [])
+                     state["last_sequence"], [], **menu_aim(menu, option['candidate_id']))
 
 
 def step(table, mid, x, y):
@@ -114,7 +115,7 @@ def step(table, mid, x, y):
     menu = state["menu"]
     move = next(m for m in menu["moves"] if m["destination"] == {"x": x, "y": y})
     return table.act(mid, move["candidate_id"], menu["decision_id"], menu["state_version"],
-                     state["last_sequence"], [])
+                     state["last_sequence"], [], source='system:combat.movement', destination=move['destination'])
 
 
 def pair(engine):
@@ -160,7 +161,7 @@ def send(table, mid, label, *, target=None):
     group = next(g for g in menu["actions"] if g["label"] == label)
     option = next(o for o in group["options"] if target is None or o.get("target_ids") == [target])
     return lambda answers: table.act(mid, option["candidate_id"], menu["decision_id"], menu["state_version"],
-                                    state["last_sequence"], answers)
+                                    state["last_sequence"], answers, **menu_aim(menu, option['candidate_id']))
 
 
 def _walk(table, mid, goal):
@@ -171,7 +172,7 @@ def _walk(table, mid, goal):
     move = min(menu["moves"],
                key=lambda m: (max(abs(m["destination"]["x"] - goal[0]), abs(m["destination"]["y"] - goal[1])),
                               -abs(m["destination"]["x"] - start["x"]) - abs(m["destination"]["y"] - start["y"])))
-    table.act(mid, move["candidate_id"], menu["decision_id"], menu["state_version"], state["last_sequence"])
+    table.act(mid, move["candidate_id"], menu["decision_id"], menu["state_version"], state["last_sequence"], source='system:combat.movement', destination=move['destination'])
     return (move["destination"]["x"], move["destination"]["y"])
 
 
@@ -391,7 +392,7 @@ def test_crushing_field_cannot_be_placed_inside_the_arena_pillar(tmp_path):
     group = next(g for g in menu["actions"] if g["label"] == "Crushing Field")
     # Lazy placement: the placeholder has no square, so ask the map choice which origins it offers.
     probe = table.act(mid, group["options"][0]["candidate_id"], menu["decision_id"], menu["state_version"],
-                      state["last_sequence"], [])
+                      state["last_sequence"], [], source=group['source_definition_id'], destination=group['options'][0].get('destination'))
     assert probe["status"] == "REACTION_REQUIRED", probe
     assert probe["reaction"]["context"]["reaction_source_id"] == CHOICE, probe
     offered = {o["id"] for o in probe["reaction"]["choice"]["options"]}
@@ -616,7 +617,7 @@ def test_unseen_fear_source_allows_approach_commit_and_reload(tmp_path, ai, frig
     else:
         state = table.state(mid)
         menu = state['menu']
-        result = table.act(mid, cid, menu['decision_id'], menu['state_version'], state['last_sequence'], [])
+        result = table.act(mid, cid, menu['decision_id'], menu['state_version'], state['last_sequence'], [], **menu_aim(menu, cid))
     assert result['status'] == 'COMMITTED'
     loaded = _h15_reload(combat, mid)
     actor = loaded.state.actors[_H15_LEFT]
@@ -644,7 +645,7 @@ def test_haft_guard_parked_reduction_commits_and_reloads(tmp_path):
     before = _w2_reload(tmp_path, mid).state.actors[_W2_OWNER].current_hp
     c = candidate(combat, mid, 'Melee Blow', target=_W2_OWNER)
     try:
-        prompts = settle(table, mid, c.candidate_id, picks={f'reaction:typed.{HAFT}:mode:0': 'first'})
+        prompts = settle(table, mid, c, picks={f'reaction:typed.{HAFT}:mode:0': 'first'})
     except CombatServiceError as exc:
         raise AssertionError(exc.to_dict()) from exc
     engine = _w2_reload(tmp_path, mid)
@@ -707,7 +708,7 @@ def test_invisible_archer_is_not_disadvantaged_by_unseeing_adjacent_enemies(tmp_
     group = next(g for g in state["menu"]["actions"] if talent in g["source_definition_id"])
     own = next(o for o in group["options"] if _H6_LEFT in o["target_ids"])
     assert table.act(match_id, own["candidate_id"], state["menu"]["decision_id"],
-                     state["menu"]["state_version"], state["last_sequence"])["status"] == "COMMITTED"
+                     state["menu"]["state_version"], state["last_sequence"], **menu_aim(state['menu'], own['candidate_id']))["status"] == "COMMITTED"
     for _ in range(12):
         if table.state(match_id)["menu"]["actor_id"] == _H6_RIGHT:
             break
@@ -731,7 +732,7 @@ def test_invisible_archer_is_not_disadvantaged_by_unseeing_adjacent_enemies(tmp_
                  and "#" not in group["source_definition_id"])
     option = next(option for option in group["options"] if _H6_RIGHT in option["target_ids"])
     assert table.act(match_id, option["candidate_id"], state["menu"]["decision_id"],
-                     state["menu"]["state_version"], state["last_sequence"])["status"] == "COMMITTED"
+                     state["menu"]["state_version"], state["last_sequence"], **menu_aim(state['menu'], option['candidate_id']))["status"] == "COMMITTED"
 
     loaded = CombatService(combat.source_root, tmp_path)._load_session(match_id)
     attacker = loaded.engine.state.actors[_H6_LEFT]

@@ -41,7 +41,7 @@ def checks(metadata, *, ability='WIS', skill='Perception', damage=None, area=Non
 def cast(combat, table, mid):
     e = combat._load_session(mid).engine
     before = e.state.actors[OWNER].resources['resource:core.qi']
-    settle(table, mid, candidate(combat, mid, 'Dampen Sound', at=(3, 6)).candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Dampen Sound', at=(3, 6)))
     assert combat._load_session(mid).engine.state.actors[OWNER].resources['resource:core.qi'] == before - 1
 
 
@@ -58,7 +58,7 @@ def test_dampen_exterior_hearing_requires_inside_source(tmp_path, senses, source
     cast(combat, table, mid)
     assert reload(tmp_path, mid).state.zones
     turn(table, mid, ALLY)
-    settle(table, mid, candidate(combat, mid, 'Scene check').candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Scene check'))
     events = [v for v in reload(tmp_path, mid).events if v.event_type == 'CHECK_ROLLED' and 'sound_scene' in v.source_definition_id]
     assert events[-1].payload['actor']['mode'] == expected
     assert events[-1].payload['check_metadata'] == metadata
@@ -72,7 +72,7 @@ def test_dampen_quiet_movement_is_not_broad_stealth(tmp_path, issues, inside, ex
                                  bundle_transform=checks(metadata, ability='DEX', skill='Stealth'), ask=False)
     cast(combat, table, mid)
     turn(table, mid, ALLY)
-    settle(table, mid, candidate(combat, mid, 'Scene check').candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Scene check'))
     events = [v for v in reload(tmp_path, mid).events if v.event_type == 'CHECK_ROLLED' and 'sound_scene' in v.source_definition_id]
     assert events[-1].payload['actor']['mode'] == expected
 
@@ -101,7 +101,7 @@ def test_dampen_entire_source_recipient_thunder_geometry(tmp_path, source_at, ta
     cast(combat, table, mid)
     turn(table, mid, ALLY)
     before = reload(tmp_path, mid).state.actors[target].current_hp
-    settle(table, mid, candidate(combat, mid, 'Thunder delivery', target=target).candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Thunder delivery', target=target))
     e = reload(tmp_path, mid)
     assert before - e.state.actors[target].current_hp == 20 - (e.state.actors[OWNER].proficiency_bonus if reduced else 0)
 
@@ -113,7 +113,7 @@ def test_dampen_entire_area_not_just_recipient(tmp_path, area, reduced):
     cast(combat, table, mid)
     turn(table, mid, ALLY)
     before = reload(tmp_path, mid).state.actors[OWNER].current_hp
-    settle(table, mid, candidate(combat, mid, 'Thunder delivery', at=(3, 6)).candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Thunder delivery', at=(3, 6)))
     e = reload(tmp_path, mid)
     damage = [v for v in e.events if v.event_type == 'DAMAGE_COMMITTED'
               and v.actor_id == ALLY and OWNER in v.target_ids
@@ -131,13 +131,13 @@ def test_dampen_concentration_ends_all_check_consumers(tmp_path):
     combat, table, mid = fixture(tmp_path, [DAMPEN], bundle_transform=setup, ask=False)
     cast(combat, table, mid)
     turn(table, mid, FOE)
-    settle(table, mid, candidate(combat, mid, 'Thunder delivery', target=OWNER).candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Thunder delivery', target=OWNER))
     e = reload(tmp_path, mid)
     assert any(v.event_type == 'CONCENTRATION_ENDED' for v in e.events)
     assert not any(zone.active for zone in e.state.zones.values())
     turn(table, mid, OWNER)
     turn(table, mid, FOE)
-    settle(table, mid, candidate(combat, mid, 'Scene check').candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Scene check'))
     events = [v for v in reload(tmp_path, mid).events if v.event_type == 'CHECK_ROLLED' and 'sound_scene' in v.source_definition_id]
     assert events[-1].payload['actor']['mode'] == 'NORMAL'
 
@@ -156,7 +156,7 @@ def test_dampen_one_minute_deadline_retires_zone_and_quiet_bonus(tmp_path):
     assert not any(z.active for z in e.state.zones.values())
     assert start + 10 <= e.state.round_number <= start + 11
     turn(table, mid, ALLY)
-    settle(table, mid, candidate(combat, mid, 'Scene check').candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Scene check'))
     check = next(v for v in reversed(reload(tmp_path, mid).events) if v.event_type == 'CHECK_ROLLED' and 'sound_scene' in v.source_definition_id)
     assert check.payload['actor']['mode'] == 'NORMAL'
 
@@ -188,7 +188,7 @@ def test_dampen_standing_thunder_uses_live_source_zone_geometry(tmp_path, size, 
         bundle_transform=setup, ask=False)
     cast(combat, table, mid)
     turn(table, mid, ALLY)
-    settle(table, mid, candidate(combat, mid, 'Standing Thunder field', at=(3, 5)).candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Standing Thunder field', at=(3, 5)))
     before = reload(tmp_path, mid).state.actors[FOE].current_hp
     turn(table, mid, FOE)
     e = reload(tmp_path, mid)

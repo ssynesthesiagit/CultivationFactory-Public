@@ -80,7 +80,7 @@ def setup(tmp_path,kind,initial=1,stage='Awakened',opposing_foundation=False, ex
     return fixture(tmp_path,[],seed='A2GFOU3-'+kind,owner_bundle=owner_bundle(kind,initial,stage),bundle_transform=delivery)
 
 def use(combat,table,mid,name,target=None, *, picks=None):
-    return settle(table,mid,candidate(combat,mid,name,target=target).candidate_id, picks=picks)
+    return settle(table,mid,candidate(combat,mid,name,target=target), picks=picks)
 
 def pool(kind):
     return 'resource:foundation.'+GROUPS[kind][1].lower().replace('-','_').replace(' ','_')

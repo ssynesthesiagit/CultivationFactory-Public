@@ -263,7 +263,7 @@ def test_paid_damage_row_does_not_break_attack_declaration(tmp_path):
             seal(bundle)
     combat, table, mid = fixture(tmp_path, [], ask=False, bundle_transform=prepare)
     turn(table, mid, FOE)
-    settle(table, mid, candidate(combat, mid, 'Attack probe', target=OWNER).candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Attack probe', target=OWNER))
     engine = reload(tmp_path, mid)
     assert any(event.event_type == 'REACTION_RESOLVED'
                and event.source_definition_id == 'test:early_guard'

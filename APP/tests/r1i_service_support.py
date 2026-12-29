@@ -1,4 +1,5 @@
 """Real portable-character table harness for rider integration regressions."""
+from tests.table_act_support import act, menu_aim
 import json
 from combat.factory_compiler import compile_character
 from combat.gate4_adapters import ManualControllerAdapter
@@ -65,8 +66,7 @@ def fixture(tmp_path, talents, *, foe_ac=14, seed="R1I-SERVICE", owner_dc=50, ow
     def send(cid, answers=(), auto=False):
         if auto:
             return table.auto_step(mid, 0, list(answers))
-        menu = table.state(mid)["menu"]
-        return table.act(mid, cid, menu["decision_id"], menu["state_version"], 0, list(answers))
+        return act(table, mid, cid, answers)
     def commit(cid):
         answers = []
         for _ in range(16):
@@ -146,7 +146,7 @@ def place(table, mid, label, destination, reactions=()):
     answers = list(reactions)
     for _ in range(8):
         result = table.act(mid, option["candidate_id"], menu["decision_id"], menu["state_version"],
-                           state["last_sequence"], answers)
+                           state["last_sequence"], answers, **menu_aim(menu, option['candidate_id']))
         if result["status"] == "COMMITTED":
             return result
         assert result["status"] == "REACTION_REQUIRED", result

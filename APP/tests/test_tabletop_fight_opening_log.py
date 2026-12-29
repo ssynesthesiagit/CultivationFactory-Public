@@ -230,7 +230,7 @@ def test_the_opening_and_its_cursor_are_served_over_http(tmp_path):
         view = client.get(f"/api/tabletop/matches/{mid}/state?include_menu=true", headers=headers).json()
         menu = view["menu"]
         committed = client.post(f"/api/tabletop/matches/{mid}/act", headers=headers, json={
-            "candidate_id": menu["end_turn"], "decision_id": menu["decision_id"],
+            "candidate_id": menu["end_turn"], "source": "system:combat.turn", "decision_id": menu["decision_id"],
             "state_version": menu["state_version"], "after": body["last_sequence"], "reactions": []})
         assert committed.status_code == 200, committed.text
         assert committed.json()["status"] == "COMMITTED"

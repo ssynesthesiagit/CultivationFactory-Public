@@ -10,6 +10,7 @@ module. ``ROOT`` and ``act`` are re-exported here because hunt6 importers
 also took them from that module; their homes are tests.h1_support and
 tests.lock2_support respectively.
 """
+from tests.table_act_support import menu_aim
 import json
 
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
@@ -68,7 +69,7 @@ def answer_action(table, mid, source, pick=None):
     cid = next(g["options"][0]["candidate_id"] for g in menu["actions"] if source in g["source_definition_id"])
     answers = []
     for _ in range(12):
-        result = table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], answers)
+        result = table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], answers, **menu_aim(menu, cid))
         if result["status"] == "COMMITTED":
             return result
         prompt = result["reaction"]

@@ -165,7 +165,7 @@ def test_assisted_real_table_commit_reload_preserves_mode_and_menu(tmp_path, mon
     # A real table commit, followed by a new service and disk reload. The
     # existing controller mode persists; rankings remain read-only metadata.
     result = table.act(match["match_id"], menu["end_turn"], menu["decision_id"],
-                       menu["state_version"], state["last_sequence"])
+                       menu["state_version"], state["last_sequence"], source='system:combat.turn')
     reloaded = TabletopService(CombatService(root, tmp_path), tmp_path).state(match["match_id"])
     assert reloaded["last_sequence"] == result["state"]["last_sequence"]
     assert reloaded["menu"]["turn_mode"] == "Assisted"

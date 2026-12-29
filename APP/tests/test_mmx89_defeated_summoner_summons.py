@@ -6,6 +6,7 @@ The generic owner-defeat seam is tested separately with synthetic source metadat
 that test is not authority to opt any printed ability into the policy.
 """
 
+from tests.table_act_support import menu_aim
 import json
 
 
@@ -59,7 +60,7 @@ def table_fixture(tmp_path, *, owner_hp=1, abilities=None, plan=None, seed="MMX8
         answers = []
         for _ in range(16):
             menu = table.state(mid)["menu"]
-            result = table.act(mid, candidate_id, menu["decision_id"], menu["state_version"], 0, list(answers))
+            result = table.act(mid, candidate_id, menu["decision_id"], menu["state_version"], 0, list(answers), **menu_aim(menu, candidate_id))
             if result["status"] == "COMMITTED":
                 return result
             assert result["status"] == "REACTION_REQUIRED", result

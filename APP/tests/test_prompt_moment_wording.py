@@ -8,6 +8,7 @@ The engine raises a trigger *kind* and the builder reads it as the change it des
 table serves every ability: healed / damaged / moved / targeted, whether the creature caused it or
 another did, and whether the healing or action is known or missing.
 """
+from tests.table_act_support import menu_aim
 import pytest
 
 from combat.decision_text import trigger_text
@@ -327,7 +328,7 @@ def answer(table, mid, result, source=HOLD):
     state, menu = result["state"], result["state"]["menu"]
     cid = next(g["options"][0]["candidate_id"] for g in menu["actions"] if g["source_definition_id"] == source)
     return table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"],
-                     [{**prompt["context"], "selection": "USE"}])
+                     [{**prompt["context"], "selection": "USE"}], **menu_aim(menu, cid))
 
 
 def test_multi_damage_prompt_at_the_table_names_the_damager_and_commits(tmp_path, monkeypatch):
@@ -398,7 +399,7 @@ def test_unbroken_pursuit_moves_reactor_closer_without_opportunity_attack(tmp_pa
         state = table.state(mid)
         menu = state["menu"]
         cid = action_group(menu, HOLD)["options"][0]["candidate_id"]
-        result = table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], answers)
+        result = table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], answers, **menu_aim(menu, cid))
         if result["status"] == "COMMITTED":
             break
         assert result["status"] == "REACTION_REQUIRED", result

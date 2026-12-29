@@ -3,6 +3,7 @@
 Synthetic saves live only in pytest's disk-backed task directory. Historical
 bundles retain their stored +3; new bundles read the owner's current +5 rule.
 """
+from tests.table_act_support import row_aim
 import pytest
 
 from combat.factory_compiler import compile_character
@@ -58,7 +59,7 @@ def test_qi_armor_table_commit_reload_and_next_turn_expiry(tmp_path, monkeypatch
 
     def submit(reactions):
         return table.act(mid, candidate.candidate_id, state["menu"]["decision_id"],
-                         state["menu"]["state_version"], state["last_sequence"], reactions)
+                         state["menu"]["state_version"], state["last_sequence"], reactions, **row_aim(candidate))
 
     result = submit([])
     if result["status"] == "REACTION_REQUIRED":

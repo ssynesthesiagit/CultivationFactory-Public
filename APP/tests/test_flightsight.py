@@ -1,4 +1,5 @@
 """Physical flight routes and perception, including persisted table decisions."""
+from tests.table_act_support import row_aim
 import pytest
 
 from combat import flight, senses, target_knowledge
@@ -72,14 +73,14 @@ def test_table_fog_creature_and_ai_sight_use_height_after_commit_and_cold_reload
         if state["menu"]["actor_id"] == viewer_id:
             break
         menu = state["menu"]
-        assert table.act(mid, menu["end_turn"], menu["decision_id"], menu["state_version"], state["last_sequence"])["status"] == "COMMITTED"
+        assert table.act(mid, menu["end_turn"], menu["decision_id"], menu["state_version"], state["last_sequence"], source='system:combat.turn')["status"] == "COMMITTED"
     state = table.state(mid, fog=True)
     visible_on_ground = obstacle == (10, 20)
     assert ([5, 3] in state["fog_perception"][viewer_id]["cells"]) == visible_on_ground
     assert (target_id in state["fog_perception"][viewer_id]["creatures"]) == visible_on_ground
     engine = combat._load_session(mid).engine
     move = next(c for c in engine.legal_candidates() if c.kind == "MOVE" and c.destination == p(2, 3, 6))
-    assert table.act(mid, move.candidate_id, move.decision_id, move.state_version, table.state(mid)["last_sequence"])["status"] == "COMMITTED"
+    assert table.act(mid, move.candidate_id, move.decision_id, move.state_version, table.state(mid)["last_sequence"], **row_aim(move))["status"] == "COMMITTED"
     fresh_combat = CombatService(ROOT, tmp_path)
     fresh = TabletopService(fresh_combat, tmp_path).state(mid, fog=True)
     loaded = fresh_combat._load_session(mid)
@@ -126,7 +127,7 @@ def test_table_descent_uses_short_projection_in_menu_commit_and_reload(tmp_path)
         menu = state["menu"]
         if menu["actor_id"] == viewer_id:
             break
-        assert table.act(mid, menu["end_turn"], menu["decision_id"], menu["state_version"], state["last_sequence"])["status"] == "COMMITTED"
+        assert table.act(mid, menu["end_turn"], menu["decision_id"], menu["state_version"], state["last_sequence"], source='system:combat.turn')["status"] == "COMMITTED"
     engine = combat._load_session(mid).engine
     move = next(c for c in engine.legal_candidates() if c.kind == "MOVE" and c.destination == p(5, 4))
     path = move.canonical_path
@@ -136,7 +137,7 @@ def test_table_descent_uses_short_projection_in_menu_commit_and_reload(tmp_path)
     option = next(o for o in state["menu"]["moves"] if o["candidate_id"] == move.candidate_id)
     assert option["cost_ft"] == 30
     assert option["path"] == [cell.model_dump(mode="json") for cell in path]
-    assert table.act(mid, move.candidate_id, move.decision_id, move.state_version, state["last_sequence"])["status"] == "COMMITTED"
+    assert table.act(mid, move.candidate_id, move.decision_id, move.state_version, state["last_sequence"], **row_aim(move))["status"] == "COMMITTED"
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
     assert loaded.engine.state.actors[viewer_id].position == p(5, 4)
     event = next(e for e in reversed(loaded.engine.events) if e.event_type == "MOVEMENT_COMMITTED")

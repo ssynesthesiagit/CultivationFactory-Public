@@ -1,4 +1,5 @@
 """Synthetic persisted tables for hunt 15; no private characters or live data."""
+from tests.table_act_support import menu_aim
 import copy
 import json
 
@@ -61,7 +62,7 @@ def act(table, mid, source, answers=(), *, target_id=None):
         o["candidate_id"] for g in menu["actions"]
         if g["label"] == source or g["source_definition_id"].endswith(source) for o in g["options"]
         if target_id is None or target_id in o.get("target_ids", []))
-    return table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], list(answers))
+    return table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], list(answers), **menu_aim(menu, cid))
 
 
 def turn(table, mid, aid):

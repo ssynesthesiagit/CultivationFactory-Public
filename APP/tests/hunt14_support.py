@@ -1,4 +1,5 @@
 """Public synthetic table fixtures reproducing hunt14's seeded path probes."""
+from tests.table_act_support import menu_aim
 import json
 from pathlib import Path
 
@@ -68,7 +69,7 @@ def act(table, mid, needle, target=None, *, selection="USE", option=None, auto=F
         else:
             group = next(g for g in menu["actions"] if needle in g["source_definition_id"])
             cid = next(o["candidate_id"] for o in group["options"] if target is None or target in o["target_ids"])
-        call = lambda answers: table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], answers)
+        call = lambda answers: table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], answers, **menu_aim(menu, cid))
     try:
         answers, prompts = [], []
         for _ in range(20):

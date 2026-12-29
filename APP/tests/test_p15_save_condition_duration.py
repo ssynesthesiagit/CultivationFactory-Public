@@ -9,6 +9,7 @@ The Heaven's Roar row is the mixed-duration counterexample: its Deafened row's
 evidence also mentions a separate, shorter Concentration disadvantage.
 """
 
+from tests.table_act_support import menu_aim
 from copy import deepcopy
 
 import pytest
@@ -134,7 +135,7 @@ def _cast_pill(tmp_path, pin_dice, *, initial_success=False):
             raise errors[0]
     option, = options
     result = table.act(mid, option["candidate_id"], menu["decision_id"],
-                       menu["state_version"], state["last_sequence"])
+                       menu["state_version"], state["last_sequence"], **menu_aim(menu, option['candidate_id']))
     assert result["status"] == "COMMITTED", result
     loaded = _reload(tmp_path, mid)
     save, = _pill_saves(loaded.engine)

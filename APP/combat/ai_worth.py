@@ -231,7 +231,7 @@ class Worth:
             return {**parts, "setup": self.lying[candidate.source_definition_id] if self.foes else BEFORE_SEARCH}
         if info.get("searches"):  # an enemy behind a veil: nothing can be aimed at it until it is found
             parts["way"] = 0 if self.offered else SEARCH + 1
-        caught = facts.get("hostile_damage_by_id") or {}
+        caught = facts.get("hostile_damage_by_id") or (info["jumps"].get(candidate.target_ids[0], {}) if "jumps" in info and candidate.target_ids else {})
         targets = {foe.entity_id: foe for foe in self.foes if foe.entity_id in candidate.target_ids or foe.entity_id in caught}
         around = not targets and {foe.entity_id: foe for foe in self.foes if foe.entity_id in info.get("finds", ())}
         if around:

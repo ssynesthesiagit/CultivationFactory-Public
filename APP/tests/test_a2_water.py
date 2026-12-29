@@ -76,14 +76,14 @@ def test_lash_preserves_remaining_printed_extra_attacks(tmp_path):
     combat,table,mid=fixture(tmp_path,['WATER_BASE_WATER_LASH'],cl=11,
         owner_features=('tianxia.path.body_refining.feature.extra_attack',),
         owner_kit={'starting_kit':{'items':[KIT['items'][-1]]}},bundle_transform=prepare)
-    settle(table,mid,candidate(combat,mid,'Water Lash',target=FOE).candidate_id)
+    settle(table,mid,candidate(combat,mid,'Water Lash',target=FOE))
     e=reload(tmp_path,mid)
     assert e.state.actors[OWNER].turn_flags['special_attack_rest']==2
     assert not e.state.actors[OWNER].action_available
     # Which rest-of-the-Attack row is on offer depends on reach: the foe is 15 ft away, so only the thrown dagger can strike it.
     reachable={c.display_name for c in e.legal_candidates() if FOE in c.target_ids}
     rest=next(a.display_name for a in e.action_catalog.values() if a.parameters.get('attack_action_rest') and a.display_name in reachable)
-    settle(table,mid,candidate(combat,mid,rest,target=FOE).candidate_id)
+    settle(table,mid,candidate(combat,mid,rest,target=FOE))
     assert reload(tmp_path,mid).state.actors[OWNER].turn_flags['special_attack_rest']==1
 
 
@@ -155,7 +155,7 @@ def footwork_fixture(tmp_path, *, owned=True, ally_start=(4,6), foe_start=(6,6),
     table=TabletopService(combat,tmp_path)
     if large_foe:
         turn(table,mid,FOE)
-        settle(table,mid,candidate(combat,mid,'Prepare Large hostile').candidate_id)
+        settle(table,mid,candidate(combat,mid,'Prepare Large hostile'))
         grown=reload(tmp_path,mid)
         assert grown._footprint(grown.state.actors[FOE]).width_cells==2
     turn(table,mid,OWNER)
@@ -170,7 +170,7 @@ def footwork_fixture(tmp_path, *, owned=True, ally_start=(4,6), foe_start=(6,6),
 
 def test_tide_footwork_does_not_open_large_hostile_cells_outside_court(tmp_path):
     combat,table,mid=footwork_fixture(tmp_path,ally_start=(31,15),foe_start=(27,15),large_foe=True)
-    settle(table,mid,candidate(combat,mid,'Court of the Endless Tide',target=OWNER).candidate_id,
+    settle(table,mid,candidate(combat,mid,'Court of the Endless Tide',target=OWNER),
         {'choice:needle.water_tide_footwork':[ALLY]})
     turn(table,mid,ALLY)
     e=reload(tmp_path,mid)

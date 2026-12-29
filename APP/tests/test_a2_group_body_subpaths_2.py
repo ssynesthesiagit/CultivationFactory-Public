@@ -20,7 +20,7 @@ def prepare(bundles):
 
 def press(combat, table, mid, label, target=None):
     c=candidate(combat,mid,label,target=target)
-    settle(table,mid,c.candidate_id)
+    settle(table,mid,c)
 
 
 

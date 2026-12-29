@@ -1,4 +1,5 @@
 """L18 regressions through accepted table actions and a fresh disk load."""
+from tests.table_act_support import menu_aim
 from combat.factory_compiler import compile_character
 from combat.condition_text import all_conditions
 from combat.gate5_service import CombatService
@@ -22,7 +23,7 @@ def _commit(table, match_id, source, target=None):
     answers = []
     for _ in range(20):
         result = table.act(match_id, candidate, menu["decision_id"],
-                           menu["state_version"], state["last_sequence"], answers)
+                           menu["state_version"], state["last_sequence"], answers, **menu_aim(menu, candidate))
         if result["status"] == "COMMITTED":
             return result
         prompt = result["reaction"]

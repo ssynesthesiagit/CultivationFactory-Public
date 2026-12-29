@@ -5,6 +5,7 @@ until the fight's journal moves on; a table answer loads the fight once; the liv
 whole journal) is skipped where the table does not read it; and the canonical JSON writer no longer builds a normalised copy
 of a document that is already canonical.  None of it may change a result: these tests pin the exact equivalences."""
 
+from tests.table_act_support import menu_aim
 import json
 from pathlib import Path
 
@@ -93,7 +94,7 @@ def test_a_table_answer_loads_the_fight_once_and_works_out_its_candidates_once_p
     # Acting loads the fight for the check and the commit together, then once more for the new state.
     menu = state["menu"]
     counter.reset()
-    table.act(match_id, menu["moves"][0]["candidate_id"], menu["decision_id"], menu["state_version"], after)
+    table.act(match_id, menu["moves"][0]["candidate_id"], menu["decision_id"], menu["state_version"], after, source='system:combat.movement', destination=menu['moves'][0]['destination'])
     assert counter.loads <= 2
 
 
@@ -111,7 +112,7 @@ def test_manual_answer_reuses_its_engine_without_changing_the_feed(tmp_path, mon
     candidate = menu["moves"][0]["candidate_id"] if kind == "move" else menu["end_turn"]
     counter = _Counter(monkeypatch)
     counter.watch(combat)
-    result = table.act(match_id, candidate, menu["decision_id"], menu["state_version"], after)
+    result = table.act(match_id, candidate, menu["decision_id"], menu["state_version"], after, **menu_aim(menu, candidate))
     assert result["status"] == "COMMITTED"
     assert counter.loads == 0  # The warmed turn supplies the act, and its committed engine supplies the feed.
     # Only the player's own next choices are worked out; ending the turn hands over to a computer.
@@ -159,7 +160,7 @@ def test_a_commit_moves_the_cache_on_and_a_stale_decision_is_still_refused(tmp_p
     edited["context"]["legal_candidates"].clear()  # a caller may edit what it was given (the table does)
     assert combat.decision(match_id) == before
 
-    result = table.act(match_id, menu["moves"][0]["candidate_id"], menu["decision_id"], menu["state_version"], after)
+    result = table.act(match_id, menu["moves"][0]["candidate_id"], menu["decision_id"], menu["state_version"], after, source='system:combat.movement', destination=menu['moves'][0]['destination'])
     assert result["status"] == "COMMITTED"
     now = combat.decision(match_id)
     assert now["context"]["state_version"] > before["context"]["state_version"]
@@ -169,7 +170,7 @@ def test_a_commit_moves_the_cache_on_and_a_stale_decision_is_still_refused(tmp_p
     from combat.tabletop import TabletopError
 
     with pytest.raises(TabletopError) as error:
-        table.act(match_id, menu["moves"][0]["candidate_id"], menu["decision_id"], menu["state_version"], after)
+        table.act(match_id, menu["moves"][0]["candidate_id"], menu["decision_id"], menu["state_version"], after, source='system:combat.movement', destination=menu['moves'][0]['destination'])
     assert error.value.code == "TABLETOP_STALE"
 
 

@@ -1,5 +1,6 @@
 """Greater Invisibility's printed willing-creature target works through the table."""
 
+from tests.table_act_support import menu_aim
 from combat.gate5_service import CombatService
 
 from tests.tabletop_support import ALLY, LEFT, table_fight
@@ -25,7 +26,7 @@ def test_greater_invisibility_can_target_an_ally_and_survives_table_reload(tmp_p
         ally_option["candidate_id"],
         state["menu"]["decision_id"],
         state["menu"]["state_version"],
-        state["last_sequence"],
+        state["last_sequence"], **menu_aim(state['menu'], ally_option['candidate_id'])
     )
     assert committed["status"] == "COMMITTED"
 

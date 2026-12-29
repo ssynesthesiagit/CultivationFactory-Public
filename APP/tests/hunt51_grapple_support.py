@@ -1,5 +1,6 @@
 """Local test support for Hunt 51 service-level grapple fixtures."""
 
+from tests.table_act_support import menu_aim
 from pathlib import Path
 
 from combat.factory_compiler import compile_character
@@ -100,7 +101,7 @@ def send(table, match, pick=None, reaction_pick=None):
     candidate = chosen["candidate_id"] if chosen else menu["end_turn"]
     answers = []
     for _ in range(40):
-        result = table.act(match, candidate, menu["decision_id"], menu["state_version"], after, answers)
+        result = table.act(match, candidate, menu["decision_id"], menu["state_version"], after, answers, **menu_aim(menu, candidate))
         if result["status"] != "REACTION_REQUIRED":
             break
         reaction = result["reaction"]

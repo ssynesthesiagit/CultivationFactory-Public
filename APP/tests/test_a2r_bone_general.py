@@ -27,7 +27,7 @@ def use(combat, table, mid, name, **kw):
     if kw.pop('auto_ai', False):
         ai_send(combat, table, mid, row.candidate_id)
         return []
-    return settle(table, mid, row.candidate_id, **kw)
+    return settle(table, mid, row, **kw)
 
 
 

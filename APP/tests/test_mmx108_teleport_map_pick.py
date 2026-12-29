@@ -21,6 +21,7 @@ squares to the map.
 """
 from __future__ import annotations
 
+from tests.table_act_support import menu_aim
 import json
 
 from combat.factory_compiler import compile_character
@@ -81,7 +82,7 @@ def _menu(table, mid):
 
 def _send(table, mid, candidate_id, answers=()):
     menu = table.state(mid)["menu"]
-    return table.act(mid, candidate_id, menu["decision_id"], menu["state_version"], 0, list(answers))
+    return table.act(mid, candidate_id, menu["decision_id"], menu["state_version"], 0, list(answers), **menu_aim(menu, candidate_id))
 
 
 def _group(state, label):

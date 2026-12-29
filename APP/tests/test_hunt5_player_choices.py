@@ -1,5 +1,6 @@
 """Hunt 5's portable-sheet fixture: player decisions during another actor's action."""
 
+from tests.table_act_support import menu_aim
 import json
 
 import pytest
@@ -36,7 +37,7 @@ def fixture(tmp_path, mechanic, *, melee_attack=False):
 
     def act(cid, answers=()):
         menu = table.state(mid)["menu"]
-        return table.act(mid, cid, menu["decision_id"], menu["state_version"], 0, list(answers))
+        return table.act(mid, cid, menu["decision_id"], menu["state_version"], 0, list(answers), **menu_aim(menu, cid))
 
     menu = table.state(mid)["menu"]
     if menu["actor_id"] == FOE:

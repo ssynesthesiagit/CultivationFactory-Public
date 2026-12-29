@@ -228,7 +228,7 @@ def test_water_shield_scales_with_cultivation_level_and_pushes_the_attacker(tmp_
             bundle_transform=prepare)
         turn(table, mid, FOE)
         since = len(combat._load_session(mid).engine.events)
-        settle(table, mid, candidate(combat, mid, 'Bi Shou (Dagger) attack', target=OWNER).candidate_id,
+        settle(table, mid, candidate(combat, mid, 'Bi Shou (Dagger) attack', target=OWNER),
                {'reaction:typed.tianxia.talent.water.living_current_water_pressure#water_shield':'use'})
         engine = reload(data, mid)
         expressions = [roll.expression for roll in engine.rolls if roll.reason == "GENERIC_AMOUNT:tianxia.talent.water.living_current_water_pressure#water_shield"]

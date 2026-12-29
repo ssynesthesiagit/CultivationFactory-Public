@@ -1,4 +1,5 @@
 """Factory prices reach deterministic scoring without changing native contexts."""
+from tests.table_act_support import row_aim
 import pytest
 from combat.gate4_context import build_decision_context
 from combat.gate4_controller import LocalDeterministicController
@@ -69,7 +70,7 @@ def test_world_of_pestilence_counts_qi_use_and_reserve_and_commits(monkeypatch,t
     if reserve_penalty:
         return  # the reserve only changes scoring; the other case commits
     sequence = table.state(mid)['last_sequence']
-    commit(lambda answers=(): table.act(mid,candidate.candidate_id,candidate.decision_id,candidate.state_version,sequence,list(answers)))
+    commit(lambda answers=(): table.act(mid,candidate.candidate_id,candidate.decision_id,candidate.state_version,sequence,list(answers), **row_aim(candidate)))
     loaded = CombatService(ROOT,tmp_path)._load_session(mid)
     payments = [ev.payload['amount'] for ev in loaded.engine.events if ev.event_type == 'RESOURCE_SPENT' and ev.source_definition_id == action.source_definition_id]
     assert sorted(payments) == [1,12]

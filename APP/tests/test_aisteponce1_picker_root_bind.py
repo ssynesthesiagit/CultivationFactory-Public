@@ -71,7 +71,7 @@ def test_a_remote_origin_root_binds_cold_and_commits_through_the_table(tmp_path)
     aim = Position(x=6, y=5)  # empty square beside the foe, inside the burst from the ally's square
     set_anchor = next(c for c in combat._legal_candidates(combat._load_session(mid))
                       if c.display_name == 'Set Anchor: Willing creature' and c.target_ids == (ALLY,))
-    settle(table, mid, set_anchor.candidate_id)
+    settle(table, mid, set_anchor)
     settle(table, mid, table.state(mid)['menu']['end_turn'])
     prompt_turn(table, mid, OWNER)
 
@@ -83,7 +83,7 @@ def test_a_remote_origin_root_binds_cold_and_commits_through_the_table(tmp_path)
     assert [_row(c) for c in cold.candidates_for_intent(intent_for(remote[0]))] == [_row(remote[0])]
 
     before = len(reload(tmp_path, mid).events)
-    settle(table, mid, remote[0].candidate_id, picks={CHOICE: cell_id(aim, include_altitude=True)})
+    settle(table, mid, remote[0], picks={CHOICE: cell_id(aim, include_altitude=True)})
     engine = reload(tmp_path, mid)
     assert engine.state.actors[OWNER].action_available is False
     new = engine.events[before:]

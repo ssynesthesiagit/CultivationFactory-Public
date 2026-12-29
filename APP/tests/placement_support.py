@@ -14,6 +14,7 @@ Shared by test_disease_plague_cloud.py (from MAINREDNEW1C, 7cbc921f) and the
 MAINREDRELOAD1B riders and perception tests.
 """
 
+from tests.table_act_support import menu_aim
 PLACEMENT_SQUARE = "choice:placement_menu.square"
 
 
@@ -38,7 +39,7 @@ def act_with_square(table, mid, state, candidate, *, square=None):
     """
     menu = state["menu"]
     request = (mid, candidate, menu["decision_id"], menu["state_version"], state["last_sequence"])
-    result = table.act(*request)
+    result = table.act(*request, **menu_aim(menu, candidate))
     if result["status"] != "REACTION_REQUIRED":
         return result
     prompt = result["reaction"]
@@ -52,7 +53,7 @@ def act_with_square(table, mid, state, candidate, *, square=None):
         (cell for cell in cells if square_of(cell) == square), None)
     assert selected is not None, (square, cells)
     answer = {**context, "selection": "USE", "option_ids": [selected["id"]]}
-    return table.act(*request, [answer])
+    return table.act(*request, [answer], **menu_aim(menu, candidate))
 
 
 def place(table, mid, state, candidate, *, centre_on=None, pick=None, other=None, answers=()):
@@ -64,7 +65,7 @@ def place(table, mid, state, candidate, *, centre_on=None, pick=None, other=None
     """
     menu = state["menu"]
     answers = list(answers)
-    result = table.act(mid, candidate, menu["decision_id"], menu["state_version"], state["last_sequence"], list(answers))
+    result = table.act(mid, candidate, menu["decision_id"], menu["state_version"], state["last_sequence"], list(answers), **menu_aim(menu, candidate))
     for _ in range(16):
         if result["status"] != "REACTION_REQUIRED":
             return result
@@ -84,7 +85,7 @@ def place(table, mid, state, candidate, *, centre_on=None, pick=None, other=None
             answers.append(other(prompt))
         else:
             answers.append({**context, "selection": "DECLINE"})
-        result = table.act(mid, candidate, menu["decision_id"], menu["state_version"], state["last_sequence"], list(answers))
+        result = table.act(mid, candidate, menu["decision_id"], menu["state_version"], state["last_sequence"], list(answers), **menu_aim(menu, candidate))
     raise AssertionError("too many placement prompts")
 
 
@@ -107,7 +108,7 @@ def ai_square_choice(context, matches, xy):
 
 
 def square_candidate(table, mid, label, xy, *, contains=False):
-    """The exact candidate id for the table row `label` aimed at ground square `xy`.
+    """The exact candidate for the table row `label` aimed at ground square `xy`.
 
     The row is found in the table's own menu (`contains` matches part of its label), then the square is the
     engine's candidate for that row's source, as the square picker resolves it.
@@ -116,6 +117,6 @@ def square_candidate(table, mid, label, xy, *, contains=False):
     source = next(g["source_definition_id"] for g in groups
                   if (label in g["label"] if contains else g["label"] == label))
     engine = table.combat._load_session(mid).engine
-    return next(c.candidate_id for c in engine.legal_candidates()
+    return next(c for c in engine.legal_candidates()
                 if c.source_definition_id == source and c.destination is not None
                 and (c.destination.x, c.destination.y, c.destination.z) == (*xy, 0))

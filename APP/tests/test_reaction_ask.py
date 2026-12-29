@@ -57,7 +57,7 @@ def test_the_fight_asks_before_an_ask_me_opportunity_attack_and_uses_the_answer(
 
     def send(candidate, reactions=(), **how):
         context = service.decision(match_id)["context"]
-        return table.act(match_id, candidate["candidate_id"], context["decision_id"], context["state_version"], 0, list(reactions), **how)
+        return table.act(match_id, candidate["candidate_id"], context["decision_id"], context["state_version"], 0, list(reactions), **how, source=candidate['source_definition_id'], destination=candidate.get('destination'))
 
     prompt = None
     for _ in range(40):
@@ -150,7 +150,7 @@ def test_an_ai_turn_waits_for_the_players_answer_and_a_pass_uses_nothing(tmp_pat
         context = service.decision(match_id)["context"]
         if context["active_actor_id"] == guard_id:
             end = next(c for c in context["legal_candidates"] if c["kind"] == "END_TURN")
-            table.act(match_id, end["candidate_id"], context["decision_id"], context["state_version"], 0, [])
+            table.act(match_id, end["candidate_id"], context["decision_id"], context["state_version"], 0, [], source=end['source_definition_id'], destination=end.get('destination'))
             continue
         before = where()
         result = table.auto_step(match_id, 0, [])

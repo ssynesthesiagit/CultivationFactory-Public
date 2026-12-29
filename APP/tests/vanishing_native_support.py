@@ -42,4 +42,4 @@ def offered(combat, mid, match, *, target=None, at=None):
 
 
 def activate(combat, table, mid):
-    settle(table, mid, offered(combat, mid, is_vanishing).candidate_id)
+    settle(table, mid, offered(combat, mid, is_vanishing))

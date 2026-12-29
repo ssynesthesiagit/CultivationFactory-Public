@@ -53,7 +53,7 @@ def use(svc,table,mid,form,answer=None,aim=(4,6)):
     engine = S.engine(svc,mid)
     candidate = next(c for c in engine.legal_candidates() if c.display_name.startswith(label+' at ')
                      and c.destination is not None and (c.destination.x,c.destination.y)==aim)
-    response,prompts = S.play(table,mid,candidate.candidate_id,answer=answer)
+    response,prompts = S.play(table,mid,candidate,answer=answer)
     assert response['status'] == 'COMMITTED'
     return prompts
 

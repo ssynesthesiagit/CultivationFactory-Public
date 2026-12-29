@@ -131,7 +131,7 @@ def test_family_consumers_and_cold_table_reload(tmp_path, key, sample):
     state = table.state(mid)
     menu = state['menu']
     assert table.act(mid, menu['end_turn'], menu['decision_id'], menu['state_version'],
-                     state['last_sequence'])['status'] == 'COMMITTED'
+                     state['last_sequence'], source='system:combat.turn')['status'] == 'COMMITTED'
     # Exercise the explicitly requested session transaction API as well.
     session = combat._load_session(mid)
     end = next(c for c in session.engine.legal_candidates() if c.kind == 'END_TURN')

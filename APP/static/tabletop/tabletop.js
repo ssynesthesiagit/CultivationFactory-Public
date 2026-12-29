@@ -2032,7 +2032,8 @@ async function useGroup(group, {preferTargets = [], previewed = false, composed 
       && !group.source_definition_id?.startsWith('system:')) return aimComposedAction(group, preferTargets);
   // Missing options are not an invitation to aim at an empty map. Expand
   // source headers even if an older menu omitted the explicit lazy flag.
-  const needsExpansion = !composed && (group.lazy || (!group.options?.length && group.source_definition_id));
+  const needsExpansion = !composed && (group.lazy || (group.source_definition_id &&
+    (!group.options?.length || (group.destination_choice && !group.placement_picker && !group.expanded_from_lazy))));
   if (needsExpansion && refuseCoveredView()) return false;
   if (needsExpansion && (app.targeting || app.listPick || app.pendingChoice)) cancelTargeting();
   const serial = app.lazyChoiceSerial = (app.lazyChoiceSerial || 0) + 1;
@@ -2071,7 +2072,7 @@ async function useGroup(group, {preferTargets = [], previewed = false, composed 
   // In particular, a filtered area may have only the caster's square left.
   if (options.length === 1 && !options[0].area?.center && !options[0].destination) return previews(options[0])
     ? chooseFromList(group, options) : actOnce(options[0].candidate_id);
-  const preferred = preferTargets.length && options.find(option => option.target_ids.some(id => preferTargets.includes(id)));
+  const preferred = preferTargets.length && options.find(option => !option.destination && option.target_ids.some(id => preferTargets.includes(id)));
   if (preferred) return previews(preferred)
     ? chooseFromList(group, [preferred]) : actOnce(preferred.candidate_id);
   const actorId = app.menu?.actor_id;
@@ -3141,6 +3142,12 @@ async function act(candidateId, route = null, {instant = false, queued = false} 
       if (!quote.candidate?.candidate_id) throw new Error('The fight could not confirm this Jump down route. Choose it again.');
       endpoint = 'movement-path/commit';
       actionRequest = {...quoteRequest, candidate_id: quote.candidate.candidate_id, menu_read: actionRequest.menu_read};
+    }
+    if (endpoint === 'act') {
+      const group = menu.actions?.find(g => g.options.some(o => o.candidate_id === candidateId));
+      const option = (group?.options || menu.moves)?.find(o => o.candidate_id === candidateId);
+      actionRequest.source = group?.source_definition_id || (option ? 'system:combat.movement' : 'system:combat.turn');
+      actionRequest.destination = option?.destination;
     }
     if (!instant) hint("Loading ability choices…", () => cancelAbilityChoice());
     const result = await withReactions(async reactions => {

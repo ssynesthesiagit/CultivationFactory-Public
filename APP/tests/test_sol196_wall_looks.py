@@ -83,7 +83,7 @@ def test_wall_looks_change_nothing_in_a_fight_and_survive_a_cold_reload(tmp_path
     assert _moves(state["menu"]) == _moves(bare_state["menu"]) and _moves(state["menu"])
     assert state["fog_perception"] == bare_state["fog_perception"]
     menu = state["menu"]
-    assert table.act(mid, menu["end_turn"], menu["decision_id"], menu["state_version"], state["last_sequence"], [])["status"] == "COMMITTED"
+    assert table.act(mid, menu["end_turn"], menu["decision_id"], menu["state_version"], state["last_sequence"], [], source='system:combat.turn')["status"] == "COMMITTED"
     cold = CombatService(ROOT, tmp_path / "looked")
     loaded = cold._load_session(mid)
     assert _rules(loaded.engine) == _rules(bare_engine)

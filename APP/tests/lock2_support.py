@@ -4,6 +4,7 @@ The helper-only tests/test_lock2_persistence.py had no test functions and was
 removed; ``_install``/``ROOT`` live here so table tests build their own
 fixtures instead of importing another test module.
 """
+from tests.table_act_support import menu_aim
 import json
 from pathlib import Path
 
@@ -43,7 +44,7 @@ def act(table, mid, source):
         cid = group["options"][0]["candidate_id"]
     from tests.iron_fist_support import answering_iron_fist  # an Iron Fist strike's damage-type question (L45)
     return answering_iron_fist(lambda answers: table.act(mid, cid, menu["decision_id"], menu["state_version"],
-                                                         state["last_sequence"], answers))()
+                                                         state["last_sequence"], answers, **menu_aim(menu, cid)))()
 
 
 def next_own_turn(table, mid):

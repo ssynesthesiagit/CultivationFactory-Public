@@ -65,7 +65,15 @@ def _risk(ctx, effects, *, self_only=False, saving_throw=False):
         scope = harmful_effect_scope(ctx.typed.get('area') or {}, row, inherited=inherited)
         row_ctx = replace(ctx, area_harmful_scope=scope) if scope != inherited else ctx
         if kind == 'if_creature_kind':
-            row_ctx = replace(row_ctx, targets=[one for one in row_ctx.targets if matches(one, row['kinds'], ctx.actor)])
+            from .creature_types import _subjects
+            groups = ([], [])
+            for subject in _subjects(row_ctx, row):
+                groups[matches(subject, row['kinds'], ctx.actor)].append(subject)
+            for subjects, branch in zip(groups, ('else', 'effects')):
+                if subjects and row.get(branch):
+                    inner = replace(row_ctx, targets=subjects, target=subjects[0] if len(subjects) == 1 else None)
+                    add(_risk(inner, row[branch], self_only=own, saving_throw=saving_throw))
+            continue
         if kind in {'save', 'attack'}:
             subjects = save_subjects(row_ctx, row) if kind == 'save' else effect_subjects(row_ctx, row, harmful=True)
             keys = ('on_fail', 'on_success') if kind == 'save' else ('on_hit', 'on_miss')

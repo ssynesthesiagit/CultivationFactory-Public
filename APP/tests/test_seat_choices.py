@@ -1,4 +1,5 @@
 """Offline choices contract and real table commits; no inference or browsers."""
+from tests.table_act_support import menu_aim
 from copy import deepcopy
 import json
 
@@ -187,7 +188,7 @@ def test_ranked_staged_plans_execute_across_pages_and_reload(tmp_path, monkeypat
     configure(runner, choices_bytes=1200)  # the square's rules text is longer than the default frame
     combat.controller = LocalDeterministicController()
     state = raw_state(runner, mid)
-    table.act(mid, state["menu"]["end_turn"], state["menu"]["decision_id"], state["menu"]["state_version"], state["last_sequence"], [])
+    table.act(mid, state["menu"]["end_turn"], state["menu"]["decision_id"], state["menu"]["state_version"], state["last_sequence"], [], source='system:combat.turn')
     def rank(mid, session, known, options, cells, ranked_keys, scores, **kwargs):
         keys = []
         for action in steps:
@@ -362,7 +363,7 @@ def test_real_turn_repair_steps_commit_reload(tmp_path, mechanic):
     runner, _ = runner_for(tmp_path, table, model, timeout=10)
     configure(runner)
     state = raw_state(runner, mid)
-    table.act(mid, state["menu"]["end_turn"], state["menu"]["decision_id"], state["menu"]["state_version"], state["last_sequence"], [])
+    table.act(mid, state["menu"]["end_turn"], state["menu"]["decision_id"], state["menu"]["state_version"], state["last_sequence"], [], source='system:combat.turn')
     runner.set_seat(mid, PLAYER, "MODEL", "fake")
     assert runner.drive(mid, max_steps=3) >= 2
     row = runner.decisions(mid)[0]
@@ -397,7 +398,7 @@ def test_real_opponent_turn_reaction_commit_reload(tmp_path, automatic, repair):
     if automatic:
         runner.set_seat(mid, FOE, "AI")
     menu = table.state(mid)["menu"]
-    out = table.auto_step(mid, 0) if automatic else table.act(mid, cid, menu["decision_id"], menu["state_version"], 0)
+    out = table.auto_step(mid, 0) if automatic else table.act(mid, cid, menu["decision_id"], menu["state_version"], 0, **menu_aim(menu, cid))
     assert out["status"] == "MODEL_DECIDING"
     assert runner.drive(mid, max_steps=1) == 1
     assert len(prompts) == 1 + repair

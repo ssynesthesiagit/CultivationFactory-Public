@@ -12,6 +12,7 @@ accepted debt until a typed-data lane reimplements them in the engine. The
 negative tests below also stay: an ordinary save, a willing transport and an
 unrelated repeat save still get no Advantage, no prompt and no spent allowance.
 """
+from tests.table_act_support import menu_aim
 import pytest
 from tests.test_hunt32_edge import OWNER, FOE, act, match, reload
 from combat.typed_executor import absent, ABSENT, RETURN
@@ -86,7 +87,7 @@ def test_concentration_loss_returns_and_occupied_origin_uses_nearest_open(tmp_pa
     state=table.state(fight);menu=state['menu']
     move=next(m for m in menu['moves'] if m['destination'].get('x')==home.x
               and m['destination'].get('y')==home.y and m['destination'].get('z',0)==home.z)
-    assert table.act(fight,move['candidate_id'],menu['decision_id'],menu['state_version'],state['last_sequence'])['status']=='COMMITTED'
+    assert table.act(fight,move['candidate_id'],menu['decision_id'],menu['state_version'],state['last_sequence'], source='system:combat.movement', destination=move['destination'])['status']=='COMMITTED'
     reload(combat,tmp_path,fight)
     _advance(table,fight)
     _advance(table,fight)
@@ -149,7 +150,7 @@ def _answered_action(table,fight,label,target,*,returning=True):
     option=next(o for o in group['options'] if target in o.get('target_ids',[]))
     args=(option['candidate_id'],menu['decision_id'],menu['state_version'],state['last_sequence'])
     answers=[];prompts=[]
-    result=table.act(fight,*args,answers)
+    result=table.act(fight,*args,answers, **menu_aim(menu, args[0]))
     while result['status']=='REACTION_REQUIRED':
         prompt=result['reaction'];prompts.append(prompt)
         assert len(prompts)<8, result
@@ -158,7 +159,7 @@ def _answered_action(table,fight,label,target,*,returning=True):
         if answer['selection']=='USE' and prompt.get('choice'):
             answer['option_ids']=[prompt['choice']['options'][0]['id']]
         answers.append(answer)
-        result=table.act(fight,*args,answers)
+        result=table.act(fight,*args,answers, **menu_aim(menu, args[0]))
     assert result['status']=='COMMITTED'
     return prompts
 

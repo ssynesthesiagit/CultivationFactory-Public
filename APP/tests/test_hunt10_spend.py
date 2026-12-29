@@ -4,6 +4,7 @@ Use the explicit primary-pool fixture argument added by fix/h44-devour
 (b042ed56), approved by the lead in fix/QUEUE.md (LUNA23) and integrated
 with both fixture contracts in fix/R23b.report.md, Devour continuation.
 """
+from tests.table_act_support import menu_aim
 import pytest
 
 from combat.gate5_service import CombatService
@@ -48,7 +49,7 @@ def test_player_chooses_guard_payment(monkeypatch, tmp_path, ai_turn, amount, af
         state = table.state(mid)
         menu = state["menu"]
         cid = next(g["options"][0]["candidate_id"] for g in menu["actions"] if g["source_definition_id"] == HOLD)
-        send = lambda answers: table.act(mid, cid, menu["decision_id"], menu["state_version"], 0, answers)
+        send = lambda answers: table.act(mid, cid, menu["decision_id"], menu["state_version"], 0, answers, **menu_aim(menu, cid))
     before = combat._load_session(mid).engine.state.model_dump(mode="json")
     result = send([])
     assert result["status"] == "REACTION_REQUIRED"

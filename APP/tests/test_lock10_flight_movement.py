@@ -1,4 +1,5 @@
 """Flight uses ordinary move intents, reach, shared payment and persistence."""
+from tests.table_act_support import row_aim
 from combat import flight, motion
 from combat.gate2_runtime_models import ActionIntent
 from combat.gate5_service import CombatService
@@ -144,7 +145,7 @@ def test_table_flight_altitude_and_allowance_survive_reload(monkeypatch, tmp_pat
     before = actor.movement_remaining_ft
     destination = actor.position.model_copy(update={"z": 2})
     c = next(c for c in e.legal_candidates() if c.kind == "MOVE" and c.destination == destination)
-    assert table.act(mid, c.candidate_id, c.decision_id, c.state_version, table.state(mid)["last_sequence"])["status"] == "COMMITTED"
+    assert table.act(mid, c.candidate_id, c.decision_id, c.state_version, table.state(mid)["last_sequence"], **row_aim(c))["status"] == "COMMITTED"
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
     actor = loaded.engine.state.actors[LEFT]
     assert actor.position == destination and actor.movement_remaining_ft == before - 10

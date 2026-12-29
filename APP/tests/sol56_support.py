@@ -6,6 +6,7 @@ AI primary actions use the
 supported controller interface; reactions use production decisions. Scratch
 saves are removed after comparing committed state, fresh reload and replay.
 """
+from tests.table_act_support import menu_aim
 import pathlib, json, shutil, traceback, os
 from tests.persistence_support import replays
 APP = pathlib.Path(os.environ.get('SOL56_APP', pathlib.Path(__file__).resolve().parents[1]))
@@ -97,7 +98,7 @@ def run(tmp_path, kind, auto=False, use=True, seednum=0):
                 source = chosen or 'end'
 
                 def call():
-                    return table.act(mid, cid, menu['decision_id'], menu['state_version'], seq, answers)
+                    return table.act(mid, cid, menu['decision_id'], menu['state_version'], seq, answers, **menu_aim(menu, cid))
             else:
 
                 def call():

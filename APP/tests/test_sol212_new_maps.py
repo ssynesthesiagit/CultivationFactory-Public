@@ -1,5 +1,6 @@
 """New shipped scenery uses the editor pipeline and real journaled fights."""
 
+from tests.table_act_support import menu_aim, row_aim
 import json
 
 from combat import object_rules
@@ -58,7 +59,7 @@ def test_hall_wall_and_door_break_through_table_actions_and_reload(tmp_path):
     assert not any(c.kind==CandidateKind.MOVE and c.destination==Position(x=cell[0],y=cell[1]) for c in engine.legal_candidates())
     def act(cid):
         state=table.state(mid); menu=state['menu']
-        result=table.act(mid,cid,menu['decision_id'],menu['state_version'],state['last_sequence'])
+        result=table.act(mid,cid,menu['decision_id'],menu['state_version'],state['last_sequence'], **menu_aim(menu, cid))
         assert result['status']=='COMMITTED'
     for _ in range(160):
         state=table.state(mid); menu=state['menu']
@@ -84,10 +85,10 @@ def test_hall_wall_and_door_break_through_table_actions_and_reload(tmp_path):
         state=cold_table.state(mid); menu=state['menu']
         loaded=cold._load_session(mid)
         if menu['actor_id']==left: break
-        assert cold_table.act(mid,menu['end_turn'],menu['decision_id'],menu['state_version'],state['last_sequence'])['status']=='COMMITTED'
+        assert cold_table.act(mid, menu['end_turn'], menu['decision_id'], menu['state_version'], state['last_sequence'], source='system:combat.turn')['status']=='COMMITTED'
     move=next(c for c in loaded.engine.legal_candidates() if c.kind==CandidateKind.MOVE and c.destination==Position(x=cell[0],y=cell[1]))
     state=cold_table.state(mid);menu=state['menu']
-    assert cold_table.act(mid,move.candidate_id,menu['decision_id'],menu['state_version'],state['last_sequence'])['status']=='COMMITTED'
+    assert cold_table.act(mid, move.candidate_id, menu['decision_id'], menu['state_version'], state['last_sequence'], **row_aim(move))['status']=='COMMITTED'
     final=CombatService(ROOT,tmp_path)._load_session(mid)
     assert final.engine.state.actors[left].position==Position(x=cell[0],y=cell[1])
     assert replays(final)

@@ -51,7 +51,7 @@ def test_downburst_resolves_landing_without_grounding_hover_or_success(tmp_path,
     engine = reload(tmp_path, mid)
     assert engine.state.actors[FOE].position.z == height
     cast = area_candidate(combat, mid, 'Downburst Seal')
-    settle(table, mid, cast.candidate_id)
+    settle(table, mid, cast)
     engine = reload(tmp_path, mid)
     assert engine.state.actors[FOE].position.z == expected
     assert prone(engine.state.actors[FOE]) is knocked
@@ -69,7 +69,7 @@ def test_cyclone_lifts_and_releases_through_native_expiry(tmp_path, dc, lift):
     combat, table, mid = fixture(tmp_path, [CYCLONE], owner_dc=dc,
         bundle_transform=prepare, seed=f'A2-CYCLONE-{dc}')
     cast = candidate(combat, mid, 'Cyclone Prison', at=(6, 6))
-    settle(table, mid, cast.candidate_id)
+    settle(table, mid, cast)
     engine = reload(tmp_path, mid)
     foe = engine.state.actors[FOE]
     assert foe.position.z == (2 if lift else 0)
@@ -95,7 +95,7 @@ def test_updraft_gate_harms_only_on_a_failed_save(tmp_path, dc, harmed):
             OWNER: {'x': 3, 'y': 6}, ALLY: {'x': 4, 'y': 6}, FOE: {'x': 6, 'y': 6}},
         seed='A2-UPDRAFT-SUCCESS')
     cast = candidate(combat, mid, 'Updraft Gate', at=(6, 6))
-    settle(table, mid, cast.candidate_id)
+    settle(table, mid, cast)
     turn(table, mid, FOE)
     engine = reload(tmp_path, mid)
     from combat import zones
@@ -131,21 +131,21 @@ def test_cutting_wind_penalizes_only_the_next_concentration_save(tmp_path, cl, d
     combat, table, mid = fixture(tmp_path, ['tianxia.talent.air.cutting_wind_cutting'], cl=cl,
         bundle_transform=setup, seed=f'A2-CUT-{cl}-{damage_type}')
     turn(table, mid, FOE)
-    settle(table, mid, candidate(combat, mid, 'Hold concentration').candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Hold concentration'))
     turn(table, mid, OWNER)
     assert reload(tmp_path, mid).state.actors[FOE].concentration is not None
-    settle(table, mid, candidate(combat, mid, 'Wind Lash: Push 5 ft', target=FOE).candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Wind Lash: Push 5 ft', target=FOE))
     engine = reload(tmp_path, mid)
     modes = [c for c in engine.state.actors[FOE].conditions.values() if c.condition_id.endswith('.concentration_mode')]
     assert bool(modes) is penalty
     if not penalty:
         return
     assert modes[0].data['rule']['next'] is True
-    settle(table, mid, candidate(combat, mid, 'Test damage', target=FOE).candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Test damage', target=FOE))
     engine = reload(tmp_path, mid)
     assert engine.state.actors[FOE].concentration is not None
     assert not any(c.condition_id.endswith('.concentration_mode') for c in engine.state.actors[FOE].conditions.values())
-    settle(table, mid, candidate(combat, mid, 'Test damage', target=FOE).candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Test damage', target=FOE))
     assert reload(tmp_path, mid).state.actors[FOE].concentration is not None
 
 

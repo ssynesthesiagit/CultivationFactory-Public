@@ -122,7 +122,7 @@ def fight(tmp_path, mechanic):
 
 def activate(combat, table, mid, mechanic, destination):
     if mechanic == RIDICULOUS:
-        settle(table, mid, candidate(combat, mid, "Grab an improvised weapon").candidate_id)
+        settle(table, mid, candidate(combat, mid, "Grab an improvised weapon"))
         engine = combat._load_session(mid).engine
         # Turn the real modifier on; select its free-move variant, not a
         # synthetic attack with the desired effect injected into it.

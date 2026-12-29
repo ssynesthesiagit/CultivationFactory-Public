@@ -1719,10 +1719,10 @@ class Gate2Engine:
         if not actor.active or actor.life_state in ("DYING", "STABLE"):
             return (self._candidate(CandidateKind.END_TURN, actor, SYSTEM_TURN, "End inactive turn"),)
         candidates: list[LegalCandidate] = []
-        if sources is None and (intent is None or self._identity_matches(intent, CandidateKind.MOVE, actor, SYSTEM_MOVE)):
+        if (sources is None or SYSTEM_MOVE in sources) and (intent is None or self._identity_matches(intent, CandidateKind.MOVE, actor, SYSTEM_MOVE)):
             candidates.extend(self._movement_candidates(actor, intent=intent))
         stand_cost = posture.standing_cost(self, actor)
-        if sources is None and stand_cost is not None:
+        if (sources is None or posture.SOURCE in sources) and stand_cost is not None:
             ordinary_cost = posture.standing_cost(self, actor, include_offers=False, check_budget=False)
             candidates.append(self._candidate(CandidateKind.ACTION, actor, posture.SOURCE,
                 f'Stand up — spend {stand_cost} feet of movement; end Prone',
@@ -1751,9 +1751,9 @@ class Gate2Engine:
                 continue
             candidates.extend(self._action_candidates(actor, self.action_catalog[source_id], intent=intent))
         from .hold_position import used as hold_used
-        if sources is None and not hold_used(actor):
+        if (sources is None or "system:combat.hold_position" in sources) and not hold_used(actor):
             candidates.append(self._candidate(CandidateKind.HOLD_POSITION, actor, "system:combat.hold_position", "Hold position"))
-        if sources is None:
+        if sources is None or SYSTEM_TURN in sources:
             candidates.append(self._candidate(CandidateKind.END_TURN, actor, SYSTEM_TURN, "End turn"))
         if intent is not None and intent.destination is not None:  # the rules look at the chosen square only, at each of its heights
             at = intent.destination

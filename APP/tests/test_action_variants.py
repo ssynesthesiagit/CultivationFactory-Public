@@ -81,7 +81,7 @@ def test_darkness_family_every_choice_commits_reloads_and_pays(tmp_path, monkeyp
         assert {c.candidate_id for c in engine.legal_candidates()} == original
     finally:
         engine.action_catalog.update(saved)
-    settle(table, mid, selected.candidate_id)
+    settle(table, mid, selected)
     after = reload(tmp_path, mid)
     assert after.state.actors[OWNER].resources[QI] == before - (2 * persistent + greater)
     placed = next(z for z in zones.typed_zones(after) if z.source_definition_id == action.source_definition_id)

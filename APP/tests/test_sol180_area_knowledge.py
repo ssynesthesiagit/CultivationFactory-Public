@@ -75,7 +75,7 @@ def test_player_origin_and_preview_use_square_sight_and_remembered_location(hidd
     # The table menu is lazy: one picker root carries no destination, and its
     # squares are offered by the saved square-choice prompt (placement_support).
     result = table.act(mid, group['options'][0]['candidate_id'], state['menu']['decision_id'],
-                       state['menu']['state_version'], state['last_sequence'], [])
+                       state['menu']['state_version'], state['last_sequence'], [], source=group['source_definition_id'], destination=group['options'][0].get('destination'))
     assert result['status'] == 'REACTION_REQUIRED'
     prompt = result['reaction']
     assert prompt['context']['reaction_source_id'] == PLACEMENT_SQUARE

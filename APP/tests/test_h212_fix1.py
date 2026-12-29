@@ -53,7 +53,7 @@ def test_forged_downburst_keeps_its_source_save_and_damage(tmp_path, dc, prone):
     cast = candidate(combat, mid, "Forged Downburst", at=(6, 6))
     action = combat._load_session(mid).engine.action_catalog[cast.source_definition_id]
     assert action.parameters["typed"]["forged_from"] == DOWNBURST
-    settle(table, mid, cast.candidate_id)
+    settle(table, mid, cast)
     engine = reload(tmp_path, mid)
     assert any(c.condition_id.endswith(".prone") for c in engine.state.actors[FOE].conditions.values()) is prone
     saves = [e for e in events(engine, "SAVE_ROLLED", cast.source_definition_id) if e.actor_id == FOE]
@@ -73,7 +73,7 @@ def test_moon_sea_gain_expires_at_end_of_next_owner_turn(tmp_path):
     combat, table, mid = fixture(tmp_path, [GEN], owner_bundle=owner,
         bundle_transform=prepare, foe_position={"x": 4, "y": 7}, seed="H212-MOON")
     cast = candidate(combat, mid, "Pressure Pin", target=FOE)
-    settle(table, mid, cast.candidate_id, picks={GEN: "first"})
+    settle(table, mid, cast, picks={GEN: "first"})
     engine = reload(tmp_path, mid)
     assert engine.state.actors[OWNER].resources[RADIANCE] == 1
     # The effect's resource_expires arms the clock once; the single trigger grants exactly one Radiance.

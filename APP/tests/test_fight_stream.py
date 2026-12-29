@@ -121,7 +121,7 @@ def test_saved_action_publishes_once_after_writer_reservations(tmp_path, monkeyp
     async def run():
         sub = fight_stream.subscribe(match_id, after=before)
         try:
-            assert table.act(match_id, candidate, decision, version, before)['status'] == 'COMMITTED'
+            assert table.act(match_id, candidate, decision, version, before, source='system:combat.turn')['status'] == 'COMMITTED'
 
             assert len(sub.queue) == 1
             message = await anext(sub)
@@ -175,7 +175,7 @@ def test_stream_resume_deduplicates_catch_up_and_closes_on_disconnect(tmp_path, 
             assert mid == match_id and after == before  # Last-Event-ID wins over after=0.
             assert fight_stream.has_subscribers(mid)
             # The same durable commit is now in both the subscription and the catch-up.
-            assert table.act(mid, *command, before, _receipt=True)['status'] == 'COMMITTED'
+            assert table.act(mid, *command, before, _receipt=True, source='system:combat.turn')['status'] == 'COMMITTED'
             fight_stream.publish(mid, 'menu-ready', {})
             caught_up.append(events(mid, after))
             return caught_up[-1]

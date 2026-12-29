@@ -60,7 +60,7 @@ def test_a_legal_service_action_commits_and_its_old_decision_is_stale(tmp_path):
 
     # Submit an ordinary candidate from the current service menu.
     result = table.act(mid, group["options"][0]["candidate_id"], menu["decision_id"], menu["state_version"],
-                       state["last_sequence"])
+                       state["last_sequence"], source=group['source_definition_id'], destination=group['options'][0].get('destination'))
     assert result["status"] == "COMMITTED"
 
     # And the table afterwards agrees the fight moved on -- so a refusal on the NEXT request is
@@ -69,7 +69,7 @@ def test_a_legal_service_action_commits_and_its_old_decision_is_stale(tmp_path):
     assert state2["menu"]["decision_id"] != menu["decision_id"]
     with pytest.raises(TabletopError) as stale:
         table.act(mid, group["options"][0]["candidate_id"], menu["decision_id"], menu["state_version"],
-                  state2["last_sequence"])
+                  state2["last_sequence"], source=group['source_definition_id'], destination=group['options'][0].get('destination'))
     assert stale.value.code == "TABLETOP_STALE"
 
 
@@ -78,12 +78,12 @@ def test_a_window_that_is_behind_is_told_the_table_moved_on_not_that_the_turn_en
     combat, table, mid = table_match(tmp_path)
     state, menu, group = first_action(table, mid)
     table.act(mid, group["options"][0]["candidate_id"], menu["decision_id"], menu["state_version"],
-              state["last_sequence"])
+              state["last_sequence"], source=group['source_definition_id'], destination=group['options'][0].get('destination'))
 
     # A second window still holds the decision it read before that commit.
     with pytest.raises(TabletopError) as refused:
         table.act(mid, group["options"][0]["candidate_id"], menu["decision_id"], menu["state_version"],
-                  state["last_sequence"])
+                  state["last_sequence"], source=group['source_definition_id'], destination=group['options'][0].get('destination'))
     assert refused.value.code == "TABLETOP_STALE"
     message = str(refused.value)
     assert "moved on" in message, message
@@ -96,7 +96,7 @@ def test_the_same_fighter_may_act_again_on_the_same_turn(tmp_path):
     combat, table, mid = table_match(tmp_path)
     state, menu, group = first_action(table, mid)
     table.act(mid, group["options"][0]["candidate_id"], menu["decision_id"], menu["state_version"],
-              state["last_sequence"])
+              state["last_sequence"], source=group['source_definition_id'], destination=group['options'][0].get('destination'))
     state2, menu2, group2 = first_action(table, mid)
     assert menu2["actor_id"] == menu["actor_id"], "the fighter did not lose the turn by acting"
     result = act_with_square(table, mid, state2, group2["options"][0]["candidate_id"])
@@ -116,7 +116,7 @@ def test_a_saved_question_is_reported_as_a_question_not_as_a_turn(tmp_path):
 
     group = next(g for g in menu["actions"] if g["options"])
     with pytest.raises(TabletopError) as pending:
-        table.act(mid, "a-different-candidate", menu["decision_id"], menu["state_version"], 0)
+        table.act(mid, "a-different-candidate", menu["decision_id"], menu["state_version"], 0, source='system:combat.turn')
     assert pending.value.code == "TABLETOP_PENDING"
     message = str(pending.value)
     assert "choice" in message or "question" in message, message
@@ -134,7 +134,7 @@ def test_an_ai_controlled_fighter_is_the_only_thing_reported_as_a_turn(tmp_path)
 
     with pytest.raises(TabletopError) as refused:
         table.act(mid, group["options"][0]["candidate_id"], menu["decision_id"], menu["state_version"],
-                  state["last_sequence"])
+                  state["last_sequence"], source=group['source_definition_id'], destination=group['options'][0].get('destination'))
     assert refused.value.code == "TABLETOP_NOT_YOUR_TURN"
     assert "AI" in str(refused.value), str(refused.value)
 
@@ -146,12 +146,12 @@ def test_the_four_refusals_are_four_different_sentences(tmp_path):
     seen = set()
 
     with pytest.raises(TabletopError) as illegal:
-        table.act(mid, "no-such-candidate", menu["decision_id"], menu["state_version"], 0)
+        table.act(mid, "no-such-candidate", menu["decision_id"], menu["state_version"], 0, source='system:combat.turn')
     assert illegal.value.code == "TABLETOP_STALE"
     seen.add(str(illegal.value))
 
     with pytest.raises(TabletopError) as stale:
-        table.act(mid, group["options"][0]["candidate_id"], "an-old-decision", menu["state_version"], 0)
+        table.act(mid, group["options"][0]["candidate_id"], "an-old-decision", menu["state_version"], 0, source=group['source_definition_id'], destination=group['options'][0].get('destination'))
     assert stale.value.code == "TABLETOP_STALE"
     seen.add(str(stale.value))
 
@@ -161,14 +161,14 @@ def test_the_four_refusals_are_four_different_sentences(tmp_path):
                     "decision_id": menu["decision_id"], "state_version": menu["state_version"], "after": 0},
         "reactions": [], "reaction": {"reaction": "Something", "context": {"reactor_id": menu["actor_id"]}}})
     with pytest.raises(TabletopError) as pending:
-        table.act(mid, group["options"][0]["candidate_id"], menu["decision_id"], menu["state_version"], 0)
+        table.act(mid, group["options"][0]["candidate_id"], menu["decision_id"], menu["state_version"], 0, source=group['source_definition_id'], destination=group['options'][0].get('destination'))
     assert pending.value.code == "TABLETOP_PENDING"
     seen.add(str(pending.value))
 
     actor = menu["actor_id"]
     table.combat.set_controller_mode(mid, actor_id=actor, controller_mode="LOCAL_AUTO")
     with pytest.raises(TabletopError) as ai:
-        table.act(mid, group["options"][0]["candidate_id"], menu["decision_id"], menu["state_version"], 0)
+        table.act(mid, group["options"][0]["candidate_id"], menu["decision_id"], menu["state_version"], 0, source=group['source_definition_id'], destination=group['options'][0].get('destination'))
     assert ai.value.code == "TABLETOP_NOT_YOUR_TURN"
     seen.add(str(ai.value))
 

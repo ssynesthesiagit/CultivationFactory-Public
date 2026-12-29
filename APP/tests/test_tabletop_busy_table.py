@@ -167,7 +167,7 @@ def test_a_commit_lands_while_another_thread_is_loading_the_fight(tmp_path, monk
         if method == "act":
             menu = before["menu"]
             result = table.act(mid, menu["end_turn"], menu["decision_id"], menu["state_version"],
-                               before["last_sequence"])
+                               before["last_sequence"], source='system:combat.turn')
         else:
             result = table.auto_step(mid, before["last_sequence"], [])
     finally:

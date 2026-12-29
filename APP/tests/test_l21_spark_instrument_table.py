@@ -1,5 +1,6 @@
 """Spark-Instrument Method at the table: the uncharged Flash variant applies no spark."""
 
+from tests.table_act_support import menu_aim
 import json
 
 from combat.factory_compiler import compile_character
@@ -67,7 +68,7 @@ def _act(table, mid, cid):
     answers = []
     for _ in range(16):
         menu = table.state(mid)["menu"]
-        result = table.act(mid, cid, menu["decision_id"], menu["state_version"], 0, answers)
+        result = table.act(mid, cid, menu["decision_id"], menu["state_version"], 0, answers, **menu_aim(menu, cid))
         if result["status"] == "COMMITTED":
             return result
         assert result["status"] == "REACTION_REQUIRED", result

@@ -45,7 +45,7 @@ def test_self_reduction_does_not_generate(tmp_path):
 def test_another_providers_reduction_does_not_credit_spirit_observer(tmp_path):
     combat, table, mid = support_fight(tmp_path, ward_actor=ALLY)
     turn(table, mid, FOE)
-    settle(table, mid, candidate(combat, mid, 'Force packet', target=OWNER).candidate_id,
+    settle(table, mid, candidate(combat, mid, 'Force packet', target=OWNER),
            picks={'reaction:typed.' + WARD: 'first'})
     engine = reload(tmp_path, mid)
     receipt = next(e for e in engine.events if e.event_type == 'REACTION_RESOLVED'
@@ -60,7 +60,7 @@ def test_outward_reduction_does_not_stack_or_refresh_held_dew(tmp_path):
     combat, table, mid = support_fight(tmp_path, initial=1)
     turn(table, mid, FOE)
     clock = reload(tmp_path, mid).state.actors[OWNER].turn_flags.get(CLOCK)
-    settle(table, mid, candidate(combat, mid, 'Force packet', target=ALLY).candidate_id,
+    settle(table, mid, candidate(combat, mid, 'Force packet', target=ALLY),
            picks={'reaction:typed.' + WARD: 'first'})
     engine = reload(tmp_path, mid)
     assert any(e.event_type == 'REACTION_RESOLVED' and e.source_definition_id == WARD

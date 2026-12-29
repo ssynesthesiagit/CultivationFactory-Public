@@ -112,15 +112,22 @@ class TabletopMenuRead(StrictModel):
     menu: StrictBool = True  # false: the answer shows the committed table, and the client reads the menu afterwards
 
 
-class TabletopActRequest(StrictModel):
+class TabletopCandidateRequest(StrictModel):
     candidate_id: str = Field(min_length=1, max_length=120)
     decision_id: str = Field(min_length=1, max_length=240)
     state_version: int = Field(ge=0)
+
+
+class TabletopCancelRequest(TabletopCandidateRequest):
+    pending_id: str
+
+
+class TabletopActRequest(TabletopCandidateRequest):
+    source: str
+    destination: dict[str, StrictInt] | None = None
     after: int = Field(default=0, ge=0)
     # Repeat explicit action selections unchanged when answering a saved Ask me prompt.
     option_ids: list[str] | None = None
-    # Cancel only: the attempt id printed beside the aim's own Cancel guard (stale tabs).
-    pending_id: str | None = None
     composition: TabletopCompositionRequest | None = None
     # Answers to the Ask me reaction prompts this action raised so far: ReactionDecision rows.
     reactions: list[dict[str, Any]] = Field(default_factory=list, max_length=40)

@@ -79,6 +79,37 @@ def _conditions(actor,name):
     return [c for c in actor.conditions.values() if c.condition_id == 'condition:typed.'+name]
 
 
+def test_line_prices_the_construct_bonus_only_against_a_construct():
+    from combat.area_safety import preview
+
+    key = 'tianxia.talent.lightning.core_circuit_storm_techniques#formation_splitting_bolt'
+    _, engine, me, foe = _fight(key, cl=15)
+    action = next(a for a in engine.action_catalog.values() if a.display_name == 'Formation-Splitting Bolt')
+    for kind, damage in [('Humanoid', 36), ('Construct', 108)]:
+        foe.creature_types = (kind,)
+        _, facts, _ = preview(engine, me, action, foe.position)
+        assert facts['hostile_damage_by_id'][FOE] == damage
+
+
+def test_the_first_target_does_not_take_the_arc_too():
+    key = 'tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#chain_bolt'
+    _, engine, me, foe = _fight(key, cl=15)
+    bolt = next(c for c in engine.legal_candidates() if c.display_name.startswith('Chain Bolt') and FOE in c.target_ids)
+    assert bolt.metadata['expected_damage'] == 38  # 8d8 and this fighter's +2
+
+    from combat.ai_worth import Worth
+    from combat.gate4_context import build_decision_context
+    from combat.gate4_policy import PolicyLibrary
+
+    for x in (9, 14):  # the third foe is beyond the first jump
+        other = foe.model_copy(deep=True, update={'entity_id': FOE + str(x), 'position': foe.position.model_copy(update={'x': x})})
+        engine.state.actors[other.entity_id] = other
+    context = build_decision_context(engine, PolicyLibrary(ROOT).fallback(), for_ai=True, prepared_candidates=(bolt,))
+    worth = Worth(context)
+    info = worth.actions[bolt.source_definition_id]
+    assert worth.ability(bolt)['harm'] == pytest.approx(3 * worth.harm(38, foe) * worth.chance(info, foe))
+
+
 @pytest.mark.parametrize('key,prefix,cl,dice',[
     ('tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#chain_bolt','Chain Bolt',5,'4d8+2'),
     ('tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#chain_bolt','Chain Bolt',15,'8d8+2'),

@@ -87,7 +87,7 @@ def test_three_choices_preview_is_read_only_and_scoped_then_commit_reloads(draft
     assert not any(g.get('placement_picker') for g in result['menu']['actions'])
     assert {o['candidate_id'] for o in options} == {c.candidate_id for c in native}
     chosen = next(o for o in options if o['destination'] is not None)
-    reply = table.commit_composition(mid, payload, chosen['candidate_id'], 0)
+    reply = table.commit_composition(mid, payload, chosen['candidate_id'], 0, source=next(g['source_definition_id'] for g in result['menu']['actions'] if chosen in g['options']), destination=chosen['destination'])
     assert reply['status'] == 'COMMITTED'
     engine = reload(tmp_path, mid)
     # All three stored choices landed, each on its own key: the shaped talents of the Darkness, its augment, and the
@@ -111,7 +111,7 @@ def test_invalid_and_stale_drafts_cannot_write(draft_fight):
     with pytest.raises(TabletopError):
         table.preview_composition(mid, {**payload, 'state_version': payload['state_version'] + 1})
     with pytest.raises(TabletopError):
-        table.commit_composition(mid, payload, 'candidate:made-up', 0)
+        table.commit_composition(mid, payload, 'candidate:made-up', 0, source=payload['source_definition_id'])
     assert path.read_bytes() == before
 
 

@@ -210,7 +210,7 @@ def _team_flight(engine, fly, hover):
 ], ids=["Primordial Dust", "Festival of the Heavenly Sky"])
 def test_printed_fly_speed_survives_a_table_cast_and_reload(tmp_path, key, cl, name, fly, hover, kit):
     combat, table, mid = fixture(tmp_path, [key], cl=cl, owner_speed=30, owner_kit=kit)
-    settle(table, mid, candidate(combat, mid, name).candidate_id)
+    settle(table, mid, candidate(combat, mid, name))
     engine = reload(tmp_path, mid)
     assert engine._effective_speed(engine.state.actors[OWNER]) == 30
     # A self grant lands on the caster; an "allies" grant lands on a teammate.

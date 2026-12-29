@@ -8,6 +8,7 @@ live here because several aspect regression files need the same three: answering
 run of questions through the real table, picking a named destination cell, making
 one flight move, and a three-creature duel with a named third actor.
 """
+from tests.table_act_support import menu_aim, row_aim
 import json
 from copy import deepcopy
 
@@ -213,10 +214,10 @@ def cell_send(table, mid, label, xy):
         state = table.state(mid)
         menu = state["menu"]
         engine = table.combat._load_session(mid).engine
-        cid = next(c.candidate_id for c in engine.legal_candidates()
+        chosen = next(c for c in engine.legal_candidates()
                    if c.display_name.startswith(label) and c.destination is not None
                    and (c.destination.x, c.destination.y) == tuple(xy))
-        return table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], answers)
+        return table.act(mid, chosen.candidate_id, menu["decision_id"], menu["state_version"], state["last_sequence"], answers, **row_aim(chosen))
     return send
 
 
@@ -229,7 +230,7 @@ def prefix_send(table, mid, label_prefix, xy, *, exact=False):
         group = next(g for g in menu['actions'] if hit(g['label']))
         if group.get('placement_picker'):
             cid = group['options'][0]['candidate_id']
-            first = table.act(mid, cid, menu['decision_id'], menu['state_version'], state['last_sequence'], [])
+            first = table.act(mid, cid, menu['decision_id'], menu['state_version'], state['last_sequence'], [], **menu_aim(menu, cid))
             assert first['status'] == 'REACTION_REQUIRED'
             prompt = first['reaction']
             assert prompt['context']['reaction_source_id'] == 'choice:placement_menu.square'
@@ -240,7 +241,7 @@ def prefix_send(table, mid, label_prefix, xy, *, exact=False):
         else:
             cid = next(o['candidate_id'] for o in group['options']
                        if o.get('destination') == {'x': xy[0], 'y': xy[1]})
-        return table.act(mid, cid, menu['decision_id'], menu['state_version'], state['last_sequence'], answers)
+        return table.act(mid, cid, menu['decision_id'], menu['state_version'], state['last_sequence'], answers, **menu_aim(menu, cid))
     return send
 
 
@@ -253,7 +254,7 @@ def ascend(combat, table, mid, actor_id):
                      and (c.destination.x, c.destination.y, c.destination.z)
                      == (actor.position.x, actor.position.y, 1))
     menu = state["menu"]
-    return table.act(mid, candidate.candidate_id, menu["decision_id"], menu["state_version"], state["last_sequence"], [])
+    return table.act(mid, candidate.candidate_id, menu["decision_id"], menu["state_version"], state["last_sequence"], [], **row_aim(candidate))
 
 
 def triple_fight(tmp_path, talents=(), *, aspects=(), third_ally=False, left_score=14,

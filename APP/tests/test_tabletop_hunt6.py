@@ -1,4 +1,5 @@
 """Hunt 6 regressions through accepted table actions and disk reloads."""
+from tests.table_act_support import menu_aim
 import json
 
 import pytest
@@ -80,7 +81,7 @@ def answer_action(table, mid, source, pick=None):
     cid = next(g["options"][0]["candidate_id"] for g in menu["actions"] if source in g["source_definition_id"])
     answers = []
     for _ in range(12):
-        result = table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], answers)
+        result = table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], answers, **menu_aim(menu, cid))
         if result["status"] == "COMMITTED":
             return result
         prompt = result["reaction"]

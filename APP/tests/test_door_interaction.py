@@ -1,4 +1,5 @@
 """Ordinary door actions through persisted CombatService sessions and cold reload."""
+from tests.table_act_support import menu_aim, row_aim
 from pathlib import Path
 import json
 import os
@@ -113,7 +114,7 @@ def test_unavailable_door_refusal_flows_from_table_response_to_door_helper(tmp_p
         group = next(row for row in state['menu']['actions'] if row['source_definition_id'] == source)
         option = group['options'][0]
         return table.act(session.match_id, option['candidate_id'], state['menu']['decision_id'],
-                         state['menu']['state_version'], 0, [])
+                         state['menu']['state_version'], 0, [], **menu_aim(state['menu'], option['candidate_id']))
 
     assert commit('system:door.open.free')['status'] == 'COMMITTED'
     assert commit('system:combat.dodge')['status'] == 'COMMITTED'
@@ -220,7 +221,7 @@ def test_close_is_a_free_table_action_and_can_reopen_with_utilize(tmp_path):
     assert candidate.source_definition_id.endswith('.free')
     table = TabletopService(service, tmp_path)
     menu = table.state(session.match_id)['menu']
-    result = table.act(session.match_id, candidate.candidate_id, menu['decision_id'], menu['state_version'], 0, [])
+    result = table.act(session.match_id, candidate.candidate_id, menu['decision_id'], menu['state_version'], 0, [], **row_aim(candidate))
     assert result['status'] == 'COMMITTED'
     session = service._load_session(session.match_id)
     session = cold(tmp_path, session)

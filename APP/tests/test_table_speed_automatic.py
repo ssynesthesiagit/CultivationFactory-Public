@@ -28,7 +28,7 @@ def boundary(path, actors=2):
     table = TabletopService(combat, path)
     mid = fixture(combat, path, actors, "TABLESPEEDA-" + str(actors))
     menu = table.state(mid)["menu"]
-    out = table.act(mid, menu["end_turn"], menu["decision_id"], menu["state_version"], 0)
+    out = table.act(mid, menu["end_turn"], menu["decision_id"], menu["state_version"], 0, source='system:combat.turn')
     ai = out["state"]["menu"]["actor_id"]
     combat.set_controller_mode(mid, actor_id=ai, controller_mode="LOCAL_AUTO")
     return combat, table, mid, ai

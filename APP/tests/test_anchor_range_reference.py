@@ -1,4 +1,5 @@
 """Printed reaction Range measures the affected creature, through real tables."""
+from tests.table_act_support import row_aim
 import json
 
 import pytest
@@ -63,7 +64,7 @@ def _accept(service, table, mid, predicate, *, use=None):
     prompts, answers = [], []
     for _ in range(10):
         result = table.act(mid, candidate.candidate_id, menu["decision_id"], menu["state_version"],
-                           state["last_sequence"], answers)
+                           state["last_sequence"], answers, **row_aim(candidate))
         if result["status"] == "COMMITTED":
             return prompts
         assert result["status"] == "REACTION_REQUIRED"

@@ -1,4 +1,5 @@
 """PLAYTEST1014: attack paths and cone sources across table commit/cold reload."""
+from tests.table_act_support import menu_aim
 from types import SimpleNamespace
 
 import pytest
@@ -141,7 +142,7 @@ def test_hostile_breath_guard_prompt_names_actual_source_and_target_after_reload
     state = table.state(mid)
     menu = state['menu']
     cid = next(g['options'][0]['candidate_id'] for g in menu['actions'] if g['source_definition_id'] == H.HOLD)
-    send = lambda answers=(): table.act(mid, cid, menu['decision_id'], menu['state_version'], state['last_sequence'], list(answers))
+    send = lambda answers=(): table.act(mid, cid, menu['decision_id'], menu['state_version'], state['last_sequence'], list(answers), **menu_aim(menu, cid))
     prompts = commit(send, lambda p: (None, False))
     guards = [p for p in prompts if p.get('reaction') == 'Stamina Guard']
     assert guards

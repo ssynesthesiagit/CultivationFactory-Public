@@ -3,6 +3,7 @@
 The targeting cases exercise the saved-fight lock round's
 remembered-square candidate seam. They exercise real casts, moves and commits.
 """
+from tests.table_act_support import menu_aim, row_aim
 import json
 import shutil
 
@@ -58,7 +59,7 @@ def move_to(table, mid, at):
     menu = state['menu']
     c = next(c for c in menu['moves'] if c['destination'] == {'x': at[0], 'y': at[1]})
     assert table.act(mid, c['candidate_id'], menu['decision_id'], menu['state_version'],
-                     state['last_sequence'])['status'] == 'COMMITTED'
+                     state['last_sequence'], **menu_aim(menu, c['candidate_id']))['status'] == 'COMMITTED'
 
 
 @pytest.fixture(scope='module')
@@ -103,7 +104,7 @@ def hide_in_the_dark(tmp_path, monkeypatch, *, move=False, right_at=(15, 11), gr
     assert candidates, (labels, right_at)
     candidate = min(candidates, key=lambda c: len(c.display_name))
     commit(lambda answers=(): table.act(mid, candidate.candidate_id, candidate.decision_id,
-                                        candidate.state_version, state['last_sequence'], list(answers)))
+                                        candidate.state_version, state['last_sequence'], list(answers), **row_aim(candidate)))
     assert act(table, mid, 'end')['status'] == 'COMMITTED'
     turn(table, mid, RIGHT)
     # Preserve natural 20s, and pass the owner's new pre-attack percentile check.
@@ -367,7 +368,7 @@ def test_hidden_move_attack_misses_through_table_commit_reload(hidden_fight, tmp
         send = lambda answers=(): table.auto_step(mid, 0, list(answers))
     else:
         send = lambda answers=(): table.act(mid, c.candidate_id, menu['decision_id'], menu['state_version'],
-                                           state['last_sequence'], list(answers))
+                                           state['last_sequence'], list(answers), **row_aim(c))
     commit(send)
     e = CombatService(ROOT, tmp_path)._load_session(mid).engine
     assert e.state.actors[RIGHT].position.model_dump() == {'x': 16, 'y': 11}

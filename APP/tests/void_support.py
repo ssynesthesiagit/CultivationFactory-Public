@@ -5,6 +5,7 @@ Metal and Destruction suites without changing their behavior; the internal
 prompt resolver is renamed. Keep this module helper-only so borrowing a table
 driver does not import unrelated runnable tests and ability dependencies.
 """
+from tests.table_act_support import row_aim
 from tests.placement_support import ai_square_choice, square_candidate
 from tests.auto_worker1_support import act, reload
 
@@ -40,8 +41,8 @@ def cell_send(table, mid, label, xy):
     def send(answers):
         state = table.state(mid)
         menu = state['menu']
-        cid = square_candidate(table, mid, label, xy)
-        return table.act(mid, cid, menu['decision_id'], menu['state_version'], state['last_sequence'], answers)
+        chosen = square_candidate(table, mid, label, xy)
+        return table.act(mid, chosen.candidate_id, menu['decision_id'], menu['state_version'], state['last_sequence'], answers, **row_aim(chosen))
     return send
 
 
@@ -70,7 +71,7 @@ def ascend(combat, table, mid, actor_id):
         if c.destination is not None and c.metadata.get('movement_mode') == 'fly'
         and (c.destination.x, c.destination.y, c.destination.z) == (actor.position.x, actor.position.y, 1))
     menu = state['menu']
-    return table.act(mid, candidate.candidate_id, menu['decision_id'], menu['state_version'], state['last_sequence'], [])
+    return table.act(mid, candidate.candidate_id, menu['decision_id'], menu['state_version'], state['last_sequence'], [], **row_aim(candidate))
 
 
 def settle(send, picker=None):

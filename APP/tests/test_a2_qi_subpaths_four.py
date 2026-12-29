@@ -39,7 +39,7 @@ def test_living_flame_scaling_save_and_reaction_duration(tmp_path, cl, count, dc
     combat, table, mid = fixture(tmp_path, [], owner_features=[LIVING], cl=cl, owner_dc=dc,
                                 bundle_transform=setup, seed=f'QI4-FLAME-{cl}-{dc}')
     cast = candidate(combat, mid, 'Living Character: Character of Flame', target=FOE)
-    settle(table, mid, cast.candidate_id)
+    settle(table, mid, cast)
     engine = reload(tmp_path, mid)
     assert damage(engine, cast.source_definition_id, FOE) > 0
     assert bool(conditions(engine.state.actors[FOE], 'reaction_denied')) == denied
@@ -60,7 +60,7 @@ def test_printed_creature_wide_characters_apply_only_the_chosen_option(tmp_path,
     combat, table, mid = fixture(tmp_path, [], owner_features=[feature], cl=18, owner_dc=dc,
                                 bundle_transform=setup, seed=f'QI4-AREA-{feature}-{dc}')
     cast = candidate(combat, mid, name, at=(6, 6))
-    settle(table, mid, cast.candidate_id)
+    settle(table, mid, cast)
     engine = reload(tmp_path, mid)
     # These choices explicitly say each creature; unlike chosen harmful recipients,
     # this printed mandatory area includes an ally standing within the blast.
@@ -100,7 +100,7 @@ def test_gale_scaling_and_automatic_harmful_recipient_policy(tmp_path):
     from tests.fixed_controller import FixedPrimary
     combat.controller = FixedPrimary(combat, mid, cast.candidate_id,
         reaction_chooser=lambda context: controller.choose_reaction(context).decision)
-    settle(table, mid, cast.candidate_id, auto=True)
+    settle(table, mid, cast, auto=True)
     engine = reload(tmp_path, mid)
     assert damage(engine, cast.source_definition_id, FOE) > 0
     assert damage(engine, cast.source_definition_id, ALLY) == 0

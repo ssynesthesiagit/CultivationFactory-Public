@@ -147,8 +147,7 @@ def test_palm_hits_enemies_only_in_cone(tmp_path,pin_dice,success):
         foe_position={'x':6,'y':6},ally_position={'x':4,'y':6},bundle_transform=prepare)
     before=reload(tmp_path,mid); hp={aid:a.current_hp for aid,a in before.state.actors.items()}
     pin_dice(before,[1]+[1]*14)
-    cid=candidate(combat,mid,'Mountain-Moving Palm',at=(6,6)).candidate_id
-    settle(table,mid,cid)
+    settle(table, mid, candidate(combat, mid, 'Mountain-Moving Palm', at=(6, 6)))
     e=reload(tmp_path,mid)
     assert e.state.actors[ALLY].current_hp==hp[ALLY]
     assert not any(ev.event_type=='SAVE_ROLLED' and ev.actor_id==ALLY for ev in e.events)

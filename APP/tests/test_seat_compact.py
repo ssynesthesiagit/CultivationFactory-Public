@@ -138,7 +138,7 @@ def test_real_table_compact_scoring_repair_commit_reload(tmp_path, mechanic, mon
     set_compact(runner)
     # Give the high-menu fighter its own current turn before model assignment.
     state = raw_state(runner, mid)
-    table.act(mid, state["menu"]["end_turn"], state["menu"]["decision_id"], state["menu"]["state_version"], state["last_sequence"], [])
+    table.act(mid, state["menu"]["end_turn"], state["menu"]["decision_id"], state["menu"]["state_version"], state["last_sequence"], [], source='system:combat.turn')
     state = raw_state(runner, mid)
     session = combat._load_session(mid)
     view, known = runner.own_view(mid, state, PLAYER, session)

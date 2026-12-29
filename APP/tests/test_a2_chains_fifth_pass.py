@@ -311,7 +311,7 @@ def test_damage_ability_uses_ordinary_modifier_without_save_proficiency(tmp_path
         foe_position={'x':4, 'y':5}, bundle_transform=prepare)
     before = reload(tmp_path, mid)
     hp = before.state.actors[FOE].current_hp
-    settle(table, mid, candidate(combat, mid, 'Thunderous Clap').candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Thunderous Clap'))
     cold = reload(tmp_path, mid)
     rolls = [r for r in cold.rolls if 'DAMAGE' in r.reason and 'd8' in r.expression]
     assert rolls and len(rolls[-1].dice) == 5  # Bible 12_brute.md:77: 5d8 at CL 5
@@ -399,15 +399,15 @@ def check(tmp_path, combat, mid, expected):
 def test_restored_initial_movement_then_speed_change(tmp_path):
     from tests.worker2_support import turn
     combat, table, mid = setup(tmp_path)
-    settle(table, mid, candidate(combat, mid, 'Hold self').candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Hold self'))
     settle(table, mid, table.state(mid)['menu']['end_turn'])
     turn(table, mid, OWNER)
     check(tmp_path, combat, mid, 0)
     assert reload(tmp_path, mid).state.actors[OWNER].turn_flags['movement_withheld_ft'] == 30
-    settle(table, mid, candidate(combat, mid, 'Free self').candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Free self'))
     check(tmp_path, combat, mid, 30)
     assert 'movement_withheld_ft' not in reload(tmp_path, mid).state.actors[OWNER].turn_flags
-    settle(table, mid, candidate(combat, mid, 'Reduce Speed').candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Reduce Speed'))
     engine = reload(tmp_path, mid)
     assert engine._effective_speed(engine.state.actors[OWNER]) == 20
     check(tmp_path, combat, mid, 20)  # a slower Speed takes the unspent feet at once

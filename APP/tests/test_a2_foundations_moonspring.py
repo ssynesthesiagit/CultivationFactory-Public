@@ -68,7 +68,7 @@ def setup(tmp_path, stage, *, positions, barrier=None, owner_extra=None):
 def attack_ally(tmp_path, combat, table, mid, *, use=True):
     """The foe strikes the ally; return the raised prompts and the reloaded engine."""
     turn(table, mid, FOE)
-    prompts = settle(table, mid, candidate(combat, mid, 'Hostile hit', target=ALLY).candidate_id,
+    prompts = settle(table, mid, candidate(combat, mid, 'Hostile hit', target=ALLY),
                      choices={GUARD: 'USE'} if use else {GUARD: None})
     return prompts, reload(tmp_path, mid)
 
@@ -180,7 +180,7 @@ def test_awakened_guard_ignores_cover_since_it_names_no_sight(tmp_path):
 def test_refined_guard_refuses_unseen_ally(tmp_path):
     """"An ally you can see": an Invisible ally, at 60 feet, is not protected."""
     combat, table, mid = setup(tmp_path, 'Refined', positions=R60, owner_extra=conceal_ally)
-    settle(table, mid, candidate(combat, mid, 'Conceal ally', target=ALLY).candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Conceal ally', target=ALLY))
     engine = combat._load_session(mid).engine
     assert any(c.condition_id == 'condition:typed.invisible'
                for c in engine.state.actors[ALLY].conditions.values())
