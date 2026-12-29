@@ -2145,16 +2145,26 @@
     ],
     "effects": [
      {
-      "type": "advantage",
-      "applies_to": "self",
-      "on": "Insight checks against the creature you read",
-      "duration": "until_start_of_next_turn",
-      "roll_target": {
-       "kind": "check",
-       "checks": [
-        "Insight"
-       ]
-      }
+      "type": "extra_targets",
+      "who": "any",
+      "count": 1,
+      "exclude_self": true,
+      "range_ft": 60,
+      "effects": [
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "on": "Insight checks against the creature you read",
+        "duration": "until_start_of_next_turn",
+        "roll_target": {
+         "kind": "check",
+         "checks": [
+          "Insight"
+         ],
+         "vs": true
+        }
+       }
+      ]
      }
     ]
    }

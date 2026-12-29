@@ -2388,7 +2388,13 @@
     "includes_self": true,
     "range_ft": 60,
     "requires_mark": "Debt Imprint",
-    "reading": "A creature bearing your Debt Imprint deals damage to you or an ally within 60 feet"
+    "reading": "A creature bearing your Debt Imprint deals damage to you or an ally within 60 feet",
+    "where": {
+     "area": false,
+     "alone": true,
+     "subject": "self|marked Red Thread",
+     "by": "enemy"
+    }
    },
    "trigger_events": null,
    "modifies": null
@@ -2458,12 +2464,23 @@
      "trigger_reading": [
       {
        "kind": "condition_gained",
-       "requires_mark": "Debt Imprint"
+       "requires_mark": "Debt Imprint",
+       "where": {
+        "area": false,
+        "alone": true,
+        "by": "enemy"
+       }
       },
       {
        "kind": "ally_condition_gained",
        "range_ft": 60,
-       "requires_mark": "Debt Imprint"
+       "requires_mark": "Debt Imprint",
+       "where": {
+        "area": false,
+        "alone": true,
+        "by": "enemy",
+        "subject": "marked Red Thread"
+       }
       }
      ]
     },
@@ -3347,33 +3364,18 @@
      "TAL_KARMA_RECORD_THE_DEED"
     ],
     "set": {
-     "effects": [
-      {
-       "type": "mark",
-       "mark": "Debt Imprint",
-       "applies_to": "attacker",
-       "duration": {
-        "kind": "minutes",
-        "amount": 1
-       },
-       "stacking": {
-        "cap": "pb+1",
-        "shared": "Karmic Imprint"
-       }
-      }
-     ],
      "answers": [
       {
+       "name": "Record the Deed",
        "activation": {
         "economy": "reaction",
-        "trigger": "An ally heals or shelters another creature within range",
         "trigger_reading": [
          {
           "kind": "healed",
           "range_ft": 60,
           "includes_self": true,
           "where": {
-           "by": "ally",
+           "by": "team",
            "on": "team",
            "to": "actor"
           }
@@ -3383,28 +3385,33 @@
           "range_ft": 60,
           "includes_self": true,
           "where": {
-           "by": "ally",
+           "by": "team",
            "on": "team",
            "to": "actor"
           }
          }
         ]
        },
-       "use_limit": "once_per_round",
        "effects": [
+        {
+         "type": "response_use",
+         "group": "record_the_deed",
+         "name": "Record the Deed",
+         "second_while": "karma_court|karma_sovereign_form"
+        },
         {
          "type": "mark",
          "mark": "Grace Imprint",
+         "stance": "helpful",
          "applies_to": "target",
          "duration": {
           "kind": "minutes",
           "amount": 1
          },
          "stacking": {
-          "cap": "pb+1",
+          "cap": "PB",
           "shared": "Karmic Imprint"
-         },
-         "harmful": false
+         }
         }
        ]
       },
@@ -3419,8 +3426,13 @@
          "reading": "Witness a meaningful Cause within range"
         }
        },
-       "use_limit": "once_per_round",
        "effects": [
+        {
+         "type": "response_use",
+         "group": "record_the_deed",
+         "name": "Record the Deed",
+         "second_while": "karma_court|karma_sovereign_form"
+        },
         {
          "type": "mark",
          "mark": "Debt Imprint",
@@ -3430,7 +3442,7 @@
           "amount": 1
          },
          "stacking": {
-          "cap": "pb+1",
+          "cap": "PB",
           "shared": "Karmic Imprint"
          }
         }
@@ -3443,7 +3455,8 @@
           "amount": 1
          }
         ]
-       ]
+       ],
+       "optional": true
       },
       {
        "activation": {
@@ -3472,8 +3485,13 @@
          }
         ]
        },
-       "use_limit": "once_per_round",
        "effects": [
+        {
+         "type": "response_use",
+         "group": "record_the_deed",
+         "name": "Record the Deed",
+         "second_while": "karma_court|karma_sovereign_form"
+        },
         {
          "type": "mark",
          "mark": "Grace Imprint",
@@ -3483,7 +3501,7 @@
           "amount": 1
          },
          "stacking": {
-          "cap": "pb+1",
+          "cap": "PB",
           "shared": "Karmic Imprint"
          },
          "harmful": false
@@ -3497,7 +3515,8 @@
           "amount": 1
          }
         ]
-       ]
+       ],
+       "optional": true
       }
      ]
     }

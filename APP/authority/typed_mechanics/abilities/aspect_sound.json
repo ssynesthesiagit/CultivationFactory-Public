@@ -1653,40 +1653,11 @@
    "requirement": null,
    "trigger_reading": [
     {
-     "kind": "own_hit",
+     "kind": "damage_landed",
      "where": {
-      "of": [
-       "TAL_SOUND_RESONANT_NOTE",
-       "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#name_striking_tone",
-       "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#sonic_cage",
-       "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#world_ringing_note",
-       "tianxia.talent.sound.court_of_the_world_ringing_bell_domain",
-       "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#resonance_field",
-       "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#resonant_shatter",
-       "tianxia.talent.sound.shatter_vessel_action_60_ft_1_cp",
-       "tianxia.talent.sound.sovereign_sound_cataclysms#mountain_cracking_bell",
-       "tianxia.talent.sound.sovereign_sound_cataclysms#world_splitting_scream",
-       "tianxia.talent.sound.the_first_sound_before_heaven",
-       "tianxia.talent.sound.thundering_voice_action_15_ft_cone_1_cp"
-      ]
-     }
-    },
-    {
-     "kind": "own_save_failed",
-     "where": {
-      "of": [
-       "TAL_SOUND_RESONANT_NOTE",
-       "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#name_striking_tone",
-       "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#sonic_cage",
-       "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#world_ringing_note",
-       "tianxia.talent.sound.court_of_the_world_ringing_bell_domain",
-       "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#resonance_field",
-       "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#resonant_shatter",
-       "tianxia.talent.sound.shatter_vessel_action_60_ft_1_cp",
-       "tianxia.talent.sound.sovereign_sound_cataclysms#mountain_cracking_bell",
-       "tianxia.talent.sound.sovereign_sound_cataclysms#world_splitting_scream",
-       "tianxia.talent.sound.the_first_sound_before_heaven",
-       "tianxia.talent.sound.thundering_voice_action_15_ft_cone_1_cp"
+      "by": "self",
+      "aspects": [
+       "tianxia.aspect.sound"
       ]
      }
     }
@@ -3595,7 +3566,6 @@
       "kinds": [
        "any"
       ],
-      "hostile": true,
       "spares_secret": true,
       "applies_to": "area"
      },
@@ -3740,7 +3710,6 @@
       "kinds": [
        "any"
       ],
-      "hostile": true,
       "spares_secret": true,
       "applies_to": "area"
      },

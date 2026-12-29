@@ -131,7 +131,7 @@ def test_blacksmith_marks_are_paid():
     press(f, "Tempering Sequence")
     assert mine() == 0
     for _ in range(2):
-        press(f, "Forge-Strike", FOE)
+        press(f, "Forge-Strike: Cultivation", FOE)
     f.foe.current_hp = f.foe.maximum_hp = 500
     assert press(f, "Anvil-Quench Detonation", FOE) == 3 and count(f.e, f.foe, f.me, "Forge Mark") == 0 and f.foe.current_hp < 500
 

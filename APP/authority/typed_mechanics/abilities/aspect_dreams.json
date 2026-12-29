@@ -325,50 +325,29 @@
            "kind": "until_start_of_your_next_turn"
           }
          }
-        ]
+        ],
+        "once": "turn",
+        "once_group": "dream_needle"
        },
        {
         "label": "+1d4 Psychic if it is Drowsy or Seeded",
         "effects": [
          {
-          "type": "if_condition",
-          "condition": "drowsy",
-          "effects": [
-           {
-            "type": "extra_damage",
-            "applies_to": "target",
-            "dice": {
-             "count": 1,
-             "sides": 4
-            },
-            "damage_types": [
-             "psychic"
-            ],
-            "once_per_turn": "dream_needle",
-            "on_hit_bonus": null
-           }
-          ]
-         },
-         {
-          "type": "if_marked",
-          "mark": "Dream Seed",
-          "effects": [
-           {
-            "type": "extra_damage",
-            "applies_to": "target",
-            "dice": {
-             "count": 1,
-             "sides": 4
-            },
-            "damage_types": [
-             "psychic"
-            ],
-            "once_per_turn": "dream_needle",
-            "on_hit_bonus": null
-           }
-          ]
+          "type": "extra_damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 1,
+           "sides": 4
+          },
+          "damage_types": [
+           "psychic"
+          ],
+          "on_hit_bonus": null
          }
-        ]
+        ],
+        "once": "turn",
+        "once_group": "dream_needle",
+        "while_target": "drowsy|marked Dream Seed"
        }
       ]
      }

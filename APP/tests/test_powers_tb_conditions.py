@@ -200,7 +200,8 @@ def test_a_domain_marks_whoever_is_inside_from_the_cast_on():
         before = f.foe.current_hp
         turn_of(f, FOE, 1, *[2] * dice)
         assert before - f.foe.current_hp == dealt and bears(f.foe, "mark." + mark), name
-    assert f.ally.temporary_hp == 8 and bears(f.foe, "mark.wax_seal").data["speed_delta"] == -15
+    assert f.ally.temporary_hp == 8 and bears(f.foe, "mark.wax_seal")
+    assert [(m.value, m.expires_on) for m in f.foe.modifiers.values() if m.target_field == "speed_ft"] == [(-15, f"START_OF_TURN_AT:{FOE}:2")]
 
 
 def test_an_areas_light_tells_the_hidden_from_the_seen():

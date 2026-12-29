@@ -696,16 +696,12 @@
   "effects": [
    {
     "type": "on_event",
-    "event": "own_hit",
+    "event": "damaged",
     "by": "self",
     "hits": {
      "foes": 2
     },
     "limit": "once_per_turn",
-    "weapon": true,
-    "with": [
-     "saber"
-    ],
     "effects": [
      {
       "type": "extra_targets",
@@ -733,7 +729,7 @@
        }
       ],
       "who": "hostile",
-      "requires_state": "hit this turn",
+      "requires_state": "damaged this turn",
       "range_from_user": true,
       "range_ft": 120,
       "sight": false,
@@ -1956,7 +1952,8 @@
   "activation": {
    "economy": "bonus_action",
    "requirement": null,
-   "trigger": null
+   "trigger": null,
+   "needs": "wielding drawn+saber"
   },
   "range": null,
   "area": null,
@@ -2822,11 +2819,13 @@
    "trigger_reading": {
     "kind": "moved",
     "at_step": true,
-    "min_move_ft": 5,
     "range_ft": 120,
     "where": {
      "by": "enemy",
-     "subject": "hit this fight"
+     "subject": [
+      "hit this fight",
+      "departed"
+     ]
     }
    }
   },

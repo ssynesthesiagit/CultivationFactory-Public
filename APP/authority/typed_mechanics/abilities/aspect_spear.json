@@ -2458,7 +2458,9 @@
       "applies_to": "self",
       "distance_ft": 5,
       "label": "Pierce the Line",
-      "no_oa": true
+      "no_oa": true,
+      "toward": "target",
+      "closer": true
      }
     ]
    }

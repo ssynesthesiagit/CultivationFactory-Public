@@ -376,6 +376,31 @@
       "applies_to": "self",
       "formula": "pb"
      }
+    ],
+    "once_group": "consecrated_recovery"
+   },
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "by": "self",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "resource_id": "cp",
+      "flat": 2,
+      "applies_to": "self"
+     },
+     {
+      "type": "healing",
+      "applies_to": "self",
+      "formula": "pb"
+     }
+    ],
+    "once_group": "consecrated_recovery",
+    "conditions": [
+     "possessed",
+     "cursed"
     ]
    }
   ]
@@ -2200,7 +2225,16 @@
     "condition": "none",
     "distance_ft": 40,
     "on": "",
-    "duration": "instant"
+    "duration": "instant",
+    "where": [
+     "lit",
+     {
+      "beside": "enemy",
+      "state": [
+       "marked Dawnmark"
+      ]
+     }
+    ]
    },
    {
     "type": "next_attack_ac",

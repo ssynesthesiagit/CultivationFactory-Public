@@ -348,7 +348,21 @@
          "slashing"
         ],
         "duration": "one_minute",
-        "once_per_round": true
+        "once_per_round": true,
+        "min_cl": 5
+       },
+       {
+        "type": "damage_reduction",
+        "applies_to": "self",
+        "formula": "pb",
+        "damage_types": [
+         "bludgeoning",
+         "piercing",
+         "slashing"
+        ],
+        "duration": "one_minute",
+        "once_per_round": true,
+        "max_cl": 4
        }
       ],
       "otherwise": [
@@ -1796,7 +1810,21 @@
            "slashing"
           ],
           "duration": "one_minute",
-          "once_per_round": true
+          "once_per_round": true,
+          "min_cl": 5
+         },
+         {
+          "type": "damage_reduction",
+          "applies_to": "self",
+          "formula": "pb",
+          "damage_types": [
+           "bludgeoning",
+           "piercing",
+           "slashing"
+          ],
+          "duration": "one_minute",
+          "once_per_round": true,
+          "max_cl": 4
          }
         ],
         "otherwise": [
@@ -2566,6 +2594,15 @@
       "resource_id": "resource:named.satiety",
       "count": 1,
       "each": [
+       {
+        "type": "temp_hp",
+        "applies_to": "self",
+        "dice": {
+         "bonus_formula": "key_ability_modifier"
+        },
+        "formula": "double_pb",
+        "duration": "one_minute"
+       },
        {
         "type": "state",
         "name": "digestive_mantle",
@@ -6169,7 +6206,24 @@
            "kind": "rounds",
            "amount": 2
           },
-          "once_per_round": true
+          "once_per_round": true,
+          "min_cl": 5
+         },
+         {
+          "type": "damage_reduction",
+          "applies_to": "self",
+          "formula": "pb",
+          "damage_types": [
+           "bludgeoning",
+           "piercing",
+           "slashing"
+          ],
+          "duration": {
+           "kind": "rounds",
+           "amount": 2
+          },
+          "once_per_round": true,
+          "max_cl": 4
          }
         ],
         "otherwise": [
@@ -6827,7 +6881,21 @@
            "slashing"
           ],
           "duration": "one_minute",
-          "once_per_round": true
+          "once_per_round": true,
+          "min_cl": 5
+         },
+         {
+          "type": "damage_reduction",
+          "applies_to": "self",
+          "formula": "pb",
+          "damage_types": [
+           "bludgeoning",
+           "piercing",
+           "slashing"
+          ],
+          "duration": "one_minute",
+          "once_per_round": true,
+          "max_cl": 4
          }
         ],
         "otherwise": [
@@ -7622,7 +7690,8 @@
       ]
      }
     ],
-    "effects": []
+    "effects": [],
+    "use_limit": "PB times per long rest"
    }
   ]
  },
@@ -8501,7 +8570,21 @@
            "slashing"
           ],
           "duration": "one_minute",
-          "once_per_round": true
+          "once_per_round": true,
+          "min_cl": 5
+         },
+         {
+          "type": "damage_reduction",
+          "applies_to": "self",
+          "formula": "pb",
+          "damage_types": [
+           "bludgeoning",
+           "piercing",
+           "slashing"
+          ],
+          "duration": "one_minute",
+          "once_per_round": true,
+          "max_cl": 4
          }
         ],
         "otherwise": [
@@ -9187,7 +9270,21 @@
            "slashing"
           ],
           "duration": "one_minute",
-          "once_per_round": true
+          "once_per_round": true,
+          "min_cl": 5
+         },
+         {
+          "type": "damage_reduction",
+          "applies_to": "self",
+          "formula": "pb",
+          "damage_types": [
+           "bludgeoning",
+           "piercing",
+           "slashing"
+          ],
+          "duration": "one_minute",
+          "once_per_round": true,
+          "max_cl": 4
          }
         ],
         "otherwise": [

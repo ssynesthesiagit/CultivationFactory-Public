@@ -921,7 +921,18 @@
    {
     "type": "teleport",
     "applies_to": "self",
-    "distance_ft": "half_speed"
+    "distance_ft": "half_speed",
+    "where": [
+     "shadowed",
+     "Shadow Anchor",
+     {
+      "beside": "any",
+      "within_ft": 5,
+      "state": [
+       "not hidden"
+      ]
+     }
+    ]
    },
    {
     "type": "zone",
@@ -1480,7 +1491,18 @@
    {
     "type": "teleport",
     "applies_to": "self",
-    "distance_ft": "speed"
+    "distance_ft": "speed",
+    "where": [
+     "shadowed",
+     "Shadow Anchor",
+     {
+      "beside": "any",
+      "within_ft": 5,
+      "state": [
+       "not hidden"
+      ]
+     }
+    ]
    }
   ]
  },

@@ -985,7 +985,15 @@
          ],
          "on_success": []
         }
-       ]
+       ],
+       "who": "hostile",
+       "preselect": {
+        "field": "chosen_ids",
+        "pool": "hostile",
+        "max": "all",
+        "user": false,
+        "prefer": "hostile"
+       }
       }
      ]
     },
@@ -1031,7 +1039,15 @@
          ],
          "on_success": []
         }
-       ]
+       ],
+       "who": "hostile",
+       "preselect": {
+        "field": "chosen_ids",
+        "pool": "hostile",
+        "max": "all",
+        "user": false,
+        "prefer": "hostile"
+       }
       }
      ]
     },

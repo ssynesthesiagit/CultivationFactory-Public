@@ -3160,7 +3160,7 @@
      "THE_HIDDEN_EYE_BASE_ANALYZE"
     ],
     "set": {
-     "use_limit": null
+     "use_limit": "text:PB times per creature per long rest"
     }
    }
   ]

@@ -14290,7 +14290,12 @@
          "from_severity": 2
         },
         "profile": {
-         "severity": 4
+         "severity": 4,
+         "preselect": {
+          "field": "sheltered_ids",
+          "pool": "allies",
+          "max": "pb"
+         }
         },
         "inside": [
          {
@@ -14351,7 +14356,12 @@
          "from_severity": 2
         },
         "profile": {
-         "severity": 4
+         "severity": 4,
+         "preselect": {
+          "field": "sheltered_ids",
+          "pool": "allies",
+          "max": "pb"
+         }
         },
         "inside": [
          {
@@ -14412,7 +14422,12 @@
          "from_severity": 2
         },
         "profile": {
-         "severity": 4
+         "severity": 4,
+         "preselect": {
+          "field": "sheltered_ids",
+          "pool": "allies",
+          "max": "pb"
+         }
         },
         "inside": [
          {
@@ -14473,7 +14488,12 @@
          "from_severity": 2
         },
         "profile": {
-         "severity": 4
+         "severity": 4,
+         "preselect": {
+          "field": "sheltered_ids",
+          "pool": "allies",
+          "max": "pb"
+         }
         },
         "inside": [
          {
@@ -14534,7 +14554,12 @@
          "from_severity": 2
         },
         "profile": {
-         "severity": 4
+         "severity": 4,
+         "preselect": {
+          "field": "sheltered_ids",
+          "pool": "allies",
+          "max": "pb"
+         }
         },
         "inside": [
          {
@@ -14595,7 +14620,12 @@
          "from_severity": 2
         },
         "profile": {
-         "severity": 4
+         "severity": 4,
+         "preselect": {
+          "field": "sheltered_ids",
+          "pool": "allies",
+          "max": "pb"
+         }
         },
         "inside": [
          {
@@ -14660,7 +14690,12 @@
          "counts_as": [
           "wind weather",
           "rain weather"
-         ]
+         ],
+         "preselect": {
+          "field": "sheltered_ids",
+          "pool": "allies",
+          "max": "pb"
+         }
         },
         "inside": [
          {
@@ -14725,7 +14760,12 @@
          "counts_as": [
           "wind weather",
           "dry weather"
-         ]
+         ],
+         "preselect": {
+          "field": "sheltered_ids",
+          "pool": "allies",
+          "max": "pb"
+         }
         },
         "inside": [
          {
@@ -14790,7 +14830,12 @@
          "counts_as": [
           "wind weather",
           "cold weather"
-         ]
+         ],
+         "preselect": {
+          "field": "sheltered_ids",
+          "pool": "allies",
+          "max": "pb"
+         }
         },
         "inside": [
          {
@@ -14855,7 +14900,12 @@
          "counts_as": [
           "heat weather",
           "dry weather"
-         ]
+         ],
+         "preselect": {
+          "field": "sheltered_ids",
+          "pool": "allies",
+          "max": "pb"
+         }
         },
         "inside": [
          {

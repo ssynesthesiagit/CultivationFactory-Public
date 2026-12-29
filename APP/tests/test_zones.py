@@ -637,3 +637,16 @@ def test_quiet_mandate_inside_creatures_are_silenced_and_cant_hear():
     zones.sync_inside(engine, "test:quiet-leave")
     assert not silenced(foe) and not typed_executor.cant_hear(foe), "leaving the aura must end the deafening"
 
+
+
+def test_only_designated_entrants_can_spend_the_field():
+    from tests.foundation_fight import Fight, ME, FOE, ALLY, ready
+
+    f = Fight(['SOURCE_BASE_SOURCE_SEAL'], qi=15, cl=11)
+    ready(f.e)
+    f.e.typed_control_modes = {ME: 'LOCAL_AUTO'}
+    f.me_uses('Source Seal at 4,6')
+    zone = next(iter(f.e.state.zones.values()))
+    assert zone.trigger_profile['chosen_ids'] == [FOE]
+    assert not zones.prospective_effects(f.e, zone, f.e.state.actors[ALLY])
+    assert zones.prospective_effects(f.e, zone, f.foe)

@@ -39,6 +39,14 @@
     "while": "monkey_chain",
     "effects": [
      {
+      "type": "response_use",
+      "group": "monkey_link",
+      "name": "Monkey Link",
+      "per": "turn",
+      "second_while": "great_sage_equal_to_heaven",
+      "while": "capering"
+     },
+     {
       "type": "choose_effects",
       "name": "Finish the Chain",
       "count": 1,
@@ -621,6 +629,13 @@
       ],
       "effects": [
        {
+        "type": "response_use",
+        "group": "monkey_link",
+        "name": "Monkey Link",
+        "per": "turn",
+        "second_while": "great_sage_equal_to_heaven"
+       },
+       {
         "type": "choose_effects",
         "name": "Staff Finish",
         "count": 1,
@@ -917,6 +932,14 @@
     "event": "own_hit",
     "effects": [
      {
+      "type": "response_use",
+      "group": "bridge_strike",
+      "name": "Heaven-Bridge Swing",
+      "per": "turn",
+      "after": "monkey_link",
+      "while": "bridge_swung"
+     },
+     {
       "type": "extra_damage",
       "applies_to": "target",
       "formula": "pb",
@@ -1044,6 +1067,14 @@
       "type": "on_event",
       "event": "own_hit",
       "effects": [
+       {
+        "type": "response_use",
+        "group": "bridge_strike",
+        "name": "Heaven-Bridge Swing",
+        "per": "turn",
+        "after": "monkey_link",
+        "while": "bridge_swung"
+       },
        {
         "type": "extra_damage",
         "applies_to": "target",
@@ -3659,6 +3690,13 @@
    "group": "",
    "precondition": "While wielding a staff or suitable long object",
    "effects": [
+    {
+     "type": "response_use",
+     "group": "monkey_link",
+     "name": "Monkey Link",
+     "per": "turn",
+     "second_while": "great_sage_equal_to_heaven"
+    },
     {
      "type": "choose_effects",
      "name": "Staff-Swing Step",

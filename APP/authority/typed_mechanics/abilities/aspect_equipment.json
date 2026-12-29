@@ -730,11 +730,18 @@
      "tianxia.talent.equipment.instant_harness_underplate_channels#instant_harness"
     ],
     "from_cl": 15,
-    "set": {
-     "activation": {
-      "economy": "bonus_action"
+    "options": [
+     {
+      "label": "Action",
+      "economy": "action",
+      "effects": []
+     },
+     {
+      "label": "Bonus Action",
+      "economy": "bonus_action",
+      "effects": []
      }
-    }
+    ]
    }
   ]
  },
@@ -1877,7 +1884,9 @@
      "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul#soul_sealed_armor",
      "tianxia.talent.equipment.walking_fortress_scripture_sovereign_battle_dress_form",
      "version.equipment.iron_clad_vanguard",
-     "version.equipment.unarmored_robe_master"
+     "version.equipment.unarmored_robe_master",
+     "tianxia.talent.equipment.draw_the_laces_tight",
+     "tianxia.talent.equipment.shed_the_iron_scales"
     ],
     "needs": "heavy_armor"
    },

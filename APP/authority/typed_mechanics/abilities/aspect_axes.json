@@ -523,48 +523,57 @@
       "effects": [
        {
         "type": "extra_targets",
-        "who": "hostile",
+        "who": "any",
         "count": 3,
         "range_ft": 120,
         "effects": [
          {
-          "type": "if_size_larger",
-          "effects": [
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
            {
-            "type": "save",
-            "ability": "str",
-            "dc": "technique_save_dc",
+            "type": "speed",
             "applies_to": "target",
-            "on_fail": [
-             {
-              "type": "speed",
-              "applies_to": "target",
-              "halved": true,
-              "duration": "until_end_of_your_next_turn"
-             },
-             {
-              "type": "reaction_denied",
-              "applies_to": "target",
-              "duration": "until_end_of_your_next_turn"
-             },
+            "halved": true,
+            "duration": "until_end_of_your_next_turn"
+           },
+           {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "duration": "until_end_of_your_next_turn"
+           },
+           {
+            "type": "if_target_state",
+            "states": [
+             [
+              "flying",
+              "grounded 60",
+              "not hovering"
+             ]
+            ],
+            "effects": [
              {
               "type": "condition",
               "condition": "prone",
               "applies_to": "target"
              }
-            ],
-            "on_success": [
-             {
-              "type": "speed",
-              "applies_to": "target",
-              "flat": -10,
-              "expires_on": "END_OF_HOLDER_NEXT_TURN"
-             }
             ]
+           }
+          ],
+          "on_success": [
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "flat": -10,
+            "expires_on": "END_OF_HOLDER_NEXT_TURN"
            }
           ]
          }
-        ]
+        ],
+        "requires_state": "larger 1",
+        "prefer": "all_hostile"
        }
       ]
      },
@@ -3032,10 +3041,8 @@
       "dc": "technique_save_dc",
       "on_fail": [
        {
-        "type": "remaining_movement",
-        "applies_to": "target",
-        "becomes": 0,
-        "duration": "instant"
+        "type": "mount_down",
+        "applies_to": "target"
        }
       ],
       "on_success": []
@@ -3390,7 +3397,7 @@
    "kind": "instant"
   },
   "target": {
-   "requires_mark": "Bite"
+   "requires_state": "lodged Bite"
   },
   "effects": [
    {

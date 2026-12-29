@@ -1444,6 +1444,38 @@
       }
      ]
     }
+   },
+   {
+    "of": [
+     "tianxia.talent.berserker.ruinous_tread_alter_terrain_atavism#atavism"
+    ],
+    "while": "court_of_the_unbroken_warpath",
+    "set": {
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "adrenaline",
+       "name": "Adrenaline",
+       "second_while": "war_god_incarnation"
+      },
+      {
+       "type": "state",
+       "name": "adrenaline",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "state",
+       "name": "atavism",
+       "label": "Atavism: counts as a Beast too",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn",
+       "rule": {
+        "also_kind": "beast"
+       }
+      }
+     ]
+    }
    }
   ]
  },
@@ -2769,7 +2801,6 @@
    {
     "type": "on_event",
     "event": "damaged",
-    "by": "enemy",
     "on": "self",
     "effects": [
      {
@@ -3223,6 +3254,38 @@
        "min_cl": 15,
        "max_cl": 40,
        "duration": "until_start_of_next_turn"
+      }
+     ]
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.berserker.ruinous_tread_alter_terrain_atavism#atavism"
+    ],
+    "while": "war_god_incarnation",
+    "set": {
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "adrenaline",
+       "name": "Adrenaline",
+       "second_while": "war_god_incarnation"
+      },
+      {
+       "type": "state",
+       "name": "adrenaline",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "state",
+       "name": "atavism",
+       "label": "Atavism: counts as a Beast too",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn",
+       "rule": {
+        "also_kind": "beast"
+       }
       }
      ]
     }

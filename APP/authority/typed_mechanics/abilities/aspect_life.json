@@ -3480,9 +3480,31 @@
   },
   "effects": [
    {
-    "type": "healing",
-    "applies_to": "allies_in_area",
-    "max_hp_divisor": 1
+    "type": "extra_targets",
+    "who": "ally",
+    "count": "any",
+    "range_ft": 60,
+    "sight": false,
+    "prefer": "all",
+    "applies_to": "area",
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "max_hp_divisor": 1
+     },
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "hostile",
+      "count": "all"
+     },
+     {
+      "type": "exhaustion",
+      "amount": -6,
+      "applies_to": "target"
+     }
+    ]
    },
    {
     "type": "soul_return",
@@ -3493,17 +3515,6 @@
     "exhaustion": 0,
     "minute_gate": false,
     "applies_to": "area"
-   },
-   {
-    "type": "end_effect",
-    "applies_to": "allies_in_area",
-    "select": "hostile",
-    "count": "all"
-   },
-   {
-    "type": "exhaustion",
-    "amount": -6,
-    "applies_to": "allies_in_area"
    },
    {
     "type": "state",
@@ -3893,13 +3904,13 @@
       }
      }
     ]
-   }
-  ],
-  "upgrades": [
+   },
    {
-    "of": [
-     "LIFE_BASE_MEND_THE_PULSE"
-    ],
+    "type": "on_event",
+    "event": "healed",
+    "by": "self",
+    "on": "team",
+    "rose": true,
     "effects": [
      {
       "type": "if_marked",

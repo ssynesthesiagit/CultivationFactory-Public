@@ -2228,7 +2228,7 @@
    },
    {
     "type": "on_event",
-    "event": "hit",
+    "event": "attacked",
     "on": "self",
     "by": "enemy",
     "melee": true,

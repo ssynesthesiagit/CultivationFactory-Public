@@ -2135,25 +2135,32 @@
          "attack_kinds": [
           "any"
          ],
-         "once_per_turn": true,
          "label": "Thousand-Hunger Adaptation",
          "effects": [
           {
-           "type": "extra_damage",
-           "applies_to": "target",
-           "damage_types": [
-            "$triggering_type"
+           "type": "if_aspect",
+           "ids": [
+            "tianxia.aspect.daemonic_cultivation"
            ],
-           "dice": {
-            "count": 2,
-            "sides": 6
-           },
-           "on_hit_bonus": null
-          },
-          {
-           "type": "remove_condition",
-           "applies_to": "self",
-           "condition": "stance.thousand_hunger_adaptation"
+           "effects": [
+            {
+             "type": "extra_damage",
+             "applies_to": "target",
+             "damage_types": [
+              "$triggering_type"
+             ],
+             "dice": {
+              "count": 2,
+              "sides": 6
+             },
+             "on_hit_bonus": null
+            },
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "stance.thousand_hunger_adaptation"
+            }
+           ]
           }
          ]
         }
@@ -3753,6 +3760,9 @@
       },
       "on_hit_bonus": null
      }
+    ],
+    "aspects": [
+     "tianxia.aspect.daemonic_cultivation"
     ]
    }
   ],

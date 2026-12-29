@@ -1868,8 +1868,14 @@
           "applies_to": "target",
           "duration": {
            "kind": "one_minute"
-          },
-          "speed_delta": -15
+          }
+         },
+         {
+          "type": "speed",
+          "flat": -15,
+          "applies_to": "target",
+          "duration": "until_start_of_next_turn",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
          }
         ],
         "on_success": [
@@ -4799,10 +4805,14 @@
    "economy": "reaction",
    "trigger": "When a creature within 60 feet would die",
    "requirement": null,
-   "trigger_events": [
+   "trigger_reading": [
     {
      "kind": "ally_drop_to_zero",
+     "any_subject": true,
      "range_ft": 60
+    },
+    {
+     "kind": "drop_to_zero"
     }
    ]
   },
@@ -4834,7 +4844,8 @@
   ],
   "tags": [
    "Nascent Soul"
-  ]
+  ],
+  "allow_self_source": true
  },
  "tianxia.talent.wax.tempered_sealant_temper_talent": {
   "activation": {

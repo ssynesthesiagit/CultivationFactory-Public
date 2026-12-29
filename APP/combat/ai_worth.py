@@ -246,7 +246,7 @@ class Worth:
             parts["setup"] = self.edge(info)
         elif targets:
             already = {c.removeprefix("condition:typed.") for foe in targets.values() for c in foe.conditions}
-            if not info.get("conditions") or not set(info["conditions"]) <= already:
+            if not info.get("for_willing") and (not info.get("conditions") or not set(info["conditions"]) <= already):
                 parts["control"] = sum(points * CONTROL * self.dao["control"] * (1 if foe.primary_combatant else SUMMON)
                                        * self.chance(info, foe) for foe in targets.values())
         elif info.get("calls"):

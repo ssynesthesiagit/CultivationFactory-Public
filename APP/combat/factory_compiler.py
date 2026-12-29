@@ -4931,7 +4931,7 @@ def _zone_spec(row: ActionDefinition, mechanic: dict[str, Any], aspect_names: di
         (option_parts[id(effect)]["triggers"] if effect.get("menu") else triggers).append({"id": f"{row.source_definition_id}:zone{index}", "name": mechanic.get("name"), "on": list(trigger.get("on") or ["enter", "start"]),
                          **({"who": trigger["who"]} if "who" in trigger else {}),
                          "effects": copy.deepcopy(trigger.get("effects") or []),
-                         **{key: copy.deepcopy(trigger[key]) for key in ("exchange", "per_round", "first_each_round", "first_entrant", "spend_area", "once_per_creature", "requires_mark", "requires_kind", "within_ft", "while", "is", "all_areas", "exclude_owner", "voluntary") if key in trigger}})
+                         **{key: copy.deepcopy(trigger[key]) for key in ("exchange", "per_round", "first_each_round", "first_entrant", "preselect", "spend_area", "once_per_creature", "requires_mark", "requires_kind", "within_ft", "while", "is", "all_areas", "exclude_owner", "voluntary") if key in trigger}})
     blocks = _area_blocks_for_cl(area, (typed.get("numbers") or {}).get("cl"))
     # The parts a choose-N menu's options give the area (combat/effect_eligibility.py zone_parts): the picked options' own rules for
     # who is inside, difficult ground, obscurement and enter/start effects.
@@ -5078,6 +5078,7 @@ def _zone_abilities(actions: list[ActionDefinition], mechanics: dict[str, Any], 
     out: list[ActionDefinition] = []
     actions_by_id = {action.source_definition_id: action for action in actions}
     families: dict[str, dict[str, Any]] = {}
+    reviewed_shapes = {effect["shape_spec"]["zone"] for key in owned for effect in (mechanics.get(key, {}).get("effects") or []) if effect.get("shape_spec")}
     shapes_for: dict[str, tuple[ActionDefinition, str, dict[str, Any], dict[str, Any]]] = {}
     reverse = next((price for k in owned if (price := (mechanics.get(k, {}).get("activation") or {}).get("reversible"))), None)
     # Ground-changing and wall talents are properties of the owned records, not of the zone
@@ -5144,8 +5145,8 @@ def _zone_abilities(actions: list[ActionDefinition], mechanics: dict[str, Any], 
                             "id": linked_id, "name": linked.get("name"), "who": "any", "muffles": False,
                             "rule": {f"no_{word}": True for word in barred},
                             "reading": f"Cannot take the {' or '.join(word.title() for word in barred)} action{'s' if len(barred) > 1 else ''}."}]}
-        if name and "#" not in row.source_definition_id.split(".")[-1]:
-            family = str(mechanic.get("mechanic_id") or typed.get("option_of") or typed.get("source") or "")
+        if name and ("#" not in row.source_definition_id.split(".")[-1] or typed.get("option_of") in reviewed_shapes):
+            family = str(typed.get("option_of") or mechanic.get("mechanic_id") or typed.get("source") or "")
             if family not in families:
                 families[family] = _zone_shapes(name, family, mechanics, owned, typed, row, cost_of, pool)
             shaping = families[family]
@@ -7721,6 +7722,8 @@ def _action_definition(row: dict[str, Any], actor_id: str, numbers: dict[str, An
     if row["typed"].get("target_mark_count"):
         parameters["target_mark_count"] = row["typed"]["target_mark_count"]
     named = mechanic.get("target")
+    if isinstance(named, dict) and named.get("unwilling_save"):
+        typed["unwilling_save"] = named["unwilling_save"]
     if row["typed"].get("target_requires_state"):
         parameters["target_requires_state"] = row["typed"]["target_requires_state"]
     if row["typed"].get("user_requires_state"):
@@ -8313,9 +8316,9 @@ def _ledger(actor: Any) -> tuple[str | None, dict[str, list[str]]]:
     return None, {}
 
 
-def used_on(actor: Any, counter: str, subject: Any) -> bool:
+def used_on(actor: Any, counter: str, subject: Any, limit: str) -> bool:
     """Whether the ability has been used on this creature as often as its limit allows: once, or PB times."""
-    often = actor.proficiency_bonus if printed_limit(mechanic_key(counter)).lower().startswith("pb times") else 1
+    often = actor.proficiency_bonus if limit.lower().removeprefix("text:").startswith("pb times") else 1
     return _ledger(actor)[1].get(counter, []).count(getattr(subject, "entity_id", subject)) >= often
 
 
@@ -8362,7 +8365,8 @@ def not_twice_on_one_creature(engine: Any, actor: Any, candidate: Any, action: A
     counters = _counters(actor, action)
     if not counters or not getattr(candidate, "target_ids", None):
         return None
-    return not any(used_on(actor, counter, target_id) for counter in counters for target_id in candidate.target_ids)
+    limit = action.parameters["typed"].get("use_limit") or ""  # none of its own: an upgrade brought the counter, once per creature
+    return not any(used_on(actor, counter, target_id, limit) for counter in counters for target_id in candidate.target_ids)
 
 
 def _subjects(ctx: Any) -> list[Any]:

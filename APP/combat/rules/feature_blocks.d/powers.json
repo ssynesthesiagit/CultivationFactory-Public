@@ -2131,6 +2131,14 @@
     ]
    }
   },
+  "tianxia.talent.karma.ledger_seal_scripture_realm_evolution": {
+   "block": "mark_caps",
+   "more": {
+    "Debt Imprint": 1,
+    "Grace Imprint": 1
+   },
+   "keeps_compiling": true
+  },
   "tianxia.talent.karma.karma_sovereign_incarnation_court_arbiter_apex": {
    "block": "d20_rewrite",
    "keeps_compiling": true,
@@ -11005,16 +11013,19 @@
    "defenses": [
     {
      "kind": "ignore_resistance",
+     "innate_only": "resistance",
      "damage_types": [
       "SLASHING",
       "PIERCING"
      ],
      "attack_kinds": [
-      "weapon"
+      "weapon",
+      "weapon_ranged"
      ]
     },
     {
      "kind": "ignore_resistance",
+     "innate_only": "resistance",
      "damage_types": [
       "SLASHING",
       "PIERCING"
@@ -16013,7 +16024,7 @@
   "tianxia.talent.monkey_style.great_sage_equal_to_heaven_sovereign_form": {
    "block": "motion",
    "keeps_compiling": true,
-   "motion": [
+   "rules": [
     {
      "kind": "speed_floor",
      "while": "condition:typed.state.great_sage_equal_to_heaven"
@@ -16747,6 +16758,22 @@
      "bonus": [
       1
      ]
+    }
+   ]
+  },
+  "tianxia.talent.stars.comets_anchors_seven_star_steps#comet_spear": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ignore_cover",
+     "amount": 5,
+     "where": {
+      "of": [
+       "tianxia.talent.stars.comets_anchors_seven_star_steps#comet_spear"
+      ],
+      "subject": "marked Stellar Mark"
+     }
     }
    ]
   }

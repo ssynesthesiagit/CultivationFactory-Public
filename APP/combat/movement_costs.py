@@ -222,9 +222,9 @@ def shared_direction(ctx, row):
     from .typed_executor import block_forced_movement, run_effects
 
     if "_bearing" not in ctx.damage_cache:
-        choices = [*DIRECTIONS, "up", "down"]
+        choices = list(DIRECTIONS) if row.get("direction") == "horizontal" else [*DIRECTIONS, "up", "down"]
         bearing, = pick(ctx.engine, ctx.actor, "bearing", ctx.action.display_name, choices, subject=ctx.actor,
-                        labels={key: key.title() for key in choices}, optional=False, preferred=["up"], intent=ctx.intent)
+                        labels={key: key.title() for key in choices}, optional=False, preferred=["up" if "up" in choices else choices[0]], intent=ctx.intent)
         ctx.damage_cache["_bearing"] = bearing
     bearing = ctx.damage_cache["_bearing"]
     if bearing == "up" and row.get("on_ascent"):

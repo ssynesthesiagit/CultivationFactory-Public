@@ -296,63 +296,6 @@
   },
   "effects": [
    {
-    "type": "attack",
-    "attack_kind": "cultivation_melee",
-    "count": 1,
-    "on_hit": [
-     {
-      "type": "damage",
-      "applies_to": "target",
-      "formula": "key_ability_modifier",
-      "damage_types": [
-       "fire",
-       "bludgeoning"
-      ],
-      "dice": {
-       "count": 1,
-       "sides": 10
-      },
-      "dice_by_cl": [
-       [
-        1,
-        4,
-        1,
-        10
-       ],
-       [
-        5,
-        9,
-        2,
-        10
-       ],
-       [
-        10,
-        14,
-        3,
-        10
-       ],
-       [
-        15,
-        40,
-        4,
-        10
-       ]
-      ]
-     },
-     {
-      "type": "mark",
-      "mark": "Forge Mark",
-      "applies_to": "target",
-      "duration": {
-       "kind": "minutes",
-       "amount": 1
-      },
-      "stacking": "PB"
-     }
-    ],
-    "on_miss": []
-   },
-   {
     "type": "object_damage",
     "attack_roll": true,
     "dice": {
@@ -391,6 +334,132 @@
      "bludgeoning"
     ],
     "multiplier": 2
+   }
+  ],
+  "options": [
+   {
+    "label": "Cultivation",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "fire",
+         "bludgeoning"
+        ],
+        "dice": {
+         "count": 1,
+         "sides": 10
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          10
+         ],
+         [
+          5,
+          9,
+          2,
+          10
+         ],
+         [
+          10,
+          14,
+          3,
+          10
+         ],
+         [
+          15,
+          40,
+          4,
+          10
+         ]
+        ]
+       },
+       {
+        "type": "mark",
+        "mark": "Forge Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "stacking": "PB"
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   },
+   {
+    "label": "Weapon",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "melee weapon",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "fire",
+         "bludgeoning"
+        ],
+        "dice": {
+         "count": 1,
+         "sides": 10
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          10
+         ],
+         [
+          5,
+          9,
+          2,
+          10
+         ],
+         [
+          10,
+          14,
+          3,
+          10
+         ],
+         [
+          15,
+          40,
+          4,
+          10
+         ]
+        ]
+       },
+       {
+        "type": "mark",
+        "mark": "Forge Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "stacking": "PB"
+       }
+      ],
+      "on_miss": []
+     }
+    ]
    }
   ]
  },

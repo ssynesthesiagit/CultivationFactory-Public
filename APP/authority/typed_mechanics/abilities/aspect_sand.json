@@ -1274,6 +1274,34 @@
    },
    {
     "type": "on_event",
+    "event": [
+     "attacked",
+     "technique_used"
+    ],
+    "by": "enemy",
+    "watcher": "marked",
+    "mark": "Glass Prison",
+    "subject": "restrained",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "damage_types": [
+       "piercing"
+      ],
+      "at_least": "cl"
+     }
+    ],
+    "once_group": "glass_prison",
+    "about": "actor"
+   },
+   {
+    "type": "on_event",
     "event": "creature_acted",
     "by": "enemy",
     "watcher": "marked",
@@ -1293,6 +1321,12 @@
       ],
       "at_least": "cl"
      }
+    ],
+    "once_group": "glass_prison",
+    "action": [
+     "escape_binding",
+     "escape_grapple",
+     "trap_escape"
     ]
    }
   ],
@@ -2019,7 +2053,8 @@
     "condition": "none",
     "distance_ft": 30,
     "on": "",
-    "duration": "instant"
+    "duration": "instant",
+    "where": "other:sand terrain|other:dust terrain|other:earth terrain"
    }
   ],
   "min_cl": 5
@@ -2463,9 +2498,11 @@
     "applies_to": "target",
     "on_fail": [
      {
-      "type": "directed_forced_movement",
+      "type": "movement",
       "applies_to": "target",
-      "distance_ft": 10
+      "distance_ft": 10,
+      "continuous": true,
+      "in_my_zone": "sand terrain"
      },
      {
       "type": "if_target_state",
@@ -2883,7 +2920,8 @@
   "activation": {
    "economy": "bonus_action",
    "trigger": null,
-   "requirement": "across sand"
+   "requirement": "across sand",
+   "needs": "inside sand terrain"
   },
   "cost": [],
   "duration": {
@@ -2895,38 +2933,29 @@
    {
     "type": "movement",
     "applies_to": "self",
+    "arrival": true,
+    "chooser": "target",
+    "no_opportunity_attacks": true,
     "distance_ft": 10,
-    "min_cl": 1,
-    "max_cl": 4,
-    "no_opportunity_attacks": true,
-    "ignore_difficult_terrain": true
-   },
-   {
-    "type": "movement",
-    "applies_to": "self",
-    "distance_ft": 15,
-    "min_cl": 5,
-    "max_cl": 10,
-    "no_opportunity_attacks": true,
-    "ignore_difficult_terrain": true
-   },
-   {
-    "type": "movement",
-    "applies_to": "self",
-    "distance_ft": 20,
-    "min_cl": 11,
-    "max_cl": 16,
-    "no_opportunity_attacks": true,
-    "ignore_difficult_terrain": true
-   },
-   {
-    "type": "movement",
-    "applies_to": "self",
-    "distance_ft": 30,
-    "min_cl": 17,
-    "max_cl": 40,
-    "no_opportunity_attacks": true,
-    "ignore_difficult_terrain": true
+    "distance_ft_by_cl": [
+     [
+      5,
+      10,
+      15
+     ],
+     [
+      11,
+      16,
+      20
+     ],
+     [
+      17,
+      40,
+      30
+     ]
+    ],
+    "in_my_zone": "sand terrain",
+    "continuous": true
    }
   ]
  },

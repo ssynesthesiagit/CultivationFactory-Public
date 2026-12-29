@@ -28,13 +28,17 @@
    "concentration": true
   },
   "target": {
-   "text": "one willing creature"
+   "text": "one willing creature",
+   "kind": "any_creature",
+   "unwilling_save": {
+    "ability": "wis"
+   }
   },
   "effects": [
    {
     "type": "mark",
     "mark": "Aegis",
-    "applies_to": "ally",
+    "applies_to": "target",
     "duration": {
      "kind": "concentration"
     }
@@ -200,7 +204,7 @@
        {
         "type": "ac_becomes",
         "base": true,
-        "applies_to": "ally",
+        "applies_to": "target",
         "formula": "save_dc",
         "duration": "concentration"
        }
@@ -333,7 +337,7 @@
     {
      "type": "mark",
      "mark": "Persistent Aegis",
-     "applies_to": "ally",
+     "applies_to": "target",
      "duration": {
       "kind": "hours",
       "amount": 1
@@ -462,7 +466,7 @@
       "effects": [
        {
         "type": "resistance",
-        "applies_to": "ally",
+        "applies_to": "target",
         "damage_types": [
          "acid",
          "cold",
@@ -1048,7 +1052,7 @@
       "type": "state",
       "name": "community_aegis",
       "label": "Aegis (Community)",
-      "applies_to": "ally",
+      "applies_to": "target",
       "duration": "concentration"
      }
     ]
@@ -1330,7 +1334,7 @@
         "type": "state",
         "name": "peacebound",
         "label": "Peacebound: violence against it fails on a failed Wisdom save",
-        "applies_to": "ally",
+        "applies_to": "target",
         "duration": "concentration",
         "ends": [
          "attack"
@@ -1596,7 +1600,7 @@
       "effects": [
        {
         "type": "advantage",
-        "applies_to": "ally",
+        "applies_to": "target",
         "on": "saving throws against techniques",
         "duration": "concentration",
         "roll_target": {
@@ -1686,7 +1690,7 @@
       "effects": [
        {
         "type": "resistance",
-        "applies_to": "ally",
+        "applies_to": "target",
         "damage_types": [
          "acid"
         ],
@@ -1699,7 +1703,7 @@
       "effects": [
        {
         "type": "resistance",
-        "applies_to": "ally",
+        "applies_to": "target",
         "damage_types": [
          "cold"
         ],
@@ -1712,7 +1716,7 @@
       "effects": [
        {
         "type": "resistance",
-        "applies_to": "ally",
+        "applies_to": "target",
         "damage_types": [
          "fire"
         ],
@@ -1725,7 +1729,7 @@
       "effects": [
        {
         "type": "resistance",
-        "applies_to": "ally",
+        "applies_to": "target",
         "damage_types": [
          "lightning"
         ],
@@ -1738,7 +1742,7 @@
       "effects": [
        {
         "type": "resistance",
-        "applies_to": "ally",
+        "applies_to": "target",
         "damage_types": [
          "radiant"
         ],
@@ -1751,7 +1755,7 @@
       "effects": [
        {
         "type": "resistance",
-        "applies_to": "ally",
+        "applies_to": "target",
         "damage_types": [
          "thunder"
         ],
@@ -2197,7 +2201,7 @@
       "effects": [
        {
         "type": "resistance",
-        "applies_to": "ally",
+        "applies_to": "target",
         "flat": 0,
         "formula": "none",
         "damage_types": [
@@ -2225,7 +2229,7 @@
          }
         },
         "type": "advantage",
-        "applies_to": "ally",
+        "applies_to": "target",
         "flat": 0,
         "formula": "none",
         "damage_types": [],
@@ -2372,7 +2376,7 @@
        {
         "type": "mark",
         "mark": "Punishing Aegis",
-        "applies_to": "ally",
+        "applies_to": "target",
         "duration": {
          "kind": "concentration"
         }
@@ -2449,7 +2453,7 @@
       "effects": [
        {
         "type": "ac_bonus",
-        "applies_to": "ally",
+        "applies_to": "target",
         "amount": 2,
         "duration": "concentration"
        }
@@ -2499,7 +2503,7 @@
          }
         },
         "type": "advantage",
-        "applies_to": "ally",
+        "applies_to": "target",
         "flat": 0,
         "formula": "none",
         "damage_types": [],

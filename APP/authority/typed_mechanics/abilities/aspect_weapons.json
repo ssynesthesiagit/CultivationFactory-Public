@@ -123,8 +123,8 @@
     "by": "self",
     "limit": "once_per_scene",
     "with": [
-     "concealed",
-     "hidden"
+     "drawn+concealed",
+     "drawn+hidden"
     ],
     "effects": [
      {
@@ -309,7 +309,8 @@
       "name": "Thousand-Change Weapon Step",
       "kinds": [
        "minor"
-      ]
+      ],
+      "of_last": "exchange"
      }
     ]
    }

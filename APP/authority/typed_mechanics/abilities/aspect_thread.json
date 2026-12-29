@@ -2777,7 +2777,14 @@
      }
     ]
    }
-  ]
+  ],
+  "target": {
+   "kind": "ally_or_self",
+   "requires_state": [
+    "within 5|marked Thread Line",
+    "within 5|owner qi_thread"
+   ]
+  }
  },
  "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#needle_thread_physician": {
   "activation": {
@@ -3246,7 +3253,11 @@
   "activation": {
    "economy": "bonus_action",
    "trigger": null,
-   "requirement": null
+   "requirement": null,
+   "needs": [
+    "qi_thread",
+    "marked places 2 25 Thread Line"
+   ]
   },
   "cost": [
    [
@@ -3271,11 +3282,13 @@
     "requires_mark": "Thread Line"
    },
    {
-    "type": "movement",
-    "applies_to": "self",
+    "type": "rider_step",
     "distance_ft": 20,
-    "no_opportunity_attacks": true,
-    "duration": "instant"
+    "applies_to": "self",
+    "straight": true,
+    "where": "next_to:marked Thread Line",
+    "now": true,
+    "no_oa": true
    }
   ]
  },
@@ -3876,7 +3889,9 @@
        "kind": "until_end_of_your_next_turn"
       }
      }
-    ]
+    ],
+    "required": true,
+    "prefer": "all_hostile"
    },
    {
     "type": "extra_targets",
@@ -3941,7 +3956,7 @@
    }
   ],
   "target": {
-   "kind": "enemy",
+   "kind": "any_creature",
    "text": "One of the two creatures"
   },
   "tags": [

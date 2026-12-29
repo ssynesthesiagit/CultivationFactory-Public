@@ -115,7 +115,8 @@ def carries(source: dict[str, Any]) -> bool:
     return (source["kind"] in KINDS and activation["economy"] in ("action", "bonus_action", "reaction") and not activation.get("modifies") and not source.get("free") and not source.get("state")
             and _base_cp(source) is not None and not any(row["type"] in NEVER for row in rows)
             and all(row.get("triggers") or row.get("inside") or row.get("zone_spec") for row in zones)
-            and bool(_lead(rows) or _help(rows) or zones) and (activation["economy"] != "reaction" or any(match.kind != "unsupported" for match in classify_mechanic_all(source))))
+            and bool(_lead(rows) or _help(rows) or zones or any(row["type"] == "if_creature_kind" and _damages(row) for row in rows))
+            and (activation["economy"] != "reaction" or any(match.kind != "unsupported" for match in classify_mechanic_all(source))))
 
 
 def source_for(design: dict[str, Any], mechanics: dict[str, Any]) -> dict[str, Any] | None:

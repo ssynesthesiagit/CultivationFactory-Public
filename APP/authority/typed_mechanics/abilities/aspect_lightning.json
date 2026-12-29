@@ -4031,7 +4031,7 @@
       "condition": "restrained",
       "duration": "one_minute",
       "repeat_save": {
-       "ability": "STR",
+       "ability": "STR_OR_DEX",
        "when": "end"
       },
       "turn_start_effects": [
@@ -4094,7 +4094,7 @@
         "condition": "restrained",
         "duration": "one_minute",
         "repeat_save": {
-         "ability": "STR",
+         "ability": "STR_OR_DEX",
          "when": "end"
         },
         "turn_start_effects": [

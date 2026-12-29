@@ -3107,6 +3107,19 @@
     "zone": {
      "at_once": "pb+1"
     }
+   },
+   {
+    "of": [
+     "tianxia.talent.water.court_of_the_endless_tide_domain"
+    ],
+    "change": {
+     "match": {
+      "at_once": "pb+1"
+     },
+     "set": {
+      "at_once": "pb+2"
+     }
+    }
    }
   ]
  },

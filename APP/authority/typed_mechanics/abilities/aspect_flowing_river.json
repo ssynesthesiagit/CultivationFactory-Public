@@ -1820,7 +1820,11 @@
     "kind": "moved",
     "at_step": true,
     "min_move_ft": 20,
-    "melee_reach": true
+    "melee_reach": true,
+    "self_only": true,
+    "where": {
+     "straight": true
+    }
    },
    "trigger_events": null
   },
@@ -2046,7 +2050,9 @@
           "type": "movement",
           "applies_to": "target",
           "distance_ft": 5,
-          "no_opportunity_attacks": true
+          "no_opportunity_attacks": true,
+          "saved_cell": "left",
+          "chooser": "target"
          }
         ]
        }
@@ -2378,20 +2384,26 @@
        "expires_on": "START_OF_SOURCE_NEXT_TURN"
       },
       {
-       "type": "disadvantage",
+       "type": "roll_modifier",
        "applies_to": "target",
-       "roll_target": {
-        "kind": "attack",
-        "next": true
+       "roll": "attack",
+       "mode": "DISADVANTAGE",
+       "consume": "next",
+       "scope": {
+        "weapon": "triggering"
        },
        "expires_on": "START_OF_TARGET_NEXT_TURN"
       }
      ],
      "on_success": [
       {
-       "type": "condition",
-       "condition": "no_opportunity_attacks",
+       "type": "state",
+       "name": "weapon_turned_aside",
        "applies_to": "target",
+       "weapon": "triggering",
+       "rule": {
+        "no_opportunity_attacks": true
+       },
        "expires_on": "START_OF_SOURCE_NEXT_TURN"
       }
      ]

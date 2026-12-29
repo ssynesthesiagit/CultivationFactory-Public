@@ -2935,7 +2935,10 @@
       "range_ft": 120,
       "where": {
        "subject": "completed_action"
-      }
+      },
+      "economies": [
+       "ACTION"
+      ]
      }
     },
     "free": true,

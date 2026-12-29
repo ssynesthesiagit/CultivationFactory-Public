@@ -119,7 +119,7 @@ Inscribe a **Stillness Seal**, **Warning Seal**, **Reading Seal**, or **Fetter S
 - **Corpse-Vein Compass *(Foundation)*:** Read graveyards and slaughter-fields for +1 *Dragon-Vein Glimpse* question (offends ancestors/orthodox sects).
 - **Sealed Ancient Appetite *(Core, 2 CP)*:** Ask 1 extra yes/no question of a sealed ancient thing—waking its awareness of you.
 - **Living Stone Prison *(Core, Action Touch, 3 CP)*:** Encase an Incapacitated/Restrained creature in living source-stone (Con save; taboo sealing of living flesh).
-- **Fate-Substitute Source Shell, Dragon-Vein Sacrifice & Land-Sickening World Nail *(Nascent)*:** Empower *Stone Womb* via a prepared substitute, double *Dragon-Vein Mantle* bonus dice to `+3d8`, or extend *World-Nail* to 10 min—at the cost of **wounding the local dragon-vein** (withering crops, souring wells, attracting sect hunters).
+- **Fate-Substitute Source Shell, Dragon-Vein Sacrifice & Land-Sickening World Nail *(Nascent)*:** Empower *Stone Womb* via a prepared substitute, raise *Dragon-Vein Mantle* bonus dice to `+3d8`, or extend *World-Nail* to 10 min—at the cost of **wounding the local dragon-vein** (withering crops, souring wells, attracting sect hunters).
 
 ---
 
