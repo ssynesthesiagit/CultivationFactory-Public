@@ -132,6 +132,11 @@ OFFER = "The bell has been struck. The first line, whatever it is called, is tha
 AFTER = {"homeward": 0, "open": 3, "sleep": 3, "gate": 3, "cross": 3, "travel": 3, "walk": 3, "fathom": 3, "track": 3, "roam": 3, "camp": 3, "leave": 3, "challenge": 0, "gather": 3, "eat": 1, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone", "hall", "sign", "cave", "door", "trace"), 0), **dict.fromkeys(("accuse", "side", "chore", "pupil", "petition"), 1), "hearing": 2, "quit": 3}  # moves that are left after a passage of this kind; the others leave the matter as it is
 
 
+def called(scene) -> bool:
+    """Whether the bell of the trial is still to be struck for them. From another town it is out of reach."""
+    return scene.rank == "waiting" and not atlas.where(scene)
+
+
 def climbs(scene, words: str, ask) -> tuple[str, str] | None:
     """Whether the player's own words begin the trial. Whoever has companions leaves them by the button at the gate, and from another town it is out of reach."""
     if not atlas.where(scene) and (scene.rank == "waiting" or scene.rank == "refused" and "against" in scene.actor["data"]) and len(scene.living) == 1 and re.search(rf"\b(trial|{scene.land['trial']['words']})\b", words, re.I) and ask(STARTS, TRIES.format(is_=scene.land["trial"]["is"], goes=" ".join(scene.last.split()[-60:]), does=words), 'root ::= "BEGINS" | "BEFORE" | "ELSE"') == "BEGINS":
@@ -320,7 +325,7 @@ def _crew(scene):
 
 def onward(scene, told: str) -> dict:
     """How many moves the next matter has, and the way to it: when and where it is, and what the game master is asked for. Whoever the last one was ``told`` about has had their turn."""
-    if scene.rank == "waiting" and not 6 <= scene.world.now % DAY // HOUR < 18:
+    if called(scene) and not 6 <= scene.world.now % DAY // HOUR < 18:
         return {"leap": bell(scene)}
     if walls.barred(scene):
         return {"left": 0, "leap": walls.dawn(scene)}
@@ -358,7 +363,7 @@ def _when(scene) -> tuple[int, str]:
     now, dice = scene.world.now, mortal.chance
     day, hour = now - now % DAY, now % DAY // HOUR
     evening, morning, count = (day + 20 * HOUR, "That evening"), (day + 8 * HOUR + DAY * (hour >= 5), "The next morning"), dice.randint(2, 6)
-    if scene.rank == "waiting":
+    if called(scene):
         return evening
     at, when = dice.choices((evening, morning, (day + count * DAY + dice.choice((9, 14, 19)) * HOUR, f"{LATER[count]} days later")), (2 * (5 <= hour < 17), 4, 4))[0]
     if (coming := great.coming(scene)) and coming["left"] and day + coming["left"] * DAY < at:

@@ -48,7 +48,7 @@ def arrive(world: World, land: dict, day: int) -> None:
     if due is not None and day < due:
         return
     town = world.named(land["start"], "place")["place"]
-    fresh = [name for name in known() if not world.named(name, "person")]
+    fresh = world.unused(known(), "person")
     for name in mortal.chance.sample(fresh, min(len(fresh), 2 if due is None else 1)):
         one, spot = known()[name], mortal.chance.choice(world.things("kind='place' AND place=?", town))
         lives = " ".join(f"{start} {mortal.chance.choice(ends)}." for start, ends in rules())

@@ -337,7 +337,8 @@ def offers(scene) -> str:
     if "unit" in kind and purse.place(scene) and (counter or "town" not in kind and "band" not in kind or ripe(scene.actor)):
         stock = shelf(scene)
         if counter or "town" not in kind and "band" not in kind:
-            rows.append("For sale there this week: " + ", ".join(f"{one['name']} ({says(scene, one['cost'])})" for one in stock))
+            unit = shop(scene)["unit"]
+            rows.append("For sale there this week: " + ", ".join(f"{one['name']} ({_says(unit, one['cost'])})" for one in stock))
         if ripe(scene.actor) and (aids := [item for item in stock if item.get("use") == "Break through"]):
             rows.append("Have a teacher or apothecary point out what helps at the wall: " + ", ".join(f"{item['name']}: {item['about']}" for item in aids))
     return kind["offers"].format(**kind) + "\n" + "\n".join(rows)
@@ -402,7 +403,7 @@ def trades(scene, words: str) -> dict:
         return {}
     unit = "merit" if shop(scene)["unit"] == "merit" else "CC"
     money = purse.funds(scene, unit)
-    return {one["name"]: ("buy", f"{one['name']} buy", f"costs {says(scene, one['cost'])}") for one in shelf(scene) if (one["cost"] if unit == "merit" else one["worth"]) <= money} | {
+    return {one["name"]: ("buy", f"{one['name']} buy", f"costs {_says(unit, one['cost'])}") for one in shelf(scene) if (one["cost"] if unit == "merit" else one["worth"]) <= money} | {
         f"Sell {item['name']}": ("sell", item["name"], f"brings {_brings(scene, item)}") for item in treasures.among(scene.items(scene.actor["id"])) if SELLS.search(words)}
 
 
@@ -849,12 +850,20 @@ def shop(scene):
 
 def cost(scene, copper: int) -> int | float:
     """What this much copper is in what is paid with here. One merit is worth a gold tael, and nothing costs less than that."""
-    return max(1, copper // 100) if shop(scene)["unit"] == "merit" else copper / 100
+    return _cost(shop(scene)["unit"], copper)
+
+
+def _cost(unit, copper):
+    return max(1, copper // 100) if unit == "merit" else copper / 100
 
 
 def says(scene, amount: int | float) -> str:
     """12 merit, or 8 ST."""
-    return f"{amount} merit" if shop(scene)["unit"] == "merit" else mortal.coins(round(100 * amount))
+    return _says(shop(scene)["unit"], amount)
+
+
+def _says(unit, amount):
+    return f"{amount} merit" if unit == "merit" else mortal.coins(round(100 * amount))
 
 
 def shelf(scene) -> list[dict]:
@@ -881,7 +890,7 @@ def shelf(scene) -> list[dict]:
     goods = sheet + [each for each in goods if "uses" in each["data"] or each["name"] not in there] + copies + flags
     if counter:
         goods = inns.wares(scene, counter, goods, week, grade)
-    return [{**each, "cost": cost(scene, each["worth"])} for each in goods]
+    return [{**each, "cost": _cost(kind["unit"], each["worth"])} for each in goods]
 
 
 def shelved(scene, name: str) -> dict | None:
@@ -1322,6 +1331,7 @@ def view(scene) -> dict | None:
     selling = unit and "market" not in scene.party["data"] and purse.place(scene)
     money = "merit" if selling and shop(scene)["unit"] == "merit" else "CC"
     wares = shelf(scene) if selling else []
+    funds = purse.funds(scene, money) if wares else 0
     return {"kind": scene.rank, "at": kind["at"], "clerk": kind.get("clerk"), "town": scene.world.thing(scene.world.town(scene.world.named(kind["at"], "place")["id"]))["name"], "home": here, "merit": data.get("merit", 0), "heat": _heat(scene), "wall": able and {"dc": _wall(one, able), "bonus": _bonus(one, able) + breath(scene, one, path=able)[1], "astray": _astray(one)},
             "ripe": able and ({"gate": mortal.REALMS[mortal.realm(level + 1)], "readies": _readies(scene)} if _gate(one, able) and "open" not in data else (ahead := scene.world.bodies.ahead(one, able)) | {"foundations": forming.offered(one, ahead["foundations"]), "form": heights.form(one, able, level + 1) if _gate(one, able) and level >= forming.GATE else None}) | {"path": able, "level": one["body"]["paths"][able]["level"] + 1},
             "paths": [{"name": path, "level": row["level"], "attained": data.get("attained", {}).get(path, 0), "needed": need(one, path), "fed": path in fed} for path, row in one["body"]["paths"].items()],
@@ -1329,6 +1339,6 @@ def view(scene) -> dict | None:
             "camp": giver.get("band"), "city": town and unit and {"name": town, "clerk": giver["clerk"]}, "errand": forbidden.status(scene, on, room) if on and "price" in on["is"] else on and {"title": on["title"], "room": room, "about": on["is"]["about"], "law": on["part"] > 1 and on["is"].get("law"), "mate": scene.world.thing(on["mate"])["name"], "lead": lead is not one and lead["name"], "far": "level" in on, "alone": "own" in on["is"], "own": lead is one and "own" in on["is"] and {key: OWN[on["is"]["own"]][key].format(what=on["is"]["what"]) for key in ("head", "else")}},
             "board": [] if on or "market" in scene.party["data"] else [shown(errand) for errand in board(scene)], "books": kind.get("books"), "chamber": kind.get("chamber"),
             "costs": {what: {"text": f"{cost} {unit}" if cost else "for nothing", "can": mine >= cost} for what, cost in kind.get("costs", {}).items()},
-            "shelf": [{"name": each["name"], "use": each.get("use"), "text": treasures.text(each), "cost": {"text": says(scene, each["cost"]), "can": purse.funds(scene, money) >= (each["cost"] if money == "merit" else each["worth"])}} for each in wares],
+            "shelf": [{"name": each["name"], "use": each.get("use"), "text": treasures.text(each), "cost": {"text": _says(money, each["cost"]), "can": funds >= (each["cost"] if money == "merit" else each["worth"])}} for each in wares],
             "wants": {"sorts": kind.get("wants", []), "plant": (want := herbs.wanted(scene))["plant"], "town": want["town"], "title": want["title"], "worth": _brings(scene, herbs.lot(want))} if here and unit else None,
             "buys": {item["name"]: _brings(scene, item) for item in treasures.among(scene.items(one["id"]))} if selling else {}}

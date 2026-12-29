@@ -508,7 +508,7 @@ class Table:
                         if text:  # it has happened, and if nobody answers now, the next passage tells it
                             untold = scene.party["data"]["untold"] = [*untold, [kind, text]]
                             text = "\n".join(told for _, told in untold)
-                        scene.keep()
+                        scene.keep(True)
                     if not text:
                         return self._show(party_id, busy=False)
                 if scene.place["name"] in forbidden.every(scene.land["key"]):
@@ -642,7 +642,7 @@ class Table:
         else:
             four, shape = dao.four(scene, owed["line"], scene.party["data"]["scene"] == 1 or self._counts(scene, 0 if owed.get("look") else 1), not (asker or beaten or tried or scene.leads or great.busy(scene)))
             passage = scene.last
-            question = gm.OFFER.format(four=four, purse=mortal.coins(one["data"]["coin"])) + (
+            question = gm.OFFER.format(four=four, purse=mortal.coins(one["data"]["coin"] - (scene.has_time and purse.owes(scene, one)))) + (
                 "\n" + tried.OFFER if tried and not tried.lost(one, owed["stumbles"]) else "\n" + pace.OFFER.format(is_=scene.land["trial"]["is"]) if pace.rung(scene)
                 else "\n" + pace.ANSWERS.format(name=one["name"], asker=asker["name"], words=scene.before()[1]) if asker else "\n" + fight.DECIDES.format(name=one["name"], beaten=listed(beaten), are="is" if len(beaten) == 1 else "are") if beaten else "\n" + pace.STEPS_IN.format(name=one["name"]) if owed.get("unasked") else roads.offers(scene) + beasts.offers(scene))
             if "◇" in passage:
@@ -671,6 +671,7 @@ class Table:
         changed = ([] if "COIN" in asked.get("settled", ()) else scene.paid(told[1], self._judge)) + treasures.passed(scene, told[1], self._judge, lambda item: "USES" in settled and "uses" in item["data"] or item["name"] == owed.get("used"))
         with world.saving():
             for player in scene.living:
+                purse.season(scene, player, scene.has_time)
                 player["data"].pop("last_bill", None)
                 if note := player["data"].pop("reckoning", ""):
                     changed.append({"type": "coin", "text": note, "who": player["id"]})
@@ -1021,7 +1022,7 @@ class Table:
         if dream:
             self._line(party_id, "gm", dream["who"], dream["told"])
             tales.dreamt(scene, dream)
-        if scene.rank == "waiting":
+        if pace.called(scene):
             bell = pace.bell(scene)
             self._marks(party_id, [*pace.go(scene, bell), {"type": "go", "text": bell["place"]["name"]}])
             return f"({lodging} {bell['ask']}{dreamt})"

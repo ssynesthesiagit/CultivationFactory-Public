@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 import copy
+from functools import lru_cache
 import json
 import random
 import re
@@ -338,6 +339,11 @@ def system(land: dict) -> str:
     return "\n\n".join([RULES, f"THE LAND: {land['name']}, {land['native']}", *land["primer"], WALKS.format(*map(land["walks"].get, dao.PATHS)), RULER.format(**land["head"], sect=land["sect"]), "Money: " + land["money"]])
 
 
+@lru_cache(None)
+def _titles(books):
+    return [(ref, f" {plain(title)} ") for ref in book.pages() for _, key, title in [ref.split(":", 2)] if key in books]
+
+
 class Scene:
     """What the game master needs to know this turn, read from the world."""
 
@@ -352,7 +358,7 @@ class Scene:
         self.place = world.thing(self.party["place"])
         self.lines = self._lines()
         self.away = (world.now - self.party["data"].get("last", world.now)) // DAY  # the days that others have lived through since this character's last passage
-        self.back = world.now // purse.SEASON if self.away else 0  # the season they are played again in
+        self.back = world.now // purse.SEASON if self.away and "unrecorded" not in self.party["data"] else 0  # the season they are played again in
         self.began = self.place  # where the passage began that is being written down; it may have gone on to another place
         self.moved: dict[int, dict] | None = None  # treasures that the records of a passage have in other hands, for treasures.passed()
         self.sought: int | None = None  # what the errand of this passage leads to, once it has come up, for treasures.passed()
@@ -628,7 +634,7 @@ class Scene:
         here += [f"- {fact}" for fact in world.notes(place["id"], "fact", 6)]
         if self.away:
             here.append(f"{self.away} days have passed since this character was last seen. Say in a sentence how they got by, then go on.")
-        if self.rank == "waiting":
+        if pace.called(self):
             here.append(f"The trial bell at the {self.land['gate'].removeprefix('The ')} rings at {pace.hour(self)}, in about {minutes('until the next ' + pace.hour(self), world.now) // HOUR} hours. "
                         f"The trial itself is no part of this scene: {self.actor['name']} has not begun it yet, and does not before the player says so.")
         out.append("WHERE AND WHEN\n" + "\n".join(here))
@@ -721,7 +727,7 @@ class Scene:
     def asked(self, text: str, meaning) -> list[str]:
         """The pages of the world book for a player's words: first whatever they call by its name, then what is closest."""
         said = f" {plain(text)} "
-        return [ref for ref in book.pages() if ref.split(":")[1] in self.books and f" {plain(ref.split(':', 2)[2])} " in said] + self.world.recall(text, meaning, self.books)
+        return [ref for ref, title in _titles(self.books) if title in said] + self.world.recall(text, meaning, self.books)
 
     def pages(self, refs: list[str], most: int) -> dict[str, str]:
         """These pages of the world book, with what is true about them in this world."""
@@ -794,7 +800,8 @@ class Scene:
             if len(local) == 2:
                 return local
         every = [spot.rstrip(".") for spot in self.city["lines"]] if self.city else self.land["wayside" if self.out else "corners"]
-        spots = [spot for spot in every if not world.named(spot.partition(":")[0], "place")] or every
+        unused = set(world.unused((spot.partition(":")[0] for spot in every), "place"))
+        spots = [spot for spot in every if spot.partition(":")[0] in unused] or every
         if self.out:  # what goes on there is said with each of them
             return [f"{spot}." for spot in draw.sample(spots, min(len(spots), 2))]
         many = min(len(spots), 2 - len(local))
@@ -845,10 +852,15 @@ class Scene:
         self.party["data"]["last"] = self.world.now
         return marks
 
-    def keep(self) -> None:
-        """Write the characters and the party back as they stand now."""
+    @property
+    def has_time(self) -> bool:
+        """Whether the game itself lets the time pass here, and not the records of the passage that is being written down."""
+        return "TIME" in self.party["data"].get("unrecorded", {}).get("settled", ["TIME"])
+
+    def keep(self, due: bool = False) -> None:
+        """Write the characters and the party back as they stand now. A season that is over is ``due`` once the game itself has let the time pass: in the middle of a matter the player still reckons with what they have been told."""
         for one in self.living:
-            purse.season(self, one)
+            purse.season(self, one, due)
         for one in self.players:
             if bands.of(one) and bands.heads(self.world, bands.of(one))["boss"] == one["id"]:
                 one["data"]["crew"]["rank"] = "boss"  # their boss may have died in this very passage
@@ -1164,7 +1176,7 @@ class Scene:
         amount = round(sum(float(number.replace(" ", "")) * mortal.COINS[unit.upper()] for number, unit in re.findall(r"([+-]?\s*[\d.]+)\s*(CC|ST|GT)", much, re.I)))
         if one and amount:
             if amount > 0:  # a reward on coming home cannot have lain idle on the road
-                purse.season(self, one)
+                purse.season(self, one, self.has_time)
             if one["data"]["coin"] + amount < 0:
                 marks.append({"type": "coin", "text": f"{one['name']} cannot pay {mortal.coins(-amount)} {why}", "told": True})
             else:

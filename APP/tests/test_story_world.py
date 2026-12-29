@@ -444,6 +444,13 @@ def test_the_night_and_the_bell_are_kept_by_the_game(play):
     assert not play.game.view(who["party"], who["player"])["you"].get("climb")
     seen = play.act(who, "BEGINS", "The first step.", "TIME | 3 days", text="I climb.")
     assert seen["you"]["climb"]["event"] == 1 and seen["clock"] == "Day 2, early morning"
+    who, world = play.born(), play.game.world  # who has gone to friends far away sleeps there, and no bell fetches them
+    with world.saving():
+        scene = gm.Scene(world, who["party"], who["player"])
+        scene.on_go([], "Changping", "", "")
+        scene.keep()
+    seen = play.act(who, "Straw and a roof.", "TIME | 1 minute", kind="sleep")
+    assert world.thing(world.town(seen["place"]["id"]))["name"] == "Changping" and not seen["gate"] and "The trial bell" not in play.asked[-2]
 
 
 def test_a_world_settles_its_mysteries_once_and_only_the_game_master_is_told(play, tmp_path):
@@ -4611,7 +4618,8 @@ def test_the_flume_can_kill_a_weak_traveller(play, monkeypatch):
 
 
 
-def test_a_town_buys_less_and_keeps_a_piece_for_a_year(play):
+def test_a_town_buys_less_and_keeps_a_piece_for_a_year(play, monkeypatch):
+    monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
     who, world = disciple(play, merit=100, coin=50000)
     scene = gm.Scene(world, who["party"], who["player"])
     with world.saving():
@@ -4634,7 +4642,14 @@ def test_a_town_buys_less_and_keeps_a_piece_for_a_year(play):
     with world.saving():
         world.set("clock", purse.SEASON - 1)
     seen = play.act(who, "Rain.", "TIME | 2 minutes")
+    assert seen["you"]["coin"] == 50000  # nothing is taken out of a purse in the middle of a matter
+    seen = play.act(who, "Morning.", "TIME | 1 minute", kind="sleep")
     assert 0 < seen["you"]["coin"] < 50000 and seen["money"]["orders"][0]["due"] == 160
+    with world.saving():
+        world.set("clock", 2 * purse.SEASON - 10)
+    scene_is(play, who, 1)
+    had, seen = seen["you"]["coin"], play.act(who, "The bunk is hers.", "Somebody sits down.", "AWAY | I stand up.", "TIME | 1 minute")
+    assert seen["you"]["coin"] < had and f"more money than the {mortal.coins(seen['you']['coin'])} in the purse" in "".join(play.asked[-3:])  # what the next season costs is not offered to be spent
     seen = play.act(who, "One more tally.", "TIME | 1 minute", kind="instalment", text=f"{order['id']} 40")
     assert seen["money"]["orders"][0]["due"] == 120
     seen = play.act(who, "She hands it over.", "TIME | 1 minute", kind="instalment", text=str(order["id"]))
@@ -4646,7 +4661,7 @@ def test_a_town_buys_less_and_keeps_a_piece_for_a_year(play):
     with world.saving():
         scene.on_coin([], one["name"], "+100 GT", "work")
         world.set("clock", world.now + 2 * purse.SEASON)
-        scene.keep()
+        scene.keep(True)
     assert world.thing(one["id"])["data"]["saved"] == saved + 8000 - 2 * upkeep
 
 

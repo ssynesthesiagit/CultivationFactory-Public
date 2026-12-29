@@ -49,6 +49,11 @@ def book(land):
     return out
 
 
+@lru_cache(None)
+def _ground(land, i, j):
+    return [country.terrain(land, i+x, j+y) for x in range(-2, 3) for y in range(-2, 3)]
+
+
 def _lay(world, land, day):
     """Choose a town with enough of the right ground close by, then the nearest seats, favouring a matching trade."""
     dice, towns = Random(f"{world.seed} districts {land}"), atlas.towns(land)
@@ -78,8 +83,7 @@ def _lay(world, land, day):
             ground = ground - {"~"} | {"="}
         spots = {t: atlas.stands(towns[t]["at"], start * DAY) for t in free}
         def score(t):
-            i, j = country.cell(land, spots[t])
-            near = [country.terrain(land, i+x, j+y) for x in range(-2, 3) for y in range(-2, 3)]
+            near = _ground(land, *country.cell(land, spots[t]))
             return len(ground.intersection(near)), sum(g in ground for g in near)
         town = max(free, key=score)
         def nearby(t, radius):

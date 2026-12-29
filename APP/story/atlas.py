@@ -188,6 +188,7 @@ def long(far: float, region: str = "") -> str:
     return "right here" if not far else f"{label(days(far))} for whoever pays for horses and boats, {days(far, FOOT)} on foot"
 
 
+@lru_cache(maxsize=4096)
 def called(house: str, name: str) -> dict:
     """The city of this name, seen from this house. The seat of another house is one with its town."""
     return (every := cities(house)).get(name) or next((town for town in every.values() if town.get("sect") == name), {})
@@ -202,7 +203,11 @@ def here(scene, kind: str = "cities") -> dict:
 def before(scene) -> dict:
     """The walled city before whose gate they are, outside (walls.py)."""
     name = scene.world.thing(scene.world.town(scene.place["id"]))["name"]
-    return cities(scene.land["house"]).get(name.removeprefix(OUTSIDE), {}) if name.startswith(OUTSIDE) else {}
+    return _gate(scene.land["house"], name)
+
+
+def _gate(house: str, name: str) -> dict:
+    return cities(house).get(name.removeprefix(OUTSIDE), {}) if name.startswith(OUTSIDE) else {}
 
 
 def deep(most: int = 40) -> int:
@@ -217,9 +222,10 @@ def found(scene) -> dict[str, dict]:
 
 def where(scene) -> dict:
     """The city, the far place, the place on no map, the ground of a beast (beasts.py) or of a plant that they are at. Around the home town, and on the road there, they are as good as at home."""
-    if there := here(scene) or before(scene) or here(scene, "roads"):
-        return there
     place = scene.world.thing(scene.world.town(scene.place["id"]))
+    name, house = place["name"], scene.land["house"]
+    if there := called(house, name) or _gate(house, name) or read(scene.land["key"], "roads").get(name):
+        return there
     there = (found(scene) | scene.world.setting("beasts", {}) | plants(scene.land["key"])).get(place["name"])
     if there:
         return there | {"by": scene.land["map"]["by"]}
@@ -284,7 +290,10 @@ def passage(far: float, how: str, times: int = 1, region: str = "") -> tuple[int
 
 def told(scene, one: dict, ways: int = 1) -> dict:
     """For the map: how long it takes to one of the places, and what it costs to ride there, or there and back."""
-    far = away(scene, one)
+    return _told(scene, away(scene, one), ways)
+
+
+def _told(scene, far: float, ways: int) -> dict:
     many, fare = passage(far, "", ways, scene.land["key"])
     return {"days": many, "walk": days(far, 48 if scene.land["key"] == "ocean" else FOOT), "fare": mortal.coins(fare), "poor": any(each["data"]["coin"] < fare for each in scene.living)}
 
@@ -325,7 +334,8 @@ def sets_out(scene, marks: list[dict], one: dict, how: str, ways: int = 1, plann
 
 def nearest(scene, every: dict[str, dict], many: int) -> str:
     """The names of so many of them, with the days of whoever rides and of whoever walks, for the game master."""
-    rows = sorted((away(scene, one), title) for title, one in every.items() if one is not here(scene))
+    city, at, now = here(scene), spot(scene), scene.world.now
+    rows = sorted((way(scene.land["key"], stands(one["at"], now), at), title) for title, one in every.items() if one is not city)
     if scene.land["key"] in ("ocean", "desert"):
         return ", ".join(f"{title} ({long(far, scene.land['key'])})" for far, title in rows[:many])
     return ", ".join(f"{title} ({f'{days(far)} or {days(far, FOOT)}' if far else 'right here'})" for far, title in rows[:many])
@@ -347,7 +357,8 @@ def known(scene, every: dict[str, dict], ways: int = 1) -> list[dict]:
     charted, been, world = scene.land["key"] in maps(scene), scene.actor["data"].get("been", []), scene.world
     routes = lanes.every(scene.land["key"])
     heard = "" if charted and not routes else " ".join(row["text"] for row in world.rows(f"SELECT text FROM line WHERE {tale(scene.actor)} AND kind='gm'")).lower()
-    rows = [one | told(scene, one, ways) for one in every.values()]
+    at, now = spot(scene), world.now
+    rows = [one | _told(scene, way(scene.land["key"], stands(one["at"], now), at), ways) for one in every.values()]
     told_of = lambda one: any(re.search(rf"\b{re.escape(name.lower())}\b", heard) for name in (one["title"], one.get("sect", one["title"])))
     def known_here(one):
         if any(row["land"] == scene.land["key"] and row["town"] == one["title"] for row in scene.actor["data"].get("texts", {}).values()):
