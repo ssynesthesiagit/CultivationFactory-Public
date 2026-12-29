@@ -2767,6 +2767,7 @@
     "triggers": [
      {
       "on": [
+       "enter",
        "start"
       ],
       "name": "Sovereign of Unbearable Grace",

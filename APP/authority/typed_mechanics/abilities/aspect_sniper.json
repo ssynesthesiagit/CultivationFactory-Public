@@ -406,6 +406,17 @@
         "type": "condition",
         "condition": "prone",
         "applies_to": "target"
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 6
+        },
+        "damage_types": [
+         "bludgeoning"
+        ]
        }
       ],
       "on_success": []
@@ -1710,7 +1721,7 @@
       "count": 1,
       "options": [
        {
-        "label": "Advantage on an ally's next attack against it",
+        "label": "Advantage on the next attack against it",
         "effects": [
          {
           "type": "advantage",
@@ -1747,7 +1758,8 @@
           "who": "ally",
           "exclude_self": true,
           "range_ft": 600,
-          "sight": false
+          "sight": false,
+          "choose": true
          }
         ]
        },
@@ -1774,7 +1786,8 @@
           "who": "ally",
           "exclude_self": true,
           "range_ft": 600,
-          "sight": false
+          "sight": false,
+          "choose": true
          }
         ]
        },
@@ -1801,7 +1814,8 @@
           "who": "ally",
           "exclude_self": true,
           "range_ft": 600,
-          "sight": false
+          "sight": false,
+          "choose": true
          }
         ]
        }
@@ -3124,6 +3138,20 @@
           "type": "reaction_denied",
           "applies_to": "target",
           "duration": "until_end_of_next_turn"
+         },
+         {
+          "type": "condition",
+          "condition": "commands_sealed",
+          "applies_to": "target",
+          "duration": "until_end_of_next_turn",
+          "condition_data": {
+           "rule": {
+            "no_commands": true,
+            "bars_named": [
+             "command"
+            ]
+           }
+          }
          }
         ]
        },
@@ -3137,6 +3165,12 @@
           "duration": {
            "kind": "until_end_of_next_turn"
           }
+         },
+         {
+          "type": "deny_teleport",
+          "applies_to": "target",
+          "duration": "until_end_of_next_turn",
+          "expires_on": "END_OF_HOLDER_NEXT_TURN"
          }
         ]
        },
@@ -3285,6 +3319,20 @@
             "type": "reaction_denied",
             "applies_to": "target",
             "duration": "until_end_of_next_turn"
+           },
+           {
+            "type": "condition",
+            "condition": "commands_sealed",
+            "applies_to": "target",
+            "duration": "until_end_of_next_turn",
+            "condition_data": {
+             "rule": {
+              "no_commands": true,
+              "bars_named": [
+               "command"
+              ]
+             }
+            }
            }
           ],
           "on_success": []
@@ -3301,6 +3349,12 @@
           "duration": {
            "kind": "until_end_of_next_turn"
           }
+         },
+         {
+          "type": "deny_teleport",
+          "applies_to": "target",
+          "duration": "until_end_of_next_turn",
+          "expires_on": "END_OF_HOLDER_NEXT_TURN"
          }
         ]
        },

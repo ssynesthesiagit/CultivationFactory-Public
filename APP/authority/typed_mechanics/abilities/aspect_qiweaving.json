@@ -1490,7 +1490,19 @@
       ],
       "amount": "pb",
       "consume": "next",
-      "duration": "until_start_of_your_next_turn"
+      "duration": "until_start_of_your_next_turn",
+      "duration_by_cl": [
+       [
+        1,
+        10,
+        "until_start_of_your_next_turn"
+       ],
+       [
+        11,
+        40,
+        "until_end_of_your_next_turn"
+       ]
+      ]
      }
     ]
    }
@@ -1930,7 +1942,11 @@
     "on": "",
     "duration": "instant",
     "conditions": [
-     "turbulent"
+     "turbulent",
+     "qi_deviation",
+     "wild_qi",
+     "meridian_disruption",
+     "wild_backlash"
     ],
     "select": "any",
     "check": {
@@ -1939,7 +1955,8 @@
     },
     "on_success": "suppress",
     "success_rounds": 10,
-    "on_failure": "none"
+    "on_failure": "none",
+    "count": "all"
    }
   ],
   "tags": [
@@ -2274,7 +2291,19 @@
          "kind": "concentration",
          "next": true
         },
-        "duration": "until_start_of_your_next_turn"
+        "duration": "until_start_of_your_next_turn",
+        "duration_by_cl": [
+         [
+          1,
+          10,
+          "until_start_of_your_next_turn"
+         ],
+         [
+          11,
+          40,
+          "until_end_of_your_next_turn"
+         ]
+        ]
        }
       ]
      }

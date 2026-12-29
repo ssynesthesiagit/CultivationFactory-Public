@@ -477,7 +477,7 @@
      "bonus_formula": null
     },
     "flat": 0,
-    "formula": "key_ability_modifier",
+    "formula": "pb+key",
     "damage_types": [
      "thunder"
     ],
@@ -978,7 +978,7 @@
         ]
        },
        {
-        "label": "Its targets save with Advantage and take half damage",
+        "label": "Advantage on saves and shelter allies within 90 feet",
         "effects": [
          {
           "type": "pending_technique_result",

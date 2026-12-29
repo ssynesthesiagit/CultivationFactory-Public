@@ -55,7 +55,7 @@ Slice a hair-thin spatial fault at one visible creature or object (ranged **Cult
 - **Hidden Pocket *(Prereq: Spatial Storage)*:** Advantage concealing your storage pocket; close it as a **Reaction** if someone tries to steal from it.
 - **Dimensional Seal *(Action, 60 ft, Conc 1 min, 2 CP)*:** Seal a doorway, portal, 10-ft cube, or creature (Cha save; repeat at end of turn)—target **cannot teleport, use portals, or open spatial storage**.
 - **Door That Is Not There *(Action Touch, 1 min, 1 CP)*:** Open a temporary pass-through seam across a non-sealed door, curtain, or thin wall (≤10 ft wide, ≤1 ft thick) for chosen creatures.
-- **Folded Reach *(Bonus Action, 1 CP)*:** Your next melee attack or touch effect this turn originates from any visible point within **10 feet** (`15 ft` CL 10, `20 ft` CL 15).
+- **Folded Reach *(Bonus Action, 1 CP)*:** Add **10 feet** to your melee reach this turn (`15 ft` CL 10, `20 ft` CL 15).
 - **Safe Return Mark *(Bonus Action, 1 min, 1 CP)*:** Mark your current space—once during the minute, redirect any Fold Art teleport back to that space from up to **120 feet** away.
 
 ---
@@ -110,7 +110,7 @@ Local distance turns treacherous for everyone except you:
 - **Sect Gate Network *(Prereq: Anchor Gate, Strategic Project, 8-hour Ritual)*:** Establish a permanent territorial sect gate network linking prepared Spatial Anchors (requires rare spatial jade, materials, and sect wards).
 - **Spatial Maze *(Action, 60 ft, 30-ft cube, Conc 1 min, 9 CP)*:** Enemies treat the cube as Difficult Terrain and moving >10 ft forces a Wis save or loops them right back to where they started.
 - **Return From Elsewhere *(Reaction within 60 ft, 5 CP)*:** Grant an ally Advantage vs forced teleportation/banishment; if they still vanish, anchor their departure point so you can pull them back before end of next turn.
-- **Cut the Road Behind You *(Bonus Action, 4 CP)*:** After teleporting or stepping through a gate, seal the trace behind you until your next turn (`end of next turn` CL 20)—foes cannot follow without beating your Save DC on a Cultivation Check.
+- **Cut the Road Behind You *(Bonus Action, 4 CP)*:** Step 20 ft freely and gain **`+20 ft` Speed** this turn. Until your next turn, foes within 60 feet of you must pass a Charisma save to teleport.
 
 ---
 

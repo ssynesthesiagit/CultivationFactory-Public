@@ -55,7 +55,7 @@ Overcharge *Destructive Blast* to deal **`1 + ½ CL` Destruction Dice + key mod*
 - **Withering Break (`d6` Necrotic):** Target **cannot regain HP** until the start of your next turn.
 
 ### Blast Shapes
-- **Heaven-Piercing Ray:** Melee or ranged Cultivation Attack. **Augment (+1 CP):** Fire multiple rays (`2` Mortal, `3` Foundation, `4` Core, `5` Nascent; roll each separately, applying full blast damage to each target—max 1 ray per target or split freely; *Deepen* applies to 1 ray or adds `+1` die to each).
+- **Heaven-Piercing Ray:** Melee or ranged Cultivation Attack. **Augment (+1 CP):** Fire `2` rays (`3` Foundation, `4` Core, `5` Nascent). Roll each separately for full blast damage; divide them freely. *Deepen* adds its dice to the first hit.
 - **Calamity Form:** **+0 CP** = 5-ft-radius burst (Dexterity save); **+2 CP** = **30-ft cone** or **120-ft × 5-ft line** (Dexterity save).
 - **Leaping Ruin:** Target saves (Dexterity). **Augment (+1 CP, Bonus Action on fail):** Leap to up to `PB` total targets, each within 30 feet of the previous.
 - **Calamity Pearl:** **+0 CP** = 5-ft cube burst (Dexterity save) or condense into a **Sealed Pearl** (throw 20/60 ft, sling, or set as a proximity mine; lasts 1 hour).
@@ -104,7 +104,7 @@ Constitution save: **Fail** = strip **one temporary defensive buff** (AC bonus, 
 - **Ruin That Remembers (+2 CP):** Leave a 1-minute *Ruin Trace* on a damaged foe; your next *Destructive Blast* consumes it for **`+3` Destruction Dice**.
 - **Calamity Without Mercy:** Even when a foe passes a save against a 1+ CP blast, still inflict a minor breakage (crack shield, drop cover, scatter footing, or chip Barrier).
 - **Break the Formation Anchor (*Breaching Proof*, +1 CP):** Win a Cultivation Check vs a Formation/Barrier DC to **suppress** its anchor until your next turn.
-- **Calamity Chain Reaction (+1 CP) & Collapsing Aftermath:** Dropping a foe or breaking an object/Barrier explodes fragments onto an enemy within 10 feet for **`2` Destruction Dice** (*Chain Reaction*) and turns an adjacent space into hazardous rubble (*Collapsing Aftermath*).
+- **Calamity Chain Reaction (+1 CP) & Collapsing Aftermath:** Drop a foe with Destruction to leave hazardous rubble in its space (*Collapsing Aftermath*). *Chain Reaction* also blasts a foe within 10 ft for **`3` Destruction Dice**.
 
 ---
 

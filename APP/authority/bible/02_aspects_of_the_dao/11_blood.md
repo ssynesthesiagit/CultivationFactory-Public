@@ -116,7 +116,7 @@ Clench the target's circulation (Constitution save):
 ### Scarlet Mist Form & Blood River Passage
 **Prerequisite:** CL 10+
 - **Scarlet Mist Form (Bonus Action, Conc 1 min, 6 CP):** Dissolve partially into crimson vapor: **Fly Speed 40 ft (Hover)**, Resistance to B/P/S damage, slip through 1-inch gaps and occupied spaces, Advantage to escape Grapple/Restrained, and automatically apply *Blood Thread* to foes you pass through (1/turn each).
-- **Blood River Passage (Bonus Action, CL 12+, 60 ft, 4 CP):** Teleport adjacent to any visible Threaded creature, spilled blood pool, *Shared Veins* ally, or your *Blood Armament*.
+- **Blood River Passage (Bonus Action, CL 12+, 60 ft, 4 CP):** Teleport beside a visible Threaded, Bloodied or Bleeding creature or a *Shared Veins* ally.
 
 ### Open the Veins & Bloodline Awakening
 **Prerequisite:** CL 10+
@@ -130,7 +130,7 @@ Clench the target's circulation (Constitution save):
 ### Blood Emperor Incarnation *(Vital-Tide Apex — Blood-Step)*
 **Prerequisite:** CL 15+ | **Bonus Action** | **Duration:** 1 minute (no Concentration) | **Cost:** 11 CP | **Use Limit:** Once per Long Rest
 Command every pulse and spill on the field (stepping directly through living veins and spilled blood):
-- **Blood-Pool Step (Bonus Action, 0 CP):** Teleport up to **60 feet** to a space adjacent to any Bloodied creature or pool of blood you can sense via *Bloodsense* (**120 ft**).
+- **Blood-Pool Step (Bonus Action, 0 CP):** Gain *Bloodsense* **120 ft**. Teleport up to **60 ft** beside a visible Bloodied, Bleeding or Threaded creature.
 - **Resistance** to Bludgeoning, Piercing, Slashing, and Necrotic damage; **Immunity** to bleeding and Poisoned.
 - **Crimson Aura (20 ft):** When a Bloodied enemy starts its turn within 20 feet of you, it is automatically **Threaded** and makes a Constitution save: **Fail** = **`4d8` Necrotic damage** and you regain HP equal to half the damage dealt; **Success** = half damage (no HP regained).
 - *Blood Thread* deals **`6d10 + key mod` Necrotic or Piercing** (`+2d12` vs Bloodied); once per turn when you damage a Bloodied foe, regain **`3d8` HP**.

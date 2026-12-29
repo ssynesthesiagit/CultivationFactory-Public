@@ -80,7 +80,7 @@ Swell a Blossom and detonate it immediately (or at end of your next turn) in a *
 **Prerequisite:** CL 5+
 - **Fragrant Mirage (Bonus Action, Conc 1 min, 3 CP):** Advantage on Stealth while Lightly Obscured, Opportunity Attacks against you have Disadvantage, and your first *Petal Dart* each turn has **Advantage** while inside a Fragrance.
 - **Layered Bouquet *(Augment, CL 7+, +2 CP)*:** Stack **two different Fragrance talents** into one Fragrance cloud.
-- **Traveling Garden *(Augment, CL 7+, +1 CP)*:** Anchor an area Blossom onto a creature or object (Wisdom save if unwilling; repeats end of turn) so the zone moves with it.
+- **Traveling Garden *(Augment, CL 7+, +1 CP)*:** Move an area Blossom with a creature within 60 ft (foes save Wisdom; repeat at turn end).
 
 ---
 
@@ -106,7 +106,7 @@ Bloom into a floating Spirit Lotus (**AC `13 + PB`**, **HP `6 × CL`**, Fly 30 f
 ### Flower of False Death & Corpse-Blooming Flower *(Blossoms)*
 **Prerequisite:** CL 10+ | **Reaction**
 - **Flower of False Death (Trigger: You or a bud-bearing ally within 30 ft drops to 0 HP, 6 CP, 1/LR per creature):** Drop to **`2 × CL` HP** instead, turn **Invisible** until attacking, and move through hostile spaces until your next turn.
-- **Corpse-Blooming Flower *(Forbidden, Trigger: Living creature dies within 60 ft, 4 CP, 1 min)*:** Bloom a crimson grave-flower; at start of each turn either heal an ally within 15 ft for **`2d8 + key mod` HP** or force an enemy within 15 ft to save (Constitution) or take **`4d8` Necrotic/Poison** (half on success).
+- **Corpse-Blooming Flower *(Forbidden, Reaction: a creature drops to 0 HP within 60 ft, 4 CP, 1 min)*:** A grave-flower opens there. Allies starting within 15 ft heal **`2d8 + key mod` HP**; enemies starting there save Con or take **`4d8` Necrotic/Poison** (half on success).
 
 ---
 

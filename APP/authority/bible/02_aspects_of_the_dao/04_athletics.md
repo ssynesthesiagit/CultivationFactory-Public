@@ -158,10 +158,10 @@ Multiply overland travel speed by **10×**, ignore travel Exhaustion and terrain
 ## Secret Athletics Inheritance (CL 17+)
 
 ### The Step Taken Before Intention
-**Prerequisite:** CL 17+, *Flash Step*, *Heaven-Treading Body*, hidden footwork scripture | **Reaction** | **Trigger:** You are targeted by an attack, caught in an area effect, or forced to make a Dexterity save | **Cost:** Expend Martial Focus | **Use Limit:** Once per week *(or 1/Long Rest at CL 20)*
+**Prerequisite:** CL 17+, *Flash Step*, *Heaven-Treading Body*, hidden footwork scripture | **Reaction** | **Trigger:** You are attacked or make a saving throw | **Cost:** Expend Martial Focus | **Use Limit:** Once per Long Rest
 Step out of the threat before it lands:
-- Move up to **twice your Speed** (ignoring Opportunity Attacks, walls, and obstacles, teleporting up to 60 feet if desired), **completely negating the triggering attack or area effect against you**.
-- If you finish within reach of the attacker, immediately unleash a devastating counter-flurry: make **two melee attacks** with Advantage, each dealing **`+6d10` Force damage** on a hit.
+- Negate the attack or pass the save without taking damage. Move up to **twice your Speed** without provoking Opportunity Attacks or teleport up to **60 feet**.
+- Against an attack, if you finish in reach, make **two melee attacks** against the attacker with Advantage and **`+6d10` Force damage** each.
 
 ---
 
@@ -169,7 +169,7 @@ Step out of the threat before it lands:
 
 ### Shoulder to Shoulder *(Void Realm, CL 21+)*
 **When you Dash** | **Cost:** 4 CP
-During the Dash you may pick up a willing ally as you pass within 5 feet and set them down in an open space beside you at any point before you stop. They break free of Grappled and Restrained and share the benefits of every Motion talent you apply to that Dash.
+Once per turn after Dashing, bring one willing ally you passed within 5 feet to an open space beside you. They break free of **Grappled** and **Restrained** and gain `PB` Temporary HP.
 
 ---
 
@@ -177,7 +177,7 @@ During the Dash you may pick up a willing ally as you pass within 5 feet and set
 
 ### Heel Above the Crown *(Heavenly Emperor Realm, CL 31+)*
 **Action** | **Cost:** 10 CP
-Leap up to your Speed onto one enemy and spring off it to land up to 60 feet away. The enemy makes a **Dexterity save**. On a failure it takes `34d10` Bludgeoning damage and falls up to 90 feet, landing Prone. On a success it takes half damage only. If you were already riding it with *Climb Bigger Foe*, it saves with Disadvantage and you regain Martial Focus.
+Leap up to your Speed at a foe, then spring up to 60 feet away and regain Martial Focus. The foe makes a **Dexterity save** (Disadvantage if you are mounted). On a failure it takes `34d10` Bludgeoning and falls up to 90 feet, landing Prone. On a success it takes half damage only.
 
 ---
 
@@ -211,5 +211,5 @@ Leap up to your Speed onto one enemy and spring off it to land up to 60 feet awa
 - **Void Realm (CL 21–25) — Dao Body:** `Damage:` `26d10` Bludgeoning, Force, or Thunder (once per turn hit floor; attacks and Aspect techniques carry these types) | `Movement:` Speed +40 ft, Climb and Swim Speeds equal to Walking Speed, run across vertical walls, water, and open air | `Aura:` 30-ft momentum wake ignores all Difficult Terrain for allies while enemies that voluntarily move closer to you inside the aura must pass a Strength save or fall Prone.
 - **Dao Lord Realm (CL 26–30) — Dao Territory:** `Domain:` *Court of Ten Thousand Steps* | `Radius:` 120 ft (permanent, no Concentration, 0 cost) | `Damage:` `30d10` Bludgeoning, Force, or Thunder | `Effect:` allies inside double their jump distance and ignore Opportunity Attacks; enemies entering or starting inside make a Strength save or take `30d10` Bludgeoning, Force, or Thunder shockwave damage from your footwork and fall Prone (half damage on a success).
 - **Heavenly Emperor Realm (CL 31–35) — Decree:** `Principle:` The body answers the question terrain asks before the enemy realizes it was asked. | `Trigger:` When an enemy inside your Dao Territory attempts to Dash, Disengage, or force movement against you or an ally | `Punishment:` `34d10` Bludgeoning, Force, or Thunder damage; its movement drops to 0, it falls Prone, and you or one ally inside may immediately shift 30 ft freely.
-- **Primordial Realm (CL 36–39) — Origin:** `Immunity & Pierce:` Immunity to Bludgeoning, Force, and Thunder; your attacks, Territory, and Decrees dealing these types ignore Resistance and treat Immunity as Resistance | `Unbound Inheritance:` *The Step Taken Before Intention* loses its weekly and long-rest limits, lets you evade any attack, area effect, or save by relocating up to your full Speed anywhere in your Dao Territory with zero damage, and lets your counter-strike hit for at least `38d10` Bludgeoning, Force, or Thunder damage.
+- **Primordial Realm (CL 36–39) — Origin:** `Immunity & Pierce:` Immunity to Bludgeoning, Force, and Thunder; your attacks, Territory, and Decrees dealing these types ignore Resistance and treat Immunity as Resistance | `Unbound Inheritance:` *The Step Taken Before Intention* loses its long-rest limit, lets you evade any attack, area effect, or save by relocating up to your full Speed anywhere in your Dao Territory with zero damage, and lets your counter-strike hit for at least `38d10` Bludgeoning, Force, or Thunder damage.
 - **Transcendence (CL 40) — Dao World:** `Pocket World:` an endless sky-stepping training range of floating stone pillars, waterfalls, and wind-bridges where footing never fails | `World Law:` Every surface (air, water, vertical cliffs) counts as solid footing for allies (doubling their Speed and ignoring Difficult Terrain), while hostile forced-movement and Grapple attempts automatically fail; your Decree also applies with no saving throw (ignoring cover and lower-Realm immunities) and deals `44d10` Bludgeoning, Force, or Thunder damage.

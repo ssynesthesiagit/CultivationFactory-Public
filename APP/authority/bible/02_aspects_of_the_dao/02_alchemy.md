@@ -108,7 +108,7 @@ Launch a meridian-blocking smoke pellet. Target makes a Constitution save: **Fai
 - **Qi Infusion Pill & Stamina Boiling Pill *(Uncommon, `15 GT` ingredients, 3 CP/Stamina refinement, Bonus Action, 1/Short Rest)*:** Recover **`2d6 + PB` CP** (*Qi Infusion Pill* for Qi/Resonance, or *Stamina Boiling Pill* for Body Refining Stamina).
 - **Pill of Restoration *(Action)*:** Ends one Disease, Poisoned condition, or 1 level of non-0-CP Exhaustion, and restores `4d8 + key mod` HP.
 - **False Medicine Pill *(Uncommon, Treacherous)*:** Perfectly mimics one beneficial recipe you know (Study check vs your Save DC to spot). When consumed, grants no benefit and forces a Constitution save: **Fail** = **Poisoned** until finishing a Short Rest; **Success** = Poisoned until end of next turn.
-- **Smoke of Returning Breath *(Medicine)*:** When you use *Medicinal Smoke*, the target also chooses one: end **Deafened**, end **Blinded** caused by smoke/powder/poison/irritation, stand from **Prone** freely, or gain **Advantage** on its next Constitution save before the start of your next turn.
+- **Smoke of Returning Breath *(Medicine)*:** With *Medicinal Smoke*, the target may end **Deafened** or **Blinded**, stand from **Prone** freely, or gain **Advantage** on its next Constitution save before your next turn.
 
 ### Choking Smoke Pellet & Backdraft Fumes *(Volatile)*
 **Prerequisite:** CL 5+
@@ -142,7 +142,7 @@ Swallow raw unrefined potency: gain **`6d8` Temporary HP**, **`+2` to Alchemy Sa
 **Prerequisite:** CL 10+
 - **Advanced Pill Forging:** You may craft **Rare and Very Rare** recipes; once per recipe attempt, spend **5 CP** to reroll a failed Rare/Very Rare Alchemy Check.
 - **Formula Intensification *(Cauldron, +2 CP on Field Formula)*:** Add one enhancement: step up damage dice (`d8 -> d10`), add `+30 ft` range, widen an area by `+5 ft`, shift `10 ft` without Opportunity Attacks after casting, or push one affected target `10 ft` on a fail/hit.
-- **Pill Spirit Creation:** Spend `+6 CP` on a Rare+ refinement (DC `20 + tier`) to awaken a floating **Pill Spirit** (`AC 15`, `HP 4 × CL`, `Fly 30 ft`) that Helps on Alchemy Checks, delivers pills/doses up to 60 feet as your Bonus Action, and warns of poisons within 30 feet.
+- **Pill Spirit Creation:** Spend `+6 CP` refining a Rare+ pill (DC `20 + tier`). Awaken a spirit (AC 15, HP `4 × CL`, Fly 30 ft) that Helps at the furnace and senses poison within 30 ft. Within 60 ft it delivers a healing dose as your Bonus Action.
 - **Seven-Flavor Furnace:** Choose any 3 damage types (*Acid, Cold, Fire, Lightning, Necrotic, Poison, Radiant, Thunder*) after each Long Rest and freely swap your Alchemy damage types to them.
 - **Purification Formula *(Rare, `50 GT` ingredients, 5 CP refinement, Action)*:** Remove one major poison, one disease, `1d4` Pill Impurities, or one alchemical side effect—or grant Advantage on the next save vs curse, possession, Heart Demon, or spiritual injury before a Long Rest.
 - **Eternal Pill Formula *(Very Rare, repeatable)*:** Learn one Enhancement pill (counts toward Saturation): *Longevity Pill* (slows aging), *Vitality Pill* (`+5 max HP`), *Meridian Pill* (`+2 max CP`), *Resistance Pill* (chosen elemental Resistance), or *Ability-Refining Pill* (`+1` ability score within Realm cap).
@@ -154,7 +154,7 @@ Swallow raw unrefined potency: gain **`6d8` Temporary HP**, **`+2` to Alchemy Sa
 
 ### Living Pill Spirit & Grand Pill Hall *(Craft Engine Apex)*
 **Prerequisite:** CL 15+
-- **Living Pill Spirit (*Pill Spirit Creation*):** Bind a Pill Spirit awakened from a Very Rare+ recipe for up to **7 days** (limit 1). Within 60 feet it Helps on Alchemy Checks, warns of flawed/poisoned pills within 30 feet, carries and delivers a medicinal pill to any ally within 30 feet as your **Bonus Action**, and can **sacrifice itself** to turn one failed Alchemy Check into an automatic success.
+- **Living Pill Spirit (*Pill Spirit Creation*):** Bind one Very Rare+ Pill Spirit for **7 days**. It still delivers healing doses. At the furnace it Helps on Alchemy Checks within 60 ft, warns of flawed or poisoned pills within 30 ft and may sacrifice itself to turn a failed Alchemy Check into a success.
 - **Grand Pill Hall (*Sect Pill Hall*, `5,000 GT`, 1 year):** Establish a regional immortal alchemy hall supporting army supply, epidemic relief, bulk Common–Rare production, apprentice training, and safe storage for a Heavenly Material.
 
 ### Cauldron-Sovereign Furnace *(Craft & Support Apex — Grounded Master)*
@@ -200,7 +200,7 @@ Reduce the damage by `10d10` and collect 1 dose of Bitter Dregs, up to your PB. 
 
 ### Three Mouths of the Furnace *(Heavenly Emperor Realm, CL 31+)*
 **Bonus Action** | **Range:** 90 ft | **Cost:** 10 CP | **Duration:** 1 minute
-Give up to three willing allies a Pill Spirit each (AC 15 + PB, HP 4 × CL). Each rides its ally's shoulder. At the start of that ally's turn its spirit delivers *Medicinal Smoke* for free. The ally may swallow the spirit instead, ending the effect on itself to regain `12d10` HP and 8 CP.
+Seat a Pill Spirit on each of up to three willing allies as a mark. At the start of its turn each bearer may receive *Medicinal Smoke* for free or swallow the spirit, ending its mark to regain `12d10` HP and 8 CP.
 
 ---
 

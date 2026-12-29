@@ -93,9 +93,9 @@ Give an illusion lethal psychic weight: enemies entering or starting their turn 
 
 ### Phantom Prison, Illusory Army & Consensus Lie
 **Prerequisite:** CL 10+ | **Action** | **Duration:** Concentration, up to 1 minute
-- **Phantom Prison (*Potent Phantasm*, 60 ft, 4 CP):** Intelligence save: **Fail** = **`6d8` Psychic**, Speed drops to **0**, and believes it is trapped inside lethal walls (repeats save end of turn; takes `3d8` Psychic if it tries to push out); **Success** = half initial damage.
+- **Phantom Prison (*Potent Phantasm*, 60 ft, 4 CP):** Int save: **Fail** = **`6d8` Psychic**, Speed **0** and trapped inside lethal walls (repeat save at turn end, each failed repeat deals `3d8` Psychic). **Success** = half initial damage.
 - **Illusory Army (*Complex Figments*, 120 ft, 30-ft cube, 4 CP):** Fill the area with phantom soldiers; enemies entering or starting turn inside save (Wisdom) or take **`4d8` Psychic** and suffer **Disadvantage** on attacks until leaving (half damage on success).
-- **Consensus Lie (*Illusion Domain*, 120 ft, 30-ft cube, 5 CP):** Chosen foes save (Wisdom) or share a locked **False Premise**; while 2+ victims remain affected, they have **Disadvantage** Studying or saving against it and take **`4d8` Psychic** when contradicting each other.
+- **Consensus Lie (*Illusion Domain*, 120 ft, 30-ft cube, 5 CP):** Chosen foes failing a Wisdom save take **`4d8` Psychic**, share a **False Premise** and have Disadvantage on Investigation and saves against the lie.
 
 ### High-Tier Glamers & Control
 **Prerequisite:** CL 10+
@@ -129,7 +129,7 @@ Step between what is seen and what is real (phantom swaps and false doubles—no
 
 ### The One False Premise Beneath Heaven *(Supreme Narrative Illusion)*
 **Prerequisite:** CL 17+, *Sovereign Illusion Incarnation*, mirage inheritance scripture | **Action** | **Range:** 120 ft | **Cost:** 12 CP
-Speak **one single-sentence false premise** (*"The bridge is gone." "Your sword has already broken." "You are standing alone."*) to up to `PB` enemies (or one boss; Wisdom save):
+Speak **one single-sentence false premise** (*“The bridge is gone.” “Your sword has broken.”*) to up to `PB` enemies (Wisdom save):
 - **Fail:** Take **`15d10` Psychic shock** and for **1 full minute** (repeats save end of turn) the target's mind—and immediate senses—treat that sentence as literal physical reality: refusing to cross the "broken" bridge, dropping its "shattered" blade, unable to target "absent" allies, or attacking empty air while its real foes stand untouched.
 - **Success:** Takes `4d10` Psychic and obeys the premise until the end of its next turn.
 

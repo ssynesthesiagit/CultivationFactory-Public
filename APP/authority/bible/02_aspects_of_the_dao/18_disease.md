@@ -75,8 +75,8 @@ Inspect a creature, corpse, wound, room, or sample to detect any Disease, Contag
 **Prerequisite:** CL 5+
 - **Enlarged Quarantine Veil:** Radius grows to **15 ft** (Foundation), **20 ft** (Core), **30 ft** (Nascent).
 - **Plague Cloud (+2 CP on Outbreak Mode):** Lightly obscured spore cloud; failed saves also add **1 Contagion Token** (and halve healing at CL 10+).
-- **Quarantine Ward (+2 CP on Containment Mode):** Chosen creatures inside gain **Resistance** to Poison and Necrotic from Disease; Contagion Tokens cannot leave the ward; infected foes trying to teleport out must pass a Charisma save.
-- **Spreading Infection (1/round, 2 CP):** When a token-bearing foe starts its turn within 10 feet of another creature of your choice, that creature saves (Constitution) or gains **1 Contagion Token**.
+- **Quarantine Ward (+2 CP on Containment Mode):** Chosen creatures inside resist Poison and Necrotic and are immune to Poisoned. Infected foes need a Charisma save to teleport out.
+- **Spreading Infection (1/round, 2 CP):** When a token-bearing foe starts its turn within 120 ft, another foe within 10 ft of it saves (Constitution) or gains **1 Contagion Token**.
 
 ### Body, Stealth & Mercy Talents
 **Prerequisite:** CL 5+
@@ -90,7 +90,7 @@ Inspect a creature, corpse, wound, room, or sample to detect any Disease, Contag
 
 ### Court of the Crawling Fever *(Disease Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
-- **Allies:** Advantage vs Disease, Resistance to Poison/Necrotic, and Immunity to your tokens and Disease zones.
+- **Allies:** Advantage vs Disease, Resistance to Poison/Necrotic, Immunity to Sickened and Diseased.
 - **Enemies:** Starting turn inside save (Constitution) or take **`3d8` Necrotic/Poison/Psychic**, gain **1 Contagion Token**, and become **Sickened** (half damage on success).
 
 ### Epidemic Surge, Symptom Cascade & Plague Eruption

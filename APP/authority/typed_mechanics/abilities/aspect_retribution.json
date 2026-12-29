@@ -1155,7 +1155,6 @@
      "RETRIBUTION_BASE_COUNTERSTRIKE"
     ],
     "while": "court_of_the_awaiting_blade",
-    "limit": "once_per_turn",
     "effects": [
      {
       "type": "extra_damage",

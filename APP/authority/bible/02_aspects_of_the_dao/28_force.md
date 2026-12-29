@@ -39,7 +39,7 @@ Unleash invisible kinetic pressure. Make a melee or ranged **Cultivation Attack*
 Place **1 external Pressure Anchor** (`2` with *Anchored Passage*) on a willing creature, unattended object, or 5-ft surface.
 
 ### Counterpressure
-**Reaction** | **Trigger:** A creature/object within 5 ft of yourself or an Anchor within 60 ft takes damage, is pushed/pulled, or knocked Prone | **Cost:** 1 CP
+**Reaction** | **Trigger:** You or an ally within 5 ft of you or bearing your Anchor take damage or are displaced | **Cost:** 1 CP
 - **Cushion the Blow:** Reduce triggering damage by **`1d10 + key mod`** (`2d10` Foundation, `3d10` Core, `4d10` Nascent).
 - **Refuse the Movement:** Reduce forced movement by **`10 ft`** (`15 ft` CL 5, `20 ft` CL 10, `30 ft` CL 15) and grant **Advantage** vs Prone.
 

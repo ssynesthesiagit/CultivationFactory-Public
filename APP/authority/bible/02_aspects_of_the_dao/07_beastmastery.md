@@ -118,8 +118,8 @@ Move up to your mount's Speed (ignoring difficult terrain and Opportunity Attack
 ### Pack Encirclement & Shared Guard
 **Prerequisite:** CL 10+
 - **Pack Encirclement (*Pack Attack*):** Enemies threatened by 2+ Beast Allies cannot Disengage, lose 10 ft Speed on the first Beast Ally hit each round, and trigger a free 5-ft step by another Beast Ally when they attack.
-- **Shared Guard (*Bond*):** While adjacent to your Bonded Companion, either may use a Reaction to grant the other **`+3 AC`** against one attack, or shift 5 feet toward the other when damaged.
-- **Beastback Relay (*Rider*):** Transfer between willing mounts within 15 feet without an Action or Opportunity Attacks, attacking before or after.
+- **Shared Guard (*Bond*):** Beside your companion, spend a Reaction for **`+3 AC`** to either against one attack, or let the one hurt step 5 ft freely.
+- **Beastback Relay (*Rider*):** Switch mounts freely within 15 ft, before or after attacking.
 
 ### Mass Tame & Permanent Control *(Tamer, Coercive)*
 **Prerequisite:** CL 10+, *Beast Tamer*

@@ -1941,6 +1941,17 @@
     "dc": "technique_save_dc",
     "on_fail": [
      {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 8
+      },
+      "damage_types": [
+       "psychic"
+      ]
+     },
+     {
       "type": "condition",
       "applies_to": "target",
       "condition": "ink_edict",
@@ -2768,6 +2779,18 @@
    "concentration": false
   },
   "effects": [
+   {
+    "type": "roll_modifier",
+    "roll": "save",
+    "consume": "next",
+    "duration": "until_end_of_your_next_turn",
+    "applies_to": "target",
+    "mode": "DISADVANTAGE",
+    "against": [
+     "CHA"
+    ],
+    "label": "True Name Calligraphy"
+   },
    {
     "type": "save",
     "ability": "cha",

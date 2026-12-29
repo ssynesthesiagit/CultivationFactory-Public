@@ -41,6 +41,7 @@
  {"id": "tianxia.talent.protection.absolute_adaptation_anti_magic_sanctuary#sanctuary_without_borders", "numbers": [15, 20, 25, 40], "reason": "a Ward's radius is 20, 25, 30 and 40 ft by Realm, 52_protection.md:22"},
  {"id": "tianxia.talent.puppetry.core_stagecraft_substitutions#puppet_drinks_the_blow", "numbers": [500], "reason": "engine value for a Tension Mark on any creature in the fight"},
  {"id": "tianxia.talent.puppetry.puppet_screen_substitute_reaction", "numbers": [500], "reason": "engine value for a Tension Mark on any creature in the fight"},
+ {"id": "tianxia.talent.sabers.red_trail_pursuit_pursuit_reaction_when_a_foe_you_hit_this_round_moves_away_0_cp", "numbers": [1000], "reason": "a foe moving away: no distance is printed, so the reach is longer than any map, 57_sabers.md:49"},
  {"id": "tianxia.talent.warleader.call_attention_shout", "numbers": [15], "reason": "every War Shout is a 15-ft Emanation, 78_warleader.md:27"},
  {"id": "tianxia.talent.warleader.focusing_cry_shout_expend_focus", "numbers": [15], "reason": "every War Shout is a 15-ft Emanation, 78_warleader.md:27"},
  {"id": "tianxia.talent.warleader.frightful_roar_shout_expend_focus", "numbers": [15], "reason": "every War Shout is a 15-ft Emanation, 78_warleader.md:27"},
@@ -184,7 +185,6 @@
  {"id": "SMOKE_BASE_SMOKE_RESPONSES#slip_the_chimney_path", "numbers": [1000], "reason": "8: one use plus 8 more, no limit is printed while the Incense Body is up; 1000: within sight"},
  {"id": "tianxia.talent.earth.burden_the_blade_the_ground_keeps_score_burden#burden_the_blade", "numbers": [1000], "reason": "within sight or anywhere in the area: no distance printed"},
  {"id": "tianxia.talent.earth.landslide_argument_burden_the_flying_thing_burden#landslide_argument", "numbers": [1000], "reason": "within sight or anywhere in the area: no distance printed"},
- {"id": "tianxia.talent.fire.white_hot_focus_overheat_talent", "numbers": [120], "reason": "one target of the next Fire talent: no distance printed"},
  {"id": "tianxia.talent.glass.palace_lens_array_break_the_proud_weapon_ten_angle_refraction_testimony#break_the_proud_weapon", "numbers": [1000], "reason": "within sight or anywhere in the area: no distance printed"},
  {"id": "tianxia.talent.smoke.blacken_the_flame_smoke_response_reaction_when_fire_damage_occurs_in_through_your_veil", "numbers": [1000], "reason": "1000: within sight"},
  {"id": "tianxia.talent.smoke.sovereign_smoke_arts#ashen_lung_seals_the_dragon_cry", "numbers": [1000], "reason": "within sight or anywhere in the area: no distance printed"},
@@ -196,7 +196,6 @@
  {"id": "tianxia.talent.sniper.signal_shot_action_vs_ac_10", "numbers": [600], "reason": "no range is printed for the signal arrow; a longbow's long range"},
  {"id": "ICE_BASE_CORE_FRACTURE_RESPONSES", "numbers": [120], "reason": "How far away the marked foe is still noticed; the text prints no distance"},
  {"id": "tianxia.talent.glass.projected_panes_mobility_study#faultline_transfer_prism_step", "numbers": [1000], "reason": "The text prints no distance to the other mark"},
- {"id": "tianxia.talent.lightning.sovereign_thunder_techniques#formation_extinguishing_edict", "numbers": [180], "reason": "120 ft to the core plus the 60 ft the arcs reach"},
  {"id": "tianxia.talent.music.sovereign_compositions#song_carried_across_mountains", "numbers": [52800], "reason": "Ten miles in feet"},
  {"id": "tianxia.talent.trap.persistent_trap_deployment", "numbers": [60], "reason": "Range of a trap set before the fight"},
  {"id": "tianxia.talent.water.water_breathing_drinking_the_rain_0_cp", "numbers": [1000], "reason": "The text prints no distance"},
@@ -357,5 +356,8 @@
  {"id": "tianxia.treasure.wondrous.152.storm_gathering_banner", "numbers": [2, 5, 11], "reason": "Severe weather uses severity 2; the cloth banner uses cloth AC 11 and a Small fragile object’s 5 HP (2024 object rules)"},
  {"id": "tianxia.treasure.wondrous.160.ninefold_tribulation_shelter", "numbers": [99], "reason": "99: Total Cover"},
  {"id": "tianxia.treasure.wondrous.187.nine_sun_calamity_shelter", "numbers": [99], "reason": "99: Total Cover"},
- {"id": "tianxia.treasure.wondrous.213.three_star_command_ring", "numbers": [5], "reason": "Normal melee weapon reach measured from the linked sword"}
+ {"id": "tianxia.treasure.wondrous.213.three_star_command_ring", "numbers": [5], "reason": "Normal melee weapon reach measured from the linked sword"},
+ {"id": "tianxia.talent.barrage.intercepting_shot_guard", "numbers": [4], "reason": "1d4 for a weapon roll without a weapon in hand"},
+ {"id": "tianxia.talent.warleader.sovereign_command_immortal_legions#army_moves_as_one", "numbers": [30, 40, 60], "reason": "Command Range, 78_warleader.md:20; 40 with Bannerbound Scripture, 78_warleader.md:143"},
+ {"id": "tianxia.talent.weather.spend_the_season", "numbers": [5], "reason": "the Wind Shroud pushes 5 ft, 82_weather.md:23"}
 ]

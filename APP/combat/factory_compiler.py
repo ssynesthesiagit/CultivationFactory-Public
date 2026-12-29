@@ -8365,8 +8365,11 @@ def not_twice_on_one_creature(engine: Any, actor: Any, candidate: Any, action: A
     counters = _counters(actor, action)
     if not counters or not getattr(candidate, "target_ids", None):
         return None
-    limit = action.parameters["typed"].get("use_limit") or ""  # none of its own: an upgrade brought the counter, once per creature
-    return not any(used_on(actor, counter, target_id, limit) for counter in counters for target_id in candidate.target_ids)
+    for counter in counters:
+        limit = (action.parameters["typed"].get("use_limit") or "") if counter.startswith(USES + "action:typed.") else printed_limit(mechanic_key(counter))
+        if any(used_on(actor, counter, target_id, limit) for target_id in candidate.target_ids):
+            return False
+    return True
 
 
 def _subjects(ctx: Any) -> list[Any]:

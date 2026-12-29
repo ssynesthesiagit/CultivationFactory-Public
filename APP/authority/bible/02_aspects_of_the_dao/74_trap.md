@@ -43,7 +43,7 @@
 - **Aimed Shot:** Dart targets the **triggering creature directly** (not just a blind line), steps up damage to **`d8`s**, and can carry 1 compatible **Sniper** talent.
 - **Blunt Dart:** Steps up Dart damage to **`d10` Bludgeoning** (may knock foes safely Unconscious at 0 HP).
 - **Deadly Dart:** Steps up Dart damage to **`d10` Piercing or Slashing**.
-- **Net *(Dart or Snare)*:** Dex save or **Restrained** until escaping (Action Athletics/Acrobatics vs Save DC) or breaking the net (`AC = Save DC`, `2 × CL` HP).
+- **Net *(Dart or Snare)*:** Shoot it up to 90 ft. Dex save or **Restrained** until the target escapes (Action, Athletics/Acrobatics vs Save DC) or breaks the net (AC = Save DC, `2 × CL` HP).
 
 ### Snare, Trigger & Deployment Talents
 - **Alarm Trap *(Snare)*:** Loud bell/whistle audible across **300 feet**.
@@ -65,7 +65,7 @@
 ### Combat Rigging, Launchers & Chained Triggers
 **Prerequisite:** CL 5+
 - **Aerial Rigging *(Trigger, Realm Evolution)*:** Suspend wires/nets/darts to threaten flying foes up to **10 ft high** (`20 ft` CL 10, `30 ft` CL 15)—Prone or 0-Fly-Speed drops flyers straight down.
-- **Stop, Drop, and Control *(Deployment)*:** Taking **Disengage** + expending Focus drops 1 combat trap in any square you moved through with 0 extra Actions.
+- **Stop, Drop, and Control *(Deployment)*:** Disengage and spend Focus to set a free trap in range this turn.
 - **Trap Launcher *(Deployment)*:** When setting a combat trap as an Action, spend a **Bonus Action** to launch the kit onto any viable surface within your ranged weapon's normal range.
 - **Trap Wielder *(Deployment)*:** Snap a combat trap **directly onto an enemy within reach**—triggering it immediately in their face.
 - **Trapped Shield *(Deployment)*:** Rig a *Dart Mechanism* onto your Shield—fire it as a **Reaction** right into the face of any foe who misses you in melee.
@@ -86,7 +86,7 @@ Every shadow, crack, and floorboard inside 30 feet hides a gleaming wire:
 ### Core Rigging Arts
 **Prerequisite:** CL 10+
 - **Interlocking Lattice:** Permanently increase active trap limit by **`+PB`**; disarming one trap leaves adjacent traps concealed until searched.
-- **Pursuit Lattice *(Prereq: Stop, Drop, and Control)*:** Drop **2 traps** across squares you move through when Disengaging.
+- **Pursuit Lattice *(Prereq: Stop, Drop, and Control)*:** Set **2 traps** instead.
 - **Falling-Sky Mechanism *(Prereq: Aerial Rigging)*:** Angle *Dart Mechanism* vertically/diagonally—hitting a flying foe forces a Str save or drops its **Fly Speed to 0**.
 - **Prepared Escape Route *(Reaction)*:** Whenever any trap triggers within 30 feet, move **half your Speed** without Opportunity Attacks from the victim.
 

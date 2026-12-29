@@ -57,7 +57,7 @@ def test_red_seal_burns_the_first_failed_save_only(owned):
     start = press(f, "Black-Seal Edict", dice=[1] * 12)
     for _ in range(3):  # the repeat save at the end of the foe's turn fails too, and adds nothing
         use(f.e, "End turn", None, actor_id=f.e.state.current_actor_id)
-    assert hurt(f, start) == ([("PSYCHIC", 6)] if owned else [])
+    assert hurt(f, start) == ([("PSYCHIC", 6)] if owned else []) + [("PSYCHIC", 4)]
 
 
 @pytest.mark.parametrize("owned", [True, False])

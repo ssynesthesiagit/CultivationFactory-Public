@@ -443,6 +443,14 @@ HAND_CUT_ON_PURPOSE: dict[str, tuple[str, str]] = {
         "not needed",
         "Pre-unification legacy insight retired; Walking the Ten-Thousand-Li Circuit exists cleanly in Book 5."
     ),
+    "TAL_LIGHTNING_THUNDERHEAD_LATTICE::main": (
+        "complex for little gain",
+        "Karpal ruling 2026-12-29: 6d8 instead of 5d8, without the separate CL damage."
+    ),
+    "TAL_LIGHTNING_ONE_CIRCUIT_UNDER_HEAVEN::main": (
+        "complex for little gain",
+        "Karpal ruling 2026-12-29: 12d8 instead of 10d8, without the separate 2 × CL to objects."
+    ),
 }
 
 # Register all 84 remaining pre-unification `insight.legacy-*` duplicate keys (verified present under canonical

@@ -967,10 +967,16 @@
       "trigger_events": null,
       "trigger_reading": [
        {
-        "kind": "leaves_reach",
+        "kind": "moved",
+        "range_ft": 1000,
         "where": {
-         "subject": "hit in two rounds"
-        }
+         "by": "enemy",
+         "subject": [
+          "hit in two rounds",
+          "departed"
+         ]
+        },
+        "at_step": true
        }
       ]
      }
@@ -2009,10 +2015,16 @@
    },
    "trigger_reading": [
     {
-     "kind": "leaves_reach",
+     "kind": "moved",
+     "range_ft": 1000,
      "where": {
-      "subject": "hit this round"
-     }
+      "by": "enemy",
+      "subject": [
+       "hit this round",
+       "departed"
+      ]
+     },
+     "at_step": true
     }
    ]
   },

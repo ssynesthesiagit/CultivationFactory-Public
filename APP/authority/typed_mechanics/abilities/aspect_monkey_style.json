@@ -1942,7 +1942,7 @@
  },
  "tianxia.talent.monkey_style.seventy_two_earthly_transformations": {
   "activation": {
-   "economy": "action",
+   "economy": "bonus_action",
    "trigger": null,
    "requirement": null,
    "modifies": null
@@ -4440,17 +4440,15 @@
  },
  "tianxia.talent.monkey_style.vaulting_strike_opener_link": {
   "activation": {
-   "economy": "action",
+   "economy": "no_action",
    "trigger": null,
-   "requirement": "Move, jump, or vault at least 10 feet (or off an adjacent creature/pillar) before attacking"
+   "requirement": null,
+   "button": true,
+   "needs": "moved 10"
   },
   "cost": [],
   "range": {
-   "kind": "reach",
-   "feet": 5,
-   "weapon_delivery": {
-    "kind": "melee"
-   }
+   "kind": "self"
   },
   "duration": {
    "kind": "instant",
@@ -4459,76 +4457,70 @@
   },
   "effects": [
    {
-    "type": "if_moved",
-    "min_ft": 10,
-    "effects": [
-     {
-      "type": "advantage",
-      "applies_to": "self",
-      "on": "the next attack",
-      "duration": "until_end_of_turn",
-      "roll_target": {
-       "kind": "attack",
-       "next": true,
-       "preview": {
-        "kind": "attack",
-        "group": "attack"
-       }
-      }
-     }
-    ]
+    "type": "state",
+    "name": "vaulting_strike",
+    "label": "Vaulting Strike",
+    "applies_to": "self",
+    "duration": "until_end_of_turn"
    },
    {
-    "attack_kind": "weapon",
-    "count": 1,
-    "on_hit": [
-     {
-      "type": "damage",
-      "weapon_damage": true
-     },
-     {
-      "type": "if_moved",
-      "min_ft": 10,
-      "effects": [
-       {
-        "type": "extra_damage",
-        "applies_to": "target",
-        "dice_by_cl": [
-         [
-          1,
-          4,
-          1,
-          8
-         ],
-         [
-          5,
-          10,
-          2,
-          8
-         ],
-         [
-          11,
-          40,
-          3,
-          8
-         ]
-        ],
-        "dice": {
-         "count": 1,
-         "sides": 8
-        },
-        "damage_types": [
-         "bludgeoning"
-        ],
-        "on_hit_bonus": null
-       }
-      ]
+    "type": "advantage",
+    "applies_to": "self",
+    "on": "the next attack",
+    "duration": "until_end_of_turn",
+    "roll_target": {
+     "kind": "attack",
+     "next": true,
+     "preview": {
+      "kind": "attack",
+      "group": "attack"
      }
-    ],
-    "on_miss": [],
-    "type": "attack"
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "melee": true,
+    "limit": "once_per_turn",
+    "while": "vaulting_strike",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        10,
+        2,
+        8
+       ],
+       [
+        11,
+        40,
+        3,
+        8
+       ]
+      ],
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
    }
-  ]
+  ],
+  "use_limit": "once_per_turn"
  },
  "tianxia.talent.monkey_style.which_one_stole_the_peach": {
   "activation": {

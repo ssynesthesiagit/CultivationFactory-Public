@@ -19,7 +19,7 @@
 
 - **Real Particulate Smoke:** Smoke created by this Aspect is real supernatural smoke (blocks sight without being an Illusion—Truesight does not ignore physical smoke). Strong gales or heavy Water surges can disperse 0-CP veils; CP-funded veils and Domains resist dispersion.
 - **Smoke Veil:** Lightly Obscured (`10-ft cube`; upgraded to Heavily Obscured **Dense Smoke** via *Dense Veil* or higher talents). Move your veil up to **20 feet** as a **Bonus Action**.
-- **Smoke Trace:** Residue clinging to a creature, object, or space that passes through, attacks through, or casts inside your Smoke Veil (hold up to **`PB` active Traces**; lasts until the end of your next turn; place 1/round for free).
+- **Smoke Trace:** Catch a creature passing or attacking through your Smoke Veil (up to **`PB` Traces**, 1 free per round). Its Trace lasts through your next turn.
 - **Smoke Responses:** Spend 1 active **Smoke Trace** (1/round unless stated) to trigger a Response:
   - **Blind the Line *(Reaction)*:** Impose **Disadvantage** on a sight-based attack passing through your Smoke Veil.
   - **Follow the Soot *(No Action)*:** Automatically track the traced creature's exact space/direction within 60 feet even through fog, smoke, or mundane Stealth until your next turn.
@@ -71,7 +71,7 @@ Snap a searing thread of embers and lung-stinging soot at one creature or object
 - **Funeral Incense Boundary *(Reaction when creature dies/drops to 0 HP in your veil, 1 CP)*:** Record the killing blow's direction, damage source, and weapon/spell type in lingering soot until Long Rest.
 - **Breath-Thread Listening:** Hear whispers, breathing, and Verbal casts anywhere inside your Smoke Veil as if 10 feet away.
 - **Ashen Blindfold *(CL 7+)*:** *Blind the Line* also forces a Wis save—on fail, the attacker is **Blinded** to everything past your Smoke Veil until your next turn.
-- **Chimney Escape Method *(CL 7+)*:** *Slip the Chimney Path* lets you **blink directly up to 30 feet** from one space inside your Smoke Veil to another space in the same veil or containing your Smoke Trace (no line of sight needed if you know it's open).
+- **Chimney Escape Method *(CL 7+)*:** From your Veil, *Slip the Chimney Path* blinks **30 ft** within that veil or beside a creature bearing your Trace. No sight needed.
 
 ---
 

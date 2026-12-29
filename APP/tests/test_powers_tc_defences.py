@@ -7,6 +7,7 @@ from combat.gate2_runtime_models import ModifierInstance
 from combat.typed_executor import condition_attack_penalty, mark_capacity
 from tests.foundation_fight import *
 from tests.test_powers_fists_shields import KIT
+from tests.test_powers_shots_chains import kit
 
 FATE = "tianxia.talent.fate."
 UNDO, SERENDIPITY = (FATE + "edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#" + x for x in ("undo_harm_edict", "serendipity_edict"))
@@ -346,15 +347,35 @@ def test_the_ten_thousand_blades():
     assert (before, volleys()) == (False, True)
 
 
-# A vault needs 10 feet of movement first: then Advantage and the extra dice.
+# A vault needs 10 feet of movement first: then the next blow has Advantage and the extra dice.
 def test_the_vault_needs_a_run():
     seen = []
-    for run in (False, True):
+    for vault in (False, True):
         f = fight("tianxia.talent.monkey_style.vaulting_strike_opener_link", kit=KIT)
-        if run:
-            f.foe.position = f.foe.position.model_copy(update={"x": f.me.position.x + 3})
-            f.me_uses(f"Move to {f.me.position.x + 2},{f.me.position.y}")
+        f.foe.position = f.foe.position.model_copy(update={"x": f.me.position.x + 3})
+        f.e.state.current_actor_id = ME
+        ready(f.e)
+        assert not any(c.display_name.startswith("Vaulting Strike") for c in f.e.legal_candidates())
+        f.me_uses(f"Move to {f.me.position.x + 2},{f.me.position.y}")
+        if vault:
+            cast(f, "Vaulting Strike")
         start = len(f.e.events)
-        cast(f, "Vaulting Strike", FOE, [15, 15, 3, 3, 3] if run else [15, 3, 3, 3])
+        cast(f, "Bi Shou (Dagger) attack", FOE, [15, 15, 3, 3, 3] if vault else [15, 3])
         seen.append((next(e.payload["mode"] for e in f.e.events[start:] if e.event_type == "ATTACK_ROLLED"), f.foe.maximum_hp - f.foe.current_hp))
     assert [mode for mode, _ in seen] == ["NORMAL", "ADVANTAGE"] and seen[1][1] - seen[0][1] == 6
+
+
+# Every step away is too far for a sword that stays where it is: the chase is what brings it into reach.
+@pytest.mark.parametrize("squares_off,chased", [(4, True), (1, False)])
+def test_the_red_trail_follows_a_foe_that_leaves(squares_off, chased):
+    f = Fight(["tianxia.talent.sabers.red_trail_pursuit_pursuit_reaction_when_a_foe_you_hit_this_round_moves_away_0_cp"], cl=12, kit=kit("dao"))
+    f.foe.current_hp = f.foe.maximum_hp = 300
+    f.me_hits("Dao (Saber / Broadsword) attack")
+    f.foe.position, f.me.reaction_available = f.me.position.model_copy(update={"x": f.me.position.x + 2}), True
+    f.e.state.current_actor_id, f.foe.movement_remaining_ft = FOE, 60
+    before = f.foe.current_hp
+    script(f.e, [12] * 40)
+    step = next(c for c in f.e.legal_candidates() if c.display_name.startswith("Move") and (c.destination.x, c.destination.y) == (f.me.position.x + squares_off, f.me.position.y))
+    f.e.execute_intent(ActionIntent(intent_id="walk", decision_id=step.decision_id, candidate_id=step.candidate_id, state_version=step.state_version,
+                                    actor_id=FOE, target_ids=step.target_ids, destination=step.destination))
+    assert (f.foe.current_hp < before) is chased is not f.me.reaction_available

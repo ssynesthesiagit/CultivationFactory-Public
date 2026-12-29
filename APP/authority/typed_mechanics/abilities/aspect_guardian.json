@@ -1092,7 +1092,7 @@
    "requirement": null
   },
   "cost": [],
-  "use_limit": "once_per_long_rest",
+  "use_limit": "text:PB times per long rest",
   "range": {
    "kind": "self"
   },

@@ -395,6 +395,14 @@
         "distance_ft": 0,
         "on": "its next Constitution saving throw",
         "duration": "until_removed"
+       },
+       {
+        "type": "mark",
+        "mark": "Ingrained Toxin",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_removed"
+        }
        }
       ],
       "on_success": []
@@ -427,6 +435,14 @@
         "distance_ft": 0,
         "on": "",
         "duration": "until_removed"
+       },
+       {
+        "type": "mark",
+        "mark": "Ingrained Toxin",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_removed"
+        }
        }
       ],
       "on_success": []
@@ -455,6 +471,14 @@
         "amount": "-1d4",
         "consume": "next",
         "duration": "until_removed"
+       },
+       {
+        "type": "mark",
+        "mark": "Ingrained Toxin",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_removed"
+        }
        }
       ],
       "on_success": []
@@ -488,6 +512,14 @@
         "on": "",
         "duration": "until_removed",
         "next": true
+       },
+       {
+        "type": "mark",
+        "mark": "Ingrained Toxin",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_removed"
+        }
        }
       ],
       "on_success": []
@@ -524,6 +556,14 @@
           "kind": "check",
           "group": "its next wisdom (perception) check"
          }
+        }
+       },
+       {
+        "type": "mark",
+        "mark": "Ingrained Toxin",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_removed"
         }
        }
       ],
@@ -580,6 +620,14 @@
         "applies_to": "target",
         "condition": "no_dash",
         "duration": "until_end_of_next_turn"
+       },
+       {
+        "type": "mark",
+        "mark": "Ingrained Toxin",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_removed"
+        }
        }
       ],
       "on_success": []
@@ -2771,10 +2819,11 @@
    "concentration": true
   },
   "target": {
-   "text": "One creature carrying your Dose Mark or Toxin Burden",
+   "text": "One creature carrying your Dose Mark, Toxin Burden or Ingrained Toxin",
    "requires_mark": [
     "Dose Mark",
-    "Toxin Burden"
+    "Toxin Burden",
+    "Ingrained Toxin"
    ]
   },
   "effects": [
@@ -3588,11 +3637,15 @@
    "limit": "none",
    "optional": true,
    "precondition": "",
-   "scope": "named",
-   "targets": [
-    "Deliver the Dose"
-   ],
-   "when": "hit"
+   "scope": "any_aspect_technique",
+   "when": "hit",
+   "any_aspect": true,
+   "target_requires": {
+    "damage_types_any": [
+     "poison",
+     "acid"
+    ]
+   }
   }
  },
  "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#paralytic_dose": {

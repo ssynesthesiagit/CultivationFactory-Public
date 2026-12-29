@@ -74,7 +74,7 @@ def test_an_ability_may_start_from_an_object_set_up_before():
 def test_a_wall_pays_in_place_of_the_mark():
     """Catches: the Aegis lost although the Ward could pay, or a Ward too weak to pay sparing it."""
     kept = []
-    for lost in (0, 130):
+    for lost in (0, 133):  # 32 HP left: one short of CL
         f = fight("spend_the_wall", "bulwark_succor", "PROTECTION_BASE")
         f.me_uses("Aegis: Armored Aegis + Persistent", ALLY)
         f.me_uses("Ward: Barrier Ward at 3,7")

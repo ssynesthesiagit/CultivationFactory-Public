@@ -16006,7 +16006,19 @@
   "effects": [
    {
     "type": "zone",
-    "applies_to": "area"
+    "applies_to": "area",
+    "name": "Sovereign Tempest",
+    "profile": {
+     "severity": 4,
+     "counts_as": [
+      "wind weather",
+      "thunder weather",
+      "rain weather",
+      "cold weather",
+      "heat weather",
+      "dry weather"
+     ]
+    }
    },
    {
     "type": "save",

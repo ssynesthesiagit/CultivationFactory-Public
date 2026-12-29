@@ -51,7 +51,7 @@ Slam a target with a concussive projection of golden Ward Qi (ranged **Cultivati
 
 ### Aegis & Ward Talents
 - **Shielded *(Aegis)*:** Weightless translucent shield (`+2 AC`, leaves hand free for casting/somatic signs; `+1 CP` grants shield proficiency).
-- **Slippery *(Aegis)*:** Advantage on saves/checks against Restrained, forced movement, Shove, Grapple, squeezing, and bonds.
+- **Slippery *(Aegis)*:** Advantage on Athletics and Acrobatics checks and on saves against bonds, forced movement and Grapple.
 - **Energy Resistance *(Aegis or Ward)*:** Choose **Acid, Cold, Fire, Lightning, Radiant, or Thunder**—bearer (or creatures inside Ward) gains **Resistance** to that type.
 - **Protected Health *(Aegis or Ward)*:** **Poison Resistance** + Advantage on saves against Poison and Disease.
 - **Impedance *(Aegis or Ward)*:** Enemies trying to enter within 5 feet of the bearer (`10 ft` for `+1 CP`) or move closer to the Ward's center make a Wis save or cannot enter that turn.
@@ -65,8 +65,8 @@ Slam a target with a concussive projection of golden Ward Qi (ranged **Cultivati
 - **Punishment *(Aegis & Succor)*:**
   - *Aegis:* Attackers hitting the bearer take **`PB` Psychic** (`1d6 + PB` CL 5, `2d6 + PB` CL 11, `3d6 + PB` CL 17).
   - *Succor (Trigger: Protected ally takes attack damage):* Attacker takes **`2d8 + key mod` Psychic** (`4d8` CL 5, `6d8` CL 11, `8d8` CL 17) (Wis save for half).
-- **Continuous Barrier *(Barrier)*:** Shape *Barrier Ward* into a **fully sealed dome or sphere** blocking burrowing, Ethereal travel, and gas.
-- **Greater Barrier *(Barrier)*:** Shape *Barrier Ward* into a flat vertical wall of **`2 × PB` contiguous 10×10-ft panels** (up to 30 ft away). **Reinforced Barrier (+1 CP):** Doubles Barrier HP to **`10 × CL`** and adds `+5` to shove/overrun DC.
+- **Continuous Barrier *(Barrier)*:** Raise a clear, unbroken 40-ft ring with **`10 × CL` HP** around the Ward.
+- **Greater Barrier *(Barrier)*:** Raise a straight 10-ft wall **`20 × PB` feet** long within 30 ft. **Reinforced (+1 CP):** **`10 × CL` HP** and **`+5 AC`**.
 - **Buttress (Action, 300 ft, 1 CP):** Restore **`5 × CL` HP** to your Barrier (`+1 CP`: Bonus Action; `+2 CP`: Reaction right before an attack breaks the Barrier).
 
 ---
@@ -79,7 +79,7 @@ Slam a target with a concussive projection of golden Ward Qi (ranged **Cultivati
   - *Aegis:* Bearer gains **Advantage on all saving throws against spells and supernatural techniques**.
   - *Ward:* Make a Cultivation Check to **suppress active spells, magic items, and summons** inside the Ward; casting inside or across the threshold requires beating your Save DC on a Cultivation Check.
 - **Clarity *(Ward, 0 CP)*:** Make a Cultivation Check to suppress all **illusions, invisibility, and magical disguises** inside the Ward; new concealments inside fail unless they beat your DC.
-- **Exclusion *(Ward, 0 CP)*:** Name a common substance (stone, metal, water, fire, poison, wood, flesh)—creatures made of or carrying it must pass a Str check vs your DC to cross the Ward edge.
+- **Exclusion *(Ward, 0 CP)*:** Bar bearers of metal or wood, or creatures of stone, water, fire, poison or flesh. They must pass a Str check vs your DC to cross.
 - **Peacebound *(Aegis or Ward, 0 CP)*:** Hostile creatures attempting a violent act against the bearer (or inside the Ward) make a Wis save or the **action fails** (ends on Aegis if bearer attacks; Ward persists).
 - **Repel Spirit-Kin *(Ward, 0 CP)*:** Choose Celestials, Fiends, Fey, or Undead—must pass a Cha save to cross the Ward's perimeter.
 - **Community *(Passive)*:** Whenever an Aegis-bearer takes damage, freely transfer **up to half the damage** to another willing Aegis-bearer (retaining damage type, no Action).
@@ -123,7 +123,7 @@ For one transcendent heartbeat, your promise outlasts catastrophe itself:
 ## Void Realm Talents (CL 21+)
 
 ### Spend the Wall *(Void Realm, CL 21+)*
-When you use **Succor** on an ally inside your *Barrier Ward*, you may pay `2 × CL` of the Barrier’s HP in place of sacrificing the ally’s Persistent Aegis. If this spends the Barrier’s last HP, every ally inside gains `3 × PB` Temporary HP before the triggering effect resolves.
+When using **Bulwark** or **Punishment** on an ally inside your *Barrier Ward*, pay `CL` Barrier HP instead of sacrificing their Persistent Aegis. If the wall falls this way, all allies inside gain `3 × PB` Temporary HP before the blow resolves.
 
 ---
 

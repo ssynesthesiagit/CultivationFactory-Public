@@ -334,9 +334,13 @@ def charge(ctx: Any, row: dict[str, Any]) -> None:
 
 def charge_reaches(ctx: Any, effects: list[dict[str, Any]]) -> bool:
     """Whether what is done before the strike (by the ability, or by the preparation it answers with) brings the creature into reach."""
+    from .motion import allowance
+
     for row in effects:
         found = held(ctx.actor, row["name"]) if row.get("type") == "prepared_riders" else None
         for effect in [row, *(effect for one in (_due(ctx, row, found[1]) if found else ()) for effect in one.get("effects") or [])]:
+            if effect["type"] == "move_then_attack":
+                effect = {**effect, "type": "charge", "distance_ft": allowance(ctx.engine, ctx.actor, effect), "turns": True}
             if effect["type"] == "charge" and _charge_path(ctx.engine, ctx.actor, ctx.target, _reach(ctx), effect, ctx.numbers):
                 return True
     return False

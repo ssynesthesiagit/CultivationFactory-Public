@@ -1072,8 +1072,7 @@
   ],
   "use_limit": null,
   "range": {
-   "feet": 120,
-   "kind": "feet"
+   "kind": "self"
   },
   "area": null,
   "duration": {
@@ -1081,7 +1080,14 @@
    "concentration": false,
    "kind": "instant"
   },
-  "effects": []
+  "effects": [
+   {
+    "type": "gain_resource",
+    "resource_id": "resource:named.sketched_talisman",
+    "flat": 1,
+    "applies_to": "self"
+   }
+  ]
  },
  "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula": {
   "activation": {

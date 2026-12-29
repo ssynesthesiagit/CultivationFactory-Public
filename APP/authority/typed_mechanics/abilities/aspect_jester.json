@@ -927,6 +927,13 @@
   },
   "effects": [
    {
+    "type": "creature_passage",
+    "applies_to": "self",
+    "no_oa": "all",
+    "duration": "until_end_of_turn",
+    "expires_on": "END_OF_CURRENT_TURN"
+   },
+   {
     "type": "movement",
     "applies_to": "self",
     "distance_ft": "speed",
@@ -947,6 +954,13 @@
      {
       "type": "with_reaction",
       "effects": [
+       {
+        "type": "creature_passage",
+        "applies_to": "self",
+        "no_oa": "all",
+        "duration": "until_end_of_turn",
+        "expires_on": "END_OF_CURRENT_TURN"
+       },
        {
         "type": "movement",
         "applies_to": "self",
@@ -3461,6 +3475,13 @@
     "label": "Fall Prone",
     "effects": [
      {
+      "type": "creature_passage",
+      "applies_to": "self",
+      "no_oa": "all",
+      "duration": "until_end_of_turn",
+      "expires_on": "END_OF_CURRENT_TURN"
+     },
+     {
       "type": "movement",
       "applies_to": "self",
       "distance_ft": "half_speed",
@@ -3483,6 +3504,13 @@
    {
     "label": "Remain Standing",
     "effects": [
+     {
+      "type": "creature_passage",
+      "applies_to": "self",
+      "no_oa": "all",
+      "duration": "until_end_of_turn",
+      "expires_on": "END_OF_CURRENT_TURN"
+     },
      {
       "type": "movement",
       "applies_to": "self",

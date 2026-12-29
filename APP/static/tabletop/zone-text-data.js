@@ -201,7 +201,7 @@ export const CONDITION_READINGS = {
     "Bonus Action.",
     "Duration: 1 minute.",
     "Cost: 1 CP + 1 Satiety.",
-    "Ignite stored Satiety into a tailored combat state: gain 2 × PB + key mod Temporary HP plus one basic Mantle benefit matching the meal's source: - Beast Strength: Advantage on Athletics/STR checks and +1d6 bonus melee/unarmed damage (+2d6 CL 10, +3d6 CL 15, 1/turn).",
+    "Ignite stored Satiety to gain 2 × PB + key mod Temporary HP and choose one basic Mantle benefit: - Beast Strength: Advantage on Athletics/STR checks and +1d6 bonus melee/unarmed damage (+2d6 CL 10, +3d6 CL 15, 1/turn).",
     "- Thick Hide: Reduce incoming physical damage by PB (2 × PB at CL 5 with Bone Satiety) once per round.",
     "- Predator Step: +10 ft Speed, ignore nonmagical difficult terrain, and add +PB damage once per turn after moving at least 10 feet toward a target.",
     "- Venom Belly: Advantage vs Poison/Disease and add +PB + key mod Poison/Acid (minimum +1d6 Mortal, +2d6 Core) to your first hit each turn.",
@@ -638,6 +638,7 @@ export const CONDITION_READINGS = {
     "Cost: 10 CP.",
     "Use Limit: Once per Long Rest.",
     "Flash-freeze every surface, liquid, and wall within 120 feet into one continuous Frost Lattice: - All enemies inside make a Constitution save on activation: Fail = 15d10 Cold/Piercing damage (ignores Resistance) and Petrified in living crystal for 1 minute (repeat Con save at end of each turn, allies may also break the ice); Success = 5d10 Cold and Speed halved.",
-    "- For 1 minute, enemies inside automatically bear your Fracture Mark, cannot teleport without passing a Charisma save, and you may detonate any section as a Bonus Action for 5d8 Cold."
+    "- For 1 minute foes inside bear your Fracture Mark and need a Charisma save to teleport.",
+    "As a Bonus Action, blast enemies in a 5-ft radius within 120 ft for 5d8 Cold."
   ]
 };

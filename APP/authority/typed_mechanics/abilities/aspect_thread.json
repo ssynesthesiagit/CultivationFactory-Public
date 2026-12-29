@@ -2452,7 +2452,11 @@
        "applies_to": "target",
        "duration": "until_end_of_next_turn",
        "condition_data": {
-        "rule": {},
+        "rule": {
+         "save_mode": {
+          "STR": "DISADVANTAGE"
+         }
+        },
         "label": "Binding Knot: Foot"
        }
       }

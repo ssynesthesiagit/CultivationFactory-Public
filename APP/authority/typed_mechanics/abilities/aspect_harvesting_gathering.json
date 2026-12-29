@@ -827,7 +827,10 @@
     "damage_types": [
      "poison",
      "acid",
-     "necrotic"
+     "necrotic",
+     "fire",
+     "cold",
+     "lightning"
     ],
     "duration": "one_minute"
    },

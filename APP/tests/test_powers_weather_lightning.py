@@ -238,7 +238,7 @@ def test_thunderhead_shocks_whoever_moves_through():
     hp = f.foe.current_hp
     script(f.e, (2,) + (3,) * 10)
     zones.on_moved(f.e, f.foe, start, f.foe.position)
-    assert hp - f.foe.current_hp == 15, ability
+    assert hp - f.foe.current_hp == 18, ability
 
 
 def test_free_offers():
