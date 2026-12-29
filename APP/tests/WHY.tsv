@@ -621,3 +621,4 @@ APP/tests/test_chakra_path.py	Stamina Guard answers the whole hit after Fire Res
 APP/tests/test_chakra_foundations.py	Taking the bite's poison back costs no drop and shelters a friend	APP/authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md:4632
 APP/tests/test_powers_vessels.py	test_healing_before_the_answer checks a healed stable fighter takes answering damage as a fresh hit through both healing paths	APP/authority/bible/02_aspects_of_the_dao/90_drain.md:45
 APP/tests/test_single_intent_check.py	A self hop lands once on the same legal map cells	APP/combat/paid_relocation.py:chooses_landing
+APP/tests/test_turn_prices.py	Later hits, area reach, held dice, unarmed sequences, summon commands and roll recipients change the chosen turn	APP/combat/ai_tactics.py

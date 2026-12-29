@@ -28,6 +28,17 @@ def _creates_darkness(engine, actor, action):
     return bool((darkness_maker(engine, actor, action) or {}).get("creates_darkness"))
 
 
+def boost(info, strike):
+    """What an edge for this turn adds to the strike after it, as a part of that strike."""
+    if hit := info.get("on_hit"):
+        return hit[1] / strike["damage"] if strike.get("origin") in hit[0] else 0
+    if roll := info.get("roll"):
+        return .3 if roll == "save" and strike.get("save") or roll == "attack" and strike.get("attack_bonus") is not None else 0
+    if extra := info.get("extra"):
+        return extra[0] / strike["damage"] if set(extra[1]).intersection(strike.get("elements", ())) else 0
+    return .3
+
+
 def _ends_this_turn(row):
     duration = row.get("duration")
     return (duration.get("kind") if isinstance(duration, dict) else duration) == "until_end_of_turn"
@@ -359,6 +370,16 @@ def _spending_and_style(action, typed, effects, actor):
             details["half"] = True
         if kind == "attack" and effect.get("attack_kind") in {"weapon", "unarmed", "natural", "ranged_weapon"}:
             details["physical"] = True
+        if effect.get("event") == "own_hit" and effect.get("of") and action.target_kind == "SELF":
+            from .factory_compiler import _expected_damage
+            details["on_hit"] = [effect["of"], _expected_damage(effect["effects"], typed["numbers"])]
+        if _ends_this_turn(effect) and effect.get("roll_target"):
+            theirs, rolled = effect.get("applies_to") == "target", effect["roll_target"]["kind"]
+            details["roll"] = {(False, "attack", "advantage"): "attack", (True, "incoming_attack", "advantage"): "attack",
+                               (True, "save", "disadvantage"): "save"}.get((theirs, rolled, kind), "no strike")
+        if kind == "extra_damage" and effect.get("deferred") and _ends_this_turn(effect):
+            from .typed_amounts import average_amount
+            details["extra"] = [average_amount(effect, typed["numbers"]), effect.get("damage_types", [])]
         if kind == "attack" and isinstance(effect.get("count"), int):
             details["strikes"] = max(details.get("strikes", 1), effect["count"])
         if kind == "damage" and effect.get("damage_types"):
@@ -426,6 +447,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
     # Cover is a geometric estimate, not knowledge of an opponent's hidden weapon list.
     cover = engine.grid.cover_bonus(nearest.position, actor.position) if nearest else 0
     from . import loadout
+    from .turn_uses import _offered_while_the_state_lasts
     actions = {}
     offered = {c.source_definition_id for c in candidates if c.actor_id == actor.entity_id}
     allies = {actor.entity_id, *(a.entity_id for a in known_actors if relation(engine, actor, a) == ALLY)}
@@ -475,16 +497,22 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
             strike = bool(damage) and (action.damage is not None or action.attack_bonus is not None
                                        or bool(kinds & STRIKE_KINDS)
                                        or bool(action.parameters.get("delivers_strike")))
+            style = _spending_and_style(action, typed, effects, actor)
+            if unit := action.parameters.get("per_unit"):
+                style["scaled"] = actor.resources.get(unit[0], 0) * unit[1] // 2
+            if action.parameters.get("needs_command"):
+                # The compiler prices two attacks. Count a command now if free, plus half a turn for the next.
+                damage *= .75 if actor.bonus_action_available and action.economy.value != "BONUS_ACTION" else .25
             actions[aid] = {
-                **_spending_and_style(action, typed, effects, actor),
+                **style, "origin": typed.get("source"), "conditional": _offered_while_the_state_lasts(engine, actor, None, action) is False,
                 **_modifier_limit(engine, actor, typed, effects),
-                "damage": max(0, int(damage)), "attack": strike, "control": control,
+                "damage": max(0, int(damage) + style.get("scaled", 0)), "attack": strike, "control": control,
                 "creates_darkness": _creates_darkness(engine, actor, action),
                 "area_control": area_control, "hit_percent": hit_percent,
                 "ready": _own_prerequisites(engine, actor, action),
                 **_on_the_ground(actor, action),
                 **({"needs_sight": True} if action.target_kind not in ("SELF", "CELL") and needs_sight(action) else {}),
-                "range": int(action.range_ft or action.reach_ft or 5),
+                "range": style["area"]["size"] if style.get("area", {}).get("centred") else int(action.range_ft or action.reach_ft or 5),
                 "attack_bonus": (action.attack_bonus if action.attack_bonus is not None else
                                  ((typed.get("numbers") or {}).get("attack_bonus") if kinds & {"attack", "recover_weapon"} else None)),
                 "costs": [list(pair) for pair in action.costs],
@@ -519,7 +547,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
     strikes = {info["economy"] for aid, info in actions.items() if aid in offered and info["attack"]}
     for aid, info in actions.items():
         rows = (engine.action_catalog[aid].parameters.get("typed") or {}).get("effects")
-        if info["control"] and rows and all(_ends_this_turn(row) for row in rows):
+        if (info.get("on_hit") and info["on_hit"][1]) or (info["control"] and rows and all(_ends_this_turn(row) for row in rows)):
             info.update({"setup": True, "this_turn": True} if strikes - {info["economy"]} else {"control": 0, "too_late": True})
     # A release delivers the already aimed technique, not an empty self action.
     for aid, info in actions.items():
@@ -537,6 +565,10 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
     active.update(m.source_definition_id for m in actor.modifiers.values() if not m.consumed)
     if actor.concentration:
         active.add(actor.concentration.source_definition_id)
+        held = actions.get(actor.concentration.source_definition_id, {})
+        for aid, info in actions.items():
+            if engine.action_catalog[aid].concentration:
+                info["lost"] = held.get("damage") or 2 * held.get("control", 0)
     flank_positions = _flank_positions(engine, actor, known_actors, foes, candidates, own_frame)
     bodies = _exposed_bodies(engine, actor)
     # What the actor can spend on defence instead of its next technique.
@@ -550,6 +582,9 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
             **({"flank_positions": flank_positions} if flank_positions else {}),
             **({"exposed_bodies": bodies} if bodies else {}),
             **({"instinct": True} if actor.summon else {}),
+            "renewing": sorted({e["resource_id"] for row in _rows(engine, actor.entity_id, "on_event")
+                                if not row.get("while") and (row.get("event") == "own_turn_start" or row.get("event") == "own_hit" and strikes)
+                                for e in row.get("effects", ()) if e.get("type") == "gain_resource" and e.get("flat", 0) >= actor.resource_maximums.get(e["resource_id"], 1)}),
             "actions": actions, "maximums": dict(actor.resource_maximums),
             "active_sources": sorted(active), "current_cover": int(cover),
             "guesses": guesses,

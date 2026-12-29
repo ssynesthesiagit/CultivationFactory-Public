@@ -3650,7 +3650,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             actions.append(ActionDefinition(
                 source_definition_id=f"action:typed.{short}.natural.iron_fist_aspect", display_name="Unarmed Strike (Iron Fist)", owner_id=actor_id,
                 economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind="HOSTILE_ENTITY", range_ft=5,
-                parameters={"typed": typed, "expected_damage": attacks * ((count * (sides + 1)) // 2 + bonus) + on_hit_average(extra_hits)}))
+                parameters={"typed": typed, "expected_damage": _expected_damage(typed["effects"], typed["numbers"], weapon=typed["weapon"])}))
 
     # "When you take the Attack action using Unarmed Strikes, 1 more Unarmed Strike as a Bonus Action" (Unarmed Flurry).
     # "count": how many, "focus": it expends Martial Focus.
@@ -3838,7 +3838,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     summon_options = summoning.pop("_options")
     creature_value = {}  # what one call brings: the whole group, or one at a time where a "limit" says how many may be out
     for record in (row["summon"] for row in creatures):
-        creature_value[record["group"]] = int(record["expected_damage"]) + (0 if record.get("limit") else creature_value.get(record["group"], 0))
+        creature_value.setdefault(record["group"], []).append(record)
     for index, row in enumerate(actions):
         typed = row.parameters.get("typed")
         source = (typed or {}).get("option_of") or (typed or {}).get("source")
@@ -3856,7 +3856,9 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         arrival = {"effects": e["effects"] for e in typed.get("effects") or [] if e.get("type") == "summon" and e.get("effects")}
         typed = {**typed, "effects": [{"type": "summon", "group": called["group"], **arrival}, *(e for e in typed.get("effects") or [] if e.get("type") in ("state", "zone") or e.get("applies_to") == "self" and e.get("type") != "summon")], "area": None, "range_ft": None,
                  "duration": {**(typed.get("duration") or {"kind": "instant"}), "concentration": called["concentration"]}}
-        value = creature_value.get(called["group"], 0)
+        members = creature_value.get(called["group"], [])
+        group = members[0] if members else {}
+        value = sum(r["expected_damage"] for r in members[:1 if group.get("limit") else group.get("commands")])
         # Opt-in printed "choose an unoccupied space you can see": reuse the
         # general CELL placement contract for any single-creature summon.
         # Missing metadata preserves the historical SELF placement catalogue.
@@ -3867,7 +3869,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                                                 "radius_ft": None, "concentration": called["concentration"],
                                                 "parameters": {**row.parameters, "typed": typed, "summon_group": called["group"],
                                                                **({"cell_placement": {}} if placement else {}),
-                                                               "expected_damage": value * 2, **({} if value else {"inert": True})}})
+                                                               "expected_damage": value * 2, "needs_command": group.get("command") == "bonus_action", **({} if value else {"inert": True})}})
     sources = [str((row.parameters.get("typed") or {}).get("source") or "") for row in actions]  # read first: two rows may share one ``typed``
     for row, source in zip(actions, sources):
         typed, part = row.parameters.get("typed"), mechanics.get(source) or {}
@@ -5985,7 +5987,7 @@ def _core_modifier_pass(actions: list[ActionDefinition], owned: list[str], mecha
         # (and when an unrelated core option has no matching modifier).
         expected = (action.parameters.get("expected_damage", 0)
                     if row["typed"]["effects"] == action.parameters["typed"]["effects"]
-                    else _expected_damage(row["typed"]["effects"], numbers, source=action.source_definition_id))
+                    else _expected_damage(row["typed"]["effects"], numbers, weapon=row["typed"].get("weapon"), source=action.source_definition_id))
         out.append(action.model_copy(update={"parameters": {**action.parameters, "typed": row["typed"],
                                                              "expected_damage": expected}}))
         for variant in remaining:
@@ -6429,10 +6431,13 @@ def _expected_damage(effects: list[dict[str, Any]], numbers: dict[str, int], *, 
     for effect in effects:
         if not isinstance(effect, dict):
             continue
-        if effect.get("type") == "damage" and effect.get("applies_to") == "self":
+        if effect.get("event") == "own_hit" or effect.get("type") == "damage" and effect.get("applies_to") == "self":
             continue  # what it costs its user in life is no harm to anybody else
         if effect.get("deferred") and not (effect.get("type") == "extra_damage" and require_on_hit(effect, source) is not None):
             continue  # a later trigger deals nothing on use; a "when you hit" bonus counts as one use (owner 2026-09-26)
+        if weapon and effect.get("attack_kind") == "unarmed" and any(hit.get("weapon_damage") for hit in effect.get("on_hit", ())):
+            die = weapon["damage"]
+            total += int(effect.get("count", 1) * weapon.get("fixed_damage", die["count"] * (die["sides"] + 1) / 2 + die["modifier"]))
         if _other_targets(effect, numbers):
             secondary.append(_expected_damage(effect.get("effects") or [], numbers, weapon=weapon, source=source))
             continue
@@ -7846,7 +7851,10 @@ def _action_definition(row: dict[str, Any], actor_id: str, numbers: dict[str, An
     from .area_recipients import scoped_area
     if typed.get("area"):
         typed["area"] = scoped_area(typed["area"], typed.get("effects"))
-    parameters = {"typed": typed, "expected_damage": _expected_damage(row["typed"]["effects"], numbers, source=row["action_id"])}
+    parameters = {"typed": typed, "expected_damage": _expected_damage(typed["effects"], numbers, weapon=typed.get("weapon"), source=row["action_id"])}
+    for spend in _walk(typed["effects"]):
+        if spend.get("type") == "spend_pool_scaled" and (per := spend.get("per_unit")) and not ("maximum" in spend or spend.get("maximum_formula")):
+            parameters["per_unit"] = [spend["resource_id"], per.get("count", 1) * (per["sides"] + 1)]
     if (row["typed"].get("replacement") or {}).get("reliable"):
         # What the guaranteed rider is worth choosing for, kept out of ``expected_damage`` so the AI's
         # enemy-HP finishing test still sees this ability's damage alone (review LUNA74r2 finding 2).

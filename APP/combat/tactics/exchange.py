@@ -119,7 +119,7 @@ def cost(turn, prices):
     for pool, amount in prices:
         held = turn.me.resources.get(pool, 0)
         maximum = turn.ctx.tactics.get("maximums", {}).get(pool) or max(1, held)
-        if amount <= 0:
+        if amount <= 0 or pool in turn.ctx.tactics.get("renewing", ()):
             continue
         price += 5 if pool.startswith("resource:uses.") else 38 * amount / maximum
         if pool.startswith("resource:core.") and held == amount:
@@ -272,7 +272,8 @@ def technique(turn, c):
             parts["guess"] = 9
         return result
 
-    damage = info["damage"] if info.get("finds") else int(facts.get("expected_damage", info.get("damage", 0)) or 0)
+    parts["cost"] -= info.get("lost", 0) * 1000 / turn.me.maximum_hp
+    damage = info["damage"] if info.get("finds") or info.get("scaled") else int(facts.get("expected_damage", info.get("damage", 0)) or 0)
     if (info.get("attack") or possible or not info) and not info.get("non_damage_zone"):
         result.blows = tuple(estimate(turn, source, info, t, possible.get(t, damage), share=weights[t])
                              for t in targets if possible.get(t, damage) > 0)
@@ -388,6 +389,8 @@ def technique(turn, c):
             parts["reach"] = 19
     elif info.get("defense"):
         parts["guard"] = (9 * dao.guard if log.waiting < 2 else 3.) if turn.foes else 0
+    elif info.get("calls") and not result.blows:
+        parts["command"] = 650 * info["damage"] / turn.me.maximum_hp
     elif info.get("commands"):
         parts["command"] = 75 if turn.foes else 0
     elif not result.blows and source not in turn.active and source not in log.used and not info.get("too_late"):
@@ -472,7 +475,8 @@ def follow_value(turn, first, second, *, branch=None, landed=None):
                 return max(0., second.total * (1 - hit))
     if first.prepares and second.blows and (not first.target or first.target == second.target):
         if turn.actions.get(first.source, {}).get("this_turn"):
-            extra += .27 * second.parts["harm"]
+            from ..ai_tactics import boost
+            extra += boost(turn.actions[first.source], turn.actions[second.source]) * second.parts["harm"]
     if (turn.level >= 4 and first.blows and second.blows and first.target not in turn.log.reacted
             and turn.actions.get(first.source, {}).get("attack_bonus") is not None):
         # At death's door the cost of being interrupted before our main
