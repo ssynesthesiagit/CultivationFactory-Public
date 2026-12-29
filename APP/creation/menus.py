@@ -268,11 +268,11 @@ class Menus:
                         self.talents[art] = {**parent, "record": record, "open": True, "minimum": gift.get("minimum", {}).get(art, 1),
                                              "option": {"id": art, "name": name, "line": does_line(printed[art]), "does": purpose(art, printed[art]), "group": parent["option"]["group"]}}
             self.versions.setdefault(row["aspect_id"], []).append({"id": key, "name": row["name"], "line": plain_text(re.sub(r"^\W*\*\*[^*]+\*\*\s*", "", printed[key])), "group": records[row["aspect_id"]]["display_name"]})
-        self.manuals = [{"id": key, "name": row["name"], "line": row["about"], "group": next(one["name"] for one in self.aspects if one["id"] == row["aspect"]), "cl": row["cl"]} for key, row in manuals.books().items()]
+        self.manuals = [{"id": key, "name": row["name"], "line": f"{manuals.kind(row)}. {row['about']}", "group": next(one["name"] for one in self.aspects if one["id"] == row["aspect"]), "cl": row["cl"]} for key, row in manuals.books().items()]
         self.manuals.sort(key=lambda row: (row["group"], row["cl"], row["name"]))
         # Whoever owns a book can learn a page of it from the level that all its parts are printed at.
         self.techniques = [{"id": row["id"], "name": row["name"], "line": f"{manuals.made_of(row['id'])}. {row['says']}", "group": book["name"], "book": book["id"],
-                            "cl": max([book["cl"], *(self.talents[part.split("#")[0]]["minimum"] for part in (row["base"], *row.get("with", ())) if part.split("#")[0] in self.talents)])}
+                            "cl": max([manuals.techniques()[row["id"]]["cl"], *(self.talents[part.split("#")[0]]["minimum"] for part in (row["base"], *row.get("with", ())) if part.split("#")[0] in self.talents)])}
                            for book in self.manuals for row in manuals.books()[book["id"]]["techniques"]]
         # The long lists several choices share; what a character may take of them the walk says by id.
         self.lists = {

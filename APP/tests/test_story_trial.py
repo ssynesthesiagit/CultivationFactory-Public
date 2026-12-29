@@ -583,7 +583,7 @@ def test_a_core_forms_in_somebody_who_should_have_died_and_in_hardly_anybody_els
 
     def ready(**more):
         with world.saving():
-            world.change(who["player"], data={**{key: value for key, value in data().items() if key not in ("dying", "marks")}, "attained": {QI: 300}, "hurt": 0, **more})
+            world.change(who["player"], data={**{key: value for key, value in data().items() if key not in ("dying", "marks")}, "attained": {QI: 300}, "hurt": 0, "light": [], **more})
             unthreatened(world, who)
 
     fails = lambda *answers: play.act(who, *answers, "The wall stands.", "TIME | 1 minute", kind="rise", text="mat | ")
