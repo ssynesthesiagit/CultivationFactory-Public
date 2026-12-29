@@ -734,6 +734,9 @@ class CombatService:
                 if narrow(session, (row,), verified_records=session.mechanical._records) != (row,):
                     return None
                 return row
+            expanded = self._derived_get(key, ('expanded', candidate_id))
+            if expanded is not None:
+                return expanded
         # No warm menu for this state: regenerate the one clicked candidate.
         # The table's route summaries are presentation rows, never legality;
         # native generation decides this row, exactly as the full menu's
@@ -1830,22 +1833,45 @@ class CombatService:
             return build_decision_context(session.engine, policy, include_item_actions=True,
                                           prepared_candidates=candidates, own_profile=False)
 
+    def route_candidate(self, session, actor_id, path, mode):
+        """One native quote for these exact steps at this saved decision and control mode."""
+        from .movement_routes import explicit_candidate
+        from .read_queries import candidate_pass
+        key = self._state_key(session)
+        name = ('route', actor_id, tuple(path), mode)
+        row = self._derived_get(key, name) if key is not None else None
+        if row is None:
+            with candidate_pass(session.engine):
+                row = explicit_candidate(session.engine, actor_id, path, mode)
+            if key is not None:
+                self._derived_put(key, name, row)
+        return row
+
     def _click_context(self, session: Gate4PersistentSession, payload: dict[str, Any]):
         """The decision a person's click is checked against: the clicked row alone, not the whole menu around it.
 
         Only a click that fits nothing (stale, or refused by now) reads the whole menu, for the message it gets.
         """
-        from .movement_routes import candidate_for_payload
+        from .movement_routes import parse_waypoints
         from .placement_menu import context_for_payload
 
         destination = payload.get("destination")
-        row = candidate_for_payload(session.engine, payload) or self._candidate_for_click(
+        route = None
+        if payload.get('movement_path') is not None:
+            route = self.route_candidate(session, payload.get('actor_id'), parse_waypoints(payload['movement_path']),
+                                         payload.get('movement_mode') or 'walk')
+        elif payload.get('movement_mode') is not None:
+            raise ValueError('A movement mode requires a chosen route')
+        row = route or self._candidate_for_click(
             session, payload.get("candidate_id"), decision_id=payload.get("decision_id"),
             state_version=payload.get("state_version"), actor_id=payload.get("actor_id"),
             target_ids=tuple(payload.get("target_ids") or ()),
             destination=Position.model_validate(destination) if destination is not None else None)
         context = self._decision_model(session, candidates=(row,) if row is not None else None)
-        return context_for_payload(session.engine, context, payload)
+        # Exact native rows, before the context adds presentation facts. A teleport has
+        # already passed the landing checks at every height on its chosen square.
+        exact = (row,) if route is not None or row is not None and row.metadata.get('teleport') else ()
+        return context_for_payload(session.engine, context, payload), exact
 
     def ai_decision_context(self, session: Gate4PersistentSession, *, progress_guard: bool = False, candidates=None):
         """Complete AI context, shared by ranking, suggestions and Auto: read it, never edit it.
@@ -2374,7 +2400,7 @@ class CombatService:
         metadata: dict[str, Any],
         base_intent: ActionIntent,
         supplied_reactions: tuple[ReactionDecision, ...],
-        *, _menu_probe=None,
+        *, exact=(), _menu_probe=None,
     ) -> dict[str, Any]:
         probe = self._clone_engine(self.source_root, session.engine)
         provider, supplied, resolved, records = self._reaction_provider(
@@ -2393,7 +2419,7 @@ class CombatService:
             preview_intent = base_intent.model_copy(update={"placement_destination": position})
 
         try:
-            exact = probe.candidates_for_intent(base_intent)
+            exact = exact or probe.candidates_for_intent(base_intent)
             candidates = exact or self._legal_candidates(session)
             with self._execution_candidates(probe, candidates, exact), \
                     bind_preview_aim(executing_intent, bind):
@@ -2401,14 +2427,14 @@ class CombatService:
         except _AnswerRefused as refused:
             raise refused.error from None
         except _ReactionRequired as needed:
-            # The mandatory square question already contains the full menu.
-            # Discovery cannot answer it, so replay would only enumerate it again.
-            if _menu_probe is None and needed.context.reaction_source_id != PLACEMENT_CHOICE:
+            # A destination picker already carries every square at its own checkpoint.
+            from .paid_relocation import DESTINATION_CHOICES
+            if _menu_probe is None and needed.context.reaction_source_id not in (PLACEMENT_CHOICE, *DESTINATION_CHOICES):
                 from .reaction_menu import ReactionMenuProbe, MenuBoundary
                 from .control_flow import OptionalFollowupTargetConflict
                 discovery = ReactionMenuProbe(needed.context)
                 try:
-                    self._run_preview(session, metadata, preview_intent, supplied_reactions, _menu_probe=discovery)
+                    self._run_preview(session, metadata, preview_intent, supplied_reactions, exact=exact, _menu_probe=discovery)
                 except MenuBoundary:
                     pass
                 except OptionalFollowupTargetConflict:
@@ -2472,11 +2498,11 @@ class CombatService:
             metadata = self._read_metadata(match_id, session)
             if not controller_preview:
                 self._require_manual_submit_mode(match_id, session, metadata)
-            context = self._click_context(session, payload)
+            context, exact = self._click_context(session, payload)
             reactions = tuple(ReactionDecision.model_validate(row) for row in reaction_rows)
             base_intent = self._intent_from_payload(context, payload)
             try:
-                result = self._run_preview(session, metadata, base_intent, reactions)
+                result = self._run_preview(session, metadata, base_intent, reactions, exact=exact)
             except _ReactionRequired as needed:
                 return {
                     "schema": "TianxiaFactoryCombatPreview.v1",
@@ -2566,7 +2592,7 @@ class CombatService:
                 session = self._load_session(match_id)
             if metadata is None:
                 metadata = self._read_metadata(match_id, session)
-            context = self._click_context(session, payload)
+            context, exact = self._click_context(session, payload)
             reactions = tuple(ReactionDecision.model_validate(row) for row in reaction_rows)
             base_intent = self._intent_from_payload(context, payload)
             if base_intent.placement_destination is None:
@@ -2606,7 +2632,7 @@ class CombatService:
             event_start = len(session.engine.events)
             roll_start = len(session.engine.rolls)
             try:
-                exact = session.engine.candidates_for_intent(base_intent)
+                exact = exact or session.engine.candidates_for_intent(base_intent)
                 candidates = exact or self._legal_candidates(session)
                 record = self._manual_record(context, base_intent)
                 from .gate4_engine import recovery_provenance
@@ -2636,7 +2662,7 @@ class CombatService:
                     # play the resolved intent live.
                     preplayed = True
                     try:
-                        preplayed_result = self._run_preview(session, metadata, base_intent, reactions)
+                        preplayed_result = self._run_preview(session, metadata, base_intent, reactions, exact=exact)
                     except CombatServiceError as refused_error:
                         raise _AnswerRefused(refused_error) from refused_error
                     square = preplayed_result["intent"].get("placement_destination")
@@ -2652,14 +2678,15 @@ class CombatService:
             except _ReactionRequired as needed:
                 from .placement_menu import CHOICE as PLACEMENT_CHOICE
                 # A pre-play pause already enumerated its menu on the clone.
-                if not preplayed and needed.context.reaction_source_id != PLACEMENT_CHOICE:
+                from .paid_relocation import DESTINATION_CHOICES
+                if not preplayed and needed.context.reaction_source_id not in (PLACEMENT_CHOICE, *DESTINATION_CHOICES):
                     from .reaction_menu import ReactionMenuProbe, MenuBoundary
                     from .control_flow import OptionalFollowupTargetConflict
                     discovery_intent = (preview_intent.model_copy(update={"placement_destination": bound[-1]})
                                         if bound else preview_intent)
                     discovery = ReactionMenuProbe(needed.context)
                     try:
-                        self._run_preview(session, metadata, discovery_intent, reactions, _menu_probe=discovery)
+                        self._run_preview(session, metadata, discovery_intent, reactions, exact=exact, _menu_probe=discovery)
                     except MenuBoundary:
                         pass
                     except OptionalFollowupTargetConflict:

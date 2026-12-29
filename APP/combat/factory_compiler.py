@@ -3420,15 +3420,14 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                 actions.append(ActionDefinition(
                     source_definition_id=f"{row['action_id']}.toggle.{hashlib.sha256(key.encode()).hexdigest()[:8]}",
                     display_name=augment_toggle_label(row["name"], label), owner_id=actor_id, economy=EconomyKind.NONE, resolution_kind="TYPED",
-                    target_kind="SELF", parameters={"typed": {"effects": [effect], "numbers": numbers, "duration": {"kind": "instant"}},
+                    target_kind="SELF", parameters={"typed": {"effects": [effect]},
                                                     "expected_damage": 0, "player_only": True, "setting_only": True, "augment_toggle": row["action_id"], "augment_key": key,
                                                     "augment_name": label, "augment_family_name": row["name"]}))
         if row.get("loadout"):
             actions.append(ActionDefinition(
                 source_definition_id=f"{row['action_id']}.toggle.none", display_name=augment_toggle_label(row["name"], None), owner_id=actor_id,
                 economy=EconomyKind.NONE, resolution_kind="TYPED", target_kind="SELF",
-                parameters={"typed": {"effects": [{"type": "toggle_augment", "family": row["action_id"], "augment": None}], "numbers": numbers,
-                                      "duration": {"kind": "instant"}},
+                parameters={"typed": {"effects": [{"type": "toggle_augment", "family": row["action_id"], "augment": None}]},
                             "expected_damage": 0, "player_only": True, "setting_only": True, "augment_toggle": row["action_id"], "augment_key": None,
                             "augment_family_name": row["name"]}))
 
@@ -3595,7 +3594,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             actions.append(ActionDefinition(
                 source_definition_id=f"action:typed.{short}.overdraw.{'on' if on else 'off'}", display_name=label, owner_id=actor_id,
                 economy=EconomyKind.NONE, resolution_kind="TYPED", target_kind="SELF",
-                parameters={"setting_only": True, "typed": {"effects": [{"type": "toggle_overdraw", "on": on}], "numbers": numbers, "duration": {"kind": "instant"}}, "expected_damage": 0, "player_only": True}))
+                parameters={"setting_only": True, "typed": {"effects": [{"type": "toggle_overdraw", "on": on}]}, "expected_damage": 0, "player_only": True}))
     # Iron Fist's Open the Gate (owner 2026-09-28): which effect an Opening brings, a free choice kept until changed.
     if any(row.get("block") == "opening" for row in blocks["passives"]):
         from .typed_executor import GATE_CHOICES
@@ -3604,7 +3603,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             actions.append(ActionDefinition(
                 source_definition_id=f"action:typed.{short}.open_the_gate.{choice}", display_name=f"Open the Gate: {label}", owner_id=actor_id,
                 economy=EconomyKind.NONE, resolution_kind="TYPED", target_kind="SELF",
-                parameters={"setting_only": True, "typed": {"effects": [{"type": "open_the_gate", "choice": choice}], "numbers": numbers, "duration": {"kind": "instant"}}, "expected_damage": 0, "player_only": True, "open_the_gate": choice}))
+                parameters={"setting_only": True, "typed": {"effects": [{"type": "open_the_gate", "choice": choice}]}, "expected_damage": 0, "player_only": True, "open_the_gate": choice}))
     # Every fighter's basic options (owner 2026-09-26): the opportunity attack (catalog only, used by the reaction),
     # the 2024 unarmed Grapple/Shove, taking a dropped weapon, and improvised weapons.
     opportunity = _opportunity_attack(actions, short, actor_id, numbers, pb, mods)
@@ -4055,7 +4054,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         "armor_terms": armor_terms + ([{"source": "other compiled standing bonuses", "value": template.armor_class - sum(row["value"] for row in armor_terms)}]
                                        if template.armor_class != sum(row["value"] for row in armor_terms) else []),
         # The opportunity attack is in the catalog but not among the actor's actions: only the reaction uses it.
-        "action_catalog": [row.model_dump(mode="json") for row in [*actions, opportunity]],
+        "action_catalog": [row.model_dump(mode="json", exclude_none=True) for row in [*actions, opportunity]],
         # "insights" is present only for a character that owns one, so a fight without
         # an Insight keeps the byte-identical diagnostics it had before.
         "diagnostics": {"skipped": _sorted_skipped(skipped, actions, owned_ids, mechanics, carrying["items"]), "notes": diagnostics,
@@ -5225,8 +5224,7 @@ def _zone_abilities(actions: list[ActionDefinition], mechanics: dict[str, Any], 
                 source_definition_id=f"action:typed.{short}.shape.{hashlib.sha256(family.encode()).hexdigest()[:8]}.{key}",
                 display_name=f"Shape {name}: {label}", owner_id=row.owner_id, economy=EconomyKind.NONE, resolution_kind="TYPED",
                 target_kind="SELF",
-                parameters={"typed": {"effects": [{"type": "shape_zone", "zone": family, "zone_name": name, "talents": talents, "label": label}],
-                                      "numbers": typed.get("numbers") or {}, "duration": {"kind": "instant"}},
+                parameters={"typed": {"effects": [{"type": "shape_zone", "zone": family, "zone_name": name, "talents": talents, "label": label}]},
                             "expected_damage": 0, "player_only": True, "setting_only": True, "zone_shape": family, "zone_name": name, "shape_talents": talents,
                             "shape_label": label, "shape_costs": need, "shape_default": talents == shaping["default"],
                             "shape_of": row.source_definition_id, "shape_summary": summary}))
@@ -7696,7 +7694,7 @@ def _action_definition(row: dict[str, Any], actor_id: str, numbers: dict[str, An
     # spec from typed["duration"] (_modifier_area_duration), so the compiled flag must agree instead
     # of falling back to the base mechanic's Concentration. Base abilities keep the mechanic's duration.
     duration = row["typed"].get("duration") if row["typed"].get("augments") or row["typed"].get("variant_of") else mechanic.get("duration")
-    typed = {key: value for key, value in row["typed"].items() if key != "loadout"}
+    typed = {key: value for key, value in row["typed"].items() if key not in {"loadout", "target_mark_count", "target_requires_state", "user_requires_state"}}
     # Final delivery (including forged forms and augments) shares recipient
     # metadata with execution and area-risk previews; no ability-specific cases.
     from .area_recipients import scoped_area

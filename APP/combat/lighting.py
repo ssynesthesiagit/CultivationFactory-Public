@@ -577,8 +577,12 @@ def _viewer_key(viewer: Any) -> Any:
 def _seen_level(engine: Any, viewer: Any, point: Any, subject: Any = None) -> int:
     if not declared(engine):
         return BRIGHT
-    level = base(engine, point.x, point.y)
-    if level > DARK and _area_dark(engine, viewer, point, subject=subject):
+    return _level_for(engine, viewer, point, base(engine, point.x, point.y), subject=subject)
+
+
+def _level_for(engine: Any, viewer: Any, point: Any, level: int, *, subject: Any = None, in_area: bool = True) -> int:
+    """The light that falls on a square, as this viewer sees it. ``in_area``: whether an area of darkness could hold it."""
+    if in_area and level > DARK and _area_dark(engine, viewer, point, subject=subject):
         level = DARK  # step 4: darkness beats light, whatever the torch says (§2.7)
     if level < BRIGHT and viewer is not None:
         feet = _darkvision(engine, viewer, point)
@@ -603,7 +607,7 @@ def _area_dark(engine: Any, viewer: Any, point: Any, *, subject: Any = None) -> 
 
 def _darkvision(engine: Any, viewer: Any, point: Any) -> int:
     """How far this viewer's Darkvision reaches toward one square, Pure Darkness and Clearsight included (§2.8)."""
-    if not _pure_zones(engine):
+    if not senses.pure_zones(engine):
         # With no Pure Darkness on the table the range is the creature's own, so one answer serves every square.
         return shared_query(engine, ("lighting.darkvision", id(viewer)),
                             lambda: _darkvision_range(engine, viewer), refs=(viewer,))
@@ -613,12 +617,6 @@ def _darkvision(engine: Any, viewer: Any, point: Any) -> int:
 
 def _darkvision_range(engine: Any, viewer: Any) -> int:
     return int(senses.reach(engine, viewer, "darkvision", viewer) or 0)
-
-
-def _pure_zones(engine: Any) -> list[Any]:
-    """Areas of Pure Darkness, which a plain Darkvision row does not see through at all (spec §2.8)."""
-    return list(shared_query(engine, ("lighting.pure",),
-                             lambda: [zone for zone in zones.typed_zones(engine) if senses.pure_zone(zone)]))
 
 
 def _feet_to(engine: Any, viewer: Any, point: Any) -> int:
@@ -642,7 +640,7 @@ def _view(engine: Any, viewer: Any) -> bytes:
     reach = _darkvision(engine, viewer, viewer.position) if viewer is not None else 0
     if dark is not None and not dark and not reach:
         return bytes(levels)  # every eye sees the light as it falls
-    pure = _pure_zones(engine)
+    pure = senses.pure_zones(engine)
     for y in range(height):
         for x in range(width):
             open_square = dark is not None and (x, y) not in dark
@@ -651,7 +649,7 @@ def _view(engine: Any, viewer: Any) -> bytes:
             roof_ft = engine.grid.roof_height_at(x, y) if hasattr(engine.grid, "roof_height_at") else None
             z = int(roof_ft // 5) if roof_ft is not None else 0
             if pure or not open_square:
-                levels[y * width + x] = _seen_level(engine, viewer, _position_of((x, y, z)))
+                levels[y * width + x] = _level_for(engine, viewer, _position_of((x, y, z)), levels[y * width + x], in_area=not open_square)
             elif reach and engine._distance_actor_to_cell(viewer, _Point(x, y, z)) <= reach:
                 levels[y * width + x] += 1  # Darkvision is all there is to add, one step as far as it reaches
     return bytes(levels)

@@ -1131,9 +1131,16 @@ class TabletopService:
         cached = self.combat._derived_get(key, name) if key is not None else None
         if cached is not None:
             return json.loads(cached)
-        with query(False):
-            candidates = engine.action_candidates_for_sources((source,))
-            candidates = narrow(session, candidates, verified_records=session.mechanical._records, for_ai=False)
+        # A full player menu already holds every concrete option for this source.
+        full = self.combat._derived_get(key, 'candidates') if key is not None else None
+        candidates = tuple(c for c in full or () if c.source_definition_id == source)
+        if not candidates or any(c.metadata.get('placement_picker') for c in candidates):
+            with query(False):
+                candidates = engine.action_candidates_for_sources((source,))
+                candidates = narrow(session, candidates, verified_records=session.mechanical._records, for_ai=False)
+            if key is not None:
+                for row in candidates:
+                    self.combat._derived_put(key, ('expanded', row.candidate_id), row)
         actors, definitions = self._names_for(match_id, engine)
         from .object_rules import label
         actors = {**actors, **{oid: label(obj) for oid, obj in engine.state.objects.items()}}
@@ -2010,9 +2017,9 @@ class TabletopService:
         candidate = None
         route = None
         if movement_path is not None:
-            from .movement_routes import explicit_candidate, parse_waypoints
+            from .movement_routes import parse_waypoints
             try:
-                route = explicit_candidate(session.engine, actor_id, parse_waypoints(movement_path), movement_mode)
+                route = self.combat.route_candidate(session, actor_id, parse_waypoints(movement_path), movement_mode)
             except ValueError as exc:
                 raise TabletopError('TABLETOP_ROUTE_INVALID', str(exc), 422) from exc
         if route is None or route.candidate_id != candidate_id:
@@ -2132,17 +2139,22 @@ class TabletopService:
             raise TabletopError('TABLETOP_STALE', 'The fight moved on; choose where to move again.', 409)
         try:
             point = Position.model_validate(destination)
-            with candidate_pass(engine), motion.terrain_for(engine, actor):
-                sync_walls(engine)
-                candidates = engine._movement_candidates(actor, intent=SimpleNamespace(destination=point))
-                chosen = next((c for c in candidates
-                               if c.metadata.get('movement_mode', 'walk') == movement_mode
-                               and not candidate_vetoed(engine, actor, c,
-                                                        engine.action_catalog.get(c.source_definition_id))), None)
+            key = self.combat._state_key(session)
+            full = self.combat._derived_get(key, 'player_query') if key is not None else None
+            if full is not None:
+                chosen = next((c for c in full[0] if c.kind == 'MOVE' and c.destination == point
+                               and c.metadata.get('movement_mode', 'walk') == movement_mode), None)
+            else:
+                with candidate_pass(engine), motion.terrain_for(engine, actor):
+                    sync_walls(engine)
+                    candidates = engine._movement_candidates(actor, intent=SimpleNamespace(destination=point))
+                    chosen = next((c for c in candidates
+                                   if c.metadata.get('movement_mode', 'walk') == movement_mode
+                                   and not candidate_vetoed(engine, actor, c,
+                                                            engine.action_catalog.get(c.source_definition_id))), None)
             if chosen is None:
                 raise ValueError('That destination is no longer available in this movement mode.')
-            from .movement_routes import explicit_candidate
-            chosen = explicit_candidate(engine, actor_id, chosen.canonical_path, movement_mode)
+            chosen = self.combat.route_candidate(session, actor_id, chosen.canonical_path, movement_mode)
         except ValueError as exc:
             raise TabletopError('TABLETOP_ROUTE_INVALID', str(exc), 422) from exc
         return {'status': 'ROUTE_PREVIEW', 'candidate': chosen.model_dump(mode='json'),
@@ -2151,7 +2163,7 @@ class TabletopService:
     @_one_at_a_time
     def preview_move_path(self, match_id, decision_id, state_version, actor_id, waypoints, movement_mode='walk'):
         """Read-only route quote, with exact immutable decision/candidate binding."""
-        from .movement_routes import explicit_candidate, parse_waypoints
+        from .movement_routes import parse_waypoints
         session = self.fights.session(match_id)
         decision = self.combat.decision(match_id, session=session)
         context = decision['context']
@@ -2160,7 +2172,7 @@ class TabletopService:
         if context['decision_id'] != decision_id or context['state_version'] != state_version:
             raise TabletopError('TABLETOP_STALE', 'The fight moved on; choose your route again.', 409)
         try:
-            candidate = explicit_candidate(session.engine, actor_id, parse_waypoints(waypoints), movement_mode)
+            candidate = self.combat.route_candidate(session, actor_id, parse_waypoints(waypoints), movement_mode)
         except ValueError as exc:
             raise TabletopError('TABLETOP_ROUTE_INVALID', str(exc), 422) from exc
         return {'status': 'ROUTE_PREVIEW', 'candidate': candidate.model_dump(mode='json'),

@@ -84,7 +84,8 @@ def query_copy(engine):
 def project_at(view, actor_id, candidate):
     from .flight import spend
     projected = copy(view)
-    actor = view.state.actors[actor_id].model_copy(deep=True, update={'position': candidate.destination})
+    current = view.state.actors[actor_id]
+    actor = current.model_copy(update={'position': candidate.destination, 'turn_flags': dict(current.turn_flags)})
     spend(actor, candidate.movement_cost_ft)
     projected.state = view.state.model_copy(update={
         'actors': {**view.state.actors, actor_id: actor}})
@@ -378,7 +379,7 @@ def _descent_steps(view, actor, prefix, *, epochs=(), budget=None):
         if budget is not None and not budget.step():
             return None
         projected = copy(view)
-        mover = state.actors[actor.entity_id].model_copy(deep=True, update={'position': actor.position})
+        mover = state.actors[actor.entity_id].model_copy(update={'position': actor.position})
         projected.state = state.model_copy(update={'actors': {**state.actors, actor.entity_id: mover}})
         _clear_query_memos(projected)
         with query(projected, perceived_actor_ids=permitted):
@@ -395,7 +396,8 @@ def _descent_steps(view, actor, prefix, *, epochs=(), budget=None):
 @pure
 def _path_steps(view, actor, path, *, budget=None):
     from .granted_movement import native_path_cost
-    from .flight import step_cost
+    from .flight import Steps
+    from .motion import repriced
     # Native whole-path admission keeps the actor at the path origin. Actual
     # flight rechecks local support/capabilities after each committed step. A
     # future landing quote must also survive every waypoint in every epoch.
@@ -416,7 +418,9 @@ def _path_steps(view, actor, path, *, budget=None):
         cost = native_path_cost(view, actor, tuple(path), mode='fly', check_budget=False)
     except ValueError:
         return None  # no asserted route through a blocked or forbidden segment
-    costs = tuple(step_cost(view, actor, a, b, mode='fly') for a, b in zip(path, path[1:]))
+    with repriced(view, actor):
+        steps = Steps(view, actor)
+        costs = tuple(steps.cost(a, b, 'fly') for a, b in zip(path, path[1:]))
     if sum(costs) != cost:
         return None
     return costs
@@ -513,12 +517,12 @@ def _route_safety(view, actor, routes, *, budget=None):
     # _position_safety only reads the projected creature (support, Speed, flight
     # capability), so a shallow copy is enough and never shares mutable state.
     mover = actor.model_copy()
+    projected.state = view.state.model_copy(update={'actors': {**view.state.actors, actor.entity_id: mover}})
     with read_frame(projected), query(projected, perceived_actor_ids=permitted):
         for key, position in sorted(positions.items()):
             if budget is not None and not budget.step():
                 break
             mover.position = position
-            projected.state = view.state.model_copy(update={'actors': {**view.state.actors, actor.entity_id: mover}})
             checks[key] = _position_safety(projected, mover, key in flight_starts)
     out = {}
     falls = {cell for cell, (fall, _) in checks.items() if fall}

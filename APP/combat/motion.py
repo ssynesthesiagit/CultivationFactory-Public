@@ -72,12 +72,12 @@ def _obscuring(engine: Any) -> list[Any]:
 def obscured(engine: Any, actor: Any) -> bool:
     from . import lighting, zones
 
-    if any(zones._inside(engine, actor, zone) for zone in _obscuring(engine)):
-        return True
     # An unlit square is obscurity too: Dim Light is lightly obscured and Dark is heavily obscured
-    # (docs/specs/LIGHTING_SPEC.md §2.4, §5.2 row 6). With no light data on the map every square is Bright, so these
-    # rows answer exactly as they did before.
-    return lighting.obscured(engine, actor, actor.position)
+    # (docs/specs/LIGHTING_SPEC.md §2.4, §5.2 row 6). With no light data on the map every square is Bright.
+    # Where the creature stands is one fact for every landing it is offered.
+    return shared_query(engine, ("obscured", id(actor), point(actor.position)), lambda: (
+        any(zones._inside(engine, actor, zone) for zone in _obscuring(engine))
+        or lighting.obscured(engine, actor, actor.position)), refs=(actor,))
 
 
 def obscured_at(engine: Any, position: Any) -> bool:

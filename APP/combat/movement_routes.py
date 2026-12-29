@@ -151,16 +151,6 @@ def parse_waypoints(waypoints):
         raise ValueError('Choose valid whole-number grid squares for every step of your route.') from exc
 
 
-def candidate_for_payload(engine, payload):
-    """The validated walk along the route this request carries, or None when it carries none."""
-    if payload.get('movement_path') is None:
-        if payload.get('movement_mode') is not None:
-            raise ValueError('A movement mode requires a chosen route')
-        return None
-    path = parse_waypoints(payload['movement_path'])
-    return explicit_candidate(engine, payload.get('actor_id'), path, payload.get('movement_mode') or 'walk')
-
-
 class SelectedPaths(dict):
     """Selected DAG paths and safety ranks for equivalent endpoint states.
 

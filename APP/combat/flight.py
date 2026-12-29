@@ -59,14 +59,14 @@ def profile(engine, actor, *, excluding_conditions=()):
         engine, ('flight_capability', id(actor), excluded), capability, refs=(actor,))
     if disabled:
         return Profile(0, False, False, not cannot_ascend)
-    with grant_basis(engine, actor):
-        effective = engine._effective_speed(actor)
     # Powerful Wings' Hover is "while you have a Fly Speed through your own
     # wings": it lapses with that Fly Speed, whether a recorded row zeroes it or
     # the creature's effective Speed is 0. A native Hover trait answers
     # actor.hover above and keeps the engine's general rule that Hover survives
     # a zeroed Fly Speed (tests/test_auto67_gravity.py).
-    hover |= bool(wing_grant and speed > 0 and effective > 0)
+    if wing_grant and speed > 0 and not hover:
+        with grant_basis(engine, actor):
+            hover = engine._effective_speed(actor) > 0
     if actor.active and _grounded_here(engine, actor, hover):
         return Profile(0, False, False, not cannot_ascend)
     return Profile(speed, hover, suspended, not cannot_ascend)

@@ -212,14 +212,25 @@ def of(engine: Any, actor: Any, *, unrestricted_only: bool = False, seen: Any = 
 
 def pure_zone(zone: Any) -> bool:
     """Whether this area is Pure Darkness, which plain Darkvision does not see through at all (public: the light model
-    asks it to decide whether a Darkvision range has to be measured square by square, combat/lighting.py _pure_zones)."""
+    asks it to decide whether a Darkvision range has to be measured square by square, combat/lighting.py _darkvision)."""
     return (rules().get("pure") or {}).get("talent", "Pure Darkness") in (zone.trigger_profile.get("talents") or [])
 
 
-def _pure_around(engine: Any, *creatures: Any) -> list[Any]:
+def pure_zones(engine: Any) -> tuple[Any, ...]:
+    """The areas of Pure Darkness on the table."""
     from . import zones
 
-    return [zone for zone in zones.typed_zones(engine) if pure_zone(zone) and any(zones._inside(engine, row, zone) for row in creatures)]
+    return shared_query(engine, ("senses.pure_zones",), lambda: tuple(zone for zone in zones.typed_zones(engine) if pure_zone(zone)))
+
+
+def _pure_around(engine: Any, viewer: Any, seen: Any) -> bool:
+    from . import zones
+
+    areas = shared_query(engine, ("pure_areas", id(viewer)), lambda: tuple(
+        area for area in pure_zones(engine) if not zones.unharmed_by(area, viewer)), refs=(viewer,))
+    return bool(areas) and (shared_query(engine, ("pure_viewer", id(viewer), point(viewer.position)),
+                                         lambda: any(zones._inside(engine, viewer, area) for area in areas), refs=(viewer,))
+                             or any(zones._inside(engine, seen, area) for area in areas))
 
 
 def reach(engine: Any, viewer: Any, sense: str, seen: Any, *, zone: Any = None,
@@ -232,17 +243,22 @@ def reach(engine: Any, viewer: Any, sense: str, seen: Any, *, zone: Any = None,
 
     if seen.conditions and any(rule.get("undetectable") for rule in condition_rules(seen)):
         return 0  # no sense but ordinary sight has it
+    from .zones import unharmed_by
+    pure = _pure_around(engine, viewer, seen) if zone is None else pure_zone(zone) and not unharmed_by(zone, viewer)
+    if getattr(seen, "perception_cell", False):
+        # One bare square is like the next: only the Pure Darkness around it tells them apart.
+        key = ("senses.reach", id(viewer), sense, unrestricted_only, pure)
+        return shared_query(engine, key, lambda: _reach(engine, viewer, sense, seen, pure, unrestricted_only), refs=(viewer,))
+    return _reach(engine, viewer, sense, seen, pure, unrestricted_only)
+
+
+def _reach(engine: Any, viewer: Any, sense: str, seen: Any, pure: bool, unrestricted_only: bool) -> int:
     row = of(engine, viewer, unrestricted_only=unrestricted_only, seen=seen).get(sense)
     if not row:
         return 0
     if row.get("against_conditions") and not any(condition.condition_id in row["against_conditions"] for condition in seen.conditions.values()):
         return 0
     feet = int(row["range_ft"])
-    pure = [zone] if zone is not None and pure_zone(zone) else ([] if zone is not None else _pure_around(engine, viewer, seen))
-    if pure:
-        from .zones import unharmed_by
-
-        pure = [area for area in pure if not unharmed_by(area, viewer)]
     if pure:
         if sense == "darkvision":
             feet = min(feet, int((rules().get("pure") or {}).get("darkvision_ft") or 5))
@@ -293,19 +309,23 @@ def pierces(engine: Any, zone: Any, viewer: Any, seen: Any, *, sight_only: bool 
     """Whether the viewer's senses see ``seen`` through this area of darkness or heavy obscurement (combat/zones.py
     _blocks): Darkvision through the Way of Darkness's Darkness, Truesight through magical darkness, Blindsight through
     both and through smoke or fog -- each within its range."""
+    # How far they see through it is one fact for every square a creature might stand on.
+    key = ("pierces", id(viewer), id(zone), seen.entity_id, getattr(seen, "perception_cell", False), tuple(seen.conditions), sight_only)
+    return _within(engine, viewer, seen, shared_query(engine, key, lambda: _pierced_ft(engine, zone, viewer, seen, sight_only), refs=(viewer, zone)))
+
+
+def _pierced_ft(engine: Any, zone: Any, viewer: Any, seen: Any, sight_only: bool) -> int:
     senses = perception_senses(engine, viewer, seen, sight_only=sight_only)
-    if not senses:
-        return False
     profile = zone.trigger_profile
     darkness = bool((profile.get("visual") or {}).get("darkness"))
     named = str(profile.get("name") or "") in ((rules().get("darkvision_sees_through") or {}).get("names") or [])
+    feet = 0
     for sense in senses:
         through = set((_kinds().get(sense) or {}).get("through") or [])
-        fits = ("darkness" in through and darkness) or ("darkness_named" in through and darkness and named) or \
-            ("obscured" in through and profile.get("obscured") == "heavy")
-        if fits and _within(engine, viewer, seen, reach(engine, viewer, sense, seen, zone=zone)):
-            return True
-    return False
+        if ("darkness" in through and darkness) or ("darkness_named" in through and darkness and named) or \
+                ("obscured" in through and profile.get("obscured") == "heavy"):
+            feet = max(feet, reach(engine, viewer, sense, seen, zone=zone))
+    return feet
 
 
 def pierces_wall(engine: Any, zone: Any, viewer: Any, seen: Any, *, sight_only: bool = False) -> bool:
@@ -697,15 +717,34 @@ def floor_seen(engine: Any, viewer: Any, *, skip: Any = ()) -> tuple[tuple[int, 
         for condition in viewer.conditions.values())
     hidden = zones.hidden_squares(engine, viewer) if own_eyes else None
     dark = lighting.declared(engine)
+    # The table also draws this light field. Roof light belongs to the roof, not the floor below.
+    from .read_queries import presentation_active
+    levels = lighting._view_bytes(engine, viewer) if dark and presentation_active(engine) and not engine.grid.roof_surfaces else None
+    direct = own_eyes and not any(
+        c.data.get("suspended") or (c.data.get("rule") or {}).get("sees_from")
+        or (c.data.get("rule") or {}).get("blind_to_source") for c in viewer.conditions.values())
+    available = of(engine, viewer, seen=cell_probe(viewer.position))
 
     def seen(cell):
+        covered = hidden is None or cell in hidden
+        if not covered and (not dark or lighting.base(engine, *cell) > lighting.DARK):
+            return True
         floor = cell_probe(Position(x=cell[0], y=cell[1]))
-        if hidden is None or cell in hidden:
+        if covered and not direct:
             return perceives(engine, viewer, floor)
-        return (lighting.seen_level(engine, viewer, floor.position) > lighting.DARK
-                or _sees_into_dark(engine, viewer, floor, of(engine, viewer, seen=floor)))
-    return tuple(cell for cell in squares if hidden is not None and cell not in hidden
-                 and (not dark or lighting.base(engine, *cell) > lighting.DARK) or seen(cell))
+        # The floor ray is clear and a bare square has no concealment of its own.
+        if covered and zones.hidden_from(engine, viewer, floor):
+            return False
+        level = levels[cell[1] * engine.grid.width + cell[0]] if levels is not None else lighting.seen_level(engine, viewer, floor.position)
+        if covered and viewer.position.z and level > lighting.DARK:
+            # The floor ray ended on the surface. Light also needs the near face visible.
+            floor.near_side = True
+            if physical_sight(engine, viewer, floor):
+                return True
+        elif level > lighting.DARK:
+            return True
+        return _sees_into_dark(engine, viewer, floor, available)
+    return tuple(filter(seen, squares))
 
 
 @pure
