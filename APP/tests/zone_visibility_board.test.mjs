@@ -44,3 +44,15 @@ test('overlapping clouds and darkness: the hover card names what is seen and onl
   board.setFog(null);
   assert.match(await hover(4, 3), /Dust Cloud/);
 });
+
+test('a creature on the ground stands on top of the picture of an area in the air over it', () => {
+  const doc = installDOM('<html><body><div id="v"></div></body></html>');
+  const board = createBoard(doc.getElementById('v')), dark = {...zones.find(z => z.zone_id === 'dark'), center: {x: 3, y: 3, z: 9}};
+  board.setMap(map);
+  board.setTokens([['under', 3, 3], ['beside', 6, 6]].map(([id, x, y]) => ({id, name: id, x, y, hp: 1, maxHp: 1})));
+  const onTop = id => board.tokenNode(id).parentNode.className.includes('tt-tokens-high');
+  board.setZones([dark]);
+  assert.deepEqual([onTop('under'), onTop('beside')], [true, false]);
+  board.setZones([{...dark, center: {x: 3, y: 3}}]);
+  assert.equal(onTop('under'), false, 'an area on the ground is already painted below it');
+});

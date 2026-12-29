@@ -46,7 +46,7 @@ export function trueShape(cells, {shape, size = 0, width = 1, centre, from} = {}
 const FT = 5, apart = keys => [...keys].map(k => k.split(",").map(Number));
 const rgb = hex => [1, 3, 5].map(i => parseInt((hex.length === 4 ? "#" + [...hex.slice(1)].map(c => c + c).join("") : hex).slice(i, i + 2), 16) / 255);
 
-// One active area as a row for scene.setAreas. look: zones.js zoneLook; colour: the edge; high: its height over the floor in squares.
+// One active area as a row for scene.setAreas. look: zones.js zoneLook; colour: the edge; high: its height over the floor in squares; one in the air is thin, so the ground below it shows.
 export function areaRow(zone, look, cells, {id, map, solid, colour, high = 0, known = [], centre: at}) {
   const profile = zone.trigger_profile || {}, terrain = zonePresentation(zone).mapTerrain, centre = at || (zone.center ? [zone.center.x, zone.center.y] : null);
   const true_ = terrain || profile.shape === "painted" || profile.wall || Number(profile.blocks) > 1 ? {shape: {kind: "cells"}, out: []}
@@ -59,7 +59,7 @@ export function areaRow(zone, look, cells, {id, map, solid, colour, high = 0, kn
   const forged = Boolean(look.techniqueId);
   return {id, show, forged, secondary: look.secondary, material: forged ? look.material : look.darkness ? "darkness" : cloud ? "smoke" : look.material, tone: plain && !profile.color ? colour : plain || cloud ? look.color : null,
     k: look.darkness && dark ? [dark[0], look.darknessTentacles ? 1 : dark[1], dark[2], 0] : null, shape: true_.shape, out: true_.out, cells, wall: Boolean(profile.wall), solid: apart(solid),
-    known, top: high > 0 ? high + .01 : .9, above: high > 0, edge: terrain ? null : [...rgb(colour), Math.min(1, show + .22)], seed: forged ? hashSeed(look.techniqueId) % 1e6 / 1e6 : hashSeed(zone.zone_id) % 1000 / 1000};
+    known, top: high > 0 ? high + .01 : .9, above: high > 0, fill: high > 0 ? .4 : 1, edge: terrain ? null : [...rgb(colour), Math.min(1, show + .22)], seed: forged ? hashSeed(look.techniqueId) % 1e6 / 1e6 : hashSeed(zone.zone_id) % 1000 / 1000};
 }
 
 // Squares under aim, before anything is cast.
