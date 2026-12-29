@@ -88,6 +88,7 @@ class Dice:
             return 6.0
         beside, main = walk.menus.beside, walk.choices.get("aspect", [])
         near = sum(beside[key][option["id"]] for key in [*walk.have["aspects"], *main, *main]) + sum(walk.menus.named[path_id][option["id"]] for path_id in walk.have["paths"]) / 10
+        near += sum(1 / len(path_access.PATHS[path_id]["primary"]) for path_id in primary)  # the few Aspects that Chakra has to itself come often
         return (4.0 if primary else 1.0) * (0.02 + near)
 
     @staticmethod
@@ -178,8 +179,9 @@ class Dice:
 
     def _manuals(self, walk: Any, name: str, option: dict[str, Any]) -> float:
         """Mostly on the Aspects it follows and those that go with them, and rather those written for its level."""
-        aspect_id, main = manuals.books()[option["id"]]["aspect"], walk.choices.get("aspect", [""])[0]
-        return (1.0 + option["cl"] / 4) * (12.0 if aspect_id == main else 8.0 if aspect_id in walk.have["aspects"] else 0.2 + walk.menus.beside[main][aspect_id])
+        main = walk.choices.get("aspect", [""])[0]
+        return (1.0 + option["cl"] / 4) * max(12.0 if way == main else 8.0 if way in walk.have["aspects"] else 0.02 + walk.menus.beside[main][way]
+                                              for way in manuals.ways(manuals.books()[option["id"]]))
 
     def _study(self, walk: Any, name: str, option: dict[str, Any]) -> float:
         """What it can do with the weapon it fights with, and cannot do yet."""

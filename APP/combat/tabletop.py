@@ -3039,8 +3039,8 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
                                         *forged_told(technique, mechanic, numbers), made_from(technique))))}
         for technique in techniques or [] for mechanic in (delivered_design(technique),)]
     books = [row for held in sheet.get("manuals") or []
-             for row in (entry({"record_id": held["id"], "display_name": manuals.books()[held["id"]]["name"], "full_description": manuals.contents(held["id"])}, "Manual", combat=False),
-                         *(entry({"record_id": key, "display_name": manuals.techniques()[key]["name"], "one_line_description": manuals.techniques()[key]["says"], "full_description": manuals.text(key)}, "Technique out of a manual") for key in held["learned"]))]
+             for row in (entry({"record_id": held["id"], "display_name": manuals.books(sheet)[held["id"]]["name"], "full_description": manuals.contents(held["id"], sheet)}, "Manual", combat=False),
+                         *(entry({"record_id": key, "display_name": manuals.techniques(sheet)[key]["name"], "one_line_description": manuals.techniques(sheet)[key]["says"], "full_description": manuals.text(key, sheet)}, "Technique out of a manual") for key in held["learned"]))]
     being = sheet.get("being") or {}
     groups = [
         {"key": "aspects", "title": "Aspects", "aspects": aspects},

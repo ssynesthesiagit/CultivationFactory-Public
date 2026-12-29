@@ -2,7 +2,8 @@
 
 A technique out of a manual is an ability with some of its talents built in, and it is only that. Whoever has learned it does it exactly
 as it is written: they can change nothing about it, and it teaches them neither the ability nor the talents it is made of. rules/manuals.json
-holds the books. Here their techniques become abilities of their own for a fight (combat/factory_compiler.py): each is put together by itself,
+holds the books, from a loose paper to the legacy of a fighter; a book that somebody has written in play is whole in the row of whoever
+owns a copy (``"book"``). Here their techniques become abilities of their own for a fight (combat/factory_compiler.py): each is put together by itself,
 out of its own parts, so that nothing else its user knows can reach it.
 """
 from __future__ import annotations
@@ -19,15 +20,38 @@ LIBRARY = Path(__file__).resolve().parent / "rules" / "manuals.json"
 
 
 @lru_cache(maxsize=1)
-def books() -> dict[str, dict[str, Any]]:
-    """Every manual by its id."""
-    return {book["id"]: book for book in rule_json(LIBRARY)["manuals"]}
+def _library() -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+    printed = {book["id"]: book for book in rule_json(LIBRARY)["manuals"]}
+    return printed, _taught(printed.values())
 
 
-@lru_cache(maxsize=1)
-def techniques() -> dict[str, dict[str, Any]]:
-    """Every technique that a manual teaches, by its id, with the ``book`` it is in."""
-    return {row["id"]: {**row, "book": book["id"], "aspect": book["aspect"]} for book in books().values() for row in book["techniques"]}
+def _taught(shelf: Iterable[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    return {row["id"]: {"aspect": book["aspect"], **row, "book": book["id"], "cl": max(book["cl"], row.get("cl", 1))} for book in shelf for row in book["techniques"]}
+
+
+def _written(sheet: dict[str, Any] | None) -> dict[str, dict[str, Any]]:
+    return {row["id"]: row["book"] for row in (sheet or {}).get("manuals") or [] if "book" in row}
+
+
+def books(sheet: dict[str, Any] | None = None) -> dict[str, dict[str, Any]]:
+    """Every manual by its id, with those that somebody wrote and this character owns."""
+    return {**_library()[0], **own} if (own := _written(sheet)) else _library()[0]
+
+
+def techniques(sheet: dict[str, Any] | None = None) -> dict[str, dict[str, Any]]:
+    """Every technique of these manuals by its id, with the ``book`` it is in, its Aspect, and the level it is written for."""
+    return {**_library()[1], **_taught(own.values())} if (own := _written(sheet)) else _library()[1]
+
+
+def ways(book: dict[str, Any]) -> list[str]:
+    """The Aspects a manual teaches of, its own first."""
+    return list(dict.fromkeys([book["aspect"], *(row.get("aspect", book["aspect"]) for row in book["techniques"])]))
+
+
+def kind(book: dict[str, Any]) -> str:
+    """What sort of book it is and how much it teaches: "Half a book, 2 techniques"."""
+    many = len(book["techniques"])
+    return f"{ {'paper': 'A loose paper', 'slip': 'A jade slip', 'half': 'Half a book', 'legacy': 'The legacy of a fighter'}.get(book.get('form'), 'A book')}, {many} technique{'s' * (many > 1)}"
 
 
 def dice(cl: int) -> int:
@@ -45,26 +69,26 @@ def learned(sheet: dict[str, Any]) -> list[str]:
     return [key for row in sheet.get("manuals") or [] for key in row["learned"]]
 
 
-def contents(book: str) -> str:
+def contents(book: str, sheet: dict[str, Any] | None = None) -> str:
     """What a manual is and the techniques in it."""
-    row = books()[book]
-    return "\n".join([row["about"], *[f"**{one['name']}.** {made_of(one['id'])}. {one['says']}" for one in row["techniques"]]])
+    row = books(sheet)[book]
+    return "\n".join([row["about"], *([f"By {row['by']}. {row['fights']}"] if row.get("fights") else []), *[f"**{one['name']}.** {made_of(one['id'], sheet)}. {one['says']}" for one in row["techniques"]]])
 
 
-def text(key: str) -> str:
+def text(key: str, sheet: dict[str, Any] | None = None) -> str:
     """What a technique does, in the printed words of the ability and the talents it is made of."""
     from .status_text import printed_rules
 
-    design, printed = techniques()[key], printed_rules()
+    design, printed = techniques(sheet)[key], printed_rules()
     lines = [[line for line in printed[part].strip().splitlines() if not line.startswith("#")] for part in (design["base"], *design.get("with", ()))]
-    return "\n".join([design["says"], f"It is {made_of(key)}, always in this one way: nothing can be added to it or changed.", *[line for part in lines for line in part]])
+    return "\n".join([design["says"], f"It is {made_of(key, sheet)}, always in this one way: nothing can be added to it or changed.", *[line for part in lines for line in part]])
 
 
-def made_of(key: str) -> str:
+def made_of(key: str, sheet: dict[str, Any] | None = None) -> str:
     """The ability a technique is and what is built into it: "Darkness with Hungry Darkness"."""
     from .tabletop import _authority_index
 
-    design, printed = techniques()[key], _authority_index()
+    design, printed = techniques(sheet)[key], _authority_index()
     built = [*([design["option"]] if design.get("option") else ()), *(printed[talent]["name"] for talent in design.get("with", ()))]
     return printed[design["base"]]["name"] + (f" with {' and '.join(built)}" if built else "") + (f", dealing {design['damage'].title()} damage" if design.get("damage") else "")
 
@@ -87,12 +111,18 @@ def worlds(sheet: dict[str, Any], printed: dict[str, Any], cl: int) -> dict[str,
 
     made = {}
     for key in learned(sheet):
-        design = techniques()[key]
+        design = techniques(sheet)[key]
         parts = [design["base"], *design.get("with", ())]
         own = of_level({part: printed[part] for part in parts}, cl)
         own = upgraded(parts, with_added(parts, own, cl), cl)
         if design.get("option"):
-            own[design["base"]]["options"] = [row for row in own[design["base"]]["options"] if row["label"] == design["option"]]
+            base = own[design["base"]]
+            base["options"] = [row for row in base["options"] if row["label"] == design["option"]]
+            # A fixed form cannot switch into a state it explicitly replaces.
+            excluded = {name for option in base["options"] for effect in option.get("effects", ()) for name in effect.get("ends", ())}
+            if excluded and base.get("while_active"):
+                base["while_active"] = [step for step in base["while_active"] if not any(
+                    effect.get("type") == "state" and effect["name"] in excluded for effect in step["effects"])]
         ids, own = while_active(parts, own, cl)
         filled = with_repeats(ids, {**printed, **own})
         steps = "|".join(re.escape(part) + r"(?=\+)" for part in parts)
@@ -102,21 +132,21 @@ def worlds(sheet: dict[str, Any], printed: dict[str, Any], cl: int) -> dict[str,
     return made
 
 
-def _itself(at: str, own: dict[str, Any]) -> bool:
+def _itself(at: str, own: dict[str, Any], sheet: dict[str, Any]) -> bool:
     """Whether this is the technique, or how it goes in some state, and not a step that comes after it."""
-    return at in techniques() or own[at].get("form_of") == at.split("+")[0]
+    return at in techniques(sheet) or own[at].get("form_of") == at.split("+")[0]
 
 
-def records(made: dict[str, dict[str, Any]]) -> dict[str, dict[str, Any]]:
+def records(sheet: dict[str, Any], made: dict[str, dict[str, Any]]) -> dict[str, dict[str, Any]]:
     """The learned techniques, and the steps that belong to them, as abilities by id."""
     done = {}
     for at, own in made.items():
         key = at.split("+")[0]
-        done[at] = {**own[at], "text": text(key), **({"name": techniques()[key]["name"], "one_way": "option" in techniques()[key]} if _itself(at, own) else {"part_of": key})}
+        done[at] = {**own[at], "text": text(key, sheet), **({"name": techniques(sheet)[key]["name"], "one_way": "option" in techniques(sheet)[key]} if _itself(at, own, sheet) else {"part_of": key})}
     return done
 
 
-def built_in(made: dict[str, dict[str, Any]], built: dict[str, dict[str, Any]], primary: str, pools: Any, foundation: Any) -> dict[str, dict[str, Any]]:
+def built_in(sheet: dict[str, Any], made: dict[str, dict[str, Any]], built: dict[str, dict[str, Any]], primary: str, pools: Any, foundation: Any) -> dict[str, dict[str, Any]]:
     """The techniques taken out of ``built``, each with its talents in it and at its full price."""
     from .factory_compiler import apply_modifiers
 
@@ -124,16 +154,16 @@ def built_in(made: dict[str, dict[str, Any]], built: dict[str, dict[str, Any]], 
     for key, own in made.items():
         rows = {at: built.pop(at) for at in [at for at, row in built.items() if row["typed"].get("source") == key]}
         for row in rows.values():
-            row["name"] = own[key]["name"] if _itself(key, own) else row["name"]
+            row["name"] = own[key]["name"] if _itself(key, own, sheet) else row["name"]
         apply_modifiers(rows, list(own), own, primary, pools, foundation_resource=foundation, option_index={key: list(rows)})
         for at, row in rows.items():
             full = max([row, *row.get("variants", ())], key=lambda one: sum(part.axis != "payment" for part in one["variant"].choices) if one.get("variant") else 0)
             typed = {name: value for name, value in full["typed"].items() if name not in ("variant_of", "modifier", "augments", "replacement", "option_of", "option_label")}
-            done[at] = {**full, "name": row["name"], "action_id": row["action_id"], "typed": {**typed, "text": text(key.split("+")[0])}, "variants": [], "variant": None, "loadout": None}
+            done[at] = {**full, "name": row["name"], "action_id": row["action_id"], "typed": {**typed, "text": text(key.split("+")[0], sheet)}, "variants": [], "variant": None, "loadout": None}
     return done
 
 
-def as_taught(made: dict[str, dict[str, Any]], actions: list[Any], aspect_names: dict[str, str], cost_of: Any, pool: str) -> list[Any]:
+def as_taught(sheet: dict[str, Any], made: dict[str, dict[str, Any]], actions: list[Any], aspect_names: dict[str, str], cost_of: Any, pool: str) -> list[Any]:
     """The techniques' actions under the names their manuals give them, with the areas they leave. An area keeps its printed name: that is
     how the rules of its technique find it ("while inside your Smoke Veil")."""
     from .factory_compiler import _zone_abilities
@@ -142,8 +172,8 @@ def as_taught(made: dict[str, dict[str, Any]], actions: list[Any], aspect_names:
     done = []
     for action in actions:
         key = action.parameters["typed"]["source"]
-        design = techniques()[key.split("+")[0]]
-        name, talents = design["name"] if _itself(key, made[key]) else action.display_name, design.get("with", ())
+        design = techniques(sheet)[key.split("+")[0]]
+        name, talents = design["name"] if _itself(key, made[key], sheet) else action.display_name, design.get("with", ())
         action = _zone_abilities([action], made[key], list(made[key]), aspect_names, cost_of, pool)[0]
         typed, costs = action.parameters["typed"], dict(action.costs)
         if spec := typed.get("zone_spec"):

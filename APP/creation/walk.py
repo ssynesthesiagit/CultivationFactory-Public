@@ -360,7 +360,7 @@ class Walk:
 
     def why_manual(self, book_id: str) -> str | None:
         book = manuals.books()[book_id]
-        return f"Written for level {book['cl']}." if book["cl"] > self.level else self.why_aspect(book["aspect"], known_is_fine=True)
+        return f"Written for level {book['cl']}." if book["cl"] > self.level else next(filter(None, (self.why_aspect(way, known_is_fine=True) for way in manuals.ways(book))), None)
 
     def study(self, cl: int) -> list[str]:
         """The techniques it learns out of its manuals at this level, each in the place of an extra art."""

@@ -2773,7 +2773,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     from . import manuals
 
     taught = manuals.worlds(owner_sheet, as_printed, int(numbers["cl"]))
-    arts.update(manuals.records(taught))
+    arts.update(manuals.records(owner_sheet, taught))
     mechanics, ids = {**mechanics, **arts}, [*ids, *arts]
     territories = {row["mechanic_id"]: row for row in dao.territories(mechanics)}  # last: an art is made of the Domain itself
     mechanics, ids = {**mechanics, **territories}, list(dict.fromkeys([*ids, *territories]))
@@ -3508,7 +3508,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     reaction_modifier_rows, reaction_modifier_ids = _attach_reaction_modifiers(generic_reactions, owned, mechanics, set(blocks["automated"]),
                                                                                primary=primary, pools=pools)
 
-    as_written = manuals.built_in(taught, built, primary, pools, foundation_resource)
+    as_written = manuals.built_in(owner_sheet, taught, built, primary, pools, foundation_resource)
     # Talents that change other abilities (owner 2026-09-25): an always-on modifier becomes part of the
     # ability it changes; an optional one ("you may...") is its own choice, "Water Lash + Water Whip".
     modifier_rows = reaction_modifier_rows + apply_modifiers(built, owned, mechanics, primary, pools,
@@ -3825,7 +3825,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                                                     foundation_resource=foundation_resource)[0]
     zoning = authority.get("aspect_names") or {}, cost_of, RESOURCE_IDS.get(primary, "resource:core.qi")
     written, actions = [[row for row in actions if ((row.parameters.get("typed") or {}).get("source") in taught) is manual] for manual in (True, False)]
-    actions = [*_zone_abilities(actions, mechanics, owned_ids, *zoning), *manuals.as_taught(taught, written, *zoning)]
+    actions = [*_zone_abilities(actions, mechanics, owned_ids, *zoning), *manuals.as_taught(owner_sheet, taught, written, *zoning)]
     # Summoned creatures and companions (owner 2026-09-27, combat/summons.py): the ability that calls one now summons it
     # (it used to run the creature's own statistics on the summoner -- Ghost Lantern's AC 14 as a bonus, Painted Beast's
     # Ink Fang as Ning Kai's attack), and a commanded group gets its "Command" Bonus Action.

@@ -52,7 +52,18 @@ def test_a_rolled_character_owns_manuals_and_has_learned_from_some_in_the_place_
 
 
 def test_a_technique_does_what_its_ability_does_and_offers_the_steps_that_come_after_it():
-    bundle = fighter(["manual.ash.grey_snow", "manual.the_hidden_eye.you_limp_sir", "manual.destruction.set_it_down_gently"])
+    bundle = fighter(["manual.wax.bend_do_not_break", "manual.ash.grey_snow", "manual.the_hidden_eye.you_limp_sir", "manual.destruction.set_it_down_gently"])
     does = {row["display_name"]: row["parameters"]["typed"]["effects"] for row in bundle["action_catalog"] if row["parameters"].get("typed")}
     assert does["Grey Snow"][0]["type"] == "zone" and "Throw the Sealed Pearl" in does
     assert "part_of" not in str(does["You Limp, Sir"])
+    assert "Bend, Do Not Break" in does and not {"Switch to Set Body", "Switch to Wick Body"} & does.keys()
+
+
+def test_a_book_written_in_play_teaches_whoever_owns_a_copy_its_techniques_of_several_aspects():
+    book = {"id": "manual.own.1", "name": "Two Lamps", "aspect": "tianxia.aspect.dark", "cl": 1, "about": "A few pages.", "techniques": [
+        {"id": "manual.own.1.a", "name": "Lamp Out", "base": "DARK_BASE_DARKNESS", "with": ["TAL_DARK_HUNGRY_DARKNESS"], "says": "The light goes."},
+        {"id": "manual.own.1.b", "name": "Short Breath", "aspect": "tianxia.aspect.air", "base": "AIR_BASE_WIND_LASH", "option": "Push 5 ft", "says": "You blow."}]}
+    owner = {**_sheet([]), "manuals": [{"id": book["id"], "learned": ["manual.own.1.a", "manual.own.1.b"], "book": book}]}
+    found = {row["display_name"] for row in compile_character(owner, actor_id="actor:me")["action_catalog"]}
+    assert {"Lamp Out", "Short Breath"} <= found
+    assert "Lamp Out" in manuals.contents(book["id"], owner) and manuals.techniques(owner)["manual.own.1.b"]["aspect"] == "tianxia.aspect.air"
