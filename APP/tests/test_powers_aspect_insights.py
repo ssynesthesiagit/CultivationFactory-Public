@@ -100,7 +100,8 @@ def test_impossible_recovery(insight, die, prone):
 # ---- a d20 changed, or an effect ended -------------------------------------------------------------------------------
 
 def test_sword_spirit_once_a_fight():
-    f = Fight(["insight.legacy-sword-spirit-companion"])
+    from tests.equipment_sheet_support import _kit
+    f = Fight(["insight.legacy-sword-spirit-companion"], kit={"starting_kit": _kit("tianxia.mortal.weapon.jian")})
     for held in (False, True):
         foe_save(f, "DEX", 11)
         assert has(f.me, "restrained") is held

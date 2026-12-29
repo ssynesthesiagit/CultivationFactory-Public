@@ -160,6 +160,12 @@ def _concealed(engine, reader, creature):
     return "hidden or invisible" if veiled else "under no concealment"
 
 
+def _bled(engine, reader, creature):
+    from .event_filters import _bled as hurt
+
+    return ("damaged" if hurt(engine, reader, creature) else "not damaged") + " since your last turn began"
+
+
 def _hurt_us(engine, reader, creature):
     team = {actor.entity_id for actor in engine.state.actors.values() if actor.team_id == reader.team_id}
     harmed = any(event.event_type == "DAMAGE_COMMITTED" and event.actor_id == creature.entity_id and team & set(event.target_ids) for event in engine.events)
@@ -225,7 +231,7 @@ _FACTS = {"defenses": _defenses, "attack": _attack, "poison": _poison, "body_sta
           "path": lambda e, r, c: "Path: " + (", ".join(path for pool, path in (("qi", "Qi"), ("stamina", "Body"), ("resonance", "Spirit")) if c.resource_maximums.get("resource:core." + pool)) or "none"),
           "saves": lambda e, r, c: f"highest save {max(c.saving_throws, key=c.saving_throws.get)}, lowest {min(c.saving_throws, key=c.saving_throws.get)}",
           "speeds": lambda e, r, c: ", ".join(f"{mode} {ft} ft" for mode, ft in {"walk": e._effective_speed(c), **held(e, c, "speeds")}.items()),
-          "cultivation_points": _points, "pools": _pools, "guard": _guard, "concealed": _concealed, "hurt_us": _hurt_us, "warded": _warded,
+          "cultivation_points": _points, "pools": _pools, "guard": _guard, "concealed": _concealed, "bled": _bled, "hurt_us": _hurt_us, "warded": _warded,
           "direction": lambda engine, reader, creature: "to the " + _direction(reader.position, creature.position)[1] + " of you", "condition_immunities": _condition_immunities, "compared_attack": _compared_attack, "wounds": _wounds,
           "ac": lambda engine, reader, creature: f"Armor Class {creature.armor_class}", "body": _body,
           "cl": lambda engine, reader, creature: f"Cultivation Level {_level(engine, creature)}",

@@ -1561,7 +1561,7 @@
  "pulse seal": {
   "name": "Pulse Seal",
   "kind": "mark",
-  "max": "none",
+  "max": "pb",
   "start": 0,
   "per_creature": null,
   "duration": "other",

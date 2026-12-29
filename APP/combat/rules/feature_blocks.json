@@ -973,7 +973,7 @@
     {
      "block": "generate",
      "resource": "tribulation_spark",
-     "max": "pb",
+     "max": "all",
      "per": "round",
      "on": [
       {

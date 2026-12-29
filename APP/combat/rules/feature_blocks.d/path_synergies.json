@@ -77,6 +77,19 @@
      ],
      "requires_self": "mounted|with 5 beast_ally"
     }
+   ],
+   "also": [
+    {
+     "block": "passive_traits",
+     "keeps_compiling": true,
+     "passive_traits": [
+      {
+       "kind": "fall_damage_less",
+       "amount": "5*pb",
+       "self": "mounted|with 5 beast_ally"
+      }
+     ]
+    }
    ]
   },
   "synergy.body.beauty": {
@@ -128,6 +141,28 @@
      "kind": "ac_in_state",
      "amount": 1,
      "requires_self": "chain_armor|grappling"
+    }
+   ],
+   "also": [
+    {
+     "block": "d20_rewrite",
+     "keeps_compiling": true,
+     "rules": [
+      {
+       "name": "Iron-Chain Body",
+       "op": "bonus",
+       "bonus": [
+        "key_mod"
+       ],
+       "rolls": [
+        "check"
+       ],
+       "against": [
+        "grappled"
+       ],
+       "self": "chain_armor|grappling"
+      }
+     ]
     }
    ]
   },
@@ -405,6 +440,11 @@
     {
      "kind": "standing_cost",
      "cost_ft": 5,
+     "self": "focused"
+    },
+    {
+     "kind": "fall_damage_less",
+     "amount": "5*pb",
      "self": "focused"
     }
    ]
@@ -880,7 +920,8 @@
      ],
      "amount": 1,
      "minimum": 1,
-     "self": "corpse 10|near 10 grave|with 10 death"
+     "self": "corpse 10|near 10 grave|with 10 death",
+     "once": "always"
     }
    ]
   },
@@ -1015,21 +1056,17 @@
     {
      "kind": "technique_cheaper",
      "of": [
-      "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts",
-      "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#crushing_field",
-      "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#flight_suppression",
-      "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#gravity_well",
-      "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#weight_of_the_mountain",
+      "TAL_GRAVITY_EXTERNAL_WEIGHT_SHIFT",
       "tianxia.talent.gravity.field_arts#falling_line",
       "tianxia.talent.gravity.field_arts#gravitic_pull",
       "tianxia.talent.gravity.field_arts#gravitic_pull_gravitic_push",
-      "tianxia.talent.gravity.field_arts#gravitic_push",
-      "tianxia.talent.gravity.singularity_seed_local_down_black_star_grip_field_arts#black_star_grip",
-      "tianxia.talent.gravity.singularity_seed_local_down_black_star_grip_field_arts#local_down",
-      "tianxia.talent.gravity.singularity_seed_local_down_black_star_grip_field_arts#singularity_seed"
+      "tianxia.talent.gravity.field_arts#gravitic_push"
      ],
      "amount": 1,
-     "minimum": 0
+     "minimum": 0,
+     "pools": [
+      "resource:core.qi"
+     ]
     }
    ]
   },
@@ -1235,7 +1272,8 @@
       "tianxia.talent.radiance.dawnmark_scripture_purifying_radiance#purifying_radiance"
      ],
      "amount": 1,
-     "minimum": 1
+     "minimum": 1,
+     "once": "always"
     },
     {
      "kind": "support_bonus",
@@ -1746,6 +1784,26 @@
       "path_feature"
      ]
     }
+   ],
+   "also": [
+    {
+     "block": "defense",
+     "defenses": [
+      {
+       "kind": "ignore_resistance",
+       "damage_types": [
+        "ALL"
+       ],
+       "innate_only": true,
+       "where": {
+        "aspects": [
+         "tianxia.aspect.wax"
+        ],
+        "subject": "spirit_body"
+       }
+      }
+     ]
+    }
    ]
   },
   "synergy.spirit.yin": {
@@ -1765,9 +1823,61 @@
      "against": [
       "frightened",
       "charmed",
-      "dream"
+      "dream",
+      "possession",
+      "possessed",
+      "category:possession",
+      "category:dream_intrusion"
      ],
      "other": "marked waning mark"
+    }
+   ]
+  },
+  "synergy.body.wrestling": {
+   "block": "passive_traits",
+   "keeps_compiling": true,
+   "passive_traits": [
+    {
+     "kind": "effective_size",
+     "steps": 1,
+     "roles": [
+      "act"
+     ],
+     "purposes": [
+      "dragging",
+      "carrying"
+     ]
+    }
+   ]
+  },
+  "synergy.body.sword": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "save_advantage",
+     "against": [
+      "disarmed"
+     ]
+    }
+   ]
+  },
+  "synergy.spirit.ash": {
+   "block": "defense",
+   "keeps_compiling": true,
+   "defenses": [
+    {
+     "kind": "ignore_resistance",
+     "damage_types": [
+      "ALL"
+     ],
+     "innate_only": true,
+     "where": {
+      "aspects": [
+       "tianxia.aspect.ash"
+      ],
+      "subject": "spirit_body"
+     }
     }
    ]
   }

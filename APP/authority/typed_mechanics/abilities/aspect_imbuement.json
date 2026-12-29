@@ -280,7 +280,10 @@
   "activation": {
    "economy": "no_action",
    "trigger": null,
-   "button": true
+   "button": true,
+   "needs": [
+    "acting"
+   ]
   },
   "cost": [
    [
@@ -332,6 +335,7 @@
    {
     "type": "spend_mark",
     "mark": "Frayed",
+    "whole": true,
     "applies_to": "target"
    },
    {
@@ -4748,6 +4752,12 @@
     "count": 1,
     "sight": false,
     "effects": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "target",
+      "flat": 2,
+      "duration": "until_end_of_your_next_turn"
+     },
      {
       "type": "mark",
       "mark": "Imbued",

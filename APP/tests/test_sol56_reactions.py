@@ -132,7 +132,7 @@ def test_bloodletting_on_saved_factory_opportunity_hit(tmp_path, monkeypatch, us
 def test_dispatch_depth_is_bounded_and_restored(monkeypatch):
     from types import SimpleNamespace
 
-    engine = SimpleNamespace()
+    engine = SimpleNamespace(state=SimpleNamespace(zones={}, objects={}))
     actor = SimpleNamespace(entity_id="test:actor")
     visits = []
 

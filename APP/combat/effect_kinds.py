@@ -1082,7 +1082,10 @@ def swap_places(ctx: Any, eff: dict[str, Any]) -> None:
                     land(ctx, holder, obj.position)
         return
     if eff.get("area") or eff.get("area_source"):
-        mine, here = {zone.zone_id: zone for zone in own_areas(ctx.engine, me, eff)}, me.position
+        mine = {zone.zone_id: zone for zone in own_areas(ctx.engine, me, eff)}
+        if eff.get("applies_to") == "protected" and ctx.typed.get("protects"):
+            me = ctx.engine.state.actors[ctx.typed["protects"]]
+        here = me.position
         chosen = pick(ctx.engine, me, AREA_QUESTION + "swap", ctx.action.display_name, list(mine), subject=me, optional=False,
                       labels={key: _area_label(zone, ctx.actor) for key, zone in mine.items()}) if len(mine) > 1 else list(mine)
         teleport_subject(ctx, me, there := mine[chosen[0]].center)
@@ -1541,8 +1544,12 @@ def each_area(ctx: Any, eff: dict[str, Any]) -> None:
                               ctx.engine._distance_actor_to_cell(a, zone.center) <= zones.spec_size_ft(zone.trigger_profile)])
             if zone.trigger_profile.get("centre_object"):
                 origin["fixed"] = 1
+        missed = len(ctx.damage_cache.get("missed_foes", ()))
         with activate(ctx.engine, ctx.actor, ctx.source, origin, action=ctx.action):
             typed_executor.run_effects(ctx, eff["effects"])
+            if eff.get("keep_on_miss") and origin and origin["id"] in ctx.engine.state.zones and len(ctx.damage_cache.get("missed_foes", ())) > missed:
+                typed_executor.run_effects(ctx.on_hit_context(ctx.damage_cache["missed_foes"][-1]), eff["keep_on_miss"])
+                continue
         if eff.get("uses_up") and origin and origin["id"] != ctx.actor.entity_id:
             zones.remove(ctx.engine, ctx.engine.state.zones[origin["id"]], "USED")
 
@@ -2102,7 +2109,7 @@ def slide_spaces(ctx: Any, eff: dict[str, Any]) -> None:
 def skill_check(ctx: Any, eff: dict[str, Any]) -> None:
     """The creature's ability check with a skill against the area maker's Cultivation Save DC (Shadow Slick: "a Dexterity
     (Acrobatics) check"), or its Cultivation Check (``kind`` "cultivation"); ``on_fail`` or ``on_success`` runs on it, and
-    in its place the first of ``success_by`` it reaches ({"margin", "effects"}); ``modes``: Advantage or Disadvantage,
+    in its place the first of ``success_by`` or ``fail_by`` it reaches ({"margin", "effects"}); ``modes``: Advantage or Disadvantage,
     ``modes_in``: only while the creature is in that state ({"ADVANTAGE": "puzzle_insight"}). Every actual
     check publishes its ability/skill in the native d20 scope, even without a
     tool, so finalized next-check riders can consume the roll they modify."""
@@ -2160,7 +2167,7 @@ def skill_check(ctx: Any, eff: dict[str, Any]) -> None:
                                       **({"check_metadata": ctx.check_metadata} if ctx.check_metadata else {})})
     from . import typed_executor
 
-    by = [rider for rider in eff.get("success_by") or [] if not failed and roll.total - dc >= rider["margin"]]
+    by = [rider for rider in eff.get("fail_by" if failed else "success_by") or [] if abs(roll.total - dc) >= rider["margin"]]
     typed_executor.run_effects(ctx, [dict(row) for row in (by[0]["effects"] if by else eff.get("on_fail" if failed else "on_success") or [])])
 
 

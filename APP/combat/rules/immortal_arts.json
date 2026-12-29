@@ -11541,7 +11541,7 @@
      "name": "Scene Fate",
      "mandate": 5,
      "cp": 5,
-     "says": "For the scene, add one Fate die to a missed attack by you or any ally. Once per round across the side. Each bearer may dispute it with an Action and a Fate Check.",
+     "says": "For the scene, add one Fate die to a missed attack by the caster or one of their allies. Once per round across the side. Each bearer may dispute it with an Action and a Fate Check.",
      "does": {
       "self": [
        {

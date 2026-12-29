@@ -2850,7 +2850,7 @@ Gain a Swim Speed equal to walking Speed, breathe air and water, Advantage on ch
 
 Flowing Passage becomes up to 60 feet long, may travel vertically along walls and ceilings, and may cross unsupported open-air gaps up to 10 feet. Allies do not fall while moving through those spaces.
 
-When created, choose up to PB allies. At the start of each chosen ally’s turn while inside or adjacent, it may move 5 feet into or along the Passage without provoking.
+At the start of its turn, an ally inside or adjacent to the Passage may move 5 feet into or along it without provoking.
 
 #### CL18 — Imperial River Field
 
@@ -3880,7 +3880,7 @@ Choose hostile creatures in a 20-foot-radius area. Strength save: on failure pus
 
 ##### Purification
 
-Choose up to PB allies. For each, end lower/equal-CL Poisoned, end lower/equal-CL Blinded caused by dust/smoke/ash/airborne irritant, end one ordinary disease, or repeat a higher-CL poison/disease/airborne-condition save with Advantage.
+Choose up to PB allies. For each, end one ordinary disease or equal- or lower-CL Poisoned or Blinded, or repeat a higher-CL poison, disease, or airborne-condition save with Advantage.
 
 ##### Lightning
 
@@ -5107,7 +5107,7 @@ The line:
 - Cannot cut an artifact or Secret boundary without a successful Cultivation Check against its save DC.
 
 #### CL23 — Ride the Crescent
-When **Cutting Through the Crowd** returns Gale Momentum, you may spend it immediately to move to any open space along the cone’s far edge without provoking Opportunity Attacks. You may pull one enemy pushed by **Crescent Release** into an open space within your saber’s reach.
+When **Cutting Through the Crowd** returns Gale Momentum, you may spend it immediately to move up to 15 feet without provoking Opportunity Attacks. You may then pull one enemy within 20 feet up to 15 feet toward you.
 
 #### CL33 — Turn at the Hundredth Step
 After **Hundred-Step Saber Procession**, you may spend 1 Gale Momentum per enemy you missed to retrace your route without provoking. Attack each paid-for enemy once as you pass it. A hit on the return deals an extra `6d10` Slashing damage and may deliver the Procession’s technique for free. The return grants no Momentum.
@@ -13705,7 +13705,7 @@ Dragon Quake deals double damage to:
 It does not damage your own Anchors.
 
 #### CL23 — Lay the Road as You Go
-When you use **Dragon-Road Passage**, you may place a new **Vein Anchor** on a visible stable surface within 120 feet of your departure Anchor for 1 Qi as part of the passage. It joins your active **Dragon-Vein Network** immediately. If Connected, it can serve as your destination.
+Once per turn while within 5 feet of your Anchor, spend 1 Qi and no action to place a **Vein Anchor** on a visible stable surface within 125 feet of you. It joins your active **Dragon-Vein Network** at once and stays. If Connected, it can be your destination for **Dragon-Road Passage**.
 
 #### CL33 — The Province Moves as One
 Once per round when you travel between **Imperial Anchors**, you may send each willing ally in **Claimed Province** through the Network for free. Each departs from its space and arrives beside an active Imperial Anchor of its choice. At each occupied destination, apply **Harden the Mountain** or **Feed the Forest** to every arriving ally there.
@@ -14434,7 +14434,7 @@ When activated, gain three overflow Calamity Charges. These Charges:
 For the duration:
 
 - Gain Resistance to Acid, Cold, Fire, Lightning, and Thunder damage.
-- Gain Resistance to Bludgeoning, Piercing, and Slashing damage from environmental hazards and cultivation techniques.
+- Gain Resistance to Bludgeoning, Piercing, and Slashing damage.
 - You may gain Calamity Charges twice per round when they come from different triggering events.
 - Spending one Charge grants two different normal or typed benefits.
 - Furnace Response costs 1 Charge instead of 2 once per round.
@@ -16502,7 +16502,7 @@ This movement can pull participants out of aura ranges, break physical formation
 When **Crescent Blade** catches a second participant in the struck target’s linked structure, you may apply **Break the Rank** to both for one cost. Resolve each save separately. When you **Drag from Formation**, you may swap the two creatures’ positions instead if both links were severed.
 
 #### CL33 — Cut Down the Next Standard
-When **Behead the Standard** destroys an Anchor, you may immediately attack one revealed redundant Anchor within 120 feet with the same feature for free. During **Ten Armies Collapse**, you may instead make this follow-up against one surviving command node in the field after **Collapse Strikes** break a primary Anchor. Resolve it before **Formation Collapse**. You gain one follow-up per turn.
+When **Behead the Standard** or **Ten Armies Collapse** destroys a structure, you may use **Behead the Standard** again for free against a target within 120 feet before your turn ends. You gain one follow-up per turn.
 
 ### Star-Piercing Greatbow Cultivator
 
@@ -17584,7 +17584,7 @@ If your counter hits a Duel Target attempting to teleport or move through a spat
 
 **Failed Save:** The movement fails and the target remains in its last legal space.
 
-**Successful Save:** Reduce the movement distance by half, minimum 5 feet, when the effect permits a variable distance. A fixed-destination teleport succeeds normally.
+**Successful Save:** The movement succeeds, but the target’s Speed is halved until the end of its next turn.
 
 Against a movement effect whose Source CL is lower than yours, the target has Disadvantage on this save.
 

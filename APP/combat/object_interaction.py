@@ -617,7 +617,7 @@ def place(ctx: Any, spec: dict[str, Any], *, holder: Any = None, instance_ids: l
                              position=position, unattended=True, flammable=bool(spec.get("flammable")), ac=ac, current_hp=hp,
                              maximum_hp=hp, damage_immunities=tuple(immune), damage_threshold=formula(spec.get("threshold"), numbers), destroyed=False,
                              component={"name": name, "material": str(spec.get("material") or "magical"), "size": "medium",
-                                        **({"cover": spec["cover"]} if "cover" in spec else {}),
+                                        **{key: spec[key] for key in ("cover", "resist_mundane") if key in spec},
                                         "blocks": bool(spec.get("blocks")), "structure": False, "resilient": False, "artifact": False,
                                         "kind": "bound", "formation_anchor": anchor, "resist": sorted({str(k).upper() for k in spec.get("resist") or []}),
                                         "vulnerable": sorted({str(k).upper() for k in spec.get("vulnerable") or []}), KEY: record})

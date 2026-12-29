@@ -560,7 +560,7 @@ def allowance(engine, actor, row):
         actor = mount_of(engine, actor) or actor
     distance = row.get("distance_ft", "speed")
     return (int(engine._effective_speed(actor)) * int(row.get("speed_numerator", 1))
-            // int(row.get("speed_denominator", 1))) if distance == "speed" else int(distance)
+            // int(row.get("speed_denominator", 1)) + int(row.get("plus_ft", 0))) if distance == "speed" else int(distance)
 
 
 def routes(engine, actor, row, feet, used=(), *, flight_end_z=None):

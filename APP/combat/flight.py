@@ -895,7 +895,7 @@ def _running_start(engine, actor, path):
             and engine.grid.distance_cells(a, b) == engine.grid.distance_cells(b, c) == 1)
 
 
-def jump_score(engine, actor):
+def jump_score(engine, actor, jump="high"):
     """The ability score that measures this creature's jump (Strength, with what a condition's ``jump_score`` adds: a number
     or "pb"), and the feet added to its distance.
 
@@ -906,7 +906,7 @@ def jump_score(engine, actor):
     from .source_compilation import _traits
 
     own = max(actor.strength_score, actor.dexterity_score if any(True for _row in _traits(engine, actor, "jump_by_dexterity")) else 0)
-    return own + sum(actor.proficiency_bonus if one == "pb" else one for one in added), bonus(engine, actor)
+    return own + sum(actor.proficiency_bonus if one == "pb" else one for one in added), bonus(engine, actor, jump)
 
 
 def jump_times(actor):
@@ -964,7 +964,7 @@ def gap_landings(engine, actor, ground):
     start = ground[-1]
     if not (start.z or engine.grid.drops) or not supported(engine, actor, start):
         return
-    score, bonus = jump_score(engine, actor)
+    score, bonus = jump_score(engine, actor, "long")
     ordinary = jump_distance(engine, actor, score * jump_times(actor), _running_start(engine, actor, ground))
     feet = max([ordinary, *(c.data.get("leap_ft", 0) for c in actor.conditions.values())]) + bonus
     for dx, dy in product((-1, 0, 1), repeat=2):
@@ -1257,15 +1257,17 @@ def grant(ctx, row):
               f"ends at the start of {ctx.actor.display_name}'s next turn"})
 
 
-def bonus(engine, actor):
+def bonus(engine, actor, jump="high"):
     """Pure flat-feet quote. Repeated copies of one source do not stack. A condition's rule ``jump_ft`` (a formula of
-    whoever grants it) lengthens every jump while it lasts."""
+    whoever grants it, shared or split by high and long) lengthens every jump while it lasts."""
     from .needle import numbers_of
     from .typed_executor import formula_value
 
     sources = {}
     for held in actor.conditions.values():
         feet = (held.data.get("rule") or {}).get("jump_ft")
+        if isinstance(feet, dict):
+            feet = feet[jump]
         if feet:
             sources[held.source_definition_id] = formula_value(feet, numbers_of(engine, engine.state.actors[held.source_actor_id]))[0]
         if held.condition_id == RECEIPT:

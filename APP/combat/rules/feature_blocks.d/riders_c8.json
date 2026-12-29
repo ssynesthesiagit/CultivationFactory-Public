@@ -75,7 +75,8 @@
         "dream",
         "dream_sleep",
         "possession",
-        "possessed"
+        "possessed",
+        "dream_intrusion"
        ],
        [
         {
@@ -204,7 +205,7 @@
    "rules": [
     {
      "name": "Heart Attunement",
-     "who": "ally",
+     "who": "team",
      "range_ft": 30,
      "against": [
       "charmed",
@@ -218,7 +219,8 @@
       "dream_sleep",
       "captivated",
       "grief",
-      "despair"
+      "despair",
+      "dream_intrusion"
      ],
      "op": "bonus",
      "bonus": [

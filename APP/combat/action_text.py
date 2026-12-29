@@ -503,7 +503,8 @@ _SECOND_PERSON = (("gains ", "gain "), ("takes ", "take "), ("becomes ", "become
 def _distance(value: Any) -> str:
     """A printed distance in words: a number of feet, or a share of the mover's own Speed."""
     words = {"speed": "its Speed", "half_speed": "half its Speed", "half_fly_speed": "half its Fly Speed", "2*speed": "twice its Speed", "rest_of_move": "the rest of its movement",
-             "half_trigger": "half as far as it was moved", "trigger_damage": "as far as it would have been moved", "any": "any distance"}
+             "half_trigger": "half as far as it was moved", "trigger_damage": "as far as it would have been moved",
+             "2*trigger_damage": "twice as far as it fell", "any": "any distance"}
     return words.get(value) or (f"{int(value)} feet" if value else "")
 
 

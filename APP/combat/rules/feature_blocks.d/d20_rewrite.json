@@ -778,6 +778,39 @@
          }
         ]
        }
+      ],
+      "success": [
+       {
+        "type": "choose_effects",
+        "name": "Black-Wax Seal",
+        "count": 1,
+        "allow_decline": true,
+        "options": [
+         {
+          "label": "Seal (1 Resonance)",
+          "costs": [
+           [
+            "resource:core.resonance",
+            1
+           ]
+          ],
+          "effects": [
+           {
+            "type": "state",
+            "name": "black_wax_seal",
+            "label": "Black-Wax Seal",
+            "applies_to": "self",
+            "expires_on": "END_OF_HOLDER_NEXT_TURN",
+            "rule": {
+             "condition_immunities": [
+              "possessed"
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       }
       ]
      },
      "against": [
@@ -785,13 +818,18 @@
       "possession",
       "dream",
       "illusion",
-      "charmed"
+      "charmed",
+      "possessed",
+      "memory",
+      "identity",
+      "spirit",
+      "soul_wick_mark"
      ]
     },
     {
      "name": "Candle Against the Dark",
      "who": "ally",
-     "range_ft": 30,
+     "range_ft": 330,
      "abilities": [
       "INT",
       "WIS",
@@ -868,6 +906,39 @@
          }
         ]
        }
+      ],
+      "success": [
+       {
+        "type": "choose_effects",
+        "name": "Black-Wax Seal",
+        "count": 1,
+        "allow_decline": true,
+        "options": [
+         {
+          "label": "Seal (1 Resonance)",
+          "costs": [
+           [
+            "resource:core.resonance",
+            1
+           ]
+          ],
+          "effects": [
+           {
+            "type": "state",
+            "name": "black_wax_seal",
+            "label": "Black-Wax Seal",
+            "applies_to": "target",
+            "expires_on": "END_OF_HOLDER_NEXT_TURN",
+            "rule": {
+             "condition_immunities": [
+              "possessed"
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       }
       ]
      },
      "against": [
@@ -875,8 +946,14 @@
       "possession",
       "dream",
       "illusion",
-      "charmed"
-     ]
+      "charmed",
+      "possessed",
+      "memory",
+      "identity",
+      "spirit",
+      "soul_wick_mark"
+     ],
+     "roller": "within 30|with 30 soul_candle"
     },
     {
      "name": "Candle Against the Dark",
@@ -953,13 +1030,46 @@
          }
         ]
        }
+      ],
+      "success": [
+       {
+        "type": "choose_effects",
+        "name": "Black-Wax Seal",
+        "count": 1,
+        "allow_decline": true,
+        "options": [
+         {
+          "label": "Seal (1 Resonance)",
+          "costs": [
+           [
+            "resource:core.resonance",
+            1
+           ]
+          ],
+          "effects": [
+           {
+            "type": "state",
+            "name": "black_wax_seal",
+            "label": "Black-Wax Seal",
+            "applies_to": "self",
+            "expires_on": "END_OF_HOLDER_NEXT_TURN",
+            "rule": {
+             "condition_immunities": [
+              "possessed"
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       }
       ]
      }
     },
     {
      "name": "Candle Against the Dark",
      "who": "ally",
-     "range_ft": 30,
+     "range_ft": 330,
      "abilities": [
       "INT",
       "WIS",
@@ -1031,8 +1141,42 @@
          }
         ]
        }
+      ],
+      "success": [
+       {
+        "type": "choose_effects",
+        "name": "Black-Wax Seal",
+        "count": 1,
+        "allow_decline": true,
+        "options": [
+         {
+          "label": "Seal (1 Resonance)",
+          "costs": [
+           [
+            "resource:core.resonance",
+            1
+           ]
+          ],
+          "effects": [
+           {
+            "type": "state",
+            "name": "black_wax_seal",
+            "label": "Black-Wax Seal",
+            "applies_to": "target",
+            "expires_on": "END_OF_HOLDER_NEXT_TURN",
+            "rule": {
+             "condition_immunities": [
+              "possessed"
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       }
       ]
-     }
+     },
+     "roller": "within 30|with 30 soul_candle"
     }
    ]
   },
@@ -1875,7 +2019,7 @@
           "effects": [
            {
             "type": "movement",
-            "applies_to": "self",
+            "applies_to": "ally",
             "distance_ft": 5,
             "no_opportunity_attacks": true
            }
@@ -1886,7 +2030,7 @@
           "effects": [
            {
             "type": "stand_up",
-            "applies_to": "self"
+            "applies_to": "ally"
            }
           ]
          }
@@ -1925,7 +2069,7 @@
        "cp": 3
       }
      ],
-     "limit": "round"
+     "limit": "turn"
     }
    ]
   },
@@ -1985,7 +2129,8 @@
       "disarmed"
      ],
      "op": "succeed",
-     "limit": "fight"
+     "limit": "fight",
+     "self": "wielding axe"
     }
    ]
   },

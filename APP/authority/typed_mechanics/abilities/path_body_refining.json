@@ -118,6 +118,16 @@
        "next": true
       },
       "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "state",
+      "name": "Tempered Motion",
+      "label": "Tempered Motion",
+      "applies_to": "self",
+      "duration": "until_start_of_your_next_turn",
+      "rule": {
+       "fall_damage_less": "5*pb"
+      }
      }
     ]
    },
@@ -137,6 +147,16 @@
        "next": true
       },
       "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "state",
+      "name": "Tempered Motion",
+      "label": "Tempered Motion",
+      "applies_to": "self",
+      "duration": "until_start_of_your_next_turn",
+      "rule": {
+       "fall_damage_less": "5*pb"
+      }
      }
     ]
    },
@@ -479,7 +499,8 @@
       "distance_ft": 5,
       "direction": "toward"
      }
-    ]
+    ],
+    "self": "chain_armor|grappling"
    }
   ]
  },
@@ -660,6 +681,21 @@
            ]
           },
           "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Soften a fall",
+        "effects": [
+         {
+          "type": "state",
+          "name": "Loose Body",
+          "label": "Loose Body",
+          "applies_to": "self",
+          "duration": "until_start_of_your_next_turn",
+          "rule": {
+           "fall_damage_less": "5*pb"
+          }
          }
         ]
        }
@@ -1436,6 +1472,23 @@
       "on_hit_bonus": null
      }
     ]
+   },
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "name": "iron_ape_frame",
+      "label": "Iron Ape Frame",
+      "applies_to": "self",
+      "duration": "until_removed",
+      "rule": {
+       "fall_damage_half": true
+      }
+     }
+    ]
    }
   ]
  },
@@ -1632,6 +1685,26 @@
        "slashing"
       ],
       "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "on": "self",
+    "abilities": [
+     "DEX"
+    ],
+    "limit": "once_per_short_rest",
+    "optional": true,
+    "name": "Muscle-Thread Body",
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": "half_speed",
+      "no_oa": true,
+      "label": "Muscle-Thread Body"
      }
     ]
    }
@@ -1910,6 +1983,30 @@
       "formula": "key_ability_modifier"
      }
     ]
+   },
+   {
+    "of": [
+     "tianxia.talent.shield.core_shield_mastery#celestial_disc_sweep",
+     "tianxia.talent.shield.core_shield_mastery#orbiting_shield_disc",
+     "tianxia.talent.shield.core_shield_mastery#seal_the_breach",
+     "tianxia.talent.shield.extensive_defense_focus_no_action",
+     "tianxia.talent.shield.flexible_cover_face_action_bonus_action_if_expending_focus",
+     "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+     "tianxia.talent.shield.foundation_deflections_rescue_arts#unbroken_rim",
+     "tianxia.talent.shield.greater_deflect_focus",
+     "tianxia.talent.shield.redirecting_shield_deflect_counter_expend_focus",
+     "tianxia.talent.shield.sovereign_bastion_techniques#heaven_crushing_shield_descent",
+     "tianxia.talent.shield.sovereign_bastion_techniques#return_the_heavensent_blow",
+     "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections",
+     "tianxia.talent.shield.sovereign_bastion_techniques#world_shouldering_face",
+     "tianxia.talent.shield.sovereign_shield_soul_bastion_absolute_defense_apex",
+     "tianxia.talent.shield.the_world_has_only_one_front"
+    ],
+    "or_pays": {
+     "replaces": "martial_focus",
+     "with": "stamina",
+     "one_a_turn": "synergy.body.shield"
+    }
    }
   ]
  },
@@ -3590,7 +3687,10 @@
       "poisoned",
       "disease",
       "sickened",
-      "exhaustion"
+      "exhaustion",
+      "bad_air",
+      "suffocation",
+      "meridian_disruption"
      ],
      "abilities": [],
      "preview": {
@@ -3651,7 +3751,10 @@
        "poisoned",
        "disease",
        "sickened",
-       "exhaustion"
+       "exhaustion",
+       "bad_air",
+       "suffocation",
+       "meridian_disruption"
       ],
       "abilities": [],
       "preview": {
@@ -4897,9 +5000,8 @@
         "applies_to": "target",
         "condition": "restrained",
         "condition_data": {
-         "rule": {
-          "flight_suspended": true
-         }
+         "flight_suspended": 1,
+         "safe_landing": true
         },
         "repeat_save": {
          "ability": "dex",
@@ -4924,6 +5026,14 @@
         "applies_to": "self",
         "resource_id": "resource:named.demon_spine",
         "flat": 1
+       },
+       {
+        "type": "mark",
+        "mark": "Thorn Wound",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
        }
       ],
       "on_success": [
@@ -5275,6 +5385,14 @@
       "type": "condition",
       "applies_to": "target",
       "condition": "bleeding"
+     },
+     {
+      "type": "mark",
+      "mark": "Thorn Wound",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
      }
     ],
     "on_success": [
@@ -5346,14 +5464,6 @@
            "applies_to": "target",
            "condition": "bleeding",
            "expires_on": "START_OF_SOURCE_NEXT_TURN"
-          },
-          {
-           "type": "mark",
-           "mark": "Thorn Wound",
-           "applies_to": "target",
-           "duration": {
-            "kind": "until_start_of_your_next_turn"
-           }
           },
           {
            "type": "mark",
@@ -5598,6 +5708,14 @@
           "condition": "bleeding",
           "applies_to": "target",
           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         },
+         {
+          "type": "mark",
+          "mark": "Thorn Wound",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
          }
         ]
        }
@@ -6987,13 +7105,19 @@
     "of": [
      "tianxia.subpath.body.bone_monarch.feature.sovereign_reconstruction"
     ],
-    "effects": [
+    "damage": {
+     "at_least": {
+      "count": 34,
+      "sides": 10
+     }
+    },
+    "first": [
      {
       "type": "on_summon",
       "summon": "bone_guard",
       "choose": "Draw the Guard into the cocoon",
       "ends": true,
-      "effects": [
+      "for_target": [
        {
         "type": "state",
         "name": "guard_in_cocoon",
@@ -7001,19 +7125,84 @@
         "applies_to": "self",
         "holds": "hp_of_bone_guard",
         "duration": "until_end_of_turn"
+       },
+       {
+        "type": "movement",
+        "mode": "move",
+        "applies_to": "self",
+        "distance_ft": 30,
+        "optional": true,
+        "arrival": true
+       },
+       {
+        "type": "extra_targets",
+        "who": "hostile",
+        "range_ft": 5,
+        "count": 1,
+        "effects": [
+         {
+          "type": "attack",
+          "attack_kind": "cultivation_melee",
+          "count": 1,
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 2,
+             "sides": 8
+            },
+            "formula": "key_ability_modifier",
+            "damage_types": [
+             "piercing",
+             "bludgeoning"
+            ]
+           }
+          ],
+          "on_miss": []
+         }
+        ]
+       },
+       {
+        "type": "extra_targets",
+        "who": "hostile",
+        "range_ft": 5,
+        "count": 1,
+        "effects": [
+         {
+          "type": "attack",
+          "attack_kind": "cultivation_melee",
+          "count": 1,
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 2,
+             "sides": 8
+            },
+            "formula": "key_ability_modifier",
+            "damage_types": [
+             "piercing",
+             "bludgeoning"
+            ]
+           }
+          ],
+          "on_miss": []
+         }
+        ]
        }
       ]
      }
     ],
-    "rows": {
-     "temp_hp": {
-      "formula": "5*cl+held_in_guard_in_cocoon"
-     }
-    },
-    "damage": {
-     "at_least": {
-      "count": 34,
-      "sides": 10
+    "change": {
+     "match": {
+      "type": "state",
+      "name": "bone_cocoon"
+     },
+     "set": {
+      "absorbs": "5*cl+held_in_guard_in_cocoon",
+      "most": "5*cl+held_in_guard_in_cocoon"
      }
     }
    }
@@ -13324,41 +13513,89 @@
       "who": "hostile",
       "effects": [
        {
-        "type": "damage",
-        "applies_to": "target",
-        "damage_types": [
-         "bludgeoning"
+        "type": "if_state",
+        "names": [
+         "titanic_might"
         ],
-        "dice": {
-         "count": 1,
-         "sides": 8
-        },
-        "formula": "key_ability_modifier",
-        "dice_by_cl": [
-         [
-          1,
-          4,
-          1,
-          6
-         ],
-         [
-          5,
-          9,
-          1,
-          8
-         ],
-         [
-          10,
-          14,
-          1,
-          10
-         ],
-         [
-          15,
-          40,
-          1,
-          12
-         ]
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "bludgeoning",
+           "piercing",
+           "slashing"
+          ],
+          "dice": {
+           "count": 2,
+           "sides": 8
+          },
+          "formula": "key_ability_modifier"
+         }
+        ],
+        "otherwise": [
+         {
+          "type": "if_state",
+          "names": [
+           "titanic_frame"
+          ],
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "bludgeoning",
+             "piercing",
+             "slashing"
+            ],
+            "dice": {
+             "count": 1,
+             "sides": 12
+            },
+            "formula": "key_ability_modifier"
+           }
+          ],
+          "otherwise": [
+           {
+            "type": "if_state",
+            "names": [
+             "titan_s_frame"
+            ],
+            "effects": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "bludgeoning",
+               "piercing",
+               "slashing"
+              ],
+              "dice": {
+               "count": 1,
+               "sides": 10
+              },
+              "formula": "key_ability_modifier"
+             }
+            ],
+            "otherwise": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "bludgeoning",
+               "piercing",
+               "slashing"
+              ],
+              "dice": {
+               "count": 1,
+               "sides": 8
+              },
+              "formula": "key_ability_modifier"
+             }
+            ]
+           }
+          ]
+         }
         ]
        }
       ],
@@ -14072,7 +14309,8 @@
     "type": "path_passive",
     "kind": "save_advantage",
     "against": [
-     "damage:bludgeoning"
+     "damage:bludgeoning",
+     "bone_breaking"
     ]
    },
    {
@@ -14470,7 +14708,8 @@
      "piercing",
      "radiant",
      "slashing",
-     "thunder"
+     "thunder",
+     "void"
     ],
     "duration": "until_start_of_next_turn",
     "expires_on": "START_OF_SOURCE_NEXT_TURN"
@@ -16478,11 +16717,33 @@
      },
      {
       "type": "mark",
-      "applies_to": "target",
       "mark": "Tethered",
+      "applies_to": "target",
       "duration": {
        "kind": "until_end_of_your_next_turn"
       }
+     },
+     {
+      "type": "held_at_distance",
+      "applies_to": "target",
+      "mode": "farther",
+      "within_ft": 20,
+      "duration": "until_end_of_your_next_turn"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "meridian_tether",
+      "condition_data": {
+       "label": "Tethered",
+       "rule": {
+        "teleport_save": {
+         "check": true,
+         "beyond_ft": 20
+        }
+       }
+      },
+      "duration": "until_end_of_your_next_turn"
      },
      {
       "type": "spend_mark",
@@ -22937,6 +23198,24 @@
     "event": "own_hit",
     "effects": [
      {
+      "type": "state",
+      "name": "limb_thrown",
+      "label": "Thrown Form landed this turn",
+      "applies_to": "self",
+      "duration": "until_end_of_turn"
+     }
+    ],
+    "by": "self",
+    "answers_own": true,
+    "with": [
+     "thrown form"
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
       "type": "choose_effects",
       "name": "Completion Effect",
       "count": 1,
@@ -22996,7 +23275,7 @@
     ],
     "by": "self",
     "answers_own": true,
-    "self": "3 of limb_unarmed|limb_blade|limb_hafted|limb_polearm|limb_flexible",
+    "self": "3 of limb_unarmed|limb_blade|limb_hafted|limb_polearm|limb_flexible|limb_thrown",
     "limit": "once_per_turn",
     "once_group": "eight_limb:completion"
    }
@@ -23166,7 +23445,8 @@
         "limb_blade",
         "limb_hafted",
         "limb_polearm",
-        "limb_flexible"
+        "limb_flexible",
+        "limb_thrown"
        ]
       }
      }
@@ -23176,7 +23456,7 @@
       "options": [
        {
         "label": "All four",
-        "while": "4 of limb_unarmed|limb_blade|limb_hafted|limb_polearm|limb_flexible",
+        "while": "4 of limb_unarmed|limb_blade|limb_hafted|limb_polearm|limb_flexible|limb_thrown",
         "costs": [
          [
           "resource:named.battle_hand",
@@ -24293,14 +24573,18 @@
           "label": "Nerve Venom",
           "effects": [
            {
-            "type": "reaction_denied",
+            "type": "state",
             "applies_to": "target",
+            "name": "nerve_venom",
+            "label": "Nerve Venom",
+            "rule": {
+             "no_reactions": true
+            },
             "duration": "until_end_of_your_next_turn"
            },
            {
             "type": "disadvantage",
             "applies_to": "target",
-            "on": "its next attack roll",
             "roll_target": {
              "kind": "attack",
              "next": true
@@ -24314,9 +24598,8 @@
           "effects": [
            {
             "type": "ongoing",
-            "condition": "blood_venom",
             "applies_to": "target",
-            "duration": "instant",
+            "condition": "blood_venom",
             "turn_start_effects": [
              {
               "type": "damage",
@@ -24338,15 +24621,16 @@
           "label": "Marrow Venom",
           "effects": [
            {
-            "type": "speed",
+            "type": "state",
             "applies_to": "target",
-            "flat": -15,
+            "name": "marrow_venom",
+            "label": "Marrow Venom",
+            "speed_delta": -15,
             "duration": "until_end_of_your_next_turn"
            },
            {
             "type": "disadvantage",
             "applies_to": "target",
-            "on": "its next Strength or Dexterity saving throw",
             "roll_target": {
              "kind": "save",
              "next": true,
@@ -24401,14 +24685,18 @@
           "label": "Nerve Venom",
           "effects": [
            {
-            "type": "reaction_denied",
+            "type": "state",
             "applies_to": "target",
+            "name": "nerve_venom",
+            "label": "Nerve Venom",
+            "rule": {
+             "no_reactions": true
+            },
             "duration": "until_end_of_your_next_turn"
            },
            {
             "type": "disadvantage",
             "applies_to": "target",
-            "on": "its next attack roll",
             "roll_target": {
              "kind": "attack",
              "next": true
@@ -24422,9 +24710,8 @@
           "effects": [
            {
             "type": "ongoing",
-            "condition": "blood_venom",
             "applies_to": "target",
-            "duration": "instant",
+            "condition": "blood_venom",
             "turn_start_effects": [
              {
               "type": "damage",
@@ -24446,15 +24733,16 @@
           "label": "Marrow Venom",
           "effects": [
            {
-            "type": "speed",
+            "type": "state",
             "applies_to": "target",
-            "flat": -15,
+            "name": "marrow_venom",
+            "label": "Marrow Venom",
+            "speed_delta": -15,
             "duration": "until_end_of_your_next_turn"
            },
            {
             "type": "disadvantage",
             "applies_to": "target",
-            "on": "its next Strength or Dexterity saving throw",
             "roll_target": {
              "kind": "save",
              "next": true,
@@ -24523,14 +24811,18 @@
           "label": "Nerve Venom",
           "effects": [
            {
-            "type": "reaction_denied",
+            "type": "state",
             "applies_to": "target",
+            "name": "nerve_venom",
+            "label": "Nerve Venom",
+            "rule": {
+             "no_reactions": true
+            },
             "duration": "until_end_of_your_next_turn"
            },
            {
             "type": "disadvantage",
             "applies_to": "target",
-            "on": "its next attack roll",
             "roll_target": {
              "kind": "attack",
              "next": true
@@ -24544,9 +24836,8 @@
           "effects": [
            {
             "type": "ongoing",
-            "condition": "blood_venom",
             "applies_to": "target",
-            "duration": "instant",
+            "condition": "blood_venom",
             "turn_start_effects": [
              {
               "type": "damage",
@@ -24568,15 +24859,16 @@
           "label": "Marrow Venom",
           "effects": [
            {
-            "type": "speed",
+            "type": "state",
             "applies_to": "target",
-            "flat": -15,
+            "name": "marrow_venom",
+            "label": "Marrow Venom",
+            "speed_delta": -15,
             "duration": "until_end_of_your_next_turn"
            },
            {
             "type": "disadvantage",
             "applies_to": "target",
-            "on": "its next Strength or Dexterity saving throw",
             "roll_target": {
              "kind": "save",
              "next": true,
@@ -24781,7 +25073,8 @@
       ],
       "of": [
        "tianxia.subpath.body.hundred_venom_body.feature.venom_furnace",
-       "tianxia.subpath.body.hundred_venom_body.feature.three_sovereigns_at_war"
+       "tianxia.subpath.body.hundred_venom_body.feature.three_sovereigns_at_war",
+       "tianxia.subpath.body.hundred_venom_body.feature.poisoned_body_poisoned_world"
       ],
       "count": "all"
      },
@@ -24859,7 +25152,8 @@
     "kind": "save_advantage",
     "against": [
      "poisoned",
-     "sickened"
+     "sickened",
+     "disease"
     ]
    },
    {
@@ -24952,7 +25246,8 @@
        "kind": "save_advantage",
        "against": [
         "poisoned",
-        "sickened"
+        "sickened",
+        "disease"
        ]
       },
       {
@@ -25418,7 +25713,9 @@
     "on": "self",
     "to": "actor",
     "melee": true,
-    "by_within_ft": "reach"
+    "by_within_ft": "reach",
+    "limit": "once_per_round",
+    "once_group": "bell_strike"
    },
    {
     "type": "on_event",
@@ -25498,7 +25795,9 @@
     "cause": "stamina_guard",
     "to_zero": true,
     "melee": true,
-    "to": "attacker"
+    "to": "attacker",
+    "limit": "once_per_round",
+    "once_group": "bell_strike"
    }
   ]
  },
@@ -27229,9 +27528,8 @@
       "type": "release_grapple"
      },
      {
-      "type": "forced_movement",
+      "type": "directed_forced_movement",
       "applies_to": "target",
-      "direction": "away",
       "distance_ft": 15,
       "on_collision": [
        {
@@ -27262,7 +27560,8 @@
          }
         ]
        }
-      ]
+      ],
+      "optional_distance_ft": true
      },
      {
       "type": "condition",
@@ -28661,7 +28960,7 @@
       "effects": [
        {
         "type": "choose_effects",
-        "name": "Flowing Blade Stance",
+        "name": "Sword Draws Before Thought",
         "count": 1,
         "options": [
          {
@@ -28964,17 +29263,46 @@
           "type": "extra_targets",
           "who": "hostile",
           "count": 1,
-          "range_ft": 5,
+          "range_ft": "reach",
           "effects": [
            {
-            "type": "attack",
-            "attack_kind": "cultivation_melee",
-            "strike_with": "weapon",
+            "type": "choose_effects",
+            "name": "Sword Draws Before Thought",
             "count": 1,
-            "on_hit": [
+            "options": [
              {
-              "type": "damage",
-              "weapon_damage": true
+              "label": "Unarmed Strike",
+              "effects": [
+               {
+                "type": "attack",
+                "attack_kind": "unarmed",
+                "strike_with": "unarmed",
+                "count": 1,
+                "on_hit": [
+                 {
+                  "type": "damage",
+                  "weapon_damage": true
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "label": "Your blade",
+              "effects": [
+               {
+                "type": "attack",
+                "attack_kind": "cultivation_melee",
+                "strike_with": "blade",
+                "count": 1,
+                "on_hit": [
+                 {
+                  "type": "damage",
+                  "weapon_damage": true
+                 }
+                ]
+               }
+              ]
              }
             ]
            }
@@ -29059,7 +29387,13 @@
      "force",
      "slashing"
     ],
-    "applies_to": "area"
+    "applies_to": "area",
+    "weapon_types": {
+     "blade": [
+      "force",
+      "slashing"
+     ]
+    }
    },
    {
     "applies_to": "self",
@@ -30751,6 +31085,20 @@
       ]
      }
     ]
+   },
+   {
+    "of": [
+     "tianxia.subpath.body.nine_star_meridian_body.feature.falling_star_descent"
+    ],
+    "pay_with_areas": {
+     "area": "Reserved Star",
+     "replaces": "celestial_mark",
+     "waive": "stamina",
+     "landing_dice": {
+      "count": 26,
+      "sides": 10
+     }
+    }
    }
   ]
  },
@@ -30760,7 +31108,7 @@
    "trigger": null,
    "needs": [
     "nine_star_incarnation",
-    "standing reserved star"
+    "standing 3 reserved star"
    ]
   },
   "cost": [],
@@ -31484,10 +31832,22 @@
         "type": "extra_damage"
        },
        {
-        "type": "ac_bonus",
-        "applies_to": "self",
-        "flat": 1,
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Star-Lit",
         "duration": "until_start_of_next_turn"
+       },
+       {
+        "type": "state",
+        "name": "star_lit_guard",
+        "applies_to": "self",
+        "duration": "until_start_of_next_turn",
+        "rule": {
+         "ac_against": {
+          "marked": "Star-Lit",
+          "bonus": 1
+         }
+        }
        }
       ],
       "label": "+1 AC against it"
@@ -32413,6 +32773,25 @@
           "sight": false,
           "effects": [
            {
+            "type": "if_bloodied",
+            "applies_to": "target",
+            "effects": [
+             {
+              "type": "disadvantage",
+              "applies_to": "target",
+              "on": "its save against Demon Roar",
+              "roll_target": {
+               "kind": "save",
+               "next": true,
+               "abilities": [
+                "WIS"
+               ]
+              },
+              "duration": "until_end_of_turn"
+             }
+            ]
+           },
+           {
             "type": "save",
             "ability": "wis",
             "dc": "technique_save_dc",
@@ -32530,6 +32909,25 @@
     ],
     "foe_within_ft": 30,
     "foe_is": "bloodied"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "unarmed"
+    ],
+    "subject": "frightened",
+    "while": "crimson_oni",
+    "limit": "once_per_turn",
+    "once_group": "crimson_oni:crimson_oni_own_hit_temp_hp",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "2*pb"
+     }
+    ]
    }
   ],
   "options": []
@@ -32712,6 +33110,13 @@
          ]
         },
         {
+         "type": "state",
+         "name": "flame_wing",
+         "label": "Flame-Wing Rush",
+         "applies_to": "self",
+         "duration": "until_end_of_turn"
+        },
+        {
          "type": "choose_effects",
          "name": "Flame-Wing Rush",
          "count": 1,
@@ -32729,13 +33134,6 @@
           }
          ],
          "allow_decline": true
-        },
-        {
-         "type": "state",
-         "name": "flame_wing",
-         "label": "Flame-Wing Rush",
-         "applies_to": "self",
-         "duration": "until_end_of_turn"
         }
        ],
        "optional": true
@@ -32942,16 +33340,16 @@
           "formula": "key_ability_modifier"
          },
          {
-          "type": "movement",
-          "applies_to": "target",
-          "distance_ft": "half_speed",
-          "no_opportunity_attacks": true
-         },
-         {
           "type": "state",
           "applies_to": "target",
           "name": "flame_wing",
           "duration": "until_end_of_turn"
+         },
+         {
+          "type": "movement",
+          "applies_to": "target",
+          "distance_ft": "half_speed",
+          "no_opportunity_attacks": true
          }
         ],
         "prefer": "all"
@@ -34932,6 +35330,11 @@
       "duration": "instant"
      },
      {
+      "type": "rider_choose_area_recipients",
+      "hostile_only": true,
+      "applies_to": "area"
+     },
+     {
       "type": "save",
       "ability": "dex",
       "dc": "technique_save_dc",
@@ -35006,6 +35409,11 @@
     "distance_ft": 30,
     "on": "",
     "duration": "instant"
+   },
+   {
+    "type": "rider_choose_area_recipients",
+    "hostile_only": true,
+    "applies_to": "area"
    },
    {
     "type": "save",
@@ -38312,36 +38720,75 @@
       ],
       "effects": [
        {
-        "type": "state",
-        "applies_to": "self",
-        "name": "coil_7",
-        "duration": "until_removed"
-       },
-       {
-        "type": "save",
-        "ability": "str",
-        "dc": "technique_save_dc",
-        "applies_to": "target",
-        "on_fail": [
+        "type": "choose_effects",
+        "name": "Wind Around the Prey",
+        "count": 1,
+        "allow_decline": true,
+        "options": [
          {
-          "type": "condition",
-          "condition": "grappled",
-          "applies_to": "target",
-          "duration": "until_removed"
-         },
-         {
-          "type": "forced_movement",
-          "direction": "toward",
-          "distance_ft": 5,
-          "applies_to": "target"
-         },
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "formula": "key_ability_modifier",
-          "damage_types": [
-           "bludgeoning",
-           "force"
+          "label": "Open and Grapple",
+          "effects": [
+           {
+            "part_of": "tianxia.subpath.body.seven_coiled_serpent_spine.feature.first_and_second_coils",
+            "part": [
+             "upgrades",
+             3,
+             "set",
+             "effects",
+             0,
+             "effects",
+             0,
+             "options",
+             4,
+             "effects",
+             7
+            ]
+           },
+           {
+            "part_of": "tianxia.subpath.body.seven_coiled_serpent_spine.feature.first_and_second_coils",
+            "part": [
+             "upgrades",
+             3,
+             "set",
+             "effects",
+             0,
+             "effects",
+             0,
+             "options",
+             4,
+             "effects",
+             8
+            ]
+           },
+           {
+            "type": "save",
+            "ability": "str",
+            "dc": "technique_save_dc",
+            "applies_to": "target",
+            "on_fail": [
+             {
+              "type": "condition",
+              "condition": "grappled",
+              "applies_to": "target",
+              "duration": "until_removed"
+             },
+             {
+              "type": "forced_movement",
+              "direction": "toward",
+              "distance_ft": 5,
+              "applies_to": "target"
+             },
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "formula": "key_ability_modifier",
+              "damage_types": [
+               "bludgeoning",
+               "force"
+              ]
+             }
+            ]
+           }
           ]
          }
         ]
@@ -38514,6 +38961,32 @@
                  "next": true
                 },
                 "expires_on": "START_OF_TARGET_NEXT_TURN"
+               }
+              ],
+              "on_success": [
+               {
+                "type": "reaction_denied",
+                "applies_to": "target",
+                "expires_on": "START_OF_TARGET_NEXT_TURN"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "label": "Whisper only",
+            "effects": [
+             {
+              "type": "save",
+              "applies_to": "target",
+              "ability": "con",
+              "dc": "technique_save_dc",
+              "on_fail": [
+               {
+                "type": "condition",
+                "applies_to": "target",
+                "expires_on": "START_OF_TARGET_NEXT_TURN",
+                "condition": "silenced"
                }
               ],
               "on_success": [
@@ -38702,6 +39175,32 @@
                  "next": true
                 },
                 "expires_on": "START_OF_TARGET_NEXT_TURN"
+               }
+              ],
+              "on_success": [
+               {
+                "type": "reaction_denied",
+                "applies_to": "target",
+                "expires_on": "START_OF_TARGET_NEXT_TURN"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "label": "Whisper only",
+            "effects": [
+             {
+              "type": "save",
+              "applies_to": "target",
+              "ability": "con",
+              "dc": "technique_save_dc",
+              "on_fail": [
+               {
+                "type": "condition",
+                "applies_to": "target",
+                "expires_on": "START_OF_TARGET_NEXT_TURN",
+                "condition": "silenced"
                }
               ],
               "on_success": [
@@ -38969,6 +39468,32 @@
           "next": true
          },
          "expires_on": "START_OF_TARGET_NEXT_TURN"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Whisper only",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "expires_on": "START_OF_TARGET_NEXT_TURN",
+         "condition": "silenced"
         }
        ],
        "on_success": [
@@ -39982,6 +40507,19 @@
               "damage_types": [
                "slashing"
               ]
+             },
+             {
+              "type": "reaction_denied",
+              "applies_to": "target",
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 0,
+              "on": "",
+              "duration": "until_start_of_next_turn",
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
              }
             ],
             "on_success": [
@@ -40889,6 +41427,21 @@
          }
         ],
         "collision": "surface"
+       },
+       {
+        "type": "damage",
+        "collision": "surface",
+        "applies_to": "collided_surface",
+        "dice": {
+         "count": 7,
+         "sides": 8
+        },
+        "damage_types": [
+         "bludgeoning",
+         "force"
+        ],
+        "include_hit": true,
+        "breach_by_cl": true
        }
       ]
      }
@@ -43865,11 +44418,13 @@
           "dc": "technique_save_dc",
           "on_fail": [
            {
-            "type": "mark",
-            "mark": "Infested",
+            "type": "ongoing",
             "applies_to": "target",
-            "duration": {
-             "kind": "until_end_of_your_next_turn"
+            "condition": "infested",
+            "duration": "until_end_of_your_next_turn",
+            "repeat_save": {
+             "ability": "CON",
+             "when": "end"
             }
            }
           ],
@@ -44914,6 +45469,12 @@
      "reading": "Your Appraised Target moves, teleports, attacks, or activates a technique within 60 feet"
     },
     {
+     "kind": "teleported",
+     "range_ft": 60,
+     "requires_mark": "Appraised Target",
+     "reading": "Your Appraised Target moves, teleports, attacks, or activates a technique within 60 feet"
+    },
+    {
      "kind": "creature_d20",
      "range_ft": 60,
      "requires_mark": "Appraised Target",
@@ -45512,6 +46073,15 @@
             "applies_to": "target",
             "duration": {
              "kind": "one_minute"
+            }
+           },
+           {
+            "type": "ongoing",
+            "applies_to": "target",
+            "condition": "calamity_gazed",
+            "duration": "one_minute",
+            "rule": {
+             "no_invisible": true
             }
            },
            {
@@ -48338,8 +48908,7 @@
         "mark": "Remembered",
         "applies_to": "attacker",
         "duration": {
-         "kind": "minutes",
-         "amount": 1
+         "kind": "until_end_of_scene"
         }
        }
       ]
@@ -48572,8 +49141,7 @@
       "mark": "Remembered",
       "applies_to": "target",
       "duration": {
-       "kind": "minutes",
-       "amount": 1
+       "kind": "until_end_of_scene"
       }
      }
     ]
@@ -49802,7 +50370,8 @@
        "centered_on_self": true,
        "duration": {
         "kind": "until_start_of_your_next_turn"
-       }
+       },
+       "mark": "Reed copy"
       }
      },
      {
@@ -49838,6 +50407,75 @@
       ]
      }
     ]
+   },
+   {
+    "of": [
+     "tianxia.subpath.body.white_heron_crescent_body.feature.one_legged_guard"
+    ],
+    "set": {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "A creature within your weapon's reach makes a melee attack against you or a creature adjacent to you.",
+      "requirement": null,
+      "trigger_reading": [
+       {
+        "kind": "attacked",
+        "melee_only": true,
+        "where": {
+         "or_mark": "Reed copy",
+         "by_within_ft": "reach"
+        }
+       },
+       {
+        "kind": "ally_attacked",
+        "melee_only": true,
+        "where": {
+         "or_mark": "Reed copy",
+         "by_within_ft": "reach",
+         "within_ft": 5
+        }
+       }
+      ],
+      "trigger_qualifiers": {
+       "requires_resource": null,
+       "requires_zone_los": null,
+       "min_move_ft": 0,
+       "movement_measure": null,
+       "includes_self": true,
+       "reactor_hears": false,
+       "once": "round"
+      }
+     }
+    },
+    "first": [
+     {
+      "type": "origin_choice",
+      "area": "Reed copy"
+     }
+    ],
+    "attack": {
+     "on_hit": [
+      {
+       "type": "choose_effects",
+       "name": "Two Banks of the River",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Swap with the copy",
+         "while": "standing Reed copy",
+         "effects": [
+          {
+           "type": "swap_places",
+           "area": "Reed copy",
+           "applies_to": "protected"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
    }
   ]
  },

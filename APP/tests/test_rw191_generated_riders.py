@@ -188,7 +188,7 @@ def _fourfold_rise_prone(ability, action, tmp_path):
 
 RETYPED_RIDERS = [
     ("temporary Hit Points", GENTLE_KNIFE, "Gentle Knife: Take the Edge", _take_the_edge_temp_hp, 10),  # PB 6 + WIS 4
-    ("save Advantage", GENTLE_KNIFE, "Gentle Knife: Take the Edge", _take_the_edge_save_advantage, (["frightened"], True)),
+    ("save Advantage", GENTLE_KNIFE, "Gentle Knife: Take the Edge", _take_the_edge_save_advantage, (["frightened", "spiritual_pressure"], True)),
     ("self damage", GENTLE_KNIFE, "Gentle Knife: Take the Edge", _take_the_edge_self_damage, 6),  # Proficiency Bonus
     ("Prone on a failed save", EARTH_BEATS_ONCE, "The Earth Beats Once: Necrotic", _earth_beats_prone, True),
     ("healing lock", EARTH_BEATS_ONCE, "The Earth Beats Once: Necrotic", _earth_beats_healing_lock, 0),

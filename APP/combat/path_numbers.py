@@ -192,7 +192,7 @@ def paid_hit(ctx, target, kind):
         chosen = ctx.damage_cache.pop(asked) if asked in ctx.damage_cache else _ask_paid(ctx, target, row)
         if not chosen:
             continue
-        sub = ctx.on_hit_context(target, action=ctx.action, typed={**ctx.typed, 'numbers': {**ctx.numbers, 'cl': row['cl'], 'pb': row['pb']}}, damage_cache={}, effect_source=f"passive:{row['feature_id']}")
+        sub = ctx.on_hit_context(target, action=ctx.action, typed={**ctx.typed, 'numbers': {**ctx.numbers, 'cl': row['cl'], 'pb': row['pb']}}, damage_cache={"strike_group": kind}, effect_source=f"passive:{row['feature_id']}")
         option = next(option for option in row["options"] if option["label"] == chosen)
         from .hold_position import grappled_by
         trade = option.get("strike_damage")

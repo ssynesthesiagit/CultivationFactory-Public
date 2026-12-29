@@ -1477,7 +1477,7 @@ If the feature affects exactly one target, add your Proficiency Bonus to one dam
 
 ### Area Compression
 
-Reduce one printed area dimension by at least 5 feet. Add your Proficiency Bonus to one damage or healing roll against one target in the reduced area and subtract 1 from the first saving throw made against it.
+Reduce one printed area dimension by at least 5 feet. Add your Proficiency Bonus to its first damage or healing roll and increase its save DC by 1.
 
 ### Line Compression
 

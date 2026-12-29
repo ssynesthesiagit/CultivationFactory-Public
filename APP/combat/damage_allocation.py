@@ -18,7 +18,7 @@ def scope(ctx, row):
 
 
 def allocation_scope(ctx, row):
-    if row.get("type") == "damage" and row.get("bypass_temporary_hp") is True:
+    if row.get("type") in ("damage", "extra_damage") and row.get("bypass_temporary_hp") is True:
         return scope(ctx, row)
     return None
 

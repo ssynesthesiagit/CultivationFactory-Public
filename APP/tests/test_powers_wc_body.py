@@ -368,3 +368,25 @@ def test_second_hook_only_locks_a_hold_just_won_by_trading_first_strike_dice():
         with picking('only your ability modifier'):
             fight.me_hits()
         assert any(c.condition_id == 'condition:typed.restrained' for c in fight.foe.conditions.values()) == (not held)
+
+
+def test_a_reserved_star_replaces_one_mark_and_waives_stamina_only_on_landing():
+    f = owns("nine_star_meridian_body", "orbital_body", "a_star_in_reserve", "falling_star_descent", cl=23)
+    f.me.resources["resource:named.celestial_mark"] = 3
+    start = f.me.position
+    with picking("Leave a star"):
+        f.foe_hits(20)
+    assert f.pool("celestial_mark") == 2
+    assert f.me.position != start
+    aim(f, "Falling-Star Descent: Land", start.x, start.y)
+    assert f.me.position == start and not zones.owned(f.e, f.me, "Reserved Star")
+    assert f.pool("stamina") == 12 and not f.pool("celestial_mark")
+    assert any(len(roll.dice) == 26 for roll in f.e.rolls)
+
+
+def test_a_surface_takes_the_strike_and_fracture_but_not_the_creatures_collision_bonus():
+    f = owns("stone_fist", "overwhelming_blow", "find_the_mortar", "breaking_fist", cl=23)
+    wall(f, 5, 500)
+    f.me_hits()
+    strike, fracture = [r.total for r in f.e.rolls if r.reason.startswith("DAMAGE:")]
+    assert f.e.state.objects["wall6"].current_hp == 500 - 2 * strike - fracture

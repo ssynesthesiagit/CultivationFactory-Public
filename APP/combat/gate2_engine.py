@@ -413,7 +413,7 @@ def move_typed_area(ctx: Any, eff: dict[str, Any]) -> None:
     moved = ctx.damage_cache.setdefault("areas_moved", [])
     if eff.get("another"):  # "move up to three Stones": each of them once
         mine = [area for area in mine if area.zone_id not in moved]
-    feet = int(eff.get("distance_ft") or 0)
+    feet = engine.grid.distance_ft(mine[0].center, ctx.target.position) if mine and eff.get("beside") == "center" else int(eff.get("distance_ft") or 0)
     if not mine or feet <= 0:
         if ctx.typed.get("effects") == [eff]:  # nothing else happens either
             ctx.rider(f"{ctx.action.display_name}: you have no area of that kind to move.")
@@ -447,7 +447,8 @@ def move_typed_area(ctx: Any, eff: dict[str, Any]) -> None:
         cells = [cell for cell in cells if (cell.x, cell.y) not in taken]
     if eff.get("beside"):
         body = engine._actor_cells(ctx.target)
-        cells = [cell for cell in cells if engine.grid.distance_between_cell_sets_ft({(cell.x, cell.y)}, body) == 5][:1]
+        gap = 0 if eff["beside"] == "center" else 5
+        cells = [cell for cell in cells if engine.grid.distance_between_cell_sets_ft({(cell.x, cell.y)}, body) == gap][:1]
     if not cells:
         ctx.rider(f"{ctx.action.display_name}: there is nowhere within {feet} feet to move that area to.")
         return
@@ -2052,6 +2053,9 @@ class Gate2Engine:
                 yield origin
 
     def _action_candidates_at_origin(self, actor: ActorState, action: ActionDefinition, *, intent=None) -> list[LegalCandidate]:
+        loan = (action.parameters.get("typed") or {}).get("lent")
+        if actor.entity_id != action.owner_id and isinstance(loan, dict) and loan.get("summon"):
+            action = action.model_copy(update={"range_ft": loan["range_ft"]})
         with scope(self, actor, action), aiming(self, actor, action):
             return self._action_candidates_impl(actor, action, intent=intent)
 
@@ -3864,7 +3868,7 @@ class Gate2Engine:
             from .typed_reactions import on_own_event
             on_own_event(self, actor, None, "losing_concentration")
             failed = self._typed_roll_outcome.pop(actor.entity_id, None) != "success"
-        if failed:
+        if failed and not concentration.upkeep(self, actor, failed=True):
             self._end_concentration(actor,"FAILED_DAMAGE_CHECK")
 
     # ------------------------------------------------------------------

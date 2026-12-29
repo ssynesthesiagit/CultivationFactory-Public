@@ -316,7 +316,7 @@ def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, contex
         return False
     if row.get("except_against") and set(row["except_against"]) & set(context["named"]):
         return False
-    if row.get("skills") and str(context["skill"] or "").lower() not in row["skills"]:
+    if row.get("skills") and context["kind"] == "check" and str(context["skill"] or "").lower() not in row["skills"]:
         return False
     source = _typed(engine, context["source_id"])
     if row.get("where") and not event_filters.fits(engine, actor, row["where"], {"subject": roller, "typed": source}):
@@ -379,6 +379,9 @@ def _qualifies(engine: Any, actor: Any, row: dict[str, Any], roller: Any, contex
     result = succeeded(engine, context, roll)
     if row["op"] == "none":
         if not result:
+            return False
+    elif row["when"] == "can_crit":
+        if not roll.natural_result < (context["spec"] or {}).get("critical_threshold", 20) <= 20:
             return False
     elif row["when"] == "natural":
         if roll.natural_result != (1 if friend else 20):
@@ -487,6 +490,10 @@ def _changed(engine: Any, actor: Any, row: dict[str, Any], bonus: int, context: 
         die = _kept(actor, row, friend)[1] if row.get("stored") else row.get("value", 10)
         roll = roll.model_copy(update={"natural_result": min(19, max(2, die)), "total": die + roll.modifier})
     if op == "succeed":
+        if context["kind"] == "attack":
+            threshold = (context["spec"] or {}).get("critical_threshold", 20)
+            if friend and roll.natural_result == 1 or not friend and roll.natural_result >= threshold:
+                roll = roll.model_copy(update={"natural_result": 2 if friend else 1})
         short = context["ac" if context["kind"] == "attack" else "dc"] - roll.total
         return _shifted(roll, max(0, short) if friend else min(0, short - 1))
     if op == "set" and not row.get("stored") and row["when"] != "before":

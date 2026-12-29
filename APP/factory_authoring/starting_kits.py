@@ -21,7 +21,7 @@ from app.core import FoundryError
 APP_ROOT = Path(__file__).resolve().parents[1]
 KIT_AUTHORITY_PATH = "authority/Tianxia_Starting_Kit_Authority_R1.json"
 CATALOG_PATH = "authority/Tianxia_Mundane_Equipment_Catalog_R1.json"
-CATALOG_SHA256 = "ba64bf85f2ba37e2208952a11d61a71ac1b12a9b2f1d6808d50f50619a0ec039"
+CATALOG_SHA256 = "ad190c1df66fcb3ddba9c3a2d9463df65339544272075326fea33e4083aac4b7"
 PATH_OPTIONS = ("option_a", "option_b")
 _UNIT_CC = {"CC": 1, "ST": 10, "GT": 100}
 

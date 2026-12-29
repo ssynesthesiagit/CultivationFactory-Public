@@ -270,9 +270,9 @@
    "source": {
     "line_end": 503,
     "line_start": 503,
-    "section_sha256": "7fb99e8bea657295edada06fcbc12c3dd86748036ee5598cf2d15c8dd9671bed"
+    "section_sha256": "8e416f881072b34499fec886fd038586b68165500d9d88a30ec8d90c7c7fccea"
    },
-   "text": "At the end of each Short or Long Rest, choose acid, cold, fire, lightning, or poison. You have Resistance to that type, and when you take damage of that type, you can change it to another type from the list before applying Resistance."
+   "text": "After each Short or Long Rest, or when you roll Initiative, choose acid, cold, fire, lightning, or poison and gain Resistance to it. As a Reaction, reduce damage of any of these types by your PB. Outside combat, you may change your chosen type to another of them before Resistance."
   },
   {
    "aspect_influences": [],
@@ -1284,9 +1284,9 @@
    "source": {
     "line_end": 618,
     "line_start": 618,
-    "section_sha256": "5335a959860df257a1b2787ee7b0abfd1acb18f1005d9b7ee8210fe07b46c14a"
+    "section_sha256": "555c6882aceacff2226e8582e4776bc6f264b76891be2314ab0d33e04de0123d"
    },
-   "text": "The shield has 3 Turning charges and regains 1 charge after a Long Rest. When a line, cone, or ranged attack would affect you, use your Reaction and expend 1 charge. You gain Total Cover against that effect until it resolves. If it is a line or ranged attack, choose a new legal direction or target for the effect from your space."
+   "text": "The shield has 3 Turning charges and regains 1 charge after a Long Rest. Use your Reaction and expend 1 charge to do one of these: turn a ranged hit on you against a foe within that attack's range; gain Total Cover against a cone; or stop a line that would strike you, so that it strikes nobody."
   },
   {
    "aspect_influences": [],
@@ -2395,11 +2395,11 @@
  "sources": {
   "bible_book6": {
    "path": "authority/bible/06_treasury_and_armory/02_custom_forging_and_materials.md",
-   "sha256": "af75887d3a365d8c89ca722b415b833651917f8bdc245ff7e9c7c2f2ec10fae0"
+   "sha256": "eb0601cc16cb4eb07d7759354b288ee293cfa36547878476e8486e11fddfcdcc"
   },
   "catalog": {
    "path": "authority/Tianxia_Mundane_Equipment_Catalog_R1.json",
-   "sha256": "ba64bf85f2ba37e2208952a11d61a71ac1b12a9b2f1d6808d50f50619a0ec039"
+   "sha256": "ad190c1df66fcb3ddba9c3a2d9463df65339544272075326fea33e4083aac4b7"
   }
  }
 }

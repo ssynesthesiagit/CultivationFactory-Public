@@ -844,7 +844,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.subpath.qi.saber_wind_cultivator.feature.ride_the_crescent",
       "name": "Ride the Crescent",
-      "text": "CL23 — Ride the Crescent\nWhen Cutting Through the Crowd returns Gale Momentum, you may spend it immediately to move to any open space along the cone’s far edge without provoking Opportunity Attacks. You may pull one enemy pushed by Crescent Release into an open space within your saber’s reach."
+      "text": "CL23 — Ride the Crescent\nWhen Cutting Through the Crowd returns Gale Momentum, you may spend it immediately to move up to 15 feet without provoking Opportunity Attacks. You may then pull one enemy within 20 feet up to 15 feet toward you."
     },
     {
       "source": "tianxia.subpath.qi.saber_wind_cultivator.feature.turn_at_the_hundredth_step",
@@ -1420,9 +1420,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Gentle Offering Method: Giving a genuine Offering during a Short Rest reduces Bond Strain by 1 (-2 once per Long Rest for a deeply meaningful Offering)."
     },
     {
-      "source": "tianxia.subpath.qi.shugenja.feature.an_offering_of_ground",
-      "name": "An Offering of Ground",
-      "text": "CL23 — An Offering of Ground\nYour Elemental Prayer leaves a 15-foot-radius circle of your Patron’s terrain beneath its target until the end of your next turn, even on a miss or successful save. From inside the circle you may choose two different effects of Patron Spirit’s Favor for its usual price."
+      "source": "tianxia.talent.spirit_companions.an_offering_of_breath",
+      "name": "An Offering of Breath",
+      "text": "An Offering of Breath (Void Realm, CL 21+)\nBonus Action\nRange: 60 ft\nCost: 6 CP\nReduce Bond Strain by 1. One of your spirits in range regains 6d10 HP. If you host the spirit, regain those HP yourself. You may immediately Manifest the Spirit Nature for free with one of its Simple Expressions."
     }
   ],
   "Old Light": [
@@ -1448,7 +1448,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.subpath.qi.tribulation_vessel.feature.walking_tribulation",
       "name": "Walking Tribulation",
-      "text": "CL18 — Walking Tribulation\nBonus Action\nDuration: 1 minute\nCost: 8 Qi\nLimit: Once per scene\nYou become a mobile convergence of preserved calamities.\nWhen activated, gain three overflow Calamity Charges. These Charges:\n- May exceed your normal maximum.\n- May be any types you choose from calamities you have previously survived.\n- Disappear when the transformation ends.\nFor the duration:\n- Gain Resistance to Acid, Cold, Fire, Lightning, and Thunder damage.\n- Gain Resistance to Bludgeoning, Piercing, and Slashing damage from environmental hazards and cultivation techniques.\n- You may gain Calamity Charges twice per round when they come from different triggering events.\n- Spending one Charge grants two different normal or typed benefits.\n- Furnace Response costs 1 Charge instead of 2 once per round.\n- Tribulation Release costs 0 Qi once per turn.\n- Tribulation Release may originate from any point within 30 feet of you.\nCalamity Aura\nA hostile creature makes a Dexterity saving throw when it:\n- Enters a space within 15 feet of you for the first time during a turn.\n- Starts its turn within 15 feet of you.\nA creature is affected once per turn.\nChoose one damage type represented by a Charge you currently possess.\nFailed Save:\n- 3d8 selected damage.\n- Apply one associated Calamity secondary effect from Tribulation Release.\nSuccessful Save:\n- Half damage.\n- No secondary effect.\nHeaven Strikes Twice\nOnce during the activation, when a creature succeeds on a saving throw against your Tribulation Release, force it to repeat the saving throw.\nIt must use the new result.\nThis is not a reroll granted by luck. It is a second descending wave of the stored tribulation.\nVessel Breaks Before the Calamity\nIf Walking Tribulation ends while you have four or more unspent overflow or normal Charges:\n- Take 1d8 Force damage per unspent Charge beyond three.\n- This damage cannot be reduced by Tribulation Vessel features.\nAll overflow Charges then disappear.\nNormal Charges remain, up to your normal maximum."
+      "text": "CL18 — Walking Tribulation\nBonus Action\nDuration: 1 minute\nCost: 8 Qi\nLimit: Once per scene\nYou become a mobile convergence of preserved calamities.\nWhen activated, gain three overflow Calamity Charges. These Charges:\n- May exceed your normal maximum.\n- May be any types you choose from calamities you have previously survived.\n- Disappear when the transformation ends.\nFor the duration:\n- Gain Resistance to Acid, Cold, Fire, Lightning, and Thunder damage.\n- Gain Resistance to Bludgeoning, Piercing, and Slashing damage.\n- You may gain Calamity Charges twice per round when they come from different triggering events.\n- Spending one Charge grants two different normal or typed benefits.\n- Furnace Response costs 1 Charge instead of 2 once per round.\n- Tribulation Release costs 0 Qi once per turn.\n- Tribulation Release may originate from any point within 30 feet of you.\nCalamity Aura\nA hostile creature makes a Dexterity saving throw when it:\n- Enters a space within 15 feet of you for the first time during a turn.\n- Starts its turn within 15 feet of you.\nA creature is affected once per turn.\nChoose one damage type represented by a Charge you currently possess.\nFailed Save:\n- 3d8 selected damage.\n- Apply one associated Calamity secondary effect from Tribulation Release.\nSuccessful Save:\n- Half damage.\n- No secondary effect.\nHeaven Strikes Twice\nOnce during the activation, when a creature succeeds on a saving throw against your Tribulation Release, force it to repeat the saving throw.\nIt must use the new result.\nThis is not a reroll granted by luck. It is a second descending wave of the stored tribulation.\nVessel Breaks Before the Calamity\nIf Walking Tribulation ends while you have four or more unspent overflow or normal Charges:\n- Take 1d8 Force damage per unspent Charge beyond three.\n- This damage cannot be reduced by Tribulation Vessel features.\nAll overflow Charges then disappear.\nNormal Charges remain, up to your normal maximum."
     }
   ],
   "Overkindled Mark": [
@@ -2261,7 +2261,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.subpath.qi.dragon_vein_geomancer.feature.lay_the_road_as_you_go",
       "name": "Lay the Road as You Go",
-      "text": "CL23 — Lay the Road as You Go\nWhen you use Dragon-Road Passage, you may place a new Vein Anchor on a visible stable surface within 120 feet of your departure Anchor for 1 Qi as part of the passage. It joins your active Dragon-Vein Network immediately. If Connected, it can serve as your destination."
+      "text": "CL23 — Lay the Road as You Go\nOnce per turn while within 5 feet of your Anchor, spend 1 Qi and no action to place a Vein Anchor on a visible stable surface within 125 feet of you. It joins your active Dragon-Vein Network at once and stays. If Connected, it can be your destination for Dragon-Road Passage."
     },
     {
       "source": "tianxia.subpath.qi.dragon_vein_geomancer.feature.dragon_road_passage",

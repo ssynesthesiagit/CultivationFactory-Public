@@ -41,8 +41,8 @@ def source(f, aspect):
                 if a.owner_id == ME and typed_reactions._typed(f.e, a.source_definition_id).get("aspect") == aspect)
 
 
-def publish(f, kind, src):
-    typed_reactions.on_event(f.e, {"kind": kind, "actor": f.me, "subject": f.foe, "source_id": src, "amount": 2, "spent": [QI]})
+def publish(f, kind, src, spent=QI):
+    typed_reactions.on_event(f.e, {"kind": kind, "actor": f.me, "subject": f.foe, "source_id": src, "amount": 2, "spent": [spent]})
 
 
 TELEPORT = [{"type": "teleport", "applies_to": "target", "distance_ft": 10}]
@@ -81,8 +81,9 @@ def test_paid_technique_answers_once_a_turn_and_only_for_its_aspect(iid, aspect,
     if aspect:
         publish(f, "technique_paid", "action:none")
         assert f.me.temporary_hp == 0
-    publish(f, "technique_paid", own)
-    publish(f, "technique_paid", own)
+    spent = STAMINA if aspect == "tianxia.aspect.blood" else QI
+    publish(f, "technique_paid", own, spent)
+    publish(f, "technique_paid", own, spent)
     assert f.me.temporary_hp == thp
     assert sum(e.payload["distance_ft"] for e in f.e.events[start:] if e.event_type == "MOVEMENT_GRANTED") == moved
 

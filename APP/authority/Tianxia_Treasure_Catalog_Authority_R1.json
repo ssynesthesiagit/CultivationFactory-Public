@@ -1587,7 +1587,7 @@
     "Formation Kit",
     "Combat Array"
    ],
-   "text": "Throw three flags and an Eye to create a 10-foot-radius array centered on a point within 30 feet for 1 minute. The Eye has AC 13 and 15 Hit Points.\nA hostile creature entering the area for the first time on a turn or starting its turn there makes a DC 13 Strength saving throw.\nOn a failed save, its Speed becomes 0 until the start of its next turn. On a successful save, the area is Difficult Terrain for it until then."
+   "text": "Throw three flags and an Eye to create a 10-foot-radius array centered on a point within 30 feet for 1 minute. The Eye has AC 13 and 15 Hit Points.\nA hostile creature entering the area for the first time on a turn or starting its turn there makes a DC 13 Strength saving throw.\nUntil the start of its next turn, its Speed is 0 on a failed save or halved on a success."
   },
   {
    "activation": "10-minute Setup",

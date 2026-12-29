@@ -159,6 +159,8 @@ def bound(parts, mechanics, features):
                     hit.clear()
                     hit.update(type="if_state", names=[name], applies_to="self", effects=[{**old, "dice": raised}, *extra], otherwise=[old])
         _gate(record["activation"], "needs", state + " struck" if _own_strike(answered, key) else state)
+        for answer in record.get("answers") or []:
+            _gate(answer["activation"], "needs", state)
         for option in record.get("options") or []:
             _gate(option, "needs", state)
         for effect in record["effects"]:

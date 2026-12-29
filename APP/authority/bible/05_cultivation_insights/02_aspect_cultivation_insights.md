@@ -79,7 +79,7 @@ Once per scene, when you roll initiative, you may create one Light Current cente
 
 **Ability Increase (Level Selection):** Increase your Dexterity, Wisdom, or Intelligence score by 1, to the maximum allowed by your current Realm.
 
-When you activate Court of the Four Winds, choose one allied creature. That creature may ignore the first instance of Difficult Terrain created by your Air talents each round.
+When you activate Court of the Four Winds, choose one ally. For 1 minute, that ally ignores Difficult Terrain from your Air talents.
 
 In addition, when a hostile creature fails a saving throw against one of your Air talents inside the court, you may move one Current 10 feet.
 
@@ -1881,7 +1881,7 @@ If you successfully treat at least three creatures suffering from the same disea
 
 When you use Empathic Transfer and legally accept an affliction, gain Temporary Hit Points equal to `your Body Refining key ability modifier + your Proficiency Bonus` after the transfer resolves.
 
-Record the transferred affliction. These Temporary Hit Points can absorb only damage or Hit Point loss caused directly by that recorded affliction. They cannot absorb unrelated attacks, costs, maximum-Hit-Point loss, or a different affliction, and expire when the recorded affliction ends.
+Record the transferred affliction. These Temporary Hit Points absorb any damage, even after the affliction ends. Outside combat, they also absorb Hit Point loss caused by that affliction.
 
 ### Pulse-Thread Memory
 **Prerequisite:** Way of Life. · **Ability Bonus (+1):** Wisdom, Constitution, Charisma
@@ -2084,7 +2084,7 @@ You can restrain your most destructive terrain.
 
 When creating Molten Terrain, choose a number of creatures up to your Proficiency Bonus.
 
-Those creatures ignore the first damage roll from that terrain before the start of your next turn.
+That Molten Terrain deals them no damage before the start of your next turn.
 
 In addition, when a Magma talent would ignite ordinary unattended objects, you may exclude one 10-foot area from incidental ignition.
 
@@ -2873,7 +2873,7 @@ Once per scene, when the trigger occurs and your Readied Snipe Shot hits, you ma
 
 When using Bouncing Shot, you may choose the bounced surface after making the attack roll but before knowing whether the attack hits.
 
-Once per scene, if a Bouncing Shot misses, you may make a Scoot Shot against one unattended Tiny object within 10 feet of the missed target.
+Once per scene, if a Bouncing Shot misses, regain your Martial Focus. Outside combat, you may instead make a Scoot Shot against one unattended Tiny object within 10 feet of the missed target.
 
 ### Spotter’s Thread
 **Prerequisite:** Way of the Sniper, CL 6+ · **Ability Bonus (+1):** Dexterity, Wisdom, Intelligence
@@ -3885,7 +3885,7 @@ If you miss with your Conduit Weapon by 1 or 2, you may choose to deal no damage
 
 **Ability Increase (Level Selection):** Increase your Strength, Dexterity, or Constitution score by 1, to the maximum allowed by your current Realm.
 
-Once per scene, when a failed attack with your Conduit Weapon would trigger a printed backlash, overdraw, dropped-weapon consequence, or Conduit Strain increase, reduce one numerical consequence by one step:
+Once per scene, do one of these: when you miss with a weapon attack, gain Temporary Hit Points equal to your Proficiency Bonus; or, when a failed attack with your Conduit Weapon has a printed consequence, soften it by one step:
 
 - reduce damage by one damage die;
 - reduce forced movement by 5 feet;

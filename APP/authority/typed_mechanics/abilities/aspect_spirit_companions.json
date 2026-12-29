@@ -374,18 +374,15 @@
     }
    },
    {
-    "type": "extra_targets",
-    "who": "hostile",
-    "range_ft": 60,
-    "count": 1,
-    "allow_decline": true,
-    "effects": [
-     {
-      "type": "use_now",
-      "of": "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE",
-      "free": true
-     }
-    ]
+    "type": "cast_technique",
+    "name": "Manifest the Spirit Nature",
+    "of": [
+     "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE"
+    ],
+    "realms": [
+     "base"
+    ],
+    "paid": true
    }
   ],
   "options": []

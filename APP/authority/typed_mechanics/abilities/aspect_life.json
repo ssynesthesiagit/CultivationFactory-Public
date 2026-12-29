@@ -1985,7 +1985,8 @@
           "duration": {
            "kind": "until_removed"
           },
-          "exclude_self": true
+          "exclude_self": true,
+          "outside_limit": true
          }
         ]
        }
@@ -1998,7 +1999,8 @@
       "duration": {
        "kind": "until_removed"
       },
-      "exclude_self": true
+      "exclude_self": true,
+      "outside_limit": true
      }
     ]
    },
@@ -2096,7 +2098,8 @@
           "duration": {
            "kind": "until_removed"
           },
-          "exclude_self": true
+          "exclude_self": true,
+          "outside_limit": true
          }
         ]
        }
@@ -2109,7 +2112,8 @@
       "duration": {
        "kind": "until_removed"
       },
-      "exclude_self": true
+      "exclude_self": true,
+      "outside_limit": true
      },
      {
       "type": "state",
@@ -3857,7 +3861,8 @@
         "applies_to": "allies_in_area",
         "duration": {
          "kind": "concentration"
-        }
+        },
+        "outside_limit": true
        }
       ]
      }
@@ -3869,7 +3874,8 @@
     "applies_to": "allies_in_area",
     "duration": {
      "kind": "concentration"
-    }
+    },
+    "outside_limit": true
    },
    {
     "type": "state",

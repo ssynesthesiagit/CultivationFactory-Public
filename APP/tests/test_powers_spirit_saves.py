@@ -51,8 +51,18 @@ def test_save_or_obey(ability, button, price, condition):
     for die, lands in ((1, True), (20, False)):
         f = spirit(ability)
         script(f.e, (die,))
-        press(f, button, None if button.startswith("Edict") else FOE)
+        if button.startswith("Edict"):
+            f.foe.display_name = "Chosen enemy"
+            with picking(f.foe.display_name):
+                press(f, button)
+        else:
+            press(f, button, FOE)
         assert f.me.resources[RES] == 30 - price
+        if button.startswith("Commanding Voice"):
+            from combat.typed_reactions import on_turn_start
+            assert not has(f.foe, condition)
+            f.e.state.current_actor_id = FOE
+            on_turn_start(f.e, f.foe)
         assert has(f.foe, condition) is lands
         assert not has(f.ally, condition)
 

@@ -208,3 +208,16 @@ def test_a_held_technique_is_paid_in_qi_and_the_master_only_in_its_state():
     use(e, "Transcendent Synthesis")
     turn(e)
     assert "Firebird Avatar" in names()
+
+
+def test_a_saber_hit_before_the_move_keeps_its_target_for_the_cut():
+    from tests.test_powers_zi import DAO
+    from tests.foundation_fight import picking
+    f = Fight(["tianxia.subpath.qi.saber_wind_cultivator.feature.saber_conduction"], cl=33, kit=DAO, qi=20)
+    momentum = "resource:named.gale_momentum"
+    original = f.foe.position
+    f.me_hits("Dao (Saber / Broadsword) attack")
+    assert not f.me.resources[momentum]
+    with picking("Push it"):
+        f.me_uses("Move to 3,4")
+    assert f.me.resources[momentum] == 1 and f.foe.position != original

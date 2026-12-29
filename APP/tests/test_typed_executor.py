@@ -5598,8 +5598,8 @@ def test_riderret7_retyped_row_blocks_do_what_the_printed_clause_says():
 
 def test_retype111_roll_mode_rows_do_what_the_printed_clause_says():
     # RETYPE111 (roll_modes_bonuses pattern): rows retyped from GM rider text to
-    # existing engine kinds. Venom Furnace's disease half joins its save_advantage
-    # passive as the sickened tag; Spirit-Lock Array's transport lock becomes the
+    # existing engine kinds. Venom Furnace covers both disease and Sickened;
+    # Spirit-Lock Array's transport lock becomes the
     # formation_spirit_locked condition its owner's Sealing Gate adds to a failed save.
     numbers = {"pb": 6, "key_mod": 4, "save_dc": 15, "cl": 5}
 
@@ -5609,13 +5609,11 @@ def test_retype111_roll_mode_rows_do_what_the_printed_clause_says():
     assert not [r for r in mechanic["effects"] if r["type"] == "check_against"]
 
     # Venom Furnace (Body Compendium, Hundred-Venom Body CL3): "Advantage on saving
-    # throws against Poisoned and disease." Poisoned was typed; disease rides the
-    # same passive as the sickened tag (the game's disease condition), narrower
-    # token-only infection saves stay named in the row's remaining rider.
+    # throws against Poisoned and disease."
     mechanic_id = "tianxia.subpath.body.hundred_venom_body.feature.venom_furnace"
     mechanic = _rr7_mechanic(mechanic_id)
     row = next(r for r in mechanic["effects"] if r.get("kind") == "save_advantage")
-    assert row["against"] == ["poisoned", "sickened"]
+    assert row["against"] == ["poisoned", "sickened", "disease"]
     from combat import path_numbers
 
     info = {"owned_ids": [mechanic_id], "mechanics": {mechanic_id: mechanic}, "pb": 6,
@@ -5624,6 +5622,7 @@ def test_retype111_roll_mode_rows_do_what_the_printed_clause_says():
     engine, actor, foe, _, action, typed = _rr7_engine(numbers, "RETYPE111-VENOM")
     engine.typed_passive_rows[actor.entity_id] = info["passives"]
     ctx = SimpleNamespace(engine=engine)
+    assert path_numbers.save_mode(ctx, actor, "CON", {"disease"}) == {"bonus": 0, "modes": ["ADVANTAGE"]}
     assert path_numbers.save_mode(ctx, actor, "CON", {"sickened"}) == {"bonus": 0, "modes": ["ADVANTAGE"]}
     assert path_numbers.save_mode(ctx, actor, "CON", {"poisoned"}) == {"bonus": 0, "modes": ["ADVANTAGE"]}
     assert path_numbers.save_mode(ctx, actor, "CON", {"frightened"}) is None
@@ -6877,10 +6876,10 @@ def test_retype176_unspoken_intention_success_branch_is_typed_save_with_spiritua
     assert [o["label"].split(":")[0].split()[0] for o in saves[0]["on_fail"][0]["options"]] == ["Strike", "Strike", "Advance", "Withdraw", "Invoke", "Hold", "No"], mechanic_id
     menus = _named_c_rows(mechanics, mechanic_id, "menu")
     assert len(menus) == 1 and menus[0]["id"] == "spiritual_pressure", mechanic_id
-    assert menus[0]["options"] == ["Heavy Soul", "Stilled Intent", "Shaken Purpose", "Repelled Heart"], mechanic_id
+    assert menus[0]["options"] == ["Heavy Soul", "Stilled Intent", "Shaken Purpose", "Repelled Heart", "Opened Spirit"], mechanic_id
     for kind in ("speed", "reaction_denied", "disadvantage", "held_at_distance"):
         options = [r for r in saves[0]["on_success"] if r["type"] == kind]
-        assert len(options) == 1 and options[0]["menu"] == "spiritual_pressure" and options[0]["option"], (mechanic_id, kind)
+        assert len(options) == (2 if kind == "disadvantage" else 1) and all(o["menu"] == "spiritual_pressure" and o["option"] for o in options), (mechanic_id, kind)
     rules_text = json.loads((ROOT / "authority" / "typed_mechanics" / "rules_text.json")
                             .read_text(encoding="utf-8"))
     printed = rules_text[mechanic_id]

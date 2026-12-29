@@ -927,6 +927,33 @@ def object_attack(ctx: Any, eff: dict[str, Any]) -> None:
     ctx.rider("An object attack needs an object to aim at.")
 
 
+def impact(ctx, cell, row):
+    """A shove into a destructible surface can carry the striking blow through to it."""
+    from .effect_cover import WallSection, section_at
+    from .typed_executor import damage_roll
+    from .unmaking import cultivation_level
+
+    wall = section_at(ctx.engine, cell)
+    obj = WallSection(*wall) if wall else next((o for o in ctx.engine.state.objects.values()
+        if not o.destroyed and o.current_hp and o.position == cell), None)
+    if obj is None:
+        return
+    maker = ctx.engine.state.actors.get(wall[0].owner_id) if wall else None
+    breach = row.get("breach_by_cl") and (not maker or cultivation_level(ctx.engine, maker) <= ctx.numbers["cl"])
+    packets = []
+    if row.get("include_hit"):
+        strike = {"object_weapon_group": ctx.damage_cache["strike_group"], "object_melee": True}
+        multiplier = max((r["multiplier"] for r in _rows(ctx.engine, ctx.actor.entity_id, "attack")
+                          if r.get("multiplier") and _mine(r, obj, ctx.actor, strike)), default=1)
+        for event in reversed(ctx.engine.events):
+            if event.event_type == "ATTACK_ROLLED" and event.payload.get("roll_id") == ctx.attack_damage_context.roll_id:
+                break
+            if event.event_type == "DAMAGE_COMMITTED" and event.payload.get("hit_roll_id") == ctx.attack_damage_context.roll_id and ctx.target.entity_id in event.target_ids:
+                packets.append((multiplier * event.payload["rolled_or_pending_damage"], event.payload["damage_type"]))
+    deal(ctx.engine, ctx.actor, obj, [*packets, damage_roll(ctx, row)], ctx.source, ignore_threshold=breach,
+         ignore_resistance_types=("BLUDGEONING", "FORCE") if breach else ())
+
+
 def split_cover(ctx: Any, eff: dict[str, Any]) -> None:
     """The weapon's damage falls also on what stands between the user and its target: an object, or a wall raised by a power."""
     from .effect_cover import WallSection, section_at
@@ -1286,7 +1313,9 @@ def _attack(ctx: Any, obj: Any) -> None:
         obj = engine.state.objects.get(obj.object_id, obj)
         if obj.destroyed:
             return
+        from .typed_executor import weapon_riders
         hit, natural = attack_object_roll(ctx, obj, index)
+        bonuses = weapon_riders(ctx, typed["object_weapon_source"].split("#")[0], obj if hit else None)
         if not hit:
             continue  # the ATTACK_ROLLED line already reads "... vs Wooden door (AC 15): ... Miss."
         # A cost paid for one attack (Gate-Splitting Blow) is that first attack's; the others swing as usual.
@@ -1294,6 +1323,7 @@ def _attack(ctx: Any, obj: Any) -> None:
                 and not once_gate(engine, actor, row.get("once_per_turn") and f"object_upgrade:{row['feature_id']}", "turn")]
         for row in mine:
             once_gate(engine, actor, row.get("once_per_turn") and f"object_upgrade:{row['feature_id']}", "turn", spend=True)
+        mine.extend(bonuses)
         dice = DiceSpec(**weapon["damage"]) if weapon.get("damage") else DiceSpec(count=1, sides=4, modifier=0)
         attack_kind = str(typed.get("object_weapon_group") or "weapon")
         bonus = object_attack_damage_bonus(ctx, obj, attack_kind, dice)
@@ -1317,7 +1347,7 @@ def _attack(ctx: Any, obj: Any) -> None:
                 add = dice_for_cl(row.get("add_dice_by_cl"), row["cl"]) or row["add_dice"]
                 extra = DiceSpec(count=int(add["count"]), sides=int(add["sides"]), modifier=0)
             if extra is not None:
-                if any(object_rules.has_tag(obj, tag) for tag in row.get("maximize_for") or []):
+                if row.get("maximize") or any(object_rules.has_tag(obj, tag) for tag in row.get("maximize_for") or []):
                     amount = extra.count * extra.sides * (2 if critical else 1)  # a printed maximum, no roll
                 else:
                     roll_extra = engine.roller.roll(extra, actor_id=actor.entity_id, reason=f"DAMAGE:{row['feature_id']}:object:{index + 1}", critical=critical)

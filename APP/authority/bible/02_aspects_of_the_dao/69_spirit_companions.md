@@ -132,7 +132,7 @@ Choose one willing Major Spirit Bond—your bond transcends mastery, hosting, or
 
 ### An Offering of Breath *(Void Realm, CL 21+)*
 **Bonus Action** | **Range:** 60 ft | **Cost:** 6 CP
-Offer your own breath to a willing bonded spirit in range or hosted within you. Reduce its **Bond Strain** by 1. The spirit regains `6d10` HP. If it is hosted, you regain those HP instead. You may immediately use one of its Simple Expressions for free.
+Reduce **Bond Strain** by 1. One of your spirits in range regains `6d10` HP. If you host the spirit, regain those HP yourself. You may immediately **Manifest the Spirit Nature** for free with one of its Simple Expressions.
 
 ---
 
