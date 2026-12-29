@@ -1136,7 +1136,7 @@ function chart(name, [wide, high], middle, marks) {
   const at = charts[name] ??= { close: 1 };
   const sheet = el("div", { className: "sheet" }, el("img", { src: `/story/static/map-${name}.jpg`, width: wide, height: high, alt: "", draggable: false }), ...marks);
   const pane = el("div", { className: "pane", onscroll: () => { at.left = pane.scrollLeft; at.top = pane.scrollTop; }, onpointermove: event => event.pointerType === "mouse" && event.buttons === 1 && pane.scrollBy(-event.movementX, -event.movementY),
-    onwheel: event => { if (event.ctrlKey) { event.preventDefault(); draw(at.close * Math.exp(event.deltaY / -200), event); } },
+    onwheel: event => { event.preventDefault(); draw(at.close * Math.exp(event.deltaY / -200), event); },
     ontouchmove: event => { const [one, two] = event.touches; if (!two) return; event.preventDefault();
       const wide = Math.hypot(one.clientX - two.clientX, one.clientY - two.clientY), was = apart; apart = wide; if (was) draw(at.close * wide / was, { clientX: (one.clientX + two.clientX) / 2, clientY: (one.clientY + two.clientY) / 2 }); }, ontouchend: () => { apart = 0; } }, sheet);
   let apart = 0;
@@ -1149,11 +1149,34 @@ function chart(name, [wide, high], middle, marks) {
   size();
   requestAnimationFrame(() => { if (at.left === undefined) draw(at.close); pane.scrollTo(at.left ?? sheet.clientWidth * middle[0] / 100 - pane.clientWidth / 2, at.top ?? sheet.clientHeight * middle[1] / 100 - pane.clientHeight / 2); });
   return el("div", { className: "land" }, pane, el("div", { className: "zooms" },
-    el("button", { type: "button", className: "zoom", ariaLabel: "Farther away", onclick: () => draw(at.close / 1.5) }, "\u2212"), el("button", { type: "button", className: "zoom", ariaLabel: "Closer", onclick: () => draw(at.close * 1.5) }, "+")));
+    el("button", { type: "button", className: "zoom", ariaLabel: "Farther away", onclick: () => draw(Math.ceil(at.close) - 1) }, "\u2212"), el("button", { type: "button", className: "zoom", ariaLabel: "Closer", onclick: () => draw(Math.floor(at.close) + 1) }, "+")));
 }
 const laid = (mark, [left, top]) => { mark.style.left = `${left}%`; mark.style.top = `${top}%`; return mark; };
 
 /** The land with its cities, far places and schools, or all of Tianxia with the lands one can go to: painted, for whoever has earned the map, and otherwise the names that they have heard. Each place has the level it has, whoever comes; the colour says what that means for this character. */
+function countryside() {
+  const { grid: [width, height], trail, sites } = view.country;
+  const paper = el("canvas", { width, height, className: "tracks" }), ink = paper.getContext("2d");
+  for (const [cell, soil] of Object.entries(trail)) {
+    ink.fillStyle = "fjg".includes(soil) ? "#a2c676" : "~=".includes(soil) ? "#93cbe7" : "#ffe1a1";
+    ink.fillRect(...cell.split(" ").map(Number), 1, 1);
+  }
+  const glyph = one => one.empty ? "◌" : /fort|post|watch|tower/.test(one.kind) ? "♜" : /shrine|temple|hall/.test(one.kind) ? "⌂" : /harbour|ferry|bridge|boat|lake|wharf/.test(one.kind) ? "≈" : "◆";
+  return [paper, ...sites.map(one => laid(el("span", { className: "hamlet", title: one.name + ", " + one.kind }, glyph(one)), one.at)),
+    laid(el("span", { className: "footprint", title: view.place.name }), view.map.spot)];
+}
+
+function nearby(busy) {
+  const { around, actions, signs, sleep } = view.country;
+  return group("Around here", [
+    ...signs.map(text => el("li", { className: "entry" }, text)),
+    ...Object.entries(actions).map(([key, text]) => el("li", { className: "entry" }, busy ? text : button(text, () => send("local", key)))),
+    ...sleep && !busy ? [el("li", { className: "entry" }, button("Sleep here", () => send("sleep")))] : [],
+    ...around.map(one => el("li", { className: "entry" }, el("strong", {}, one.name), el("p", { className: "muted" }, one.direction + ", " + one.hours + (one.hours === 1 ? " hour" : " hours")),
+      !busy && button(view.region.key === "ocean" ? "Go there" : "Walk there", () => send("walk", one.key))))
+  ]);
+}
+
 let road = "", abroad = false;
 const REALMS = [1, 5, 10, 15, 20, 21, 26, 31, 36, 40];  // the level at which each begins
 function map() {
@@ -1225,10 +1248,11 @@ function map() {
     about.replaceChildren(...[el("h2", {}, one.title), el("p", {}, one.about), ...card].filter(Boolean));
   };
   choose(every.find(one => one.title === road) || every.find(one => one.title === on?.title) || every.find(one => one.title === view.place.name) || every.find(one => one.here) || every[0]);
-  if (sheet.charted) return [which, chart(region.key, sheet.size, sheet.spot, [...stops, ...every.map(one => laid(marks.get(one), one.at))]), about,
+  const local = nearby(busy || on || stays);
+  if (sheet.charted) return [which, chart(region.key, sheet.size, sheet.spot, [...countryside(), ...stops, ...every.map(one => laid(marks.get(one), one.at))]), local, about,
     el("p", { className: "muted" }, `A large red seal marks a forbidden land. A diamond is a spring where you are welcome, a star a place with a power of its own. A filled triangle is wild country, a hollow one a crew’s camp. A dot is a town, and a square is one that lives by a ${view.region.tribe}. A number is a dangerous place and says its level, which stays what it is, however far you come. Gold is above you. Red is a whole realm above you.`), roads.some(one => one.level === "?") ? el("p", { className: "muted" }, "A question mark is a place that is on nobody's map but yours, or the ground of a beast. Nobody can tell you how dangerous it is.") : null, roads.some(one => one.plant) ? el("p", { className: "muted" }, "A leaf is a plant that holds qi, for eating or for selling.") : null, halls.length ? el("p", { className: "muted" }, "A stamp that hangs from a beam is a school with a signboard.") : null];
   const rows = (title, some) => group(title, some.sort((one, two) => (one.days ?? 0) - (two.days ?? 0)).map(one => el("li", { className: "heard" }, marks.get(one), el("button", { type: "button", className: "quiet", onclick: () => { choose(one); about.scrollIntoView({ behavior: "smooth", block: "nearest" }); } }, el("span", {}, el("strong", {}, one.title), one.house && el("small", {}, one.house.sect)), el("span", {}, one.here ? "You are here" : one.grove ? one.walk || one.town : !one.days ? "Right before you" : sea ? days(one.days) : `${days(one.days)}, or ${one.walk} on foot`)))));
-  return [which, el("p", {}, `You have no map of this land, only the names that you have heard. ${sheet.none}`), about, rows("Towns", cities), rows("Forbidden lands", forbidden), rows("Springs", springs), rows("Groves", groves), rows("Wild country", wilds), rows("Crews’ camps", camps), rows("Dangerous places", roads.filter(one => !one.plant)), rows("Plants that hold qi", roads.filter(one => one.plant)), rows("Schools with a signboard", halls)];
+  return [which, el("p", {}, `You have no map of this land, only the names that you have heard. ${sheet.none}`), local, about, rows("Towns", cities), rows("Forbidden lands", forbidden), rows("Springs", springs), rows("Groves", groves), rows("Wild country", wilds), rows("Crews’ camps", camps), rows("Dangerous places", roads.filter(one => !one.plant)), rows("Plants that hold qi", roads.filter(one => one.plant)), rows("Schools with a signboard", halls)];
 }
 
 /** The Ways, versions and arts that they have come across: what is theirs, what stands open, and what does not yet. */
@@ -1263,6 +1287,7 @@ function journal() {
     const note = one => one.state || where(one);
     list.replaceChildren(...[
       ...view.journal ? cultivation(match) : [],
+      group("Old stones", view.country.stones.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name + ", " + one.land), el("p", {}, one.about)))),
       group("Roads learned by heart", view.lanes.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name), el("p", { className: "verse" }, one.about.replaceAll(" / ", "\n")), button("Recite", () => suggest(`I recite the road to ${one.name}: ${one.about}`))))),
       group("Kept in mind", view.known.filter(one => one.pinned && match(one)).map(one => row(one, one.about))),
       group("Hidden", view.soul.hidden.filter(match).map(one => el("li", { className: "row" }, el("strong", {}, one.things), el("span", {}, `${one.place}: ${one.about}`)))),

@@ -7,7 +7,7 @@ What the way is like stands in ``regions/*.json`` under "crossings", and what pe
 """
 from __future__ import annotations
 
-from . import atlas, cargo, forbidden, great, groves, lanes, meets, mortal, pace, powers, roads, springs, standing, walls, wilds
+from . import atlas, cargo, forbidden, great, groves, lanes, meets, mortal, pace, powers, roads, springs, standing, walking, walls, wilds
 from .world import DAY, HOUR, clock_label, listed
 
 ELSEWHERE = "THE OTHER LANDS: {ways}. Whoever wants to go says so, and then the game takes them there."
@@ -130,6 +130,7 @@ def travels(scene, marks: list[dict], title: str) -> str:
     if met := wilds.meets(scene, marks, town, leaves.get("title") or land["map"]["town"], goes):
         return met
     far, by, how = atlas.sets_out(scene, marks, town, way)
+    how += walking.nights(scene, marks, town, far)
     return arrive(scene, marks, town, leaves.get("title") or land["map"]["town"], far, by, how)
 
 
@@ -199,6 +200,7 @@ def turn(scene, marks, town, leaves, way, text, rule, peril=False):
     """Pay once. The party is still short of land, and the last day waits for their answer."""
     world, title = scene.world, town["title"]
     far, by, paid = atlas.sets_out(scene, marks, town, way)
+    paid += walking.nights(scene, marks, town, far)
     start, end = atlas.spot(scene), atlas.stands(town["at"], world.now + far * DAY)
     at = [round(a + (b - a) * (1 - .5 / far), 2) for a, b in zip(start, end)]
     if far > 1:

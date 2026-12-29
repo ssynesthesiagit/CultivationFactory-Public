@@ -845,6 +845,9 @@ def study(scene, marks: list[dict], question: str, meaning) -> str:
         sect.of(scene.actor)["reads"] -= 1
     scene.on_go(marks, kind["books"])
     scene.on_time(marks, "2 hours")
+    from . import ages
+    if past := ages.study(scene, question):
+        return f"({scene.actor['name']} spent two hours in {kind['books']}. Here is what they learned. {past})"
     found = (f"This is what there is to find:\n{held}\nTake the one page that answers the question, and pass over the others as if they were not here. This once what follows Secret: on that page comes out as well, "
              "as a fact. Write where it stands, in an old ledger, a margin, a letter filed in the wrong year, and quote it, plain enough to act on. If none of them has anything to do with the question, write instead what has been cut out or burned, and who had it last." if held else
              f"This is all that anybody has written down:\n{pages[0]}\nIt gives no answer beyond that. Write what is there, and the gap beside it where something has been cut out or burned, and who had it last.")
