@@ -97,6 +97,13 @@ def bill(one, items, wall):
     return living, care, dues
 
 
+def owes(scene, one):
+    """What the season takes that has ended while the passage was told, and is not paid for yet."""
+    if scene.world.now // SEASON <= one["data"].get("season", scene.world.now // SEASON):
+        return 0
+    return min(one["data"]["coin"], sum(bill(one, treasures.among(scene.items(one["id"])), scene.city.get("gate"))))
+
+
 def clerk(one):
     if house := one["data"].get("house"):
         from . import sect
@@ -105,8 +112,8 @@ def clerk(one):
     return "Crew share" if one["data"].get("crew") else "Gate dues"
 
 
-def season(scene, one):
-    """Settle every boundary crossed, including on a long journey."""
+def season(scene, one, due=False):
+    """Keep count of where they live and what they have ordered. When it is ``due``, settle every boundary crossed, including on a long journey."""
     data, world = one["data"], scene.world
     now = world.now // SEASON
     data.setdefault("saved", data["coin"])
@@ -118,7 +125,7 @@ def season(scene, one):
     for order in list(data.get("orders", [])):
         if world.now >= order["end"]:
             release(scene, order, one)
-    if now <= since:
+    if now <= since or not due:
         return
     items = treasures.among(scene.items(one["id"]))
     cash, credit = data["coin"], data.get("merit", 0)

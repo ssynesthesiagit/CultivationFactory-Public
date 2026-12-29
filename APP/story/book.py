@@ -68,6 +68,7 @@ def lessons() -> list[tuple[str, str, str]]:
     return re.findall(r"^## (.+)\nTruth: (.+)\nLesson: (.+)$", Path(__file__).with_name("lessons.md").read_text(encoding="utf-8"), re.M)
 
 
+@lru_cache(maxsize=1)
 def _written() -> list[tuple[str, str, str]]:
     return [(file.stem, title.strip(), text) for file in sorted(BOOK.glob("*.md"))
             for title, text in re.findall(r"^## ([^\n]+)\n(.*?)(?=^#|\Z)", file.read_text(encoding="utf-8"), re.M | re.S)] + [(land, title, text) for land in mortal.LANDS for title, text in atlas.pages(land)] + [("lessons", title, truth) for title, truth, _ in lessons()]
@@ -79,6 +80,7 @@ def pages() -> dict[str, str]:
     return {ref(file, title): f"{title}. {' '.join(ANSWERS.sub('', text).split())}" for file, title, text in _written()}
 
 
+@lru_cache(maxsize=1)
 def mysteries() -> dict[str, list[list[str]]]:
     """The possible answers on each page that has any, block by block."""
     return {ref(file, title): [[line.split(" > ")[0] for line in re.findall(r"^- ([^\n]+)", block, re.M)] for block in blocks]

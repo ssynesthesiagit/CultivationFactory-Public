@@ -58,10 +58,20 @@ CREATE INDEX IF NOT EXISTS words_ref ON words_content(c1);
 CREATE INDEX IF NOT EXISTS thing_name ON thing(name);
 CREATE INDEX IF NOT EXISTS thing_place ON thing(place);
 CREATE INDEX IF NOT EXISTS thing_holder ON thing(holder);
+CREATE INDEX IF NOT EXISTS thing_reign ON thing(name) WHERE kind='world';
 CREATE INDEX IF NOT EXISTS note_thing ON note(thing);
 CREATE INDEX IF NOT EXISTS part_thing ON part(thing);
 CREATE INDEX IF NOT EXISTS line_party ON line(party, id);
 DELETE FROM line WHERE kind='sign';
+"""
+
+# Every name in its plain form. Only the running game has this: nothing of it goes into the file of the world.
+CALLED = """
+CREATE TEMP TABLE called(id INTEGER PRIMARY KEY, name TEXT);
+INSERT INTO called SELECT id, plain(name) FROM thing;
+CREATE INDEX temp.called_name ON called(name);
+CREATE TEMP TRIGGER called_new AFTER INSERT ON thing BEGIN INSERT OR REPLACE INTO called VALUES(new.id, plain(new.name)); END;
+CREATE TEMP TRIGGER called_anew AFTER UPDATE OF name ON thing BEGIN UPDATE called SET name=plain(new.name) WHERE id=new.id; END;
 """
 
 
@@ -86,6 +96,11 @@ def plain(name: str) -> str:
 TITLES = set("The Elder Senior Junior Sister Brother Master Mistress Mister Auntie Uncle Granny Old Young Little Doctor Clerk Sergeant Captain Steward Deacon Lord Lady Grandmother Mother Reader Smith Bonesetter Diver Notcher Sweeper Keeper Scroll Bath Bellows Bell Ash Second Big".split())
 WORDS = set("""He You An Long Sun Song A Across After All And Another Around As At Before Behind Below Between Beyond Both By Down Each Eight Every Five For Four From Half Here Her His
 I In Into It Its Just Last My Nearly Nine No Nobody Not Now Of On Once One Only Or Out Over Seven She Six So Some Still Ten That Their Them Then There They This Three Through To Two Under Up What When Where Who With""".split())  # family names that are words too, and words that begin any sentence
+
+
+@lru_cache(maxsize=4096)
+def _parts(name: str) -> frozenset[str]:
+    return frozenset(plain(name).split())
 
 
 def named(name: str, text: str) -> bool:
@@ -139,8 +154,9 @@ class World:
     def _open(self) -> None:
         self.db = sqlite3.connect(self.folder / "world.db", check_same_thread=False)
         self.db.row_factory = sqlite3.Row
+        self.db.create_function("plain", 1, plain, deterministic=True)
         self.db.execute("PRAGMA journal_mode=WAL")
-        self.db.executescript(SCHEMA)
+        self.db.executescript(SCHEMA + CALLED)
 
     def _daily_copy(self) -> None:
         """Keep one copy of the world per day played, the newest fourteen."""
@@ -173,8 +189,9 @@ class World:
             return [dict(row) for row in self.db.execute(sql, args)]
 
     def one(self, sql: str, *args) -> dict | None:
-        rows = self.rows(sql, *args)
-        return rows[0] if rows else None
+        with self.lock:
+            row = self.db.execute(sql, args).fetchone()
+            return dict(row) if row is not None else None
 
     # Settings and the clock
 
@@ -263,17 +280,28 @@ class World:
         wanted = plain(name)
         if not wanted:
             return None
-        rows = [row for row in self.rows(f"SELECT id,kind,name,state,place,region FROM thing WHERE {"kind=?" if kind else "kind!='promise' AND ?=''"}", kind or "") if row["kind"] != "place" or land in (None, row["region"])]
+        query = "SELECT id,kind,name,state,place FROM thing WHERE (kind!='place' OR ?1 IS NULL OR region=?1) AND "
+        query += "kind=?" if kind else "kind!='promise'"
+        args = (land, kind) if kind else (land,)
         order = lambda row: (row["state"] in GONE, row["place"] != near, -row["id"])
-        if exact := [row for row in rows if plain(row["name"]) == wanted]:
+        if exact := self.rows(query + " AND id IN (SELECT id FROM called WHERE name=?)", *args, wanted):
             return self.thing(min(exact, key=order)["id"])
+        return self._part(wanted, self.rows(query, *args), near)
+
+    def _part(self, wanted, rows, near):
         words = set(wanted.split())
         home = near and self.town(near)
-        partly = [row for row in rows if (have := set(plain(row["name"]).split())) and (
+        partly = [row for row in rows if (have := _parts(row["name"])) and (
             words <= have and (row["kind"] != "place" or not near or self.town(row["id"]) == home) or have <= words and (row["kind"] != "place" or wanted.startswith(plain(row["name"])))) and "keeper" not in self.thing(row["id"])["data"]]
         here = [row for row in partly if near is not None and row["place"] == near]
-        found = min(here or (partly if len(partly) == 1 else []), key=order, default=None)
+        found = min(here or (partly if len(partly) == 1 else []), key=lambda row: (row["state"] in GONE, -row["id"]), default=None)
         return found and self.thing(found["id"])
+
+    def unused(self, names, kind):
+        """Names that would not call up anybody or any place already here."""
+        rows = self.rows("SELECT id,kind,name,state,place FROM thing WHERE kind=?", kind)
+        taken = {plain(row["name"]) for row in rows}
+        return [name for name in names if (wanted := plain(name)) not in taken and not self._part(wanted, rows, None)]
 
     def broke(self, one: dict) -> list[dict]:
         """The promises that they have broken themselves, the last one first."""
@@ -281,8 +309,9 @@ class World:
 
     def town(self, place_id: int | None) -> int | None:
         """The outermost place this one lies in."""
-        while place_id and (row := self.thing(place_id)) and row["place"]:
-            place_id = row["place"]
+        with self.lock:
+            while place_id and (row := self.db.execute("SELECT place FROM thing WHERE id=?", (place_id,)).fetchone()) and row[0]:
+                place_id = row[0]
         return place_id
 
     # Events and who knows of them
@@ -346,19 +375,20 @@ class World:
 
     def _index(self, ref: str, text: str) -> None:
         """A thing (t), somebody's business (w), a note (n), an event (e), a recap (s) or a page of the book (p). What reads as it did keeps its meaning."""
-        if not self.one("SELECT 1 FROM words_content WHERE c1=? AND c0=?", ref, text):
+        if old := self.one("SELECT c0 FROM words_content WHERE c1=?", ref):
+            if old["c0"] == text:
+                return
             self._drop(ref)
-            self.db.execute("INSERT INTO words(text,ref) VALUES(?,?)", (text, ref))
+        self.db.execute("INSERT INTO words(text,ref) VALUES(?,?)", (text, ref))
 
     def shelve(self, pages: dict[str, str]) -> None:
         """Make the world book's pages findable beside the world's own records, as they read today."""
         kept = {row["ref"]: row["text"] for row in self.rows("SELECT ref,text FROM words WHERE ref GLOB 'p:*'")}
         with self.saving():
-            for ref in kept.keys() - pages.keys():
-                self._drop(ref)
-            for ref, text in pages.items():
-                if kept.get(ref) != text:
-                    self._index(ref, text)
+            for ref, text in kept.items():
+                if pages.get(ref) != text:
+                    self._drop(ref)
+            self.db.executemany("INSERT INTO words(ref,text) VALUES(?,?)", ((ref, text) for ref, text in pages.items() if kept.get(ref) != text))
 
     def shares(self, other: Path) -> None:
         """The book and the lands read the same in every world: what ``other`` has the meaning of need not be read again."""
@@ -368,7 +398,7 @@ class World:
 
     def unread(self, limit: int = 8) -> list[dict]:
         """Records that have no meaning vector yet."""
-        return self.rows("SELECT ref,text FROM words WHERE ref NOT IN (SELECT ref FROM vector) LIMIT ?", limit)
+        return self.rows("SELECT c1 AS ref,c0 AS text FROM words_content WHERE c1 NOT IN (SELECT ref FROM vector) ORDER BY id LIMIT ?", limit)
 
     def keep_vectors(self, refs: list[str], vectors: list[list[float]]) -> None:
         with self.saving():
@@ -384,7 +414,7 @@ class World:
         words = re.findall(r"[^\W\d_]{3,}", text.lower())
         if words:
             query = " OR ".join(f'"{word}"' for word in dict.fromkeys(words))
-            for place, row in enumerate(self.rows(f"SELECT ref FROM words WHERE words MATCH ? AND ({shelf}) ORDER BY rank LIMIT 40", query)):
+            for place, row in enumerate(self.rows(f"SELECT ref FROM words WHERE words MATCH ? AND ({shelf}) ORDER BY bm25(words) LIMIT 40", query)):
                 score[row["ref"]] = 1 / (30 + 3 * place)  # shared words count a third as much as a shared meaning
         if meaning:
             near = []

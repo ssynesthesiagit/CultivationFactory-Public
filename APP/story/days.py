@@ -97,15 +97,22 @@ def go_on(world: World, land: dict, embed) -> None:
     if (lived := world.setting(lives, today - PAST)) == today:
         return
     since = range(max(lived, today - PAST) + 1, today + 1)
-    town = lru_cache(maxsize=None)(lambda place: world.town(world.named(place, "place")["id"]))
+    town = lru_cache(maxsize=None)(world.town)
+    @lru_cache(None)
+    def home(name):
+        return town(world.named(name, "place")["id"])
     with world.saving():
         tangles.go_on(world, land, today)
         vast.goes_on(world, land["key"])
         veins.seasons(world)
         heaven.go_on(world, today)
+        began = [*land["people"], *cities.get(land["key"], land["map"]["town"]).get("people", ())]
+        expected, rooms = Counter(home(one["at"]) for one in began), {}
+        for row in land["newcomers"]:
+            rooms.setdefault(home(row.partition(" | ")[0]), []).append(row.split(" | "))
         for day in since:
             spirits.arrive(world, land, day)
-            _comes(world, land, day * DAY, town)
+            _comes(world, land, day * DAY, town, expected, rooms)
             mysteries.goes_on(world, land, day * DAY)
             powers.goes_on(world, land, day * DAY)
     born(world, people(world, land), embed)
@@ -135,15 +142,12 @@ def people(world: World, land: dict) -> list[dict]:
     return [one for one in world.things("kind='person' AND region=? AND state='' AND place IS NOT NULL AND json_extract(data,'$.beast') IS NULL AND json_extract(data,'$.file') IS NULL AND json_extract(data,'$.rules') IS NULL AND json_extract(data,'$.visitor') IS NULL", land["key"]) if one["name"][0].isupper() and not re.search(r" [a-z]{4}", one["name"])]
 
 
-def _comes(world: World, land: dict, at: int, town) -> None:
+def _comes(world: World, land: dict, at: int, town, expected, rooms) -> None:
     """Whoever dies or goes away leaves a room empty, and after some days somebody moves in whom nobody there knows."""
     here = [one for one in people(world, land) if "spirit" not in one["data"]]
-    began = [*land["people"], *cities.get(land["key"], land["map"]["town"]).get("people", ())]
-    now, lived, rooms = Counter(world.town(one["place"]) for one in here), Counter(town(one["at"]) for one in began), {}
-    for row in land["newcomers"]:
-        rooms.setdefault(town(row.partition(" | ")[0]), []).append(row.split(" | "))
+    now = Counter(town(one["place"]) for one in here)
     for where, rows in rooms.items():  # nobody takes the place of a lone keeper on the road
-        if now[where] < lived[where] and mortal.chance.random() < COMES:
+        if now[where] < expected[where] and mortal.chance.random() < COMES:
             place, what = min(rows, key=lambda row: (sum(one["about"].startswith(row[1]) for one in here), mortal.chance.random()))
             name, words = mortal.stranger(mortal.chance, land, [row["name"] for row in world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")], mortal.chance.choice((17, 19, 22, 26, 33, 41)), world.thing(where)["name"])
             one = world.add("person", name, f"{what}, {words}", place=world.named(place, "place")["id"], region=land["key"])
@@ -315,7 +319,7 @@ def stranger(world: World, land: dict, what: str, level: int, age: int, place: i
         name = name or mortal.called(land, mortal.chance, mortal.chance.choice("fm"), taken)["name"]
         level = level or met(range(1, mortal.realm(court["head"]["level"]) + 2), 1)[0]
         wear = court["standing"]["disciple"]["wears"]
-        words = f"{what.removesuffix(', cultivator').rstrip('.')}. One of the dead of the {court['sect']}, in {wear}. Dry skin drawn tight across the teeth. Silent, following the living keeper, defending itself if left without orders."
+        words = f"{what[0].upper()}{what[1:].removesuffix(', cultivator').rstrip('.')}. One of the dead of the {court['sect']}, in {wear}. Dry skin drawn tight across the teeth. Silent, following the living keeper, defending itself if left without orders."
         return world.thing(world.add("person", name, words, hidden=hidden, place=place, region=land["key"], data={"is": "salted_dead", "file": court["sect"], "level": level, "dao": "Way of Death", **more}))
     name, words = mortal.stranger(mortal.chance, land, taken, age, town)
     if (kin := words.partition(" ")[0]) in peoples.beast.PEOPLES:
