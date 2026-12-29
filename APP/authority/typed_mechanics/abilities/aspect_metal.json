@@ -742,8 +742,7 @@
    ]
   ],
   "range": {
-   "kind": "self",
-   "feet": 0
+   "kind": "sight"
   },
   "duration": {
    "kind": "instant",
@@ -756,17 +755,13 @@
     "label": "Move Toward",
     "effects": [
      {
-      "type": "movement",
+      "type": "rider_step",
       "applies_to": "self",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
       "distance_ft": 30,
-      "on": "",
-      "duration": "instant",
-      "no_opportunity_attacks": true
+      "no_oa": true,
+      "way": "approached",
+      "now": true,
+      "direct": true
      }
     ]
    },
@@ -774,21 +769,21 @@
     "label": "Move Away",
     "effects": [
      {
-      "type": "movement",
+      "type": "rider_step",
       "applies_to": "self",
-      "flat": 0,
-      "formula": "none",
-      "damage_types": [],
-      "ability": "none",
-      "condition": "none",
       "distance_ft": 30,
-      "on": "",
-      "duration": "instant",
-      "no_opportunity_attacks": true
+      "no_oa": true,
+      "way": "departed",
+      "now": true,
+      "direct": true
      }
     ]
    }
-  ]
+  ],
+  "target": {
+   "kind": "any_creature",
+   "requires_state": "metal_armor"
+  }
  },
  "tianxia.talent.metal.control_magnetism_resonance_arts#meridian_nail": {
   "activation": {
@@ -1325,13 +1320,6 @@
     "duration": "concentration"
    },
    {
-    "type": "ac_bonus",
-    "applies_to": "allies_in_area",
-    "flat": 2,
-    "damage_types": [],
-    "duration": "concentration"
-   },
-   {
     "type": "extra_damage",
     "applies_to": "self",
     "damage_types": [
@@ -1351,23 +1339,42 @@
     }
    },
    {
-    "type": "extra_damage",
-    "applies_to": "allies_in_area",
-    "damage_types": [
-     "slashing",
-     "piercing"
-    ],
-    "deferred": true,
-    "duration": "concentration",
-    "formula": "pb",
-    "on_hit_bonus": {
-     "attach_to_attack": true,
-     "bound": false,
-     "clause": " with a weapon",
-     "named": false,
-     "trigger": "hit",
-     "limit": null
-    }
+    "type": "extra_targets",
+    "who": "ally",
+    "exclude_self": true,
+    "count": "any",
+    "range_ft": 30,
+    "sight": false,
+    "prefer": "all",
+    "applies_to": "area",
+    "effects": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "target",
+      "flat": 2,
+      "damage_types": [],
+      "duration": "concentration"
+     },
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "slashing",
+       "piercing"
+      ],
+      "deferred": true,
+      "duration": "concentration",
+      "formula": "pb",
+      "on_hit_bonus": {
+       "attach_to_attack": true,
+       "bound": false,
+       "clause": " with a weapon",
+       "named": false,
+       "trigger": "hit",
+       "limit": null
+      }
+     }
+    ]
    },
    {
     "type": "zone",
@@ -3839,34 +3846,20 @@
   },
   "effects": [
    {
-    "type": "if_bloodied",
-    "applies_to": "target",
-    "effects": [
-     {
-      "type": "advantage",
-      "applies_to": "self",
-      "on": "your next Metal or weapon attack against it before the end of this turn",
-      "duration": "until_end_of_turn",
-      "roll_target": {
-       "kind": "attack",
-       "next": true,
-       "preview": {
-        "kind": "attack",
-        "group": "attack"
-       },
-       "vs": true
-      }
-     },
-     {
-      "type": "roll_modifier",
-      "applies_to": "self",
-      "roll": "critical",
-      "consume": "next",
-      "lowest": 19,
-      "duration": "until_end_of_turn",
-      "vs": true
-     }
-    ]
+    "type": "roll_modifier",
+    "roll": "attack",
+    "mode": "ADVANTAGE",
+    "applies_to": "self",
+    "vs": "target",
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "roll_modifier",
+    "roll": "critical",
+    "lowest": 19,
+    "applies_to": "self",
+    "vs": "target",
+    "duration": "until_end_of_turn"
    }
   ]
  },

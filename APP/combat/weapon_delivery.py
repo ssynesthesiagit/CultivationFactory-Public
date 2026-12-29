@@ -178,6 +178,13 @@ def ready_weapons(engine, actor, words=()):
     return {key: weapon for key, weapon in weapons.items() if key in grips}
 
 
+def triggering_weapon(ctx):
+    """The physical weapon of the attack a reaction answers."""
+    source = (ctx.typed.get("triggering_attack_spec") or {}).get("source_definition_id")
+    params = getattr(ctx.engine.action_catalog.get(source), "parameters", None) or {}
+    return weapon_identity(ctx.engine, source, params.get("typed") or {}, params) if source else None
+
+
 def weapon_identity(engine, source, typed, parameters=None, *, owner_id=None):
     """Follow explicit delivery, maneuvers, physical variants and opportunity ancestry once.
 
@@ -226,7 +233,7 @@ def weapon_identity(engine, source, typed, parameters=None, *, owner_id=None):
 # the shared catalogue-type query. An attached weapon counts only on a cultivation attack that
 # delivers weapon damage; an unarmed attack never becomes a weapon hit just because its Context
 # has a weapon.
-def triggered_melee_weapon(engine, actor, *, unarmed=False):
+def triggered_melee_weapon(engine, actor, *, unarmed=False, exclude=()):
     """Shared selection for independent triggered attacks and Moon-Falling Counter.
 
     Choose the strongest usable, readied melee attack. Explicit Unarmed Strikes
@@ -235,7 +242,7 @@ def triggered_melee_weapon(engine, actor, *, unarmed=False):
     """
     from .carry import weapon_allowed
     own = [action for action in available_weapons(engine, actor).values()
-           if not action.parameters['typed'].get('range_ft')
+           if action.source_definition_id not in exclude and not action.parameters['typed'].get('range_ft')
            and weapon_allowed(engine, actor, action) is not False]
     if unarmed:
         natural = next((action for action in own if '.natural.' in action.source_definition_id), None)

@@ -639,7 +639,7 @@ def regain_half_dealt(ctx: Any, eff: dict[str, Any]) -> None:
     if target is None or not ctx.actor.active:
         return
     if eff.get("own"):
-        since = ("ATTACK_ROLLED", ctx.actor, ctx.source)
+        since = ("DAMAGE_ROLLED", ctx.actor, ctx.source)
     else:
         since = ("INTENT_ACCEPTED", ctx.actor) if eff.get("since") == "use" else ("SAVE_ROLLED", target)
     dealt = dealt_since(ctx.engine, ctx.actor, target, *since)

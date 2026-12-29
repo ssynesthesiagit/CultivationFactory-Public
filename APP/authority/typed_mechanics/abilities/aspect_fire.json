@@ -720,92 +720,14 @@
   "target": null,
   "effects": [
    {
-    "type": "attack",
-    "attack_kind": "cultivation_melee",
-    "applies_to": "target",
-    "on_hit": [
+    "type": "if_creature_kind",
+    "kinds": [
+     "construct"
+    ],
+    "effects": [
      {
-      "type": "if_creature_kind",
-      "kinds": [
-       "construct"
-      ],
-      "effects": [
-       {
-        "type": "damage",
-        "applies_to": "target",
-        "dice": {
-         "count": 6,
-         "sides": 10
-        },
-        "dice_by_cl": [
-         [
-          5,
-          9,
-          6,
-          10
-         ],
-         [
-          10,
-          14,
-          8,
-          10
-         ],
-         [
-          15,
-          40,
-          10,
-          10
-         ]
-        ],
-        "damage_types": [
-         "fire"
-        ]
-       },
-       {
-        "type": "if_dropped_by_attack",
-        "effects": [
-         {
-          "type": "extra_targets",
-          "who": "any",
-          "count": "any",
-          "within_ft_of_first": 5,
-          "exclude_first": true,
-          "sight": false,
-          "choose": false,
-          "effects": [
-           {
-            "type": "save",
-            "ability": "dex",
-            "dc": "technique_save_dc",
-            "applies_to": "target",
-            "on_fail": [
-             {
-              "type": "damage",
-              "applies_to": "target",
-              "dice": {
-               "count": 2,
-               "sides": 6
-              },
-              "damage_types": [
-               "fire"
-              ]
-             },
-             {
-              "type": "condition",
-              "condition": "burning",
-              "applies_to": "target"
-             }
-            ],
-            "on_success": []
-           }
-          ]
-         }
-        ]
-       }
-      ]
-     },
-     {
-      "type": "object_damage",
+      "type": "damage",
+      "applies_to": "target",
       "dice": {
        "count": 6,
        "sides": 10
@@ -832,49 +754,123 @@
       ],
       "damage_types": [
        "fire"
+      ]
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       "down"
       ],
-      "ignore_threshold": true,
-      "on_destroy": {
-       "radius_ft": 5,
-       "effects": [
-        {
-         "type": "save",
-         "ability": "dex",
-         "dc": "technique_save_dc",
-         "on_fail": [
-          {
-           "type": "damage",
-           "applies_to": "target",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [
-            "fire"
-           ],
-           "duration": "instant",
-           "dice": {
-            "count": 2,
-            "sides": 6
+      "effects": [
+       {
+        "type": "extra_targets",
+        "who": "any",
+        "count": "any",
+        "within_ft_of_first": 5,
+        "exclude_first": true,
+        "sight": false,
+        "choose": false,
+        "effects": [
+         {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 2,
+             "sides": 6
+            },
+            "damage_types": [
+             "fire"
+            ]
+           },
+           {
+            "type": "condition",
+            "condition": "burning",
+            "applies_to": "target"
            }
-          },
-          {
-           "type": "condition",
-           "applies_to": "target",
-           "flat": 0,
-           "formula": "none",
-           "damage_types": [],
-           "ability": "none",
-           "condition": "burning",
-           "distance_ft": 0,
-           "on": "",
-           "duration": "special"
-          }
-         ],
-         "on_success": []
-        }
-       ]
-      }
+          ],
+          "on_success": []
+         }
+        ]
+       }
+      ]
      }
     ]
+   },
+   {
+    "type": "object_damage",
+    "dice": {
+     "count": 6,
+     "sides": 10
+    },
+    "dice_by_cl": [
+     [
+      5,
+      9,
+      6,
+      10
+     ],
+     [
+      10,
+      14,
+      8,
+      10
+     ],
+     [
+      15,
+      40,
+      10,
+      10
+     ]
+    ],
+    "damage_types": [
+     "fire"
+    ],
+    "ignore_threshold": true,
+    "on_destroy": {
+     "radius_ft": 5,
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "fire"
+         ],
+         "duration": "instant",
+         "dice": {
+          "count": 2,
+          "sides": 6
+         }
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "burning",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "special"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
    }
   ]
  },

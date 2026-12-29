@@ -80,12 +80,6 @@ Spend **2 Dose Marks** on a target to lodge a **Minor Ingrained Toxin** (Con sav
 
 ## Core Formation Realm Talents (CL 10+)
 
-### Court of the Thousand Toxins *(Domain)*
-**Action** | **20-ft Emanation** | **Duration:** Concentration, up to 1 minute | **Cost:** 5 CP | **1/Short Rest**
-A shimmering haze of alchemical mist and fragrant venom surrounds you:
-- Protected allies gain **Poison Resistance** and **Advantage** on saves vs Poisoned and Toxin Effects.
-- Enemies treat the Domain as lightly obscured, take **`2d8` Poison/Acid** on turn start (Con save for half), and gain **1 Dose Mark** whenever they fail a save inside.
-
 ### Core Venom Formulas & Cultivation-Severing Toxin
 **Prerequisite:** CL 10+
 - **Five-Venom Formula (Action, 60 ft, Conc 1 min, 5 CP):** Target with Dose Mark/Burden makes a Con save or suffers **two Venom Effects** (repeat Con save at end of turn; suffers 1 for 1 round even on save): *Heart-Burn* (`3d8` Poison/turn), *Tendon-Rot* (Speed halved, no Dash), *Eye-Haze* (Blinded), *Breath-Choke* (no Verbal components/Reactions), or *Weak-Pulse* (healing halved).
@@ -100,7 +94,7 @@ A shimmering haze of alchemical mist and fragrant venom surrounds you:
 
 ### Poison Domain: Court of the Thousand Toxins *(CL 10+)*
 **Action** | **Area:** 20-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 5 CP
-Protected allies inside gain **Poison Resistance** and **Advantage** on saves vs Poisoned and Toxin Effects; enemies starting their turn inside make a Constitution save or take **`3d8` Poison or Acid damage** and become **Poisoned** until their next turn (half damage, not Poisoned on success).
+Protected allies inside gain **Poison Resistance** and **Advantage** on saves vs Poisoned and Toxin Effects. Enemies treat the Domain as lightly obscured; those starting their turn inside make a Constitution save or take **`3d8` Poison or Acid damage** and become **Poisoned** until their next turn (half damage, not Poisoned on success). Enemies gain **1 Dose Mark** whenever they fail a save inside.
 
 ### Serious Ingrained Toxin Stages & Treating Serious Ingrained Toxin
 - **Serious Ingrained Toxin Stages:** At the end of each Long Rest, an afflicted target makes a Constitution save vs your Save DC (**Success:** stage drops by 1, ending below Stage 1; **Fail:** stage rises by 1, max Stage 4; max 1 active at a time). Stages progress from **Stage 1 (Biting Fatigue)** -> **Stage 2 (Weakened Meridians)** -> **Stage 3 (Organ Rot)** -> **Stage 4 (Lethal Decline)**.

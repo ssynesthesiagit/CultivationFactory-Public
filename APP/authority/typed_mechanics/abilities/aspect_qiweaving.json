@@ -1035,19 +1035,7 @@
       "type": "spend_resource",
       "applies_to": "target",
       "resource_id": "cp",
-      "flat": 1,
-      "flat_by_cl": [
-       [
-        1,
-        10,
-        1
-       ],
-       [
-        11,
-        99,
-        2
-       ]
-      ]
+      "flat": 1
      },
      {
       "type": "gain_resource",
@@ -1067,15 +1055,30 @@
       "stacking": "PB"
      },
      {
-      "type": "mark",
-      "mark": "Drained Current",
-      "applies_to": "target",
-      "duration": {
-       "kind": "hours",
-       "amount": 24
-      },
-      "stacking": "PB",
-      "min_cl": 11
+      "type": "if_target_state",
+      "states": [
+       "not marked pb Drained Current"
+      ],
+      "min_cl": 11,
+      "effects": [
+       {
+        "type": "spend_resource",
+        "applies_to": "target",
+        "resource_id": "cp",
+        "flat": 1
+       },
+       {
+        "type": "mark",
+        "mark": "Drained Current",
+        "applies_to": "target",
+        "duration": {
+         "kind": "hours",
+         "amount": 24
+        },
+        "stacking": "PB",
+        "min_cl": 11
+       }
+      ]
      }
     ]
    }

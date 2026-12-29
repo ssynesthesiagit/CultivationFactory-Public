@@ -218,6 +218,10 @@ def apply_ongoing(ctx: Any, effect: dict[str, Any]) -> None:
             data["bar"] = copy.deepcopy(effect["bar"])
         if effect.get("repeat_save"):
             data["repeat_save"] = {**effect["repeat_save"], "dc": int(ctx.numbers.get("save_dc") or 10)}
+            repeat = data["repeat_save"]
+            options = str(repeat.get("ability", "CON")).upper().split("_OR_")
+            if len(options) > 1:
+                repeat["ability"] = target_choice(ctx, subject, {"target_choice": True}, options)
         base_condition = effect.get("base_condition")
         if base_condition and not condition_immune(ctx.engine, subject, base_condition) and not \
                 typed_reactions.offer_condition_gained(ctx.engine, subject, ctx.actor, base_condition):

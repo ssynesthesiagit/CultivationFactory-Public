@@ -121,7 +121,8 @@
       }
      }
     ],
-    "on_fail": []
+    "on_fail": [],
+    "success_branch": true
    }
   ],
   "tags": [
@@ -914,6 +915,34 @@
      "label": "Strength (Athletics)"
     },
     "target_check": {
+     "kind": "check",
+     "ability": "STR",
+     "skill": "Athletics",
+     "label": "Strength (Athletics)"
+    },
+    "on_success": [
+     {
+      "type": "mark",
+      "mark": "Overrun",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_turn"
+      }
+     }
+    ],
+    "on_fail": []
+   },
+   {
+    "type": "contest_against",
+    "applies_to": "enemies_in_area",
+    "harmful": true,
+    "actor_check": {
+     "kind": "check",
+     "ability": "STR",
+     "skill": "Athletics",
+     "label": "Strength (Athletics)"
+    },
+    "target_check": {
      "options": [
       {
        "kind": "check",
@@ -998,7 +1027,7 @@
      },
      {
       "type": "mark",
-      "mark": "Overrun",
+      "mark": "Shoved",
       "applies_to": "target",
       "duration": {
        "kind": "until_end_of_turn"
@@ -1010,7 +1039,7 @@
     "type": "extra_targets",
     "applies_to": "self",
     "area_only": true,
-    "bearing_mark": "Overrun",
+    "bearing_mark": "Shoved",
     "who": "hostile",
     "count": 1,
     "effects": [
@@ -1672,19 +1701,27 @@
    "precondition": "",
    "effects": [
     {
-     "type": "save",
-     "ability": "STR_OR_DEX",
-     "dc": "technique_save_dc",
-     "applies_to": "target",
-     "on_fail": [
-      {
-       "type": "condition",
-       "condition": "grappled",
-       "applies_to": "target",
-       "until_escape": true
-      }
+     "type": "if_target_state",
+     "states": [
+      "in_strike_reach"
      ],
-     "on_success": []
+     "effects": [
+      {
+       "type": "save",
+       "ability": "STR_OR_DEX",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "grappled",
+         "applies_to": "target",
+         "until_escape": true
+        }
+       ],
+       "on_success": []
+      }
+     ]
     }
    ],
    "group": "Manhandle",
@@ -3855,8 +3892,10 @@
     "condition_data": {
      "brute_grapple_steps": 1,
      "brute_surge_gate": 1,
-     "label": "Muscular Surge: counts 1 size larger for Grapple while this ability lasts"
-    }
+     "label": "Muscular Surge: counts 1 size larger for Grapple while this ability lasts",
+     "jump_score": "pb"
+    },
+    "duration": "one_minute"
    }
   ]
  },

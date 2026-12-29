@@ -1074,16 +1074,10 @@
     }
    },
    {
-    "type": "spend_mark",
-    "mark": "Smoke Trace",
-    "applies_to": "target",
-    "within_ft": 1000
-   },
-   {
     "type": "teleport",
     "applies_to": "self",
     "distance_ft": 30,
-    "where": "smoke veil",
+    "where": "same:smoke veil|marked:Smoke Trace",
     "sight": false
    }
   ],
@@ -1410,46 +1404,83 @@
  },
  "tianxia.talent.smoke.core_incense_smothering_arts#ashen_court_record": {
   "activation": {
-   "economy": "no_action",
-   "trigger": null,
-   "requirement": null,
-   "modifies": null,
-   "trigger_reading": [
-    {
-     "kind": "creature_acted",
-     "where": {
-      "actor": "inside smoke veil",
-      "by": "enemy",
-      "while": "smoke_domain"
-     }
-    }
-   ],
-   "trigger_events": null,
-   "trigger_qualifiers": null
-  },
-  "cost": [],
-  "use_limit": "once_per_round",
-  "range": {
-   "kind": "feet",
-   "feet": 1000
+   "economy": "passive"
   },
   "duration": {
-   "kind": "instant",
-   "amount": null,
-   "concentration": false
+   "kind": "instant"
   },
   "effects": [
    {
-    "type": "mark",
-    "mark": "Smoke Trace",
-    "applies_to": "target",
-    "duration": {
-     "kind": "until_end_of_your_next_turn"
-    }
+    "type": "on_event",
+    "event": [
+     "attacked",
+     "technique_used"
+    ],
+    "by": "enemy",
+    "subject": "inside smoke veil",
+    "while": "smoke_domain",
+    "limit": "once_per_round",
+    "once_group": "ashen_court_record",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Smoke Trace",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ],
+    "about": "actor"
+   },
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "on": "enemy",
+    "conditions": [
+     "invisible"
+    ],
+    "subject": "inside smoke veil",
+    "while": "smoke_domain",
+    "limit": "once_per_round",
+    "once_group": "ashen_court_record",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Smoke Trace",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "paid",
+    "by": "enemy",
+    "subject": "inside smoke veil",
+    "while": "smoke_domain",
+    "limit": "once_per_round",
+    "once_group": "ashen_court_record",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Smoke Trace",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ],
+    "about": "actor",
+    "spent": [
+     "resource:core.qi",
+     "resource:core.stamina",
+     "resource:core.resonance"
+    ]
    }
-  ],
-  "free": true,
-  "upgrades": []
+  ]
  },
  "tianxia.talent.smoke.core_incense_smothering_arts#black_chimney_route": {
   "activation": {

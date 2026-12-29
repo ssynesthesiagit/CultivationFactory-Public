@@ -1043,7 +1043,8 @@ def survival_consent(engine: Any, row: dict[str, Any], reactor: Any, checkpoint:
                         ["use"], labels={"use": f"Use {row.get('name') or row['feature_id']} to prevent reaching 0 HP"},
                         name=name, feature_id=row['feature_id'],
                         prompt=f"{name}: prevent {target.display_name} from reaching 0 HP?",
-                        prompt_context=context, allow_decline=True, automatic=automatic, target_id=target_id)
+                        prompt_context=context, allow_decline=True, automatic=automatic, target_id=target_id,
+                        automatic_options=[] if target.team_id != reactor.team_id else None)
     return bool(picked)
 
 

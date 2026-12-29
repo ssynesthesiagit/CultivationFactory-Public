@@ -1876,10 +1876,14 @@
    "trigger": "You damage a Bloodied creature bearing your Blood Thread",
    "requirement": null,
    "trigger_reading": {
-    "kind": "own_hit",
-    "requires_mark": "Blood Thread",
+    "kind": "damage_landed",
     "where": {
-     "subject": "bloodied"
+     "by": "self",
+     "on": "enemy",
+     "subject": [
+      "bloodied",
+      "marked Blood Thread"
+     ]
     }
    }
   },
@@ -1900,7 +1904,7 @@
   },
   "effects": [
    {
-    "type": "extra_damage",
+    "type": "damage",
     "applies_to": "target",
     "damage_types": [
      "necrotic"
@@ -3259,6 +3263,25 @@
     "applies_to": "self",
     "duration": "concentration",
     "no_oa": false
+   },
+   {
+    "type": "on_event",
+    "event": "passed_through",
+    "by": "self",
+    "on": "enemy",
+    "limit": "once_per_turn_per_target",
+    "while": "scarlet_mist_form",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Blood Thread",
+      "applies_to": "target",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ]
    }
   ]
  },

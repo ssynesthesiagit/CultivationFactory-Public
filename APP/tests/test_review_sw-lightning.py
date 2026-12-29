@@ -369,14 +369,17 @@ def test_metal_reactions_reduce_incoming_damage(slug,cl,expected):
         assert not any(e.get('type')=='reaction_denied' for e in rest)
 
 
-def test_white_tiger_glance_is_only_for_a_bloodied_foe():
-    _,engine,me,foe=_fight('tianxia.talent.metal.white_tiger_glance_bonus_action_30_ft_1_cp')
-    offered=lambda:any(row.display_name.startswith('White Tiger Glance') for row in engine.legal_candidates())
-    assert not offered()
-    foe.current_hp=800
-    assert offered()
-    _cast(engine,'White Tiger Glance',target_id=foe.entity_id)
-    assert any('attack' in m.target_field and str(m.value).startswith('ADVANTAGE') for m in me.modifiers.values())
+def test_white_tiger_glance_waits_for_the_named_opponent():
+    from combat.roll_modifiers import critical_ranges, roll_modifiers
+
+    _, engine, me, foe = _fight('tianxia.talent.metal.white_tiger_glance_bonus_action_30_ft_1_cp')
+    assert not any(c.display_name == "White Tiger Glance" for c in engine.legal_candidates())
+    foe.current_hp = foe.maximum_hp // 2
+    _cast(engine, 'White Tiger Glance', target_id=foe.entity_id)
+    assert not roll_modifiers(engine, me, 'attack', target=me.entity_id)
+    assert not critical_ranges(engine, me, None, me.entity_id)
+    assert roll_modifiers(engine, me, 'attack', target=foe.entity_id)[0]['mode'] == 'ADVANTAGE'
+    assert critical_ranges(engine, me, None, foe.entity_id) == [19]
 
 
 @pytest.mark.parametrize('hp,extra',[(2000,[]),(800,['4d10'])])

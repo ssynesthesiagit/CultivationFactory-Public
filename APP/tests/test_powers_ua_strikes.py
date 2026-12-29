@@ -190,7 +190,7 @@ def test_the_projected_talent_lengthens_the_strike(projected, reaches):
     place(f.foe, 9, 6)
     ready(f.e)
     f.e.state.current_actor_id = ME
-    assert any(c.display_name == "Forge-Strike" and FOE in (c.target_ids or ()) for c in f.e.legal_candidates()) is reaches
+    assert any(c.display_name == "Forge-Strike: Cultivation" and FOE in (c.target_ids or ()) for c in f.e.legal_candidates()) is reaches
 
 
 @pytest.mark.parametrize("height,remaining", [(10, 2), (6, 0)])

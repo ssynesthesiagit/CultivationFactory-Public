@@ -469,6 +469,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                 **({"heals": True} if not damage and any(
                     e.get("type") in {"healing", "temp_hp"} and e.get("applies_to") in {None, "target", "ally", "allies"}
                     for e in effects) else {}),
+                **({"for_willing": True} if typed.get("unwilling_save") else {}),  # an Aegis: a gift, no gain on a foe
                 "non_damage_zone": non_damage_zone,
                 **({"searches": True} if action.parameters.get("stealth") == "search" and any(
                     veil(engine, actor, foe, search=True) for foe in enemies(engine, actor)) else {}),

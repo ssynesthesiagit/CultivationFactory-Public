@@ -652,18 +652,6 @@
   },
   "effects": [
    {
-    "type": "if_marked",
-    "mark": "Stellar Mark",
-    "effects": [
-     {
-      "type": "target_cover_ignored",
-      "applies_to": "target",
-      "by_aspect": "tianxia.aspect.stars",
-      "duration": "until_start_of_your_next_turn"
-     }
-    ]
-   },
-   {
     "type": "attack",
     "attack_kind": "cultivation_ranged",
     "count": 1,

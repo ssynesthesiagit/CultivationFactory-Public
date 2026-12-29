@@ -228,9 +228,10 @@ def test_heavenly_anchor_does_not_deny_reactions():
 
 @pytest.mark.parametrize('dc', [PASSES, FAILS])
 def test_hooked_step_moves_its_user_fifteen_feet_whatever_the_foe_rolls(dc):
-    _, engine = _fight('chains', 'tianxia.talent.chains.iron_link_guard_hooked_step#hooked_step', dc=dc)
+    _, engine = _fight('chains', 'tianxia.talent.chains.iron_link_guard_hooked_step#hooked_step', dc=dc, foe_at=(7, 6))
     _cast(engine, 'Hooked Step')
-    assert sum(e.payload['distance_ft'] for e in _events(engine, 'MOVEMENT_GRANTED')) == 15
+    assert engine.grid.distance_ft(Position(x=3, y=6), engine.state.actors[ME].position) == 15
+    assert engine._distance_actor_to_actor(engine.state.actors[ME], engine.state.actors[FOE]) <= 5
 
 
 def test_lock_weapon_hand_does_not_add_a_blanket_unsaved_debuff():

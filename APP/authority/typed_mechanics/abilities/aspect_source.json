@@ -150,12 +150,20 @@
       "effects": [
        {
         "type": "speed",
-        "applies_to": "enemies_in_area",
+        "applies_to": "creatures_in_area",
         "flat": -10,
         "formula": "none",
         "duration": "this_turn"
        }
-      ]
+      ],
+      "who": "any",
+      "preselect": {
+       "field": "chosen_ids",
+       "pool": "any",
+       "max": 1,
+       "user": true,
+       "prefer": "hostile"
+      }
      }
     ]
    }

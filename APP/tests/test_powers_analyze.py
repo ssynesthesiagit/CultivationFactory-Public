@@ -97,3 +97,12 @@ def test_when_the_foe_acts():
         f = fight(RESEARCH + "discern_tells", analyzed=analyzed)
         assert attack_modes.owned_removals(f.e, f.foe, f.me, False) == removed
         assert attack_modes.owned_removals(f.e, f.me, f.foe, False) is None, "only attacks against me"
+
+
+def test_persistent_analysis_counts_failed_attempts_against_the_same_foe():
+    f = fight(RESEARCH + "persistent_analysis", analyzed=False)
+    for _ in range(f.me.proficiency_bonus):
+        press(f, "Analyze", FOE, dice=[1])
+        f.me.resources[FOCUS] = 1
+    ready(f.e)
+    assert not any(c.display_name == "Analyze" for c in f.e.legal_candidates())

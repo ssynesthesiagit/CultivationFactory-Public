@@ -251,9 +251,10 @@ def held(who, ending):
 
 
 def test_condition_answer_strikes_whoever_caused_it():
-    """Karmic Mirror: the foe that frightened an ally saves, and on a failure bears that same condition."""
+    """Karmic Mirror: the foe that frightened a Red Thread ally saves, and on a failure bears that same condition."""
     f = Fight(["tianxia.talent.karma.harm_returned_karmic_mirror_burden_of_deeds#karmic_mirror"], cl=15, qi=20)
     f.e._apply_condition(f.foe, mark_condition_id("Debt Imprint", ME), "test", ME, expires_on="UNTIL_REMOVED", data={})
+    f.e._apply_condition(f.ally, mark_condition_id("Red Thread", ME), "test", ME, expires_on="UNTIL_REMOVED", data={})
     f.save(ALLY, "WIS", success=False, condition="frightened")
     assert (held(f.foe, "frightened"), held(f.foe, "debt_imprint"), f.pool("qi")) == (True, False, 16)
 

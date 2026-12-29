@@ -1566,142 +1566,6 @@
    }
   ]
  },
- "tianxia.talent.poison.court_of_the_thousand_toxins_domain": {
-  "activation": {
-   "economy": "action",
-   "trigger": null,
-   "requirement": null
-  },
-  "cost": [
-   [
-    {
-     "resource": "cp",
-     "amount": 5,
-     "amount_formula": null
-    }
-   ]
-  ],
-  "use_limit": "once_per_short_rest",
-  "area": {
-   "shape": "emanation",
-   "size_ft": 20,
-   "centered_on_self": true
-  },
-  "duration": {
-   "kind": "minutes",
-   "amount": 1,
-   "concentration": true
-  },
-  "effects": [
-   {
-    "type": "state",
-    "name": "thousand_toxins",
-    "applies_to": "self",
-    "duration": "concentration"
-   },
-   {
-    "type": "zone",
-    "applies_to": "creatures_in_area",
-    "duration": "concentration",
-    "follows_owner": true,
-    "triggers": [
-     {
-      "on": [
-       "start"
-      ],
-      "effects": [
-       {
-        "type": "save",
-        "applies_to": "enemies_in_area",
-        "ability": "con",
-        "dc": "technique_save_dc",
-        "on_fail": [
-         {
-          "type": "damage",
-          "applies_to": "target",
-          "dice": {
-           "count": 3,
-           "sides": 8
-          },
-          "damage_types": [
-           "poison",
-           "acid"
-          ]
-         },
-         {
-          "type": "condition",
-          "condition": "poisoned",
-          "applies_to": "target",
-          "expires_on": "START_OF_TARGET_NEXT_TURN"
-         }
-        ],
-        "on_success": [
-         {
-          "type": "half_damage",
-          "applies_to": "target"
-         }
-        ]
-       }
-      ]
-     }
-    ],
-    "inside": [
-     {
-      "id": "toxins_allies",
-      "who": "ally",
-      "name": "Court of the Thousand Toxins",
-      "rule": {
-       "damage_resistances": [
-        "POISON"
-       ],
-       "save_against": {
-        "mode": "ADVANTAGE",
-        "against": [
-         "poisoned",
-         "poison",
-         "toxin"
-        ],
-        "abilities": []
-       }
-      },
-      "reading": "Allies inside resist Poison damage and have Advantage on saves against Poisoned and Toxin Effects."
-     },
-     {
-      "id": "toxins_haze",
-      "who": "hostile",
-      "name": "Court of the Thousand Toxins: haze",
-      "rule": {
-       "check_mode": {
-        "Perception": "DISADVANTAGE"
-       }
-      },
-      "reading": "The area is lightly obscured to enemies: Disadvantage on Perception checks."
-     }
-    ]
-   },
-   {
-    "type": "on_event",
-    "event": "creature_save_failed",
-    "by": "any",
-    "on": "enemy",
-    "within_ft": 20,
-    "while": "thousand_toxins",
-    "effects": [
-     {
-      "type": "mark",
-      "mark": "Dose Mark",
-      "applies_to": "target",
-      "stacking": "PB",
-      "duration": {
-       "kind": "minutes",
-       "amount": 1
-      }
-     }
-    ],
-    "applies_to": "creatures_in_area"
-   }
-  ]
- },
  "tianxia.talent.poison.delayed_lingering_venom_body_arts": {
   "activation": {
    "economy": "passive",
@@ -2312,7 +2176,8 @@
     "event": "own_save_succeeded",
     "by": "self",
     "against": [
-     "poisoned"
+     "poisoned",
+     "damage:poison"
     ],
     "limit": "once_per_round",
     "effects": [
@@ -2713,7 +2578,6 @@
     "of": [
      "POISON_BASE_DELIVER_THE_DOSE",
      "tianxia.talent.poison.coated_weapon_bonus_action_1_min_1_cp",
-     "tianxia.talent.poison.court_of_the_thousand_toxins_domain",
      "tianxia.talent.poison.delayed_lingering_venom_body_arts#black_antidote_method",
      "tianxia.talent.poison.delayed_lingering_venom_body_arts#delayed_dose",
      "tianxia.talent.poison.poison_domain_court_of_the_thousand_toxins_cl_10",
@@ -2759,7 +2623,6 @@
     "of": [
      "POISON_BASE_DELIVER_THE_DOSE",
      "tianxia.talent.poison.coated_weapon_bonus_action_1_min_1_cp",
-     "tianxia.talent.poison.court_of_the_thousand_toxins_domain",
      "tianxia.talent.poison.delayed_lingering_venom_body_arts#black_antidote_method",
      "tianxia.talent.poison.delayed_lingering_venom_body_arts#delayed_dose",
      "tianxia.talent.poison.poison_domain_court_of_the_thousand_toxins_cl_10",
@@ -2805,7 +2668,6 @@
     "of": [
      "POISON_BASE_DELIVER_THE_DOSE",
      "tianxia.talent.poison.coated_weapon_bonus_action_1_min_1_cp",
-     "tianxia.talent.poison.court_of_the_thousand_toxins_domain",
      "tianxia.talent.poison.delayed_lingering_venom_body_arts#black_antidote_method",
      "tianxia.talent.poison.delayed_lingering_venom_body_arts#delayed_dose",
      "tianxia.talent.poison.poison_domain_court_of_the_thousand_toxins_cl_10",
@@ -2851,7 +2713,6 @@
     "of": [
      "POISON_BASE_DELIVER_THE_DOSE",
      "tianxia.talent.poison.coated_weapon_bonus_action_1_min_1_cp",
-     "tianxia.talent.poison.court_of_the_thousand_toxins_domain",
      "tianxia.talent.poison.delayed_lingering_venom_body_arts#black_antidote_method",
      "tianxia.talent.poison.delayed_lingering_venom_body_arts#delayed_dose",
      "tianxia.talent.poison.poison_domain_court_of_the_thousand_toxins_cl_10",

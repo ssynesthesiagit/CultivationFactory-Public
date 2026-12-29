@@ -904,9 +904,9 @@
        {
         "type": "teleport",
         "applies_to": "target",
-        "distance_ft": 10000,
-        "no_opportunity_attacks": true,
-        "beside_user": true
+        "distance_ft": "any",
+        "within_user_ft": 30,
+        "unwilling": false
        }
       ],
       "within_ft": 10000
@@ -1433,7 +1433,14 @@
          }
         ]
        }
-      ]
+      ],
+      "requires_state": [
+       [
+        "kind beast",
+        "int 5"
+       ]
+      ],
+      "prefer": "all_hostile"
      }
     ]
    }

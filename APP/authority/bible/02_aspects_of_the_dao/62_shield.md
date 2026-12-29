@@ -96,7 +96,7 @@ Orbiting discs of gleaming Shield Qi turn every angle on the battlefield in your
 ---
 
 ### Heaven-Rebuking Bash *(Counter, CL 10+, Prereq: Smashing Counter, Projected Shield Face)*
-When *Smashing Counter* succeeds, add one extra impact: push **`+15 feet`** (`+30 ft` at CL 17+), deal **`+2d8 + STR mod` Bludgeoning** (`+4d8 + STR mod` at CL 17+), knock the target **Prone**, or shift **15 feet** freely to stay adjacent.
+When *Smashing Counter* succeeds, add one extra impact: push **`+15 feet`** (`+30 ft` at CL 17+), deal **`+2d8 + STR or CON mod` Bludgeoning** (`+4d8 + STR or CON mod` at CL 17+), knock the target **Prone**, or shift **15 feet** freely to stay adjacent.
 
 ## Nascent Soul Realm Talents (CL 15+)
 

@@ -40,7 +40,7 @@ RUNNABLE_KINDS = frozenset({
     "creature_acts", "leaves_space",  # before the act, and before the step (prepared_attack.py)
     "initiative", "grapple_failed", "strength_contest_failed", "ally_grapple_succeeded", "multi_damage", "ally_drop_to_zero", "own_action",
     # Step 8: another creature moves, drops to 0 HP, saves, or regains HP (typed_reactions.on_creature_event).
-    "moved", "teleported", "stood_up", "any_drop_to_zero", "creature_save_failed", "creature_save_succeeded", "healed",
+    "moved", "teleported", "displaced", "stood_up", "any_drop_to_zero", "creature_save_failed", "creature_save_succeeded", "healed",
     # A creature gains the Hidden or Invisible condition (combat/stealth.py fires it).
     "starts_hiding", "became_hidden",
     # A creature opens a lasting area; {"walled": true} reads a Barrier with Hit Points only (zones.place_zone).

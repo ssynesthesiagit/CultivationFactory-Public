@@ -375,6 +375,8 @@ def test_skewer_applies_two_exploits(monkeypatch):
     asked = []
 
     def answer(engine, intent, checkpoint, chooser, choice, options, **kw):
+        if choice == "choice:needle.rider_step":  # Graceful Footwork: stay
+            return []
         asked.append(options)
         skewer = [label for label in options if "skewer" in label]
         return skewer or list(options)[:kw["maximum"]]
@@ -471,3 +473,16 @@ def test_blood_quench_charges_only_the_first_extended_temper_or_sequence():
                 f._give(ME, {"type": "mark", "mark": "Forge Mark", "applies_to": "target", "stacking": "PB"})
             press(f, name, ME)
             assert f.me.current_hp == start - (0 if name == "Temper the Tool" else f.me.proficiency_bonus)
+
+
+def test_contagion_is_placed_once_per_creature_each_turn():
+    from combat.mark_limits import count
+    from combat.turn_uses import reset_at_turn_start
+
+    f = Fight(["DISEASE_BASE_SOW_THE_FEVER_SEED"], qi=10)
+    f.me_hits("Sow the Fever Seed")
+    f.me_hits("Sow the Fever Seed")
+    assert count(f.e, f.me, f.foe, "Contagion Token") == 1
+    reset_at_turn_start(f.e)
+    f.me_hits("Sow the Fever Seed")
+    assert count(f.e, f.me, f.foe, "Contagion Token") == 2

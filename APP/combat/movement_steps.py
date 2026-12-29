@@ -191,6 +191,9 @@ def answer_at_step(engine, mover, previous, nxt, intent) -> None:
 
     def reached(row: dict, watcher) -> bool:
         radius_ft, need = radius(row, watcher), int(row.get("min_move_ft") or 0)
+        if (row.get("where") or {}).get("straight"):
+            from .motion import _straight_run
+            return entered(row, watcher) and _straight_run(walked[-(need // engine.grid.square_size_ft + 1):], engine.grid.square_size_ft, need)
         if row.get("crosses"):
             from . import zones
 

@@ -698,10 +698,10 @@
    {
     "type": "extra_targets",
     "count": 1,
-    "who": "hostile",
+    "who": "any",
     "range_ft": 120,
     "sight": false,
-    "prefer": "all_hostile",
+    "prefer": "hostile_or_decline",
     "effects": [
      {
       "type": "ongoing",
@@ -722,7 +722,8 @@
       "condition": "hidden"
      }
     ],
-    "requires_state": "inside array"
+    "requires_state": "inside array",
+    "exclude_self": true
    },
    {
     "type": "state",

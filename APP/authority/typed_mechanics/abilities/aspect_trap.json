@@ -939,8 +939,7 @@
       "type": "spring_trap",
       "within_ft": 30
      }
-    ],
-    "limit": "once_per_turn"
+    ]
    }
   ]
  },
@@ -1285,10 +1284,10 @@
   },
   "effects": [
    {
-    "type": "movement",
+    "type": "rider_step",
     "applies_to": "self",
     "distance_ft": "half_speed",
-    "no_opportunity_attacks": true
+    "no_oa_from_target": true
    }
   ]
  },

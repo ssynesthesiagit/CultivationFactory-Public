@@ -1788,8 +1788,8 @@
       "type": "rider_step",
       "applies_to": "self",
       "distance_ft": 10,
-      "no_oa": true,
-      "label": "Black-Vein Step"
+      "label": "Black-Vein Step",
+      "no_oa_from_target": "damaged this turn"
      },
      {
       "type": "if_adjacent",

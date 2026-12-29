@@ -159,10 +159,12 @@ def forced_steps(engine, actor, steps, source, intent, maximum_steps, *, report_
 
 def _was_moved(engine, actor, by, source, distance_ft, **details):
     """A creature has been moved against its will: what follows from it, then the Reactions that answer once it is over."""
-    from .typed_reactions import on_event, on_forced_movement
+    from .typed_reactions import dispatch_creature_reactions, on_event, on_forced_movement
 
     on_event(engine, {'kind': 'forced_moved', 'actor': by, 'subject': actor, 'source_id': source, 'amount': distance_ft, **details})
     on_forced_movement(engine, actor, by, distance_ft, moved=True, pushed=details.get("pushed"))
+    if distance_ft:
+        dispatch_creature_reactions(engine, actor, "displaced", moved_ft=distance_ft)
 
 
 def to_nearest_space(engine, actor, source, *, by, avoid=frozenset(), near=None):

@@ -44,6 +44,7 @@ from typing import Any, Iterable
 # The history feed reads a match's journal incrementally (combat/journal_feed.py):
 # the table asks for the events after the sequence it already holds, so a poll
 # costs the records appended since, not the whole fight.
+from .effect_rows import walk_effects
 from .journal_feed import HIDDEN_LOG_EVENT_TYPES, journal_since
 
 MAP_SCHEMA = "TianxiaTabletopMap.v1"
@@ -2433,7 +2434,9 @@ def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[s
         attack = next((effect for effect in effects if effect.get("type") == "attack"), None)
         # What it does to each creature it reaches stands one level down when it begins with choosing them.
         shown = [*effects[0].get("effects", []), *effects[1:]] if effects and effects[0].get("type") == "extra_targets" else effects
-        save = next((effect for effect in shown if effect.get("type") == "save"), None)
+        # A maneuver on a Shove asks its save inside the contest that was won.
+        save = next((effect for effect in (*shown, *walk_effects([row for row in shown if row.get("success_branch")]))
+                     if effect.get("type") == "save"), None)
         detail = {
             "to_hit": _signed(attack_to_hit(typed)) if attack else None,
             "attacks": int(attack.get("count") or 1) if attack else None,

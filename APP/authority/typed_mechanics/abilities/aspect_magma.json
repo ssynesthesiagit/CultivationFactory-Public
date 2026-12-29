@@ -120,6 +120,12 @@
         ]
        }
       ]
+     },
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "heat_pressure",
+      "duration": "until_end_of_your_next_turn"
      }
     ],
     "on_miss": [],
@@ -220,6 +226,12 @@
       "from": "obsidian terrain",
       "to": "molten terrain",
       "applies_to": "area"
+     },
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "heat_pressure",
+      "duration": "until_end_of_your_next_turn"
      }
     ]
    },
@@ -442,6 +454,12 @@
     "name": "Lava Lake",
     "applies_to": "creatures_in_area",
     "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "heat_pressure",
+    "duration": "until_end_of_your_next_turn"
    }
   ],
   "options": []
@@ -748,6 +766,12 @@
      }
     ],
     "applies_to": "creatures_in_area"
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "heat_pressure",
+    "duration": "until_end_of_your_next_turn"
    }
   ]
  },
@@ -1445,6 +1469,12 @@
      }
     },
     "applies_to": "enemies_in_area"
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "heat_pressure",
+    "duration": "until_end_of_your_next_turn"
    }
   ]
  },
@@ -1586,6 +1616,12 @@
     "name": "living_volcano",
     "applies_to": "self",
     "duration": "concentration"
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "heat_pressure",
+    "duration": "until_end_of_your_next_turn"
    }
   ],
   "while_active": [
@@ -1808,6 +1844,12 @@
     "distance_ft": 15,
     "on": "",
     "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "heat_pressure",
+    "duration": "until_end_of_your_next_turn"
    }
   ]
  },
@@ -2174,6 +2216,12 @@
     "type": "zone",
     "duration": "until_end_of_your_next_turn",
     "applies_to": "area"
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "heat_pressure",
+    "duration": "until_end_of_your_next_turn"
    }
   ]
  },
@@ -2297,6 +2345,12 @@
     "type": "zone",
     "difficult": "all",
     "applies_to": "creatures_in_area"
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "heat_pressure",
+    "duration": "until_end_of_your_next_turn"
    }
   ]
  },
@@ -2613,6 +2667,12 @@
     "damage_types": [
      "fire"
     ]
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "heat_pressure",
+    "duration": "until_end_of_your_next_turn"
    }
   ],
   "tags": [
@@ -3355,6 +3415,12 @@
       "duration": {
        "kind": "until_start_of_next_turn"
       }
+     },
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "heat_pressure",
+      "duration": "until_end_of_your_next_turn"
      }
     ],
     "name": "Eruption Strike"
@@ -3609,6 +3675,12 @@
      }
     ],
     "applies_to": "creatures_in_area"
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "heat_pressure",
+    "duration": "until_end_of_your_next_turn"
    }
   ]
  },

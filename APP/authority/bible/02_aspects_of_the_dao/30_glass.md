@@ -19,7 +19,7 @@
 
 - **Real Transparent Glass:** Cultivated glass is physical, breakable, and transparent—it can grant **Cover** while leaving ordinary line of sight unobstructed.
 - **Glass Surfaces:** Your body, worn armor, held weapon/shield/focus, or touched solid surfaces (plus floating panes via *Projected* talents for Qi/Spirit or Body Refiners with *External Pane Breakthrough*). Maintain **1 active tempered surface** (`+2` with Nascent Soul).
-- **Faultline Marks:** Stack up to **`PB` Faultline Marks** on foes, objects, or panes (1 per target; lasts until end of your next turn). Spend a mark as a **Reaction** (1 per trigger) for a **Refraction Response**.
+- **Faultline Marks:** Stack up to **`PB` Faultline Marks** on foes, objects, or panes (1 per target; lasts until end of your next turn). Spend a mark (**No Action**, once per round) for a **Refraction Response**.
 - **Shattered Glass Terrain:** Difficult terrain lasting until end of your next turn; foes moving through a square take **`PB` Slashing** (1/turn; halved-speed step avoids damage).
 
 ---
@@ -79,7 +79,7 @@ Explode a Glass Surface (or launch a fan of refracted blades) into enemies (Dext
 **Prerequisite:** CL 5+
 - **Walking Pane Body (*Glass-Bone Guard*):** Hold **two** *Glass-Bone Guard* benefits at once; auto-mark melee attackers (1/round, no Reaction) and gain **`PB` Temp HP** when spending that mark.
 - **Lens of Stored Pressure:** Damage reduced by *Turn the Angle* charges your next *Glass Shard* or *Faultline Strike* with **`+1d8 + PB`** (`+2d8 + PB` CL 11) Slashing damage.
-- **Refraction of the Obvious Blow (CL 7+):** Once per round when a marked foe misses you, trigger a Refraction Response **without spending your Reaction**.
+- **Refraction of the Obvious Blow (CL 7+):** Once per round when a marked foe misses you, trigger **one more Refraction Response**, beyond your usual one per round.
 
 ### Projected Panes, Mobility & Study
 **Prerequisite:** CL 5+
@@ -118,7 +118,7 @@ Explode a Glass Surface (or launch a fan of refracted blades) into enemies (Dext
 Become a prism of pure cutting clarity (step through reflections rather than flying):
 - **Mirror-Step (Bonus Action, 0 CP):** Teleport up to **60 feet** between any two Glass Surfaces or reflective panes; **Immunity** to Blinded and Slashing; **Resistance** to Radiant, Piercing, and Force; maintain **+2 extra Glass Surfaces**.
 - *Glass Shard* deals **`5d10 + key mod` Slashing/Force**, ignores Half/Three-Quarters Cover, and ricochets off one Glass Surface to strike a second enemy.
-- Enemies within 30 feet that hit you or an ally automatically gain a **Faultline Mark**; whenever you spend a Faultline Mark, one creature within 30 feet either gains **`PB` Temporary HP** or takes **`+PB` bonus Slashing damage**; and trigger **one Refraction Response per round without spending your Reaction**.
+- Enemies within 30 feet that hit you or an ally automatically gain a **Faultline Mark**; whenever you spend a Faultline Mark, one creature within 30 feet either gains **`PB` Temporary HP** or takes **`+PB` bonus Slashing damage**; and trigger **one more Refraction Response per round**, beyond your usual one.
 
 ### Thousand-Pane Palace, Flaw Within the Golden Technique & Glass Coffin
 **Prerequisite:** CL 15+

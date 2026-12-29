@@ -500,6 +500,9 @@ def _landings(engine: Any, actor: Any, feet: int, where: Any, action: Any, viewe
 
 def _areas_named(engine: Any, actor: Any, name: str) -> list[Any]:
     """The areas of that name that ``actor`` or an ally of its owns."""
+    if name.startswith(("same:", "other:")):
+        relation, area = name.split(":", 1)
+        return [zone for zone in zones.owned(engine, actor, area) if zones._inside(engine, actor, zone) == (relation == "same")]
     return [zone for owner in engine.state.actors.values() if owner.team_id == actor.team_id for zone in zones.owned(engine, owner, name)]
 
 
@@ -512,6 +515,14 @@ def landing_cells(engine: Any, actor: Any, action: Any, where: Any = None, *, vi
     of every square in reach; several answers intersect.
     """
     typed = (getattr(action, "parameters", None) or {}).get("typed") or {}
+    if where is None and isinstance(places := teleport_requirement(typed), list):
+        # The canonical menu asks for anchors only. Use the same alternatives as the square picker.
+        from .typed_executor import teleport_reach
+        reach = teleport_reach(engine, actor, action)
+        from .gate2_runtime_models import Position
+        return frozenset((x, y, z) for z in standing_levels(engine) for x in range(engine.grid.width) for y in range(engine.grid.height)
+                         if landing_allowed(engine, actor, Position(x=x, y=y, z=z), reach, where=places, requires_sight=False,
+                                            volume_checked=True, anchors_checked=True))
     where = where or teleport_requirement(typed) or ""
     if not isinstance(where, str):  # a list of places: landing_allowed reads each square against it
         if "center" in where:
@@ -571,7 +582,7 @@ def _landing_cells(engine: Any, actor: Any, action: Any, where: str) -> frozense
     if where == "remains":  # next to any of them
         from .area_safety import beside_remains
         return beside_remains(engine, actor)
-    if where and where not in ("beside_ally", "darkness", "shadowed", "across a threshold") and not where.startswith(("beside:", "within_5:")):
+    if where and where not in ("beside_ally", "darkness", "lit", "shadowed", "across a threshold") and not where.startswith(("beside:", "within_5:")):
         return frozenset((c.x, c.y, z) for zone in _areas_named(engine, actor, where) for c in zone.affected_cells
                          for z in levels if zones._inside(engine, actor, zone, position=Position(x=c.x, y=c.y, z=z)))
     if not where.startswith(("beside:", "within_5:")):
@@ -695,11 +706,14 @@ def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: Any
                    and engine._distance_actor_to_cell(ally, cell) <= 10 for ally in engine.state.actors.values())
     if where == "darkness":
         return motion.obscured(engine, actor) and motion.obscured_at(engine, cell)
+    if where == "lit":
+        from . import lighting
+        return lighting.seen_level(engine, None, cell) > lighting.DARK
     if where == "shadowed":
         return motion.obscured_at(engine, cell)
     if where == "across a threshold":
         return zones.crosses_threshold(engine, actor, actor.position, cell)
-    if where and (where in ("visited", "remains", "origin", "water", "behind_barrier") or where.startswith(("beside:", "next_to:", "marked:"))):
+    if where and ("|" in where or where.startswith("within_5:") or where in ("visited", "remains", "origin", "water", "behind_barrier") or where.startswith(("beside:", "next_to:", "marked:"))):
         return True  # the anchor cells above are the whole rule
     if where:
         return any(zones._inside(engine, actor, zone, position=cell) for zone in _areas_named(engine, actor, where))

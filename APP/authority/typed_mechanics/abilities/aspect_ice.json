@@ -204,7 +204,7 @@
     },
     "activation": {
      "economy": "no_action",
-     "trigger": "When a creature bearing your Fracture Mark enters or starts its turn in or beside your Lattice",
+     "trigger": "When a creature bearing your Fracture Mark enters, starts or ends its turn in or beside your Lattice",
      "trigger_reading": [
       {
        "kind": "moved",
@@ -218,6 +218,14 @@
       },
       {
        "kind": "creature_turn_start",
+       "range_ft": 120,
+       "requires_mark": "Fracture Mark",
+       "where": {
+        "subject": "near frost lattice"
+       }
+      },
+      {
+       "kind": "turn_end",
        "range_ft": 120,
        "requires_mark": "Fracture Mark",
        "where": {
@@ -571,7 +579,7 @@
     "to_answers": {
      "Catch Step": [
       {
-       "type": "directed_forced_movement",
+       "type": "movement",
        "applies_to": "target",
        "distance_ft": 5,
        "distance_ft_by_cl": [
@@ -580,12 +588,13 @@
          40,
          10
         ]
-       ]
+       ],
+       "where": "within_5:frost lattice"
       }
      ],
      "Shatter Space": [
       {
-       "type": "directed_forced_movement",
+       "type": "movement",
        "applies_to": "target",
        "distance_ft": 5,
        "distance_ft_by_cl": [
@@ -594,7 +603,8 @@
          40,
          10
         ]
-       ]
+       ],
+       "where": "within_5:frost lattice"
       }
      ]
     }
@@ -966,40 +976,16 @@
     "requires_resource": null,
     "requires_zone_los": null
    },
-   "trigger_reading": [
-    {
-     "kind": "condition_gained",
-     "range_ft": 60,
-     "where": {
-      "against": [
-       "prone"
-      ],
-      "on": "enemy"
-     }
-    },
-    {
-     "kind": "creature_save_failed",
-     "range_ft": 60,
-     "where": {
-      "by": "self",
-      "of": [
-       "TAL_ICE_RIME_HOOK",
-       "tianxia.talent.ice.tactical_reactions_lattice_manipulation#living_glacier_advance"
-      ]
-     }
-    },
-    {
-     "kind": "creature_save_failed",
-     "range_ft": 60,
-     "where": {
-      "by": "self",
-      "of": [
-       "TAL_ICE_RIME_HOOK",
-       "tianxia.talent.ice.tactical_reactions_lattice_manipulation#living_glacier_advance"
-      ]
-     }
+   "trigger_reading": {
+    "kind": "condition_gained",
+    "range_ft": 60,
+    "where": {
+     "against": [
+      "prone"
+     ],
+     "on": "enemy"
     }
-   ]
+   }
   },
   "cost": [
    [
@@ -1062,6 +1048,69 @@
      "apart": 1,
      "blocks": "pb"
     }
+   },
+   {
+    "type": "on_event",
+    "event": "forced_moved",
+    "by": "self",
+    "on": "enemy",
+    "aspects": [
+     "tianxia.aspect.ice"
+    ],
+    "within_ft": 60,
+    "free": false,
+    "self": "can_react",
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 1
+     }
+    ],
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "target",
+      "zone_spec": {
+       "name": "Frost Lattice",
+       "shape": "cube",
+       "size_ft": 5,
+       "center": "impact",
+       "placed": true,
+       "duration": {
+        "kind": "rounds",
+        "amount": 2
+       },
+       "triggers": [
+        {
+         "id": "lattice",
+         "name": "Frost Lattice",
+         "on": [
+          "enter"
+         ],
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Fracture Mark",
+           "applies_to": "enemies_in_area",
+           "duration": {
+            "kind": "until_removed"
+           }
+          }
+         ],
+         "all_areas": true
+        }
+       ],
+       "profile": {
+        "counts_as": "frost lattice"
+       },
+       "visual": {
+        "material": "ice"
+       },
+       "apart": 1,
+       "blocks": "pb"
+      }
+     }
+    ]
    }
   ]
  },
@@ -1277,8 +1326,10 @@
     "range_ft": 120,
     "where": {
      "subject": "inside frost lattice"
-    }
-   }
+    },
+    "any_subject": true
+   },
+   "requires_sight_of_subject": true
   },
   "cost": [
    [
@@ -1353,7 +1404,8 @@
     },
     "stance": "helpful"
    }
-  ]
+  ],
+  "allow_self_source": true
  },
  "tianxia.talent.ice.ice_bridge_scripture_sure_footed_disciple": {
   "activation": {
@@ -1892,7 +1944,8 @@
   ],
   "target": {
    "text": "One creature with a Fracture Mark that is on or adjacent to one of your Lattice Spaces",
-   "requires_mark": "Fracture Mark"
+   "requires_mark": "Fracture Mark",
+   "requires_state": "near frost lattice"
   }
  },
  "tianxia.talent.ice.shatter_bloom_ice_coffin#shatter_bloom": {
@@ -2978,10 +3031,9 @@
    "trigger_reading": {
     "kind": "moved",
     "at_step": true,
-    "min_move_ft": 5,
     "range_ft": 120,
     "where": {
-     "subject": "near 10 frost lattice"
+     "subject": "previous near 10 frost lattice"
     }
    }
   },
@@ -3005,11 +3057,21 @@
     }
    },
    {
-    "type": "rider_step",
-    "applies_to": "self",
-    "distance_ft": 5,
-    "no_oa": true,
-    "label": "White Step Counter"
+    "type": "if_target_state",
+    "states": [
+     "away from frost lattice"
+    ],
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "no_oa": true,
+      "label": "White Step Counter",
+      "where": "frost lattice",
+      "now": true
+     }
+    ]
    }
   ]
  },

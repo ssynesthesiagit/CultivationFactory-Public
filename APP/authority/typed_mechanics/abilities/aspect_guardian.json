@@ -174,7 +174,8 @@
    "trigger_reading": {
     "kind": "condition_gained",
     "where": {
-     "by": "enemy"
+     "by": "enemy",
+     "supernatural": true
     }
    }
   },
@@ -884,6 +885,11 @@
      "kind": "teleported",
      "range_ft": 30,
      "requires_sight": true
+    },
+    {
+     "kind": "displaced",
+     "range_ft": 30,
+     "requires_sight": true
     }
    ]
   },
@@ -896,9 +902,12 @@
   },
   "effects": [
    {
-    "type": "reaction_move",
+    "type": "rider_step",
+    "applies_to": "self",
     "distance_ft": "half_speed",
-    "direction": "toward"
+    "beside_target": true,
+    "now": true,
+    "no_oa": true
    },
    {
     "type": "save",
@@ -1113,7 +1122,12 @@
       "beside_user": true
      }
     ],
-    "choice_name": "who came with you, touching you"
+    "choice_name": "who came with you, touching you",
+    "beside_departure": true,
+    "exclude_self": true,
+    "sight": false,
+    "prefer": "all",
+    "willing": true
    }
   ],
   "tags": [
@@ -1431,33 +1445,38 @@
  },
  "tianxia.talent.guardian.punishing_challenge_1_turn_per_foe": {
   "activation": {
-   "economy": "no_action",
-   "requirement": null,
-   "trigger": "When a Challenged foe attacks someone else with Disadvantage",
-   "trigger_reading": {
-    "kind": "ally_attacked",
-    "requires_mark": "Challenged"
-   }
+   "economy": "passive"
   },
-  "cost": [],
-  "use_limit": "once_per_turn",
   "duration": {
-   "kind": "instant",
-   "amount": null,
-   "concentration": false
+   "kind": "instant"
   },
   "effects": [
    {
-    "type": "damage",
-    "applies_to": "attacker",
-    "formula": "cl",
-    "damage_types": [
-     "psychic",
-     "radiant"
+    "type": "on_event",
+    "event": [
+     "hit",
+     "missed"
+    ],
+    "by": "enemy",
+    "on": "other",
+    "to": "actor",
+    "mark": "Challenged",
+    "disadvantage": true,
+    "limit": "once_per_turn_per_target",
+    "each_creature": "actor",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "cl",
+      "damage_types": [
+       "psychic",
+       "radiant"
+      ]
+     }
     ]
    }
-  ],
-  "free": true
+  ]
  },
  "tianxia.talent.guardian.punishing_rebuke_1_turn_per_foe": {
   "activation": {

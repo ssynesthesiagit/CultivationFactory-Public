@@ -391,10 +391,11 @@
     "limit": "once_per_turn",
     "effects": [
      {
-      "type": "move_without_provoking",
+      "type": "rider_step",
       "applies_to": "self",
       "distance_ft": 15,
-      "optional": true
+      "optional": true,
+      "no_oa_from_target": "hit this turn"
      }
     ]
    }

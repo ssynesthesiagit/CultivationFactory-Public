@@ -890,7 +890,7 @@ def reposition(ctx, row):
             elif saved == "left":
                 from .movement_history import latest_start
                 start = latest_start(engine, controller)
-                cells = [min(cells, key=lambda cell: engine.grid.distance_ft(start, cell))] if cells else []
+                cells = [cell for cell in cells if cell == start]
             else:
                 places = [held.data["position"] for held in subject.conditions.values() if held.condition_id == "condition:typed." + saved]
                 cells = [cell for cell in cells if cell.model_dump() in places]
@@ -1263,6 +1263,13 @@ def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str 
         routes = {key: c for key, c in routes.items() if falling.supported(engine, actor, c.destination)}
     options = {key.replace('step:', 'cell:', 1): c for key, c in routes.items()
                if c.destination != actor.position and not vetoed(engine, actor, c, None)}
+    if row.get('where'):
+        from .paid_relocation import landing_cells
+        cells = landing_cells(engine, actor, ctx.action, row['where'])
+        options = {key: c for key, c in options.items() if (c.destination.x, c.destination.y, c.destination.z) in cells}
+    if row.get('straight'):
+        from .motion import _straight_run
+        options = {key: c for key, c in options.items() if _straight_run(c.canonical_path, engine.grid.square_size_ft, 5)}
     if row.get('beside_area'):  # it ends next to the area this activation laid
         from .typed_executor import area_cells
         cells = area_cells(engine, actor.position, ctx.damage_cache['_checkpoint_aim'], ctx.typed['area'])
@@ -1284,6 +1291,15 @@ def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str 
         from .movement_history import goes
         options = {key: candidate for key, candidate in options.items()
                    if goes(engine, row['way'], actor.position, candidate.destination, ctx.target.position)}
+    if row.get('direct'):
+        origin, anchor = actor.position, ctx.target.position
+        if row['way'] == 'departed':
+            scale = feet // engine.grid.square_size_ft
+            anchor = origin.model_copy(update={'x': origin.x + scale * (origin.x - anchor.x),
+                                               'y': origin.y + scale * (origin.y - anchor.y)})
+        ray = engine.grid.ray_cells(origin, anchor)
+        options = {key: c for key, c in options.items()
+                   if tuple((p.x, p.y) for p in c.canonical_path) == tuple(ray[:len(c.canonical_path)])}
     if not options:
         return
     stay = needle.cell_id(actor.position)
@@ -1309,10 +1325,18 @@ def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str 
     exempt = (' No opportunity attacks are provoked.' if row.get('no_oa')
               else (f" {ctx.target.display_name} cannot make an Opportunity Attack against you because of this step."
                     if row.get('no_oa_from_target') and ctx.target else ''))
+    excluded = (ctx.target.entity_id,) if ctx.target else ()
+    if isinstance(group := row.get('no_oa_from_target'), str):
+        from .event_filters import _in_state
+        excluded += tuple(w.entity_id for w in engine.state.actors.values() if w is not ctx.target and _in_state(engine, actor, w, group))
+        exempt = f" Creatures you {group} cannot make Opportunity Attacks against you during this step."
     # Nobody asked: it stays, unless the walk leads through foes (a technique that lets it pass creatures).
     foes = {other.position for other in engine.state.actors.values() if other.active and opposed(other, actor)}
     best = max(options, key=lambda key: (len(foes.intersection(options[key].canonical_path)), -options[key].movement_cost_ft))
     preferred = best if foes.intersection(options[best].canonical_path) else stay
+    if row.get('now') and (row.get('way') or row.get('closer') or row.get('where') or row.get('beside_target')):
+        preferred = max(options, key=lambda key: (engine.grid.distance_ft(actor.position, options[key].destination),
+                        -engine.grid.distance_ft(engine.state.actors[toward_id].position, options[key].destination) if toward_id else 0))
     chosen = needle.ask(engine, intent, needle.checkpoint_id(engine, 'RIDER_STEP', ctx.source), actor,
         'choice:needle.rider_step', list(labels), labels=labels, preferred=[preferred], allow_decline=True,
         prompt=f"{row.get('label') or ctx.action.display_name}: after {trigger}"
@@ -1326,7 +1350,7 @@ def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str 
         target_id=ctx.target.entity_id if ctx.target else actor.entity_id,
         positions={key: c.destination for key, c in options.items() if key.startswith('route:')})
     if chosen and chosen[0] in options:
-        ignored = tuple(engine.state.actors) if row.get('no_oa') else ((ctx.target.entity_id,) if ctx.target else ())
+        ignored = tuple(engine.state.actors) if row.get('no_oa') else excluded
         route = options[chosen[0]]
         engine._resolve_movement(actor, route, intent, granted_ft=feet, ignore_oa_from=ignored)
         if row.get('keep_passed') and actor.position in route.canonical_path[1:]:

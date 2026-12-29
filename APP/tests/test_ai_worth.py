@@ -167,6 +167,14 @@ def test_a_healing_art_is_never_used_on_a_foe(tmp_path):
     assert sum(worth.ability(strike).values()) < 0
 
 
+def test_an_aegis_goes_on_its_own_side(tmp_path):
+    combat, _, session = fight(tmp_path, ["PROTECTION_BASE_AEGIS", "PROTECTION_BASE_ARMORED_AEGIS"], foe_at=BESIDE)
+    context = context_for(combat, session)
+    worth = {c.target_ids: sum(Worth(context).ability(c).values()) for c in context.legal_candidates
+             if c.display_name == "Aegis: Armored Aegis"}
+    assert worth[(FOE,)] <= 0 < worth[(OWNER,)]
+
+
 def test_what_harms_is_never_worth_using_on_a_friend(tmp_path):
     combat, _, session = fight(tmp_path, ALCHEMIST, foe_at=BESIDE)
     actors = session.engine.state.actors

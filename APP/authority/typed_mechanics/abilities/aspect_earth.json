@@ -293,12 +293,18 @@
    "trigger_reading": [
     {
      "kind": "attacked",
-     "requires_mark": "Burden Mark"
+     "requires_mark": "Burden Mark",
+     "where": {
+      "subject": "grounded"
+     }
     },
     {
      "kind": "ally_attacked",
      "requires_mark": "Burden Mark",
-     "range_ft": 1000
+     "range_ft": 1000,
+     "where": {
+      "subject": "grounded"
+     }
     }
    ]
   },
@@ -716,38 +722,50 @@
       ]
      },
      {
-      "type": "advantage",
-      "applies_to": "allies_in_area",
-      "roll_target": {
-       "kind": "death_save"
-      },
-      "on": "death saving throws",
-      "duration": {
-       "kind": "hours",
-       "amount": 1,
-       "concentration": false
-      }
-     },
-     {
-      "type": "immunity",
-      "applies_to": "allies_in_area",
-      "conditions": [
-       "forced_movement"
+      "type": "extra_targets",
+      "who": "ally",
+      "count": "any",
+      "range_ft": 120,
+      "sight": false,
+      "prefer": "all",
+      "applies_to": "area",
+      "effects": [
+       {
+        "type": "advantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "death_save"
+        },
+        "on": "death saving throws",
+        "duration": {
+         "kind": "hours",
+         "amount": 1,
+         "concentration": false
+        }
+       },
+       {
+        "type": "immunity",
+        "applies_to": "target",
+        "conditions": [
+         "forced_movement"
+        ],
+        "duration": {
+         "kind": "hours",
+         "amount": 1,
+         "concentration": false
+        }
+       },
+       {
+        "type": "state",
+        "name": "ground_bears_it",
+        "applies_to": "target",
+        "duration": {
+         "kind": "hours",
+         "amount": 1
+        }
+       }
       ],
-      "duration": {
-       "kind": "hours",
-       "amount": 1,
-       "concentration": false
-      }
-     },
-     {
-      "type": "state",
-      "name": "ground_bears_it",
-      "applies_to": "allies_in_area",
-      "duration": {
-       "kind": "hours",
-       "amount": 1
-      }
+      "requires_state": "grounded"
      }
     ]
    },
@@ -827,7 +845,7 @@
        "where": {
         "subject": [
          "ground_bears_it",
-         "on_foot"
+         "grounded"
         ]
        }
       }
@@ -1515,7 +1533,10 @@
     "applies_to": "attacker",
     "roll": "attack",
     "mode": "DISADVANTAGE",
-    "consume": "next"
+    "consume": "next",
+    "scope": {
+     "weapon": "triggering"
+    }
    },
    {
     "type": "spend_mark",
@@ -2506,7 +2527,10 @@
   "target": {
    "kind": "enemy",
    "requires_mark": "Burden Mark",
-   "requires_state": "flying",
+   "requires_state": [
+    "flying",
+    "grounded 60"
+   ],
    "text": "A flying creature that bears your Burden Mark"
   }
  },

@@ -127,3 +127,13 @@ def test_a_burn_on_molten_burning_keeps_the_stronger_one():
     f._give(FOE, {"type": "condition", "condition": "burning", "applies_to": "target"})
     held = [c.data for c in f.foe.conditions.values() if c.condition_id == "condition:typed.burning"]
     assert len(held) == 1 and held[0].get("ongoing_effects")
+
+
+def test_crimson_feast_on_save_damage_heals_only_from_its_own_damage():
+    f = Fight([FEAST], qi=5)
+    f.me.current_hp = 10
+    f.foe.current_hp = 900
+    f._give(FOE, {"type": "mark", "mark": "Blood Thread", "applies_to": "target"})
+    f.i_force_save(FOE, "DEX", on_fail=[{"type": "damage", "applies_to": "target", "flat": 8, "damage_types": ["fire"]}])
+    assert dealt(f, "NECROTIC") > 0
+    assert f.me.current_hp == 10 + dealt(f, "NECROTIC") // 2

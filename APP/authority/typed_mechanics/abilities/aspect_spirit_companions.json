@@ -355,7 +355,8 @@
    "kind": "instant"
   },
   "target": {
-   "kind": "ally_or_self"
+   "kind": "ally_or_self",
+   "requires_state": "my spirit|avatar_hosting|Deep Hosting|hosting"
   },
   "effects": [
    {
@@ -1835,6 +1836,13 @@
       "applies_to": "self",
       "flat": 2,
       "expires_on": "END_OF_SCENE"
+     },
+     {
+      "type": "state",
+      "name": "hosting",
+      "label": "Deep Hosting",
+      "applies_to": "self",
+      "expires_on": "END_OF_SCENE"
      }
     ]
    },
@@ -1874,6 +1882,13 @@
         "each_nature": true
        }
       ]
+     },
+     {
+      "type": "state",
+      "name": "hosting",
+      "label": "Deep Hosting",
+      "applies_to": "self",
+      "expires_on": "END_OF_SCENE"
      }
     ]
    }

@@ -1425,7 +1425,7 @@
   "effects": [
    {
     "type": "extra_targets",
-    "who": "hostile",
+    "who": "any",
     "count": "any",
     "choose": false,
     "range_ft": 60,
@@ -1462,6 +1462,13 @@
       ],
       "on_success": []
      }
+    ],
+    "exclude_self": true,
+    "requires_state": [
+     [
+      "invisible",
+      "kind spirit|kind ghost|kind illusion"
+     ]
     ]
    }
   ]

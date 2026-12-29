@@ -3146,33 +3146,43 @@
   },
   "effects": [
    {
-    "type": "movement",
+    "type": "rider_step",
     "applies_to": "self",
     "distance_ft": 15,
-    "duration": "instant",
-    "no_opportunity_attacks": true
+    "toward": "target",
+    "closer": true,
+    "no_oa": true,
+    "now": true
    },
    {
-    "type": "save",
-    "applies_to": "target",
-    "ability": "str",
-    "dc": "technique_save_dc",
-    "on_fail": [
+    "type": "if_target_state",
+    "states": [
+     "enemy"
+    ],
+    "effects": [
      {
-      "type": "choose_effects",
-      "name": "Hooked Step",
-      "count": 1,
-      "result": "failed",
-      "allow_decline": true,
-      "options": [
+      "type": "save",
+      "applies_to": "target",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
        {
-        "label": "Pull it 5 feet",
-        "effects": [
+        "type": "choose_effects",
+        "name": "Hooked Step",
+        "count": 1,
+        "result": "failed",
+        "allow_decline": true,
+        "options": [
          {
-          "type": "forced_movement",
-          "applies_to": "target",
-          "distance_ft": 5,
-          "direction": "toward"
+          "label": "Pull it 5 feet",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 5,
+            "direction": "toward"
+           }
+          ]
          }
         ]
        }
@@ -3180,19 +3190,24 @@
      }
     ]
    }
-  ]
+  ],
+  "target": {
+   "kind": "any_creature",
+   "requires_state": "not self"
+  }
  },
  "tianxia.talent.chains.iron_link_guard_hooked_step#iron_link_guard": {
   "activation": {
    "economy": "reaction",
    "requirement": null,
    "trigger": "A visible creature is hit by an attack.",
-   "classification": {
-    "kinds": [
-     "ally_hit"
-    ],
+   "trigger_reading": {
+    "kind": "ally_hit",
+    "range_ft": 30,
+    "any_subject": true,
     "includes_self": true,
-    "requires_sight": true
+    "requires_sight": true,
+    "allow_self_source": true
    }
   },
   "cost": [
@@ -4530,12 +4545,20 @@
     ],
     "set": {
      "hold_at_1hp": {
-      "kinds": ["living"],
+      "kinds": [
+       "living"
+      ],
       "type": "condition",
       "condition": "bound",
       "duration": "one_minute",
       "applies_to": "target",
-      "action_escape": {"name": "Chains", "skills": ["Athletics", "Acrobatics"]}
+      "action_escape": {
+       "name": "Chains",
+       "skills": [
+        "Athletics",
+        "Acrobatics"
+       ]
+      }
      }
     }
    }
@@ -4564,13 +4587,25 @@
     "of": [
      "TAL_CHAINS_CHAIN_LASH_BASE"
     ],
-    "set": {"key_ability": "WIS"},
+    "set": {
+     "key_ability": "WIS"
+    },
     "change": {
      "match": {
       "type": "damage"
      },
      "set": {
-      "dice_for_kind": {"kinds": ["living"], "except": ["spirit", "ghost", "incorporeal"], "sides": 6}
+      "dice_for_kind": {
+       "kinds": [
+        "living"
+       ],
+       "except": [
+        "spirit",
+        "ghost",
+        "incorporeal"
+       ],
+       "sides": 6
+      }
      }
     }
    }

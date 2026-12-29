@@ -521,6 +521,10 @@ def apply(ctx: Any, row: dict[str, Any]) -> None:
     if row.get("flat_by_cl"):
         row = {**row, "amount": effect_flat(row, ctx.numbers)}
     record = _record(row)
+    if record["scope"].get("weapon") == "triggering":
+        from .weapon_delivery import triggering_weapon
+
+        record["scope"]["weapon"] = triggering_weapon(ctx)
     if row.get("vs") == "others":  # "attacking creatures other than you"
         record["scope"] = {**record["scope"], "not_target": ctx.actor.entity_id, "target": None}
     for subject in effect_subjects(ctx, row, harmful=_harmful(row)):

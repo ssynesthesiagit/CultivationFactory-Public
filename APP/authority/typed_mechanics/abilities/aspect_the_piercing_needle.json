@@ -298,10 +298,10 @@
     "limit": "once_per_turn",
     "effects": [
      {
-      "type": "movement",
+      "type": "rider_step",
       "applies_to": "self",
       "distance_ft": 10,
-      "no_opportunity_attacks": true
+      "no_oa_from_target": true
      }
     ]
    }
@@ -2569,20 +2569,7 @@
    {
     "type": "attack",
     "attack_kind": "melee weapon",
-    "count": 1,
-    "on_hit": [
-     {
-      "type": "damage",
-      "applies_to": "target",
-      "weapon_damage": true
-     }
-    ],
-    "on_miss": []
-   },
-   {
-    "type": "attack",
-    "attack_kind": "melee weapon",
-    "count": 1,
+    "count": 3,
     "on_hit": [
      {
       "type": "damage",
@@ -2590,44 +2577,65 @@
       "weapon_damage": true
      },
      {
-      "type": "damage",
-      "applies_to": "target",
-      "dice": {
-       "count": 0,
-       "sides": 6
-      },
-      "damage_types": [
-       "piercing"
+      "type": "if_target_state",
+      "states": [
+       "marked 2 Flurry"
       ],
-      "formula": "pb"
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 0,
+         "sides": 6
+        },
+        "damage_types": [
+         "piercing"
+        ],
+        "formula": "2*pb"
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "marked Flurry"
+        ],
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 0,
+           "sides": 6
+          },
+          "damage_types": [
+           "piercing"
+          ],
+          "formula": "pb"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Flurry",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_turn"
+      },
+      "stacking": 2
      }
     ],
     "on_miss": []
    },
    {
-    "type": "attack",
-    "attack_kind": "melee weapon",
-    "count": 1,
-    "on_hit": [
-     {
-      "type": "damage",
-      "applies_to": "target",
-      "weapon_damage": true
-     },
-     {
-      "type": "damage",
-      "applies_to": "target",
-      "dice": {
-       "count": 0,
-       "sides": 6
-      },
-      "damage_types": [
-       "piercing"
-      ],
-      "formula": "2*pb"
-     }
-    ],
-    "on_miss": []
+    "type": "spend_mark",
+    "mark": "Flurry",
+    "applies_to": "target",
+    "anyone": true,
+    "all": true
    }
   ],
   "target": {

@@ -252,6 +252,7 @@ def save_mode(ctx, actor, ability, named):
 
     if ctx is not None and any(set(row.get("against") or []) & set(named or [])
                                and (not row.get("self") or _in_state(ctx.engine, actor, actor, row["self"]))
+                               and (not row.get("actor") or _in_state(ctx.engine, actor, ctx.actor, row["actor"]))
                                for row in _rows(ctx.engine, actor, "save_advantage")):
         return {"bonus": 0, "modes": ["ADVANTAGE"]}
     return None
@@ -364,5 +365,7 @@ def native_passive_save_mode(engine, actor, ability, dc, source_id, roll_context
     Explicit consequence tags count; source names and existing conditions do not.
     """
     named = set((roll_context or {}).get("named") or ())
+    from .event_filters import _in_state
     return "ADVANTAGE" if any(named.intersection(row.get("against") or ())
+                               and (not row.get("actor") or _in_state(engine, actor, engine.state.actors.get(source_id), row["actor"]))
                                for row in _rows(engine, actor, "save_advantage")) else None

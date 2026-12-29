@@ -693,11 +693,15 @@ def change_grip(ctx: Any, row: dict[str, Any]) -> None:
 
     engine, actor, weapon = ctx.engine, ctx.actor, row["weapon"]
     set_weapon_readiness(engine, actor, weapon, bool(row["held"]), source=ctx.source, source_actor_id=actor.entity_id)
+    drawn = actor.turn_flags.setdefault("drawn", {})
+    if row["held"]:
+        drawn[engine.action_catalog[weapon].parameters["typed"]["weapon"]["key"]] = None
     grips = actor.turn_flags.setdefault("grips", {})
     grips["draw" if row["held"] else "stow"] = weapon, row.get("on_change")
     if len(grips) == 2:
         del actor.turn_flags["grips"]
         (old, stowing), (new, drawing) = grips["stow"], grips["draw"]
+        drawn[engine.action_catalog[new].parameters["typed"]["weapon"]["key"]] = old
         effects = stowing or drawing
         if effects and len({engine.action_catalog[key].parameters["typed"]["weapon"]["weapon_family"] for key in (old, new)}) == 2:
             ctx.damage_cache["exchange"] = (old, new)

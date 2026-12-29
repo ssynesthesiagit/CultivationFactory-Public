@@ -681,9 +681,12 @@ def mount_up(ctx: Any, eff: dict[str, Any]) -> None:
 
 
 def mount_down(ctx: Any, eff: dict[str, Any]) -> None:
-    engine, rider = ctx.engine, ctx.actor
+    engine, rider = ctx.engine, ctx.target if eff.get("applies_to") == "target" else ctx.actor
     mount = mount_of(engine, rider)
     if mount is None:
+        return
+    if rider is not ctx.actor:
+        dismount(engine, rider, mount, fall=True)
         return
     cost = _cost(engine, rider)
     spot = _landing(engine, rider, mount, fear_legal=True)

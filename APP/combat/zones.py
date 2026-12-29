@@ -636,6 +636,8 @@ def severity(engine: Any, zone: ZoneState, creature: ActorState) -> int:
     """How severe this weather is to the creature: its own Severity, less what shelters the creature from it."""
     from .typed_executor import condition_rules
 
+    if creature.entity_id in zone.trigger_profile.get("sheltered_ids", ()):
+        return 0
     return int((zone.trigger_profile.get("profile") or {}).get("severity") or 0) - max(
         (int(rule.get("weather_shelter") or 0) for rule in condition_rules(creature)), default=0)
 
@@ -693,6 +695,14 @@ def _create(ctx: Any, spec: dict[str, Any], center: Position) -> ZoneState | Non
                 for row in packet:
                     row.pop("applies_to", None)
     ready_casts(ctx, zone.trigger_profile["triggers"])
+    # Choose once at placement, not every time a creature crosses the boundary.
+    profile = zone.trigger_profile
+    for part in (profile, *profile.get("modes", {}).values()):
+        for row in (part.get("profile", {}), *part.get("inside", []), *part.get("triggers", [])):
+            if choice := row.get("preselect"):
+                field = choice["field"]
+                if field not in profile:
+                    profile[field] = viewer_choices(ctx, row)
     if name := (wall or {}).get("release_prepared"):
         from .borrowed_abilities import prepared_actions, _pick
         copies = prepared_actions(engine, actor, name)
@@ -1987,6 +1997,8 @@ def _area_action(zone: ZoneState, owner: ActorState | None) -> Any:
 
 def _applies(engine: Any, zone: ZoneState, creature: ActorState, trigger: dict[str, Any], *, default_who="hostile") -> bool:
     """Check the trigger or continuous rule’s roster and eligibility requirements."""
+    if "chosen_ids" in zone.trigger_profile and trigger.get("preselect") and creature.entity_id not in zone.trigger_profile["chosen_ids"]:
+        return False
     if trigger.get("within_ft") and max(abs(creature.position.x - zone.center.x), abs(creature.position.y - zone.center.y)) * 5 > trigger["within_ft"]:
         return False  # a smaller area inside this one (World as Canvas's 20-foot Binding Zone)
     if trigger.get("from_severity") and severity(engine, zone, creature) < trigger["from_severity"]:
@@ -3332,6 +3344,8 @@ def viewer_choices(ctx, row):
     def _in_pool(s):
         if pool_kind == "any":
             return True
+        if pool_kind == "hostile":
+            return relation(ctx.engine, ctx.actor, s) == 'ENEMY'
         if pool_kind == "allies":
             return relation(ctx.engine, ctx.actor, s) == 'ALLY'
         if pool_kind == "team":
@@ -3343,6 +3357,8 @@ def viewer_choices(ctx, row):
             and located(ctx.engine, ctx.actor, s) and line_of_effect(ctx.engine, ctx.actor, target=s)
             and _in_pool(s)]
     allies = [s.entity_id for s in pool if s is ctx.actor or relation(ctx.engine, ctx.actor, s) == 'ALLY']
+    preferred = ([s.entity_id for s in pool if relation(ctx.engine, ctx.actor, s) == 'ENEMY']
+                 if preselect.get("prefer") == "hostile" else allies)
     stated_max = preselect.get("max")
     if stated_max == "pb":
         maximum = ctx.actor.proficiency_bonus
@@ -3355,6 +3371,8 @@ def viewer_choices(ctx, row):
         what = ("who can see through it as Lightly Obscured. You also gain this benefit."
                 if field == "lightly_obscured_viewer_ids"
                 else "exempt from its effects while inside it.")
+        if field in ("chosen_ids", "sheltered_ids"):
+            what = "to shelter." if field == "sheltered_ids" else "to affect."
         prompt = f'{ctx.action.display_name}: choose up to {maximum} creature{"s" if maximum != 1 else ""} {what}'
         key = field
     else:
@@ -3364,7 +3382,7 @@ def viewer_choices(ctx, row):
     picked = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, key, ctx.source),
         ctx.actor, CHOICE+'cloud_viewers', [s.entity_id for s in pool],
         labels={s.entity_id:s.display_name for s in pool}, minimum=0, maximum=maximum,
-        allow_decline=True, preferred=allies, default_count=min(len(allies), maximum),
+        allow_decline=True, preferred=preferred[:maximum], default_count=min(len(preferred), maximum),
         prompt=prompt) if pool else []
     # The caster always gains the Lightly Obscured benefit of their own area; an exemption list
     # names only the creatures chosen for it.

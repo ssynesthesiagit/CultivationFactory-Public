@@ -3294,7 +3294,7 @@
           "type": "save",
           "ability": "str",
           "dc": "technique_save_dc",
-          "applies_to": "enemies_in_area",
+          "applies_to": "creatures_in_area",
           "on_fail": [
            {
             "type": "forced_movement",
@@ -3322,7 +3322,15 @@
           ],
           "on_success": []
          }
-        ]
+        ],
+        "who": "any",
+        "preselect": {
+         "field": "chosen_ids",
+         "pool": "any",
+         "max": "all",
+         "user": true,
+         "prefer": "hostile"
+        }
        }
       ]
      }
@@ -3347,7 +3355,7 @@
           "type": "save",
           "ability": "str",
           "dc": "technique_save_dc",
-          "applies_to": "enemies_in_area",
+          "applies_to": "creatures_in_area",
           "on_fail": [
            {
             "type": "forced_movement",
@@ -3375,7 +3383,15 @@
           ],
           "on_success": []
          }
-        ]
+        ],
+        "who": "any",
+        "preselect": {
+         "field": "chosen_ids",
+         "pool": "any",
+         "max": "all",
+         "user": true,
+         "prefer": "hostile"
+        }
        }
       ]
      }
@@ -3400,7 +3416,7 @@
           "type": "save",
           "ability": "str",
           "dc": "technique_save_dc",
-          "applies_to": "enemies_in_area",
+          "applies_to": "creatures_in_area",
           "on_fail": [
            {
             "type": "forced_movement",
@@ -3428,7 +3444,15 @@
           ],
           "on_success": []
          }
-        ]
+        ],
+        "who": "any",
+        "preselect": {
+         "field": "chosen_ids",
+         "pool": "any",
+         "max": "all",
+         "user": true,
+         "prefer": "hostile"
+        }
        }
       ]
      }
@@ -3453,7 +3477,7 @@
           "type": "save",
           "ability": "str",
           "dc": "technique_save_dc",
-          "applies_to": "enemies_in_area",
+          "applies_to": "creatures_in_area",
           "on_fail": [
            {
             "type": "forced_movement",
@@ -3481,7 +3505,15 @@
           ],
           "on_success": []
          }
-        ]
+        ],
+        "who": "any",
+        "preselect": {
+         "field": "chosen_ids",
+         "pool": "any",
+         "max": "all",
+         "user": true,
+         "prefer": "hostile"
+        }
        }
       ]
      }
@@ -3506,7 +3538,7 @@
           "type": "save",
           "ability": "str",
           "dc": "technique_save_dc",
-          "applies_to": "enemies_in_area",
+          "applies_to": "creatures_in_area",
           "on_fail": [
            {
             "type": "forced_movement",
@@ -3534,7 +3566,15 @@
           ],
           "on_success": []
          }
-        ]
+        ],
+        "who": "any",
+        "preselect": {
+         "field": "chosen_ids",
+         "pool": "any",
+         "max": "all",
+         "user": true,
+         "prefer": "hostile"
+        }
        }
       ]
      }
@@ -3559,7 +3599,7 @@
           "type": "save",
           "ability": "str",
           "dc": "technique_save_dc",
-          "applies_to": "enemies_in_area",
+          "applies_to": "creatures_in_area",
           "on_fail": [
            {
             "type": "forced_movement",
@@ -3587,7 +3627,15 @@
           ],
           "on_success": []
          }
-        ]
+        ],
+        "who": "any",
+        "preselect": {
+         "field": "chosen_ids",
+         "pool": "any",
+         "max": "all",
+         "user": true,
+         "prefer": "hostile"
+        }
        }
       ]
      }
@@ -3612,7 +3660,7 @@
           "type": "save",
           "ability": "str",
           "dc": "technique_save_dc",
-          "applies_to": "enemies_in_area",
+          "applies_to": "creatures_in_area",
           "on_fail": [
            {
             "type": "forced_movement",
@@ -3640,7 +3688,15 @@
           ],
           "on_success": []
          }
-        ]
+        ],
+        "who": "any",
+        "preselect": {
+         "field": "chosen_ids",
+         "pool": "any",
+         "max": "all",
+         "user": true,
+         "prefer": "hostile"
+        }
        }
       ]
      }
@@ -3665,7 +3721,7 @@
           "type": "save",
           "ability": "str",
           "dc": "technique_save_dc",
-          "applies_to": "enemies_in_area",
+          "applies_to": "creatures_in_area",
           "on_fail": [
            {
             "type": "forced_movement",
@@ -3693,7 +3749,15 @@
           ],
           "on_success": []
          }
-        ]
+        ],
+        "who": "any",
+        "preselect": {
+         "field": "chosen_ids",
+         "pool": "any",
+         "max": "all",
+         "user": true,
+         "prefer": "hostile"
+        }
        }
       ]
      }
@@ -3718,7 +3782,7 @@
           "type": "save",
           "ability": "str",
           "dc": "technique_save_dc",
-          "applies_to": "enemies_in_area",
+          "applies_to": "creatures_in_area",
           "on_fail": [
            {
             "type": "forced_movement",
@@ -3729,7 +3793,15 @@
           ],
           "on_success": []
          }
-        ]
+        ],
+        "who": "any",
+        "preselect": {
+         "field": "chosen_ids",
+         "pool": "any",
+         "max": "all",
+         "user": true,
+         "prefer": "hostile"
+        }
        }
       ]
      }
@@ -4829,7 +4901,8 @@
       ],
       "on_hit_bonus": null
      }
-    ]
+    ],
+    "once_group": "mountain_body"
    },
    {
     "type": "on_event",
@@ -4849,7 +4922,8 @@
        "bludgeoning"
       ]
      }
-    ]
+    ],
+    "once_group": "mountain_body"
    },
    {
     "on": "checks made to brace a door or a charge",

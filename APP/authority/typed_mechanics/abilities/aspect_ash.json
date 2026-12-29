@@ -1404,7 +1404,7 @@
     ]
    },
    {
-    "label": "45 feet into ash or smoke",
+    "label": "Into ash, smoke or beside fire",
     "range": {
      "kind": "feet",
      "feet": 45
@@ -1427,7 +1427,7 @@
       "distance_ft": 45,
       "duration": "instant",
       "no_opportunity_attacks": true,
-      "where": "ash terrain or smoke veil or fire terrain"
+      "where": "ash terrain|smoke veil|within_5:fire terrain,banked ember,burning"
      }
     ]
    }

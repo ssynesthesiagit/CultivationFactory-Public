@@ -3391,6 +3391,11 @@
   },
   "effects": [
    {
+    "type": "rider_choose_area_recipients",
+    "spare": "pb",
+    "applies_to": "creatures_in_area"
+   },
+   {
     "type": "zone",
     "applies_to": "self"
    },
@@ -3398,8 +3403,10 @@
     "type": "on_event",
     "event": "damaged",
     "about": "actor",
-    "on": "enemy",
-    "subject": "inside consequence edict",
+    "on": "any",
+    "subject": {
+     "in_my_zone": "consequence edict"
+    },
     "limit": "once_per_round",
     "effects": [
      {
@@ -3411,7 +3418,8 @@
       ]
      }
     ],
-    "applies_to": "other_creatures_in_area"
+    "applies_to": "other_creatures_in_area",
+    "by": "other"
    }
   ]
  },

@@ -2534,7 +2534,7 @@ def settle_typed_save(ctx: Context, subject: ActorState, choice: str, roll: Roll
     if forced:
         failed = override == "failure"
     typed_reactions.after_d20(ctx.engine, subject, "save", success=not failed, natural=getattr(roll, "natural_result", None),
-                              other=ctx.actor, ability=choice, conditions=plug_in_named)
+                              other=ctx.actor, ability=choice, conditions=plug_in_named, source_id=ctx.source)
     # The save's own source names the cause ("against your Beauty talent"): the on_event seam reads it.
     pending = {"roll": roll, "dc": ctx.save_dc, "after_failure": after_failure} if failed and roll and not forced else None
     typed_reactions.on_creature_event(ctx.engine, subject, "creature_save_failed" if failed else "creature_save_succeeded",
@@ -4486,6 +4486,11 @@ def block_mark(ctx: Context, effect: dict[str, Any]) -> None:
             continue
         if any(not may_change(ctx, subject, c) for c in list(subject.conditions.values()) if c.condition_id in family_ids):
             continue
+        if effect.get("once_per_turn_per_target"):
+            flag = f"typed_once_turn:mark:{name}:{subject.entity_id}"
+            if ctx.actor.turn_flags.get(flag):
+                continue
+            ctx.actor.turn_flags[flag] = True
         again = any(held.condition_id == condition_id for held in subject.conditions.values())
         # A mark placed with its own number ("challenge up to PB enemies at once") may stand on that many.
         cap = ctx.formula(effect["limit"]) if effect.get("limit") else mark_capacity(ctx, name, subject)
@@ -4871,7 +4876,7 @@ def block_forced_movement(ctx: Context, effect: dict[str, Any]) -> None:
                     spot = ctx.engine.state.actors[ctx.engine._event_doer].position
                 stopped, short_ft = _push(ctx, subject, chosen, pull=pull, centred=centred, perpendicular=perpendicular, heading=effect.get("heading") or _set_step(ctx, subject, direction),
                                           end_supported=effect.get("end_supported") is True, report_contact=bool(on_collision), spot=spot,
-                                          to_wall=effect.get("to_wall"))
+                                          to_wall=effect.get("to_wall"), within_user_ft=effect.get("within_user_ft"))
                 if effect.get("smashes") and stopped is not None:  # what it is thrown against gives way, and it flies on
                     from .terrain_materials import break_through
 
@@ -4971,7 +4976,7 @@ def _set_step(ctx: Context, subject: ActorState, direction: str | None) -> tuple
 
 
 def _push(ctx: Context, target: ActorState, distance_ft: int, *, pull: bool, centred: bool = False, perpendicular: bool = False,
-          end_supported: bool = False, report_contact: bool = False, to_wall: bool = False, willing: bool = False,
+          end_supported: bool = False, report_contact: bool = False, to_wall: bool = False, willing: bool = False, within_user_ft: int | None = None,
           heading: tuple[int, int] | None = None, spot: Position | None = None) -> tuple[Position | None, int]:
     """Move target distance_ft by the row's direction; returns the square that stopped it, or None, and how many feet were left.
 
@@ -5043,6 +5048,8 @@ def _push(ctx: Context, target: ActorState, distance_ft: int, *, pull: bool, cen
             current = Position(x=max(0, current.x + step_x), y=max(0, current.y + step_y), z=current.z)
             # A pull ends against its own caster: the caster's square ends the route and is not an obstruction, so it
             # reports no collision (forced_movement_collision hook: "A pull's own caster is not an obstruction").
+            if within_user_ft and engine._distance_actor_to_cell(actor, current) > within_user_ft:
+                return
             if pull and point(current) in caster_cells:
                 return
             yield current
@@ -6843,7 +6850,8 @@ def block_choose_method(ctx: Context, effect: dict[str, Any]) -> None:
     or ``only`` those named; ``any_weapon``: whether or not its tags allow it; ``paid``: it is the turn's own method, and a major
     one expends Martial Focus; ``landed``: one more result of a save already failed; ``of_last``: what the weapon it struck with before this
     one allows, without damage of its own, a major one for Martial Focus; ``remember`` on an exchange keeps a matching Method
-    of the weapon put away until the next turn. ``remembered`` offers that pick on a hit with the new weapon."""
+    of the weapon put away until the next turn. With of_last set to "exchange", offer either weapon’s methods this turn.
+    ``remembered`` offers that pick on a hit with the new weapon."""
     from .effect_choose_from import choose_from
     from .factory_compiler import _method_rider, _weapon_rules, weapon_item
 
@@ -6884,7 +6892,11 @@ def block_choose_method(ctx: Context, effect: dict[str, Any]) -> None:
     if not free and ctx.actor.turn_flags.get("weapon_method"):
         return
     focused = free or ctx.actor.resources.get("resource:core.martial_focus", 0)
-    if effect.get("of_last"):
+    if effect.get("of_last") == "exchange":
+        if previous := ctx.actor.turn_flags.get("drawn", {}).get(weapon["key"]):
+            old = _typed(ctx.engine, previous)
+            strike = {"weapon_methods": dict.fromkeys([*strike.get("weapon_methods", ()), *old.get("weapon_methods", ())])}
+    elif effect.get("of_last"):
         strike = next(typed for event in reversed(ctx.engine.events) if event.event_type == "ATTACK_ROLLED" and event.actor_id == ctx.actor.entity_id
                       for typed in [_typed(ctx.engine, event.source_definition_id)] if typed.get("weapon") and weapon_item(typed) != weapon_item(strike))
         rules = {name: {**rule, "effects": [row for row in rule.get("effects") or () if row["type"] != "damage"]} for name, rule in rules.items() if isinstance(rule, dict)}
@@ -8762,7 +8774,11 @@ def deliver(ctx: Context) -> None:
     before, engine._typed_running = getattr(engine, "_typed_running", None), ctx  # event_filters.in_flight
     try:
         with activation_hold(engine, typed):
-            run_effects(ctx, typed.get("effects") or [])
+            effects = typed.get("effects") or []
+            if typed.get("unwilling_save") and ctx.target is not None:
+                effects = [{"type": "choose_willing", "target_only": True, "range_ft": action.range_ft,
+                            "unwilling_save": typed["unwilling_save"], "effects": effects}]
+            run_effects(ctx, effects)
     finally:
         engine._typed_running = before
     _technique_used(ctx)
@@ -10289,12 +10305,9 @@ def state(ctx: Any, eff: dict[str, Any]) -> None:
     if eff.get("veil_pair"):  # only the original target and the one chosen after it
         eff = {**eff, "rule": {**eff["rule"], "viewers": [ctx.damage_cache["_first_target"], ctx.target.entity_id]}}
     if eff.get("weapon") == "triggering":
-        from .weapon_delivery import weapon_identity
+        from .weapon_delivery import triggering_weapon
 
-        source = (ctx.typed.get("triggering_attack_spec") or {}).get("source_definition_id")
-        params = getattr(engine.action_catalog.get(source), "parameters", None) or {}
-        weapon = weapon_identity(engine, source, params.get("typed") or {}, params) if source else None
-        if not weapon:
+        if not (weapon := triggering_weapon(ctx)):
             return
         eff = {**eff, "weapon": weapon}
     if records := eff.get("records"):

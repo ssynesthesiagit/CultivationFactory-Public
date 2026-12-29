@@ -1242,6 +1242,144 @@
       ]
      }
     ]
+   },
+   {
+    "label": "Melee: one ray",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "object_target": "any",
+      "on_hit": [
+       {
+        "type": "damage",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ],
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "force"
+        ]
+       }
+      ],
+      "on_miss": [],
+      "object_on_hit_effects": [
+       "object_mark"
+      ]
+     }
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 5
+    }
+   },
+   {
+    "label": "Melee: several rays (1 cp)",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_melee",
+      "count": 2,
+      "object_target": "any",
+      "on_hit": [
+       {
+        "type": "damage",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ],
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "force"
+        ]
+       }
+      ],
+      "on_miss": [],
+      "object_on_hit_effects": [
+       "object_mark"
+      ],
+      "count_by_cl": [
+       [
+        1,
+        4,
+        2
+       ],
+       [
+        5,
+        9,
+        3
+       ],
+       [
+        10,
+        14,
+        4
+       ],
+       [
+        15,
+        40,
+        5
+       ]
+      ]
+     }
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 5
+    }
    }
   ],
   "modifier": {
@@ -1895,6 +2033,25 @@
       ],
       "inherit_damage_type": true,
       "on_hit_bonus": null
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.destruction.blast_shapes#ruin_tempered_armament"
+    ],
+    "options": [
+     {
+      "label": "Action",
+      "economy": "action",
+      "effects": []
+     },
+     {
+      "label": "Bonus Action",
+      "economy": "bonus_action",
+      "effects": []
      }
     ]
    }
@@ -3997,7 +4154,10 @@
    "scope": "named",
    "targets": [
     "Calamity Form",
-    "Calamity Pearl"
+    "Calamity Pearl",
+    "Ruin-Crossing Step",
+    "Calamity Curtain",
+    "Wandering Calamity"
    ],
    "when": "use",
    "optional": true,
