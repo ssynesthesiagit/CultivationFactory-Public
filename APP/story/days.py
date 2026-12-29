@@ -266,13 +266,13 @@ def able(world: World, land: dict, near: int, low: int = 1, top: int = 4) -> lis
     return [one for one in people(world, land) if "being" in one["data"] and "spirit" not in one["data"] and low <= mind.level(one) <= top and world.town(one["place"]) == world.town(near)]
 
 
-def offered(world: World, what: str, where: str, at: int, land="", level=1) -> list[dict]:
+def offered(world: World, what: str, where: str, at: int, land="", level=1, known=()) -> list[dict]:
     """What there is to win or to buy at this place on this day, the best of it last. The world has none of it yet. A sale has one thing that hardly anybody there can pay for."""
     dice, there = random.Random(f"{world.reign} {where} {at // DAY}"), treasures.there(world)
     if land and what == "sale":
         from . import sales
         if sales.read(land):
-            return sales.lots(world, land, where, level, dice)
+            return sales.lots(world, land, where, level, dice, known)
     kinds = ["consumable", "wondrous", "weapon", dice.choice(("wondrous", "weapon"))]
     lots = [treasures.draw(dice, grade, kind, there) for kind, grade in zip(kinds, (1, 1, 1, 1 + (what == "sale")))]
     if what == "sale":

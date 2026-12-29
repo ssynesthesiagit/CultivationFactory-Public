@@ -297,7 +297,10 @@ def minutes(text: str, now: int) -> int:
     """How long "20 minutes", "half an hour", "two nights" or "until the second afternoon" is, and ten minutes if the words tell no time."""
     low = text.lower()
     if count := re.search(rf"\b(\d+(?:\.\d+)?|{'|'.join(SOME)}) (minute|hour|day|night|week|month)", low):
-        return min(int(float(SOME.get(count[1], count[1])) * {"minute": 1, "hour": HOUR, "day": DAY, "night": DAY, "week": 7 * DAY, "month": 30 * DAY}[count[2]]), 60 * DAY)
+        span = int(float(SOME.get(count[1], count[1])) * {"minute": 1, "hour": HOUR, "day": DAY, "night": DAY, "week": 7 * DAY, "month": 30 * DAY}[count[2]])
+        if count[2] == "day" and span >= DAY and (hour := _hour(low.partition("until ")[2])):
+            span += hour * HOUR - now % DAY
+        return min(span, 60 * DAY)
     until = low.partition("until ")[2]
     if not (hour := _hour(until)):
         return 10
@@ -311,7 +314,7 @@ def minutes(text: str, now: int) -> int:
 
 def due(text: str, now: int) -> int | None:
     """When "in three days", "tonight" or "dawn" is. None if it is no time at all."""
-    low = re.sub("|".join(rf"\b{word}\b" for word in COUNT), lambda word: str(COUNT[word[0]]), text.lower())
+    low = re.sub("|".join(rf"\b{word}\b" for word in SOME), lambda word: str(SOME[word[0]]), text.lower())
     if re.search(r"\d+ *(minute|hour|day|week)", low):
         return now + minutes(low, now)
     if "month" in low:

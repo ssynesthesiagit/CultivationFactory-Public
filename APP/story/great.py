@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import re
 
-from . import caves, days, doors, halls, mind, mortal, sales, standing, treasures, war
+from . import caves, days, doors, halls, mind, mortal, sales, standing, treasures, war, wilds
 from .world import DAY, HOUR, clock_label, counted
 
 STEPS = ("war", "hall", "cave", "door", "seat")  # what a character may be in the middle of, each under its name in their record
@@ -71,7 +71,8 @@ def coming(scene) -> dict | None:
             return {"what": what, "left": left, "name": this["event"], "at": this["place"], "about": this["about"], "talk": this["before" if left else "about"], "prize": None}
         if what in kind and (world.setting("held") or {}).get(kind[what]["at"]) != at // DAY:
             event = sales.event(world, scene.land["key"], kind[what], at) if what == "sale" else kind[what]
-            offered = days.offered(world, what, event["at"], at, scene.land["key"], scene.actor["body"]["level"])
+            known = set().union(*(wilds._heard(scene, hero) for hero in scene.living)) if "hall" in event else ()
+            offered = days.offered(world, what, event["at"], at, scene.land["key"], scene.actor["body"]["level"], known)
             talk = event["about"] + f" {counted(size(kind[what])).capitalize()} go in, and one is left." * (what == "bouts")
             return {**{key: event[key] for key in ("name", "at", "about")}, "talk": talk, "what": what, "left": left, "prize": offered[-1], "offered": offered}
     return None

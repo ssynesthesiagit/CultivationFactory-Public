@@ -36,7 +36,8 @@ def drawn(world, region: str, background: str | None = None) -> dict:
     """A mortal drawn at random, with the odd thing that they bring from home."""
     taken = [row["name"] for row in world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")]
     life = mortal.draw(region, background, taken)
-    return {**life, "wears": pictures.wears(life["background"]), "keepsake": treasures.keepsake(world), "start": "trial", "signs": peoples.signs(mortal.chance, mortal.region(region)["key"])}
+    wears = life["equipment"][0] if "remains" in mortal.region(region) else pictures.wears(life["background"])
+    return {**life, "wears": wears, "keepsake": treasures.keepsake(world), "start": "trial", "signs": peoples.signs(mortal.chance, mortal.region(region)["key"])}
 
 
 def _comes(life: dict) -> str:

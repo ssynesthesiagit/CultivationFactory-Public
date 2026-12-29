@@ -34,7 +34,7 @@ def direction(land, start, at):
 
 
 def free(scene):
-    return standing.of(scene) and not (scene.leads or scene.stays or great.busy(scene))
+    return (scene.rank == "waiting" or standing.of(scene)) and not (scene.leads or scene.stays or great.busy(scene))
 
 
 def trail(scene, at):

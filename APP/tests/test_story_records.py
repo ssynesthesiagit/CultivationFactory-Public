@@ -1,0 +1,444 @@
+import asyncio
+from concurrent.futures import ThreadPoolExecutor
+import io
+import itertools
+import random
+import sys
+import threading
+from types import SimpleNamespace
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+import pytest
+from story import atlas, book, days, fresh, gm, models, mortal, pace, peoples, pictures, powers, purse, roots, routes, slip, table, voice
+
+from tests.story_play import LEFT, QI, Sheets, begun, every_house, play, vow
+
+pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
+
+
+def test_every_background_draws_a_complete_mortal():
+    cost = {8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9}
+    for land, past in itertools.product(mortal.LANDS, mortal.backgrounds()):
+        life = mortal.draw(land, past["name"])
+        assert sum(cost[score] for score in life["bought"].values()) == 27 and life["rise"] in life["rises"]
+        assert life["abilities"] == {key: score + 2 * (key == life["rise"]) for key, score in life["bought"].items()} and mortal.raised_by(life) == {life["rise"]: 2}
+        two = {key: score + (key in life["rises"][:2]) for key, score in life["bought"].items()}
+        assert sorted(mortal.raised_by({**life, "abilities": two}).values()) in ([1, 1], [2])  # the same scores can sometimes be had both ways
+        assert set(past["skills"]) <= set(life["trained"]) and life["equipment"] and (life["coin"] == 0 if land in ("ocean", "desert") else life["coin"] > 0)
+        assert not [one for one in (*life["trained"], *life["equipment"]) if one.startswith(("1 ", "one ")) or " or " in one]
+        fits = mortal.births(land, past["name"])
+        assert life["kin"] and "{" not in life["kin"] and len({life["name"].split()[-1], *life["kin_names"]}) == 1 + len(life["kin_names"]) and life["home"] in [one[0] for one in fits["home"]] and life["reason"] in [one[0] for one in fits["reason"]]
+        assert mortal.plain(fits["home"]) and mortal.plain(fits["reason"])  # for a player who brings a family of their own
+    assert all("executioner" in mortal.draw("empire", "Executioner's Child")["kin"] for _ in range(20))
+
+
+def test_a_father_who_never_was_is_out_of_the_passage_before_anything_is_built_on_it(play):
+    who = play.born()
+    seen = play.act(who, 'The agent waits. "Your father climbed," he says, "and never came down."', "WRONG | their father climbed the stair | their father drowned", '2 "Your father drowned," he says.', "TIME | 5 minutes")
+    assert "that their father climbed the stair\nWhat is so: their father drowned" in play.asked[-2]
+    assert '1 The agent waits.\n2 "Your father' in play.asked[-2] and 'The agent waits. "Your father drowned," he says.' in play.asked[-1] and "never came down" not in play.asked[-1] + str(seen)
+    assert roots.pieces('He nods. "Your father drowned. He was drunk." The bell rings.') == ["He nods.", '"Your father drowned. He was drunk."', "The bell rings."]
+    kin = play.game.world.thing(who["player"])["data"]["kin_names"][0]
+    assert kin in str(play.act(who, f"A carter asks after {kin}.", "TIME | 5 minutes"))
+    seen = play.act(who, f"A boy looks for a girl called {kin}.", "ANOTHER WOMAN", "TIME | 5 minutes")
+    assert "a girl called" in play.asked[-1] and f"called {kin}" not in play.asked[-1] + str(seen)
+
+
+def test_what_the_player_says_about_a_life_changes_the_slip_and_reaches_the_game_master(play):
+    drawn = {**slip.drawn(play.game.world, "empire", "River Child"), "lean": "f"}
+    play.left.extend(["NAME | Meilin\nSEX | none\nAGE | none\nTRADE | none\nFROM | none\nREASON | none\nFAMILY | none\nNAMES | none", "Thin."])
+    assert slip.written({}, drawn, "Thin.", play.game.world) == {**drawn, "who": "Thin."}  # the rest of the slip stays, and nobody called her Meilin
+    grandfather = {**drawn, "reason": "A grandfather passed this trial, came home once, and would not speak of it."}
+    play.left.extend(["NAME | none\nSEX | none\nAGE | none\nTRADE | none\nFROM | none\nREASON | none\nFAMILY | A smith, Old Hu, who found them.\nNAMES | Hu", "Thin."])
+    assert slip.written({}, grandfather, "Old Hu the smith found me.", play.game.world)["reason"] not in ("", grandfather["reason"])  # there is no grandfather now
+    play.left.extend(["NAME | Bao Three-Fingers\nSEX | man\nAGE | 61\nTRADE | War Refugee\nFROM | Iron Ferry\nREASON | Deserted and kept walking.\nFAMILY | Two sons, both dead at the ford.\nNAMES | none", "One of his eyes is white."])
+    bao = slip.written({}, drawn, "An old deserter called Bao Three-Fingers.", play.game.world)
+    assert "stands: Bao Three-Fingers, a man of 61" in play.asked[-1] and "there is nobody else: Two sons, both dead at the ford." in play.asked[-1]
+    assert (bao["name"], bao["lean"], bao["age"], bao["background"], bao["home"]) == ("Bao Three-Fingers", "m", 61, "War Refugee", "Iron Ferry")
+    assert {"Survival", "Perception"} <= set(bao["trained"]) and bao["rise"] in bao["rises"]
+    began, seen = play._run(("A gate.", "A cart.", "TIME | 5 minutes"), lambda: play.game.begin(bao)), len(play.asked)
+    you = play.game.view(began["party"], began["player"])["you"]
+    assert "One of his eyes is white." in play.asked[seen - 3] and you["who"] == "One of his eyes is white."
+    assert [(one["name"], one["treasure"]) for one in you["items"] if "treasure" in one] == [tuple(drawn["keepsake"].values())] and drawn["keepsake"]["name"] in play.asked[seen - 3]
+
+
+def test_the_face_on_the_slip_goes_onto_the_sheet_when_they_wake(play, monkeypatch, tmp_path):
+    import base64
+    from combat.tabletop_service import TabletopService
+    from PIL import Image
+
+    world, app = play.game.world, FastAPI()
+    world.bodies.table = table = TabletopService(SimpleNamespace(_factory_owner_sheet=lambda project: {}), tmp_path)
+    routes.register_story_routes(app, settings=SimpleNamespace(data_dir=tmp_path), tabletop=table)
+    png, token = io.BytesIO(), io.BytesIO()
+    Image.new("RGB", (64, 96), "green").save(png, "PNG")
+    Image.new("RGBA", (64, 64), "green").save(token, "PNG")
+    monkeypatch.setattr(routes.portraits, "anima_generate", lambda *args, **kwargs: png.getvalue())
+    look, circle = "A woman in green.", {"x": 0.5, "y": 0.3, "r": 0.2}
+    made = TestClient(app).post("/api/story/face", json={"look": look, "land": "jambudvipa/arch", "framing": "upper"}).json()
+    face = {"picture": made["image"], "token": "data:image/png;base64," + base64.b64encode(token.getvalue()).decode(), "look": look, "circle": circle}
+    life = {**slip.drawn(world, "jambudvipa/arch"), "start": "school", "name": "greenleaf"}
+    who = play._run(("They call your name.", "TIME | 5 minutes"), lambda: play.game.begin(life, face=face))
+    seen = play.ways(who)
+    folder = world.folder / "pictures"
+    assert seen["you"]["face"] and seen["you"]["looks"] == look and Image.open(folder / f"{who['player']}.jpg").size == (64, 96)
+    seen = play.act(who, "You wake.", "TIME | 1 hour", kind="vow", text=vow(seen, seen["offer"]["ways"][0]["name"], QI, "option_a"))
+    project = seen["you"]["project"]
+    assert table.picture_path(project).read_bytes() == png.getvalue() and table.token_path(project).read_bytes() == token.getvalue()
+    assert table.buttons.get(project)["token_circle"] == circle and table.buttons.get(project)["token_look"] == look
+    assert not list(folder.glob("*.json"))
+    with world.saving():
+        play.game.face(who["player"], {**face, "look": "A green coat.", "circle": {**circle, "r": 0.4}})
+    assert table.buttons.get(project)["token_circle"]["r"] == 0.4 and table.buttons.get(project)["token_look"] == "A green coat."
+
+
+def test_a_hero_of_another_people_is_one_on_the_slip_for_the_game_master_and_on_their_own_page(play):
+    world, drawn = play.game.world, {**slip.drawn(play.game.world, "empire", "River Child"), "lean": "f"}
+    form, wants = "NAME | none\nSEX | none\nAGE | none\nTRADE | none\nFROM | none\nREASON | none\nFAMILY | none\nNAMES | none\n", "The Last Crane North"
+
+    def says(life, text, filled):
+        play.left.extend([form + filled, "Thin."])
+        return slip.written({}, life, text, world)
+
+    def lives(life):
+        who = play._run(("A gate.", "A cart.", "TIME | 5 minutes"), lambda: play.game.begin(life))
+        return play.asked[-2], play.game.view(who["party"], who["player"])
+
+    crane = says(drawn, "Her grandmother was a crane, and her breath is white in summer.", f"PEOPLE | Half-Spirit\nSHOWS | Her breath is white in summer.\nLIKENESS | {wants}")
+    assert crane["born"] == {"people": "Half-Spirit", "likeness": wants, "sign": "her breath is white in summer"} and "half-spirit woman" in play.asked[-1] and "her breath is white in summer" in play.asked[-1]
+    assert says(crane, "She is patient.", "PEOPLE | none\nSHOWS | none\nLIKENESS | none")["born"] == crane["born"]
+    told, seen = lives(crane)
+    assert "is no human" in told and "her breath is white in summer" in told and "The peoples here" in told and [one["name"] for one in seen["born"]] == ["Half-Spirit, her breath is white in summer", wants]
+    told, seen = lives({**drawn, "born": {"people": "Half-Spirit", "likeness": wants}})  # chosen from the lists, where nobody has written what shows
+    assert peoples.shows({"likeness": wants}) in told and [one["name"] for one in seen["born"]] == ["Half-Spirit", wants]
+    told, seen = lives({**drawn, "born": {"people": "Yao", "sign": drawn["signs"]["house"], "hunger": "The last word"}, "core": {"id": "flame.mend"}})
+    assert "is a devil" in told and drawn["signs"]["house"] in told and (seen["core"]["name"], seen["core"]["sleeps"]) == ("Kiln Lung", True) and "born with it" in seen["core"]["from"]  # it wakes with their qi
+    assert not says({**drawn, "born": {"people": "Yao", "sign": "who was a crane"}, "core": {"id": "flame.mend"}}, "She is a human.", "PEOPLE | Human\nSHOWS | none\nLIKENESS | none").keys() & {"core"}
+    told, seen = lives(drawn)
+    assert seen["born"] == [] and "is no human" not in told and not seen["core"]
+
+
+def test_what_is_recorded_is_still_there_after_a_restart(play, tmp_path):
+    who = play.born()
+    purse, kin = play.game.world.thing(who["player"])["data"]["coin"], play.game.world.thing(who["player"])["name"].split()[0] + " Dahu"
+    play.act(who, "Wen Tao sells you a bell for a silver and gives you nine copper back.", f"PERSON | {kin} | a cousin | | here\nPERSON | the flute player | plays flat | | here\nTIME | 2 hours\nPERSON | Wen Tao | bell seller, blind in one eye | sells stolen bells | here\n"
+                                               f"ITEM | cracked bell | rings flat | Senior Brother {kin.split()[0]}\nFACT | Wen Tao | knows every barge by its sound\nFACT | Wen Tao | a bell seller who is blind in one eye\nPROMISE | you | bring Wen Tao his brother's letter | dawn", "paid for a bell | -1 ST +9 CC")
+    again = table.Table(tmp_path, play.game.world.bodies)
+    seen = again.view(who["party"], who["player"])
+    wen = next(one for one in seen["known"] if one["name"] == "Wen Tao")
+    assert {kin, "the flute player"} <= {one["name"] for one in seen["known"]} and wen["facts"] == ["knows every barge by its sound"] and wen["here"] and "stolen bells" not in str(seen["known"])
+    assert "cracked bell" in [item["name"] for item in seen["you"]["items"]] and seen["you"]["coin"] == purse - 1
+    scene = gm.Scene(again.world, who["party"], who["player"])
+    prompt = scene.page(None) + scene.brought("I look for the bell seller.", None)
+    assert "Wen Tao" in prompt and "sells stolen bells" in prompt and "brother's letter" in prompt
+
+
+def test_a_failed_check_hurts_and_death_is_final(play, monkeypatch):
+    who, world = play.born(), play.game.world
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: 1 if (low, high) == (1, 20) else high)
+    play.act(who, "She binds the wound.", OSError())
+    with world.saving():
+        world.change(who["player"], data={**world.thing(who["player"])["data"], "dying": {"good": 0, "bad": 0}})
+    seen = play.act(who, "TIME | 1 minute\nHEAL | you | a bandage", kind="cling")  # written down only now, and there is nothing left to hold on to
+    assert "dying" not in world.thing(who["player"])["data"] and "error" not in seen["live"]
+    play.act(who, "Kuang Ren leans on the gate.", "TIME | 1 minute\nPERSON | Kuang Ren | an outer disciple, twenty-two | | here")
+    stood = world.now, world.thing(who["party"])["data"]
+    seen = play.act(who, "The step is iced over.", text="I take a good look around.")  # the same as the button: the story stands still
+    assert seen["lines"][-1]["kind"] == "look" and stood == (world.now, world.thing(who["party"])["data"])
+    seen = play.act(who, "Athletics | fair | name | Kuang Ren | plain | to throw Kuang Ren off the step", "He yawns.", "TIME | 1 minute")
+    assert "leans on the gate. The step is iced over." in play.asked[-3] and "iced over" in play.asked[-2]  # what a roll costs follows from all that has been told there
+    ren = world.named("Kuang Ren", "person")["id"]
+    assert " against 22: failure" in play.asked[-2] and "Kuang Ren thinks less of" in seen["lines"][-2]["text"] and world.bond(ren, who["player"]) == -1  # a mortal lays hands on a cultivator
+    purse, now = seen["you"]["coin"], world.now
+    seen = play.act(who, "Persuasion | fair | money | nobody | plain | a lower price", "It costs more now.", "TIME | 1 minute")
+    seen = play.act(who, "Persuasion | hard | time | nobody | plain | to be let in", "You wait.", "TIME | 1 day")  # the game has counted both, and nothing is counted twice
+    assert (seen["you"]["coin"], world.now) == (purse - -(-purse * 60 // 100), now + 1 + 6 * 60) and " against 16: failure" in seen["lines"][-2]["text"]
+    seen = play.act(who, "Athletics | fair | death | nobody | plain | the jump", OSError())  # the game master falls silent after a killing roll
+    assert seen["you"]["state"] != "dead" and seen["you"]["hp"] == seen["you"]["max_hp"]
+    with world.saving():
+        world.change(who["player"], data={**world.thing(who["player"])["data"], "hurt": 1})
+    seen = play.act(who, "Athletics | fair | wound | nobody | plain | the jump", "You fall.", "TIME | 1 minute")
+    assert seen["you"]["hp"] == 0 and "is down, dying" in play.asked[-2] and "You fall." in [line["text"] for line in seen["lines"]]
+    play.act(who, kind="cling")  # two rolls of 1 are four failures
+    seen = play.act(who, "The well rope stops.", "TIME | 1 minute", kind="cling")
+    assert seen["you"]["state"] == "dead"
+    play.act(who, "Rain.", "HEAL | you | a miracle", "They fell, and it rained.")  # by now the oldest lines are summed up
+    assert play.game.world.thing(who["player"])["state"] == "dead" and play.game.lives()[0]["state"] == "dead"
+
+
+def test_one_characters_deed_reaches_another_later(play):
+    first = play.born()
+    play.act(first, "The granary burns.", "TIME | 5 minutes\nGO | West Granary | silos | Baizha\nEVENT | A mortal burned the west granary of Baizha | town\nFACT | Cai Mo | counts coins by touch\nFACT | Cai Mo | owes for a coat")
+    soon = play.born()
+    assert "burned the west granary" not in play.asked[-2]
+    with play.game.world.saving():
+        play.game.world.set("clock", play.game.world.now + 120)
+    assert play.act(soon, "People talk.", "TIME | 5 minutes\nGO | Cai Mo's lane | narrow | Baizha")["place"]["name"] == "Cai Mo's lane"  # not what is known of Cai Mo
+    assert "burned the west granary" in play.asked[-2] and "elsewhere right now: " + play.game.world.thing(first["player"])["name"] in play.asked[-2]
+    play.game.delete(first["player"])
+    with play.game.world.saving():
+        play.game.world.set("clock", play.game.world.now + 30 * 1440)
+    play.act(soon, "People still talk.", "TIME | 5 minutes", text="I ask what Cai Mo owes, and whether he counts his coins.")
+    assert "30 days have passed since this character was last seen" in play.asked[-2] and "The 30 days that went by before this passage are counted already" in play.asked[-1]
+    more = play.asked[-2].partition("MORE RECORDS")[2].partition("\n\n")[0]
+    assert all(more.count(text) == 1 for text in ("Cai Mo (rumour)", "counts coins by touch", "owes for a coat"))  # one record, with all that is known of him
+    assert "elsewhere right now" not in play.asked[-2] and [one["id"] for one in play.game.lives()] == [soon["player"]]
+
+
+def test_the_night_and_the_bell_are_kept_by_the_game(play):
+    who = play.born()
+    assert gm.minutes("3 days, until evening", 8 * 60) == 3 * gm.DAY + 10 * 60
+    assert [gm.minutes(said, 8 * 60) for said in ("10 minutes", "half an hour", "a quarter of an hour", "half a day", "two nights and until morning", "until tomorrow noon", "until the second afternoon", "until the first morning bell", "until the lamps are lit")] == [10, 30, 15, 720, 2 * 1440, 28 * 60, 30 * 60, 10, 10]
+    seen = play.act(who, "YES", "Cold floor.", "TIME | until dawn", text="I sleep until the bell.")
+    assert seen["clock"] == "Day 2, early morning" and seen["gate"] and "Then the bell is struck" in play.asked[-2]
+    play.act(who, "The bell.", "TIME | 1 hour", text="I climb onto the wall.")
+    assert not play.game.view(who["party"], who["player"])["you"].get("climb")
+    seen = play.act(who, "BEGINS", "The first step.", "TIME | 3 days", text="I climb.")
+    assert seen["you"]["climb"]["event"] == 1 and seen["clock"] == "Day 2, early morning"
+    who, world = play.born(), play.game.world  # who has gone to friends far away sleeps there, and no bell fetches them
+    with world.saving():
+        scene = gm.Scene(world, who["party"], who["player"])
+        scene.on_go([], "Changping", "", "")
+        scene.keep()
+    seen = play.act(who, "Straw and a roof.", "TIME | 1 minute", kind="sleep")
+    assert world.thing(world.town(seen["place"]["id"]))["name"] == "Changping" and not seen["gate"] and "The trial bell" not in play.asked[-2]
+
+
+def test_a_world_settles_its_mysteries_once_and_only_the_game_master_is_told(play, tmp_path):
+    who, page = play.born(), "p:empire:The Emperor and the Dragon Throne"
+    assert len(book.pages()) == len(book._written())  # two pages with one title, and one of them is never read
+    truth = play.game.world.setting("truths")[page]
+    assert all(sum(answer in truth for answer in block) == 1 for block in book.mysteries()[page])
+    again = table.Table(tmp_path, play.game.world.bodies)
+    assert again.world.setting("truths")[page] == truth
+    scene = gm.Scene(again.world, who["party"], who["player"])
+    prompt = scene.page(None) + scene.brought("Is the Emperor on the Dragon Throne still alive?", None)
+    assert f"Secret: {truth}" in prompt and not [one for block in book.mysteries()[page] for one in block if one in prompt.replace(truth, "")]
+    assert truth not in str(again.view(who["party"], who["player"]))
+    asked = scene.brought("I ask the innkeeper how far it is to changping, what it is like there and what people live from.", None)
+    assert "\n- Changping. " in asked  # a place comes by its name, however little else the words share with its page
+
+
+def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play, monkeypatch):
+    who = play.born("A gate.", "A bunk is nine merit.", "RUSH | I knock.\nBEND | I climb the wall.", "TIME | 5 minutes")
+    play.game.world.change(who["player"], data=play.game.world.thing(who["player"])["data"] | {"coin": 5})
+    seen = play.game.view(who["party"], who["player"])
+    assert seen["lines"][0]["text"] == "A gate.\n\nA bunk is nine merit."  # the scene, and then what happens in it
+    assert seen["lines"][0]["data"] == {"who": who["player"], "choices": ["I knock.", "I climb the wall."], "ways": {"I knock.": "RUSH", "I climb the wall.": "BEND"}}
+    assert not [line for line in seen["lines"] if line["kind"] == "mark"]  # a price is not yet a payment
+    purse = seen["you"]["coin"]
+    assert gm.Scene(play.game.world, who["party"], who["player"]).paid('She gives you the peel. "You can sell it on Ladle Lane."', None) == []  # no coin is spoken of, and nobody is asked
+    play.act(who, "Two copper, and the bunk is yours. She yawns.", "TIME | 1 minute", "paid for a bunk | -2 CC")
+    seen = play.act(who, "She counts them.", "TIME | 3 hours", "nothing as it is written down already | 0", text="I pay.")  # still written down when the clock has moved far
+    assert "Heard before: Two copper, and the bunk is yours.\nBefore: I pay.\nPassage: She counts them.\nAlready written down: −2 CC for a bunk\n" in play.asked[-1]
+    assert seen["you"]["coin"] == purse - 2
+    fixed = play.act(who, "I did charge you twice.\nCOIN | you | +2 CC | charged twice", kind="ask")
+    assert fixed["you"]["coin"] == seen["you"]["coin"] + 2 and fixed["lines"][-2]["text"] == "I did charge you twice."
+
+    monkeypatch.setattr(pace, "left", LEFT)  # two who go together: what one asks the other is for that one's own player to answer
+    play.game._show(who["party"], busy=True)  # the second one comes while a passage is being told
+    threading.Timer(0.1, play.game._show, (who["party"],), {"busy": False}).start()
+    left, friend = lambda: play.game.world.thing(who["party"])["data"]["scene"], play.born("She looks up.", "TIME | 1 minute", party=who["party"])["player"]
+    assert left() == 6 and (name := play.game.world.thing(friend)["name"])
+    seen = play.act(who, "The others look round.", "HOLD | I nod.", "TIME | 1 minute", text="I ask her who she is.")
+    assert seen["lines"][-1]["data"] == {"who": friend, "choices": ["I nod."], "ways": {"I nod.": "HOLD"}} and f"Stop before {name} has answered" in play.asked[-3] and left() == 6
+    assert "I ask her who she is." in (four := play.asked[-2].rpartition("What could the character do next?")[2]) and "AWAY" not in four
+    assert "Secret:" in play.asked[-3] and "Secret:" not in play.asked[-2]  # the choices know what the player knows
+    play.act(who, "The clerk yawns.", "TIME | 1 minute")
+    assert f"leave it to their player what {name} says" in play.asked[-2] and left() == 5
+    assert gm.named("He Yun", "Yun looks up.") and not gm.named("He Yun", "He looks up.")  # a family name can be a word
+
+    world = play.game.world  # each may go their own way and come back, and has read what they were there for
+    now, told = lambda: {"party": world.thing(friend)["data"]["party"], "player": friend}, lambda one: " ".join(line["text"] for line in play.game.view(**{f"{key}_id": each for key, each in one.items()})["lines"])
+    play.act(now(), "You come out at the river.", "TIME | 5 minutes", kind="part")
+    assert now()["party"] != who["party"] and f"{name} goes on alone" in told(who) and "at the river" not in told(who) and "goes on alone" not in told(now())
+    play.act(who, "The clerk sleeps.", "TIME | 1 minute")
+    assert f"Since that passage {name} has gone" in play.asked[-2]
+    seen = play.act(now(), "The ferry leaves.", "TIME | 1 minute", text="I wait.")
+    assert "The clerk yawns." in play.asked[-2] and "The clerk yawns." in told(now()) and "The clerk sleeps." not in play.asked[-2] and not seen["others"]
+    assert [(one["id"], one["near"]) for one in seen["elsewhere"]] == [(who["player"], True)]
+
+    def goes():
+        with world.turn:  # a passage is being told somewhere, and the press is seen all the same: a second one is told so
+            play.game.play(alone := now()["party"], friend, str(who["player"]), "join")
+            with pytest.raises(ValueError, match="still answering"):
+                play.game.play(alone, friend, str(who["player"]), "join")
+    play._run(("You find them asleep.", "TIME | 1 minute"), goes)
+    assert now()["party"] == who["party"] and all(text in play.asked[-2] for text in ("The clerk sleeps.", "whom they know well")) and "The ferry leaves." not in play.asked[-2]
+    assert "The ferry leaves. " in (mine := told(now())) and "You find them asleep." in mine and "The clerk sleeps." not in mine
+    assert "The clerk sleeps. " in (theirs := told(who)) and "You find them asleep." in theirs and "The ferry leaves." not in theirs and f"{name} goes to " not in mine and f"{name} comes to " in mine and theirs.count(f"{name} comes to ") == 2
+    with monkeypatch.context() as soon:
+        soon.setattr(gm, "ENOUGH", 9), soon.setattr(gm, "KEEP", 1)
+        play.act(who, "They sit up.", "TIME | 1 minute", "The clerk slept until a friend came.", text="I wake her.")  # the "you" of the last passage is whoever it was told to
+    assert f"Stop before {name} has answered" in play.asked[-3]
+    play.act(now(), "The river once more.", "TIME | 1 minute", kind="part")  # a summary of what they were not there for does not go with them, and what it covers is not lost to them
+    assert "The clerk slept until" not in play.asked[-2] and all(text in play.asked[-2] for text in ("The ferry leaves.", "You find them asleep."))
+
+
+def test_a_moment_worth_it_is_painted_and_whoever_comes_back_looks_the_same(play, monkeypatch):
+    out, card, painted = io.BytesIO(), [None], []
+    pictures.Image.new("RGB", (3, 2)).save(out, "PNG")
+    card[0] = out.getvalue()
+    monkeypatch.setattr(pictures, "paint_scene", lambda words, people, done, land, **size: (painted.append((words, [path.stem for path, _ in people])), done(card[0] if "China" in land else None)))
+    monkeypatch.setattr(pictures, "APART", 1)
+    who = play.born()
+    me = play.game.world.thing(who["player"])
+    seen = play.act(who, "Granny Mo stands in the gate.", "PERSON | Granny Mo | keeps the gate | | here\nTIME | 5 minutes",
+                    f"PICTURE | Granny Mo, {me['name']} | Granny Mo bars a gate with a broom, and {me['name']} looks up at Mo.", "Bent, in blue.", "Thin, in grey.")
+    mo = next(one for one in seen["known"] if one["name"] == "Granny Mo")
+    assert painted == [("Solo, full body, standing, whole figure visible from head to feet, plain pale background. Bent, in blue.", []), ("Solo, full body, standing, whole figure visible from head to feet, plain pale background. Thin, in grey.", []),
+                       ("the person on the left bars a gate with a broom, and the person on the right looks up at the person on the left.", [str(mo["id"]), str(me["id"])])]
+    line = seen["pictures"]["lines"][0]
+    assert mo["face"] and seen["you"]["face"] and next(one for one in seen["lines"] if one["id"] == line)["data"]["picture"] and f"{me['name']} (you, a {peoples.called(me)}), Granny Mo" in play.asked[-3]
+    play.act(who, "She sweeps.", "TIME | 5 minutes")  # so soon after a picture, nobody asks about another
+    card[0] = None  # somebody plays on the card: the story goes on without a picture
+    assert play.act(who, "She burns the broom.", "TIME | 5 minutes", "PICTURE | Granny Mo | Granny Mo holds a burning broom.")["pictures"]["lines"] == [line]
+    assert painted[3:] == [("the person holds a burning broom.", [str(mo["id"])])]  # she has her portrait and her looks
+
+
+def test_whoever_turns_to_another_passage_hears_it_at_once_and_what_was_read_is_kept(tmp_path, monkeypatch):
+    speaks = """import sys, time
+with open(sys.argv[2], "w") as file:
+    for word in sys.stdin.read().split():
+        print(sys.argv[1], word, end=".", file=file, flush=True)
+        time.sleep(60 * (word == "slow"))"""  # says a text back, and goes on for a minute after this one word
+
+    async def hear():
+        slow = voice.listen(1, tmp_path / "voice" / "line-1-queen.mp3", "slow or not", "queen")
+        assert await anext(slow) == b"queen slow."
+        assert b"".join([piece async for piece in voice.listen(1, other, "*Qi.*\n\n◇", "queen")]) == b"queen Chi.."
+        assert [piece async for piece in slow] == []
+
+    other = tmp_path / "voice" / "line-2-queen.mp3"
+    monkeypatch.setattr(voice, "SPEAKS", (sys.executable, "-c", speaks))
+    asyncio.run(hear())
+    assert [file.name for file in other.parent.iterdir()] == [other.name] and other.read_bytes() == b"queen Chi.."
+
+
+CODEX = """#!/usr/bin/env python3
+import json, sys
+say, asked = lambda **what: print(json.dumps(what), flush=True), {}
+for line in sys.stdin:
+    call = json.loads(line)
+    given, thread = call.get("params", {}), call.get("params", {}).get("threadId")
+    if call["method"] == "thread/start":
+        asked[thread := f"thread {len(asked)}"] = [given["model"]]
+    elif call["method"] == "thread/inject_items":
+        asked[thread] += [item["role"] + ": " + item["content"][0]["text"] for item in given["items"]]
+    if "id" in call:
+        say(id=call["id"], result={"thread": {"id": thread}, "turn": {"id": "turn"}})
+    if call["method"] == "turn/start":
+        asked[thread][0] += " " + given["effort"]
+        asked[thread].append(given["input"][0]["text"])
+        waiting = [one for one in asked if asked[one][-1] in ("first", "second")]
+        for one in waiting * (len(waiting) > 1) + [thread] * (given["input"][0]["text"] == "more"):
+            say(method="item/agentMessage/delta", params={"threadId": one, "delta": " / ".join(asked[one])})
+        for one in reversed(waiting * (len(waiting) > 1)):
+            say(method="item/agentMessage/delta", params={"threadId": one, "delta": "."})
+            say(method="turn/completed", params={"threadId": one, "turn": {"error": None}})
+        if given["input"][0]["text"] == "last":
+            say(method="turn/completed", params={"threadId": thread, "turn": {"error": {"message": "The plan is used up."}}})
+"""
+
+
+def test_luna_answers_several_questions_at_once(tmp_path, monkeypatch):
+    (tmp_path / "codex").write_text(CODEX)
+    (tmp_path / "codex").chmod(0o755)
+    monkeypatch.setenv("PATH", str(tmp_path), prepend=":")
+    row = next(row for row in models.listed(tmp_path) if row["id"] == "luna") | {"key": tmp_path / "auth.json"}
+    with ThreadPoolExecutor(2) as both:
+        first, second = both.submit(models.ask, row, "Tell.", ["first"]), both.submit(models.ask, row, "Tell.", ["a", "b", "second"])
+    assert (first.result(), second.result()) == ("gpt-6-luna low / first.", "gpt-6-luna low / user: a / assistant: b / second.")
+    assert models.ask(row, "Tell.", ["more"], lambda text: True) == "gpt-6-luna low / more"  # it has said enough
+    sol = next(row for row in models.listed(tmp_path) if row["id"] == "sol") | {"key": tmp_path / "auth.json"}
+    assert models.ask(sol, "Tell.", ["more"], lambda text: True) == "gpt-6.2-sol medium / more"
+    with pytest.raises(OSError) as problem:
+        models.ask(row, "Tell.", ["last"])
+    assert models.silent(row, problem.value) == "Luna is not answering. The plan is used up. You can also choose another game master."
+
+
+def test_a_turn_cut_off_by_a_restart_is_played_when_the_game_is_back(play, tmp_path):
+    who = play.born()
+    with play.game.world.saving():
+        play.game.world.set("playing", {str(who["party"]): [who["player"], "I ring the bell.", "you"]})
+    play.left.extend(("It rings.", "TIME | 1 minute"))
+    again = table.Table(tmp_path, play.game.world.bodies)
+    while play.left or again.live[who["party"]]["busy"]:
+        again.wait(who["party"], again.live[who["party"]]["turn"], 0.05)
+    with again.world.turn:
+        assert [line["text"] for line in again.view(who["party"], who["player"])["lines"]][-2:] == ["I ring the bell.", "It rings."]
+    assert not again.world.setting("playing")
+
+
+def test_a_new_world_waits_with_a_month_of_its_own_behind_it(tmp_path, monkeypatch):
+    monkeypatch.setattr(routes, "Bodies", lambda *_: Sheets(tmp_path))
+    read = []
+    monkeypatch.setattr(models, "embed", lambda texts, patience: read.extend(texts) or [[1.0] + [0.0] * 767] * len(texts))
+    monkeypatch.setattr(table.Table, "play", lambda *_, **__: None)
+    monkeypatch.setattr(models, "ready", lambda row: False)
+    app = FastAPI()
+    routes.register_story_routes(app, settings=SimpleNamespace(data_dir=tmp_path), tabletop=None)
+    call = TestClient(app)
+    app.state.static_build = SimpleNamespace(build="today")
+    assert '/story/static/story.js?v=today"' in call.get("/story").text  # a page with older code than the game loads again
+    first, = call.get("/api/story").json()["worlds"]
+    begun()
+    book_read = [text for text in read if text.startswith("title: none | text: ") and text.removeprefix("title: none | text: ") in book.pages().values()]
+    born = lambda number: call.post("/api/story/lives", json={"once": str(number), "world": number, "life": call.get(f"/api/story/draw?region=empire&world={number}").json()}).json()["player"]
+    one = born(0)
+    assert born(0) == one  # the page had not heard the answer and asked again
+    call.put("/api/story/masters", json={"id": "luna"})
+    new, old = call.get("/api/story").json()["worlds"]
+    assert old["reign"] == first["reign"] != new["reign"] and new["number"] == 1 and call.get("/api/story/masters").json()["chosen"] == "luna"
+    other = born(1)
+    lives = call.get("/api/story").json()["lives"]
+    assert {life["id"]: life["world"] for life in lives} == {one: 0, other: 1}
+    assert call.get(f"/api/story/lives/{other}").json()["you"]["id"] == other
+    begun()  # two tables at one world, as only here, would write over each other's heads
+    assert book_read and [text for text in read if text in book_read] == book_read  # the second world has the book from the first
+    theirs = table.Table(tmp_path / "story", Sheets(tmp_path), 1).world  # a character sheet belongs to the life that woke with it, until that life is deleted
+    begun()
+    keeper = theirs.things("kind='person'")[0]
+    with theirs.saving():
+        theirs.change(other, data=theirs.thing(other)["data"] | {"project": "theirs"})
+        theirs.change(keeper["id"], data=keeper["data"] | {"project": "a person's"})
+    assert app.state.living_in_story("theirs") == theirs.thing(other)["name"] and not app.state.living_in_story("nobody's")
+    assert call.delete(f"/api/story/lives/{other}").json()["ok"]
+    assert [life["id"] for life in call.get("/api/story").json()["lives"]] == [one] and not app.state.living_in_story("theirs")
+    assert app.state.living_in_story("a person's") == keeper["name"]
+    game, land = table.Table(tmp_path / "story", Sheets(tmp_path), 2), mortal.region("empire")
+    begun()
+    with game.world.turn:
+        game.world.set("lived empire", game.world.now // 1440 - 1)
+        game._go_on(land)
+    dealt = [row["at"] // 1440 for row in game.world.rows("SELECT at FROM event ORDER BY at")]
+    assert game.world.now // 1440 - dealt[0] == days.PAST - 1 and len(dealt) > 2 * days.PAST and not game.world.setting("signs")
+    with game.world.saving():
+        game.world.set("signs", 1)
+    assert not table.Table(tmp_path / "story", Sheets(tmp_path), 2).world.setting("signs")  # nobody was born there, so it begins anew when the game does
+
+
+def test_what_has_happened_in_one_world_happens_in_no_other(tmp_path, monkeypatch):
+    monkeypatch.setattr(mortal, "chance", random.Random(1))
+    assert all(kind.books and kind.rolls() for house in every_house() for kind in fresh.kinds(house).values())
+    riddle = fresh.kinds("empire")["mystery"]
+    for part in (kind for house in every_house() for name, kind in fresh.kinds(house).items() if name.startswith("place at")):
+        assert all(part.reads({}, *next(fresh._blocks(part.shows(one))))["work"] == one["work"] for one in part.form)
+    shown = riddle.shows(riddle.books[1])
+    assert riddle.reads({}, *next(fresh._blocks(shown))) == riddle.books[1] and "| walks with a stick |" in shown
+    for land in mortal.LANDS:
+        plots = fresh.kinds(land)["plot"]
+        assert f"what one powerful {mortal.region(land)['tribe']} does" in plots.ask and "{tribe}" not in str(plots.books)  # each land has its own word for its powers
+        assert all(plots.reads(one, *next(fresh._blocks(plots.shows(one)))) == one for one in plots.books) and not any(one["effect"].startswith("office") for one in plots.books if land != "empire")
+        assert all(town["house"] and town["lives"] and {town["foe"][0], town["friend"][0]} <= powers.towns(land).keys() for town in powers.towns(land).values()) and powers.towns(land).keys() == atlas.seats(land).keys() | atlas.read(land, "cities").keys()
+    for wrong in (shown.replace("| walks with a stick |", "| lisps |", 1), shown.replace("a mat where somebody", "a mat where the bonesetter"),
+                  shown.replace("There is a mat", "The print is clear: a thumb, two fingers. There is a mat")):  # one that cannot be solved, one that gives somebody away, and one with a trace out of another one
+        assert not riddle.reads({}, *next(fresh._blocks(wrong)))
+    one, other = fresh.Shelf(tmp_path), fresh.Shelf(tmp_path)  # two worlds on the same computer
+    this = fresh.kinds("empire")["duties"]
+    told = [fresh.name([one, other][turn % 2].take("empire", "duties")) for turn in range(len(this.books))]
+    assert len(set(told)) == len(told)
+    new = [this.shows({**this.books[0], "title": title, "wrongs": this.books[0]["wrongs"][:many]}) for title, many in (("Wash the bell", 3), ("Half a thing", 2), (told[0], 3))]
+    one.write("empire", "duties", lambda writer, asked: "\n\n".join(new))
+    assert other.take("empire", "duties")["title"] == "Wash the bell" and "duties" in one.lacks("empire")
+    assert fresh.name(one.take("empire", "duties")) in told  # only when there is nothing left at all

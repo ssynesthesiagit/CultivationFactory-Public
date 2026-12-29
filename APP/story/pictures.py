@@ -84,7 +84,7 @@ def portrait(scene, one: dict, folder: Path, ask) -> tuple[Path, str]:
     if drawn := one["kind"] == "player" and scene.world.bodies.drawn(one):
         return drawn
     if "looks" not in data:
-        told = [f"Land: {scene.land['looks']}\nTold: {one['name']}", one["about"], f"A {peoples.called(one)}." if data.get("lean") else None, peoples.shows(data["born"]) if "born" in data else None, data.get("who"), wears(data.get("background", ""))]
+        told = [f"Land: {scene.land['looks']}\nTold: {one['name']}", one["about"], f"A {peoples.called(one)}." if data.get("lean") else None, peoples.shows(data["born"]) if "born" in data else None, data.get("who"), data.get("wears") or wears(data.get("background", ""))]
         begins = '"A %s"' % re.sub(r" \(.*\)", "", peoples.called(one)) if data.get("lean") else "[A-Z]"  # what the game knows is not left to a guess
         data["looks"] = ask(LOOKS, "\n".join(filter(None, told)) + "\nAnswer:", "root ::= " + begins + r' [^"\n]{80,320} "."')
         with scene.world.saving():

@@ -82,13 +82,13 @@ KILLED = """You read a passage of a story that is told to "you", and answer one 
     ("Old Supper", "The boar gets its legs under it, looks at you for a long time and goes back into the reeds.", "NO"),
     ("Shen Lan", "\"Do it,\" says Shen Lan. You wipe the blade on her sleeve and ask Cook Hu what there is to eat.", "NO"),
     ("Shen Lan", "You turn your back. When you look round, Cook Hu is standing over her with the cleaver, and nobody in the yard says anything. \"Somebody had to,\" he says.", "YES")))
-BREATH = """Write the breath before it and nothing more, 60 to 80 words, in one paragraph of full sentences: how {foe} sees {name} coming, what {foe} says or reaches for, and what whoever stands around them does. {name} is "you" and is still on the way when it ends."""
-FACES = """Write the breath before it and nothing more, 60 to 100 words, in one paragraph of full sentences: how {ours} and {foe} face each other, what is said between them, and what whoever stands around does. {name} is "you" and only looks on. No blow has fallen when it ends."""
+BREATH = """Write the breath before it and nothing more, 60 to 80 words, in short paragraphs of full sentences: how {foe} sees {name} coming, what {foe} says or reaches for, and what whoever stands around them does. {name} is "you" and is still on the way when it ends."""
+FACES = """Write the breath before it and nothing more, 60 to 100 words, in short paragraphs of full sentences: how {ours} and {foe} face each other, what is said between them, and what whoever stands around does. {name} is "you" and only looks on. No blow has fallen when it ends."""
 RULE = " If a disciple, a cultivator or a beast with a name of its own goes at {name}, or two of them go at each other, write up to the moment before the first blow lands and stop there: the game fights it out."
-UNSEEN = """Write the breath before it and nothing more, 60 to 80 words, in one paragraph of full sentences: what {foe} is doing, who knows nothing of it, and how {name} comes close. {name} is "you" and is still on the way when it ends."""
+UNSEEN = """Write the breath before it and nothing more, 60 to 80 words, in short paragraphs of full sentences: what {foe} is doing, who knows nothing of it, and how {name} comes close. {name} is "you" and is still on the way when it ends."""
 BEGUN = "\n(It comes to blows between {name} and {foe}, and the game fights that out. Nothing of it has happened yet.{sprung}{new})"
 CAUGHT, NOTICED = " It is an ambush, and {caught} {have} noticed nothing of it.", " It was meant as an ambush, but {foe} noticed it in time."
-STRUCK = """What {name} tried has failed, as the roll says. Write what came of it and how {foe} goes at them, and nothing more, 60 to 80 words, in one paragraph of full sentences. {name} is "you". Stop before the first blow lands."""
+STRUCK = """What {name} tried has failed, as the roll says. Write what came of it and how {foe} goes at them, and nothing more, 60 to 80 words, in short paragraphs of full sentences. {name} is "you". Stop before the first blow lands."""
 FELLED = "\n({foe} stands a whole realm above {name}. It takes {foe} one movement. {end})"
 FAR = "\n({foe} stands a whole realm above {name}. It takes {foe} one movement, and {name} is on the ground, hardly able to stand, and alive because {foe} let it be so. Write that.)"  # two others
 SPENT = "\n({name} and {foe} have had it out today already, and it does not come to blows again. Write what keeps them apart.)"
@@ -488,8 +488,9 @@ def after(scene, marks: list[dict], now: dict, fought: dict, ask) -> str:
             ends.append(OVER.format(beaten=listed(others), are="is" if len(others) == 1 else "are"))
         elif spares and (others or down):
             fallen = [each for each in beaten if each in others or each in down]
-            scene.party["data"]["mercy"] = [each["id"] for each in fallen]  # whoever of the party says it next
-            ends.append(MERCY.format(beaten=listed(fallen), are="is" if len(fallen) == 1 else "are", name=(one if one in ours else ours[0])["name"], when=", and until then they lie there" if at_war else ": stop before that"))
+            victor = one if one in ours else ours[0]
+            scene.party["data"].update(mercy=[each["id"] for each in fallen], victor=victor["id"])
+            ends.append(MERCY.format(beaten=listed(fallen), are="is" if len(fallen) == 1 else "are", name=victor["name"], when=", and until then they lie there" if at_war else ": stop before that"))
         elif not bout:
             ends += [_fate(scene, each, winner) for each in others]
         if hurt := [each for each in winners if each not in (one, winner) and left[each["id"]]["hp"] <= 0]:
@@ -602,13 +603,14 @@ def slain(scene, beaten: list[int], called: list[list[str]], passage: str, ask) 
 def spared(scene, beaten: list[int]) -> list[dict]:
     """Somebody lay at the character's mercy, and a passage later they are still alive. Another player's character is on their feet again."""
     alive, marks = [foe for foe in fighters(scene, beaten) if not foe["state"]], []
+    victor, = fighters(scene, [scene.party["data"].pop("victor", scene.actor["id"])])
     for foe in alive:
         if foe["kind"] == "player":
             mortal.heal(foe, 1)
             marks.append({"type": "heal", "text": f"{foe['name']} is on their feet again: {mortal.hp(foe)} of {foe['body']['hp']} HP"})
-        elif scene.actor["id"] not in beaten:
-            scene.world.feels(foe["id"], scene.actor["id"], 3, "let them live when they lay beaten")
-            marks += standing.gain(scene.actor, GAIN["mercy"] * foe["data"]["level"])
+        elif victor["id"] not in beaten:
+            scene.world.feels(foe["id"], victor["id"], 3, "let them live when they lay beaten")
+            marks += standing.gain(victor, GAIN["mercy"] * foe["data"]["level"])
     return marks
 
 

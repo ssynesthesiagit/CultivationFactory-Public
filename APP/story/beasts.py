@@ -190,7 +190,7 @@ def great(one: dict) -> bool:
     return one["build"]["animal"] in beast.DRAGONS or "divine" in one["build"]
 
 
-def _called(world, build: dict, ground: str) -> str:
+def _called(world, build: dict, ground: str, trait: str = "") -> str:
     """What people call it: after what it does, or after its ground."""
     is_, taken = sheet(build), {row["name"] for row in world.rows("SELECT name FROM thing WHERE kind='person'")}
     from_ = [("Imprints", is_["imprint"]["row"])] if "imprint" in is_ else []
@@ -199,7 +199,11 @@ def _called(world, build: dict, ground: str) -> str:
     from_ += [("Dragon Names", build["animal"])] if build["animal"] in beast.DRAGONS else []
     names = [name for name in ([is_["divine"]["title"]] if "divine" in is_ else [name for chapter, key in from_ for name in _lists(chapter)[key]]) if name not in taken]
     noun = re.split(r",| that | with | as | which | on | who | in | without | like ", re.sub("^an? ", "", kinds()[build["animal"]]["kind"]))[0]
-    return mortal.chance.choice(names) if names else f"The {noun.title()} of {atlas_the(ground)}"
+    if names:
+        return mortal.chance.choice(names)
+    if trait and (name := f"The {trait} {noun.title()}") not in taken:
+        return name
+    return f"The {noun.title()} of {atlas_the(ground)}"
 
 
 def atlas_the(name: str) -> str:
@@ -279,8 +283,13 @@ def _comes(world, land: dict, day: int, old: bool = False, wild: dict | None = N
         title, about = f"The Den at {wild['title']} {day}", wild["about"]
     else:
         return
-    name = _called(world, build, title)
-    look = kind["kind"] + (", grown to its full length" if "adult" in build else "" if build["animal"] in beast.SPIRITS or build["animal"].startswith("swarm") else f", {dice.choice(_lines('Odd'))}")
+    trait, look = "", kind["kind"]
+    if "adult" in build:
+        look += ", grown to its full length"
+    elif build["animal"] not in beast.SPIRITS and not build["animal"].startswith("swarm"):
+        trait, detail = dice.choice(_lines("Odd")).split(" | ")
+        look += ", " + detail
+    name = _called(world, build, title, trait)
     (does, shows, breaks), eats = _doings(build), "h" if "divine" in build else kind["eats"]
     speaks, says = dragon or build["animal"] in beast.SPIRITS or build.get("cl", 0) >= SPEAKS, _lines("Dragon Speaks" if dragon else "Speaks")
     wants = SAYS[dragon].format(wants=world.fresh.unheard(says) or dice.choice(says), rules=" ".join(f"{start} {dice.choice(ends)}." for start, ends in dice.sample(spirits.rules(), 2))) if speaks else " It does not speak."

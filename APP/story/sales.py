@@ -40,12 +40,17 @@ def event(world, land, sale, at):
     return sale | {"name": name, "about": hall["Hall"] + " " + hall["Rule"], "host": hall["Host"].split(" | ")[0], "hall": hall}
 
 
-def lots(world, land, where, level, dice):
+def lots(world, land, where, level, dice, known=()):
     """A founder's tablet stays at the sale its clues lead to. Every copy for sale is a book one can learn from."""
     pieces = [treasures.made(spec, known=True) for spec in masterworks.at(world, land, where)]
     there = treasures.there(world)
     piece = next((book for book in pieces if book["name"] not in there), None)
     possible = [row for row in read(land)[2] if row["level"] <= level and row["kind"] != "piece"]
+    unseen = [title for title, site in veins.every(land).items() if site["kind"] == "hidden" and title not in known]
+    routes = [row for row in possible if row["kind"] == "vein"]
+    if len(routes) > len(unseen):
+        for row in dice.sample(routes, len(routes) - len(unseen)):
+            possible.remove(row)
     chosen = dice.sample(possible, min(4, len(possible)))
     if piece and (slots := [row for row in read(land)[2] if row["kind"] == "piece" and row["level"] <= level]):
         chosen.append(dice.choice(slots))
@@ -88,7 +93,8 @@ def auction(event, sale, offered, buyers):
 def won(scene, lot):
     world, land, one = scene.world, scene.land["key"], scene.actor
     if lot["type"] == "vein":
-        site = mortal.chance.choice([row for row in veins.every(land).values() if row["kind"] == "hidden"])
+        known = wilds._heard(scene)
+        site = mortal.chance.choice([site for title, site in veins.every(land).items() if site["kind"] == "hidden" and title not in known])
         place = wilds._place(scene, site["title"], site["about"], site["at"], site["by"], vein=True)
         world.learns([one["id"]], place)
         return f"The route to {site['title']} is theirs now."
