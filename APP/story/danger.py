@@ -104,6 +104,8 @@ def rolled(scene, kind: list, threat: dict | None = None) -> tuple[dict, str]:
     skill, ease, cost, whom, edge, stake, far, breaks = kind
     foe = scene.world.thing(threat["who"]) if threat else None if tried or scene.far else next((each for each in scene.people() if named(each["name"], whom)), None)
     stake = stake.rstrip(".") or "how it goes"
+    if threat and threat.get("guarded"):
+        edge = "advantage"
     roll = mortal.staked(mortal.check(one, skill, hard(scene, skill, ease, foe, far), edge), stake)
     if roll["passed"]:
         if breaks:

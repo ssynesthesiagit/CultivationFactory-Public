@@ -1524,3 +1524,363 @@ The hills are teeth. Each evening the mouth swallows whatever lies between them.
 - The tongue pushes a living province back towards daylight. The mason recognises his mother's village.
 - The man holding the last wedge has given up the memory of what his hands are doing.
 Left there: to drive a wedge home with the weight of the knee
+
+## The Bed Above the Swifts
+1 | along the cliff on the ledge where the swifts leave their droppings
+Qiu Mian | A stout girl of 16 holds a quilt against her chin. | Her aunt fled the Audit last night. Mian means to let the room for enough to follow her by post cart.
+Somebody has cut a bedroom into the cliff and made the bed up with clean linen. From the pillow one can see both approaches to the spring below. A bamboo pole across the foot of the bed pushes the ladder off its peg.
+- Mian has let the room to two fugitives. She offers supper to whoever can put up a partition before dark.
+- A collector climbing the ladder has her aunt's pass. Mian wants him up here alive to explain where he got it.
+- Swifts have nested in the stove pipe. Mian will take cold rice for rent until the eggs hatch.
+Left there: to draw a ladder up without scraping stone
+
+## The Bean Curd Weights
+1 | under the settling boards of a deserted bean mill
+Ding Shoucai | A wiry man of 62 has white curds in his eyebrows. | His brother robbed lone cultivators and hid their silver here. After nine winters Ding has decided to spend it.
+The mill weights come apart in the middle. Inside each lies a little heap of clipped silver and a slip giving the province where it was taken. A dog chained to the biggest weight can just reach the hand that lifts the lid.
+- Ding recognises a neighbour's wedding silver. He offers the clippings to anyone who will take the marked pieces home.
+- The dog has dragged its weight into the drain. Ding pays by the handful for help digging it out.
+- A lame robber comes crawling through the beans. His brother has already bought a coffin in his name.
+Left there: to match a silver clipping to the cut on an ingot
+
+## The Scallion Loft
+1 | up the willow growing through a field kitchen roof
+Luo Zhenniang | A woman of 43 with a crooked back peels scallions with her thumbnail. | She grew a bed of medicinal onions in stolen sect soil. She needs a buyer before the kitchen hands return from harvest.
+A layer of black soil lies between the two roofs. Green shoots poke through the tiles wherever rain gets in. One joist has split under the wet earth and a cook's long chopping knife sticks up through the gap.
+- A cook below offers to hold the joist up for a share. He wants his share weighed first.
+- The onions draw qi through bare feet. Luo pays in bulbs for a pair of wooden clogs.
+- Somebody has laid ordinary scallions over the stumps. Luo can smell the thief's supper cooking across the field.
+Left there: to lift a bulb whole with two chopsticks
+
+## The Round Pill Cellar
+2 | down the coal chute behind a country opera stage
+Zou Baoping | A bald man of 38 rolls little balls of dough under his palm. | His sister made pills here to ease their dying father's pain. Zou wants to copy her hand before the last dose runs out.
+Rows of clay dishes carry the dates of an old man's bad nights. Beside each stands a cup for the water he could still swallow. The cellar cat has licked a dish clean and sleeps through the beating of the opera drums.
+- Father has taken to hiding pills for his wife. Zou will trade the recipe for a search of the bedding.
+- The troupe wants its coal tonight. Zou offers a year's free seats for somewhere dry to move the dishes.
+- His sister comes back with a sect physician who will treat Father if Zou signs away the recipe.
+Left there: to roll equal doses with the heel of one hand
+
+## The Fence of Open Fans
+2 | sideways between two spreading clumps of dwarf bamboo
+He Xiaocui | A square woman of 57 carries a basket on each elbow. | Her grandmother set a ward that turns walkers round. He needs somebody to crawl in and cut the ripe seed heads before they burst.
+A fence of split bamboo encloses red sage as high as a man. Walk towards it and the next step lands on the path out. A hare goes under the fence with a torn ear and comes out dusted red.
+- A rival has tied little bags over the seed heads. He pays double for a bag with the owner's mark.
+- The hare has dug under a hundred-year root. One good shower will wash it down to the public ditch.
+- Grandmother comes on hands and knees to collect her crop. She has outlived three people who inherited it.
+Left there: to keep a direction by the wind on one ear
+
+## The Reed Pen Berth
+2 | through a punt's broken bottom into a dry pocket under the bank
+Guo Anshi | A long man of 29 writes with a pen between two toes. | He lost the use of his hands trying to force qi down both arms. He sells copies of the lesson with the dangerous passage struck out.
+Sheets of cheap paper hang drying under the bank. On the oldest a man holds a weight in either hand. On the newest he holds a pear. Two stone weights lie in the mud with fingernails still stuck to the handles.
+- A pupil wants his money back because the pears keep bursting. Guo offers a clean copy for a demonstration.
+- A bookseller has brought the missing passage in fine court script. He pays well for Guo's endorsement.
+- The punt is afloat again. Guo will give his original painting to whoever gets the wet sheets ashore.
+Left there: to turn a page with a bare foot
+
+## The Long Cuff Cairn
+3 | beneath the slab that rocks when a kite lands on it
+Xie Ronghua | A lean woman of 71 wears a white sash wound six times round her waist. | Her master died carrying her discharge from service. She wants it before his sons sell her remaining years.
+The dead master lies on his side with one silk cuff nailed to the rock. A bamboo case sticks out of it. The iron nails bend towards any hand put near them, and a severed thumb lies under the lowest one.
+- The sons have sent a mason to take the whole slab. Xie offers him her sash full of copper.
+- The case holds six discharges. A freed cook will feed whoever helps find the other five servants.
+- The nails follow warm blood. Xie has caught a pheasant and needs somebody quick with a pair of tongs.
+Left there: to draw a paper from a sleeve with a hooked straw
+
+## The Narrow Supper Bench
+3 | behind the loose back of a wayside shrine for dead haulers
+Cai Wende | A man of 50 with a scarred mouth sets out seven bowls. | He fed six failed sect candidates until they could hire on as guards. Tonight he needs them to guard him in return.
+The bench runs along a trench barely wide enough for a seated diner. Six holes at knee height give a clear thrust at the path. A spear comes through one as a pack mule noses the rice and takes a strip off the saddle.
+- Only one guard has come. Cai offers the other portions to anyone willing to rattle a spear when the gang passes.
+- The gang chief sits down for rice. By local custom Cai must let him finish before settling their quarrel.
+- One guard has sold the trench to a rival escort company. Its men are filling the far end with brushwood.
+Left there: to brace a spear between seated knees
+
+## The Three Wax Seals
+4 | up a dry waterfall behind a shelf of yellow stone
+Mao Lian | A small woman of 34 rubs a wax pellet between her palms. | Her husband and two partners agreed to melt all three seals together. She wants his jade pledge back before their families arrive.
+Three men lie face down before a sealed stone door. Each holds a spent taper under a fresh lump of wax. Their agreement lies under a stone beside them. The last line promises equal shares of the qi spring inside. All three have wax in their lungs.
+- Mao can soften wax in cold oil. She offers the spring's first bucket for enough oil to cover the threshold.
+- One family sends a swordsman to burn the agreement. He kneels to read his brother's last words first.
+- A fourth taper burns on the inner sill. The spring keeper is sealing the cracks through which he breathes.
+Left there: to take a seal impression in softened candle ends
+
+## The Trough of Bitter Pears
+4 | down a cattle track that ends inside a hollow pear tree
+Ren Jiashun | A thickset man of 66 spits pear pips into his hat. | He raised a boar on fruit steeped in qi to sell its bones. He needs a partner now it has learnt to climb.
+A feed trough hangs six feet up the tree. Above it a boar lies along a branch as thick as a bridge pier. Four hunters hang by their belts from lower branches. The boar has eaten the pears out of all their bags.
+- Ren has put sleeping powder in the trough. A hungry hunter wakes and reaches for a pear.
+- A sow answers from the next tree. Ren offers both tusks for help cutting a clear run to her.
+- The bone merchant arrives with a cage sized for a piglet. His deposit would buy Ren's farm twice over.
+Left there: to tell by a branch how recently it bore weight
+
+## The Split Meditation Seat
+5 | through a crack in a high slate bank at shoulder height
+Jiang Suyin | A grey woman of 59 sits astride a split stone stool. | She waited 31 years to enter the second realm. Now each breath she draws pulls the two halves of the hill together.
+The crack opens wide enough to admit a cart while the seated woman breathes out. It closes on a row of flattened iron props when she draws breath. Five grey sect robes stick out at intervals along the seam. One still has a hand in it.
+- Jiang offers her last pill for a reed long enough to breathe through from the open hillside.
+- A trapped disciple knows a way to slow her breathing. His crushed jaw leaves him only his hands to teach it.
+- Quarrymen have started cutting the stool out from below. Jiang feels the first chips fall away under her.
+Left there: to stretch an outward breath by singing through closed teeth
+
+## The Tarred Medicine Chest
+6 | over the side of a stranded salt junk at the highest tide
+Sun Kuan | A broad man of 47 wears a tarred apron over mourning white. | His wife hid their travelling dispensary in a fold inside the chest. Sun needs her prescription book to earn his passage inland.
+The lid opens on a flight of stairs down to a shop with waves breaking against its shutters. When the junk rolls, the stairs swing out over open sea. Of nine swimmers tied to the mast only two still pull at their ropes.
+- The book is propping up a shutter. Sun promises half the shop for a plank cut to the same thickness.
+- A swimmer has found his own prescription. He cuts loose to fetch the medicine before Sun can charge him.
+- A customs boat comes alongside to collect duty on the chest. The officer insists on seeing the bottom.
+Left there: to waterproof a book with scraps of sailcloth
+
+## The Kneeling Bamboo Brake
+7 | along the hillside under a run of bent bamboo tips
+Pan Yuxiang | A tall woman of 28 has a bundle of silk loops round her neck. | Her uncle trained here by holding down bamboo with qi. She wants the loops back to pay for his burial.
+Each loop holds a dozen thick green stems bent to the ground. A snapped one has thrown a mounted escort through the crowns of the pines. His horse hangs in a fork above six other saddles. Silk parts strand by strand in the rain.
+- A silk dealer pays only for uncut loops. Pan has brought a slippery jar of lard to ease them off.
+- Uncle's best pupil comes to practise. He can hold the stems down for as long as somebody rubs his cramped shoulders.
+- A runaway has crawled under the stems. His pursuers offer silver to anyone who can point out the right loop.
+Left there: to hear which strand of a taut cord is giving way
+
+## The White Ash Drawers
+8 | through a lime kiln by the flue that smells of sandalwood
+Tong Yilu | A man of 80 with red eyelids pulls drawers out with a rake. | He burnt bodies for cultivators who moved on overnight. He wants to return one woman's ashes to the husband who paid him to burn her.
+Little drawers line the kiln from floor to vault. Each bears a description of a body and the fee for burning it. Inside the open drawer a white hand of ash grips a sword. Seven men lie cut in half within reach of the blade.
+- The husband has come for a gold tooth. Tong offers the fee back if somebody keeps him talking outside.
+- Rain has washed two labels clean. A sister will identify the sword if somebody turns the blade towards her.
+- The hand writes a price in soot. Tong recognises his own fee for burning a man of the second realm.
+Left there: to sift a small metal fitting out of hot ash
+
+## The Courtyard of Loose Snow
+10 | across the snow bridge under a summer waterfall
+Bian Shuqin | A woman of 65 in a patched gauze gown shades a bowl of snow. | She saved winter cold here for a pill maker who died on the road. She must sell it before the bowl cracks.
+Snow lies in a square of beaten earth just big enough for drying grain. A hairline crack in the bowl points towards the valley. Beyond the wall a strip of ice runs dead straight through three market towns to the hills on the far side.
+- A sect offers to buy the cold by weight. Its steward wants the bowl tipped out on the scales.
+- The waterfall has frozen across the exit. Bian offers a summer's worth of ice for a way out through the spray.
+- Farmers stack straw against the crack to turn it uphill. Their neighbours over the ridge have brought fire arrows.
+Left there: to find thin ice by sliding a copper across it
+
+## The Rented Thunder Head
+12 | up the iron footholds inside a lightning-split cedar
+Yu Bosong | A narrow man of 54 holds a clay lid down with his chin. | He hired a storm to cover his escape from a sect. The seller died before showing him how to send it back.
+A black cloud boils in a clay pot wedged between two limbs. Each time the lid lifts a finger's breadth, lightning strikes every iron weather vane from here to the provincial border. The copper roofs of nine magistrates' courts have run into the gutters.
+- Yu needs both hands to read the seller's directions underneath. He offers his escape route to a steady substitute.
+- A drought village has sent a man with a dipper. He will take whatever comes up first.
+- The sect has found Yu by the burnt cedars. Its elder orders the juniors to bring the pot down by the handles.
+Left there: to spot a lightning strike coming by the hairs on a wrist
+
+## The Missing Inch Garden
+15 | between two boundary stones touching at their tops
+Lu Cailan | A short woman of 90 trims a hedge with embroidery scissors. | She stole an inch from every field in the province to make room for her herbs. She must return it before the land survey.
+Beyond the stones stretch beds of white liquorice to the horizon. Each bears the address of a farm. Where the keeper has pulled up one row a strip of distant hillside has come back, splitting a fort from its gate to its rear wall.
+- Lu offers a century root for a list of fields now under houses. She means to move those rows last.
+- A surveyor has traced his family's missing inch. He starts digging along the bed that carries the canal embankment.
+- The hedge is seeding across the boundary. Each seedling takes another inch and the farm paths are going first.
+Left there: to measure a strip of land with the span of a hand
+
+## The Inner Shoe Rack
+18 | through the straw lining of a giant stone shoe on a pass
+Duan Qinghe | A limping man of 77 rubs tallow into a pair of court boots. | He made shoes that carry fugitives across the Empire in one stride. He wants to destroy the lasts before the army takes them.
+Rows of travelling shoes hang by their ties above a clay floor. Under each sole lies a clear view of a different pass. An imperial general kneels barefoot at the rack. Through his abandoned boots one can see his army stranded on two separate mountain ranges.
+- The general offers a pardon for every fugitive if Duan brings the two halves of his army together before snow.
+- An old customer wants one last trip home. Her village now lies under the palace hunting lake.
+- A cobbler has traced a last on his sleeve. Duan offers the court boots for the sleeve before the cobbler leaves.
+Left there: to grease a sole so fresh clay falls off in one piece
+
+## The Low Wick Chamber
+23 | under the stone shade of a hilltop beacon at noon
+Mo Xiulan | A plump woman of 46 snips black ends off a floating wick. | She hid her night practice from the Audit by drawing daylight into a lamp. She wants to put it back a little at a time.
+The room has one lamp and a slit looking east. As the keeper lowers the wick, evening falls across the Empire in the middle of the rice harvest. The Emperor's astronomers lie prostrate outside the slit with a petition for another hour of daylight.
+- Mo has run out of oil. The astronomers offer their seals as pledges for a jar from the beacon stores.
+- A thief carries off a burning trimming. Day breaks in a moving circle round his mule and wakes every garrison he passes.
+- The palace demands three days of light for a ceremony. Mo will grant it if the court names the three nights lost.
+Left there: to trim a burning wick without making it smoke
+
+## The Tent Peg of Shenzhou
+30 | down a marmot run beside a bronze peg on the bare summit
+Kong Dazhi | A sunburnt man of 69 knots a guy rope with his teeth. | He pitched a little shelter against the wind to practise alone. His rope caught the edge of the sky and he wants his tent back.
+Inside the tent a bronze peg pulls slowly out of the ground. Through the gap beneath the canvas one can see the sun and moon rolling together towards the eastern sea. The Throne has sent its nine heaviest tribute mountains to weight the peg. Eight are already hanging clear of the ground.
+- Kong will cut the rope at dusk unless somebody finds his wife's name embroidered on the strip of canvas he means to save.
+- A court climber reaches the knot with a new rope. Its far end is tied to the foundations of the capital.
+- The last mountain lifts. Kong offers his sheltered patch of ground to whoever can teach him a knot that slips under strain.
+Left there: to slacken a loaded tent rope with a twist of wood
+
+## The Onion Skin Library
+1 | under the thatch of a disused duck shed beside the towpath
+Nie Jichang | A boy of 14 with ink on his chin holds a page against the sun. | His mother copied lessons through paper thin enough to see through. He wants to sort the copies before selling her books to pay for mourning clothes.
+A line of duck feathers holds the pages apart. Laid one over another they show how a woman moves her hands to gather qi. A rat has carried the lower half of the lesson into a nest just beyond the last sound rafter.
+- A bookseller offers twice the price for the mother's handwriting. Nie needs somebody who knew her to pick it out.
+- Rain comes through the thatch. Nie gives away each wet page to whoever can dry it without rubbing off the ink.
+- A duck has laid on the missing pages. The owner comes looking for eggs with a dog at his heels.
+Left there: to trace a moving hand in three strokes
+
+## The Hired Mourner's Rest
+1 | behind a stack of paper horses in a family burial wood
+Fang Chunmei | A round woman of 51 wipes her eyes with a strip of hemp. | She used funeral processions to get past the guards at a family spring. Her knees have gone and she needs somebody to bring up water.
+A little turf shelter overlooks a spring reserved for the dead of one rich family. A mourner's coat hangs ready beside a pair of padded kneelers. The guard at the spring gets up to look whenever the crying stops.
+- A funeral arrives early. Fang pays in spring water for somebody to learn the dead man's name before she joins in.
+- The guard has started selling water himself. He offers a discount if Fang will cry through his dinner break.
+- A widow recognises Fang's coat as her own. She wants it back before her husband's brothers see the patches.
+Left there: to keep up a loud sob on very little breath
+
+## The Clay Coin Hearth
+1 | through a loose course of bricks behind a charcoal burner's hut
+Shi Yongfu | A one-eyed man of 36 scrapes clay out of square holes. | His teacher buried real copper among clay practice coins. Shi needs enough for the ferry before the river rises.
+A shallow pit holds thousands of little clay coins. A sloping board leads from the pit to a hearth where a student once learnt to lift copper with qi. The floor gives way under a second pair of feet and drops both searchers into cold soot.
+- A ferryman accepts clay for his wife's funeral offerings. He wants a full string before the tide turns.
+- Shi finds a gold piece stamped with a sect treasury mark. He offers all the copper for a file.
+- A charcoal burner tips fresh embers down the chute. Shi knows a way out through the woodpile if somebody lifts him.
+Left there: to hear a copper coin among falling potsherds
+
+## The Ramie Curtain Baths
+2 | along the drain below a hillside laundry until the water turns warm
+Tan Shumian | A woman of 60 with powerful forearms wrings out a length of ramie. | She saved the rinse water from sect robes for the qi left in it. She needs to separate a magistrate's washing before his rash spreads.
+Six shallow baths step down the hill behind curtains of coarse cloth. A grey robe soaking in the top one keeps the water warm all the way down. On the lowest step a bather scratches his shins with a broken comb until they bleed.
+- The magistrate offers his bath fee again to keep his name out of the laundry book. Tan needs a new page copied.
+- A novice comes for the robe. Tan promises two warm baths for a delay until her stiff fingers bend again.
+- The bather has blocked the drain with his trousers. Water creeps under the curtain towards a pile of clean court gowns.
+Left there: to wring a wet sleeve dry while wearing it
+
+## The Blue Plum Nursery
+2 | through the fork of a plum tree blown over against a pigsty
+Geng Shulin | A man of 74 with a long upper lip binds mud round a twig. | He grows cuttings from a medicinal plum his wife planted before joining a sect. He wants to send one to her under an assumed name.
+Little balls of mud hang wrapped in straw all along the branches. White roots show through the cracks. Two fierce black pigs patrol the ground below for fallen fruit and a pair of torn trousers hangs from the lowest fork.
+- A sect porter wants a cutting for himself as postage. Geng offers a pig to anyone who can carry it cheaper.
+- His wife's answer comes tied to a branch. She wants the tree felled before her seniors trace the fruit home.
+- A pig has eaten the only plum with a stone. Geng will pay for a day's careful work with a sieve.
+Left there: to grow roots on a branch before cutting it free
+
+## The Shallow Bow Alcove
+2 | behind the stone guide to proper conduct outside a district examination ground
+Yan Shuang | A spare woman of 25 wears a man's cap pinned low. | She learnt how far each rank bows by watching from here. She needs a partner to rehearse an interview as a sect elder's secretary.
+Through narrow holes at different heights one can see the candidates greeting their examiners. A wooden bar drops on the neck of anyone practising too shallow a bow. Somebody has wound a quilt round it since it broke the last man's collarbone.
+- The real secretary comes to practise greeting his successor. Yan offers him a fee to forget her face.
+- A candidate bows low enough to see through the hole. He wants the answers to the written paper as well.
+- Yan's cap catches on the bar. She offers her spare court coat for help before the examiners hear her.
+Left there: to judge a stranger's rank by the bend of a host's back
+
+## The Rushlight Sickroom
+3 | up the chimney of a collapsed brickworks to a room built across the flue
+Wu Zhenglu | A heavy man of 55 breathes in time with a swinging rushlight. | He hid here to recover after selling too much of his qi to an escort chief. He needs to miss tonight's collection and keep the advance.
+A rushlight swings above a narrow cot. Each time the flame passes over the sleeper's mouth a little blue smoke goes down a tube towards the road. A mouse asleep under the tube has shrivelled to the size of a bean.
+- The chief sends a wounded guard to collect in person. Wu will share the advance if the guard lets him sleep.
+- The flame catches the bed curtain. Wu can smother it with his last breath of qi if somebody carries him down.
+- A second tube runs into the collector's own purse. The chief pays handsomely for proof of theft.
+Left there: to breathe between the swings of a hanging lamp
+
+## The Knotted Hair Bridge
+3 | over a gully on a plait of hair hidden under trailing vines
+Du Huiniang | A broad woman of 68 tests each knot with a fish hook. | She collected hair from women entering a mountain sect and made a private crossing to sell them letters from home. She needs a lighter carrier.
+A single plait runs out over a gully where the sect has cut away the road. Letters in oiled paper slide down it towards the far bank. Halfway across, a courier clings by his knees as the wet hair slips through his hands.
+- The courier has a letter ordering his own dismissal. Du offers his route to whoever brings him back with the post intact.
+- A novice sends a heavy silver bracelet home. It catches in a knot and pulls the plait down within reach of patrols.
+- A father follows his letter across. His daughter is sawing at the anchor on her side.
+Left there: to splice a short broken cord with loose hair
+
+## The Brass Ear Pit
+4 | beneath a fallen listening post on the old frontier wall
+Peng Maocai | A deaf man of 48 carries a slate and a fat stick of chalk. | He learnt to hear qi moving underground and sold spring sites to poor families. He needs somebody to listen for the miners coming up beneath him.
+A brass ear big enough to sit in rests against bare stone. Through it one hears a pick striking somewhere below. With every stroke blood trickles from the ears of five dead surveyors and fresh dust falls from the underside of the wall.
+- Peng offers a spring site for the rhythm of the blows. His brother used to signal through rock with a pick.
+- The miners strike water. Peng has one wax stopper big enough for the ear and needs help rolling it downhill.
+- A sect buyer has followed a family here. He lays a silver bar on the brass and raises his hammer.
+Left there: to feel a distant pick stroke through the soles of bare feet
+
+## The Widow's Darning Horse
+4 | under a great wooden saddle left on a ridge above the post road
+Liang Fenqiao | A tiny woman of 82 threads a needle against a white cloud. | She stitched wards into saddlecloths for lone travellers. She wants to unpick her husband's last order before a robber can ride away on it.
+A saddlecloth stretches over a wooden frame beneath the saddle. The stitched horses round its edge kick at anything that casts a shadow on them. Three men in stolen postal coats lie against the rock with hoofprints sunk deep in their chests.
+- The robber comes crawling under a white sheet. Liang offers the saddle to anyone who can make him stand up.
+- A post rider recognises his missing comrades' coats. He wants the pockets searched for an urgent dispatch.
+- The sun goes behind the ridge. Every horse turns to kick at the same long shadow running up the cloth.
+Left there: to pick out a tight stitch with a split fingernail
+
+## The Stolen Echo Stair
+5 | up the steps cut behind the lip of a limestone sinkhole
+Han Deqing | A narrow man of 41 mouths each word before writing it in dust. | He stole an elder's spoken lesson by catching its echo here. He wants to hear the last sentence without repeating the command to strike.
+At each landing a man's voice gives the next instruction for a palm blow. The stone takes the lesson along with the listener. At the word to strike two slabs clap together. Bits of six different swords stick out between them.
+- Han offers the first nine sentences for a thick wad of felt to stop the elder's mouth in the rock.
+- A survivor taps from behind a slab. Each answering tap starts the lesson again from the bottom.
+- The elder returns to correct a fault in the stance. He wants somebody standing between the slabs to show him the fault.
+Left there: to throw a short word round a corner
+
+## The Winter Melon Cradle
+6 | through the split rind of a melon lodged between two crags
+Shen Yuni | A tall woman of 33 carries a scoop with a sharpened rim. | Her father grew the melon to keep a breakthrough pill cool. She has to find it before the buyer cuts the fruit free.
+A cold passage leads through white flesh to a chamber full of seeds the size of boats. The melon swings on a single curling stem. A dozen pickers have slid down the wet walls and lie frozen together in the juice below.
+- A picker thaws enough to point to his mouth. Shen offers the buyer's deposit to anyone who can get him breathing.
+- The buyer starts cutting early. Shen knows which seed will float with three people aboard.
+- A rat has gnawed through the pill case. Its first leap after swallowing the pill takes it clean through the rind.
+Left there: to cut footholds in slippery flesh with a spoon
+
+## The Scarred Lacquer Screen
+7 | between the leaves of a folding screen wedged in a ravine
+Gao Chengbi | A man of 63 with a cleft chin holds a rag on a pole. | He painted a likeness of every swordsman who beat him so he could practise alone. He needs to wipe out the one who learnt to step off the screen.
+Seventeen painted men draw their blades when a visitor comes into view. The eighteenth panel shows a pair of empty straw sandals. Outside the frame a barefoot swordsman cleans his blade on a heap of grey robes still full of Granary disciples.
+- Gao will teach any one painted stroke for a bucket of solvent from the far side of the screen.
+- The barefoot man wants a portrait of Gao to practise on. He spares anyone who can draw a likeness.
+- Wind folds two panels face to face. The painted rivals cut through the wood trying to reach each other.
+Left there: to read the start of a sword cut in a painted elbow
+
+## The Basket of River Clay
+8 | beneath the inverted basket on a gravel bar at low water
+Jin Lihua | A thickset woman of 72 pinches fins into lumps of wet clay. | She made clay fish to find her drowned sister's pill purse. She needs to recall them before they eat through the dyke.
+A row of fish with blunt human teeth swims through solid gravel under the basket. Behind them lie the chewed stone boots of the dyke guardians. Of the company sent to mend the bank only the men on floating timber still wave their tools for help.
+- A fish comes back with a purse full of teeth. Jin recognises the stitching and wants its belly opened.
+- The foreman pays in good timber for a channel to lead the fish round the foot of the dyke.
+- A potter starts firing the stranded fish for sale. The first baked one bites straight through his iron tongs.
+Left there: to feel a hollow under gravel with a basket handle
+
+## The Uncorked Scent Room
+10 | inside a cedar stump where the air tastes of ripe persimmons
+Zeng Mingshou | A man of 58 has plugs of damp cotton in his nose. | He bottled the scent of old herbs to fool buyers into paying for young ones. A broken jar has drawn every hungry beast in the province.
+Shelves of narrow jars stand above a floor sticky with brown oil. Outside, deer run over the backs of wolves towards the stump. Beyond them a moving line of dust stretches across the plain where the provincial cavalry went down under the herd.
+- Zeng offers his genuine hundred-year root for a way to carry the broken jar out to sea.
+- A buyer comes riding a blind ox. She wants her money back before she lets the ox smell the doorway.
+- Oil runs into a stream. The herd turns downstream towards the nine towns that drink from it.
+Left there: to tell the scent of a cut root from oil rubbed on its skin
+
+## The Red Thread Confluence
+12 | along a red thread caught in the reeds at a fork of the canal
+Wei Qiaozhen | A woman of 39 winds soaked silk round her bare forearm. | She tied threads to tributaries to draw a trickle of qi to her lonely practice pool. A boat has dragged the whole knot downstream.
+Nine red threads vanish into a pool small enough to step across. Each pulls a river after it. On the bank the keeper's arm is purple to the shoulder. Across the plain whole villages tilt and slide into the beds the rivers have just left.
+- The boatman will cut his anchor loose for the price of a new one. Wei's purse lies under the knot.
+- One thread parts. A river lashes back across the plain and the keeper calls for slack on the other eight.
+- A thirsty sect has sent its strongest elder to take a tributary home. He has brought a reel of his own.
+Left there: to pay out wet silk without letting it bite into the hand
+
+## The Hollow Bronze Peach
+15 | through the stalk of a bronze peach half buried in a landslip
+Cui Wenliang | A stocky man of 85 holds a small file in shaking fingers. | He made a fruit that ripens every crop together so he could gather herbs in one journey. Now he needs to file away the mark for autumn.
+The circle of the four seasons is engraved inside the fruit. Outside, rice heads swell and burst in the time it takes to cross a field. From the opening one can see smoke rising from granaries across the province as wet grain heats in the bins.
+- Cui offers a whole season of medicinal bark for help holding the bronze steady while it expands in the heat.
+- A starving village wants one more harvest before he stops. Its headman has brought seed and thirty armed cousins.
+- The file slips across the mark for winter. Frost closes over the stalk and traps a grain inspector halfway through.
+Left there: to judge the heat inside a sack by a straw drawn from its middle
+
+## The Emperor's Bad Cushion
+18 | through a torn seam in a discarded throne cushion on a rubbish hill
+Su Meirong | A woman of 70 with swollen knuckles sorts kapok into little heaps. | She put a ward against interruption in her practice cushion. A palace buyer took it and now nobody can approach the seated Emperor.
+Beyond the stuffing lies a view straight into the audience hall. Each step towards the throne sends the walker back a hundred leagues. The chief minister has worn out six relay horses coming back from his first bow. The Emperor points repeatedly at an empty teapot.
+- Su will undo the ward if the buyer returns her own little stool. He gave it to the kitchen for kindling.
+- A general wants the ward left in place until his troops reach the capital. He offers Su a mountain estate.
+- The Emperor stands up. The nearest eunuch sits down to test the cushion and orders tea for himself.
+Left there: to stuff a cushion so it keeps a seated back straight
+
+## The Cradle of Small Hills
+23 | up the stream that pours from a wicker carrying basket in a pine wood
+Tian Xusheng | A man of 79 with one low shoulder adjusts a frayed carrying strap. | He took a handful of his native hills wherever he went to keep their qi near him. He wants to put them down before his shoulder gives out.
+Inside the basket the imperial mountain ranges lie packed in damp moss. When the carrier shifts his weight the passes change places. A palace envoy has walked out of the southern hills into a northern fort three times today. He offers the imperial litter to carry the load.
+- Tian wants his own village found before he unloads. Its only landmark is a white pig loose on the hillside.
+- A general slips a fort into his cuff. Snow pours from his sleeve and buries the envoy's escort.
+- One strap breaks. Tian asks for a human shoulder under the rim while he frees a range caught in the wicker.
+Left there: to shift a basket strap without setting down the load
+
+## The Quiet Between Heartbeats
+30 | through a gap between two drops falling from a stone spout
+Lai Yunxiu | A slight woman of 90 holds a finger against her wrist. | She stretched the pause between heartbeats to give herself another hour to reach the second realm. She needs a mortal pulse to set the world going again.
+Beyond the spout an old woman sits on a rush mat. Below her the whole Empire stands still between two beats of her heart. A bolt of lightning hangs halfway down a palace flagstaff. The Emperor's fastest messenger has spent 40 years here moving the width of a fingernail.
+- Lai offers her unused pill for a wrist to hold. Her last helper aged 60 years before she let go.
+- The messenger's horse can move inside the falling water. He offers a palace appointment for a stream wide enough to ride through.
+- Lai feels the next beat coming. She begs for help pulling the messenger clear of the horse's descending hoof.
+Left there: to take a pulse through a sleeve by watching a loose thread

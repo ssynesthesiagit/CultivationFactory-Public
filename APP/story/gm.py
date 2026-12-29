@@ -12,7 +12,7 @@ import json
 import random
 import re
 
-from . import arts, atlas, bands, beasts, bets, book, caves, cities, cores, crossing, danger, dao, days, doors, fight, forming, great, halls, heights, herbs, insight, journal, manuals, mind, mortal, mysteries, peoples, powers, roads, roots, scars, sect, signs, souls, spirits, standing, stones, tales, treasures, walls
+from . import arts, atlas, bands, beasts, bets, book, caves, cities, cores, crossing, danger, dao, days, doors, families, fight, forming, great, halls, heights, herbs, insight, journal, manuals, meets, mind, mortal, mysteries, peoples, powers, roads, roots, scars, sect, signs, souls, spirits, standing, stones, tales, treasures, walls
 from .world import COUNT, DAY, DEEP, GONE, HOUR, World, clock_label, named, plain, recaps, tale
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -122,7 +122,7 @@ FACT | name | what is true
 DONE | words of the promise | kept or broken"""
 RECAP = """Write down what a game master must remember from these lines, in at most 90 words of plain past-tense sentences: who did what, what was said or agreed, what is still open. What somebody only claimed stays their claim. Use the names. No commentary."""
 
-COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if re.match(r"[A-Z]+ \|", line)} | {"COIN": 3, "LEFT": 1, "FIGHT": 2, "LIGHT": 1, "BREACH": 2}
+COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if re.match(r"[A-Z]+ \|", line)} | {"COIN": 3, "LEFT": 1, "FIGHT": 2, "LIGHT": 1, "BREACH": 2, "MARKET": 1, "HELPED": 2, "PEER": 1}
 OFFERS = (*dao.WAYS, "AWAY")
 RECORD = re.compile(rf"^[\s*`>-]*({'|'.join([*COLUMNS, *OFFERS])})\s*\|(.*)$")
 HOURS = {"first light": 4, "dawn": 5, "sunrise": 5, "morning": 7, "noon": 12, "midday": 12, "afternoon": 14, "dusk": 18, "evening": 18, "nightfall": 20, "midnight": 24}
@@ -223,6 +223,11 @@ def records(scene: Scene, told: str) -> tuple[str, str]:
     law = sect.record(scene)
     left_out = ["FIGHT", "LIGHT", "COIN", *(key for key, names in known.items() if not names), *["BREACH"] * (not law)]
     question = "\n".join([line for line in RECORDS.splitlines() if line.split()[0] not in left_out] + [law] * bool(law))
+    for key, rule, applies in (("MARKET", meets.RECORD, "market" in scene.party["data"]), ("HELPED", families.RECORD, not scene.leads and families.here(scene)), ("PEER", heights.PEER, "seems" in scene.actor["data"])):
+        if applies:
+            question += "\n" + rule
+        else:
+            left_out.append(key)
     must = {}  # what the answer has to speak of, if only to say that there was none
     if PLEDGE.search(told):
         must["PROMISE"] = "PROMISE. If nobody bound themselves to anything new, write PROMISE | none"
@@ -433,11 +438,14 @@ class Scene:
                  *peoples.sheet(one), *roots.settled(one),
                  f"Insight, {data['insight']['name']}: {data['insight']['text']}",
                  f"Carries {mortal.coins(data['coin'])}; " + ", ".join(item["name"] for item in things if "treasure" not in item["data"])]
+        lines += [f"{item['name']}. Secret: {item['hidden']}" for item in things if item["hidden"]]
         if rare := treasures.among(things):
             lines.append("Treasures, which do what is said here and nothing more: " + treasures.told(rare))
         if has["pools"]:
             lines += arts.sheet(one)
         lines += heights.sheet(one) + scars.sheet(one) + cores.sheet(one) * (one["id"] != self.formed) + forming.sheet(one) + insight.sheet(one)
+        if one is not self.actor and "seems" in data:
+            lines.append(heights.met(one))
         if data.get("dao"):
             lines.append("What they have understood about themselves, in their own words: " + data["dao"])
         if deeds := data.get("deeds"):
@@ -550,6 +558,7 @@ class Scene:
         if reborn:
             out.append(souls.page(self))
         out += filter(None, (tales.page(self), bands.page(self), standing.offers(self), sect.page(self), great.page(self), mysteries.page(self), powers.page(self), bets.page(self), caves.page(self), manuals.page(self), journal.page(self), stones.page(self), roads.page(self), beasts.page(self), herbs.page(self), halls.page(self), doors.page(self), walls.page(self), crossing.page(self)))
+        out += filter(None, (families.page(self), meets.page(self)))
         if owed := self.promises():
             out.append("OPEN PROMISES\n" + "\n".join(f"- {one['name']}: {one['about']}{self.left(one)}" for one in owed))
         if kept := world.things("pinned=1 AND id IN (SELECT thing FROM knows WHERE who=?)", self.actor["id"]):
@@ -589,6 +598,7 @@ class Scene:
         """What the player's words bring up that the page does not have: older records, and more of the world book."""
         shown, pages = self.shown
         out = [self.person(one, True, meaning) for one in self.apart if named(one["name"], action)] + self._ways(action, meaning, shown) + [f"- {text}" for text in self._older(action, meaning, shown)] + list(self.pages([ref for ref in self.asked(action, meaning) if ref not in pages], MORE).values())
+        out += families.asked(self, action)
         return "MORE RECORDS AND PAGES THAT MAY MATTER NOW\n" + "\n".join(out) + "\n\n" if out else ""
 
     def _ways(self, action: str, meaning, shown: set[int]) -> list[str]:
@@ -663,6 +673,8 @@ class Scene:
     @property
     def stays(self) -> str:
         """Why nobody takes those who are here along on a journey of days: a friend is in the middle of something."""
+        if "market" in self.party["data"]:
+            return "First leave the night market."
         friend = next((one for one in self.living if one is not self.actor and ({"sale", "ring"} & self.party["data"].keys() or {"errand", *great.STEPS} & one["data"].keys())), None)
         return friend and f"{friend['name']} is in the middle of something here. The journey waits until that is over, or somebody goes on alone."
 
@@ -830,6 +842,7 @@ class Scene:
             return
         away = where and not re.search(r"\bhere\b", where.lower())
         spot = world.named(where, "place", land=self.land["key"]) if away else self.place
+        families.met(self, name)
         found = self._known(name, "person")
         if found:
             fields = {"place": spot["id"] if spot else found["place"]}
@@ -897,6 +910,10 @@ class Scene:
         if MERE.fullmatch(name):
             return
         world, holder = self.world, self._holder(who)
+        if "market" in self.party["data"] and holder["id"] == self.actor["id"]:
+            if item := next((item for item in meets.stock(self) if plain(item["name"]) == plain(name)), None):
+                meets.take(self, marks, item)
+                return
         found = self._item(name)
         if not found:
             if (real := standing.shelved(self, name)) and holder["id"] == self.actor["id"]:
@@ -949,6 +966,14 @@ class Scene:
                             marks += insight.keeps(one, f"loss {found['id']}", f"lost {found['name']}", 1)
                 for item in self.items(found["id"]):  # what they had is there for whoever takes it
                     world.change(item["id"], f"{found['name']} died with it", holder=(self.began if found["place"] == self.began["id"] else self.place)["id"])
+
+    def on_market(self, marks, what, *_) -> None:
+        if what in ("shown", "guarded") and "market" in self.party["data"]:
+            self.party["data"]["market"][what] = True
+
+    def on_helped(self, marks, title, how="", *_) -> None:
+        if how and not self.leads and any(one["title"] == title for one in families.here(self)):
+            families.changed(self, title, how)
 
     def on_breach(self, marks, whose, what="", *_) -> None:
         if what.strip(" .").lower() not in ("", "none", "nothing", "no breach"):
