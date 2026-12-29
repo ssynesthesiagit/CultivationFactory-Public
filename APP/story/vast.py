@@ -419,6 +419,8 @@ def meant(scene, words):
         return {title + atlas.walks(words, scene.land["key"]): ("vast", title, place["by"]) for title, place in every(scene.land["key"]).items() if _known(scene, place) and roads.called(title, words) and not scene.stays}
     state, name = _state(scene.world, one), scene.place["name"]
     choices = {key: ("vast", said, how) for key, said, how in _offers(scene, one, state, one["rooms"][name])}
+    if WORK in choices:
+        choices[WORK] = ("vast", "", f"{choices[WORK][2]}. {one['Living here']}")
     for way in _ways(scene, one, state, name):
         to = way["to"]
         choices[to] = ("vast", "", way["how"])

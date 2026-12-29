@@ -275,7 +275,7 @@ def reserve(scene, marks, item, price, unit="CC", wait=0):
     world.change(key, state="reserved")
     one["data"].setdefault("orders", []).append({"id": key, "name": name, "town": town(scene), "unit": unit, "price": price,
         "due": price - first, "ready": world.now + wait * SEASON, "end": world.now + len(scene.land["year"]) * SEASON})
-    return f"({terms}. The dealer takes it and sets the piece aside for a year at {town(scene)}." + (f" It comes in {wait} seasons." if wait else "") + ")"
+    return f"({terms}. The dealer takes it and sets the piece aside for a year at {town(scene)}." + (f" It comes in {wait} season{'s' * (wait > 1)}." if wait else "") + ")"
 
 
 def release(scene, order, one):
@@ -295,8 +295,10 @@ def instalment(scene, marks, choice):
     if not charge(scene, marks, much, unit, name):
         return ""
     order["due"] -= much
-    if order["due"] or world.now < order["ready"]:
+    if order["due"]:
         return f"({name} is set aside. There is {money(order['due'], unit)} still to pay.)"
+    if days := _until(world, order["ready"]):
+        return f"({name} is paid for in full. It comes in {days} day{'s' * (days > 1)}.)"
     one["data"]["orders"].remove(order)
     world.change(order["id"], state="", holder=one["id"])
     world.learns([one["id"]], order["id"])
@@ -337,6 +339,20 @@ def smith(scene, marks, key):
     return f"(The smith has mended {item['name']}. It is worth its full price again.)"
 
 
+def _until(world, at):
+    return max(0, (at - world.now + DAY - 1) // DAY)
+
+
+def _balance(order):
+    due = order["due"]
+    if order["unit"] == "merit":
+        return {"owed": f"{due} merit", "scale": 1}
+    unit = mortal.coins(due).split()[1]
+    scale = mortal.COINS[unit]
+    amount = f"{due / scale:.2f}".rstrip("0").rstrip(".")
+    return {"owed": f"{amount} {unit}", "unit": unit, "scale": scale}
+
+
 def view(scene):
     one, world = scene.actor, scene.world
     items = treasures.among(scene.items(one["id"]))
@@ -346,8 +362,8 @@ def view(scene):
     return {"trade": exchange(scene) and mortal.coins(exchange(scene)), "hand": hand and hand["owner"] == one["id"] and f"{hand['who']} asks for {mortal.coins(hand['cost'])}",
             "season": f"Each season · Living {mortal.coins(living)} · Care {mortal.coins(care)} · Gained {mortal.coins(gained(one))}" + (f" · {clerk(one)} {mortal.coins(dues)}" if dues or one["data"].get("house") else ""),
             "beds": {name: mortal.coins(cost) for name, cost in beds(scene).items()},
-            "orders": [order | {"owed": money(order["due"], order["unit"]), "here": here == order["town"], "days": max(0, (order["ready"] - world.now + DAY - 1) // DAY),
-                               "left": (order["end"] - world.now + DAY - 1) // DAY} for order in one["data"].get("orders", [])],
+            "orders": [order | _balance(order) | {"here": here == order["town"], "days": _until(world, order["ready"]),
+                               "left": _until(world, order["end"])} for order in one["data"].get("orders", [])],
             "smith": [{"name": row["name"], "id": row["id"], "price": mortal.coins(treasures.price(row) // 10)} for row in items if row["data"].get("worn") and here],
             "dealers": [{"name": row["name"], "id": row["id"], "price": mortal.coins(treasures.price(row))} for row in dealers(scene)] if here and "market" not in scene.party["data"] else [],
             "town": here}

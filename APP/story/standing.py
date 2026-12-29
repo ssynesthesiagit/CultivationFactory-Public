@@ -145,6 +145,7 @@ TAKES = """You read what a player says their character does and answer one quest
     ("Cut on; Sell it to Fat Qian (brings 9 ST)", "I ask Qian what he sees in it that I don't", "NOTHING"),
     ("Win Old Ru's leave to read (Give him a verse he has not heard. Then two floors are open.); Go into The Salt Shelves", "I ask Old Ru if a rowing song counts as a verse, and sing him the one my mother had", "Win Old Ru's leave to read"),
     ("Win Old Ru's leave to read (Give him a verse he has not heard. Then two floors are open.); Go into The Salt Shelves", "I ask Old Ru what kind of verse he likes", "NOTHING"),
+    ("Work a shift (eight hours for the dyers, 4 CC. Carry water to the vats.)", "I take the hauling job", "Work a shift"),
     ("Work a shift (eight hours for the dyers, 4 CC); Fish Floor (Down the ramp behind the net menders.); Rope Stair (Up past the vats.)", "I ask a net mender what they do down there", "NOTHING"),
     ("Work a shift (eight hours for the dyers, 4 CC); Fish Floor (Down the ramp behind the net menders.); Rope Stair (Up past the vats.)", "I stir the vats for them until dark and hold out my hand", "Work a shift"),
     ("Work a shift (eight hours for the dyers, 4 CC); Fish Floor (Down the ramp behind the net menders.); Rope Stair (Up past the vats.)", "I go further in, wherever most people are going", "Fish Floor")))
@@ -325,23 +326,22 @@ def board(scene) -> list[dict]:
 
 def offers(scene) -> str:
     """What is given out and sold where the character is, for the game master, whose people speak of these and of no others."""
-    if "market" in scene.party["data"] or not of(scene) or scene.leads or not (every := board(scene)):
+    if "market" in scene.party["data"] or not of(scene) or scene.leads:
         return ""
-    kind = gives(scene, away(scene))
+    kind, every = gives(scene, away(scene)), board(scene)
     rows = [f"- {one['title']} ({one['place']}{', ' * ('pay' in kind and 'own' not in one) + _worth(kind, one)}): {one['about']}" for one in every]
     counter = inns.here(scene, "shops")
-    if "unit" in kind and "town" not in kind and "band" not in kind and not counter:
+    if every and "unit" in kind and "town" not in kind and "band" not in kind and not counter:
         if mine := treasures.among(scene.items(scene.actor["id"])):
             rows.append(f"{kind['clerk']} buys what {scene.actor['name']} has: " + ", ".join(f"{item['name']} ({_brings(scene, item)})" for item in mine))
         rows.append(f"{kind['clerk']} is out of {(want := herbs.wanted(scene))['plant']} this week, which grows near {want['town']}, and gives {_brings(scene, herbs.lot(want))} to whoever brings one.")
-    if "unit" in kind and purse.place(scene) and (counter or "town" not in kind and "band" not in kind or ripe(scene.actor)):
+    if "unit" in kind and purse.place(scene):
         stock = shelf(scene)
-        if counter or "town" not in kind and "band" not in kind:
-            unit = shop(scene)["unit"]
-            rows.append("For sale there this week: " + ", ".join(f"{one['name']} ({_says(unit, one['cost'])})" for one in stock))
+        unit = shop(scene)["unit"]
+        rows.append("For sale this week. Quote these prices: " + ", ".join(f"{one['name']} ({_says(unit, one['cost'])})" for one in stock))
         if ripe(scene.actor) and (aids := [item for item in stock if item.get("use") == "Break through"]):
             rows.append("Have a teacher or apothecary point out what helps at the wall: " + ", ".join(f"{item['name']}: {item['about']}" for item in aids))
-    return kind["offers"].format(**kind) + "\n" + "\n".join(rows)
+    return "\n".join(([kind["offers"].format(**kind)] if every else []) + rows)
 
 
 def closed(scene) -> list[dict]:

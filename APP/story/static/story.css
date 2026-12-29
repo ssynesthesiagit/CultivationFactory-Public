@@ -320,6 +320,8 @@ button.row:hover strong { color: var(--cf-link-hover); }
 .heard { display: grid; grid-template-columns: 28px 1fr; gap: var(--space-3); align-items: center; border-top: 1px solid var(--cf-line); }
 .heard > .city { justify-self: center; }
 .heard > .quiet { display: flex; justify-content: space-between; gap: var(--space-4); min-height: 44px; padding: 0; text-align: left; }
+.heard > .quiet > :first-child { overflow-wrap: anywhere; }
+.heard > .quiet > :last-child { flex-shrink: 0; }
 .heard > .quiet strong { color: var(--cf-text); }
 .heard small { display: block; }
 .plain { display: grid; gap: var(--space-2); padding-left: 1.1em; list-style: disc; }
@@ -371,7 +373,7 @@ button.row:hover strong { color: var(--cf-link-hover); }
   .said { padding-left: var(--space-5); }
   .side { grid-template-rows: auto; border: 0; border-top: 1px solid var(--cf-line); }
   .tabs { justify-content: space-around; padding: 0 var(--space-4) env(safe-area-inset-bottom); border: 0; }
-  .tabs button { flex: 1; margin: 0; }
+  .tabs button { flex: 1 1 auto; margin: 0; }
   .side-page { display: none; }
   body:not(.side-open) .tabs [aria-selected="true"] { border-color: transparent; color: var(--cf-muted); }
   .side-open .side { position: fixed; inset: 0; z-index: 2; grid-template-rows: auto minmax(0, 1fr); border: 0; }

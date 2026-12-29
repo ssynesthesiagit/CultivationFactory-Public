@@ -1,0 +1,316 @@
+from concurrent.futures import Future
+import random
+import re
+import threading
+import pytest
+from combat import aspect_versions
+from creation.forging import PIECES
+from creation.ways import Ways
+from story import arts, atlas, beasts, body, calling, cores, danger, dao, days, fight, folds, gm, great, ground, heights, hidden, houses, insight, meets, models, mortal, mysteries, own, pace, pictures, powers, realm, roots, sect, slip, souls, standing, table, tales, treasures, trial, walking
+
+
+QI = "Qi Cultivation"  # the path that everybody walks here who wakes
+
+
+class Sheets:
+    """Stands in for the game's own character sheets, which need the whole game around them."""
+    ARTS = ["ASH_TAL_ASHEN_BURIAL", "ASH_TAL_CINDER_BURST", "ASH_TAL_CREMATION_PRISON", "ASH_TAL_RUINOUS_ASH"]
+    HOME = {"id": "HOME", "name": "What home taught", "way": "Way of Air", "aspect": "tianxia.aspect.air", "art": "AIR_BASE_WIND_LASH", "arts": dict.fromkeys(dao.PATHS, ARTS)}
+
+    VERSIONS = [{"id": "version.air.breath_bound_scripture", "group": "Way of Air", "name": "Breath-Bound Scripture", "line": "Hold your breath."},
+                {"id": "version.water.salt_bitter_scripture", "group": "Way of Water", "name": "Salt-Bitter Scripture", "line": "Water burns wounds."},
+                {"id": "version.water.mercy_rain_scripture", "group": "Way of Water", "name": "Mercy-Rain Scripture", "line": "Water heals."}]
+
+    def __init__(self, folder):
+        self.ways = Ways(folder / "ways")
+        self.kept, self.rose, self.fights, self.borne, self.goes, self.brings, self.written, self.cores = {}, [], [], {}, {"won": 0}, {}, [], {}
+
+    def offer(self, background, ways):
+        return {"homes": [self.HOME], "ways": {way: {path: {"arts": self.ARTS, "homes": ["HOME"]} for path in dao.PATHS} for way in ways}}
+
+    def build(self, one, learned=(), **_):
+        data = one["data"]
+        self.kept[one["name"]] = {"level": 1, "pb": 2, "hp": 8 + mortal.mod(data["abilities"]["CON"]), "die": 8, "pools": {"Qi": 2}, "key": "WIS", "scores": data["abilities"], "method": "Outer Gate Root Method", "learned": {"tianxia.aspect.ash": 3, dao.aspects()[data["aspect"]]["record"]: 3}, "walks": (),
+                                  "skills": {name: mortal.mod(data["abilities"][mortal.SKILLS[name]]) + 2 for name in data["trained"] if name in mortal.SKILLS}, "insights": [], "raised": [], "foundation": None, "own": [],
+                                  "versions": [],
+                                  "arts": ["tianxia.path.qi_cultivation.feature.qi_sensing", "ASH_BASE_CINDER_BRAND", *learned], "open": [key for key in self.ARTS if key not in learned], "asks": {self.ARTS[0]: [{"id": "gate", "name": "Locking Gate"}]}}
+        return one["name"]
+
+    def of(self, one):
+        if "project" not in one["data"]:
+            return mortal.body(one["data"])
+        kept = self.kept[one["data"]["project"]]
+        return {**kept, "paths": {QI: {"level": kept["level"], "key": "WIS", "pool": "Qi"}}, "met": self.ways.of(one["data"]["project"])}
+
+    meets = body.Bodies.meets
+
+    def notes(self, one):
+        return [{"id": text, "text": text} for text in self.written]
+
+    def note(self, one, text):
+        self.written.remove(text) if text in self.written else self.written.append(text)
+
+    def learn(self, one, art):
+        mine, (art, _, self.which) = self.kept[one["data"]["project"]], art.partition("=")
+        mine["arts"], mine["open"] = [*mine["arts"], art], [key for key in mine["open"] if key != art]
+        mine["learned"] = mine["learned"] | {(way := arts.art(art)["aspect"]): mine["learned"].get(way, 0) + 1}
+        one["body"] = self.of(one)
+
+    def records(self, one, art, book):  # out of a book alone, so it does not count for its Way
+        mine = self.kept[one["data"]["project"]]
+        learned = mine["learned"]
+        self.learn(one, art)
+        mine["learned"] = learned
+        one["body"] = self.of(one)
+
+    def first(self, one, aspect):
+        return ["tianxia.talent.air.cutting_wind_cutting", "tianxia.talent.air.clear_the_air_flowing_step"]
+
+    def opens(self, one, aspect, art):
+        self.kept[one["data"]["project"]]["learned"][aspect] = 1
+        self.learn(one, art)
+
+    def refuses(self, one, method):
+        return ""
+
+    def turns(self, one, method, book):
+        self.kept[one["data"]["project"]]["method"] = dao.methods()[method]["name"]
+        one["body"] = self.of(one)
+
+    sources, compiled = {ARTS[1]: {"aspect_id": "ash"}}, lambda self, design: {"effects": [{"type": "damage"}]}  # the forge, too
+
+    def cost(self, design):
+        return {"cp": 2, "complexity": 2}
+
+    def text(self, design):
+        return ["One foe within 60 feet takes 2d6 fire damage."]
+
+    def answer(self, design, job, have):
+        return {"suggestions": [{**dict.fromkeys(PIECES, []), "primary": self.ARTS[1], "form": "projection", "name": "Cinder Burst, From Afar", "idea": "It ends one foe.", "job": job, "picture": "An open hand.", "lines": self.text(design)}] if job == "finish" else []}
+
+    def smith(self, one):
+        return self, self.kept[one["data"]["project"]]["own"]
+
+    def makes(self, one, design):
+        self.kept[one["data"]["project"]]["own"].append(own.read(self, design, ()))
+        one["body"] = self.of(one)
+
+    FORMS = [{"id": name, "name": name, "grade": grade, "stage": "Awakened", "about": "It is calm.", "saying": "", "does": [{"name": "Iron Answer", "text": "It holds.", "about": "It holds."}],
+              "strain": {"name": "Rusted Oath", "feels": "It flakes."}, "mends": ["Oil. Rub it in."]} for name, grade in
+             (("Nine Red Gates Body", "Legendary"), ("Iron Oath Skin", "Major"), ("Weak Reed Tendons", "Minor"), ("Sword Bones", "Major"))]
+
+    def ahead(self, one, path):
+        known = [*one["body"]["arts"], *(row["id"] for row in one["body"]["versions"])]
+        versions = body._versions([row for row in self.VERSIONS if row["id"] in arts.met(one) and not aspect_versions.refused(row["id"], known)])
+        return {"versions": versions, "arts": [arts.art(key) for key in one["body"]["open"]], "many": 1, "schools": [], "scores": [], "insights": [], "forms": [], "raised": [], "foundations": self.FORMS * (one["body"]["level"] == 4)}
+
+    def forms(self, one):
+        return self.FORMS
+
+    def rise(self, one, path, art, *chosen):
+        *growth, form, versions, self.shapes, self.raised = chosen
+        self.rose.append(tuple(growth))
+        mine = self.kept[one["data"]["project"]]
+        mine["versions"] = [*mine["versions"], *(row for row in self.VERSIONS if row["id"] in versions.split())]
+        mine.update(level=one["body"]["level"] + 1, hp=one["body"]["hp"] + 6, foundation=next((each for each in self.FORMS if each["id"] == form), one["body"]["foundation"]))
+        self.learn(one, art)
+
+    def end(self, one):
+        self.kept.pop(one["data"].get("project"), None)
+
+    def drawn(self, one):
+        return None  # the player has painted nobody
+
+    def bears(self, one, items):
+        self.borne[one["name"]], one["data"]["bears"], self.cores[one["name"]] = [item["name"] for item in items], {}, one["data"].get("core", {}).get("id")
+
+    # Fights: how the next one goes is set by the test
+
+    def outfit(self, world, person):
+        pass
+
+    def foe(self, person, level):
+        assert "beast" in person["data"] or person["data"]["dao"]  # the arts are chosen by it
+        self.kept[person["name"]] = {"level": level, "hp": 8, "versions": [], "arts": [], "own": [], "raised": [], "walks": (), **self.brings}
+        return {"project": person["name"], "path": "Body Cultivation", "version": ""}
+
+    def actor(self, one):
+        return one["data"]["project"]
+
+    def fight(self, sides, ground, how):
+        went = Future()
+        went.set_result(self.fought(sides, self.match(sides, ground, how, False)))
+        return went
+
+    def match(self, sides, ground, how, by_hand=True):
+        self.how, self.hands = how, {self.actor(one) for one in sum(sides, []) if one["kind"] == "player" and by_hand}
+        assert all(self.of(one) for side in sides for one in side)
+        self.fights.append((*([one["name"] for one in side] for side in sides[:2]), ground["plan"]["name"], by_hand))
+        return f"MATCH-{len(self.fights)}"
+
+    def over(self, match):
+        return False
+
+    def by_hand(self, match):
+        return self.hands
+
+    def plays(self, match, hands):
+        self.hands -= {*map(self.actor, hands)}
+        return not self.hands
+
+    def fought(self, sides, match):
+        """``goes``: the side that wins and, by name, what somebody has left. Of the others, those who lost are down, and whoever stands by has changed nothing."""
+        ends = {one["id"]: {"on": number if number < 2 else None, "hp": 5 * (self.goes["won"] in (number, None)), "full": 5, "left": {"Qi": 0}, "dice": None, "pieces": {}, "page": {}, **self.goes.get(one["name"], {})} for number, side in enumerate(sides) for one in side}
+        return {"won": self.goes["won"], "rounds": 3, "story": self.goes.get("story", "ROUND 1\nKuang Ren:\n  Iron Palm."), "each": ends}
+
+
+LEFT, GOES_ON = pace.left, powers.goes_on
+
+
+def begun():
+    """What a table does by itself when it opens is over: it writes into the world, and draws from the same luck."""
+    for thread in threading.enumerate():
+        if "_wake" in thread.name:
+            thread.join()
+
+
+@pytest.fixture
+def play(tmp_path, monkeypatch):
+    """A table whose game master answers from a script: one passage, then its records, for each turn."""
+    script, prompts = [], []
+
+    def ask(model, system, talk, on_text=None, **_):
+        coming = str((script or [""])[0]).split(" ")[0]  # choices are scripted only where a test looks at them
+        if system == gm.PLAYER and coming not in gm.OFFERS:
+            return ""
+        if system == calling.PICK and coming != "Way":
+            return "\n".join(f"{name} | It is yours." for name in re.findall(r"^(Way of .+?) \(", talk[-1], re.M)[:calling.MANY])
+        for judge, said, otherwise in ((heights.MANNER, "MORTAL WEAKER SHOW", "NO"), (pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (fight.ABLE, "YES", "NO"), (realm.JUDGE, "OWNED PAID MET", "TURNED"), (souls.JUDGE, "YES", "NO"), (folds.FITS, "YES", "NO"), (beasts.EASED, "BREAKS SUITS", "NO"), (calling.ANSWERED, "ASK", "ANSWER"), (trial.ANSWERS, "WORD OUT", "BODY"), (trial.GOES, "OUT", "IN"), (danger.JUDGE, "Athletics Stealth Constitution Persuasion Insight", "NO"), (danger.GETS, "NO YES", "YES"), (gm.PRESENT, "YES", "NO"), (fight.KILLED, "YES", "NO"), (dao.JUDGE, " ".join(dao.WAYS), "NONE"), (dao.HOLDS, "CARRIED", "HOLLOW"), (sect.FITS, "FITS AGAINST", "NEITHER"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
+                                       (treasures.SEARCHES, "THE Old", "NO"), (tales.REACHES, "YES", "NO"), (tales.ATTENDS, "NO", "YES"), (treasures.USED, "Nine-Breath Minor", "NOTHING"), (treasures.WHOSE, "now", "now used up | NOBODY" if "burns away" in talk[-1] else "still there | NO"), (great.BIDS, "BID", "NOTHING"),
+                                       (pace.LEAVES, "YES", "NO"), (pace.STARTS, "BEGINS", "ELSE"), (pace.SLEEPS, "YES", "NO"), (pace.SEEKS, "YES", "NO"), (walking.SETS_OUT, "YES", "NO"), (pace.MEDITATES, "YES", "NO"), (insight.NAMES, "Cold", "Two Stones in the Sleeve"), (cores.GAVE, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay, or what was used
+            if system == judge and coming not in said.split():
+                return otherwise
+        if system == pace.TURNS_TO:
+            other = talk[-1].removeprefix("Also there: ").partition(",")[0]
+            return other if "I ask her" in talk[-1] or f"How it stands: {other} find them" in talk[-1] else "nobody"
+        if system == standing.TAKES:  # whoever names it takes it
+            things, does = talk[-1].split("\n")[:2]
+            return next((one for thing in things.removeprefix("The things: ").split("; ") if (one := thing.partition(" (")[0]).removesuffix(atlas.WALKS) in does), "NOTHING")
+        if "\nFACES |" in talk[-1] and coming not in ("BEGAN", "PAST", "FACES"):
+            raise OSError
+        prompts.append("\n".join(talk))
+        answer = script.pop(0)
+        if isinstance(answer, Exception):
+            raise answer
+        if on_text:
+            on_text(answer)
+        return answer
+
+    def no_embedding(self, texts, patience=0):
+        raise OSError
+
+    monkeypatch.setattr(mortal, "chance", random.Random(1))  # the same luck in every run
+    monkeypatch.setattr(models, "ask", ask)
+    monkeypatch.setattr(table.Table, "write", lambda *_: None)  # background writing has a script of its own
+    monkeypatch.setattr(models, "ahead", lambda *_: None)
+    monkeypatch.setattr(table.Table, "_embed", no_embedding)
+    monkeypatch.setattr(ground, "laid", lambda place, *_: {"ground": {"place": "meadow", "lights": "few", "name": place["name"]}})
+    monkeypatch.setattr(days, "begin", lambda world, land: (world.set("clock", 16 * 60), world.set("lived empire", -1), [world.set(f"great {each}", 9999) for each in mortal.LANDS]))  # the first afternoon, nothing before it, and no land has a great beast
+    monkeypatch.setattr(hidden, "falls", lambda chance: False)  # nor does anybody stumble on anything
+    monkeypatch.setattr(mysteries, "BEGINS", 0)  # and nothing happens that nobody can explain
+    monkeypatch.setattr(powers, "goes_on", lambda *_: None)  # and the powerful leave each other alone
+    monkeypatch.setattr(pace, "left", lambda *_: 99)  # a matter comes to its end only where a test wants it to
+
+    class Play:
+        game = table.Table(tmp_path, Sheets(tmp_path))
+        asked, left = prompts, script
+
+        def born(self, *answers, party=None, past=None, land="empire"):
+            return self._run(answers or ("A gate.", "A cart.", "TIME | 5 minutes"), lambda: self.game.begin(slip.drawn(self.game.world, land), party, past))
+
+        def act(self, who, *answers, kind="you", text="I act."):
+            self._run(answers, lambda: self.game.play(who["party"], who["player"], text, kind))
+            return self.game.view(who["party"], who["player"])
+
+        def ways(self, who, *picks):
+            """The last answer in the lesson, after which the Ways come."""
+            with self.game.world.saving():
+                self.game.world.change(who["player"], data={**self.game.world.thing(who["player"])["data"], "answered": len(calling.QUESTIONS) - 1})
+            return self.act(who, *picks, "They come to you.", "TIME | 1 minute", text="I want to mend things.")
+
+        def _run(self, answers, start):
+            script.extend(answers)
+            out = start()
+            with self.game.changed:
+                self.game.changed.wait_for(lambda: not any(one["busy"] for one in self.game.live.values()))
+            with self.game.world.turn:
+                away = self.game.away.submit(lambda: None)
+            away.result()  # what is fought where no player is has been fought as well
+            with self.game.world.turn:
+                assert not script, f"the turn asked fewer times than expected: {[one['error'] for one in self.game.live.values()]}"
+            return out
+
+    begun()
+    return Play()
+
+
+def vow(seen, way, path, option, said=""):
+    """What the page sends when somebody has chosen how they wake, and perhaps said what they know about themselves."""
+    this = next(one for one in seen["offer"]["ways"] if one["name"] == way)
+    return " | ".join((way, path, this["scriptures"][path][0]["id"], option, this["opens"][path]["homes"][0], *this["opens"][path]["arts"][:2], said))
+
+
+def scene_is(play, who, left):
+    """How many moves the matter before the player still has."""
+    party = play.game.world.thing(who["party"])
+    with play.game.world.saving():
+        play.game.world.change(party["id"], data={**party["data"], "scene": left})
+
+
+def unthreatened(world, who):
+    """Whoever would use force has lost interest."""
+    world.change(who["party"], data={key: value for key, value in world.thing(who["party"])["data"].items() if key != "threat"})
+
+
+def gathered(seen):
+    """The attainment points of somebody on their only path, as the player sees them."""
+    return seen["standing"]["paths"][0]["attained"]
+
+
+def disciple(play, aspect="Way of Air", learned=(), land="empire", party=None, **data):
+    """Somebody who has passed the trial, on the first morning, alone or beside others."""
+    who, world = play.born(*("She looks up.", "TIME | 1 minute") * bool(party), land=land, party=party), play.game.world
+    one = world.thing(who["player"])
+    one["data"] |= {"trial": "disciple", "path": "Qi Cultivation", "aspect": aspect, "hurt": 0, "house": sect.enters(world), **data}
+    one["data"]["saved"] = one["data"]["coin"]  # the purse they started with, before earning anything
+    with world.saving():
+        world.change(who["player"], data=one["data"] | {"project": world.bodies.build(one, learned)})
+    play.act(who, "The dormitory.", f"TIME | 5 minutes\nGO | {mortal.region(land)['standing']['disciple']['mat']}")
+    return who, world
+
+
+def every_house():
+    """By their keys, in every land its own and all the others."""
+    return [house for land in mortal.LANDS for house in (land, *houses.every(land))]
+
+
+def charts(world, who, land):
+    with world.saving():
+        world.learns([who["player"]], treasures.lay(world, treasures.made({"kind": "map", "land": land}), who["player"], land))
+
+
+def comes(play, who, what):
+    """The morning of the next such day."""
+    world = play.game.world
+    day = next(day for day in range(world.now // 1440 + 1, 999) if days.great(day * 1440) == what)
+    with world.saving():
+        world.set("clock", day * 1440 + 9 * 60)
+    return play.act(who, "Rain.", "TIME | 1 minute")["great"]
+
+
+def seed_country(world, seed):
+    """Draw the districts and their sites from the same seed when a test chooses its map."""
+    from story import tangles
+    world.seed, world.country = seed, {}
+    world.set("country seed", seed)
+    world.set("districts empire", tangles._lay(world, "empire", world.now // 1440))

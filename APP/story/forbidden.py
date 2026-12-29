@@ -217,7 +217,7 @@ def charge(scene, leaving=False):
         for days, grade in ((3, 2), (MONTH, 3)):
             if before < days * DAY <= after:
                 stays = one["price"].rstrip(".").rsplit(". ", 1)[-1]
-                marks += scars.leave(each, on["title"], grade, name=stays, feels=stays + ".", kind="injury", path="any", touches=["Constitution"], flares="-",
+                marks += scars.leave(each, on["title"], grade, name=on["title"], feels=stays + ".", kind="injury", path="any", touches=["Constitution"], flares="-",
                                      treats="Ease what the place has done to the body. The last trace stays for life.", worse=stays + ".", permanent=True)
     return marks
 

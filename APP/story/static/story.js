@@ -690,13 +690,15 @@ function byItself() {
 
 /** Paragraphs in which every person, place and thing you know can be opened. */
 function prose(text) {
-  const names = known();
+  const { names, parts } = known();
+  const words = new Set(text.match(/\p{L}+/gu));
   const find = names.size && new RegExp(`(?<![\\p{L}\\p{N}])(${[...names.keys()].sort((a, b) => b.length - a.length).map(one => one.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}\\p{N}])`, "gu");
   return text.split(/\n\s*\n|\n/).filter(part => part.trim()).map(part => {
     if (part.startsWith("◇ ")) return el("p", { className: "arrive" }, part.slice(2)); // the story has gone on to another day or place
     const line = el("p");
     let from = 0;
     if (find) for (const hit of part.matchAll(find)) {
+      if (parts.has(hit[0]) && words.has(hit[0].toLowerCase())) continue;
       line.append(part.slice(from, hit.index), el("button", { type: "button", className: "name", onclick: () => open(names.get(hit[0])) }, hit[0]));
       from = hit.index + hit[0].length;
     }
@@ -712,8 +714,11 @@ function known() {
     names.set(one.name, one.id);
     if (one.kind === "person" && !/(^| )\p{Ll}/u.test(one.name)) for (const part of one.name.split(" ")) if (part.length > 2 && !TITLES.has(part.toLowerCase())) parts.set(part, parts.has(part) ? 0 : one.id);
   }
-  for (const [part, id] of parts) if (id && !names.has(part)) names.set(part, id);
-  return view.names = names;
+  for (const [part, id] of parts) {
+    if (id && !names.has(part)) names.set(part, id);
+    else parts.delete(part);
+  }
+  return view.names = { names, parts };
 }
 /** A school is beaten, and its board is held out. */
 function signboard() {
@@ -844,9 +849,9 @@ function accounts(idle) {
     idle && hand && el("section", { className: "group" }, el("h3", {}, hand), el("div", { className: "act-row" },
       ["Pay", "Bargain", "Refuse", "Trick", "Run", "Fight"].map(how => button(how, () => send("claim", how))))),
     group("Laid aside", orders.map(row => {
-      const amount = el("input", { type: "number", min: 1, max: row.due, inputMode: "numeric", required: true });
-      return el("li", { className: "entry" }, el("strong", {}, row.name), el("p", {}, `${row.town} · ${row.owed} left · ${row.days ? "Ready in " + days(row.days) + " · " : ""}Held for ${days(row.left)}`),
-        row.here && idle && (row.due ? el("form", { className: "entry", onsubmit: event => { event.preventDefault(); send("instalment", row.id + " " + amount.value); } },
+      const amount = el("input", { type: "number", min: 1 / row.scale, step: 1 / row.scale, max: row.due / row.scale, inputMode: "decimal", required: true });
+      return el("li", { className: "entry" }, el("strong", {}, row.name), el("p", {}, `${row.town} · ${row.due ? row.owed + " left" : "Paid"} · ${row.days ? "Ready in " + days(row.days) + " · " : ""}Held for ${days(row.left)}`),
+        row.here && idle && (row.due ? el("form", { className: "entry", onsubmit: event => { event.preventDefault(); send("instalment", row.id + " " + Math.round(amount.valueAsNumber * row.scale)); } },
           el("label", {}, `Amount in ${row.unit}`, amount), el("div", { className: "act-row" }, el("button", {}, "Pay part"), button("Pay what I can", () => send("instalment", String(row.id)))))
           : !row.days && button("Collect", () => send("instalment", String(row.id)))));
     })),

@@ -105,8 +105,8 @@ def _reckon(chance: float) -> str:
     return f"Of ten who go that way, {counted(many)} {'is' if many == 1 else 'are'} stopped"
 
 
-def _heard(scene) -> set[str]:
-    return {row["name"] for row in scene.world.rows("SELECT name FROM thing JOIN knows ON thing.id=knows.thing WHERE who=? AND kind='place'", scene.actor["id"])}
+def _heard(scene, hero=None) -> set[str]:
+    return {row["name"] for row in scene.world.rows("SELECT name FROM thing JOIN knows ON thing.id=knows.thing WHERE who=? AND kind='place'", (hero or scene.actor)["id"])}
 
 
 def _heard_of(scene) -> set[str]:

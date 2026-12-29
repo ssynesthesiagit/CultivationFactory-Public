@@ -248,30 +248,30 @@ There is nothing in it that one could hit. Smoke parts it, fire turns it, and a 
 - great_spirit_crab | a crab with a reef on its back | sea | empire jambudvipa yamato ocean
 
 # Odd
-- with one eye gone white
-- with the stump of an arrow in its back
-- half as big again as any that people here have seen
-- thin, and never seen to rest
-- with a length of chain hanging from it
-- burnt down one side, long ago
-- pale all over, as if it had never been out by day
-- grey with old mud, which it never washes off
-- very quiet, and always noticed from behind
-- with seven notches cut into it, by somebody who was counting
-- so old that moss grows on it
-- with a hunter's bell still tied to it
-- young, and bigger after every meal
-- with a temple's red paint on it, half worn off
-- scarred all over, by its own kind
-- which makes no sound at all
-- which goes lame when it thinks that nobody is looking
-- with a spear point grown into it
-- which smells of wet iron from a long way off
-- cleaner than anything should be that lives out of doors
-- which stops every few breaths to listen
-- with a brand on it that belongs to no house around here
-- missing a piece, and none the slower for it
-- which lets itself be seen, and never twice from the same side
+- White-Eyed | with one eye gone white
+- Arrowback | with the stump of an arrow in its back
+- Giant | half as big again as any that people here have seen
+- Restless | thin, and never seen to rest
+- Chained | with a length of chain hanging from it
+- Singed | burnt down one side, long ago
+- Pale | pale all over, as if it had never been out by day
+- Mud-Grey | grey with old mud, which it never washes off
+- Silent | very quiet, and always noticed from behind
+- Seven-Notch | with seven notches cut into it, by somebody who was counting
+- Mossback | so old that moss grows on it
+- Bell-Bearer | with a hunter's bell still tied to it
+- Hungry | young, and bigger after every meal
+- Red-Painted | with a temple's red paint on it, half worn off
+- Scarred | scarred all over, by its own kind
+- Soundless | which makes no sound at all
+- Limping | which goes lame when it thinks that nobody is looking
+- Spear-Scarred | with a spear point grown into it
+- Iron-Scented | which smells of wet iron from a long way off
+- Spotless | cleaner than anything should be that lives out of doors
+- Listening | which stops every few breaths to listen
+- Branded | with a brand on it that belongs to no house around here
+- Unbroken | missing a piece, and none the slower for it
+- Two-Faced | which lets itself be seen, and never twice from the same side
 
 # Shows
 - flame | Camp fires near it burn down to nothing within an hour, and the stones around them are cold.
