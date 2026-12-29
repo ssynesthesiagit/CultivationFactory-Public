@@ -179,9 +179,8 @@ def _compose(engine, actor, mode, *, native=None, rows=None,
             if apply_keyed:
                 # Adjust the mode's complete Speed, including a mounted base,
                 # rather than flooring against the rider's unmounted Speed.
-                adjustment = motion.speed_adjustment(engine, actor, movement_mode=mode)
-                if adjustment:
-                    feet = max(0, feet + adjustment)
+                feet += motion.speed_adjustment(engine, actor, movement_mode=mode)
+            feet = max(0, feet)
             if None in halves or (apply_keyed and mode in halves):
                 feet //= 2
             return SpeedReading(carry.prior_speed_limit(engine, actor, feet, prior_overloaded), sources,

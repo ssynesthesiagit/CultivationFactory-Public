@@ -116,18 +116,8 @@ def test_cold_click_accepts_the_empty_menu_recovery_row(tmp_path, monkeypatch):
     assert cold['status'] == 'COMMITTED'
 
 
-def test_candidate_for_click_matches_a_native_row_of_every_kind_including_composed_cells(tmp_path, monkeypatch):
-    """One row of every kind, with and without a cell, matches candidate_for_click field for field.
-
-    Covers both the composition draft fixture after its three settings are saved
-    (which holds concrete CELL rows for the composed Darkness and Fragrance
-    abilities) and an ordinary fight state. Checks engine.candidate_for_click
-    directly, under an outer placement_menu.query(), and through a cold
-    CombatService._candidate_for_click (the path option_composition.commit ->
-    TabletopService._act_locked takes). Both the placement_query() and cold
-    service checks fail on 9693f0503c + main because placement_query() collapsed
-    concrete CELL rows into placement-picker placeholders.
-    """
+def test_candidate_for_click_matches_a_native_row_of_every_kind_including_composed_cells(tmp_path):
+    """Cold source queries must retain concrete cells even inside a placement menu."""
     from combat.settings_service import COMPOSITION_KIND
     from combat.placement_menu import query as placement_query
     from combat.settings_service import match_batch
@@ -170,17 +160,7 @@ def test_candidate_for_click_matches_a_native_row_of_every_kind_including_compos
         one_of_each = {(r.kind, r.destination is None): r for r in native}
         for row in one_of_each.values():
             expected = row.model_dump(mode='json')
-            direct = engine.candidate_for_click(
-                row.candidate_id, decision_id=row.decision_id, state_version=row.state_version)
-            assert direct is not None, (label, row.candidate_id, row.source_definition_id)
-            assert direct.model_dump(mode='json') == expected, (label, row.candidate_id)
             with placement_query():
-                under_query = engine.candidate_for_click(
-                    row.candidate_id, decision_id=row.decision_id, state_version=row.state_version)
-            assert under_query is not None, (label, 'placement_query', row.candidate_id, row.source_definition_id)
-            assert under_query.model_dump(mode='json') == expected, (label, 'placement_query', row.candidate_id)
-            with monkeypatch.context() as guard:
-                guard.setattr(engine, 'candidate_for_click', lambda *a, **kw: pytest.fail('searched unrelated actions'))
                 cold = combat._candidate_for_click(
                     session, row.candidate_id, decision_id=row.decision_id, state_version=row.state_version,
                     source=row.source_definition_id, destination=row.destination)

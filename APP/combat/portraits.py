@@ -163,7 +163,7 @@ def _brief_studio(processor: bool = True) -> Iterator[bool]:
             return
         subprocess.run(["systemd-run", "--user", "--quiet", "--collect", f"--unit={BRIEF_UNIT}", f"--working-directory={STUDIO / 'ComfyUI'}",
                         "--property=MemoryMax=16G", "--property=Nice=5", "--property=RuntimeMaxSec=900",
-                        "--setenv=HF_HUB_OFFLINE=1", "--setenv=TRANSFORMERS_OFFLINE=1", "--setenv=OMP_NUM_THREADS=8",
+                        "--setenv=HF_HUB_OFFLINE=1", "--setenv=HSA_TOOLS_DISABLE_REGISTER=1", "--setenv=TRANSFORMERS_OFFLINE=1", "--setenv=OMP_NUM_THREADS=8",
                         f"--setenv=HIP_VISIBLE_DEVICES={0 if on_card else ''}",
                         str(STUDIO / "venv/bin/python"), "main.py", *([] if on_card else ["--cpu"]), "--listen", "127.0.0.1",
                         "--port", BRIEF_URL.rpartition(":")[2],

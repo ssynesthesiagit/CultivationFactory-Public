@@ -250,3 +250,28 @@ def test_an_unarmed_pursuer_can_finish_a_chase_after_disengage():
     use(f.e, "Disengage", actor_id=FOE)
     use(f.e, "Move to 6,6", actor_id=FOE)
     assert f.foe.current_hp < 1500 and f.e._distance_actor_to_actor(f.me, f.foe) == 5
+
+
+def test_bonus_hide_can_be_taken_after_moving_beside_an_ally():
+    f = Fight("glass_frog_transparent_veins", "Perfected", primary="Chakra Points")
+    f.me_uses("Perfected: Rain on the Leaf")
+    f.e.state.current_actor_id = ALLY
+    f.ally.position = f.ally.position.model_copy(update={"y": 11})
+    f.e._system_start_turn()
+    assert not any(c.display_name == "Hide (Bonus Action)" for c in f.e.legal_candidates())
+    use(f.e, "Move to 3,7", actor_id=ALLY)
+    f.ally.current_hp -= 10
+    script(f.e, [20, 4, 4, 4, 4, 4])
+    use(f.e, "Hide (Bonus Action)", actor_id=ALLY)
+    assert f.ally.action_available and not f.ally.bonus_action_available
+    assert f.ally.current_hp == f.ally.maximum_hp
+
+
+def test_the_snake_drinks_its_own_bite_back():
+    f = Fight("serpent_moon_venom_veins", cl=1, held=1)
+    script(f.e, [15] + [3] * 4 + [1])
+    f.me_hits()
+    held = f.pool()
+    assert [c.condition_id for c in f.foe.conditions.values()] == ["condition:typed.poisoned"]
+    f.me_uses("Draw Venom: Drink back Silver Fang", FOE)
+    assert not f.foe.conditions and f.me.temporary_hp and f.pool() == held

@@ -102,6 +102,16 @@ def test_apex_does_not_use_the_move_and_cannot_repeat():
     assert "The Temple Stays" not in options and "Sink the Heel" in options
 
 
+def test_no_action_rescue_can_finish_while_stunned():
+    with picking("wait"):
+        fight = bout(17, ["root", "water", "furnace", "heart", "eye"])
+    fight._give(h.ME, {"type": "condition", "condition": "stunned", "duration": "round", "applies_to": "target"})
+    before = fight.pool("chakra")
+    fight.save(h.ME, "WIS", False, "frightened")
+    assert fight.pool("chakra") == before - 4
+    assert h.last(fight.e, "SAVE_ROLLED").payload["success"]
+
+
 def test_shared_save_uses_the_high_die_before_half_damage():
     from combat import typed_executor
 

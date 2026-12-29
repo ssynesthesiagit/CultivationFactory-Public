@@ -921,6 +921,12 @@ def reposition(ctx, row):
         feet = by_cl if by_cl is not None else movement_distance_ft(engine, subject, token, ctx.numbers)
         if not subject.active or feet <= 0:
             continue
+        if row.get("carry_first"):
+            from .attack_reach import natural_reach_ft
+            passenger = engine.state.actors[ctx.damage_cache["_first_target"]]
+            passenger_start = passenger.position
+            if engine._distance_actor_to_actor(subject, passenger) > natural_reach_ft(engine, subject):
+                continue  # A response to the hit moved the quarry out of reach.
         hop = f"subject:{subject.entity_id}:{ctx.source}:{feet}:{'teleport' if teleport else 'move'}"
         if hop in ctx.hop_completed:
             continue
@@ -1145,11 +1151,14 @@ def reposition(ctx, row):
                 walks = {"kind": "granted", "provokes": False}
             path = routes[(destination.x, destination.y, destination.z)]
             resolve(engine, subject, path, ctx.source, **walks, feet=feet, intent=ctx.intent, source_actor_id=controller.entity_id, ctx=ctx)
-            if row.get("carry_first") and subject.position in path:
-                passenger = engine.state.actors[ctx.damage_cache["_first_target"]]
-                trail = path[:path.index(subject.position)]
-                if trail:
-                    resolve(engine, passenger, (passenger.position, *trail), ctx.source, kind="forced", intent=ctx.intent,
+            if row.get("carry_first") and passenger.position == passenger_start and subject.position in path:
+                from .space import ray
+                steps = path.index(subject.position)
+                if steps:
+                    # With long reach the first vacated square can be more than one step away.
+                    lead = [Position(x=x, y=y, z=z) for x, y, z in ray(passenger_start, path[0])]
+                    trail = (lead + list(path[1:steps]))[:steps + 1]
+                    resolve(engine, passenger, trail, ctx.source, kind="forced", intent=ctx.intent,
                             source_actor_id=subject.entity_id, ctx=ctx)
         ctx.hop_completed.add(hop)
         if "arrivals" in ctx.damage_cache and subject.position == destination:

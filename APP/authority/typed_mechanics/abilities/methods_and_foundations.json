@@ -38162,14 +38162,7 @@
   "activation": {
    "economy": "bonus_action"
   },
-  "cost": [
-   [
-    {
-     "resource": "text",
-     "text": "1 Silver Drop"
-    }
-   ]
-  ],
+  "cost": [],
   "range": {
    "kind": "feet",
    "feet": 5
@@ -38179,39 +38172,26 @@
   },
   "effects": [
    {
-    "type": "end_effect",
-    "applies_to": "target",
-    "conditions": [
-     "poisoned"
-    ],
-    "select": "any",
-    "count": "all"
-   },
-   {
     "type": "on_event",
     "event": "seated_move",
+    "by": "self",
     "effects": [
      {
-      "type": "extra_targets",
-      "who": "ally",
-      "count": 1,
-      "range_ft": 5,
-      "exclude_self": true,
-      "sight": false,
-      "effects": [
+      "type": "state",
+      "name": "venom_rising",
+      "label": "Draw Venom without an action",
+      "applies_to": "self",
+      "duration": "until_end_of_turn",
+      "free_use": [
        {
-        "type": "end_effect",
-        "applies_to": "target",
-        "conditions": [
-         "poisoned"
+        "of": [
+         "Draw Venom"
         ],
-        "select": "any",
-        "count": "all"
+        "once": "turn"
        }
       ]
      }
-    ],
-    "by": "self"
+    ]
    }
   ],
   "blocks": [
@@ -38253,9 +38233,65 @@
     ]
    }
   ],
-  "target": {
-   "kind": "ally_or_self"
-  }
+  "options": [
+   {
+    "label": "End its poison",
+    "target": {
+     "kind": "ally_or_self"
+    },
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "conditions": [
+       "poisoned"
+      ],
+      "select": "any",
+      "count": "all"
+     }
+    ]
+   },
+   {
+    "label": "Drink back Silver Fang",
+    "target": {
+     "kind": "enemy"
+    },
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "conditions": [
+       "poisoned"
+      ],
+      "select": "any",
+      "count": "all",
+      "of": [
+       "foundation.serpent_moon_venom_veins.silver_fang"
+      ],
+      "then": [
+       {
+        "type": "extra_targets",
+        "who": "ally",
+        "count": 1,
+        "range_ft": 15,
+        "exclude_self": false,
+        "sight": false,
+        "effects": [
+         {
+          "type": "temp_hp",
+          "applies_to": "target",
+          "dice": {
+           "count_formula": "pb",
+           "sides": 6
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  "foundation.serpent_moon_venom_veins.silver_fang": {
   "activation": {
@@ -38364,13 +38400,20 @@
   "duration": {
    "kind": "instant"
   },
-  "effects": [],
-  "upgrades": [
+  "effects": [
    {
+    "type": "on_event",
+    "event": "effect_ended",
+    "by": "self",
+    "on": "team",
     "of": [
      "foundation.serpent_moon_venom_veins.draw_venom"
     ],
-    "plus_range_ft": 25,
+    "conditions": [
+     "poisoned"
+    ],
+    "limit": "once_per_short_rest",
+    "each_creature": true,
     "effects": [
      {
       "type": "healing",
@@ -38381,6 +38424,14 @@
       }
      }
     ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "foundation.serpent_moon_venom_veins.draw_venom"
+    ],
+    "plus_range_ft": 25
    },
    {
     "of": [

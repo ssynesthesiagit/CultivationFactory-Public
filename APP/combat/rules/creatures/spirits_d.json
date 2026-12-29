@@ -113,7 +113,7 @@
  "any": {
   "Shed a Scale": {"free": true, "use_limit": "once_per_round", "cost": [[{"resource": "hit_dice", "amount": 1}]], "when": {"kind": "save"}, "effects": [{"type": "attack_modifier", "applies_to": "self", "roll_target": {"kind": "save"}, "dice": "$hit_die"}]},
   "Dragon Immortal": {"story": true},
-  "Breath Against Breath": {"uses": "breath", "when": [{"kind": "damaged", "where": {"area": ["line", "cone"]}}, {"kind": "damaged", "where": {"of": ["ranged"]}}], "effects": [{"type": "damage_modifier", "applies_to": "self", "dice": "$dice"}]},
+  "Breath Against Breath": {"uses": "breath", "when": [{"kind": "technique_targets", "where": {"area": ["line", "cone"]}}, {"kind": "damaged", "where": {"area": false, "of": ["ranged"]}}], "effects": [{"type": "damage_modifier", "applies_to": "self", "dice": "$dice", "behind_ft": 60}]},
   "Answer Heaven": {"uses": "breath", "cost": [[{"resource": "cp", "amount": 12}]], "when": [{"kind": "damaged", "where": {"area": ["line", "cone"]}}, {"kind": "damaged", "where": {"of": ["ranged"]}}], "effects": [{"type": "damage_modifier", "applies_to": "self", "dice": "$dice"}, {"type": "save", "ability": "dex", "dc": "technique_save_dc", "applies_to": "target", "on_fail": [{"type": "damage", "applies_to": "target", "formula": "excess", "damage_types": ["lightning"]}], "on_success": [{"type": "half_damage"}], "only_if_zero": true}]}
  },
  "sky_dragon.adult": {

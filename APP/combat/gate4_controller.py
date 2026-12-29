@@ -285,12 +285,21 @@ def native_flight_position_value(candidate: LegalCandidate, *, approach_melee: b
     return _flight_move_value(candidate, approach_melee=approach_melee) if candidate.metadata.get('flight_tactics') else 0
 
 
+def _score_facts(context, actor, moving=True):
+    stressed = stress_reason(context)
+    bands = (context.policy.stress_range_bands_ft if stressed else None) or context.policy.preferred_range_bands_ft
+    hostiles = [a for a in context.actors if a.active and relation(context, a, actor) == ENEMY] if moving else ()
+    distances = [_distance(actor.position, h.position, context) for h in hostiles]
+    return (actor, posture_weights(context, stressed), bands, stressed and _outmatched(context, actor),
+            hostiles, min(distances, default=999), sum(d <= 5 for d in distances))
+
+
 class LocalDeterministicController:
     controller_id = CONTROLLER_ID
     controller_version = CONTROLLER_VERSION
 
     def _score_candidate(self, context: DecisionContext, candidate: LegalCandidate, option_ids: tuple[str, ...], *,
-                         strike_available: bool | None = None, checks_only: bool = False) -> CandidateScore:
+                         strike_available: bool | None = None, checks_only: bool = False, facts=None) -> CandidateScore:
         if candidate.metadata.get('placement_ai_unavailable'):
             return CandidateScore(candidate_id=candidate.candidate_id, option_ids=option_ids, total=-10000,
                 components=(ComponentScore(component='placement_admission', value=-10000,
@@ -299,21 +308,20 @@ class LocalDeterministicController:
         if evaluation:
             preview = LegalCandidate.model_validate(evaluation)
             score = self._score_candidate(context, preview, option_ids, strike_available=strike_available,
-                                          checks_only=checks_only)
+                                          checks_only=checks_only, facts=facts)
             return score.model_copy(update={'candidate_id': candidate.candidate_id})
         # One immutable decision's damage availability is shared by all scores.
         # Direct scoring callers retain the same result without a supplied value.
         if strike_available is None:
             strike_available = any(_deals_damage(row) for row in context.legal_candidates)
-        actor = _actor(context, candidate.actor_id)
+        actor, weights, flight_bands, losing, hostiles, nearest_now, adjacent_now = facts or _score_facts(
+            context, _actor(context, candidate.actor_id), candidate.kind == CandidateKind.MOVE or candidate.metadata.get("teleport"))
         flight_facts = candidate.metadata.get("flight_tactics") or {}
-        stressed = stress_reason(context)
-        flight_bands = (context.policy.stress_range_bands_ft if stressed and context.policy.stress_range_bands_ft else None) or context.policy.preferred_range_bands_ft
         approach_melee = bool(not strike_available and context.policy.position_relative
             and flight_bands and all(hi <= 5 for _, hi in flight_bands)
             and candidate.metadata.get("movement_mode") == "fly"
             and not flight_facts.get("flight_ending")
-            and not (stressed and _outmatched(context, actor)))
+            and not losing)
         flight_value = _flight_move_value(candidate, approach_melee=approach_melee) if flight_facts and candidate.kind == CandidateKind.MOVE else 0
         if flight_facts and candidate.kind == CandidateKind.MOVE and _unsafe_flight_route(candidate):
             return CandidateScore(candidate_id=candidate.candidate_id, option_ids=option_ids, total=flight_value,
@@ -364,9 +372,8 @@ class LocalDeterministicController:
             kept += repeated_setting_value(context, candidate, option_ids) or ()
             return CandidateScore(candidate_id=candidate.candidate_id, option_ids=option_ids,
                                   total=sum(p.value for p in kept), components=kept)
-        target = next((a for a in context.actors if candidate.target_ids and a.entity_id == candidate.target_ids[0]), None)
+        target = next((a for a in context.actors if a.entity_id == candidate.target_ids[0]), None) if candidate.target_ids else None
         components: list[ComponentScore] = []
-        weights = posture_weights(context, stressed)
 
         immediate = int(candidate.metadata.get("expected_damage", 0) or 0)
         support = candidate.metadata.get('useful_recovery')
@@ -398,7 +405,7 @@ class LocalDeterministicController:
         if (context.policy.guard_only_when_no_strike and policy_value > 0
                 and candidate.source_definition_id in _GUARD_ACTIONS
                 and strike_available
-                and not (stressed and _outmatched(context, actor))):
+                and not losing):
             # A Dao fighter that can strike guards or slips away only when the I Ching
             # change has it wounded AND losing the exchange; otherwise it presses.
             policy_value = 0
@@ -428,30 +435,29 @@ class LocalDeterministicController:
         position = 0
         risk = 0
         if candidate.metadata.get('cell_placement') and candidate.destination:
-            hostiles = [a for a in context.actors if a.active and a.team_id != actor.team_id]
-            distance = min((_distance(candidate.destination, h.position, context) for h in hostiles), default=0)
+            distance = min((_distance(candidate.destination, h.position, context) for h in context.actors
+                            if h.active and h.team_id != actor.team_id), default=0)
             position = max(0, 20 - distance // 5)
         teleport = bool(candidate.metadata.get('teleport'))
         if (candidate.kind == CandidateKind.MOVE or teleport) and candidate.destination:
-            hostiles = [a for a in context.actors if a.active and relation(context, a, actor) == ENEMY]
-            bands = (context.policy.stress_range_bands_ft if stressed and context.policy.stress_range_bands_ft else None) or context.policy.preferred_range_bands_ft or ((5,30),)
+            bands = flight_bands or ((5, 30),)
             hp_pct = actor.current_hp * 100 // actor.maximum_hp
 
-            def place_score(cell) -> int:
-                nearest = min((_distance(cell, h.position, context) for h in hostiles), default=999)
-                score = 18 if any(lo <= nearest <= hi for lo,hi in bands) else -min(20, min(min(abs(nearest-lo),abs(nearest-hi)) for lo,hi in bands))
+            def place_score(nearest) -> int:
+                score = 18 if any(lo <= nearest <= hi for lo, hi in bands) else -min(20, min(min(abs(nearest-lo), abs(nearest-hi)) for lo, hi in bands))
                 if hp_pct <= 20: score += nearest // 5
                 elif context.team_behavior.formation_direction == "CLOSE": score -= nearest // 10
                 return score
 
-            position = place_score(candidate.destination)
-            if context.policy.position_relative or teleport:
-                position -= place_score(actor.position)
-                if not strike_available and not (stressed and _outmatched(context, actor)):
-                    # Nothing can strike from here (a sword does not reach from 10 ft): close on the nearest enemy.
-                    nearest_now = min((_distance(actor.position, h.position, context) for h in hostiles), default=0)
-                    nearest_then = min((_distance(candidate.destination, h.position, context) for h in hostiles), default=0)
-                    position = (nearest_now - nearest_then) // 5 * 6
+            # Flight has its own position component below.
+            if not flight_facts or teleport:
+                distances = [_distance(candidate.destination, h.position, context) for h in hostiles]
+                nearest = min(distances, default=999)
+                position = place_score(nearest)
+                if context.policy.position_relative or teleport:
+                    position -= place_score(nearest_now)
+                    if not strike_available and not losing:
+                        position = (nearest_now - nearest) // 5 * 6
             if candidate.metadata.get("hazard_exposure"): risk -= 18
             if (not flight_facts and candidate.metadata.get("movement_mode") == "fly"
                     and hostiles and all(lo > 5 for lo, _ in bands)):
@@ -459,8 +465,7 @@ class LocalDeterministicController:
                 # keeping their preferred range. Native flight_tactics already
                 # scores actual reach and support, so use this fallback only
                 # when those facts are absent. Consider only perceived foes.
-                adjacent_now = sum(_distance(actor.position, h.position, context) <= 5 for h in hostiles)
-                adjacent_then = sum(_distance(candidate.destination, h.position, context) <= 5 for h in hostiles)
+                adjacent_then = sum(d <= 5 for d in distances)
                 position += 6 * (adjacent_now - adjacent_then)
             if not teleport:
                 risk -= 8 * len(candidate.metadata.get("reaction_exposure", ()))
@@ -468,8 +473,7 @@ class LocalDeterministicController:
                 # Pay for a hop only when its range/safety improves on staying.
                 # Ordinary walking scores and all nonteleport contexts retain
                 # their existing representation and deterministic tie breaks.
-                adjacent_now = sum(_distance(actor.position, h.position, context) <= 5 for h in hostiles)
-                adjacent_then = sum(_distance(candidate.destination, h.position, context) <= 5 for h in hostiles)
+                adjacent_then = sum(d <= 5 for d in distances)
                 if hp_pct <= 20:
                     position += 12 * (adjacent_now - adjacent_then)
                 if not hostiles or position <= 0:
@@ -553,23 +557,15 @@ class LocalDeterministicController:
         return self._primary_choice(decision_context, score_candidate_ids=candidate_ids)
 
     def _primary_choice(self, decision_context: DecisionContext, *, score_candidate_ids=None, planner=None) -> ControllerChoice:
-        """Optional presentation projection scores only requested native IDs.
-
-        The complete context still supplies damage availability, collateral
-        admission and movement representatives. None retains ordinary AI choice
-        and replay exactly. A projection is for display, never turn execution.
-        """
-        # Explicit human/model/API choices retain these roots in the context;
-        # local automatic selection requires an admitted concrete placement.
+        """Score admitted choices, optionally projecting only the requested IDs for display."""
         candidates = [c for c in decision_context.legal_candidates
                       if not c.metadata.get('placement_ai_unavailable')]
         actor = _actor(decision_context, decision_context.active_actor_id)
         from .relations import ordinary_turn
         ordinary = ordinary_turn(candidates)
         if ordinary:
-            candidates = [c for c in candidates if not any(
-                relation(decision_context, actor, a) == 'NEUTRAL'
-                for a in decision_context.actors if a.entity_id in c.target_ids)]
+            neutral = {a.entity_id for a in decision_context.actors if relation(decision_context, actor, a) == 'NEUTRAL'}
+            candidates = [c for c in candidates if neutral.isdisjoint(c.target_ids)]
         if decision_context.bystander and ordinary:
             candidates = [c for c in candidates if c.kind in {CandidateKind.MOVE, CandidateKind.END_TURN}
                           or c.source_definition_id == 'system:combat.dodge']
@@ -595,16 +591,13 @@ class LocalDeterministicController:
                       if not (c.metadata.get('unavoidable_allies_in_area')
                               and area_family(c) in safe_areas)]
         strike_available = any(_deals_damage(row) for row in decision_context.legal_candidates)
-        # Documented joint-planner seam: ai_tactics consumes only this immutable
-        # knowledge context, scores every legal option, and cannot issue intents.
-        # A tier adapter may refine complete scores and verify bounded plans;
-        # the adapter receives only the detached knowledge context, not engine.
         from .ai_tactics import make_plan, choice_explanation
         plan = make_plan(decision_context) if planner is None else planner
+        facts = _score_facts(decision_context, actor)
         movement = ([c for c in candidates if c.kind == CandidateKind.MOVE] if plan.enabled else
                     _movement_representatives(decision_context, [c for c in candidates if c.kind == CandidateKind.MOVE],
             score_move=lambda candidate: max(self._score_candidate(decision_context, candidate, options,
-                strike_available=strike_available).total for options in _option_sets(candidate))))
+                strike_available=strike_available, facts=facts).total for options in _option_sets(candidate))))
         candidates = [c for c in candidates if c.kind != CandidateKind.MOVE] + movement
         if score_candidate_ids is not None:
             candidates = [c for c in candidates if c.candidate_id in score_candidate_ids]
@@ -614,7 +607,7 @@ class LocalDeterministicController:
         for candidate in candidates:
             for options in _option_sets(candidate):
                 scored.append(plan.score(candidate, self._score_candidate(
-                    decision_context, candidate, options, strike_available=strike_available, checks_only=checks_only)))
+                    decision_context, candidate, options, strike_available=strike_available, checks_only=checks_only, facts=facts)))
         if not scored:
             raise error(
                 "CONTROLLER_NO_LEGAL_CHOICE", "The local controller received no legal expanded choice.",

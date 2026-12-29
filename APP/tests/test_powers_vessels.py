@@ -197,3 +197,12 @@ def test_healing_before_the_answer(monkeypatch, plugin, damage):
     assert restored == 7 and f.foe.current_hp == 7 - damage
     assert f.foe.life_state == ("DYING" if damage == 7 else None)
     assert life_state._record(f.foe)["bad"] == 0
+
+
+def test_scroll_base_attacks(monkeypatch):
+    from combat.borrowed_abilities import techniques
+
+    f = duel(monkeypatch, 10, "chakra_imbuement.saturate_vessel", "predator.killing_pounce")
+    actions = techniques(f.e, f.me, {"realms": ["base", "Mortal"], "economies": ["ACTION", "BONUS_ACTION"]})
+    names = {a.parameters["typed"]["source"].split(".")[-1] for a in actions}
+    assert "killing_pounce" in names and "saturate_vessel" not in names
