@@ -1,0 +1,5372 @@
+{
+ "TAL_WATER_WHEN_THE_SEA_FORGETS_THE_SHORE": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_week",
+  "range": {
+   "kind": "feet",
+   "feet": 5280
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 300,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "6f870cb3d6d7e6de2db85017b5ecaee4dbd65d9ffab3d743999cf74a27cbc8a7": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "menu",
+    "id": "tidal_laws",
+    "name": "Tidal Laws",
+    "label": "Choose up to three sea laws",
+    "count": 3,
+    "cast_only": true,
+    "options": [
+     "No Shore",
+     "Every Path Returns",
+     "All Fire Drowns",
+     "Pressure Has No Surface",
+     "The River Takes the Weapon",
+     "The Sea Gives Back",
+     "Mountains Become Silt"
+    ],
+    "default": [
+     "No Shore",
+     "Every Path Returns",
+     "The River Takes the Weapon"
+    ]
+   },
+   {
+    "type": "shatter_barriers"
+   },
+   {
+    "type": "end_areas",
+    "kinds": [
+     "fire"
+    ],
+    "hostile": true,
+    "spares_secret": true,
+    "check": null
+   },
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "ignore_resistance",
+      "applies_to": "enemies_in_area",
+      "damage_types": [
+       "bludgeoning",
+       "cold"
+      ]
+     },
+     {
+      "type": "damage",
+      "applies_to": "enemies_in_area",
+      "ability": "none",
+      "condition": "none",
+      "damage_types": [
+       "bludgeoning",
+       "cold"
+      ],
+      "dice": {
+       "count": 16,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null,
+       "count_formula": null
+      },
+      "distance_ft": 0,
+      "duration": "instant",
+      "flat": 0,
+      "formula": "none",
+      "on": ""
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "enemies_in_area",
+      "ability": "none",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 60,
+      "duration": "instant",
+      "flat": 0,
+      "formula": "none",
+      "on": ""
+     },
+     {
+      "type": "condition",
+      "condition": "prone",
+      "applies_to": "enemies_in_area",
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "condition": "restrained",
+      "applies_to": "enemies_in_area",
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "enemies_in_area"
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "enemies_in_area",
+      "ability": "none",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 20,
+      "duration": "instant",
+      "flat": 0,
+      "formula": "none",
+      "on": ""
+     }
+    ]
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "When the Sea Forgets the Shore",
+    "distance_ft": 300,
+    "duration": "concentration",
+    "visual": {
+     "material": "water"
+    },
+    "inside": [
+     {
+      "id": "tidal_sovereignty",
+      "who": "ally",
+      "name": "When the Sea Forgets the Shore",
+      "reading": "You and your allies swim 80 feet, breathe water and resist Fire, Bludgeoning and Slashing.",
+      "speeds": {
+       "swim_speed_ft": 80
+      },
+      "modifiers": [
+       {
+        "field": "damage_resistance",
+        "value": "FIRE"
+       },
+       {
+        "field": "damage_resistance",
+        "value": "BLUDGEONING"
+       },
+       {
+        "field": "damage_resistance",
+        "value": "SLASHING"
+       }
+      ]
+     }
+    ],
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "ally",
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "flat": 15
+       }
+      ],
+      "id": "tidal_sovereignty",
+      "name": "When the Sea Forgets the Shore"
+     }
+    ],
+    "menu_parts": [
+     {
+      "menu": "tidal_laws",
+      "option": "No Shore",
+      "difficult": "hostile"
+     },
+     {
+      "menu": "tidal_laws",
+      "option": "All Fire Drowns",
+      "dispels": {
+       "type": "end_areas",
+       "kinds": [
+        "fire"
+       ],
+       "hostile": true,
+       "spares_secret": true,
+       "check": {
+        "name": "Cultivation Check"
+       }
+      }
+     },
+     {
+      "menu": "tidal_laws",
+      "option": "Pressure Has No Surface",
+      "triggers": [
+       {
+        "on": [
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "response_use",
+          "group": "drowning_pressure",
+          "name": "Drowning Pressure",
+          "limit": 3
+         },
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": -10,
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         },
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ],
+        "id": "drowning_pressure",
+        "name": "Drowning Pressure"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "condition",
+    "condition": "timed_trait",
+    "applies_to": "self",
+    "condition_data": {
+     "label": "Water does double damage to objects",
+     "rule": {
+      "doubles_objects": "water"
+     }
+    },
+    "stance": "helpful",
+    "duration": "concentration"
+   },
+   {
+    "menu": "tidal_laws",
+    "option": "Every Path Returns",
+    "type": "state",
+    "name": "every_path_returns",
+    "applies_to": "self",
+    "duration": "concentration"
+   },
+   {
+    "menu": "tidal_laws",
+    "option": "All Fire Drowns",
+    "type": "state",
+    "name": "all_fire_drowns",
+    "applies_to": "self",
+    "duration": "concentration"
+   },
+   {
+    "menu": "tidal_laws",
+    "option": "The River Takes the Weapon",
+    "type": "state",
+    "name": "the_river_takes_the_weapon",
+    "applies_to": "self",
+    "duration": "concentration"
+   },
+   {
+    "menu": "tidal_laws",
+    "option": "The Sea Gives Back",
+    "type": "state",
+    "name": "the_sea_gives_back",
+    "applies_to": "self",
+    "duration": "concentration"
+   }
+  ],
+  "options": [],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "prerequisite": "CL 17+, Ocean-Sovereign Incarnation, GM approval",
+  "answers": [
+   {
+    "name": "Every Path Returns",
+    "use_limit": "once_per_round",
+    "free": true,
+    "optional": true,
+    "range": {
+     "kind": "feet",
+     "feet": 5280
+    },
+    "activation": {
+     "economy": "no_action",
+     "trigger": "A hostile creature moves inside the sea",
+     "trigger_reading": [
+      {
+       "kind": "moved",
+       "range_ft": 5280,
+       "where": {
+        "while": "every_path_returns",
+        "subject": "inside when the sea forgets the shore",
+        "on": "enemy"
+       }
+      },
+      {
+       "kind": "forced_moved",
+       "range_ft": 5280,
+       "where": {
+        "while": "every_path_returns",
+        "subject": "inside when the sea forgets the shore",
+        "on": "enemy"
+       }
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "directed_forced_movement",
+      "applies_to": "target",
+      "distance_ft": 30
+     }
+    ]
+   },
+   {
+    "name": "All Fire Drowns",
+    "use_limit": null,
+    "free": true,
+    "optional": true,
+    "range": {
+     "kind": "feet",
+     "feet": 5280
+    },
+    "activation": {
+     "economy": "no_action",
+     "trigger": "A Fire ability is used inside the sea",
+     "trigger_reading": [
+      {
+       "kind": "technique_used",
+       "range_ft": 5280,
+       "where": {
+        "while": "all_fire_drowns",
+        "subject": "inside when the sea forgets the shore",
+        "aspects": [
+         "tianxia.aspect.fire"
+        ],
+        "by": "enemy"
+       }
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "counter_technique"
+     }
+    ]
+   },
+   {
+    "name": "The River Takes the Weapon",
+    "use_limit": "once_per_round",
+    "free": true,
+    "optional": true,
+    "range": {
+     "kind": "feet",
+     "feet": 5280
+    },
+    "activation": {
+     "economy": "no_action",
+     "trigger": "An enemy hits with a weapon attack inside the sea",
+     "trigger_reading": [
+      {
+       "kind": "ally_hit",
+       "range_ft": 5280,
+       "includes_self": true,
+       "where": {
+        "while": "the_river_takes_the_weapon",
+        "subject": "inside when the sea forgets the shore",
+        "weapon": true
+       }
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 10
+      }
+     },
+     {
+      "type": "choose_effects",
+      "name": "The River Takes the Weapon",
+      "count": 1,
+      "options": [
+       {
+        "label": "Move the attacker 30 feet",
+        "effects": [
+         {
+          "type": "directed_forced_movement",
+          "applies_to": "attacker",
+          "distance_ft": 30
+         }
+        ]
+       },
+       {
+        "label": "Move the target 30 feet",
+        "effects": [
+         {
+          "type": "movement",
+          "distance_ft": 30,
+          "no_opportunity_attacks": true,
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "The Sea Gives Back",
+    "use_limit": "once_per_round",
+    "free": true,
+    "optional": true,
+    "range": {
+     "kind": "feet",
+     "feet": 5280
+    },
+    "activation": {
+     "economy": "no_action",
+     "trigger": "An ally starts its turn in the sea",
+     "trigger_reading": [
+      {
+       "kind": "ally_turn_start",
+       "range_ft": 5280,
+       "includes_self": true,
+       "where": {
+        "while": "the_sea_gives_back",
+        "subject": "inside when the sea forgets the shore"
+       }
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 8
+      },
+      "formula": "key_ability_modifier"
+     }
+    ]
+   }
+  ]
+ },
+ "WATER_BASE_RETURN_THE_FLOW": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "Move Water Effect",
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "move_typed_area",
+      "applies_to": "self",
+      "area": "water basin",
+      "distance_ft": 10,
+      "choice": "return_the_flow",
+      "label": "Return the Flow"
+     }
+    ]
+   },
+   {
+    "label": "Move an Ally",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "applies_to": "ally",
+      "states": [
+       "near water basin",
+       "near court of the endless tide",
+       "near flood the battlefield",
+       "near when the sea forgets the shore"
+      ],
+      "effects": [
+       {
+        "type": "movement",
+        "distance_ft": 10,
+        "no_opportunity_attacks": true,
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "WATER_BASE_SHAPE_CURRENT": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": {
+   "centered_on_self": false,
+   "shape": "square",
+   "size_ft": 10,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "7ef1b2520b51cbc4ae847fd503ecf3ae6005c6e2a2b610772d5f0646e43bc2ae": "hostile",
+     "06bff2859a4807ac7aa90334b53292e60211aca5f0c7186824e63734fe5d7232": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "Flowing Current (Water Source)",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "distance_ft": 10,
+      "duration": "concentration",
+      "difficult": "hostile",
+      "obscured": false,
+      "effect_slot": "shape_current_form",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Soaked",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         }
+        ]
+       }
+      ],
+      "name": "Flowing Current",
+      "mark": "Water Basin",
+      "at_once": "pb",
+      "profile": {
+       "counts_as": "water basin"
+      }
+     },
+     {
+      "type": "rider_targets",
+      "area_only": true,
+      "count": 1,
+      "minimum": 0,
+      "harmful": true,
+      "applies_to": "target",
+      "prompt": "Flowing Current: which creature does the Current drag?",
+      "cast_only": true,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "choose_effects",
+          "name": "Flowing Current",
+          "count": 1,
+          "result": "failed its save",
+          "options": [
+           {
+            "label": "Push 10 ft",
+            "effects": [
+             {
+              "type": "forced_movement",
+              "applies_to": "target",
+              "direction": "away",
+              "distance_ft": 10
+             }
+            ]
+           },
+           {
+            "label": "Pull 10 ft",
+            "effects": [
+             {
+              "type": "forced_movement",
+              "applies_to": "target",
+              "direction": "toward",
+              "distance_ft": 10
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "cost": [],
+    "area": {
+     "shape": "line",
+     "size_ft": 20,
+     "width_ft": 5,
+     "centered_on_self": false,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "2b12cb1ba29b7d5b39e63ae6eeb6e18c3aa750016013ffe5c6cae36795921afc": "hostile",
+       "cf17011644b9f258b430b6f169dbaf270c060343ceb2e302e658a2f45555d1be": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": true,
+       "self": false
+      }
+     }
+    }
+   },
+   {
+    "label": "Mist Basin (Water Source)",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "distance_ft": 10,
+      "duration": "concentration",
+      "obscured": "light",
+      "difficult": false,
+      "effect_slot": "shape_current_form",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Soaked",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         }
+        ]
+       }
+      ],
+      "name": "Mist Basin",
+      "mark": "Water Basin",
+      "at_once": "pb",
+      "profile": {
+       "counts_as": "water basin"
+      }
+     }
+    ],
+    "cost": []
+   },
+   {
+    "label": "Cleansing Basin (Water Source)",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "distance_ft": 10,
+      "duration": "concentration",
+      "obscured": false,
+      "difficult": false,
+      "effect_slot": "shape_current_form",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "ally",
+        "per_round": true,
+        "effects": [
+         {
+          "type": "choose_effects",
+          "name": "Cleansing Basin",
+          "count": 1,
+          "result": "stands in the Basin",
+          "allow_decline": true,
+          "options": [
+           {
+            "label": "End Soaked",
+            "effects": [
+             {
+              "type": "spend_mark",
+              "mark": "Soaked",
+              "applies_to": "target"
+             }
+            ]
+           },
+           {
+            "label": "Put out flames",
+            "effects": [
+             {
+              "type": "end_effect",
+              "applies_to": "target",
+              "conditions": [
+               "burning"
+              ],
+              "select": "any",
+              "count": 1
+             }
+            ]
+           },
+           {
+            "label": "Advantage on the next save against poison, disease, smoke or heat",
+            "effects": [
+             {
+              "type": "advantage",
+              "applies_to": "target",
+              "on": "next save vs Poisoned, disease, smoke, heat, or mundane contamination",
+              "duration": "until_start_of_next_turn",
+              "expires_on": "START_OF_TARGET_NEXT_TURN",
+              "roll_target": {
+               "kind": "save",
+               "next": true,
+               "against": [
+                "poisoned",
+                "disease",
+                "smoke",
+                "heat",
+                "contamination"
+               ]
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "name": "Cleansing Basin",
+      "mark": "Water Basin",
+      "at_once": "pb",
+      "profile": {
+       "counts_as": "water basin"
+      }
+     }
+    ],
+    "cost": []
+   },
+   {
+    "label": "Pressure Basin (Water Source)",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "distance_ft": 10,
+      "duration": "concentration",
+      "obscured": false,
+      "difficult": false,
+      "effect_slot": "shape_current_form",
+      "keep_inferred_triggers": true,
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "first_each_round": true,
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "distance_ft": 0,
+          "on_fail": [
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "flat": -10,
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           }
+          ],
+          "on_success": []
+         },
+         {
+          "type": "mark",
+          "mark": "Soaked",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         }
+        ]
+       }
+      ],
+      "name": "Pressure Basin",
+      "mark": "Water Basin",
+      "at_once": "pb",
+      "profile": {
+       "counts_as": "water basin"
+      }
+     }
+    ],
+    "cost": []
+   },
+   {
+    "label": "Flowing Current",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "distance_ft": 10,
+      "duration": "concentration",
+      "difficult": "hostile",
+      "obscured": false,
+      "effect_slot": "shape_current_form",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Soaked",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         }
+        ]
+       }
+      ],
+      "name": "Flowing Current",
+      "mark": "Water Basin",
+      "at_once": "pb",
+      "profile": {
+       "counts_as": "water basin"
+      }
+     },
+     {
+      "type": "rider_targets",
+      "area_only": true,
+      "count": 1,
+      "minimum": 0,
+      "harmful": true,
+      "applies_to": "target",
+      "prompt": "Flowing Current: which creature does the Current drag?",
+      "cast_only": true,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "choose_effects",
+          "name": "Flowing Current",
+          "count": 1,
+          "result": "failed its save",
+          "options": [
+           {
+            "label": "Push 10 ft",
+            "effects": [
+             {
+              "type": "forced_movement",
+              "applies_to": "target",
+              "direction": "away",
+              "distance_ft": 10
+             }
+            ]
+           },
+           {
+            "label": "Pull 10 ft",
+            "effects": [
+             {
+              "type": "forced_movement",
+              "applies_to": "target",
+              "direction": "toward",
+              "distance_ft": 10
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "area": {
+     "shape": "line",
+     "size_ft": 20,
+     "width_ft": 5,
+     "centered_on_self": false,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "2b12cb1ba29b7d5b39e63ae6eeb6e18c3aa750016013ffe5c6cae36795921afc": "hostile",
+       "cf17011644b9f258b430b6f169dbaf270c060343ceb2e302e658a2f45555d1be": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": true,
+       "self": false
+      }
+     }
+    }
+   },
+   {
+    "label": "Mist Basin",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "distance_ft": 10,
+      "duration": "concentration",
+      "obscured": "light",
+      "difficult": false,
+      "effect_slot": "shape_current_form",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Soaked",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         }
+        ]
+       }
+      ],
+      "name": "Mist Basin",
+      "mark": "Water Basin",
+      "at_once": "pb",
+      "profile": {
+       "counts_as": "water basin"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Cleansing Basin",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "distance_ft": 10,
+      "duration": "concentration",
+      "obscured": false,
+      "difficult": false,
+      "effect_slot": "shape_current_form",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "ally",
+        "per_round": true,
+        "effects": [
+         {
+          "type": "choose_effects",
+          "name": "Cleansing Basin",
+          "count": 1,
+          "result": "stands in the Basin",
+          "allow_decline": true,
+          "options": [
+           {
+            "label": "End Soaked",
+            "effects": [
+             {
+              "type": "spend_mark",
+              "mark": "Soaked",
+              "applies_to": "target"
+             }
+            ]
+           },
+           {
+            "label": "Put out flames",
+            "effects": [
+             {
+              "type": "end_effect",
+              "applies_to": "target",
+              "conditions": [
+               "burning"
+              ],
+              "select": "any",
+              "count": 1
+             }
+            ]
+           },
+           {
+            "label": "Advantage on the next save against poison, disease, smoke or heat",
+            "effects": [
+             {
+              "type": "advantage",
+              "applies_to": "target",
+              "on": "next save vs Poisoned, disease, smoke, heat, or mundane contamination",
+              "duration": "until_start_of_next_turn",
+              "expires_on": "START_OF_TARGET_NEXT_TURN",
+              "roll_target": {
+               "kind": "save",
+               "next": true,
+               "against": [
+                "poisoned",
+                "disease",
+                "smoke",
+                "heat",
+                "contamination"
+               ]
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "name": "Cleansing Basin",
+      "mark": "Water Basin",
+      "at_once": "pb",
+      "profile": {
+       "counts_as": "water basin"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Pressure Basin",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "distance_ft": 10,
+      "duration": "concentration",
+      "obscured": false,
+      "difficult": false,
+      "effect_slot": "shape_current_form",
+      "keep_inferred_triggers": true,
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "first_each_round": true,
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "distance_ft": 0,
+          "on_fail": [
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "flat": -10,
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           }
+          ],
+          "on_success": []
+         },
+         {
+          "type": "mark",
+          "mark": "Soaked",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         }
+        ]
+       }
+      ],
+      "name": "Pressure Basin",
+      "mark": "Water Basin",
+      "at_once": "pb",
+      "profile": {
+       "counts_as": "water basin"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "WATER_BASE_WATER_INITIATION": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When you first gain the Water aspect"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "WATER_BASE_WATER_LASH": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature or object"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "bludgeoning",
+       "cold",
+       "slashing"
+      ],
+      "duration": "instant",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "rider_menu",
+      "id": "drenching_pull",
+      "count": 1,
+      "label": "Drenching Pull",
+      "options": [
+       {
+        "id": "away",
+        "label": "Push 5 feet away",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "away",
+          "distance_ft": 5,
+          "duration": "instant"
+         }
+        ]
+       },
+       {
+        "id": "toward",
+        "label": "Pull 5 feet closer",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "toward",
+          "distance_ft": 5,
+          "duration": "instant"
+         }
+        ]
+       }
+      ],
+      "effect_slot": "drenching_pull"
+     },
+     {
+      "type": "mark",
+      "mark": "Soaked",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ],
+    "on_miss": [],
+    "object_target": "any"
+   }
+  ]
+ },
+ "tianxia.talent.water.an_ocean_in_a_sleeve": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "kind": "enemy",
+   "requires_mark": "Soaked"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "forced_moved",
+    "by": "self",
+    "on": "enemy",
+    "of": [
+     "WATER_BASE_WATER_LASH"
+    ],
+    "while": "sleeve_lash",
+    "subject": "inside sleeve",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 10
+      },
+      "damage_types": [
+       "bludgeoning"
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "choose": false,
+      "range_ft": 0,
+      "bearing_mark": "Sleeve Bearer",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "sides": 10
+        },
+        "damage_types": [
+         "bludgeoning"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "mark",
+    "applies_to": "target",
+    "mark": "Sleeve Bearer",
+    "duration": {
+     "kind": "concentration"
+    }
+   },
+   {
+    "type": "zone",
+    "zone_spec": {
+     "center": "target",
+     "anchor_id": "target",
+     "shape": "square",
+     "size_ft": 10,
+     "name": "Pressure Basin",
+     "mark": "Water Basin",
+     "profile": {
+      "counts_as": [
+       "water basin",
+       "sleeve"
+      ]
+     },
+     "duration": {
+      "kind": "minutes",
+      "amount": 1,
+      "concentration": true
+     },
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "first_each_round": true,
+       "effects": [
+        {
+         "type": "save",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -10,
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "type": "mark",
+         "mark": "Soaked",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "state",
+    "name": "sleeve_lash",
+    "applies_to": "self",
+    "duration": "special",
+    "label": "Sleeve Lash"
+   },
+   {
+    "type": "cast_technique",
+    "name": "Sleeve Lash",
+    "of": [
+     "WATER_BASE_WATER_LASH"
+    ],
+    "paid": true,
+    "from": "target"
+   },
+   {
+    "type": "end_effect",
+    "applies_to": "self",
+    "conditions": [
+     "state.sleeve_lash"
+    ],
+    "select": "any"
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "self": "standing sleeve",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "choose": false,
+      "bearing_mark": "Sleeve Bearer",
+      "range_ft": 0,
+      "effects": [
+       {
+        "type": "state",
+        "name": "sleeve_lash",
+        "applies_to": "self",
+        "duration": "special",
+        "label": "Sleeve Lash"
+       },
+       {
+        "type": "cast_technique",
+        "name": "Sleeve Lash",
+        "of": [
+         "WATER_BASE_WATER_LASH"
+        ],
+        "paid": true,
+        "from": "target"
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "self",
+        "conditions": [
+         "state.sleeve_lash"
+        ],
+        "select": "any"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "WATER_BASE_WATER_LASH"
+    ],
+    "while": "sleeve_lash",
+    "aim": {
+     "requires_state": "not marked Sleeve Bearer"
+    },
+    "rows": {
+     "attack": {
+      "on_hit": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "direction": "toward_mark",
+        "mark": "Sleeve Bearer",
+        "mark_within_ft": 65,
+        "distance_ft": 30
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.water.cleansing_water_action_30_ft_0_cp": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "End Poisoned",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "ally",
+      "condition": "poisoned",
+      "duration": "instant"
+     }
+    ]
+   },
+   {
+    "label": "End Blinded",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "ally",
+      "condition": "blinded",
+      "duration": "instant"
+     }
+    ]
+   },
+   {
+    "label": "Put out fire",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "ally",
+      "condition": "burning",
+      "duration": "instant"
+     }
+    ]
+   },
+   {
+    "label": "Steady the next Constitution save",
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "ally",
+      "on": "its next Constitution saving throw",
+      "duration": "until_end_of_your_next_turn",
+      "roll_target": {
+       "kind": "save",
+       "next": true,
+       "abilities": [
+        "CON"
+       ],
+       "against": [],
+       "inside": {
+        "saves": [
+         "CON"
+        ]
+       },
+       "preview": {
+        "kind": "save",
+        "group": "constitution saving throws"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.water.core_oceanic_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.water.core_oceanic_arts#river_cuts_the_gate": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "object_damage",
+    "attack_roll": false,
+    "dice": {
+     "count": 8,
+     "count_formula": null,
+     "sides": 10,
+     "bonus": null,
+     "bonus_formula": null
+    },
+    "damage_types": [
+     "slashing",
+     "bludgeoning"
+    ],
+    "ignore_resistance": true,
+    "then": [
+     {
+      "type": "object_mark",
+      "applies_to": "object",
+      "mark": "Scouring Erosion",
+      "doubles": "water"
+     }
+    ]
+   },
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "target",
+      "amount": -2,
+      "duration": "until_end_of_your_next_turn"
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.water.core_oceanic_arts#sacred_spring": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.water.core_oceanic_arts#ten_thousand_returning_streams": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "count": "pb",
+    "who": "ally",
+    "range_ft": 60,
+    "automatic_recipients": "allies",
+    "choice_name": "Ten Thousand Returning Streams",
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 8
+      },
+      "formula": "key_ability_modifier",
+      "duration": "instant"
+     },
+     {
+      "type": "movement",
+      "applies_to": "target",
+      "distance_ft": 15,
+      "duration": "instant",
+      "no_opportunity_attacks": true
+     }
+    ],
+    "in_my_zone": "beside"
+   }
+  ]
+ },
+ "tianxia.talent.water.core_oceanic_arts#tidal_wave": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "cone",
+   "size_ft": 60,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "60-Foot Cone",
+    "area": {
+     "shape": "cone",
+     "size_ft": 60,
+     "centered_on_self": true,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "e03e1dbe8275d90cdfc6cd03d14239bf29c2af775c312efd4b078b6c2497d46c": "hostile"
+      },
+      "cues": {
+       "enemy": false,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "creatures_in_area",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 7,
+         "sides": 8
+        },
+        "damage_types": [
+         "bludgeoning"
+        ]
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "direction": "away",
+        "distance_ft": 20
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "prone"
+       },
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Soaked",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Surging Wall",
+    "area": {
+     "shape": "line",
+     "size_ft": 40,
+     "width_ft": 20,
+     "centered_on_self": true,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "e03e1dbe8275d90cdfc6cd03d14239bf29c2af775c312efd4b078b6c2497d46c": "hostile"
+      },
+      "cues": {
+       "enemy": false,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "creatures_in_area",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 7,
+         "sides": 8
+        },
+        "damage_types": [
+         "bludgeoning"
+        ]
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "direction": "away",
+        "distance_ft": 20
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "prone"
+       },
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Soaked",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.water.core_oceanic_arts#water_clone": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [],
+  "answers": [
+   {
+    "name": "Water Clone: splash",
+    "free": true,
+    "optional": true,
+    "activation": {
+     "economy": "no_action",
+     "trigger": "An attack hits you while your Water Clone stands",
+     "trigger_reading": {
+      "kind": "hit",
+      "range_ft": 1000,
+      "where": {
+       "near_summon": {
+        "summon": "water_clone",
+        "within_ft": 500
+       }
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "self",
+      "flat": 9999
+     },
+     {
+      "type": "on_summon",
+      "summon": "water_clone",
+      "within_ft": 500,
+      "ends": true,
+      "effects": [
+       {
+        "type": "zone",
+        "name": "Water Basin",
+        "applies_to": "target",
+        "center": "target",
+        "area": {
+         "part_of": "WATER_BASE_SHAPE_CURRENT",
+         "part": [
+          "area"
+         ]
+        },
+        "duration": "one_minute",
+        "at_once": "pb",
+        "triggers": {
+         "part_of": "WATER_BASE_SHAPE_CURRENT",
+         "part": [
+          "options",
+          1,
+          "effects",
+          0,
+          "triggers"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "type": "end_concentration"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.water.core_oceanic_arts#whirlpool_prison": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 15,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "f5bb07885131774a28a1250314c85444a0ab523ff4128886fb6fd88a278e9f3f": "hostile",
+     "3eb09b6027cf5877071190873494aab2c0cd50462daee4206443f8ef3617cfa8": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "direction": "toward",
+      "distance_ft": 15
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "restrained",
+      "duration": "concentration"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "silenced",
+      "duration": "concentration"
+     }
+    ],
+    "on_success": []
+   },
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "toward",
+          "distance_ft": 15
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "restrained",
+          "duration": "concentration"
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "silenced",
+          "duration": "concentration"
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 4,
+           "sides": 8
+          },
+          "damage_types": [
+           "bludgeoning"
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "end_effect",
+          "applies_to": "target",
+          "conditions": [
+           "restrained",
+           "silenced"
+          ],
+          "select": "any",
+          "count": "all"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.water.court_of_the_endless_tide_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "63b2bba53402ed7b010350c1c5351b3ddcb1e0d06320189e32e8adb5629fd2eb": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "Court of the Endless Tide",
+    "distance_ft": 60,
+    "duration": "concentration",
+    "follows_owner": true,
+    "difficult": "hostile",
+    "visual": {
+     "material": "water"
+    },
+    "inside": [
+     {
+      "id": "court_of_the_endless_tide",
+      "who": "ally",
+      "name": "Court of the Endless Tide",
+      "reading": "Allies inside have +10 ft Speed and Resistance to Fire.",
+      "modifiers": [
+       {
+        "field": "speed_ft",
+        "operation": "ADD",
+        "value": 10
+       },
+       {
+        "field": "damage_resistance",
+        "value": "FIRE"
+       }
+      ]
+     }
+    ],
+    "triggers": [
+     {
+      "on": [
+       "enter"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Soaked",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ]
+     },
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Soaked",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       },
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "bludgeoning",
+           "cold"
+          ]
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "court_of_endless_tide",
+    "duration": "concentration",
+    "cast_only": true,
+    "free_use": [
+     {
+      "of": [
+       "Return the Flow"
+      ],
+      "once": "turn"
+     }
+    ],
+    "range_for": {
+     "WATER_BASE_WATER_LASH": 120
+    }
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "WATER_BASE_SHAPE_CURRENT"
+    ],
+    "while": "court_of_endless_tide",
+    "set": {
+     "options": [
+      {
+       "label": "Flowing Current (Water Source)",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "distance_ft": 10,
+         "duration": "concentration",
+         "difficult": "hostile",
+         "obscured": false,
+         "effect_slot": "shape_current_form",
+         "triggers": [
+          {
+           "on": [
+            "enter",
+            "start"
+           ],
+           "who": "hostile",
+           "effects": [
+            {
+             "type": "mark",
+             "mark": "Soaked",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_your_next_turn"
+             }
+            }
+           ]
+          }
+         ],
+         "name": "Flowing Current",
+         "mark": "Water Basin",
+         "at_once": "pb+1",
+         "profile": {
+          "counts_as": "water basin"
+         }
+        },
+        {
+         "type": "rider_targets",
+         "area_only": true,
+         "count": 1,
+         "minimum": 0,
+         "harmful": true,
+         "applies_to": "target",
+         "prompt": "Flowing Current: which creature does the Current drag?",
+         "cast_only": true,
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "choose_effects",
+             "name": "Flowing Current",
+             "count": 1,
+             "result": "failed its save",
+             "options": [
+              {
+               "label": "Push 10 ft",
+               "effects": [
+                {
+                 "type": "forced_movement",
+                 "applies_to": "target",
+                 "direction": "away",
+                 "distance_ft": 10
+                }
+               ]
+              },
+              {
+               "label": "Pull 10 ft",
+               "effects": [
+                {
+                 "type": "forced_movement",
+                 "applies_to": "target",
+                 "direction": "toward",
+                 "distance_ft": 10
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "cost": []
+      },
+      {
+       "label": "Mist Basin (Water Source)",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "distance_ft": 10,
+         "duration": "concentration",
+         "obscured": "light",
+         "difficult": false,
+         "effect_slot": "shape_current_form",
+         "triggers": [
+          {
+           "on": [
+            "enter",
+            "start"
+           ],
+           "who": "hostile",
+           "effects": [
+            {
+             "type": "mark",
+             "mark": "Soaked",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_your_next_turn"
+             }
+            }
+           ]
+          }
+         ],
+         "name": "Mist Basin",
+         "mark": "Water Basin",
+         "at_once": "pb+1",
+         "profile": {
+          "counts_as": "water basin"
+         }
+        }
+       ],
+       "cost": []
+      },
+      {
+       "label": "Cleansing Basin (Water Source)",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "distance_ft": 10,
+         "duration": "concentration",
+         "obscured": false,
+         "difficult": false,
+         "effect_slot": "shape_current_form",
+         "triggers": [
+          {
+           "on": [
+            "enter",
+            "start"
+           ],
+           "who": "ally",
+           "per_round": true,
+           "effects": [
+            {
+             "type": "choose_effects",
+             "name": "Cleansing Basin",
+             "count": 1,
+             "result": "stands in the Basin",
+             "allow_decline": true,
+             "options": [
+              {
+               "label": "End Soaked",
+               "effects": [
+                {
+                 "type": "spend_mark",
+                 "mark": "Soaked",
+                 "applies_to": "target"
+                }
+               ]
+              },
+              {
+               "label": "Put out flames",
+               "effects": [
+                {
+                 "type": "end_effect",
+                 "applies_to": "target",
+                 "conditions": [
+                  "burning"
+                 ],
+                 "select": "any",
+                 "count": 1
+                }
+               ]
+              },
+              {
+               "label": "Advantage on the next save against poison, disease, smoke or heat",
+               "effects": [
+                {
+                 "type": "advantage",
+                 "applies_to": "target",
+                 "on": "next save vs Poisoned, disease, smoke, heat, or mundane contamination",
+                 "duration": "until_start_of_next_turn",
+                 "expires_on": "START_OF_TARGET_NEXT_TURN",
+                 "roll_target": {
+                  "kind": "save",
+                  "next": true,
+                  "against": [
+                   "poisoned",
+                   "disease",
+                   "smoke",
+                   "heat",
+                   "contamination"
+                  ]
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "name": "Cleansing Basin",
+         "mark": "Water Basin",
+         "at_once": "pb+1",
+         "profile": {
+          "counts_as": "water basin"
+         }
+        }
+       ],
+       "cost": []
+      },
+      {
+       "label": "Pressure Basin (Water Source)",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "distance_ft": 10,
+         "duration": "concentration",
+         "obscured": false,
+         "difficult": false,
+         "effect_slot": "shape_current_form",
+         "keep_inferred_triggers": true,
+         "triggers": [
+          {
+           "on": [
+            "enter",
+            "start"
+           ],
+           "who": "hostile",
+           "first_each_round": true,
+           "effects": [
+            {
+             "type": "save",
+             "ability": "str",
+             "dc": "technique_save_dc",
+             "applies_to": "target",
+             "distance_ft": 0,
+             "on_fail": [
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "flat": -10,
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ],
+             "on_success": []
+            },
+            {
+             "type": "mark",
+             "mark": "Soaked",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_your_next_turn"
+             }
+            }
+           ]
+          }
+         ],
+         "name": "Pressure Basin",
+         "mark": "Water Basin",
+         "at_once": "pb+1",
+         "profile": {
+          "counts_as": "water basin"
+         }
+        }
+       ],
+       "cost": []
+      },
+      {
+       "label": "Flowing Current",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "distance_ft": 10,
+         "duration": "concentration",
+         "difficult": "hostile",
+         "obscured": false,
+         "effect_slot": "shape_current_form",
+         "triggers": [
+          {
+           "on": [
+            "enter",
+            "start"
+           ],
+           "who": "hostile",
+           "effects": [
+            {
+             "type": "mark",
+             "mark": "Soaked",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_your_next_turn"
+             }
+            }
+           ]
+          }
+         ],
+         "name": "Flowing Current",
+         "mark": "Water Basin",
+         "at_once": "pb+1",
+         "profile": {
+          "counts_as": "water basin"
+         }
+        },
+        {
+         "type": "rider_targets",
+         "area_only": true,
+         "count": 1,
+         "minimum": 0,
+         "harmful": true,
+         "applies_to": "target",
+         "prompt": "Flowing Current: which creature does the Current drag?",
+         "cast_only": true,
+         "effects": [
+          {
+           "type": "save",
+           "ability": "str",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "choose_effects",
+             "name": "Flowing Current",
+             "count": 1,
+             "result": "failed its save",
+             "options": [
+              {
+               "label": "Push 10 ft",
+               "effects": [
+                {
+                 "type": "forced_movement",
+                 "applies_to": "target",
+                 "direction": "away",
+                 "distance_ft": 10
+                }
+               ]
+              },
+              {
+               "label": "Pull 10 ft",
+               "effects": [
+                {
+                 "type": "forced_movement",
+                 "applies_to": "target",
+                 "direction": "toward",
+                 "distance_ft": 10
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Mist Basin",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "distance_ft": 10,
+         "duration": "concentration",
+         "obscured": "light",
+         "difficult": false,
+         "effect_slot": "shape_current_form",
+         "triggers": [
+          {
+           "on": [
+            "enter",
+            "start"
+           ],
+           "who": "hostile",
+           "effects": [
+            {
+             "type": "mark",
+             "mark": "Soaked",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_your_next_turn"
+             }
+            }
+           ]
+          }
+         ],
+         "name": "Mist Basin",
+         "mark": "Water Basin",
+         "at_once": "pb+1",
+         "profile": {
+          "counts_as": "water basin"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Cleansing Basin",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "distance_ft": 10,
+         "duration": "concentration",
+         "obscured": false,
+         "difficult": false,
+         "effect_slot": "shape_current_form",
+         "triggers": [
+          {
+           "on": [
+            "enter",
+            "start"
+           ],
+           "who": "ally",
+           "per_round": true,
+           "effects": [
+            {
+             "type": "choose_effects",
+             "name": "Cleansing Basin",
+             "count": 1,
+             "result": "stands in the Basin",
+             "allow_decline": true,
+             "options": [
+              {
+               "label": "End Soaked",
+               "effects": [
+                {
+                 "type": "spend_mark",
+                 "mark": "Soaked",
+                 "applies_to": "target"
+                }
+               ]
+              },
+              {
+               "label": "Put out flames",
+               "effects": [
+                {
+                 "type": "end_effect",
+                 "applies_to": "target",
+                 "conditions": [
+                  "burning"
+                 ],
+                 "select": "any",
+                 "count": 1
+                }
+               ]
+              },
+              {
+               "label": "Advantage on the next save against poison, disease, smoke or heat",
+               "effects": [
+                {
+                 "type": "advantage",
+                 "applies_to": "target",
+                 "on": "next save vs Poisoned, disease, smoke, heat, or mundane contamination",
+                 "duration": "until_start_of_next_turn",
+                 "expires_on": "START_OF_TARGET_NEXT_TURN",
+                 "roll_target": {
+                  "kind": "save",
+                  "next": true,
+                  "against": [
+                   "poisoned",
+                   "disease",
+                   "smoke",
+                   "heat",
+                   "contamination"
+                  ]
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "name": "Cleansing Basin",
+         "mark": "Water Basin",
+         "at_once": "pb+1",
+         "profile": {
+          "counts_as": "water basin"
+         }
+        }
+       ]
+      },
+      {
+       "label": "Pressure Basin",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "distance_ft": 10,
+         "duration": "concentration",
+         "obscured": false,
+         "difficult": false,
+         "effect_slot": "shape_current_form",
+         "keep_inferred_triggers": true,
+         "triggers": [
+          {
+           "on": [
+            "enter",
+            "start"
+           ],
+           "who": "hostile",
+           "first_each_round": true,
+           "effects": [
+            {
+             "type": "save",
+             "ability": "str",
+             "dc": "technique_save_dc",
+             "applies_to": "target",
+             "distance_ft": 0,
+             "on_fail": [
+              {
+               "type": "speed",
+               "applies_to": "target",
+               "flat": -10,
+               "duration": "until_start_of_next_turn",
+               "expires_on": "START_OF_TARGET_NEXT_TURN"
+              }
+             ],
+             "on_success": []
+            },
+            {
+             "type": "mark",
+             "mark": "Soaked",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_your_next_turn"
+             }
+            }
+           ]
+          }
+         ],
+         "name": "Pressure Basin",
+         "mark": "Water Basin",
+         "at_once": "pb+1",
+         "profile": {
+          "counts_as": "water basin"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.water.cutting_current_pressure_0_cp_on_water_hit": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "own_hit",
+    "where": {
+     "aspects": [
+      "tianxia.aspect.water"
+     ]
+    }
+   }
+  },
+  "cost": [],
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "extra_damage",
+    "applies_to": "target",
+    "dice": {
+     "count": 1,
+     "sides": 8
+    },
+    "dice_by_cl": [
+     [
+      1,
+      10,
+      1,
+      8
+     ],
+     [
+      11,
+      40,
+      2,
+      8
+     ]
+    ],
+    "damage_types": [
+     "slashing"
+    ],
+    "on_hit_bonus": null
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.water.flowing_step_current": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "WATER_BASE_RETURN_THE_FLOW"
+    ],
+    "options": [
+     {
+      "label": "Flow Yourself",
+      "range": {
+       "kind": "self"
+      },
+      "effects": [
+       {
+        "type": "extra_targets",
+        "who": "hostile",
+        "count": "any",
+        "range_ft": 60,
+        "requires_condition": "soaked",
+        "prefer": "all_hostile",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "no_opportunity_attacks",
+          "applies_to": "target",
+          "on": "against you",
+          "expires_on": "END_OF_CURRENT_TURN"
+         }
+        ]
+       },
+       {
+        "type": "movement",
+        "distance_ft": 10,
+        "applies_to": "self"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "of": [
+     "WATER_BASE_SHAPE_CURRENT"
+    ],
+    "zone": {
+     "inside": [
+      {
+       "id": "flowing_step",
+       "who": "self",
+       "name": "Flowing Step",
+       "reading": "You stand up from Prone for 0 feet of movement here.",
+       "speeds": {
+        "passive_traits": [
+         {
+          "kind": "standing_cost",
+          "cost_ft": 0
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.water.living_current_water_pressure": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "tianxia.talent.water.living_current_water_pressure#crushing_current": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "dice": {
+       "count": 4,
+       "sides": 8
+      },
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "restrained",
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "duration": "instant"
+     }
+    ],
+    "applies_to": "target"
+   }
+  ],
+  "target": {
+   "requires_mark": "Soaked",
+   "text": "1 Soaked foe or enemy in your Basin"
+  }
+ },
+ "tianxia.talent.water.living_current_water_pressure#drown_the_flame": {
+  "activation": {
+   "economy": "reaction",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "A creature within 60 feet uses a Fire ability",
+   "trigger_reading": {
+    "kind": "technique_used",
+    "range_ft": 60,
+    "where": {
+     "aspects": [
+      "tianxia.aspect.fire"
+     ],
+     "by": "enemy"
+    }
+   }
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "counter_technique"
+   },
+   {
+    "type": "damage",
+    "applies_to": "target",
+    "dice": {
+     "count": 4,
+     "sides": 8
+    },
+    "damage_types": [
+     "fire"
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "WATER_BASE_SHAPE_CURRENT"
+    ],
+    "zone": {
+     "dispels": {
+      "type": "end_areas",
+      "kinds": [
+       "fire"
+      ],
+      "hostile": true,
+      "spares_secret": true,
+      "check": {
+       "name": "Cultivation Check"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.water.living_current_water_pressure#living_current": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "WATER_BASE_WATER_LASH"
+    ],
+    "effects": [
+     {
+      "type": "origin_choice",
+      "mark": "Water Basin",
+      "reach_ft": 60
+     }
+    ]
+   },
+   {
+    "of": [
+     "WATER_BASE_RETURN_THE_FLOW"
+    ],
+    "plus_ft": 10,
+    "plus_ft_to": [
+     "move_typed_area"
+    ]
+   },
+   {
+    "of": [
+     "WATER_BASE_SHAPE_CURRENT"
+    ],
+    "zone": {
+     "at_once": "pb+1"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.water.living_current_water_pressure#mirror_water_reply": {
+  "activation": {
+   "economy": "reaction",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "Reflect a ranged spell/projectile off a water mirror (opposed Cultivation Check), push/shift a missed foe or protected ally 10 feet, or Soak the attacker for Advantage on the next hit",
+   "trigger_events": [
+    {
+     "includes_self": true,
+     "kind": "ally_missed"
+    }
+   ],
+   "trigger_qualifiers": {
+    "includes_self": true,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": null,
+    "reactor_hears": false,
+    "requires_resource": null,
+    "requires_zone_los": null
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "choose_effects",
+    "name": "Mirror-Water Reply",
+    "count": 1,
+    "options": [
+     {
+      "label": "Move the missed foe 10 feet",
+      "effects": [
+       {
+        "type": "movement",
+        "applies_to": "target",
+        "distance_ft": 10,
+        "forced": true,
+        "no_opportunity_attacks": true
+       }
+      ]
+     },
+     {
+      "label": "Move the protected creature 10 feet",
+      "effects": [
+       {
+        "type": "movement",
+        "applies_to": "ally",
+        "distance_ft": 10,
+        "no_opportunity_attacks": true
+       }
+      ]
+     },
+     {
+      "label": "Soak the attacker",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Soaked",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       },
+       {
+        "type": "advantage",
+        "applies_to": "target",
+        "on": "the next attack against it",
+        "roll_target": {
+         "kind": "incoming_attack",
+         "next": true
+        },
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Mirror-Water Reply: Reflect",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "activation": {
+     "economy": "reaction",
+     "trigger": "You or an ally is the target of a ranged attack",
+     "trigger_reading": {
+      "kind": "ally_attacked",
+      "includes_self": true,
+      "allies": true,
+      "ranged_only": true,
+      "range_ft": 60
+     }
+    },
+    "effects": [
+     {
+      "type": "negate_attack",
+      "contest": "check",
+      "turned_back": true
+     }
+    ]
+   },
+   {
+    "name": "Mirror-Water Reply: Reflect a Technique",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A ranged technique is aimed at you or an ally alone",
+     "trigger_reading": {
+      "kind": "technique_targets",
+      "includes_self": true,
+      "allies": true,
+      "range_ft": 60,
+      "where": {
+       "alone": true,
+       "melee": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "counter_technique",
+      "turned_back": true,
+      "answers_hostile": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.water.living_current_water_pressure#pressure_lance": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 90,
+   "width_ft": 5,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "cfe63ff3b0b3f0ac8d9f6be91347c4d7c9aa88b53822037e36ca718090623148": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "piercing",
+       "bludgeoning"
+      ],
+      "formula": "none",
+      "flat": 0,
+      "dice": {
+       "count": 5,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "dice_by_cl": [
+       [
+        1,
+        10,
+        5,
+        8
+       ],
+       [
+        11,
+        16,
+        7,
+        8
+       ],
+       [
+        17,
+        40,
+        9,
+        8
+       ]
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ],
+    "applies_to": "creatures_in_area"
+   }
+  ]
+ },
+ "tianxia.talent.water.living_current_water_pressure#restorative_waters": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "healing",
+    "applies_to": "ally",
+    "dice": {
+     "count": 3,
+     "sides": 8
+    },
+    "dice_by_cl": [
+     [
+      1,
+      10,
+      3,
+      8
+     ],
+     [
+      11,
+      16,
+      5,
+      8
+     ],
+     [
+      17,
+      40,
+      7,
+      8
+     ]
+    ],
+    "formula": "key_ability_modifier",
+    "duration": "instant"
+   },
+   {
+    "type": "choose_effects",
+    "name": "Restorative Waters",
+    "count": 1,
+    "result": "is washed clean",
+    "options_from": {
+     "conditions": [
+      "poisoned",
+      "blinded",
+      "burning"
+     ],
+     "select": "any"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.water.living_current_water_pressure#river_passage": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 10
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": "any",
+    "range_ft": 60,
+    "exclude_self": false,
+    "choose": false,
+    "effects": [
+     {
+      "type": "ongoing",
+      "condition": "river_passage",
+      "condition_label": "River Passage: water is no Difficult Terrain",
+      "applies_to": "target",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      },
+      "rule": {
+       "terrain_immunity": {
+        "names": [
+         "water basin",
+         "flowing current",
+         "water"
+        ],
+        "owner": "any"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "self",
+   "text": "You and your allies"
+  }
+ },
+ "tianxia.talent.water.living_current_water_pressure#water_shield": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "Reaction when you/ally within 30 ft is hit",
+   "classification": {
+    "kinds": [
+     "ally_hit"
+    ],
+    "includes_self": true
+   }
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "ally",
+    "dice": {
+     "count": 2,
+     "sides": 8
+    },
+    "dice_by_cl": [
+     [
+      1,
+      10,
+      2,
+      8
+     ],
+     [
+      11,
+      16,
+      3,
+      8
+     ],
+     [
+      17,
+      40,
+      4,
+      8
+     ]
+    ],
+    "formula": "key_ability_modifier"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "ally",
+    "damage_types": [
+     "fire"
+    ],
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "if_adjacent",
+    "effects": [
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 10,
+      "direction": "away"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.water.living_current_water_pressure#water_whip": {
+  "activation": {
+   "economy": "bonus_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 6
+      },
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "slashing",
+       "bludgeoning"
+      ]
+     },
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "distance_ft": 0,
+      "on_fail": [
+       {
+        "type": "rider_menu",
+        "id": "water_whip",
+        "count": 1,
+        "label": "Water Whip",
+        "options": [
+         {
+          "id": "prone",
+          "label": "Knock Prone",
+          "effects": [
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "prone"
+           }
+          ]
+         },
+         {
+          "id": "pull",
+          "label": "Pull 15 feet",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "direction": "toward",
+            "distance_ft": 15,
+            "duration": "instant"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_success": []
+     }
+    ],
+    "on_miss": []
+   }
+  ]
+ },
+ "tianxia.talent.water.mist_veil_action_60_ft_15_ft_radius_conc_1_min_1_cp": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 15,
+   "centered_on_self": false
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "From a Basin",
+    "area": {
+     "shape": "sphere",
+     "size_ft": 15,
+     "centered_on_self": false,
+     "on_own": "water basin"
+    },
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "duration": "concentration",
+      "obscured": "light",
+      "owner_sees": true,
+      "name": "Mist Veil",
+      "second_area": {
+       "size_ft": 5,
+       "shape": "sphere",
+       "at_middle": true,
+       "each": {
+        "obscured": "heavy",
+        "name": "Mist Veil (middle)"
+       }
+      }
+     },
+     {
+      "type": "change_ground",
+      "from": "water basin"
+     }
+    ]
+   },
+   {
+    "label": "From open water",
+    "needs": [
+     "natural 60 water"
+    ],
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "duration": "concentration",
+      "obscured": "light",
+      "owner_sees": true,
+      "name": "Mist Veil",
+      "second_area": {
+       "size_ft": 5,
+       "shape": "sphere",
+       "at_middle": true,
+       "each": {
+        "obscured": "heavy",
+        "name": "Mist Veil (middle)"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.water.ocean_sovereign_incarnation_tidal_architect_apex": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "ocean_sovereign_incarnation",
+    "duration": "one_minute",
+    "cast_only": true
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "damage_types": [
+     "fire",
+     "cold"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "condition",
+    "applies_to": "self",
+    "condition": "ocean_sovereign_incarnation_body",
+    "condition_data": {
+     "swim_speed_ft": 80,
+     "rule": {
+      "unprovoking": true,
+      "firm_ground": [
+       "water"
+      ]
+     },
+     "passive_traits": [
+      {
+       "kind": "movement_speed_grant",
+       "mode": "climb",
+       "basis": 50
+      }
+     ],
+     "label": "Ocean-Sovereign: Swim 80 feet; surfs 50 feet over ground, walls and water; no Opportunity Attacks"
+    },
+    "duration": "one_minute"
+   },
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "becomes": 50,
+    "raises": true,
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "ocean_lash_a_Basin",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "label": "Ocean-Sovereign: Water Lash may start from a Basin",
+    "lends_origin": {
+     "type": "origin_choice",
+     "area_source": "WATER_BASE_SHAPE_CURRENT",
+     "anywhere": true,
+     "of": [
+      "WATER_BASE_WATER_LASH"
+     ]
+    }
+   },
+   {
+    "type": "state",
+    "name": "ocean_lash_the_Tide",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "label": "Ocean-Sovereign: Water Lash may start from the Tide",
+    "lends_origin": {
+     "type": "origin_choice",
+     "area_source": "tianxia.talent.water.court_of_the_endless_tide_domain",
+     "anywhere": true,
+     "of": [
+      "WATER_BASE_WATER_LASH"
+     ]
+    }
+   },
+   {
+    "type": "state",
+    "name": "ocean_lash_open_water",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "label": "Ocean-Sovereign: Water Lash may start from open water",
+    "lends_origin": {
+     "type": "origin_choice",
+     "ground_ft": 300,
+     "natural": "water",
+     "of": [
+      "WATER_BASE_WATER_LASH"
+     ]
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "WATER_BASE_WATER_LASH"
+    ],
+    "while": "ocean_sovereign_incarnation",
+    "strike": {
+     "dice": [
+      5,
+      10
+     ],
+     "damage_types": [
+      "bludgeoning",
+      "cold",
+      "slashing"
+     ],
+     "attacks": 2
+    },
+    "set": {
+     "range": {
+      "kind": "feet",
+      "feet": 300
+     }
+    }
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger": "Once per round when hit by a physical attack",
+     "trigger_reading": {
+      "kind": "damaged",
+      "damage_types": [
+       "bludgeoning",
+       "piercing",
+       "slashing"
+      ],
+      "where": {
+       "while": "ocean_sovereign_incarnation"
+      }
+     }
+    },
+    "free": true,
+    "use_limit": "once_per_round",
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "half": true,
+      "applies_to": "self"
+     },
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 20,
+      "no_oa": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.water.pull_of_the_river_current": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Water Lash",
+   "requirement": null,
+   "trigger": "When your Water Lash hits"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Water Lash"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "group": "Current",
+   "precondition": "",
+   "effects": [],
+   "replaces_effect_slot": "drenching_pull",
+   "options": [
+    {
+     "label": "Push 10 ft (15 ft if Soaked)",
+     "effects": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "direction": "away",
+       "distance_ft": 10,
+       "duration": "instant"
+      },
+      {
+       "type": "if_marked",
+       "mark": "Soaked",
+       "at": "hit",
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "direction": "away",
+         "distance_ft": 5,
+         "duration": "instant"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Pull 10 ft (15 ft if Soaked)",
+     "effects": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "direction": "toward",
+       "distance_ft": 10,
+       "duration": "instant"
+      },
+      {
+       "type": "if_marked",
+       "mark": "Soaked",
+       "at": "hit",
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "direction": "toward",
+         "distance_ft": 5,
+         "duration": "instant"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.water.sovereign_oceanic_cataclysms": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.water.sovereign_oceanic_cataclysms#abyssal_pressure_seal": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 11,
+       "sides": 10
+      },
+      "damage_types": [
+       "bludgeoning",
+       "cold"
+      ],
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "restrained",
+      "duration": "concentration",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "silenced",
+      "duration": "concentration",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "any_creature"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.water.sovereign_oceanic_cataclysms#erode_the_mountain_s_name": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "object_damage",
+    "attack_roll": false,
+    "dice": {
+     "count": 9,
+     "sides": 10
+    },
+    "damage_types": [
+     "slashing",
+     "force"
+    ],
+    "multiplier": 2,
+    "ignore_resistance": true
+   },
+   {
+    "type": "ignore_resistance",
+    "applies_to": "target",
+    "damage_types": [
+     "slashing",
+     "force"
+    ]
+   },
+   {
+    "type": "damage",
+    "applies_to": "target",
+    "damage_types": [
+     "slashing",
+     "force"
+    ],
+    "formula": "none",
+    "flat": 0,
+    "dice": {
+     "count": 9,
+     "count_formula": null,
+     "sides": 10,
+     "bonus": null,
+     "bonus_formula": null
+    }
+   },
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "beneficial",
+      "defensive_only": true,
+      "count": "all",
+      "spares_secret": true
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.water.sovereign_oceanic_cataclysms#flood_the_battlefield": {
+  "activation": {
+   "economy": "action",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "d3e299778bb26ca88b06d282e6938eb71b080a754cb636ef5128eb56203274d7": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 60,
+    "duration": "concentration",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 6,
+           "sides": 8
+          },
+          "damage_types": [
+           "bludgeoning"
+          ],
+          "duration": "instant"
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 20,
+          "duration": "instant"
+         },
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_start_of_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "inside": [
+     {
+      "id": "flood_allies",
+      "who": "ally",
+      "name": "Flood the Battlefield",
+      "rule": {},
+      "reading": "Allies inside have a Swim Speed of 60 feet and breathe water.",
+      "speeds": {
+       "swim_speed_ft": 60
+      }
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.water.sovereign_oceanic_cataclysms#heaven_falling_tsunami": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 240
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 60,
+   "width_ft": 60,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "1af3d934327e472e216e025e6be8f627fbe5c2b00320c5ef5f9c74d94cb41326": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "creatures_in_area",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 13,
+       "sides": 10
+      },
+      "damage_types": [
+       "bludgeoning",
+       "cold"
+      ]
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "direction": "away",
+      "distance_ft": 40
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "prone"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   }
+  ],
+  "min_cl": 15,
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.water.sovereign_oceanic_cataclysms#river_path_to_the_sea": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.water.still_surface_method_mist": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "WATER_BASE_SHAPE_CURRENT"
+    ],
+    "zone": {
+     "inside": [
+      {
+       "id": "still_surface",
+       "who": "self",
+       "name": "Still Surface Method",
+       "reading": "You have Advantage on Dexterity (Stealth) checks here.",
+       "rule": {
+        "check_mode": {
+         "Stealth": "ADVANTAGE"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.water.two_banks_one_river": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "WATER_BASE_RETURN_THE_FLOW"
+    ],
+    "options": [
+     {
+      "label": "Two Banks, One River",
+      "target": {
+       "kind": "ally",
+       "requires_state": "near water basin"
+      },
+      "effects": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "inside cleansing basin"
+        ],
+        "effects": [
+         {
+          "type": "state",
+          "name": "cleansing_entry",
+          "label": "Cleansing Basin",
+          "applies_to": "target",
+          "duration": "until_end_of_turn"
+         }
+        ]
+       },
+       {
+        "type": "teleport",
+        "applies_to": "target",
+        "where": "water basin",
+        "distance_ft": 60
+       },
+       {
+        "type": "if_target_state",
+        "states": [
+         "cleansing_entry|inside cleansing basin"
+        ],
+        "effects": [
+         {
+          "type": "end_effect",
+          "applies_to": "target",
+          "conditions": [
+           "burning",
+           "blinded",
+           "poisoned"
+          ],
+          "select": "any",
+          "choose_instance": true,
+          "on_success": "end"
+         },
+         {
+          "type": "end_effect",
+          "applies_to": "target",
+          "conditions": [
+           "state.cleansing_entry"
+          ],
+          "select": "any"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.water.water_breathing_drinking_the_rain_0_cp": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": "pb",
+      "choose": false,
+      "range_ft": 1000,
+      "sight": false,
+      "effects": [
+       {
+        "type": "state",
+        "name": "water_breathing",
+        "label": "Water Breathing",
+        "applies_to": "target",
+        "duration": "one_hour"
+       },
+       {
+        "type": "condition",
+        "condition": "rain_drinker",
+        "applies_to": "target",
+        "duration": "one_hour",
+        "condition_data": {
+         "label": "Drinking the Rain: Swim Speed equal to Speed",
+         "passive_traits": [
+          {
+           "kind": "movement_speed_grant",
+           "mode": "swim",
+           "basis": "walk",
+           "numerator": 1,
+           "denominator": 1
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.water.wave_burst_action_15_ft_cone_or_10_ft_radius_around_a_basin_0_cp": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "shape": "cone",
+   "size_ft": 15,
+   "centered_on_self": false
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "15-Foot Cone",
+    "range": {
+     "kind": "self",
+     "feet": 0
+    },
+    "area": {
+     "shape": "cone",
+     "size_ft": 15,
+     "centered_on_self": true,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "19182c2e93191e9791a525ddfb9e38406cd1d35f07612d62c1ee75c086e3a64e": "hostile"
+      },
+      "cues": {
+       "enemy": false,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "bludgeoning"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          2,
+          6
+         ],
+         [
+          5,
+          10,
+          3,
+          6
+         ],
+         [
+          11,
+          40,
+          5,
+          6
+         ]
+        ],
+        "dice": {
+         "count": 2,
+         "sides": 6
+        }
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "flat": 10,
+        "distance_ft": 10,
+        "direction": "away"
+       },
+       {
+        "type": "mark",
+        "mark": "Soaked",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ],
+      "applies_to": "creatures_in_area"
+     }
+    ]
+   },
+   {
+    "label": "Around a Basin",
+    "range": {
+     "kind": "self",
+     "feet": 0
+    },
+    "area": {
+     "shape": "sphere",
+     "size_ft": 10,
+     "centered_on_self": true,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "001bab02ba7294f62b939c76598146a3bb68755b428cae1e7da10062e43e1cb9": "hostile"
+      },
+      "cues": {
+       "enemy": false,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "origin_choice",
+      "area_source": "WATER_BASE_SHAPE_CURRENT",
+      "only": true
+     },
+     {
+      "type": "origin_choice",
+      "area_source": "tianxia.talent.water.court_of_the_endless_tide_domain",
+      "only": true
+     },
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "bludgeoning"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          2,
+          6
+         ],
+         [
+          5,
+          10,
+          3,
+          6
+         ],
+         [
+          11,
+          40,
+          5,
+          6
+         ]
+        ],
+        "dice": {
+         "count": 2,
+         "sides": 6
+        }
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "flat": 10,
+        "distance_ft": 10,
+        "direction": "away_center"
+       },
+       {
+        "type": "mark",
+        "mark": "Soaked",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ],
+      "applies_to": "creatures_in_area"
+     }
+    ]
+   }
+  ]
+ },
+ "version.water.ice_edged_current_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "on": "enemy",
+    "aspects": [
+     "tianxia.aspect.water"
+    ],
+    "subject": "bears Soaked",
+    "effects": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -5,
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_WATER_WHEN_THE_SEA_FORGETS_THE_SHORE",
+     "WATER_BASE_RETURN_THE_FLOW",
+     "WATER_BASE_SHAPE_CURRENT",
+     "WATER_BASE_WATER_INITIATION",
+     "WATER_BASE_WATER_LASH",
+     "tianxia.talent.water.cleansing_water_action_30_ft_0_cp",
+     "tianxia.talent.water.core_oceanic_arts",
+     "tianxia.talent.water.core_oceanic_arts#river_cuts_the_gate",
+     "tianxia.talent.water.core_oceanic_arts#sacred_spring",
+     "tianxia.talent.water.core_oceanic_arts#ten_thousand_returning_streams",
+     "tianxia.talent.water.core_oceanic_arts#tidal_wave",
+     "tianxia.talent.water.core_oceanic_arts#water_clone",
+     "tianxia.talent.water.core_oceanic_arts#whirlpool_prison",
+     "tianxia.talent.water.court_of_the_endless_tide_domain",
+     "tianxia.talent.water.cutting_current_pressure_0_cp_on_water_hit",
+     "tianxia.talent.water.flowing_step_current",
+     "tianxia.talent.water.living_current_water_pressure",
+     "tianxia.talent.water.living_current_water_pressure#crushing_current",
+     "tianxia.talent.water.living_current_water_pressure#drown_the_flame",
+     "tianxia.talent.water.living_current_water_pressure#living_current",
+     "tianxia.talent.water.living_current_water_pressure#mirror_water_reply",
+     "tianxia.talent.water.living_current_water_pressure#pressure_lance",
+     "tianxia.talent.water.living_current_water_pressure#restorative_waters",
+     "tianxia.talent.water.living_current_water_pressure#river_passage",
+     "tianxia.talent.water.living_current_water_pressure#water_shield",
+     "tianxia.talent.water.living_current_water_pressure#water_whip",
+     "tianxia.talent.water.mist_veil_action_60_ft_15_ft_radius_conc_1_min_1_cp",
+     "tianxia.talent.water.ocean_sovereign_incarnation_tidal_architect_apex",
+     "tianxia.talent.water.pull_of_the_river_current",
+     "tianxia.talent.water.sovereign_oceanic_cataclysms",
+     "tianxia.talent.water.sovereign_oceanic_cataclysms#abyssal_pressure_seal",
+     "tianxia.talent.water.sovereign_oceanic_cataclysms#erode_the_mountain_s_name",
+     "tianxia.talent.water.sovereign_oceanic_cataclysms#flood_the_battlefield",
+     "tianxia.talent.water.sovereign_oceanic_cataclysms#heaven_falling_tsunami",
+     "tianxia.talent.water.sovereign_oceanic_cataclysms#river_path_to_the_sea",
+     "tianxia.talent.water.still_surface_method_mist",
+     "tianxia.talent.water.water_breathing_drinking_the_rain_0_cp",
+     "tianxia.talent.water.wave_burst_action_15_ft_cone_or_10_ft_radius_around_a_basin_0_cp",
+     "version.water.ice_edged_current_scripture",
+     "version.water.mercy_rain_scripture",
+     "version.water.salt_bitter_scripture",
+     "version.water.source_bound_river_scripture",
+     "version.water.still_pool_scripture",
+     "version.water.vessel_bound_tidal_scripture"
+    ],
+    "damage": {
+     "step": 0,
+     "dice": 0,
+     "types": [
+      "cold"
+     ]
+    },
+    "change": {
+     "match": {
+      "type": "damage"
+     },
+     "set": {
+      "split_with": "slashing",
+      "damage_bonus_packet": true
+     }
+    }
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.water.cleansing_water_action_30_ft_0_cp",
+    "tianxia.talent.water.living_current_water_pressure#restorative_waters"
+   ]
+  }
+ },
+ "version.water.mercy_rain_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.water.cleansing_water_action_30_ft_0_cp",
+     "tianxia.talent.water.living_current_water_pressure#restorative_waters"
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "range_ft": 30,
+      "count": 1,
+      "exclude_first": true,
+      "effects": [
+       {
+        "type": "same_effects",
+        "of": "itself"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "of": [
+     "tianxia.talent.water.living_current_water_pressure#pressure_lance",
+     "tianxia.talent.water.sovereign_oceanic_cataclysms#erode_the_mountain_s_name",
+     "WATER_BASE_WATER_LASH",
+     "tianxia.talent.water.living_current_water_pressure#water_whip",
+     "tianxia.talent.water.wave_burst_action_15_ft_cone_or_10_ft_radius_around_a_basin_0_cp",
+     "tianxia.talent.water.living_current_water_pressure#drown_the_flame",
+     "tianxia.talent.water.living_current_water_pressure#crushing_current",
+     "tianxia.talent.water.sovereign_oceanic_cataclysms#abyssal_pressure_seal",
+     "tianxia.talent.water.an_ocean_in_a_sleeve",
+     "tianxia.talent.water.cutting_current_pressure_0_cp_on_water_hit",
+     "tianxia.talent.water.core_oceanic_arts#tidal_wave",
+     "tianxia.talent.water.core_oceanic_arts#whirlpool_prison",
+     "tianxia.talent.water.sovereign_oceanic_cataclysms#flood_the_battlefield",
+     "tianxia.talent.water.sovereign_oceanic_cataclysms#heaven_falling_tsunami",
+     "TAL_WATER_WHEN_THE_SEA_FORGETS_THE_SHORE",
+     "tianxia.talent.water.court_of_the_endless_tide_domain"
+    ],
+    "rows": {
+     "damage": {
+      "for_kind": {
+       "half": true,
+       "subject": "not enemy",
+       "kinds": [
+        "living"
+       ]
+      }
+     },
+     "extra_damage": {
+      "for_kind": {
+       "half": true,
+       "subject": "not enemy",
+       "kinds": [
+        "living"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "version": {}
+ },
+ "version.water.salt_bitter_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "aspects": [
+     "tianxia.aspect.water"
+    ],
+    "subject": "bloodied",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "acid",
+       "necrotic"
+      ],
+      "owner_chooses_type": true,
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.water.cleansing_water_action_30_ft_0_cp",
+    "tianxia.talent.water.living_current_water_pressure#restorative_waters",
+    "tianxia.talent.water.core_oceanic_arts#sacred_spring",
+    "tianxia.talent.water.core_oceanic_arts#ten_thousand_returning_streams"
+   ]
+  }
+ },
+ "version.water.source_bound_river_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "on": "enemy",
+    "aspects": [
+     "tianxia.aspect.water"
+    ],
+    "self": "natural 60 water",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "support",
+    "by": "self",
+    "support": "healing",
+    "aspects": [
+     "tianxia.aspect.water"
+    ],
+    "self": "natural 60 water",
+    "effects": [
+     {
+      "type": "add_support",
+      "formula": "pb"
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_WATER_WHEN_THE_SEA_FORGETS_THE_SHORE",
+     "WATER_BASE_RETURN_THE_FLOW",
+     "WATER_BASE_SHAPE_CURRENT",
+     "WATER_BASE_WATER_LASH",
+     "tianxia.talent.water.cleansing_water_action_30_ft_0_cp",
+     "tianxia.talent.water.core_oceanic_arts#river_cuts_the_gate",
+     "tianxia.talent.water.core_oceanic_arts#ten_thousand_returning_streams",
+     "tianxia.talent.water.core_oceanic_arts#water_clone",
+     "tianxia.talent.water.core_oceanic_arts#whirlpool_prison",
+     "tianxia.talent.water.living_current_water_pressure#crushing_current",
+     "tianxia.talent.water.living_current_water_pressure#drown_the_flame",
+     "tianxia.talent.water.living_current_water_pressure#mirror_water_reply",
+     "tianxia.talent.water.living_current_water_pressure#restorative_waters",
+     "tianxia.talent.water.living_current_water_pressure#water_shield",
+     "tianxia.talent.water.living_current_water_pressure#water_whip",
+     "tianxia.talent.water.mist_veil_action_60_ft_15_ft_radius_conc_1_min_1_cp",
+     "tianxia.talent.water.sovereign_oceanic_cataclysms#abyssal_pressure_seal",
+     "tianxia.talent.water.sovereign_oceanic_cataclysms#erode_the_mountain_s_name",
+     "tianxia.talent.water.sovereign_oceanic_cataclysms#flood_the_battlefield",
+     "tianxia.talent.water.sovereign_oceanic_cataclysms#heaven_falling_tsunami"
+    ],
+    "plus_range_ft": 20
+   }
+  ],
+  "version": {}
+ },
+ "version.water.still_pool_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.water.mist_veil_action_60_ft_15_ft_radius_conc_1_min_1_cp",
+     "tianxia.talent.water.still_surface_method_mist",
+     "ILLUSION_BASE_PLANT_FALSE_PREMISE",
+     "TAL_ILLUSION_APPLY_GLAMER",
+     "TAL_ILLUSION_MISDIRECTION_RESPONSES",
+     "TAL_ILLUSION_PHANTOM_STING",
+     "tianxia.talent.illusion.a_blade_in_every_empty_hand",
+     "tianxia.talent.illusion.borrowed_voice_action_60_ft_conc_10_min",
+     "tianxia.talent.illusion.false_double_reaction_1_cp",
+     "tianxia.talent.illusion.false_obstruction_action_60_ft_10_ft_cube_conc_1_min_1_cp",
+     "tianxia.talent.illusion.high_tier_glamers_control",
+     "tianxia.talent.illusion.high_tier_glamers_control#greater_invisibility",
+     "tianxia.talent.illusion.high_tier_glamers_control#substantial_phantasm",
+     "tianxia.talent.illusion.illusion_domain_court_of_false_premises_domain",
+     "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions",
+     "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#impossible_premise",
+     "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#world_of_false_premises",
+     "tianxia.talent.illusion.obscuring_glamer_action_60_ft_conc_1_min",
+     "tianxia.talent.illusion.phantom_prison_illusory_army_consensus_lie",
+     "tianxia.talent.illusion.phantom_prison_illusory_army_consensus_lie#consensus_lie",
+     "tianxia.talent.illusion.phantom_prison_illusory_army_consensus_lie#illusory_army",
+     "tianxia.talent.illusion.phantom_prison_illusory_army_consensus_lie#phantom_prison",
+     "tianxia.talent.illusion.potent_phantasm_phantasm",
+     "tianxia.talent.illusion.sensory_aura_tactical_illusions#control_figment",
+     "tianxia.talent.illusion.sensory_aura_tactical_illusions#premise_transfer_premise_chain",
+     "tianxia.talent.illusion.sovereign_illusion_incarnation_phantom_subterfuge_apex",
+     "tianxia.talent.illusion.the_one_false_premise_beneath_heaven_supreme_narrative_illusion",
+     "tianxia.talent.illusion.the_vanishing_exit",
+     "tianxia.talent.the_hidden_eye.sense_and_resist_scrying_30_ft"
+    ],
+    "numbers": {
+     "save_dc": 2
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.water.living_current_water_pressure#restorative_waters"
+    ],
+    "plus_picks": 1,
+    "menu": "Restorative Waters"
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.water.core_oceanic_arts#tidal_wave",
+    "tianxia.talent.water.sovereign_oceanic_cataclysms#heaven_falling_tsunami"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.water.still_surface_method_mist"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.water.vessel_bound_tidal_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "WATER_BASE_SHAPE_CURRENT"
+    ],
+    "zone": {
+     "at_once": "pb+2"
+    }
+   }
+  ],
+  "version": {
+   "brings": {
+    "tianxia.talent.water.living_current_water_pressure#water_shield": 5
+   }
+  }
+ }
+}

@@ -1,0 +1,4077 @@
+{
+ "WARLEADER_BASE_FIERCE_SHOUT": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "centered_on_self": true,
+   "shape": "emanation",
+   "size_ft": 15
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "until_start_of_next_turn"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "roll_modifier",
+    "applies_to": "ally",
+    "roll": "damage",
+    "amount": "pb",
+    "consume": "next",
+    "duration": "until_start_of_next_turn"
+   }
+  ]
+ },
+ "WARLEADER_BASE_MOMENTUM_MARKS": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "You gain Momentum Marks as your Commanded allies follow your Standard",
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "WARLEADER_BASE_MOMENTUM_MARKS#brace": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "A Commanded ally is hit",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "ally_hit",
+     "where": {
+      "within_ft": 30,
+      "wider": [
+       [
+        "court_of_moving_banners",
+        60
+       ],
+       [
+        [
+         "ten_thousand_banners",
+         "focused"
+        ],
+        120
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "ally_damaged",
+     "where": {
+      "within_ft": 30,
+      "wider": [
+       [
+        "court_of_moving_banners",
+        60
+       ],
+       [
+        [
+         "ten_thousand_banners",
+         "focused"
+        ],
+        120
+       ]
+      ],
+      "from_save": [
+       "DEX",
+       "CON"
+      ]
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "resource:named.momentum_mark",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "command_response",
+    "name": "Command Response",
+    "per": "round",
+    "second_while": "court_of_moving_banners"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "ally",
+    "flat": 2,
+    "duration": "triggering_attack"
+   },
+   {
+    "type": "damage_modifier",
+    "applies_to": "ally",
+    "formula": "pb+key"
+   }
+  ],
+  "free": true
+ },
+ "WARLEADER_BASE_MOMENTUM_MARKS#momentum_marks": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null
+  },
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "team",
+    "by_within_ft": 30,
+    "wider": [
+     [
+      "court_of_moving_banners",
+      60
+     ],
+     [
+      [
+       "ten_thousand_banners",
+       "focused"
+      ],
+      120
+     ]
+    ],
+    "on": "enemy",
+    "while": "standard_press_the_opening",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "flat": 1,
+      "resource_id": "resource:named.momentum_mark"
+     },
+     {
+      "type": "if_state",
+      "applies_to": "self",
+      "names": [
+       "court_of_moving_banners"
+      ],
+      "effects": [
+       {
+        "type": "gain_resource",
+        "applies_to": "self",
+        "flat": 1,
+        "resource_id": "resource:named.momentum_mark"
+       }
+      ]
+     }
+    ],
+    "once_group": "standard_hit",
+    "subject": "hemmed"
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "team",
+    "by_within_ft": 30,
+    "wider": [
+     [
+      "court_of_moving_banners",
+      60
+     ],
+     [
+      [
+       "ten_thousand_banners",
+       "focused"
+      ],
+      120
+     ]
+    ],
+    "on": "enemy",
+    "while": "standard_deadly_herdsman",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "flat": 1,
+      "resource_id": "resource:named.momentum_mark"
+     },
+     {
+      "type": "if_state",
+      "applies_to": "self",
+      "names": [
+       "court_of_moving_banners"
+      ],
+      "effects": [
+       {
+        "type": "gain_resource",
+        "applies_to": "self",
+        "flat": 1,
+        "resource_id": "resource:named.momentum_mark"
+       }
+      ]
+     }
+    ],
+    "once_group": "standard_hit"
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "team",
+    "by_within_ft": 30,
+    "wider": [
+     [
+      "court_of_moving_banners",
+      60
+     ],
+     [
+      [
+       "ten_thousand_banners",
+       "focused"
+      ],
+      120
+     ]
+    ],
+    "on": "enemy",
+    "while": "standard_marked_objective",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "flat": 1,
+      "resource_id": "resource:named.momentum_mark"
+     },
+     {
+      "type": "if_state",
+      "applies_to": "self",
+      "names": [
+       "court_of_moving_banners"
+      ],
+      "effects": [
+       {
+        "type": "gain_resource",
+        "applies_to": "self",
+        "flat": 1,
+        "resource_id": "resource:named.momentum_mark"
+       }
+      ]
+     }
+    ],
+    "once_group": "standard_hit",
+    "subject": "marked Marked Objective"
+   }
+  ]
+ },
+ "WARLEADER_BASE_MOMENTUM_MARKS#step": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "A Commanded ally starts or ends its turn, or is missed",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "ally_missed",
+     "where": {
+      "within_ft": 30,
+      "wider": [
+       [
+        "court_of_moving_banners",
+        60
+       ],
+       [
+        [
+         "ten_thousand_banners",
+         "focused"
+        ],
+        120
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "ally_turn_start",
+     "where": {
+      "within_ft": 30,
+      "wider": [
+       [
+        "court_of_moving_banners",
+        60
+       ],
+       [
+        [
+         "ten_thousand_banners",
+         "focused"
+        ],
+        120
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "turn_end",
+     "where": {
+      "by": "ally",
+      "within_ft": 30,
+      "wider": [
+       [
+        "court_of_moving_banners",
+        60
+       ],
+       [
+        [
+         "ten_thousand_banners",
+         "focused"
+        ],
+        120
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "resource:named.momentum_mark",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "command_response",
+    "name": "Command Response",
+    "per": "round",
+    "second_while": "court_of_moving_banners"
+   },
+   {
+    "type": "movement",
+    "applies_to": "ally",
+    "distance_ft": 5,
+    "distance_ft_by_cl": [
+     [
+      15,
+      40,
+      10
+     ]
+    ],
+    "no_opportunity_attacks": true
+   }
+  ],
+  "free": true
+ },
+ "WARLEADER_BASE_MOMENTUM_MARKS#strike": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null
+  },
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "ally",
+    "by_within_ft": 30,
+    "wider": [
+     [
+      "court_of_moving_banners",
+      60
+     ],
+     [
+      [
+       "ten_thousand_banners",
+       "focused"
+      ],
+      120
+     ]
+    ],
+    "on": "enemy",
+    "costs": [
+     {
+      "resource_id": "resource:named.momentum_mark",
+      "amount": 1
+     }
+    ],
+    "effects": [
+     {
+      "type": "response_use",
+      "group": "command_response",
+      "name": "Command Response",
+      "per": "round",
+      "second_while": "court_of_moving_banners"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "formula_by_cl": [
+       [
+        15,
+        40,
+        "2*pb"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "WARLEADER_BASE_PRESS_THE_OPENING": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "standard_press_the_opening",
+    "label": "Press the Opening",
+    "duration": "until_start_of_your_next_turn",
+    "lasts_while": [
+     [
+      "court_of_moving_banners",
+      "one_minute"
+     ]
+    ]
+   }
+  ],
+  "offered_as": [
+   "Standard"
+  ]
+ },
+ "WARLEADER_BASE_SET_THE_STANDARD": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": null,
+   "kind": "special",
+   "text": "Command Range"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "until_start_of_next_turn"
+  },
+  "target": {
+   "text": "You and Commanded allies"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "warleader_standard",
+    "label": "Standard raised",
+    "duration": "until_start_of_your_next_turn",
+    "ends": [
+     "standard_press_the_opening",
+     "standard_couriers_dash",
+     "standard_shieldbrothers",
+     "standard_ironclad_line",
+     "standard_coordinated_reflexes",
+     "standard_fortifying_phalanx",
+     "standard_militant_will",
+     "standard_marked_objective",
+     "standard_deadly_herdsman",
+     "standard_legion_unending"
+    ],
+    "lasts_while": [
+     [
+      "court_of_moving_banners",
+      "one_minute"
+     ]
+    ]
+   },
+   {
+    "type": "choose_effects",
+    "riders": "Standard",
+    "name": "Set the Standard",
+    "result": "is raised",
+    "count": 1
+   },
+   {
+    "type": "end_areas",
+    "own": "Standard Centre"
+   }
+  ]
+ },
+ "tianxia.talent.warleader.battlefield_coordination_1_mark": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "tianxia.talent.warleader.breath_support": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Fierce Shout",
+    "Call Attention",
+    "Darklands Cry",
+    "Recall Spirit",
+    "Thunder Banner Cry",
+    "Focusing Cry",
+    "Frightful Roar",
+    "Harangue",
+    "Rallying Speech",
+    "Rousing Claxon"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "group": "Breath Support",
+   "options": [
+    {
+     "label": "Cone",
+     "modifier": {
+      "area_shape": "cone",
+      "area_size_ft": 20,
+      "area_size_ft_by_cl": [
+       [
+        1,
+        10,
+        20
+       ],
+       [
+        11,
+        40,
+        30
+       ]
+      ]
+     }
+    },
+    {
+     "label": "Line",
+     "modifier": {
+      "area_shape": "line",
+      "area_size_ft": 30,
+      "area_size_ft_by_cl": [
+       [
+        1,
+        10,
+        30
+       ],
+       [
+        11,
+        40,
+        60
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "tianxia.talent.warleader.call_attention_shout": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "shape": "emanation",
+   "size_ft": 15,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "roll_target": {
+     "kind": "check",
+     "checks": [
+      "Stealth"
+     ],
+     "preview": {
+      "kind": "check",
+      "group": "dexterity (stealth) checks"
+     }
+    },
+    "type": "advantage",
+    "applies_to": "ally",
+    "ability": "dex",
+    "on": "Dexterity (Stealth) checks",
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "roll_target": {
+     "kind": "incoming_attack",
+     "preview": {
+      "kind": "attack",
+      "group": "attack"
+     }
+    },
+    "type": "disadvantage",
+    "shared_next_attack": true,
+    "applies_to": "ally",
+    "on": "the first attack against an affected ally",
+    "expires_on": "START_OF_SOURCE_NEXT_TURN"
+   }
+  ]
+ },
+ "tianxia.talent.warleader.close_ranks_on_the_wounded": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "WARLEADER_BASE_MOMENTUM_MARKS#brace"
+    ],
+    "set": {
+     "per_arrival": {
+      "move": {
+       "type": "extra_targets",
+       "who": "ally",
+       "count": "any",
+       "within_ft_of_first": 15,
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "target",
+         "distance_ft": 15,
+         "no_opportunity_attacks": true,
+         "saved_cell": "first",
+         "chooser": "target"
+        }
+       ],
+       "choose": false,
+       "sight": false,
+       "requires_state": [
+        [
+         "not down",
+         "not unconscious",
+         "hears|not unsighted"
+        ]
+       ]
+      },
+      "formula": "2*pb",
+      "most": 3
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.warleader.coordinated_aid": {
+  "activation": {
+   "economy": "no_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "button": true
+  },
+  "cost": [
+   [
+    {
+     "resource": "resource:named.momentum_mark",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "text": "One ally"
+  },
+  "effects": [
+   {
+    "type": "target_reaction",
+    "applies_to": "target",
+    "options": [
+     {
+      "label": "Help",
+      "effects": [
+       {
+        "type": "basic_action",
+        "action": "help",
+        "applies_to": "self"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "WARLEADER_BASE_MOMENTUM_MARKS#momentum_marks"
+    ],
+    "effects": [
+     {
+      "type": "on_event",
+      "event": "own_action",
+      "by": "ally",
+      "action": "help",
+      "to": "actor",
+      "effects": [
+       {
+        "type": "gain_resource",
+        "applies_to": "self",
+        "resource_id": "resource:named.momentum_mark",
+        "flat": 1
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.warleader.core_shouts_morale_miracles": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.warleader.core_shouts_morale_miracles#command_from_the_hill": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.warleader.standards#verbal_commands"
+    ],
+    "set": {
+     "options": [
+      {
+       "label": "Centre it on a point",
+       "effects": [
+        {
+         "type": "end_areas",
+         "own": "Standard Centre"
+        },
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "duration": {
+          "kind": "one_minute"
+         },
+         "zone_spec": {
+          "name": "Standard Centre",
+          "shape": "sphere",
+          "size_ft": 20,
+          "ask_place": 120,
+          "duration": {
+           "kind": "one_minute"
+          },
+          "visual": {
+           "material": "light"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "label": "Centre it on yourself again",
+       "effects": [
+        {
+         "type": "end_areas",
+         "own": "Standard Centre"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.warleader.core_shouts_morale_miracles#darklands_cry": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "text:once per creature per long rest",
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 15,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "6aeb6d57b7b41121027ac1812e3f562215ed5418a38923cd892272b27394c795": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "enemies_in_area",
+    "on_fail": [
+     {
+      "type": "if_not_marked",
+      "mark": "Darklands Cry",
+      "effects": [
+       {
+        "type": "exhaustion",
+        "amount": 1,
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Darklands Cry",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "mark",
+      "mark": "Darklands Cry",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.warleader.core_shouts_morale_miracles#legion_unending": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "standard_legion_unending",
+    "label": "Legion Unending",
+    "duration": "until_start_of_your_next_turn",
+    "lasts_while": [
+     [
+      "court_of_moving_banners",
+      "one_minute"
+     ]
+    ]
+   }
+  ],
+  "offered_as": [
+   "Standard"
+  ],
+  "answers": [
+   {
+    "name": "Legion Unending",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A Commanded ally drops to 0 Hit Points",
+     "trigger_reading": {
+      "kind": "ally_drop_to_zero",
+      "where": {
+       "within_ft": 30,
+       "wider": [
+        [
+         "court_of_moving_banners",
+         60
+        ],
+        [
+         [
+          "ten_thousand_banners",
+          "focused"
+         ],
+         120
+        ]
+       ],
+       "while": "standard_legion_unending"
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "formula": "2*cl",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "cost": [
+     [
+      {
+       "resource": "resource:named.momentum_mark",
+       "amount": 1
+      }
+     ]
+    ]
+   },
+   {
+    "name": "Legion Unending: spend Focus",
+    "free": true,
+    "activation": {
+     "economy": "no_action",
+     "trigger": "A Commanded ally drops to 0 Hit Points",
+     "trigger_reading": {
+      "kind": "ally_drop_to_zero",
+      "where": {
+       "within_ft": 30,
+       "wider": [
+        [
+         "court_of_moving_banners",
+         60
+        ],
+        [
+         [
+          "ten_thousand_banners",
+          "focused"
+         ],
+         120
+        ]
+       ],
+       "while": "standard_legion_unending"
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "formula": "2*cl",
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "state",
+      "name": "standards_lowered",
+      "label": "Standards lowered",
+      "duration": "until_end_of_turn",
+      "ends": [
+       "standard_press_the_opening",
+       "standard_couriers_dash",
+       "standard_shieldbrothers",
+       "standard_ironclad_line",
+       "standard_coordinated_reflexes",
+       "standard_fortifying_phalanx",
+       "standard_militant_will",
+       "standard_marked_objective",
+       "standard_legion_unending"
+      ]
+     }
+    ],
+    "cost": [
+     [
+      {
+       "resource": "martial_focus",
+       "amount": 1
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.warleader.core_shouts_morale_miracles#master_s_presence": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "An ally starts its turn within 5 feet of you",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "ally_turn_start",
+     "range_ft": 5
+    }
+   ],
+   "modifies": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "choose_effects",
+    "name": "Master's Presence",
+    "result": "is given",
+    "count": 1,
+    "options": [
+     {
+      "label": "Temporary Hit Points",
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "pb",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     },
+     {
+      "label": "Advantage against Charmed and Frightened",
+      "effects": [
+       {
+        "type": "advantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "save",
+         "next": false,
+         "against": [
+          "charmed",
+          "frightened"
+         ],
+         "abilities": []
+        },
+        "on": "saving throws against Charmed and Frightened",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     },
+     {
+      "label": "End Frightened",
+      "effects": [
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "conditions": [
+         "frightened"
+        ],
+        "source_cl_below_mine": true
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.warleader.core_shouts_morale_miracles#recall_spirit": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 15,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "soul_return",
+    "applies_to": "ally",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "shout": true,
+    "area_ft": 15,
+    "hp_formula": "cl+key",
+    "hp_unending_formula": "2*cl+key",
+    "exhaustion": 2,
+    "exhaustion_cap": 5,
+    "since_last_turn": true,
+    "minute_gate": false,
+    "unending": true,
+    "within_rounds": 1
+   }
+  ],
+  "target": {
+   "text": "an ally who died since last turn"
+  }
+ },
+ "tianxia.talent.warleader.core_shouts_morale_miracles#thunder_banner_cry": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 15,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "0a5bf03b72c258cb617e68f65d41518800baaa6c0c8cf1a4094cc0f0b3be7999": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "recipient_text": "Hostile creatures in the Shout area make a Constitution saving throw.",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "thunder"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        4,
+        8
+       ],
+       [
+        15,
+        40,
+        6,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "flat": 10,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 10,
+      "on": "",
+      "duration": "instant",
+      "direction": "away"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "deafened",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "one_minute"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "thunder"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ],
+    "applies_to": "enemies_in_area"
+   }
+  ]
+ },
+ "tianxia.talent.warleader.drive_the_wedge": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requires_state": "standard_press_the_opening"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "enemy",
+   "requires_state": [
+    "hemmed",
+    "inside Press the Opening"
+   ]
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 30,
+       "sides": 10
+      },
+      "damage_types": [
+       "thunder"
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "mark",
+    "applies_to": "target",
+    "mark": "Wedge",
+    "duration": {
+     "kind": "until_start_of_your_next_turn"
+    }
+   },
+   {
+    "type": "extra_targets",
+    "count": 4,
+    "who": "ally",
+    "exclude_self": true,
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "Drive the Wedge",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:named.momentum_mark",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "state",
+        "applies_to": "target",
+        "name": "driving_wedge",
+        "label": "Drive the Wedge",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     }
+    ],
+    "requires_state": "inside Press the Opening"
+   },
+   {
+    "type": "on_event",
+    "event": "creature_hit",
+    "by": "ally",
+    "actor": "driving_wedge",
+    "subject": "marked Wedge",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "attacker",
+      "condition": "state.driving_wedge"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 5,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.warleader.focusing_cry_shout_expend_focus": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "shape": "emanation",
+   "size_ft": 15,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "rider_targets",
+    "area_only": true,
+    "automatic_side": "allies",
+    "count": "half_pb_up",
+    "minimum": 1,
+    "prompt": "Focusing Cry: who regains Martial Focus?",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "target",
+      "exclude_self": true,
+      "resource_id": "resource:core.martial_focus",
+      "flat": 1
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.warleader.focusing_tactics_1_sr_per_ally": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "ally_turn_start",
+    "by": "any",
+    "on": "ally",
+    "self": "not focused",
+    "subject": "not marked Focusing Tactics",
+    "within_ft": 30,
+    "wider": [
+     [
+      "court_of_moving_banners",
+      60
+     ],
+     [
+      [
+       "ten_thousand_banners",
+       "focused"
+      ],
+      120
+     ]
+    ],
+    "effects": [
+     {
+      "type": "target_reaction",
+      "economy": "action",
+      "options": [
+       {
+        "label": "Restore the Warleader's Martial Focus",
+        "of_user": true,
+        "effects": [
+         {
+          "type": "gain_resource",
+          "applies_to": "self",
+          "resource_id": "resource:core.martial_focus",
+          "flat": 1
+         },
+         {
+          "type": "mark",
+          "mark": "Focusing Tactics",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_removed"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.warleader.frightful_roar_shout_expend_focus": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "shape": "emanation",
+   "size_ft": 15,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "e9514dd17af197a7fe6d9d66f915790d357e29f9f4c0371d1d1d3c21e92e05dc": "hostile",
+     "6ccb2b6a18927210d78c30b1eb162c45fb7c0343d478d5525cadda7f7297142a": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "applies_to": "enemies_in_area",
+    "on_fail": [
+     {
+      "type": "if_condition",
+      "condition": "frightened",
+      "min_cl": 11,
+      "effects": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "frightened",
+        "duration": "one_minute"
+       },
+       {
+        "type": "mark",
+        "mark": "Must Flee",
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
+       }
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "frightened",
+      "duration": "until_end_of_your_next_turn"
+     },
+     {
+      "type": "mark",
+      "mark": "Must Flee",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ],
+    "on_success": []
+   },
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "by": "any",
+    "subject": [
+     "marked Must Flee",
+     "frightened"
+    ],
+    "name": "Must Flee",
+    "effects": [
+     {
+      "type": "compelled_walk",
+      "direction": "away",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.warleader.layered_orders_tactical_mastery": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.warleader.layered_orders_tactical_mastery#banner_signal_doctrine": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.warleader.layered_orders_tactical_mastery#command_the_gap": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "line_crossed",
+    "by": "enemy",
+    "line": "two allies",
+    "optional": true,
+    "costs": [
+     {
+      "resource_id": "resource:named.momentum_mark",
+      "amount": 1
+     }
+    ],
+    "subject": "near_ally",
+    "within_ft": 30,
+    "wider": [
+     [
+      "court_of_moving_banners",
+      60
+     ],
+     [
+      [
+       "ten_thousand_banners",
+       "focused"
+      ],
+      120
+     ]
+    ],
+    "effects": [
+     {
+      "type": "opportunity_attack",
+      "by": "ally"
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "min_cl": 7
+ },
+ "tianxia.talent.warleader.layered_orders_tactical_mastery#deadly_herdsman": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "standard_deadly_herdsman",
+    "label": "Deadly Herdsman",
+    "applies_to": "self",
+    "duration": "until_start_of_your_next_turn",
+    "lasts_while": [
+     [
+      "court_of_moving_banners",
+      "one_minute"
+     ]
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "team",
+    "on": "enemy",
+    "to": "actor",
+    "limit": "once_per_turn",
+    "while": "standard_deadly_herdsman",
+    "by_within_ft": 30,
+    "wider": [
+     [
+      "court_of_moving_banners",
+      60
+     ],
+     [
+      [
+       "ten_thousand_banners",
+       "focused"
+      ],
+      120
+     ]
+    ],
+    "effects": [
+     {
+      "type": "basic_action",
+      "action": "shove",
+      "applies_to": "target",
+      "spends": "bonus_action",
+      "opens": true
+     }
+    ]
+   }
+  ],
+  "offered_as": [
+   "Standard"
+  ]
+ },
+ "tianxia.talent.warleader.layered_orders_tactical_mastery#layered_orders": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "WARLEADER_BASE_SET_THE_STANDARD",
+     "tianxia.talent.warleader.warleader_domain_court_of_moving_banners_domain"
+    ],
+    "plus_picks": 1
+   }
+  ]
+ },
+ "tianxia.talent.warleader.layered_orders_tactical_mastery#marked_objective": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "standard_marked_objective",
+    "label": "Marked Objective",
+    "duration": "until_start_of_your_next_turn",
+    "lasts_while": [
+     [
+      "court_of_moving_banners",
+      "one_minute"
+     ]
+    ]
+   },
+   {
+    "type": "choose_effects",
+    "name": "Objective",
+    "count": 1,
+    "options": [
+     {
+      "label": "An enemy",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "who": "hostile",
+        "count": 1,
+        "range_ft": 60,
+        "choice_name": "Marked Objective",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Marked Objective",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "A door or a point",
+      "effects": [
+       {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        },
+        "zone_spec": {
+         "name": "Marked Objective",
+         "shape": "sphere",
+         "size_ft": 5,
+         "ask_place": 60,
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         },
+         "visual": {
+          "material": "light"
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "ally",
+    "on": "enemy",
+    "subject": "marked Marked Objective",
+    "while": "standard_marked_objective",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Marked Objective",
+      "result": "gains",
+      "count": 1,
+      "options": [
+       {
+        "label": "+2 to its next attack roll",
+        "effects": [
+         {
+          "type": "roll_modifier",
+          "applies_to": "target",
+          "roll": "attack",
+          "amount": 2,
+          "consume": "next",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "+10 ft Speed",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": 10,
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Temporary Hit Points",
+        "effects": [
+         {
+          "type": "temp_hp",
+          "applies_to": "target",
+          "formula": "pb",
+          "duration": "special"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "to": "actor",
+    "once_group": "marked_objective"
+   },
+   {
+    "type": "on_event",
+    "event": "moved",
+    "by": "ally",
+    "while": "standard_marked_objective",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Marked Objective",
+      "result": "gains",
+      "count": 1,
+      "options": [
+       {
+        "label": "+2 to its next attack roll",
+        "effects": [
+         {
+          "type": "roll_modifier",
+          "applies_to": "target",
+          "roll": "attack",
+          "amount": 2,
+          "consume": "next",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "+10 ft Speed",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": 10,
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Temporary Hit Points",
+        "effects": [
+         {
+          "type": "temp_hp",
+          "applies_to": "target",
+          "formula": "pb",
+          "duration": "special"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "to": "actor",
+    "once_group": "marked_objective",
+    "actor": "approached Marked Objective"
+   }
+  ],
+  "offered_as": [
+   "Standard"
+  ]
+ },
+ "tianxia.talent.warleader.layered_orders_tactical_mastery#ordered_retreat": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "button": true,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "resource:named.momentum_mark",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_action",
+    "action": "disengage",
+    "by": "ally",
+    "by_within_ft": 30,
+    "wider": [
+     [
+      "court_of_moving_banners",
+      60
+     ],
+     [
+      [
+       "ten_thousand_banners",
+       "focused"
+      ],
+      120
+     ]
+    ],
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "flat": 1,
+      "resource_id": "resource:named.momentum_mark"
+     },
+     {
+      "type": "if_state",
+      "applies_to": "self",
+      "names": [
+       "court_of_moving_banners"
+      ],
+      "effects": [
+       {
+        "type": "gain_resource",
+        "applies_to": "self",
+        "flat": 1,
+        "resource_id": "resource:named.momentum_mark"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": 1,
+    "range_ft": 5,
+    "exclude_self": true,
+    "sight": false,
+    "automatic_recipients": "allies",
+    "choice_name": "Ordered Retreat",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "target",
+      "distance_ft": 10,
+      "no_opportunity_attacks": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.warleader.layered_orders_tactical_mastery#preparation": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "offered_as": []
+ },
+ "tianxia.talent.warleader.layered_orders_tactical_mastery#roaring_reservoir": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "button": true,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": "once_per_turn",
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "roaring_reservoir_shout",
+    "label": "Roaring Reservoir: the next Shout costs no Focus",
+    "applies_to": "self",
+    "duration": "until_end_of_turn",
+    "free_use": [
+     {
+      "of": [
+       "Focusing Cry",
+       "Rallying Speech",
+       "Harangue",
+       "Rousing Claxon",
+       "Frightful Roar",
+       "Recall Spirit",
+       "Thunder Banner Cry",
+       "Darklands Cry"
+      ],
+      "once": "turn",
+      "costless": true,
+      "keep_economy": true
+     }
+    ]
+   },
+   {
+    "type": "condition",
+    "condition": "roaring_reservoir",
+    "applies_to": "self",
+    "duration": "until_end_of_your_next_turn",
+    "condition_data": {
+     "rule": {
+      "exhaustion_level": 1
+     },
+     "label": "1 level of Exhaustion"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.warleader.layered_orders_tactical_mastery#war_drum_cadence": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "by": "self",
+    "of": [
+     "WARLEADER_BASE_FIERCE_SHOUT",
+     "tianxia.talent.warleader.call_attention_shout",
+     "tianxia.talent.warleader.focusing_cry_shout_expend_focus",
+     "tianxia.talent.warleader.frightful_roar_shout_expend_focus",
+     "tianxia.talent.warleader.core_shouts_morale_miracles#darklands_cry",
+     "tianxia.talent.warleader.core_shouts_morale_miracles#recall_spirit",
+     "tianxia.talent.warleader.core_shouts_morale_miracles#thunder_banner_cry",
+     "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#harangue",
+     "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#rallying_speech",
+     "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#rousing_claxon"
+    ],
+    "costs": [
+     {
+      "resource_id": "resource:core.martial_focus",
+      "amount": 1
+     }
+    ],
+    "effects": [
+     {
+      "type": "state",
+      "name": "war_drum_cadence",
+      "label": "War-Drum Cadence",
+      "duration": "until_start_of_your_next_turn",
+      "on_expire": [
+       {
+        "type": "choose_effects",
+        "name": "War-Drum Cadence",
+        "result": "is given to all",
+        "count": 1,
+        "options": [
+         {
+          "label": "Temporary Hit Points",
+          "effects": [
+           {
+            "type": "extra_targets",
+            "who": "ally",
+            "count": "any",
+            "choose": false,
+            "range_ft": 15,
+            "sight": false,
+            "exclude_self": false,
+            "effects": [
+             {
+              "type": "temp_hp",
+              "applies_to": "target",
+              "formula": "pb",
+              "duration": "special"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "label": "+10 ft Speed",
+          "effects": [
+           {
+            "type": "extra_targets",
+            "who": "ally",
+            "count": "any",
+            "choose": false,
+            "range_ft": 15,
+            "sight": false,
+            "exclude_self": false,
+            "effects": [
+             {
+              "type": "speed",
+              "applies_to": "target",
+              "flat": 10,
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "label": "Advantage against Charmed and Frightened",
+          "effects": [
+           {
+            "type": "extra_targets",
+            "who": "ally",
+            "count": "any",
+            "choose": false,
+            "range_ft": 15,
+            "sight": false,
+            "exclude_self": false,
+            "effects": [
+             {
+              "type": "advantage",
+              "applies_to": "target",
+              "roll_target": {
+               "kind": "save",
+               "next": false,
+               "against": [
+                "charmed",
+                "frightened"
+               ],
+               "abilities": []
+              },
+              "on": "saving throws against Charmed and Frightened",
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.warleader.press_the_opening_standard_standard": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When two Commanded allies have the same hostile creature within reach"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "tianxia.talent.warleader.quick_commands_expend_focus": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "button": true,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "if_state",
+    "applies_to": "self",
+    "names": [
+     "warleader_standard"
+    ],
+    "effects": [
+     {
+      "type": "prolong",
+      "names": [
+       "warleader_standard",
+       "standard_press_the_opening",
+       "standard_couriers_dash",
+       "standard_shieldbrothers",
+       "standard_ironclad_line",
+       "standard_coordinated_reflexes",
+       "standard_fortifying_phalanx",
+       "standard_militant_will",
+       "standard_marked_objective",
+       "standard_deadly_herdsman",
+       "standard_legion_unending"
+      ],
+      "duration": "one_minute"
+     }
+    ]
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Fierce Shout",
+    "Call Attention"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "Quick Commands",
+   "precondition": "",
+   "effects": [],
+   "economy": "bonus_action",
+   "martial_focus": 1
+  }
+ },
+ "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#harangue": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "text:once per creature per short rest",
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 15,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "repeat_save",
+    "applies_to": "ally",
+    "conditions": [
+     "blinded",
+     "charmed",
+     "deafened",
+     "frightened",
+     "grappled",
+     "incapacitated",
+     "paralyzed",
+     "poisoned",
+     "prone",
+     "restrained",
+     "stunned",
+     "unconscious"
+    ],
+    "count": "1"
+   }
+  ]
+ },
+ "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#rallying_speech": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "text:once per creature per short rest",
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 15,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "one_minute",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [
+      "charmed",
+      "frightened"
+     ],
+     "abilities": [],
+     "preview": {
+      "kind": "save",
+      "group": "saving throws against charmed and frightened"
+     }
+    },
+    "type": "advantage",
+    "applies_to": "ally",
+    "on": "saving throws against Charmed and Frightened",
+    "duration": "one_minute"
+   }
+  ]
+ },
+ "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#rallying_speech_harangue_rousing_claxon": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#rousing_claxon": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "text:once per creature per short rest",
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 15,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "one_hour",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "temp_hp",
+    "applies_to": "ally",
+    "formula": "pb",
+    "duration": "special"
+   },
+   {
+    "type": "state",
+    "name": "rousing_claxon",
+    "label": "Rousing Claxon",
+    "applies_to": "ally",
+    "duration": "one_hour",
+    "rule": {
+     "exhaustion_level": -1
+    }
+   }
+  ]
+ },
+ "tianxia.talent.warleader.reactive_position_1_mark": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "A Commanded ally is attacked",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "ally_attacked",
+    "where": {
+     "within_ft": 30,
+     "wider": [
+      [
+       "court_of_moving_banners",
+       60
+      ],
+      [
+       [
+        "ten_thousand_banners",
+        "focused"
+       ],
+       120
+      ]
+     ]
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "resource:named.momentum_mark",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "swap_places",
+    "applies_to": "ally",
+    "with": "ally",
+    "within_ft": 5
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.warleader.sovereign_command_immortal_legions": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.warleader.sovereign_command_immortal_legions#army_moves_as_one": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": "pb",
+    "range_ft": 30,
+    "exclude_self": true,
+    "effects": [
+     {
+      "type": "target_reaction",
+      "applies_to": "target",
+      "options": [
+       {
+        "label": "Move half Speed",
+        "when": "can_move",
+        "effects": [
+         {
+          "type": "movement",
+          "applies_to": "target",
+          "distance_ft": "half_speed",
+          "no_opportunity_attacks": true
+         }
+        ]
+       },
+       {
+        "label": "Attack",
+        "when": "weapon_target",
+        "effects": [
+         {
+          "type": "granted_weapon_attack"
+         }
+        ]
+       },
+       {
+        "label": "Dodge",
+        "effects": [
+         {
+          "type": "basic_action",
+          "action": "dodge"
+         }
+        ]
+       },
+       {
+        "label": "Help",
+        "effects": [
+         {
+          "type": "basic_action",
+          "action": "help"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.warleader.sovereign_command_immortal_legions#general_s_soul_standard": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "You are reduced to 0 Hit Points",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "drop_to_zero"
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "hold_at_1hp",
+    "keep": 1
+   },
+   {
+    "type": "state",
+    "name": "soul_standard",
+    "label": "General's Soul-Standard",
+    "duration": "until_end_of_your_next_turn",
+    "on_expire": [
+     {
+      "type": "hp_cost",
+      "amount": 9999
+     }
+    ]
+   },
+   {
+    "type": "spend_resource",
+    "applies_to": "self",
+    "flat": 99,
+    "resource_id": "resource:named.momentum_mark"
+   },
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "resource_id": "resource:named.momentum_mark",
+    "flat": 1
+   },
+   {
+    "type": "state",
+    "name": "warleader_standard",
+    "label": "Standard raised",
+    "duration": "until_start_of_your_next_turn",
+    "ends": [
+     "standard_press_the_opening",
+     "standard_couriers_dash",
+     "standard_shieldbrothers",
+     "standard_ironclad_line",
+     "standard_coordinated_reflexes",
+     "standard_fortifying_phalanx",
+     "standard_militant_will",
+     "standard_marked_objective",
+     "standard_deadly_herdsman",
+     "standard_legion_unending"
+    ],
+    "lasts_while": [
+     [
+      "court_of_moving_banners",
+      "one_minute"
+     ]
+    ]
+   },
+   {
+    "type": "choose_effects",
+    "riders": "Standard",
+    "name": "Set the Standard",
+    "result": "is raised",
+    "count": 1
+   }
+  ],
+  "free": true,
+  "answers": [
+   {
+    "name": "General's Soul-Standard holds",
+    "free": true,
+    "activation": {
+     "economy": "no_action",
+     "trigger": "You are reduced to 0 Hit Points",
+     "trigger_reading": {
+      "kind": "drop_to_zero",
+      "where": {
+       "while": "soul_standard"
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "hold_at_1hp",
+      "keep": 1
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.warleader.sovereign_command_immortal_legions#imperial_mandate_of_the_living_line": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "answers": [
+   {
+    "name": "Imperial Mandate: Brace",
+    "free": true,
+    "activation": {
+     "economy": "no_action",
+     "trigger": "A Commanded ally fails a save",
+     "trigger_reading": {
+      "kind": "ally_damaged",
+      "where": {
+       "within_ft": 30,
+       "wider": [
+        [
+         "court_of_moving_banners",
+         60
+        ],
+        [
+         [
+          "ten_thousand_banners",
+          "focused"
+         ],
+         120
+        ]
+       ],
+       "while": "court_of_moving_banners",
+       "from_save": [
+        "any"
+       ]
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "response_use",
+      "group": "command_response",
+      "name": "Command Response",
+      "per": "round",
+      "second_while": "court_of_moving_banners"
+     },
+     {
+      "type": "damage_modifier",
+      "applies_to": "ally",
+      "formula": "pb+key"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.warleader.sovereign_command_immortal_legions#sovereign_command": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.warleader.sovereign_command_immortal_legions#ten_thousand_banners_doctrine": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "name": "ten_thousand_banners",
+      "label": "Ten Thousand Banners",
+      "duration": "scene"
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "WARLEADER_BASE_SET_THE_STANDARD",
+     "tianxia.talent.warleader.warleader_domain_court_of_moving_banners_domain"
+    ],
+    "plus_picks": 1
+   }
+  ]
+ },
+ "tianxia.talent.warleader.sovereign_command_immortal_legions#unending_loyalty": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.warleader.standards": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.warleader.standards#coordinated_reflexes": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "standard_coordinated_reflexes",
+    "label": "Coordinated Reflexes",
+    "duration": "until_start_of_your_next_turn",
+    "lasts_while": [
+     [
+      "court_of_moving_banners",
+      "one_minute"
+     ]
+    ]
+   }
+  ],
+  "offered_as": [
+   "Standard"
+  ]
+ },
+ "tianxia.talent.warleader.standards#coordinated_reflexes_fortifying_phalanx_militant_will": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.warleader.standards#courier_s_dash": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "standard_couriers_dash",
+    "label": "Courier's Dash",
+    "duration": "until_start_of_your_next_turn",
+    "lasts_while": [
+     [
+      "court_of_moving_banners",
+      "one_minute"
+     ]
+    ]
+   }
+  ],
+  "offered_as": [
+   "Standard"
+  ]
+ },
+ "tianxia.talent.warleader.standards#fortifying_phalanx": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "standard_fortifying_phalanx",
+    "label": "Fortifying Phalanx",
+    "duration": "until_start_of_your_next_turn",
+    "lasts_while": [
+     [
+      "court_of_moving_banners",
+      "one_minute"
+     ]
+    ]
+   }
+  ],
+  "offered_as": [
+   "Standard"
+  ]
+ },
+ "tianxia.talent.warleader.standards#ironclad_line": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "standard_ironclad_line",
+    "label": "Ironclad Line",
+    "duration": "until_start_of_your_next_turn",
+    "lasts_while": [
+     [
+      "court_of_moving_banners",
+      "one_minute"
+     ]
+    ]
+   }
+  ],
+  "offered_as": [
+   "Standard"
+  ]
+ },
+ "tianxia.talent.warleader.standards#militant_will": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "standard_militant_will",
+    "label": "Militant Will",
+    "duration": "until_start_of_your_next_turn",
+    "lasts_while": [
+     [
+      "court_of_moving_banners",
+      "one_minute"
+     ]
+    ]
+   }
+  ],
+  "offered_as": [
+   "Standard"
+  ]
+ },
+ "tianxia.talent.warleader.standards#shieldbrothers": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "standard_shieldbrothers",
+    "label": "Shieldbrothers",
+    "duration": "until_start_of_your_next_turn",
+    "lasts_while": [
+     [
+      "court_of_moving_banners",
+      "one_minute"
+     ]
+    ]
+   }
+  ],
+  "offered_as": [
+   "Standard"
+  ]
+ },
+ "tianxia.talent.warleader.standards#verbal_commands": {
+  "activation": {
+   "economy": "no_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "button": true,
+   "requires_state": "warleader_standard"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Centre it on a point",
+    "effects": [
+     {
+      "type": "end_areas",
+      "own": "Standard Centre"
+     },
+     {
+      "type": "if_state",
+      "names": [
+       "court_of_moving_banners"
+      ],
+      "effects": [
+       {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "duration": {
+         "kind": "one_minute"
+        },
+        "zone_spec": {
+         "name": "Standard Centre",
+         "shape": "sphere",
+         "size_ft": 20,
+         "ask_place": 60,
+         "duration": {
+          "kind": "one_minute"
+         },
+         "visual": {
+          "material": "light"
+         }
+        }
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "duration": {
+         "kind": "one_minute"
+        },
+        "zone_spec": {
+         "name": "Standard Centre",
+         "shape": "sphere",
+         "size_ft": 20,
+         "ask_place": 30,
+         "duration": {
+          "kind": "one_minute"
+         },
+         "visual": {
+          "material": "light"
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Centre it on yourself again",
+    "effects": [
+     {
+      "type": "end_areas",
+      "own": "Standard Centre"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.warleader.the_ten_thousand_move_before_heaven_counts": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "Initiative is rolled, or a Commanded ally drops to 0 Hit Points, or an enemy starts a Domain or Secret Inheritance",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "initiative"
+    },
+    {
+     "kind": "ally_drop_to_zero",
+     "where": {
+      "within_ft": 30,
+      "wider": [
+       [
+        "court_of_moving_banners",
+        60
+       ],
+       [
+        [
+         "ten_thousand_banners",
+         "focused"
+        ],
+        120
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "technique_used",
+     "range_ft": 120,
+     "where": {
+      "tagged": [
+       "Domain",
+       "Secret Inheritance"
+      ]
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "court_of_moving_banners",
+    "label": "Court of Moving Banners",
+    "duration": "one_minute",
+    "range_for": {
+     "tianxia.talent.warleader.coordinated_aid": 60
+    }
+   },
+   {
+    "type": "prolong",
+    "names": [
+     "warleader_standard",
+     "standard_press_the_opening",
+     "standard_couriers_dash",
+     "standard_shieldbrothers",
+     "standard_ironclad_line",
+     "standard_coordinated_reflexes",
+     "standard_fortifying_phalanx",
+     "standard_militant_will",
+     "standard_marked_objective",
+     "standard_deadly_herdsman",
+     "standard_legion_unending"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "warleader_standard",
+    "label": "Standard raised",
+    "duration": "until_start_of_your_next_turn",
+    "ends": [
+     "standard_press_the_opening",
+     "standard_couriers_dash",
+     "standard_shieldbrothers",
+     "standard_ironclad_line",
+     "standard_coordinated_reflexes",
+     "standard_fortifying_phalanx",
+     "standard_militant_will",
+     "standard_marked_objective",
+     "standard_deadly_herdsman",
+     "standard_legion_unending"
+    ],
+    "lasts_while": [
+     [
+      "court_of_moving_banners",
+      "one_minute"
+     ]
+    ]
+   },
+   {
+    "type": "choose_effects",
+    "riders": "Standard",
+    "name": "Set the Standard",
+    "result": "is raised",
+    "count": 3
+   },
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "formula": "pb",
+    "resource_id": "resource:named.momentum_mark"
+   },
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": "pb",
+    "range_ft": 120,
+    "sight": false,
+    "exclude_self": true,
+    "automatic_recipients": "allies",
+    "choice_name": "The Ten Thousand Move",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "flat": 40,
+      "duration": "special"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "charmed"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "frightened"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "prone"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "stunned"
+     },
+     {
+      "type": "movement",
+      "applies_to": "target",
+      "distance_ft": "half_speed",
+      "no_opportunity_attacks": true
+     },
+     {
+      "type": "choose_effects",
+      "name": "The Ten Thousand Move",
+      "result": "acts",
+      "count": 1,
+      "chooser": "target",
+      "options": [
+       {
+        "label": "Attack",
+        "effects": [
+         {
+          "type": "granted_weapon_attack"
+         }
+        ]
+       },
+       {
+        "label": "Dodge",
+        "effects": [
+         {
+          "type": "basic_action",
+          "applies_to": "target",
+          "action": "dodge"
+         }
+        ]
+       },
+       {
+        "label": "Help",
+        "effects": [
+         {
+          "type": "basic_action",
+          "applies_to": "target",
+          "action": "help"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": "any",
+    "choose": false,
+    "range_ft": 60,
+    "sight": false,
+    "effects": [
+     {
+      "type": "save",
+      "ability": "WIS",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "frightened",
+        "duration": "until_end_of_your_next_turn"
+       },
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "attack",
+         "next": true
+        },
+        "on": "its next attack",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.warleader.warleader_domain_court_of_moving_banners_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "range": null,
+  "area": {
+   "centered_on_self": true,
+   "shape": "emanation",
+   "size_ft": 60
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "state",
+    "name": "court_of_moving_banners",
+    "label": "Court of Moving Banners",
+    "duration": "one_minute",
+    "range_for": {
+     "tianxia.talent.warleader.coordinated_aid": 60
+    }
+   },
+   {
+    "type": "prolong",
+    "names": [
+     "warleader_standard",
+     "standard_press_the_opening",
+     "standard_couriers_dash",
+     "standard_shieldbrothers",
+     "standard_ironclad_line",
+     "standard_coordinated_reflexes",
+     "standard_fortifying_phalanx",
+     "standard_militant_will",
+     "standard_marked_objective",
+     "standard_deadly_herdsman",
+     "standard_legion_unending"
+    ],
+    "duration": "one_minute"
+   }
+  ]
+ },
+ "version.warleader.bannerbound_scripture": {
+  "activation": {
+   "economy": "action",
+   "needs": [
+    "warleader_standard",
+    "not displaying",
+    "not revoiced"
+   ]
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "name": "bannerbound",
+      "applies_to": "self",
+      "duration": "until_removed",
+      "rule": {
+       "aura_requires": {
+        "standard_": "displaying|revoiced"
+       },
+       "focus_items": [
+        "banner",
+        "drum",
+        "fan"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Re-voice the Standard",
+    "effects": [
+     {
+      "type": "state",
+      "name": "revoiced",
+      "applies_to": "self",
+      "duration": "until_removed"
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "WARLEADER_BASE_MOMENTUM_MARKS#brace",
+     "WARLEADER_BASE_MOMENTUM_MARKS#step",
+     "WARLEADER_BASE_MOMENTUM_MARKS#strike"
+    ],
+    "change": {
+     "match": {
+      "within_ft": 30
+     },
+     "set": {
+      "wider": [
+       [
+        "displaying",
+        40
+       ],
+       [
+        "court_of_moving_banners",
+        60
+       ],
+       [
+        [
+         "ten_thousand_banners",
+         "focused"
+        ],
+        120
+       ]
+      ]
+     }
+    }
+   }
+  ],
+  "version": {
+   "brings": {
+    "tianxia.talent.warleader.layered_orders_tactical_mastery#banner_signal_doctrine": 1
+   }
+  }
+ },
+ "version.warleader.iron_banner_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damage_reduced",
+    "by": "ally",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.momentum_mark",
+      "flat": 1
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.warleader.standards#courier_s_dash",
+     "tianxia.talent.warleader.standards#shieldbrothers",
+     "tianxia.talent.warleader.standards#ironclad_line",
+     "tianxia.talent.warleader.standards#coordinated_reflexes",
+     "tianxia.talent.warleader.standards#fortifying_phalanx",
+     "tianxia.talent.warleader.standards#militant_will",
+     "WARLEADER_BASE_PRESS_THE_OPENING"
+    ],
+    "set": {
+     "aura_subject": "in_line"
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.warleader.standards#shieldbrothers",
+      "tianxia.talent.warleader.standards#ironclad_line"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.warleader.mercy_standard_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#harangue"
+    ],
+    "change": {
+     "match": {
+      "type": "repeat_save"
+     },
+     "set": {
+      "on_removed": [
+       {
+        "type": "gain_resource",
+        "applies_to": "self",
+        "resource_id": "resource:named.momentum_mark",
+        "flat": 1
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.warleader.frightful_roar_shout_expend_focus",
+    "tianxia.talent.warleader.core_shouts_morale_miracles#thunder_banner_cry",
+    "tianxia.talent.warleader.core_shouts_morale_miracles#darklands_cry"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#harangue",
+      "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#rallying_speech"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.warleader.quiet_strategist_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "optional": true,
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.momentum_mark",
+      "flat": 1
+     }
+    ]
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.warleader.frightful_roar_shout_expend_focus",
+    "tianxia.talent.warleader.focusing_cry_shout_expend_focus",
+    "tianxia.talent.warleader.call_attention_shout",
+    "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#rallying_speech",
+    "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#harangue",
+    "tianxia.talent.warleader.rallying_speech_harangue_rousing_claxon_shouts_expend_focus_1_sr_per_ally#rousing_claxon",
+    "tianxia.talent.warleader.core_shouts_morale_miracles#darklands_cry",
+    "tianxia.talent.warleader.core_shouts_morale_miracles#recall_spirit",
+    "tianxia.talent.warleader.core_shouts_morale_miracles#thunder_banner_cry"
+   ],
+   "without": [
+    "WARLEADER_BASE_FIERCE_SHOUT"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.warleader.standards#verbal_commands",
+      "tianxia.talent.warleader.standards#courier_s_dash"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.warleader.roaring_vanguard_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "by": "self",
+    "on": "enemy",
+    "of": [
+     "tianxia.talent.warleader.frightful_roar_shout_expend_focus"
+    ],
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.momentum_mark",
+      "flat": 1
+     }
+    ]
+   }
+  ],
+  "version": {
+   "without": [
+    "WARLEADER_BASE_SET_THE_STANDARD"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.warleader.frightful_roar_shout_expend_focus"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

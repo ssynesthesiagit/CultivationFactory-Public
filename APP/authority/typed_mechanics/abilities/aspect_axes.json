@@ -1,0 +1,5346 @@
+{
+ "AXES_BASE_AXE_TRAINING": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_AXES_CAST_AXE": {
+  "activation": {
+   "economy": "action",
+   "requirement": "You must throw an axe weapon with the thrown property or a GM-approved throwing axe.",
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": null,
+   "kind": "weapon"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "text": "One creature or object"
+  },
+  "effects": [
+   {
+    "attack_kind": "cultivation_thrown",
+    "count": 1,
+    "on_hit": [],
+    "on_miss": [],
+    "type": "attack"
+   }
+  ],
+  "options": [
+   {
+    "label": "Shock Cast",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_thrown",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "expires_on": "START_OF_TARGET_NEXT_TURN"
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   },
+   {
+    "label": "Lodge",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_thrown",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "mark",
+        "mark": "Bite",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_removed"
+        },
+        "lodge": true
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   },
+   {
+    "label": "Halt Cast",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_thrown",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -10,
+        "expires_on": "START_OF_TARGET_NEXT_TURN"
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   },
+   {
+    "label": "Turning Cast",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_thrown",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "if_size_at_most",
+        "larger": 1,
+        "effects": [
+         {
+          "type": "choose_effects",
+          "name": "Turning Cast",
+          "chooser": "target",
+          "result": "was hit",
+          "options": [
+           {
+            "label": "Be pushed 5 feet",
+            "effects": [
+             {
+              "type": "forced_movement",
+              "direction": "away",
+              "distance_ft": 5,
+              "applies_to": "target"
+             }
+            ]
+           },
+           {
+            "label": "Lose 5 feet of Speed",
+            "effects": [
+             {
+              "type": "speed",
+              "flat": -5,
+              "applies_to": "target",
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   },
+   {
+    "label": "Splinter Cast",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_thrown",
+      "count": 1,
+      "on_hit": [],
+      "on_miss": [],
+      "object_target": "any"
+     }
+    ]
+   }
+  ],
+  "weapon_delivery": {
+   "family": "axe",
+   "kind": "thrown",
+   "special_attack": true
+  }
+ },
+ "TAL_AXES_HEWING_STRIKE": {
+  "activation": {
+   "economy": "action",
+   "requirement": "You must be wielding an axe weapon.",
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "reach"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "text": "One creature or object within reach"
+  },
+  "effects": [
+   {
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [],
+    "on_miss": [],
+    "type": "attack"
+   }
+  ],
+  "options": [
+   {
+    "effects": [
+     {
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        },
+        "mark": "Bite",
+        "type": "mark"
+       }
+      ],
+      "on_miss": [],
+      "type": "attack"
+     }
+    ],
+    "label": "Bite"
+   },
+   {
+    "effects": [
+     {
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "applies_to": "target",
+        "direction": "away",
+        "distance_ft": 10,
+        "type": "forced_movement",
+        "max_size_larger": 1
+       }
+      ],
+      "on_miss": [],
+      "type": "attack"
+     }
+    ],
+    "label": "Drive"
+   },
+   {
+    "effects": [
+     {
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "applies_to": "target",
+        "direction": "toward",
+        "distance_ft": 5,
+        "type": "forced_movement",
+        "max_size_larger": 1
+       }
+      ],
+      "on_miss": [],
+      "type": "attack"
+     }
+    ],
+    "label": "Hook"
+   },
+   {
+    "label": "Hook: Prone",
+    "effects": [
+     {
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ],
+        "on_success": []
+       }
+      ],
+      "on_miss": [],
+      "type": "attack"
+     }
+    ]
+   },
+   {
+    "effects": [
+     {
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "applies_to": "target",
+        "axe": true,
+        "next": true,
+        "shield": true,
+        "type": "break_guard"
+       }
+      ],
+      "on_miss": [],
+      "type": "attack"
+     }
+    ],
+    "label": "Split Guard"
+   },
+   {
+    "effects": [
+     {
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "applies_to": "target",
+        "duration": "until_start_of_its_next_turn",
+        "flat": -10,
+        "type": "speed"
+       }
+      ],
+      "on_miss": [],
+      "type": "attack"
+     }
+    ],
+    "label": "Hamper"
+   }
+  ],
+  "weapon_delivery": {
+   "family": "axe",
+   "kind": "melee",
+   "special_attack": true
+  }
+ },
+ "TAL_AXES_WHEN_HEAVEN_CHOOSES_THE_ROOT": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 5,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "feet": 0,
+   "kind": "self"
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 120,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "bc89432626f274197f7786c2eed44f8e508a99a99c3f1feb6242c43c8f18c0ad": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "ability": "str",
+    "applies_to": "enemies_in_area",
+    "condition": "none",
+    "damage_types": [],
+    "distance_ft": 0,
+    "duration": "instant",
+    "flat": 0,
+    "formula": "none",
+    "on": "",
+    "on_fail": [
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [
+       "slashing",
+       "force"
+      ],
+      "dice": {
+       "bonus": null,
+       "bonus_formula": null,
+       "count": 19,
+       "count_formula": null,
+       "sides": 10
+      },
+      "distance_ft": 0,
+      "duration": "instant",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "type": "damage"
+     },
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "prone",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "type": "condition"
+     },
+     {
+      "applies_to": "target",
+      "duration": "until_end_of_your_next_turn",
+      "formula": "none",
+      "type": "healing_reduction",
+      "amount": "none"
+     },
+     {
+      "type": "shatter_barriers"
+     },
+     {
+      "type": "condition",
+      "condition": "root_severed",
+      "applies_to": "target",
+      "duration": "until_end_of_your_next_turn",
+      "condition_data": {
+       "label": "Root severed: no shield, no Temporary HP",
+       "rule": {
+        "shield_useless": true,
+        "temp_hp_denied": true
+       }
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ],
+    "type": "save"
+   },
+   {
+    "type": "object_damage",
+    "dice": {
+     "count": 20,
+     "sides": 10
+    },
+    "damage_types": [
+     "slashing",
+     "force"
+    ],
+    "ignore_threshold": true
+   },
+   {
+    "type": "choose_effects",
+    "name": "Root-Severing Decrees",
+    "count": 3,
+    "allow_decline": true,
+    "applies_to": "self",
+    "options": [
+     {
+      "label": "The Guard Was a Branch",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "who": "hostile",
+        "count": 20,
+        "range_ft": 120,
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "condition",
+            "condition": "guard_was_a_branch",
+            "applies_to": "target",
+            "duration": "until_end_of_your_next_turn",
+            "condition_data": {
+             "label": "The Guard Was a Branch: no shield, no cover",
+             "rule": {
+              "shield_useless": true,
+              "loses_cover": true
+             }
+            }
+           }
+          ],
+          "on_success": [
+           {
+            "type": "condition",
+            "condition": "guard_was_a_branch",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn",
+            "condition_data": {
+             "label": "The Guard Was a Branch: no shield, no cover",
+             "rule": {
+              "shield_useless": true,
+              "loses_cover": true
+             }
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "The Giant Had a Knee",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "who": "hostile",
+        "count": 3,
+        "range_ft": 120,
+        "effects": [
+         {
+          "type": "if_size_larger",
+          "effects": [
+           {
+            "type": "save",
+            "ability": "str",
+            "dc": "technique_save_dc",
+            "applies_to": "target",
+            "on_fail": [
+             {
+              "type": "speed",
+              "applies_to": "target",
+              "halved": true,
+              "duration": "until_end_of_your_next_turn"
+             },
+             {
+              "type": "reaction_denied",
+              "applies_to": "target",
+              "duration": "until_end_of_your_next_turn"
+             },
+             {
+              "type": "condition",
+              "condition": "prone",
+              "applies_to": "target"
+             }
+            ],
+            "on_success": [
+             {
+              "type": "speed",
+              "applies_to": "target",
+              "flat": -10,
+              "expires_on": "END_OF_HOLDER_NEXT_TURN"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "The Blood Had a Door",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "who": "hostile",
+        "count": 1,
+        "range_ft": 120,
+        "effects": [
+         {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "condition",
+            "condition": "blood_had_a_door",
+            "applies_to": "target",
+            "duration": "until_end_of_your_next_turn",
+            "condition_data": {
+             "label": "The Blood Had a Door: no healing, Temporary HP, teleporting or invisibility",
+             "rule": {
+              "healing_denied": true,
+              "temp_hp_denied": true,
+              "no_teleport": true,
+              "no_invisible": true
+             }
+            }
+           }
+          ],
+          "on_success": [
+           {
+            "type": "condition",
+            "condition": "blood_had_a_door",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn",
+            "condition_data": {
+             "label": "The Blood Had a Door: no healing",
+             "rule": {
+              "healing_denied": true
+             }
+            }
+           }
+          ]
+         }
+        ],
+        "requires_state": "bloodied"
+       }
+      ]
+     },
+     {
+      "label": "The Gate Had a Grain",
+      "effects": [
+       {
+        "type": "suppress_area",
+        "pick_within_ft": 120,
+        "section": 15,
+        "check": {
+         "name": "Way of the Axe Check"
+        },
+        "until": "end_of_your_next_turn",
+        "seam": true
+       }
+      ]
+     },
+     {
+      "label": "The Oath Had a Neck",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "who": "hostile",
+        "count": 1,
+        "range_ft": 120,
+        "requires_state": "commanding",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "wis",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "condition",
+            "condition": "standard_severed",
+            "applies_to": "target",
+            "duration": "until_end_of_your_next_turn",
+            "condition_data": {
+             "label": "Standard severed: no war aura, no commands to its creatures",
+             "rule": {
+              "no_commands": true,
+              "auras_off": [
+               "warleader"
+              ]
+             }
+            }
+           }
+          ],
+          "on_success": [
+           {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "roll_target": {
+             "kind": "attack",
+             "next": true
+            },
+            "on": "its next attack",
+            "duration": "until_end_of_your_next_turn"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "The Forest Fell Away: a 120-foot line",
+      "effects": [
+       {
+        "type": "zone",
+        "applies_to": "self",
+        "zone_spec": {
+         "name": "The Forest Fell Away",
+         "shape": "line",
+         "size_ft": 120,
+         "width_ft": 10,
+         "centered_on_self": false,
+         "inside": [
+          {
+           "id": "lane",
+           "who": "any",
+           "name": "The Forest Fell Away",
+           "rule": {
+            "ignore_difficult": true
+           }
+          }
+         ],
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        }
+       },
+       {
+        "type": "suppress_area",
+        "lane": "the forest fell away",
+        "check": {
+         "name": "Way of the Axe Check"
+        },
+        "until": "end_of_your_next_turn"
+       }
+      ]
+     },
+     {
+      "label": "The Forest Fell Away: a 60-foot cone",
+      "effects": [
+       {
+        "type": "zone",
+        "applies_to": "self",
+        "zone_spec": {
+         "name": "The Forest Fell Away",
+         "shape": "cone",
+         "size_ft": 60,
+         "centered_on_self": false,
+         "inside": [
+          {
+           "id": "lane",
+           "who": "any",
+           "name": "The Forest Fell Away",
+           "rule": {
+            "ignore_difficult": true
+           }
+          }
+         ],
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        }
+       },
+       {
+        "type": "suppress_area",
+        "lane": "the forest fell away",
+        "check": {
+         "name": "Way of the Axe Check"
+        },
+        "until": "end_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.axes.a_single_grain_through_many_trunks": {
+  "activation": {
+   "economy": "action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ]
+  ],
+  "range": {
+   "kind": "reach",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "enemy",
+   "requires_mark": "Bite"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "weapon_damage": true
+     },
+     {
+      "type": "spend_mark",
+      "applies_to": "target",
+      "mark": "Bite"
+     },
+     {
+      "type": "choose_effects",
+      "name": "Hewing Strike",
+      "same_for_all": true,
+      "count": 1,
+      "options": [
+       {
+        "label": "Bite",
+        "effects": {
+         "part_of": "TAL_AXES_HEWING_STRIKE",
+         "part": [
+          "options",
+          0,
+          "effects",
+          0,
+          "on_hit"
+         ]
+        }
+       },
+       {
+        "label": "Drive",
+        "effects": {
+         "part_of": "TAL_AXES_HEWING_STRIKE",
+         "part": [
+          "options",
+          1,
+          "effects",
+          0,
+          "on_hit"
+         ]
+        }
+       },
+       {
+        "label": "Hook",
+        "effects": {
+         "part_of": "TAL_AXES_HEWING_STRIKE",
+         "part": [
+          "options",
+          2,
+          "effects",
+          0,
+          "on_hit"
+         ]
+        }
+       },
+       {
+        "label": "Hook: Prone",
+        "effects": {
+         "part_of": "TAL_AXES_HEWING_STRIKE",
+         "part": [
+          "options",
+          3,
+          "effects",
+          0,
+          "on_hit"
+         ]
+        }
+       },
+       {
+        "label": "Split Guard",
+        "effects": {
+         "part_of": "TAL_AXES_HEWING_STRIKE",
+         "part": [
+          "options",
+          4,
+          "effects",
+          0,
+          "on_hit"
+         ]
+        }
+       },
+       {
+        "label": "Hamper",
+        "effects": {
+         "part_of": "TAL_AXES_HEWING_STRIKE",
+         "part": [
+          "options",
+          5,
+          "effects",
+          0,
+          "on_hit"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "count": 4,
+      "who": "hostile",
+      "within_ft_of_first": 90,
+      "range_from_user": false,
+      "exclude_first": true,
+      "bearing_mark": "Bite",
+      "prefer": "all_hostile",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "applies_to": "target",
+        "mark": "Bite"
+       },
+       {
+        "part_of": "tianxia.talent.axes.a_single_grain_through_many_trunks",
+        "part": [
+         "effects",
+         0,
+         "on_hit",
+         2
+        ]
+       },
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "slashing"
+          ],
+          "dice": {
+           "count": 34,
+           "sides": 10
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "replaces_attack": 1
+ },
+ "tianxia.talent.axes.armor_joint_hook_dragon_felling_chop_hook": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.axes.armor_joint_hook_dragon_felling_chop_hook#armor_joint_hook": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Hewing Strike",
+   "requirement": null,
+   "trigger": "When Hewing Strike hits"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "target",
+      "flat": -2,
+      "formula": "none",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Hewing Strike"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "target",
+       "flat": -2,
+       "formula": "none",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ],
+     "on_success": []
+    }
+   ]
+  }
+ },
+ "tianxia.talent.axes.armor_joint_hook_dragon_felling_chop_hook#dragon_felling_chop": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Hewing Strike",
+   "requirement": null,
+   "trigger": "When you hit a creature larger than you with Hewing Strike"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Hewing Strike"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "group": "Hew",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "if_size_larger",
+     "than": 0,
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -20,
+         "duration": "until_start_of_next_turn"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "duration": "until_start_of_next_turn"
+        }
+       ]
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "movement_mode": "fly",
+       "duration": "until_start_of_next_turn",
+       "flat": -999
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "movement_mode": "climb",
+       "duration": "until_start_of_next_turn",
+       "flat": -999
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "movement_mode": "burrow",
+       "duration": "until_start_of_next_turn",
+       "flat": -999
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.axes.armor_joint_hook_dragon_felling_chop_hook#poleaxe_gate": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "Hewing Strike with poleaxes",
+   "requirement": null,
+   "modifies": "Hewing Strike"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Hewing Strike: Hook"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "with poleaxes",
+   "add_range_ft": 5,
+   "effects": [],
+   "options": [
+    {
+     "label": "Pull 10 Feet",
+     "effects": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "distance_ft": 10,
+       "direction": "toward",
+       "duration": "instant"
+      }
+     ]
+    },
+    {
+     "label": "Hold Off",
+     "effects": [
+      {
+       "type": "movement_bar",
+       "applies_to": "target",
+       "avoid": "source",
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.axes.axe_and_shield_press_bearded_hook_method": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.axes.axe_and_shield_press_bearded_hook_method#axe_and_shield_press": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Hewing Strike",
+   "requirement": null,
+   "trigger": "When you use Hewing Strike while wielding a one-handed axe and a shield"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Hewing Strike"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "while wielding a one-handed axe and a shield",
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Bite",
+     "applies_to": "target",
+     "duration": {
+      "kind": "until_start_of_your_next_turn"
+     }
+    },
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "held_line",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn",
+       "condition_data": {
+        "label": "Pressed: cannot move through your line",
+        "rule": {
+         "no_passing": true
+        }
+       }
+      },
+      {
+       "type": "if_failed_by",
+       "min": 5,
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "user_requires_state": "shielded"
+  }
+ },
+ "tianxia.talent.axes.axe_and_shield_press_bearded_hook_method#bearded_hook_method": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Hewing Strike",
+   "requirement": null,
+   "trigger": "When Hewing Strike hits and you choose Bite"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Hewing Strike: Bite"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "group": "Hook",
+   "precondition": "When Hewing Strike hits and you choose Bite",
+   "effects": [],
+   "options": [
+    {
+     "label": "Slide it 5 feet",
+     "effects": [
+      {
+       "type": "if_size_at_most",
+       "larger": 1,
+       "effects": [
+        {
+         "type": "directed_forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction_axis": "sideways",
+         "duration": "instant"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Disadvantage on its next Opportunity Attack",
+     "effects": [
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "opportunity_attack",
+        "next": true
+       },
+       "on": "its next Opportunity Attack",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.axes.axe_bites_the_formation_split": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "suppress_area",
+    "check": {
+     "name": "Way of the Axe Check"
+    },
+    "section": "square",
+    "until": "end_of_your_next_turn",
+    "construct": {
+     "on_success": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 8,
+        "sides": 8
+       },
+       "damage_types": [
+        "force",
+        "slashing"
+       ]
+      }
+     ]
+    },
+    "wall_dice": {
+     "count": 8,
+     "sides": 8
+    },
+    "lower_cl": true
+   }
+  ]
+ },
+ "tianxia.talent.axes.bearded_hook_shield_catching_beard_hook_split": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Hewing Strike",
+   "requirement": null,
+   "trigger": "against a shielded foe"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Bearded Hook",
+      "count": 1,
+      "options": [
+       {
+        "label": "Shift it 5 feet",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "direction": "any"
+         }
+        ]
+       },
+       {
+        "label": "Disadvantage on Opportunity Attacks",
+        "effects": [
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "opportunity_attack"
+          },
+          "on": "Opportunity Attacks",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       }
+      ],
+      "allow_decline": true
+     }
+    ],
+    "by": "self",
+    "mark": "Bite",
+    "of": [
+     "TAL_AXES_HEWING_STRIKE"
+    ]
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Hewing Strike"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "against a shielded foe",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "break_guard",
+       "applies_to": "target",
+       "shield": true,
+       "next": false,
+       "axe": false
+      }
+     ],
+     "on_success": [
+      {
+       "type": "break_guard",
+       "applies_to": "target",
+       "shield": true,
+       "next": true,
+       "axe": true
+      }
+     ]
+    }
+   ],
+   "target_requires_state": "shielded"
+  }
+ },
+ "tianxia.talent.axes.cleaving_arc_hew": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When Hewing Strike hits",
+   "requirement": null,
+   "modifies": "Hewing Strike"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Hewing Strike"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "group": "Hew",
+   "precondition": "Wielding a two-handed axe or poleaxe",
+   "extra_cp": 1,
+   "martial_focus": true,
+   "effects": [
+    {
+     "type": "extra_targets",
+     "count": 2,
+     "who": "hostile",
+     "sight": false,
+     "exclude_first": true,
+     "allow_decline": true,
+     "legal_recipient": true,
+     "action_reach": true,
+     "harmful": true,
+     "choice_name": "Cleaving Arc",
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "on_miss": [],
+       "on_hit": [
+        {
+         "type": "damage",
+         "weapon_damage": true
+        },
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "damage_types": [
+          "slashing"
+         ],
+         "on_hit_bonus": null,
+         "dice_by_cl": [
+          [
+           1,
+           9,
+           1,
+           8
+          ],
+          [
+           10,
+           40,
+           2,
+           8
+          ]
+         ]
+        },
+        {
+         "type": "mark",
+         "mark": "Bite",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ],
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ]
+  }
+ },
+ "tianxia.talent.axes.deep_bite_execution_mark_bite_execution": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.axes.deep_bite_execution_mark_bite_execution#deep_bite": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ],
+    [
+     {
+      "amount": 1,
+      "resource": "martial_focus"
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Bite",
+     "applies_to": "target",
+     "duration": {
+      "kind": "one_minute"
+     }
+    },
+    {
+     "type": "escape_option",
+     "guards": [
+      "mark:Bite"
+     ],
+     "kind": "check",
+     "cultivation": true,
+     "abilities": [
+      "CON"
+     ],
+     "name": "The deep Bite"
+    }
+   ],
+   "extra_cp": 1,
+   "group": "Realm Evolution",
+   "limit": "none",
+   "martial_focus": true,
+   "optional": true,
+   "precondition": "",
+   "scope": "named",
+   "targets": [
+    "Hewing Strike: Bite",
+    "Cast Axe: Lodge"
+   ],
+   "when": "hit"
+  }
+ },
+ "tianxia.talent.axes.deep_bite_execution_mark_bite_execution#execution_mark": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "Hitting a Bloodied foe",
+   "requirement": null,
+   "modifies": "Hewing Strike",
+   "trigger_reading": {
+    "kind": "own_hit",
+    "where": {
+     "subject": "bloodied"
+    }
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Execution Mark",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_start_of_next_turn"
+    }
+   },
+   {
+    "type": "mark",
+    "mark": "Bite",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_start_of_next_turn"
+    }
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Hewing Strike",
+    "Cast Axe"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "group": "Execution",
+   "precondition": "",
+   "effects": []
+  },
+  "free": true,
+  "answers": [
+   {
+    "name": "Execution Mark: strike",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "The marked foe heals, teleports, turns Invisible or Disengages",
+     "trigger_reading": [
+      {
+       "kind": "healed",
+       "requires_mark": "Execution Mark"
+      },
+      {
+       "kind": "teleported",
+       "requires_mark": "Execution Mark"
+      },
+      {
+       "kind": "became_hidden",
+       "requires_mark": "Execution Mark"
+      },
+      {
+       "kind": "creature_acted",
+       "where": {
+        "by": "enemy",
+        "action": "disengage",
+        "actor": "marked execution mark"
+       }
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "granted_weapon_attack",
+      "at": "target",
+      "family": "axe",
+      "advantage": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.axes.falling_mountain_judgment_hew": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "cone",
+   "size_ft": 45,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "a642779609cfd8217673c454c956bf7e5636820252ec778c57461347a57d2936": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "recipient_text": "Enemies in the area make a Strength save",
+    "applies_to": "enemies_in_area",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "enemies_in_area",
+      "dice": {
+       "count": 14,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "bludgeoning",
+       "slashing"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "enemies_in_area",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "prone",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "special"
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "enemies_in_area",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn"
+     },
+     {
+      "type": "mark",
+      "mark": "Bite",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_next_turn"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "enemies_in_area",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "bludgeoning",
+       "slashing"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "area": {
+     "centered_on_self": true,
+     "shape": "cone",
+     "size_ft": 45,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "a642779609cfd8217673c454c956bf7e5636820252ec778c57461347a57d2936": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "ability": "str",
+      "applies_to": "enemies_in_area",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "ability": "none",
+        "applies_to": "enemies_in_area",
+        "condition": "none",
+        "damage_types": [
+         "bludgeoning",
+         "slashing"
+        ],
+        "dice": {
+         "bonus": null,
+         "bonus_formula": null,
+         "count": 14,
+         "count_formula": null,
+         "sides": 10
+        },
+        "distance_ft": 0,
+        "duration": "instant",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "type": "damage"
+       },
+       {
+        "ability": "none",
+        "applies_to": "enemies_in_area",
+        "condition": "prone",
+        "damage_types": [],
+        "distance_ft": 0,
+        "duration": "special",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "type": "condition"
+       },
+       {
+        "ability": "none",
+        "applies_to": "enemies_in_area",
+        "condition": "none",
+        "damage_types": [],
+        "distance_ft": 0,
+        "duration": "until_start_of_next_turn",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "type": "reaction_denied"
+       },
+       {
+        "type": "mark",
+        "mark": "Bite",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_next_turn"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "ability": "none",
+        "applies_to": "enemies_in_area",
+        "condition": "none",
+        "damage_types": [
+         "bludgeoning",
+         "slashing"
+        ],
+        "distance_ft": 0,
+        "duration": "instant",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "type": "half_damage"
+       }
+      ],
+      "recipient_text": "Enemies in the area make a Strength save",
+      "type": "save"
+     }
+    ],
+    "label": "45-foot cone"
+   },
+   {
+    "area": {
+     "centered_on_self": true,
+     "shape": "line",
+     "size_ft": 90,
+     "width_ft": 5,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "a642779609cfd8217673c454c956bf7e5636820252ec778c57461347a57d2936": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "ability": "str",
+      "applies_to": "enemies_in_area",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "ability": "none",
+        "applies_to": "enemies_in_area",
+        "condition": "none",
+        "damage_types": [
+         "bludgeoning",
+         "slashing"
+        ],
+        "dice": {
+         "bonus": null,
+         "bonus_formula": null,
+         "count": 14,
+         "count_formula": null,
+         "sides": 10
+        },
+        "distance_ft": 0,
+        "duration": "instant",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "type": "damage"
+       },
+       {
+        "ability": "none",
+        "applies_to": "enemies_in_area",
+        "condition": "prone",
+        "damage_types": [],
+        "distance_ft": 0,
+        "duration": "special",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "type": "condition"
+       },
+       {
+        "ability": "none",
+        "applies_to": "enemies_in_area",
+        "condition": "none",
+        "damage_types": [],
+        "distance_ft": 0,
+        "duration": "until_start_of_next_turn",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "type": "reaction_denied"
+       },
+       {
+        "type": "mark",
+        "mark": "Bite",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_next_turn"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "ability": "none",
+        "applies_to": "enemies_in_area",
+        "condition": "none",
+        "damage_types": [
+         "bludgeoning",
+         "slashing"
+        ],
+        "distance_ft": 0,
+        "duration": "instant",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "type": "half_damage"
+       }
+      ],
+      "recipient_text": "Enemies in the area make a Strength save",
+      "type": "save"
+     }
+    ],
+    "label": "90-foot line"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.axes.forest_of_falling_standards_authority_split_cl_15_prereq_sever_the_standard": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ],
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "stamina"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 120,
+   "kind": "feet"
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": 6,
+    "range_ft": 120,
+    "requires_state": "commanding",
+    "harmful": true,
+    "prefer": "all_hostile",
+    "effects": [
+     {
+      "type": "aspect_check",
+      "name": "Way of the Axe Check",
+      "dc_of": "target_save_dc",
+      "on_success": [
+       {
+        "type": "condition",
+        "condition": "standard_severed",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "condition_data": {
+         "label": "Standard severed: no war aura, no commands to its creatures",
+         "rule": {
+          "no_commands": true,
+          "auras_off": [
+           "warleader"
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.axes.francisca_opening_bark_splitting_cast_cast": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Cast Axe",
+   "requirement": null,
+   "trigger": "Cast Axe against a foe that hasn't acted yet or moved 10+ feet"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Francisca Opening: a second Cast effect",
+      "count": 1,
+      "options": [
+       {
+        "label": "Lodge",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Bite",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_removed"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Shock Cast",
+        "effects": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "label": "Halt Cast",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": -10,
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "label": "Turning Cast",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "direction": "away"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "of": [
+     "TAL_AXES_CAST_AXE"
+    ],
+    "subject": "unacted|moved 10"
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Francisca Opening: even on a miss",
+      "count": 1,
+      "options": [
+       {
+        "label": "Shock Cast",
+        "effects": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "label": "Halt Cast",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": -10,
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "by": "self",
+    "on": "enemy",
+    "of": [
+     "TAL_AXES_CAST_AXE"
+    ],
+    "subject": "unacted|moved 10"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_AXES_CAST_AXE"
+    ],
+    "options": [
+     {
+      "label": "Bark-Splitting Cast: cut an ally free",
+      "min_cl": 5,
+      "target": {
+       "kind": "ally"
+      },
+      "effects": [
+       {
+        "type": "end_effect",
+        "applies_to": "ally",
+        "conditions": [
+         "restrained",
+         "grappled"
+        ],
+        "select": "any",
+        "count": "all",
+        "on_success": "end"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.axes.haft_guard_guard": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "Hit by a melee attack while wielding a two-handed axe or poleaxe",
+   "trigger_reading": {
+    "kind": "hit",
+    "melee_only": true
+   },
+   "needs": "wielding axe+two-handed"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "self",
+    "dice": {
+     "count": 1,
+     "sides": 10
+    },
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      10
+     ],
+     [
+      5,
+      9,
+      2,
+      10
+     ],
+     [
+      10,
+      14,
+      3,
+      10
+     ],
+     [
+      15,
+      40,
+      4,
+      10
+     ]
+    ]
+   },
+   {
+    "type": "choose_effects",
+    "name": "Haft Guard",
+    "count": 1,
+    "allow_decline": true,
+    "options": [
+     {
+      "label": "1 CP: add your proficiency bonus",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "damage_modifier",
+        "applies_to": "self",
+        "formula": "pb"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": 5,
+    "no_opportunity_attacks": true,
+    "only_if_zero": true,
+    "duration": "instant"
+   }
+  ],
+  "options": [
+   {
+    "label": "Shift 5 feet",
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "self",
+      "dice": {
+       "count": 1,
+       "sides": 10
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        10
+       ],
+       [
+        5,
+        9,
+        2,
+        10
+       ],
+       [
+        10,
+        14,
+        3,
+        10
+       ],
+       [
+        15,
+        40,
+        4,
+        10
+       ]
+      ]
+     },
+     {
+      "type": "choose_effects",
+      "name": "Haft Guard",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "1 CP: add your proficiency bonus",
+        "cost": [
+         [
+          {
+           "resource": "cp",
+           "amount": 1
+          }
+         ]
+        ],
+        "effects": [
+         {
+          "type": "damage_modifier",
+          "applies_to": "self",
+          "formula": "pb"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "no_opportunity_attacks": true,
+      "only_if_zero": true,
+      "duration": "instant"
+     }
+    ]
+   },
+   {
+    "label": "Bite the weapon",
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "self",
+      "dice": {
+       "count": 1,
+       "sides": 10
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        10
+       ],
+       [
+        5,
+        9,
+        2,
+        10
+       ],
+       [
+        10,
+        14,
+        3,
+        10
+       ],
+       [
+        15,
+        40,
+        4,
+        10
+       ]
+      ]
+     },
+     {
+      "type": "choose_effects",
+      "name": "Haft Guard",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "1 CP: add your proficiency bonus",
+        "cost": [
+         [
+          {
+           "resource": "cp",
+           "amount": 1
+          }
+         ]
+        ],
+        "effects": [
+         {
+          "type": "damage_modifier",
+          "applies_to": "self",
+          "formula": "pb"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Bite",
+      "applies_to": "target",
+      "only_if_zero": true,
+      "duration": {
+       "kind": "until_start_of_next_turn"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.axes.headsman_s_calm_work_axe_eye_execution_utility": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "roll_target": null,
+    "type": "advantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "checks to read structural grain, chop timber/doors/barricades",
+    "duration": "special"
+   },
+   {
+    "type": "on_event",
+    "event": "own_kill",
+    "by": "self",
+    "with": [
+     "axe"
+    ],
+    "effects": [
+     {
+      "type": "martial_focus_regain",
+      "applies_to": "self"
+     },
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "hostile",
+      "exclude_first": true,
+      "range_ft": 30,
+      "effects": [
+       {
+        "roll_target": {
+         "kind": "attack",
+         "preview": {
+          "kind": "attack",
+          "group": "attack"
+         }
+        },
+        "type": "disadvantage",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "its next attack roll",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "structure_destroyed",
+    "by": "self",
+    "with": [
+     "axe"
+    ],
+    "effects": [
+     {
+      "type": "martial_focus_regain",
+      "applies_to": "self"
+     },
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "hostile",
+      "range_ft": 30,
+      "effects": [
+       {
+        "roll_target": {
+         "kind": "attack",
+         "preview": {
+          "kind": "attack",
+          "group": "attack"
+         }
+        },
+        "type": "disadvantage",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "its next attack roll",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.axes.headsman_s_mandate_execution": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ],
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    },
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "enemy",
+   "text": "a Bloodied or Bitten enemy in reach (or 30 ft via Qi/Spirit)",
+   "requires_state": "bloodied|marked bite"
+  },
+  "effects": [
+   {
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "ignore_resistance",
+      "applies_to": "target",
+      "damage_types": [
+       "slashing",
+       "force",
+       "psychic"
+      ]
+     },
+     {
+      "type": "damage",
+      "weapon_damage": true
+     },
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [
+       "slashing",
+       "force",
+       "psychic"
+      ],
+      "dice": {
+       "bonus": null,
+       "bonus_formula": null,
+       "count": 14,
+       "count_formula": null,
+       "sides": 10
+      },
+      "distance_ft": 0,
+      "duration": "instant",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "on_hit_bonus": null,
+      "type": "extra_damage"
+     },
+     {
+      "type": "ongoing",
+      "condition": "headsman_s_mandate",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "rule": {
+       "healing_denied": true
+      },
+      "repeat_save": {
+       "ability": "CON",
+       "timing": "END_OF_TURN"
+      }
+     }
+    ],
+    "on_miss": [],
+    "type": "attack",
+    "advantage": true
+   },
+   {
+    "type": "on_event",
+    "event": "own_kill",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:core.martial_focus",
+      "flat": 1
+     },
+     {
+      "type": "state",
+      "name": "headsman_s_mandate",
+      "label": "Headsman's Mandate: one free Hewing Strike",
+      "applies_to": "self",
+      "duration": "until_end_of_turn",
+      "free_use": [
+       {
+        "of": [
+         "Hewing Strike"
+        ],
+        "once": "turn"
+       }
+      ]
+     }
+    ],
+    "by": "self",
+    "limit": "once_per_turn",
+    "of": [
+     "tianxia.talent.axes.headsman_s_mandate_execution"
+    ]
+   }
+  ],
+  "weapon_delivery": {
+   "family": "axe",
+   "kind": "melee",
+   "special_attack": true
+  },
+  "replaces_attack": true,
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.axes.headsman_s_red_line_execution_authority_cl_5_prereq_headsman_s_calm": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When you hit a Bloodied creature with an axe attack"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ],
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ],
+    [
+     {
+      "amount": 1,
+      "resource": "martial_focus"
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "applies_to": "target",
+     "effects": [
+      {
+       "ability": "wis",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "applies_to": "target",
+         "avoid": "ally",
+         "duration": "until_start_of_next_turn",
+         "type": "movement_bar"
+        }
+       ],
+       "on_success": [],
+       "type": "save"
+      }
+     ],
+     "type": "if_bloodied"
+    }
+   ],
+   "extra_cp": 1,
+   "group": "Execution",
+   "limit": "none",
+   "martial_focus": true,
+   "optional": true,
+   "precondition": "When you hit a Bloodied creature with an axe attack",
+   "scope": "attack_or_aspect_technique",
+   "scope_filter": {
+    "weapon_groups": [
+     "axe"
+    ]
+   },
+   "targets": [],
+   "when": "hit"
+  }
+ },
+ "tianxia.talent.axes.hewing_intent_realm_evolution": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "mark": "Bite",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "2*pb"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.axes.hook_the_giant_s_knee_poleaxe_armor_court_hook_guard": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.axes.hook_the_giant_s_knee_poleaxe_armor_court_hook_guard#hook_the_giant_s_knee": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Hewing Strike",
+   "requirement": null,
+   "trigger": "When you hit a creature larger than you with Hewing Strike"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 2,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "type": "if_size_larger",
+     "than": 0,
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "damage_types": [
+        "slashing"
+       ],
+       "on_hit_bonus": null
+      },
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "prone",
+         "applies_to": "target",
+         "duration": "instant"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "halved": true,
+         "duration": "until_end_of_next_turn"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ],
+   "extra_cp": 2,
+   "group": "",
+   "limit": "none",
+   "martial_focus": false,
+   "optional": true,
+   "precondition": "you hit a creature larger than you with Hewing Strike",
+   "scope": "named",
+   "targets": [
+    "Hewing Strike"
+   ],
+   "when": "hit"
+  }
+ },
+ "tianxia.talent.axes.hook_the_giant_s_knee_poleaxe_armor_court_hook_guard#poleaxe_armor_court": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When a melee attack misses you",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Bite",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_start_of_next_turn"
+    }
+   },
+   {
+    "type": "attack",
+    "attack_kind": "melee weapon",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "weapon_damage": true,
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "if_condition",
+    "condition": "mounted",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "remaining_movement",
+        "applies_to": "target",
+        "becomes": 0,
+        "duration": "instant"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.axes.law_of_the_falling_tree_biting_wheel_kata_hew": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "TAL_AXES_HEWING_STRIKE"
+    ],
+    "limit": "once_per_turn",
+    "once_group": "biting_wheel_second",
+    "while": "biting_wheel",
+    "effects": [
+     {
+      "type": "if_not_marked",
+      "mark": "Biting Wheel",
+      "effects": [
+       {
+        "type": "choose_effects",
+        "name": "Biting Wheel Kata: a second effect",
+        "count": 1,
+        "options": [
+         {
+          "label": "Bite",
+          "effects": [
+           {
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_start_of_your_next_turn"
+            },
+            "mark": "Bite",
+            "type": "mark"
+           }
+          ]
+         },
+         {
+          "label": "Drive",
+          "effects": [
+           {
+            "applies_to": "target",
+            "direction": "away",
+            "distance_ft": 10,
+            "type": "forced_movement",
+            "max_size_larger": 1
+           }
+          ]
+         },
+         {
+          "label": "Hook",
+          "effects": [
+           {
+            "applies_to": "target",
+            "direction": "toward",
+            "distance_ft": 5,
+            "type": "forced_movement",
+            "max_size_larger": 1
+           }
+          ]
+         },
+         {
+          "label": "Hook: Prone",
+          "effects": [
+           {
+            "type": "save",
+            "ability": "str",
+            "dc": "technique_save_dc",
+            "applies_to": "target",
+            "on_fail": [
+             {
+              "type": "condition",
+              "condition": "prone",
+              "applies_to": "target"
+             }
+            ],
+            "on_success": []
+           }
+          ]
+         },
+         {
+          "label": "Split Guard",
+          "effects": [
+           {
+            "applies_to": "target",
+            "axe": true,
+            "next": true,
+            "shield": true,
+            "type": "break_guard"
+           }
+          ]
+         },
+         {
+          "label": "Hamper",
+          "effects": [
+           {
+            "applies_to": "target",
+            "duration": "until_start_of_next_turn",
+            "flat": -10,
+            "type": "speed"
+           }
+          ]
+         }
+        ],
+        "allow_decline": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "TAL_AXES_HEWING_STRIKE"
+    ],
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 15,
+      "no_oa": true,
+      "label": "Biting Wheel Kata"
+     },
+     {
+      "type": "mark",
+      "mark": "Biting Wheel",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     },
+     {
+      "type": "state",
+      "name": "biting_wheel",
+      "label": "Biting Wheel: your next Hewing Strike at a new target applies two effects",
+      "applies_to": "self",
+      "duration": "until_end_of_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "mark": "Bite",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 15,
+      "no_oa": true,
+      "label": "Biting Wheel Kata"
+     },
+     {
+      "type": "mark",
+      "mark": "Biting Wheel",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     },
+     {
+      "type": "state",
+      "name": "biting_wheel",
+      "label": "Biting Wheel: your next Hewing Strike at a new target applies two effects",
+      "applies_to": "self",
+      "duration": "until_end_of_next_turn"
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Law of the Falling Tree",
+    "activation": {
+     "economy": "no_action",
+     "trigger": "When you drop a creature with an axe",
+     "trigger_reading": {
+      "kind": "own_kill",
+      "where": {
+       "with": [
+        "axe"
+       ]
+      }
+     },
+     "modifies": null
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "free": true,
+    "use_limit": null,
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 20,
+      "within_ft_of_first": 15,
+      "exclude_first": true,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Law of the Falling Tree",
+    "activation": {
+     "economy": "no_action",
+     "trigger": "When you knock a creature Prone",
+     "trigger_reading": {
+      "kind": "condition_gained",
+      "where": {
+       "by": "self",
+       "condition": "prone",
+       "on": "enemy"
+      }
+     },
+     "modifies": null
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "free": true,
+    "use_limit": null,
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 20,
+      "within_ft_of_first": 15,
+      "exclude_first": true,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.axes.lodged_axe_pull_returning_axe_line_cast": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60,
+   "feet_by_cl": [
+    [
+     1,
+     9,
+     60
+    ],
+    [
+     10,
+     40,
+     120
+    ]
+   ]
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "requires_mark": "Bite"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "if_size_at_most",
+      "larger": 1,
+      "effects": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 15,
+        "direction": "toward"
+       }
+      ]
+     },
+     {
+      "type": "if_size_larger",
+      "than": 1,
+      "effects": [
+       {
+        "type": "pull_self",
+        "distance_ft": 15
+       }
+      ]
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "damage_types": [
+       "slashing"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.axes.mandate_axe_presence_authority_cl_10_prereq_headsman_s_red_line": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.axes.moon_cleaver_return_one_axe_opens_the_gate": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "Moon-Cleaver Return",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 3
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 5,
+      "who": "hostile",
+      "range_ft": 120,
+      "exclude_self": true,
+      "legal_recipient": true,
+      "harmful": true,
+      "prefer": "all_hostile",
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_miss": [],
+        "on_hit": [
+         {
+          "type": "damage",
+          "weapon_damage": true
+         },
+         {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 4,
+           "sides": 8
+          },
+          "damage_types": [
+           "slashing"
+          ],
+          "on_hit_bonus": null
+         },
+         {
+          "type": "mark",
+          "mark": "Bite",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "One Axe Opens the Gate",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 4
+      }
+     ]
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "effects": [
+     {
+      "type": "suppress_area",
+      "section": 15,
+      "check": {
+       "name": "Way of the Axe Check"
+      },
+      "until": "end_of_your_next_turn",
+      "lower_cl": true,
+      "wall_dice": {
+       "count": 12,
+       "sides": 10
+      }
+     }
+    ]
+   }
+  ],
+  "weapon_delivery": {
+   "family": "axe",
+   "kind": "thrown",
+   "special_attack": false
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.axes.mountain_felling_axe_body_sovereign_incarnation": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "mountain_felling_axe_body",
+    "label": "Mountain-Felling Axe Body",
+    "applies_to": "self",
+    "duration": "one_minute"
+   },
+   {
+    "type": "path_passive",
+    "kind": "reach_bonus",
+    "feet": 10,
+    "attacks": {
+     "group": "axe"
+    },
+    "state": "mountain_felling_axe_body",
+    "label": "Mountain-Felling Axe Body"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "conditions": [
+     "prone",
+     "forced_movement"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "mark": "Bite",
+    "while": "mountain_felling_axe_body",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 5,
+       "sides": 10
+      },
+      "damage_types": [
+       "slashing",
+       "force"
+      ]
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:core.martial_focus",
+      "flat": 1
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_AXES_HEWING_STRIKE"
+    ],
+    "while": "mountain_felling_axe_body",
+    "set": {
+     "options": null,
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_melee",
+       "count": 1,
+       "on_miss": [],
+       "on_hit": [
+        {
+         "type": "damage",
+         "weapon_damage": true
+        },
+        {
+         "type": "ignore_resistance",
+         "applies_to": "target",
+         "damage_types": [
+          "force"
+         ]
+        },
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 3,
+          "sides": 10
+         },
+         "damage_types": [
+          "force"
+         ],
+         "on_hit_bonus": null
+        },
+        {
+         "type": "choose_effects",
+         "name": "Hewing Strike",
+         "result": "was hit by Hewing Strike",
+         "count": 2,
+         "options": [
+          {
+           "label": "Bite",
+           "effects": [
+            {
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_start_of_your_next_turn"
+             },
+             "mark": "Bite",
+             "type": "mark"
+            }
+           ]
+          },
+          {
+           "label": "Drive",
+           "effects": [
+            {
+             "applies_to": "target",
+             "direction": "away",
+             "distance_ft": 10,
+             "type": "forced_movement",
+             "max_size_larger": 1
+            }
+           ]
+          },
+          {
+           "label": "Hook",
+           "effects": [
+            {
+             "applies_to": "target",
+             "direction": "toward",
+             "distance_ft": 5,
+             "type": "forced_movement",
+             "max_size_larger": 1
+            }
+           ]
+          },
+          {
+           "label": "Hook: Prone",
+           "effects": [
+            {
+             "type": "save",
+             "ability": "str",
+             "dc": "technique_save_dc",
+             "applies_to": "target",
+             "on_fail": [
+              {
+               "type": "condition",
+               "condition": "prone",
+               "applies_to": "target"
+              }
+             ],
+             "on_success": []
+            }
+           ]
+          },
+          {
+           "label": "Split Guard",
+           "effects": [
+            {
+             "applies_to": "target",
+             "axe": true,
+             "next": true,
+             "shield": true,
+             "type": "break_guard"
+            }
+           ]
+          },
+          {
+           "label": "Hamper",
+           "effects": [
+            {
+             "applies_to": "target",
+             "duration": "until_start_of_next_turn",
+             "flat": -10,
+             "type": "speed"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.axes.rending_hew_hew_bite": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Hewing Strike",
+   "requirement": null,
+   "trigger": "When you hit a target that already has Bite from you with Hewing Strike"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "applies_to": "target",
+    "damage_types": [
+     "slashing"
+    ],
+    "dice": {
+     "count": 3,
+     "sides": 8
+    },
+    "dice_by_cl": [
+     [
+      5,
+      9,
+      3,
+      8
+     ],
+     [
+      10,
+      14,
+      5,
+      8
+     ],
+     [
+      15,
+      40,
+      7,
+      8
+     ]
+    ],
+    "flat": 0,
+    "formula": "none",
+    "on_hit_bonus": null,
+    "type": "extra_damage"
+   },
+   {
+    "applies_to": "target",
+    "mark": "Bite",
+    "type": "spend_mark"
+   },
+   {
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "applies_to": "target",
+      "duration": "until_start_of_next_turn",
+      "type": "healing_reduction",
+      "amount": "none"
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -15,
+      "duration": "until_start_of_next_turn"
+     }
+    ],
+    "type": "save"
+   }
+  ],
+  "modifier": {
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ],
+    [
+     {
+      "amount": 1,
+      "resource": "martial_focus"
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "applies_to": "target",
+     "damage_types": [
+      "slashing"
+     ],
+     "dice": {
+      "count": 3,
+      "sides": 8
+     },
+     "dice_by_cl": [
+      [
+       5,
+       9,
+       3,
+       8
+      ],
+      [
+       10,
+       14,
+       5,
+       8
+      ],
+      [
+       15,
+       40,
+       7,
+       8
+      ]
+     ],
+     "flat": 0,
+     "formula": "none",
+     "on_hit_bonus": null,
+     "type": "extra_damage"
+    },
+    {
+     "applies_to": "target",
+     "mark": "Bite",
+     "type": "spend_mark"
+    },
+    {
+     "ability": "con",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "applies_to": "target",
+       "duration": "until_start_of_next_turn",
+       "type": "healing_reduction",
+       "amount": "none"
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -15,
+       "duration": "until_start_of_next_turn"
+      }
+     ],
+     "type": "save"
+    }
+   ],
+   "extra_cp": 1,
+   "group": "",
+   "limit": "none",
+   "martial_focus": true,
+   "optional": true,
+   "precondition": "you hit a target that already has Bite from you with Hewing Strike",
+   "scope": "named",
+   "target_requires_mark": "Bite",
+   "targets": [
+    "Hewing Strike"
+   ],
+   "when": "hit"
+  }
+ },
+ "tianxia.talent.axes.sever_the_standard_root_hewing_passage_authority_utility": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.axes.sever_the_standard_root_hewing_passage_authority_utility#root_hewing_passage": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Cut a passage",
+    "range": {
+     "kind": "feet",
+     "feet": 30
+    },
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "self",
+      "zone_spec": {
+       "name": "Root-Hewing Passage",
+       "shape": "line",
+       "size_ft": 30,
+       "width_ft": 15,
+       "centered_on_self": false,
+       "inside": [
+        {
+         "id": "lane",
+         "who": "any",
+         "name": "Root-Hewing Passage",
+         "rule": {
+          "ignore_difficult": true
+         }
+        }
+       ],
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       }
+      }
+     },
+     {
+      "type": "suppress_area",
+      "lane": "root-hewing passage",
+      "check": {
+       "name": "Way of the Axe Check"
+      },
+      "until": "end_of_your_next_turn",
+      "lower_cl": true
+     }
+    ]
+   },
+   {
+    "label": "Cut somebody free",
+    "target": {
+     "kind": "ally_or_self"
+    },
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "ally",
+      "conditions": [
+       "restrained",
+       "grappled"
+      ],
+      "select": "any",
+      "count": "all",
+      "on_success": "end"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.axes.sever_the_standard_root_hewing_passage_authority_utility#sever_the_standard": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ],
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    },
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "reach"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "condition",
+      "condition": "standard_severed",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "condition_data": {
+       "label": "Standard severed: no war aura, no commands to its creatures",
+       "rule": {
+        "no_commands": true,
+        "auras_off": [
+         "warleader"
+        ]
+       }
+      }
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 99,
+      "range_ft": 60,
+      "within_ft_of_first": 30,
+      "prefer": "all_hostile",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "psychic"
+        ],
+        "dice": {
+         "count": 4,
+         "sides": 8
+        }
+       },
+       {
+        "type": "save",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "condition",
+          "condition": "frightened",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "enemy",
+   "text": "an enemy banner, command focus, or war drum",
+   "requires_state": "commanding"
+  },
+  "weapon_delivery": {
+   "family": "axe",
+   "kind": "melee",
+   "special_attack": true
+  }
+ },
+ "tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split#gate_splitting_blow": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "reach",
+   "feet": 5
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Split the Chain",
+    "target": {
+     "kind": "ally_or_self"
+    },
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "ally",
+      "conditions": [
+       "restrained",
+       "grappled"
+      ],
+      "select": "any",
+      "count": "all",
+      "on_success": "end",
+      "check": {
+       "name": "Way of the Axe Check"
+      }
+     }
+    ]
+   }
+  ],
+  "replaces_attack": true
+ },
+ "tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split#shield_wall_splitter": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "against shielded/covered foes"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "cost": [
+    [
+     {
+      "amount": 1,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ],
+    [
+     {
+      "amount": 1,
+      "resource": "martial_focus"
+     }
+    ]
+   ],
+   "extra_cp": 1,
+   "group": "",
+   "limit": "none",
+   "martial_focus": true,
+   "optional": true,
+   "options": [
+    {
+     "label": "Split the Cover",
+     "effects": [
+      {
+       "type": "split_cover"
+      }
+     ]
+    },
+    {
+     "label": "Split the Line",
+     "effects": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "count": 1,
+       "range_ft": 5,
+       "exclude_self": true,
+       "allow_decline": true,
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "no_opportunity_attacks": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "precondition": "against shielded/covered foes",
+   "scope": "named",
+   "targets": [
+    "Hewing Strike"
+   ],
+   "when": "use",
+   "effects": [
+    {
+     "type": "break_guard",
+     "applies_to": "target",
+     "axe": true,
+     "shield": true,
+     "cover": true,
+     "next": false,
+     "expires_on": "END_OF_CURRENT_TURN"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.axes.split_the_shield_wall_split_hew": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ],
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    },
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "shape": "cone",
+   "size_ft": 20,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "df263b98df3eea5849dcfee8d3e3727086382a264f40d668b149e7f40365a9a2": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "rider_choose_area_recipients",
+    "automatic_side": "ENEMY",
+    "automatic_perceived_only": true
+   },
+   {
+    "type": "save",
+    "recipient_text": "Enemies in the area make a Dexterity saving throw.",
+    "applies_to": "creatures_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "creatures_in_area",
+      "dice": {
+       "count": 6,
+       "sides": 8,
+       "bonus_formula": "key_ability_modifier"
+      },
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        6,
+        8
+       ],
+       [
+        15,
+        40,
+        8,
+        8
+       ]
+      ],
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "slashing"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "break_guard",
+      "applies_to": "creatures_in_area",
+      "shield": true,
+      "cover": true,
+      "next": false,
+      "axe": false,
+      "by": "anyone"
+     },
+     {
+      "type": "mark",
+      "mark": "Bite",
+      "applies_to": "creatures_in_area",
+      "duration": {
+       "kind": "until_start_of_next_turn"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "creatures_in_area",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "area": {
+     "centered_on_self": true,
+     "shape": "cone",
+     "size_ft": 20,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "df263b98df3eea5849dcfee8d3e3727086382a264f40d668b149e7f40365a9a2": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "automatic_perceived_only": true,
+      "automatic_side": "ENEMY",
+      "type": "rider_choose_area_recipients"
+     },
+     {
+      "ability": "dex",
+      "applies_to": "creatures_in_area",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "ability": "none",
+        "applies_to": "creatures_in_area",
+        "condition": "none",
+        "damage_types": [
+         "slashing"
+        ],
+        "dice": {
+         "bonus_formula": "key_ability_modifier",
+         "count": 6,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          6,
+          8
+         ],
+         [
+          15,
+          40,
+          8,
+          8
+         ]
+        ],
+        "distance_ft": 0,
+        "duration": "instant",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "type": "damage"
+       },
+       {
+        "applies_to": "creatures_in_area",
+        "axe": false,
+        "by": "anyone",
+        "cover": true,
+        "next": false,
+        "shield": true,
+        "type": "break_guard"
+       },
+       {
+        "applies_to": "creatures_in_area",
+        "duration": {
+         "kind": "until_start_of_next_turn"
+        },
+        "mark": "Bite",
+        "type": "mark"
+       }
+      ],
+      "on_success": [
+       {
+        "ability": "none",
+        "applies_to": "creatures_in_area",
+        "condition": "none",
+        "damage_types": [],
+        "distance_ft": 0,
+        "duration": "instant",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "type": "half_damage"
+       }
+      ],
+      "recipient_text": "Enemies in the area make a Dexterity saving throw.",
+      "type": "save"
+     }
+    ],
+    "label": "20-foot cone"
+   },
+   {
+    "area": {
+     "centered_on_self": true,
+     "shape": "line",
+     "size_ft": 30,
+     "width_ft": 5,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "df263b98df3eea5849dcfee8d3e3727086382a264f40d668b149e7f40365a9a2": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "automatic_perceived_only": true,
+      "automatic_side": "ENEMY",
+      "type": "rider_choose_area_recipients"
+     },
+     {
+      "ability": "dex",
+      "applies_to": "creatures_in_area",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "ability": "none",
+        "applies_to": "creatures_in_area",
+        "condition": "none",
+        "damage_types": [
+         "slashing"
+        ],
+        "dice": {
+         "bonus_formula": "key_ability_modifier",
+         "count": 6,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          14,
+          6,
+          8
+         ],
+         [
+          15,
+          40,
+          8,
+          8
+         ]
+        ],
+        "distance_ft": 0,
+        "duration": "instant",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "type": "damage"
+       },
+       {
+        "applies_to": "creatures_in_area",
+        "axe": false,
+        "by": "anyone",
+        "cover": true,
+        "next": false,
+        "shield": true,
+        "type": "break_guard"
+       },
+       {
+        "applies_to": "creatures_in_area",
+        "duration": {
+         "kind": "until_start_of_next_turn"
+        },
+        "mark": "Bite",
+        "type": "mark"
+       }
+      ],
+      "on_success": [
+       {
+        "ability": "none",
+        "applies_to": "creatures_in_area",
+        "condition": "none",
+        "damage_types": [],
+        "distance_ft": 0,
+        "duration": "instant",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "type": "half_damage"
+       }
+      ],
+      "recipient_text": "Enemies in the area make a Dexterity saving throw.",
+      "type": "save"
+     }
+    ],
+    "label": "30-foot line"
+   }
+  ]
+ },
+ "tianxia.talent.axes.splitting_step_low_chop_movement_hew": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.axes.splitting_step_low_chop_movement_hew#low_chop": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Hewing Strike",
+   "requirement": null,
+   "trigger": "When Hewing Strike hits and you choose Hamper"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "speed",
+    "applies_to": "target",
+    "flat": -5,
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "prone",
+      "duration": "instant"
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Hewing Strike: Hamper"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": false,
+   "limit": "none",
+   "group": "",
+   "precondition": "When Hewing Strike hits and you choose Hamper",
+   "effects": [
+    {
+     "type": "speed",
+     "applies_to": "target",
+     "flat": -5,
+     "duration": "until_start_of_next_turn"
+    },
+    {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "prone",
+       "duration": "instant"
+      }
+     ],
+     "on_success": []
+    }
+   ]
+  }
+ },
+ "tianxia.talent.axes.splitting_step_low_chop_movement_hew#splitting_step": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you hit with Hewing Strike",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "rider_step",
+    "applies_to": "self",
+    "distance_ft": 5,
+    "label": "Splitting Step",
+    "after_bite_ft": 15,
+    "after_attack": true
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Hewing Strike"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "rider_step",
+     "applies_to": "self",
+     "distance_ft": 5,
+     "label": "Splitting Step",
+     "after_bite_ft": 15,
+     "after_attack": true
+    }
+   ]
+  }
+ },
+ "tianxia.talent.axes.turn_the_buried_edge": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A Bitten enemy within 90 feet hits an ally.",
+   "trigger_reading": [
+    {
+     "kind": "ally_hit",
+     "where": {
+      "actor": [
+       "enemy",
+       "marked Bite"
+      ],
+      "by_within_ft": 90
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "attack_modifier",
+    "applies_to": "attacker",
+    "formula": "pb",
+    "on": "the triggering attack roll",
+    "roll_target": {
+     "kind": "attack"
+    },
+    "miss_with": "Bite"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Bite",
+    "applies_to": "target"
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.axes.two_handed_commitment_close_haft_strike_hew": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.axes.two_handed_commitment_close_haft_strike_hew#close_haft_strike": {
+  "activation": {
+   "economy": "bonus_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "Against a Bitten enemy in reach"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "dice": {
+       "bonus": null,
+       "bonus_formula": null,
+       "count": 1,
+       "count_formula": null,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        9,
+        1,
+        8
+       ],
+       [
+        10,
+        14,
+        1,
+        10
+       ],
+       [
+        15,
+        40,
+        1,
+        12
+       ]
+      ],
+      "distance_ft": 0,
+      "duration": "instant",
+      "flat": 0,
+      "formula": "attack_ability_modifier",
+      "on": "",
+      "type": "damage"
+     },
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "direction": "away",
+      "distance_ft": 10,
+      "duration": "instant",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "type": "forced_movement"
+     },
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "until_start_of_next_turn",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "type": "reaction_denied"
+     }
+    ],
+    "on_miss": [],
+    "type": "attack"
+   }
+  ],
+  "options": [
+   {
+    "effects": [
+     {
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "applies_to": "target",
+        "damage_types": [
+         "bludgeoning"
+        ],
+        "dice": {
+         "count": 1,
+         "sides": 6
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          6
+         ],
+         [
+          5,
+          9,
+          1,
+          8
+         ],
+         [
+          10,
+          14,
+          1,
+          10
+         ],
+         [
+          15,
+          40,
+          1,
+          12
+         ]
+        ],
+        "formula": "attack_ability_modifier",
+        "type": "damage"
+       },
+       {
+        "applies_to": "target",
+        "direction": "away",
+        "distance_ft": 10,
+        "type": "forced_movement"
+       }
+      ],
+      "on_miss": [],
+      "type": "attack"
+     }
+    ],
+    "label": "Push 10 feet"
+   },
+   {
+    "effects": [
+     {
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "applies_to": "target",
+        "damage_types": [
+         "bludgeoning"
+        ],
+        "dice": {
+         "count": 1,
+         "sides": 6
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          6
+         ],
+         [
+          5,
+          9,
+          1,
+          8
+         ],
+         [
+          10,
+          14,
+          1,
+          10
+         ],
+         [
+          15,
+          40,
+          1,
+          12
+         ]
+        ],
+        "formula": "attack_ability_modifier",
+        "type": "damage"
+       },
+       {
+        "applies_to": "target",
+        "duration": "until_start_of_next_turn",
+        "type": "reaction_denied"
+       }
+      ],
+      "on_miss": [],
+      "type": "attack"
+     }
+    ],
+    "label": "Strip Reactions"
+   }
+  ],
+  "target": {
+   "text": "a Bitten enemy in reach",
+   "requires_mark": "Bite"
+  },
+  "weapon_delivery": {
+   "family": null,
+   "kind": "melee",
+   "special_attack": false
+  }
+ },
+ "tianxia.talent.axes.two_handed_commitment_close_haft_strike_hew#two_handed_commitment": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "Wielding an axe two-handed",
+   "trigger_reading": {
+    "kind": "own_hit"
+   }
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Hewing Strike"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": false,
+   "limit": "none",
+   "group": "",
+   "precondition": "Wielding an axe two-handed",
+   "effects": [
+    {
+     "type": "damage_reroll",
+     "dice": 1
+    },
+    {
+     "type": "if_marked",
+     "mark": "Bite",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "next": true,
+        "kind": "check",
+        "checks": [
+         "Athletics"
+        ],
+        "vs": true
+       },
+       "on": "your next Athletics check against it",
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "version.axes.cast_iron_skirmisher": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.axes.francisca_opening_bark_splitting_cast_cast"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.axes.two_handed_hewing_doctrine": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "limit": "once_per_turn",
+    "of": [
+     "TAL_AXES_HEWING_STRIKE"
+    ],
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "AXES_BASE_AXE_TRAINING",
+     "TAL_AXES_CAST_AXE",
+     "TAL_AXES_HEWING_STRIKE",
+     "TAL_AXES_WHEN_HEAVEN_CHOOSES_THE_ROOT",
+     "tianxia.talent.axes.armor_joint_hook_dragon_felling_chop_hook",
+     "tianxia.talent.axes.armor_joint_hook_dragon_felling_chop_hook#armor_joint_hook",
+     "tianxia.talent.axes.armor_joint_hook_dragon_felling_chop_hook#dragon_felling_chop",
+     "tianxia.talent.axes.armor_joint_hook_dragon_felling_chop_hook#poleaxe_gate",
+     "tianxia.talent.axes.axe_and_shield_press_bearded_hook_method",
+     "tianxia.talent.axes.axe_and_shield_press_bearded_hook_method#axe_and_shield_press",
+     "tianxia.talent.axes.axe_and_shield_press_bearded_hook_method#bearded_hook_method",
+     "tianxia.talent.axes.axe_bites_the_formation_split",
+     "tianxia.talent.axes.bearded_hook_shield_catching_beard_hook_split",
+     "tianxia.talent.axes.cleaving_arc_hew",
+     "tianxia.talent.axes.deep_bite_execution_mark_bite_execution",
+     "tianxia.talent.axes.deep_bite_execution_mark_bite_execution#deep_bite",
+     "tianxia.talent.axes.deep_bite_execution_mark_bite_execution#execution_mark",
+     "tianxia.talent.axes.falling_mountain_judgment_hew",
+     "tianxia.talent.axes.forest_of_falling_standards_authority_split_cl_15_prereq_sever_the_standard",
+     "tianxia.talent.axes.francisca_opening_bark_splitting_cast_cast",
+     "tianxia.talent.axes.haft_guard_guard",
+     "tianxia.talent.axes.headsman_s_calm_work_axe_eye_execution_utility",
+     "tianxia.talent.axes.headsman_s_mandate_execution",
+     "tianxia.talent.axes.headsman_s_red_line_execution_authority_cl_5_prereq_headsman_s_calm",
+     "tianxia.talent.axes.hewing_intent_realm_evolution",
+     "tianxia.talent.axes.hook_the_giant_s_knee_poleaxe_armor_court_hook_guard",
+     "tianxia.talent.axes.hook_the_giant_s_knee_poleaxe_armor_court_hook_guard#hook_the_giant_s_knee",
+     "tianxia.talent.axes.hook_the_giant_s_knee_poleaxe_armor_court_hook_guard#poleaxe_armor_court",
+     "tianxia.talent.axes.law_of_the_falling_tree_biting_wheel_kata_hew",
+     "tianxia.talent.axes.lodged_axe_pull_returning_axe_line_cast",
+     "tianxia.talent.axes.mandate_axe_presence_authority_cl_10_prereq_headsman_s_red_line",
+     "tianxia.talent.axes.moon_cleaver_return_one_axe_opens_the_gate",
+     "tianxia.talent.axes.mountain_felling_axe_body_sovereign_incarnation",
+     "tianxia.talent.axes.rending_hew_hew_bite",
+     "tianxia.talent.axes.sever_the_standard_root_hewing_passage_authority_utility",
+     "tianxia.talent.axes.sever_the_standard_root_hewing_passage_authority_utility#root_hewing_passage",
+     "tianxia.talent.axes.sever_the_standard_root_hewing_passage_authority_utility#sever_the_standard",
+     "tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split",
+     "tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split#gate_splitting_blow",
+     "tianxia.talent.axes.shield_wall_splitter_gate_splitting_blow_split#shield_wall_splitter",
+     "tianxia.talent.axes.split_the_shield_wall_split_hew",
+     "tianxia.talent.axes.splitting_step_low_chop_movement_hew",
+     "tianxia.talent.axes.splitting_step_low_chop_movement_hew#low_chop",
+     "tianxia.talent.axes.splitting_step_low_chop_movement_hew#splitting_step",
+     "tianxia.talent.axes.two_handed_commitment_close_haft_strike_hew",
+     "tianxia.talent.axes.two_handed_commitment_close_haft_strike_hew#close_haft_strike",
+     "tianxia.talent.axes.two_handed_commitment_close_haft_strike_hew#two_handed_commitment",
+     "version.axes.cast_iron_skirmisher",
+     "version.axes.two_handed_hewing_doctrine"
+    ],
+    "needs": "wielding axe+two-handed"
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.axes.two_handed_commitment_close_haft_strike_hew"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

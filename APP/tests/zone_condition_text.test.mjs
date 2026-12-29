@@ -9,7 +9,7 @@ import {CONDITIONS} from '../static/tabletop/zone-text.js';
 import {playerError} from '../static/tabletop/error-text.js';
 
 // Every condition key measured to reach the zone reader from the typed authority
-// (authority/typed_mechanics/reviewed_final.d + combat/rules at 65cf60c9).
+// (typed_mechanics/abilities + combat/rules at 65cf60c9).
 const ZONE_KEYS = ['blinded', 'bound', 'burning', 'flustered', 'frightened', 'no_bonus_actions', 'no_dash',
   'poisoned', 'prone', 'reaction_denied', 'restrained', 'sickened', 'silenced', 'smothered'];
 

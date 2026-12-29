@@ -1,0 +1,3380 @@
+{
+ "TAL_WRESTLING_IRON_CLINCH": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "on": "self",
+    "by": "enemy",
+    "actor": "held",
+    "effects": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "self",
+      "flat": 1,
+      "duration": "triggering_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_WRESTLING_PUMMELER": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "by": "self",
+    "subject": "held",
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "roll_target": {
+       "kind": "attack",
+       "next": true
+      },
+      "expires_on": "END_OF_CURRENT_TURN"
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_WRESTLING_SLIP_AND_STRIKE": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "When one creature fails to Grapple you",
+   "trigger_events": [
+    {
+     "kind": "grapple_failed"
+    }
+   ],
+   "trigger_qualifiers": {
+    "requires_resource": null,
+    "requires_zone_los": null,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "includes_self": false,
+    "reactor_hears": false,
+    "once": null
+   }
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "weapon_damage": true
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Slip and Strike: release and strike",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "reach",
+     "feet": 5
+    },
+    "target": {
+     "kind": "enemy",
+     "requires_condition": "grappled",
+     "text": "A creature you are Grappling"
+    },
+    "duration": {
+     "kind": "instant"
+    },
+    "effects": [
+     {
+      "type": "release_grapple"
+     },
+     {
+      "type": "granted_weapon_attack",
+      "at": "target",
+      "unarmed": "too"
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_WRESTLING_THE_HOLD_HEAVEN_COULD_NOT_ESCAPE": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "feet": 5,
+   "kind": "reach"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "STR_OR_DEX",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 15,
+       "sides": 10
+      },
+      "damage_types": [
+       "bludgeoning",
+       "force"
+      ]
+     },
+     {
+      "type": "condition",
+      "condition": "grappled",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "STR_OR_DEX",
+       "when": "end",
+       "mode": "DISADVANTAGE"
+      }
+     },
+     {
+      "type": "condition",
+      "condition": "restrained",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "STR_OR_DEX",
+       "when": "end",
+       "mode": "DISADVANTAGE"
+      }
+     },
+     {
+      "type": "deny_teleport",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "parent_condition": "grappled"
+     },
+     {
+      "type": "lose_concentration",
+      "applies_to": "target"
+     },
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "beneficial",
+      "categories": [
+       "movement"
+      ],
+      "count": "all",
+      "on_success": "suppress",
+      "until": "holder",
+      "spares_secret": true
+     },
+     {
+      "type": "deny_effects",
+      "effect_types": [
+       "transformation"
+      ],
+      "applies_to": "target",
+      "evidence": "Cannot change shape",
+      "duration": "one_minute",
+      "parent_condition": "grappled"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 5,
+       "sides": 10
+      },
+      "damage_types": [
+       "bludgeoning",
+       "force"
+      ]
+     },
+     {
+      "type": "condition",
+      "condition": "grappled",
+      "applies_to": "target",
+      "duration": "until_end_of_your_next_turn"
+     },
+     {
+      "type": "deny_teleport",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "disadvantage_if_condition": "grappled"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "prerequisite": "CL 17+, Court of the Closed Distance, World-Pinning Clinch, hidden restraint scripture"
+ },
+ "WRESTLING_BASE_APPLYING_A_SLAM": {
+  "activation": {
+   "economy": "special",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "WRESTLING_BASE_SAVE_ESCAPE_DC": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "WRESTLING_BASE_SPECIAL_ATTACKS": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "WRESTLING_BASE_WRESTLING_TRAINING": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.wrestling.catch_the_second_wrist": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "a creature in reach hits you while you Grapple another enemy",
+   "trigger_reading": [
+    {
+     "kind": "hit",
+     "natural_reach": true,
+     "where": {
+      "self": "grappling",
+      "actor": "not held"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "count": 1,
+    "who": "hostile",
+    "range_ft": null,
+    "sight": false,
+    "requires_state": [
+     "held"
+    ],
+    "effects": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "pinned"
+      ],
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "prone",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "remove_condition",
+      "conditions": [
+       "pinned",
+       "grappled"
+      ],
+      "count": "all",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "save",
+    "applies_to": "attacker",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "negate_attack"
+     },
+     {
+      "type": "condition",
+      "condition": "grappled",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      },
+      "hold_kind": "ordinary_physical"
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "answers": [
+   {
+    "name": "Catch the Second Wrist",
+    "free": true,
+    "activation": {
+     "economy": "no_action",
+     "trigger_reading": {
+      "kind": "damaged",
+      "where": {
+       "answered_with": [
+        "tianxia.talent.wrestling.catch_the_second_wrist"
+       ]
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "self",
+      "half": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.wrestling.core_clinch_supremacy": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.wrestling.core_clinch_supremacy#cultivation_suppressing_grip": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "slam",
+    "name": "Slam",
+    "per": "turn",
+    "second_while": "sovereign_grappling"
+   },
+   {
+    "type": "end_effect",
+    "applies_to": "target",
+    "harmful": true,
+    "select": "beneficial",
+    "count": 1,
+    "choose_instance": true,
+    "check": {
+     "name": "Cultivation Check"
+    },
+    "on_success": "suppress",
+    "on_failure": "none",
+    "until": "actor_start",
+    "spares_secret": true
+   }
+  ],
+  "options": [
+   {
+    "label": "Establish the Hold",
+    "economy": "bonus_action",
+    "target": {
+     "any_side": true,
+     "requires_condition": "grappled",
+     "hold": "new"
+    }
+   },
+   {
+    "label": "Work the Hold",
+    "economy": "no_action",
+    "target": {
+     "any_side": true,
+     "requires_condition": "grappled",
+     "hold": "kept"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.wrestling.core_clinch_supremacy#meridian_crushing_clinch": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "slam",
+    "name": "Slam",
+    "per": "turn",
+    "second_while": "sovereign_grappling"
+   },
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "rider_menu",
+      "id": "wrestling_meridian_crush",
+      "count": 2,
+      "label": "Meridian-Crushing Clinch: choose two until the start of your next turn",
+      "options": [
+       {
+        "id": "reactions",
+        "label": "It cannot take Reactions until the start of your next turn",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "reaction_denied",
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "id": "bonus",
+        "label": "It cannot take Bonus Actions",
+        "effects": [
+         {
+          "type": "ongoing",
+          "condition": "meridian_crushed_bonus",
+          "applies_to": "target",
+          "rule": {
+           "no_bonus_actions": true
+          },
+          "turn_start_effects": [],
+          "duration": "instant",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "id": "attacks",
+        "label": "Disadvantage on attack rolls",
+        "effects": [
+         {
+          "type": "ongoing",
+          "condition": "meridian_crushed_attacks",
+          "applies_to": "target",
+          "rule": {
+           "attacks_have": "DISADVANTAGE"
+          },
+          "turn_start_effects": [],
+          "duration": "instant",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "id": "saves",
+        "label": "Disadvantage on Strength, Dexterity and Constitution saving throws",
+        "effects": [
+         {
+          "type": "ongoing",
+          "condition": "meridian_crushed_saves",
+          "applies_to": "target",
+          "rule": {
+           "save_mode": {
+            "STR": "DISADVANTAGE",
+            "DEX": "DISADVANTAGE",
+            "CON": "DISADVANTAGE"
+           }
+          },
+          "turn_start_effects": [],
+          "duration": "instant",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "id": "limb",
+        "label": "One movement limb disabled: Speed halved",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "halved": true,
+          "duration": "instant",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "id": "somatic",
+        "label": "Its Somatic components are blocked",
+        "effects": [
+         {
+          "type": "ongoing",
+          "condition": "meridian_crushed_hands",
+          "condition_label": "Meridian crushed: no technique worked with the hands",
+          "applies_to": "target",
+          "rule": {
+           "bars_techniques": [
+            "somatic"
+           ]
+          },
+          "duration": "instant",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Establish the Hold",
+    "economy": "bonus_action",
+    "target": {
+     "any_side": true,
+     "requires_condition": "grappled",
+     "hold": "new"
+    }
+   },
+   {
+    "label": "Work the Hold",
+    "economy": "no_action",
+    "target": {
+     "any_side": true,
+     "requires_condition": "grappled",
+     "hold": "kept"
+    }
+   }
+  ],
+  "prerequisite": "Joint-Locking Scripture, CL 10+"
+ },
+ "tianxia.talent.wrestling.core_clinch_supremacy#meridian_wrenching_lock": {
+  "activation": {
+   "economy": "bonus_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": "text:once per creature per short rest",
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "slam",
+    "name": "Slam",
+    "per": "turn",
+    "second_while": "sovereign_grappling"
+   },
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "rider_menu",
+      "id": "wrestling_wrench",
+      "count": 1,
+      "label": "Meridian-Wrenching Lock: which structure?",
+      "options": [
+       {
+        "id": "arm",
+        "label": "An arm: Disadvantage on attacks, no two-handed weapons",
+        "effects": [
+         {
+          "type": "ongoing",
+          "condition": "wrenched_arm",
+          "condition_label": "Wrenched arm: Disadvantage on attacks, no two-handed weapons, until healed or rested",
+          "applies_to": "target",
+          "rule": {
+           "attacks_have": "DISADVANTAGE",
+           "no_attacks_with": [
+            "two-handed"
+           ]
+          },
+          "duration": "instant",
+          "expires_on": "UNTIL_SHORT_REST"
+         }
+        ]
+       },
+       {
+        "id": "leg",
+        "label": "A leg: Speed halved",
+        "effects": [
+         {
+          "type": "ongoing",
+          "condition": "wrenched_leg",
+          "condition_label": "Wrenched leg: half Speed, until healed or rested",
+          "applies_to": "target",
+          "rule": {
+           "speed_halved": true
+          },
+          "duration": "instant",
+          "expires_on": "UNTIL_SHORT_REST"
+         }
+        ]
+       },
+       {
+        "id": "throat",
+        "label": "The throat: it cannot speak a technique",
+        "effects": [
+         {
+          "type": "ongoing",
+          "condition": "wrenched_throat",
+          "condition_label": "Wrenched throat: no Verbal components, until healed or rested",
+          "applies_to": "target",
+          "rule": {
+           "silenced": true
+          },
+          "duration": "instant",
+          "expires_on": "UNTIL_SHORT_REST"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": []
+   },
+   {
+    "type": "on_event",
+    "event": "healed",
+    "by": "any",
+    "subject": "wrenched_arm|wrenched_leg|wrenched_throat",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "conditions": [
+       "wrenched_arm",
+       "wrenched_leg",
+       "wrenched_throat"
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Establish the Hold",
+    "economy": "bonus_action",
+    "target": {
+     "any_side": true,
+     "requires_condition": "grappled",
+     "hold": "new",
+     "requires_state": "restrained"
+    }
+   },
+   {
+    "label": "Work the Hold",
+    "economy": "no_action",
+    "target": {
+     "any_side": true,
+     "requires_condition": "grappled",
+     "hold": "kept",
+     "requires_state": "restrained"
+    }
+   }
+  ],
+  "prerequisite": "Pin, CL 10+"
+ },
+ "tianxia.talent.wrestling.core_clinch_supremacy#tombstone_burial": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "escaped",
+    "to": "actor",
+    "by": "enemy",
+    "on": "self",
+    "actor": "tombstone_climb",
+    "effects": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat_by_cl": [
+       [
+        1,
+        16,
+        -20
+       ],
+       [
+        17,
+        40,
+        -40
+       ]
+      ],
+      "duration": "until_end_of_turn"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "state.tombstone_climb"
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#earth_shattering_slam"
+    ],
+    "effects": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "restrained"
+      ],
+      "effects": [
+       {
+        "type": "choose_effects",
+        "name": "Tombstone Burial",
+        "count": 1,
+        "options": [
+         {
+          "label": "Drive it underground",
+          "effects": [
+           {
+            "type": "remove_condition",
+            "applies_to": "target",
+            "condition": "grappled"
+           },
+           {
+            "type": "state",
+            "name": "tombstone_climb",
+            "label": "Tombstone Burial: it must climb out",
+            "applies_to": "target",
+            "duration": "until_removed"
+           },
+           {
+            "type": "ongoing",
+            "condition": "tombstone_burial",
+            "condition_label": "Tombstone Burial: underground, nothing reaches it or leaves it until it breaks free",
+            "applies_to": "target",
+            "rule": {
+             "sealed": true
+            },
+            "duration": "instant",
+            "expires_on": "UNTIL_REMOVED",
+            "parent_condition": "restrained"
+           }
+          ]
+         }
+        ],
+        "allow_decline": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.wrestling.court_of_the_closed_distance_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 4
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "state",
+    "name": "court_of_the_closed_distance",
+    "label": "Court of the Closed Distance",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "passive_traits": [
+     {
+      "kind": "effective_size",
+      "steps": 1,
+      "roles": [
+       "act",
+       "resist"
+      ],
+      "purposes": [
+       "grapple",
+       "wrestling"
+      ]
+     },
+     {
+      "kind": "effective_size",
+      "steps": 6,
+      "roles": [
+       "act"
+      ],
+      "purposes": [
+       "dragging"
+      ]
+     }
+    ]
+   },
+   {
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [
+      "forced_movement",
+      "grappled"
+     ],
+     "abilities": [],
+     "preview": {
+      "kind": "save",
+      "group": "saving throws and checks against grapple, shove, and forced movement"
+     }
+    },
+    "type": "advantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "saving throws and checks against Grapple, Shove, and forced movement",
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "by": "enemy",
+    "watcher": "any_creature",
+    "subject": "held",
+    "while": "court_of_the_closed_distance",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "damage_types": [
+       "bludgeoning"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.wrestling.grandstanding_slam_expend_focus": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Slam",
+   "requirement": null,
+   "trigger": "Whenever you apply a Slam talent"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "when": "use",
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "scope": "named",
+   "targets": [
+    "Hammerlock",
+    "Choke Hold",
+    "Heel Tactics",
+    "Hard Whip",
+    "Joint-Locking Scripture",
+    "Meridian-Crushing Clinch",
+    "Meridian-Wrenching Lock",
+    "Cultivation-Suppressing Grip",
+    "Living Weapon",
+    "Earth-Shattering Slam"
+   ],
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "optional": true,
+   "name": "Grandstanding",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "cha",
+     "dc": "technique_save_dc",
+     "applies_to": "enemies_in_area",
+     "area": {
+      "shape": "emanation",
+      "size_ft": 10
+     },
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "frightened",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ],
+     "on_success": []
+    }
+   ]
+  }
+ },
+ "tianxia.talent.wrestling.ground_game_bonus_action_on_turn_start_reaction_when_grappled": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": "on turn start",
+   "requirement": null,
+   "modifies": "Hold",
+   "needs_target": "held"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "requires_condition": "grappled"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "STR_OR_DEX",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "prone",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "answers": [
+   {
+    "name": "Ground Game: it grappled you",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A creature grapples you",
+     "trigger_reading": {
+      "kind": "condition_gained",
+      "conditions": [
+       "grappled"
+      ],
+      "self_only": true
+     }
+    },
+    "cost": [],
+    "effects": [
+     {
+      "type": "save",
+      "ability": "STR_OR_DEX",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "prone",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.wrestling.impale_opening_strike_tackle": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.wrestling.impale_opening_strike_tackle#impale": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null,
+   "needs": "wielding two-handed",
+   "needs_target": "hit this round"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "reach",
+   "feet": 5
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "STR_OR_DEX",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "grappled",
+      "hold_kind": "ordinary_physical",
+      "condition_data": {
+       "hold_kind": "ordinary_physical",
+       "hold_cause": "equipment"
+      },
+      "until_escape": true,
+      "distance_ft": 0,
+      "on": "",
+      "duration": "special"
+     }
+    ],
+    "on_success": [],
+    "applies_to": "target",
+    "max_size_larger": 1
+   }
+  ],
+  "target": {
+   "kind": "enemy"
+  }
+ },
+ "tianxia.talent.wrestling.impale_opening_strike_tackle#opening_strike": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null,
+   "needs": "not empty_handed",
+   "needs_target": "hit this round"
+  },
+  "cost": [],
+  "range": {
+   "kind": "reach",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "STR_OR_DEX",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "grappled",
+      "applies_to": "target",
+      "until_escape": true
+     }
+    ],
+    "on_success": [],
+    "max_size_larger": 1
+   }
+  ],
+  "target": {
+   "kind": "enemy"
+  }
+ },
+ "tianxia.talent.wrestling.impale_opening_strike_tackle#tackle": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "needs": "dashed"
+  },
+  "cost": [],
+  "range": {
+   "kind": "reach",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "STR_OR_DEX",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "grappled",
+      "applies_to": "target",
+      "until_escape": true
+     }
+    ],
+    "on_success": [],
+    "max_size_larger": 1
+   }
+  ],
+  "target": {
+   "kind": "enemy"
+  }
+ },
+ "tianxia.talent.wrestling.last_chance_grapple_expend_focus": {
+  "activation": {
+   "economy": "bonus_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "text": "The creature that just resisted your Grapple",
+   "requires_mark": "Last Chance Grapple"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "STR_OR_DEX",
+    "max_size_larger": 1,
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "grappled",
+      "applies_to": "target",
+      "until_escape": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "grapple_failed",
+    "on": "self",
+    "by": "enemy",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Last Chance Grapple",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_turn"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.wrestling.piledriver_expend_focus_on_unarmed_attack_vs_grappled_foe": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When making an Unarmed Strike Damage attack against one creature Grappled by you"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "scope": "named",
+   "targets": [
+    "Unarmed Strike"
+   ],
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "cost": [
+    [
+     {
+      "resource": "martial_focus",
+      "amount": 1
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "type": "if_condition",
+     "condition": "grappled",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         1,
+         10,
+         1,
+         8
+        ],
+        [
+         11,
+         40,
+         2,
+         8
+        ]
+       ],
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "formula": "none",
+       "duration": "instant"
+      },
+      {
+       "type": "condition",
+       "condition": "prone",
+       "applies_to": "target"
+      },
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "stunned",
+         "applies_to": "target",
+         "expires_on": "END_OF_TARGET_NEXT_TURN"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.wrestling.pin_action": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "text": "One creature Grappled by you",
+   "requires_condition": "grappled"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "STR_OR_DEX",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "restrained",
+      "parent_condition": "grappled",
+      "hold_kind": "ordinary_physical",
+      "tracking": "physical_pin",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "special"
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.wrestling.rest_hold_bonus_action_set_speed_0": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": "While grappling one creature",
+   "needs": "grappling"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "becomes": 0,
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "flat": 1,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "resource_id": "resource:core.martial_focus"
+   },
+   {
+    "type": "state",
+    "name": "rest_hold",
+    "label": "Rest Hold: Half Cover behind the creature you grapple",
+    "applies_to": "self",
+    "duration": "until_start_of_your_next_turn",
+    "rule": {
+     "body_shield": 2
+    }
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.wrestling.rest_hold_bonus_action_set_speed_0"
+    ],
+    "beside": [
+     "tianxia.talent.athletics.scale_foe_close_quarters_technique#close_quarters_training"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "speed",
+       "applies_to": "self",
+       "becomes": 0,
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "resource_id": "resource:core.martial_focus"
+      },
+      {
+       "type": "state",
+       "name": "rest_hold",
+       "label": "Rest Hold: Three-Quarters Cover behind the creature you grapple",
+       "applies_to": "self",
+       "duration": "until_start_of_your_next_turn",
+       "rule": {
+        "body_shield": 5
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#choke_hold": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "slam",
+    "name": "Slam",
+    "per": "turn",
+    "second_while": "sovereign_grappling"
+   },
+   {
+    "type": "ongoing",
+    "condition": "choked",
+    "condition_label": "Choked: cannot breathe or speak",
+    "applies_to": "target",
+    "rule": {
+     "silenced": true
+    },
+    "duration": "instant",
+    "expires_on": "END_OF_SOURCE_NEXT_TURN",
+    "rises": {
+     "exhaustion_level": 1
+    },
+    "parent_condition": "grappled"
+   }
+  ],
+  "options": [
+   {
+    "label": "Establish the Hold",
+    "economy": "bonus_action",
+    "target": {
+     "any_side": true,
+     "requires_condition": "grappled",
+     "hold": "new"
+    }
+   },
+   {
+    "label": "Work the Hold",
+    "economy": "no_action",
+    "target": {
+     "any_side": true,
+     "requires_condition": "grappled",
+     "hold": "kept"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#hammerlock": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "slam",
+    "name": "Slam",
+    "per": "turn",
+    "second_while": "sovereign_grappling"
+   },
+   {
+    "type": "ongoing",
+    "condition": "hammerlock",
+    "applies_to": "target",
+    "rule": {
+     "escape_checks": "DISADVANTAGE"
+    },
+    "turn_start_effects": [],
+    "duration": "instant",
+    "expires_on": "START_OF_SOURCE_NEXT_TURN"
+   }
+  ],
+  "options": [
+   {
+    "label": "Establish the Hold",
+    "economy": "bonus_action",
+    "target": {
+     "any_side": true,
+     "requires_condition": "grappled",
+     "hold": "new"
+    }
+   },
+   {
+    "label": "Work the Hold",
+    "economy": "no_action",
+    "target": {
+     "any_side": true,
+     "requires_condition": "grappled",
+     "hold": "kept"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#hard_whip": {
+  "activation": {
+   "economy": "bonus_action",
+   "modifies": "Throw",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "slam",
+    "name": "Slam",
+    "per": "turn",
+    "second_while": "sovereign_grappling"
+   },
+   {
+    "type": "release_grapple"
+   },
+   {
+    "type": "directed_forced_movement",
+    "applies_to": "target",
+    "distance_ft": 10,
+    "distance_by_cl": [
+     [
+      5,
+      10,
+      15
+     ],
+     [
+      11,
+      40,
+      20
+     ]
+    ],
+    "on_collision": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "duration": "instant"
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Establish the Hold",
+    "economy": "bonus_action",
+    "target": {
+     "any_side": true,
+     "requires_condition": "grappled",
+     "hold": "new"
+    }
+   },
+   {
+    "label": "Work the Hold",
+    "economy": "no_action",
+    "target": {
+     "any_side": true,
+     "requires_condition": "grappled",
+     "hold": "kept"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#heel_tactics": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "slam",
+    "name": "Slam",
+    "per": "turn",
+    "second_while": "sovereign_grappling"
+   },
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "blinded",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "options": [
+   {
+    "label": "Establish the Hold",
+    "economy": "bonus_action",
+    "target": {
+     "any_side": true,
+     "requires_condition": "grappled",
+     "hold": "new"
+    }
+   },
+   {
+    "label": "Work the Hold",
+    "economy": "no_action",
+    "target": {
+     "any_side": true,
+     "requires_condition": "grappled",
+     "hold": "kept"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#living_weapon": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "slam",
+    "name": "Slam",
+    "per": "turn",
+    "second_while": "sovereign_grappling"
+   },
+   {
+    "type": "if_size_at_most",
+    "larger": 0,
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "exclude_first": true,
+      "range_ft": 5,
+      "choice_name": "Living Weapon: strike whom?",
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "unarmed",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 6
+          },
+          "formula": "key_ability_modifier",
+          "damage_types": [
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "if_target_state",
+          "of": "self",
+          "states": [
+           "empty_handed"
+          ],
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 1,
+             "sides": 6
+            },
+            "damage_types": [
+             "bludgeoning"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "extra_targets",
+          "who": "any",
+          "count": 1,
+          "requires_condition": "grappled",
+          "choose": false,
+          "exclude_first": true,
+          "range_ft": 5,
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 2,
+             "sides": 6
+            },
+            "formula": "key_ability_modifier",
+            "damage_types": [
+             "bludgeoning"
+            ]
+           },
+           {
+            "type": "if_target_state",
+            "of": "self",
+            "states": [
+             "empty_handed"
+            ],
+            "effects": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "dice": {
+               "count": 1,
+               "sides": 6
+              },
+              "damage_types": [
+               "bludgeoning"
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "on_miss": []
+       }
+      ]
+     }
+    ],
+    "purposes": [
+     "living_weapon"
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Establish the Hold",
+    "economy": "bonus_action",
+    "target": {
+     "any_side": true,
+     "requires_condition": "grappled",
+     "hold": "new"
+    }
+   },
+   {
+    "label": "Work the Hold",
+    "economy": "no_action",
+    "target": {
+     "any_side": true,
+     "requires_condition": "grappled",
+     "hold": "kept"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.wrestling.sovereign_grappling_incarnation_sovereign_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "sovereign_grappling",
+    "label": "Sovereign Grappling Incarnation",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "passive_traits": [
+     {
+      "kind": "effective_size",
+      "steps": 2,
+      "roles": [
+       "act",
+       "resist"
+      ],
+      "purposes": [
+       "shove",
+       "grapple",
+       "carrying",
+       "dragging",
+       "wrestling",
+       "living_weapon"
+      ]
+     }
+    ],
+    "free_use": [
+     {
+      "of": [
+       "Cultivation-Suppressing Grip",
+       "Meridian-Crushing Clinch",
+       "Meridian-Wrenching Lock",
+       "Choke Hold",
+       "Hammerlock",
+       "Hard Whip",
+       "Heel Tactics",
+       "Living Weapon",
+       "Earth-Shattering Slam",
+       "Joint-Locking Scripture"
+      ],
+      "once": "turn"
+     }
+    ]
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "roll_target": {
+     "kind": "check",
+     "checks": [
+      "STR"
+     ],
+     "inside": {
+      "saves": [
+       "STR"
+      ]
+     },
+     "preview": {
+      "kind": "save",
+      "group": "all strength checks & saves"
+     }
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "escape_failed",
+    "to": "actor",
+    "on": "self",
+    "while": "sovereign_grappling",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 10
+      },
+      "damage_types": [
+       "bludgeoning"
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.wrestling.sovereign_throws_soul_seizing": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.wrestling.sovereign_throws_soul_seizing#heaven_lifting_throw": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "touch"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "release_grapple"
+   },
+   {
+    "type": "forced_movement",
+    "applies_to": "target",
+    "distance_ft": 60,
+    "direction": "away"
+   },
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 12,
+       "sides": 10
+      },
+      "damage_types": [
+       "bludgeoning",
+       "force"
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "prone"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "count": "any",
+    "who": "hostile",
+    "exclude_first": true,
+    "range_ft": 80,
+    "within_ft_of_first": 10,
+    "prefer": "all_hostile",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 12,
+         "sides": 10
+        },
+        "damage_types": [
+         "bludgeoning",
+         "force"
+        ]
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "prone"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "enemy",
+   "text": "One creature Grappled by you",
+   "requires_condition": "grappled"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.wrestling.sovereign_throws_soul_seizing#soul_seizing_embrace": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Soul-crush",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "harmful": true,
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 8,
+         "sides": 10
+        },
+        "damage_types": [
+         "psychic",
+         "force"
+        ]
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
+   {
+    "label": "Pin a ghost",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "harmful": true,
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "ghost_pinned",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "condition_data": {
+         "label": "Pinned into physical space: cannot turn Incorporeal or teleport",
+         "rule": {
+          "no_incorporeal": true
+         }
+        }
+       },
+       {
+        "type": "condition",
+        "condition": "cannot_teleport",
+        "applies_to": "target",
+        "duration": "one_minute"
+       }
+      ],
+      "only_kind": [
+       "ghost",
+       "spirit"
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Rip out a possessing spirit",
+    "target": {
+     "any_side": true,
+     "requires_condition": "grappled",
+     "requires_state": "possessed"
+    },
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "harmful": true,
+      "on_fail": [
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "conditions": [
+         "possessed"
+        ],
+        "select": "any",
+        "count": "all",
+        "on_success": "end"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "target": {
+   "any_side": true,
+   "requires_condition": "grappled"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.wrestling.sovereign_throws_soul_seizing#world_pinning_clinch": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "on": "ally",
+    "by": "enemy",
+    "actor": "held",
+    "watcher": "any_creature",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "attack",
+       "next": true
+      },
+      "expires_on": "END_OF_CURRENT_TURN"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "by": "self",
+    "on": "enemy",
+    "condition": "grappled",
+    "subject": "larger 2",
+    "optional": true,
+    "name": "World-Pinning Clinch: latch on and ride it",
+    "effects": [
+     {
+      "type": "cling",
+      "applies_to": "target",
+      "guarded": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#body_lock": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#capture_specialist": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "reach",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "harmful": true,
+    "actor_check": {
+     "options": [
+      {
+       "kind": "check",
+       "ability": "STR",
+       "skill": "Athletics",
+       "label": "Athletics",
+       "mode": "ADVANTAGE"
+      },
+      {
+       "kind": "check",
+       "ability": "DEX",
+       "skill": "Sleight of Hand",
+       "label": "Sleight of Hand",
+       "mode": "ADVANTAGE"
+      }
+     ]
+    },
+    "target_check": {
+     "options": [
+      {
+       "kind": "check",
+       "ability": "STR",
+       "skill": "Athletics",
+       "label": "Athletics"
+      },
+      {
+       "kind": "check",
+       "ability": "DEX",
+       "skill": "Acrobatics",
+       "label": "Acrobatics"
+      }
+     ]
+    },
+    "on_fail": [],
+    "on_success": [
+     {
+      "type": "condition",
+      "condition": "restrained",
+      "applies_to": "target",
+      "duration": "until_removed"
+     },
+     {
+      "type": "escape_option",
+      "guards": [
+       "restrained"
+      ],
+      "kind": "check",
+      "abilities": [
+       "STR",
+       "DEX"
+      ],
+      "skills": {
+       "STR": "Athletics",
+       "DEX": "Acrobatics"
+      },
+      "name": "Tied up (rope, chains or manacles)"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "any_side": true,
+   "requires_condition": "grappled",
+   "requires_state": "restrained"
+  }
+ },
+ "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#clinch_reversal": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "when missed in melee or enemy fails Grapple/Shove",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "missed",
+     "melee_only": true,
+     "range_ft": 5
+    },
+    {
+     "kind": "grapple_failed",
+     "range_ft": 5
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "STR_OR_DEX",
+    "max_size_larger": 1,
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "grappled",
+      "applies_to": "target",
+      "until_escape": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#earth_shattering_slam": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "slam",
+    "name": "Slam",
+    "per": "turn",
+    "second_while": "sovereign_grappling"
+   },
+   {
+    "type": "if_target_state",
+    "in_my_zone": true,
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "restrained",
+        "applies_to": "target",
+        "duration": "until_removed"
+       },
+       {
+        "type": "escape_option",
+        "guards": [
+         "restrained"
+        ],
+        "kind": "check",
+        "abilities": [
+         "STR",
+         "DEX"
+        ],
+        "skills": {
+         "STR": "Athletics",
+         "DEX": "Acrobatics"
+        },
+        "name": "The rubble of the Earth-Shattering Slam"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "condition",
+        "condition": "prone",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Establish the Hold",
+    "economy": "bonus_action",
+    "target": {
+     "any_side": true,
+     "requires_condition": "grappled",
+     "hold": "new"
+    }
+   },
+   {
+    "label": "Work the Hold",
+    "economy": "no_action",
+    "target": {
+     "any_side": true,
+     "requires_condition": "grappled",
+     "hold": "kept"
+    }
+   }
+  ],
+  "tags": [
+   "Slam"
+  ]
+ },
+ "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#joint_locking_scripture": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "slam",
+    "name": "Slam",
+    "per": "turn",
+    "second_while": "sovereign_grappling"
+   },
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "rider_menu",
+      "id": "wrestling_joint_lock",
+      "count": 1,
+      "label": "Joint-Locking Scripture: choose one until the start of your next turn",
+      "options": [
+       {
+        "id": "reactions",
+        "label": "It cannot take Reactions until the start of your next turn",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "reaction_denied",
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "id": "weapon",
+        "label": "Disadvantage on weapon attack rolls",
+        "effects": [
+         {
+          "type": "ongoing",
+          "condition": "joint_locked_weapon",
+          "condition_label": "Joint locked: Disadvantage on weapon attacks",
+          "applies_to": "target",
+          "rule": {
+           "weapon_attacks_have": "DISADVANTAGE"
+          },
+          "duration": "instant",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "id": "saves",
+        "label": "Disadvantage on Strength and Dexterity saving throws",
+        "effects": [
+         {
+          "type": "ongoing",
+          "condition": "joint_locked",
+          "applies_to": "target",
+          "rule": {
+           "save_mode": {
+            "STR": "DISADVANTAGE",
+            "DEX": "DISADVANTAGE"
+           }
+          },
+          "turn_start_effects": [],
+          "duration": "instant",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "id": "two_handed",
+        "label": "It cannot use two-handed weapons",
+        "effects": [
+         {
+          "type": "ongoing",
+          "condition": "joint_locked_grip",
+          "condition_label": "Joint locked: cannot use two-handed weapons",
+          "applies_to": "target",
+          "rule": {
+           "no_attacks_with": [
+            "two-handed"
+           ]
+          },
+          "duration": "instant",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "condition",
+      "condition": "reaction_denied",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Establish the Hold",
+    "economy": "bonus_action",
+    "target": {
+     "any_side": true,
+     "requires_condition": "grappled",
+     "hold": "new"
+    }
+   },
+   {
+    "label": "Work the Hold",
+    "economy": "no_action",
+    "target": {
+     "any_side": true,
+     "requires_condition": "grappled",
+     "hold": "kept"
+    }
+   }
+  ],
+  "prerequisite": "CL 5+"
+ },
+ "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#mountain_crashing_suplex": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "release_grapple"
+   },
+   {
+    "type": "damage",
+    "applies_to": "target",
+    "dice": {
+     "count": 3,
+     "count_formula": null,
+     "sides": 8,
+     "bonus": null,
+     "bonus_formula": null
+    },
+    "flat": 0,
+    "formula": "key_ability_modifier",
+    "damage_types": [
+     "bludgeoning"
+    ],
+    "ability": "str",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "dice_by_cl": [
+     [
+      7,
+      10,
+      3,
+      8
+     ],
+     [
+      11,
+      16,
+      5,
+      8
+     ],
+     [
+      17,
+      40,
+      7,
+      8
+     ]
+    ]
+   },
+   {
+    "type": "condition",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "prone",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant"
+   },
+   {
+    "type": "forced_movement",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 10,
+    "on": "",
+    "duration": "instant",
+    "on_collision": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "damage_types": [
+       "bludgeoning"
+      ]
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One creature Grappled by you",
+   "requires_condition": "grappled"
+  },
+  "prerequisite": "CL 7+"
+ },
+ "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#soul_clinch_seed": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.wrestling.the_wheel_keeps_turning": {
+  "activation": {
+   "economy": "action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 11
+    }
+   ]
+  ],
+  "range": {
+   "kind": "reach"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "enemy",
+   "requires_state": "held"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": "any",
+    "choose": false,
+    "action_reach": true,
+    "exclude_first": true,
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 34,
+         "sides": 10
+        },
+        "damage_types": [
+         "bludgeoning"
+        ]
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "prone"
+       },
+       {
+        "type": "state",
+        "applies_to": "self",
+        "name": "wheel_slam",
+        "label": "Work the Hold",
+        "duration": "until_end_of_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "damage",
+    "applies_to": "target",
+    "dice": {
+     "count": 34,
+     "sides": 10
+    },
+    "damage_types": [
+     "bludgeoning"
+    ]
+   },
+   {
+    "type": "if_state",
+    "applies_to": "self",
+    "names": [
+     "wheel_slam"
+    ],
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.wheel_slam"
+     },
+     {
+      "type": "choose_effects",
+      "name": "Work the Hold",
+      "count": 1,
+      "owned": [
+       "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#choke_hold",
+       "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#hammerlock",
+       "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#hard_whip",
+       "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#living_weapon"
+      ],
+      "options": [
+       {
+        "label": "Heel Tactics",
+        "only_with": "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#heel_tactics",
+        "costs": [
+         [
+          "resource:core.martial_focus",
+          1
+         ]
+        ],
+        "effects": [
+         {
+          "type": "same_effects",
+          "of": "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#heel_tactics"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.wrestling.twin_tie_up_action_expend_focus": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null,
+   "modifies": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "ability": "STR_OR_DEX",
+    "max_size_larger": 1,
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "grappled",
+      "applies_to": "target",
+      "until_escape": true
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "count": 1,
+    "who": "hostile",
+    "range_ft": 5,
+    "within_ft_of_first": 10,
+    "prefer": "hostile_or_decline",
+    "choice_name": "Twin Tie-Up",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "STR_OR_DEX",
+      "max_size_larger": 1,
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "grappled",
+        "applies_to": "target",
+        "until_escape": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "version.wrestling.gentle_restraint_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "name": "gentle_restraint",
+      "applies_to": "self",
+      "duration": "until_removed",
+      "rule": {
+       "saves_against_it": "DISADVANTAGE",
+       "saves_against_of": [
+        "grapple",
+        "tianxia.talent.wrestling.last_chance_grapple_expend_focus",
+        "TAL_WRESTLING_THE_HOLD_HEAVEN_COULD_NOT_ESCAPE",
+        "tianxia.talent.wrestling.pin_action",
+        "tianxia.talent.wrestling.impale_opening_strike_tackle#impale",
+        "tianxia.talent.wrestling.twin_tie_up_action_expend_focus",
+        "tianxia.talent.wrestling.impale_opening_strike_tackle#opening_strike",
+        "tianxia.talent.wrestling.impale_opening_strike_tackle#tackle",
+        "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#clinch_reversal",
+        "tianxia.talent.wrestling.sovereign_throws_soul_seizing#world_pinning_clinch",
+        "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#earth_shattering_slam",
+        "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#capture_specialist",
+        "tianxia.talent.wrestling.catch_the_second_wrist",
+        "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#joint_locking_scripture"
+       ],
+       "rescue_mode": "ADVANTAGE"
+      }
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#mountain_crashing_suplex",
+     "tianxia.talent.wrestling.court_of_the_closed_distance_domain",
+     "tianxia.talent.wrestling.sovereign_throws_soul_seizing#heaven_lifting_throw",
+     "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#hard_whip",
+     "tianxia.talent.wrestling.sovereign_throws_soul_seizing#soul_seizing_embrace",
+     "tianxia.talent.wrestling.sovereign_grappling_incarnation_sovereign_form",
+     "tianxia.talent.wrestling.the_wheel_keeps_turning"
+    ],
+    "instead": {
+     "match": {
+      "type": "damage"
+     },
+     "name": "Gentle Restraint",
+     "option": {
+      "label": "No damage",
+      "effects": []
+     }
+    }
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.wrestling.piledriver_expend_focus_on_unarmed_attack_vs_grappled_foe",
+    "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#choke_hold",
+    "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#living_weapon",
+    "tianxia.talent.wrestling.core_clinch_supremacy#tombstone_burial"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.wrestling.pin_action"
+     ],
+     "from_cl": 1
+    }
+   ],
+   "brings": {
+    "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#capture_specialist": 7
+   }
+  }
+ },
+ "version.wrestling.mountain_wrestling_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "by": "self",
+    "conditions": [
+     "grappled"
+    ],
+    "subject": [
+     "larger 2"
+    ],
+    "effects": [
+     {
+      "type": "cling"
+     }
+    ]
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.wrestling.twin_tie_up_action_expend_focus"
+   ],
+   "brings": {
+    "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#body_lock": 5
+   }
+  }
+ },
+ "version.wrestling.weapon_binding_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "escape_failed",
+    "by": "enemy",
+    "on": "self",
+    "to": "actor",
+    "of": [
+     "tianxia.talent.wrestling.impale_opening_strike_tackle#impale"
+    ],
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#hammerlock",
+     "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#joint_locking_scripture"
+    ],
+    "options": [
+     {
+      "label": "Weapon Binding",
+      "economy": "no_action",
+      "target": {
+       "kind": "enemy",
+       "requires_state": "held with tianxia.talent.wrestling.impale_opening_strike_tackle#impale"
+      },
+      "effects": []
+     }
+    ]
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.wrestling.impale_opening_strike_tackle#opening_strike"
+   ],
+   "brings": {
+    "tianxia.talent.wrestling.impale_opening_strike_tackle#impale": 1
+   }
+  }
+ }
+}

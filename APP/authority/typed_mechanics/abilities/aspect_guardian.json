@@ -1,0 +1,2088 @@
+{
+ "GUARDIAN_BASE_CHALLENGE_PRACTICE": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature that can perceive your challenge"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "unless_kind": {
+     "kinds": [
+      "mindless"
+     ]
+    },
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_success": [],
+    "on_fail": [
+     {
+      "type": "mark",
+      "mark": "Challenged",
+      "applies_to": "target",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "bar": {
+       "penalty": {
+        "mode": "DISADVANTAGE",
+        "vs": "others"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "GUARDIAN_BASE_INTERPOSE": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An ally within range is targeted by an attack roll",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "ally_attacked",
+    "range_ft": 10
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 10
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "redirect_attack",
+    "move_ft": 10
+   }
+  ]
+ },
+ "GUARDIAN_BASE_PATROL_PRACTICE": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 15,
+   "reach_plus_ft": 10,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "self",
+    "follows_owner": true,
+    "difficult": false,
+    "obscured": false
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger": "When a visible enemy moves into, out of, or through your zone",
+     "trigger_reading": {
+      "kind": "moved",
+      "at_step": true,
+      "crosses": "patrol practice",
+      "requires_sight": true
+     }
+    },
+    "use_limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "opportunity_attack",
+      "move_ft": "speed"
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_GUARDIAN_BODYGUARD": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Interpose"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "GUARDIAN_BASE_INTERPOSE"
+    ],
+    "set": {
+     "range": {
+      "kind": "feet",
+      "feet": 20
+     },
+     "effects": [
+      {
+       "type": "redirect_attack",
+       "move_ft": 20
+      },
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "duration": "triggering_attack"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "TAL_GUARDIAN_COLD_IRON_CALL": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "A harmful supernatural effect takes hold of you",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "condition_gained",
+    "where": {
+     "by": "enemy"
+    }
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "end_effect",
+    "applies_to": "self",
+    "select": "any",
+    "latest": true,
+    "on_success": "suppress",
+    "success_rounds": 1
+   },
+   {
+    "type": "reserve_held_harm",
+    "applies_to": "self",
+    "per_pb": 5
+   }
+  ],
+  "after": "condition_applied",
+  "free": true,
+  "optional": true
+ },
+ "TAL_GUARDIAN_DURABLE": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "You fail a saving throw against a condition",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "condition_gained",
+    "conditions": [
+     "exhaustion",
+     "blinded",
+     "charmed",
+     "deafened",
+     "frightened",
+     "paralyzed",
+     "petrified",
+     "poisoned",
+     "restrained"
+    ],
+    "where": {
+     "by": "enemy",
+     "from_save": [
+      "any"
+     ]
+    }
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "end_effect",
+    "applies_to": "self",
+    "select": "any",
+    "latest": true,
+    "on_success": "suppress",
+    "success_rounds": 1,
+    "save_again": true
+   },
+   {
+    "type": "reserve_held_harm",
+    "applies_to": "self",
+    "flat": 10
+   }
+  ],
+  "after": "condition_applied",
+  "free": true,
+  "optional": true
+ },
+ "TAL_GUARDIAN_EXPANDED_GUARDIAN": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "TAL_GUARDIAN_MAGEGUARD": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_GUARDIAN_STAND_STILL": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Patrol attack"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "shape_spec": {
+     "zone": "GUARDIAN_BASE_PATROL_PRACTICE",
+     "triggers": [],
+     "inside": []
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "opportunity": true,
+    "inside": "stand still",
+    "effects": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "becomes": 0,
+      "expires_on": "START_OF_TARGET_NEXT_TURN"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.guardian.a_debt_paid_in_shelter": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "on": "self",
+    "self": [
+     "holding harm",
+     "friend 30 interposed|friend 30 interposed_last_turn"
+    ],
+    "limit": "once_per_turn",
+    "optional": true,
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 5
+     }
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "exclude_self": true,
+      "count": 1,
+      "range_ft": 30,
+      "sight": false,
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "held_harm",
+        "most": {
+         "formula": "3*cl"
+        }
+       },
+       {
+        "type": "clear_held_harm",
+        "applies_to": "self",
+        "formula": "3*cl"
+       }
+      ],
+      "requires_state": [
+       "interposed",
+       "interposed_last_turn"
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "GUARDIAN_BASE_INTERPOSE"
+    ],
+    "effects": [
+     {
+      "type": "damage_recipient_effects",
+      "effects": [
+       {
+        "type": "state",
+        "name": "interposed",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn",
+        "on_expire": [
+         {
+          "type": "state",
+          "name": "interposed_last_turn",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.guardian.adamant_guardian_incarnation_sovereign_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 4,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "acid",
+     "bludgeoning",
+     "cold",
+     "fire",
+     "lightning",
+     "necrotic",
+     "piercing",
+     "poison",
+     "radiant",
+     "slashing",
+     "thunder"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "adamant_guardian_incarnation",
+    "duration": "one_minute"
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "conditions": [
+     "prone",
+     "grappled",
+     "restrained",
+     "forced_movement"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "melee": true,
+    "while": "adamant_guardian_incarnation",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "while": "adamant_guardian_incarnation",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "exclude_self": true,
+      "range_ft": 20,
+      "count": "pb",
+      "prefer": "all",
+      "effects": [
+       {
+        "type": "resistance_next",
+        "applies_to": "target",
+        "damage_types": [
+         "acid",
+         "bludgeoning",
+         "cold",
+         "fire",
+         "force",
+         "lightning",
+         "necrotic",
+         "piercing",
+         "poison",
+         "psychic",
+         "radiant",
+         "slashing",
+         "thunder"
+        ],
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.guardian.assist_the_line_zone": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "shape_spec": {
+     "zone": "GUARDIAN_BASE_PATROL_PRACTICE",
+     "triggers": [],
+     "inside": [
+      {
+       "id": "assist_the_line",
+       "who": "ally",
+       "exclude_owner": true,
+       "name": "Assist the Line",
+       "rule": {},
+       "modifiers": [
+        {
+         "field": "armor_class",
+         "operation": "ADD",
+         "value": 1,
+         "value_by_cl": [
+          [
+           1,
+           14,
+           1
+          ],
+          [
+           15,
+           99,
+           2
+          ]
+         ]
+        }
+       ],
+       "reading": "Allies inside have a bonus to AC."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.guardian.clear_path_zone": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Patrol Zone"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "shape_spec": {
+     "zone": "GUARDIAN_BASE_PATROL_PRACTICE",
+     "triggers": [],
+     "inside": [
+      {
+       "id": "clear_path",
+       "who": "ally",
+       "exclude_owner": true,
+       "name": "Clear Path",
+       "rule": {
+        "unprovoking": true
+       },
+       "reading": "Allies inside provoke no Opportunity Attacks."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.guardian.complex_patrol_focus": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Patrol"
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "zone_pair": {
+   "zone": "GUARDIAN_BASE_PATROL_PRACTICE",
+   "any": true
+  }
+ },
+ "tianxia.talent.guardian.court_of_the_unbroken_gate_martial_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "self",
+    "follows_owner": true,
+    "difficult": false,
+    "obscured": false,
+    "inside": [
+     {
+      "id": "unbroken_gate_allies",
+      "who": "ally",
+      "exclude_owner": true,
+      "name": "Court of the Unbroken Gate",
+      "modifiers": [
+       {
+        "field": "armor_class",
+        "operation": "ADD",
+        "value": 1
+       }
+      ],
+      "rule": {
+       "save_against": {
+        "mode": "ADVANTAGE",
+        "against": [
+         "frightened"
+        ]
+       },
+       "forced_movement_ft": -10
+      },
+      "reading": "Allies inside have +1 AC and Advantage on saves against Frightened, and are pushed and pulled 10 feet less."
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "court_of_the_unbroken_gate",
+    "duration": "one_minute",
+    "rule": {
+     "forced_movement_ft": -20
+    }
+   },
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "on": "saves against being Grappled, knocked Prone or Restrained",
+    "duration": "one_minute",
+    "roll_target": {
+     "kind": "save",
+     "against": [
+      "grappled",
+      "prone",
+      "restrained"
+     ]
+    }
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An enemy enters your melee reach",
+     "trigger_reading": {
+      "kind": "enters_range",
+      "at_step": true,
+      "melee_reach": true,
+      "where": {
+       "while": "court_of_the_unbroken_gate"
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "opportunity_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.guardian.deep_reservoir_up_to_2": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.guardian.disruptive_patrol_cl_7": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "opportunity": true,
+    "subject": "inside patrol practice",
+    "effects": [
+     {
+      "type": "if_acting",
+      "of": "technique",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "damage_dealt",
+        "applies_to": "target",
+        "harmful": true,
+        "on_fail": [
+         {
+          "type": "fail_act",
+          "of": "technique"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An enemy in your Patrol Zone activates a technique",
+     "trigger_reading": {
+      "kind": "technique_used",
+      "range_ft": 60,
+      "where": {
+       "actor": "inside patrol practice"
+      }
+     },
+     "modifies": null,
+     "trigger_events": null
+    },
+    "use_limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "opportunity_attack",
+      "move_ft": "speed"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.guardian.flush_of_victory_challenge": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "Dropping a Challenged meaningful threat to 0 HP",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "any_drop_to_zero",
+    "requires_mark": "Challenged",
+    "where": {
+     "by": "self"
+    }
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "temp_hp",
+    "applies_to": "self",
+    "formula": "cl"
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.guardian.fortress_breaker_s_denial_i_will_hear": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When a visible foe moves, teleports, or is displaced",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "moved",
+     "range_ft": 30,
+     "requires_sight": true
+    },
+    {
+     "kind": "teleported",
+     "range_ft": 30,
+     "requires_sight": true
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "reaction_move",
+    "distance_ft": "half_speed",
+    "direction": "toward"
+   },
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "choose_effects",
+      "name": "Fortress-Breaker's Denial",
+      "count": 1,
+      "result": "failed its saving throw",
+      "options": [
+       {
+        "label": "Halt its movement",
+        "effects": [
+         {
+          "type": "remaining_movement",
+          "applies_to": "target",
+          "becomes": 0
+         }
+        ]
+       },
+       {
+        "label": "Knock it Prone",
+        "effects": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "prone",
+          "duration": "instant"
+         }
+        ]
+       },
+       {
+        "label": "Strip its Reactions",
+        "effects": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_start_of_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.guardian.guardian_s_focus_focus_1_round": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When one of the following occurs",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "own_ability",
+     "source_name": "Interpose"
+    },
+    {
+     "kind": "own_hit",
+     "where": {
+      "opportunity": true,
+      "inside": "patrol practice"
+     }
+    },
+    {
+     "kind": "creature_save_failed",
+     "where": {
+      "by": "self",
+      "of": [
+       "shove",
+       "grapple"
+      ],
+      "inside": "patrol practice"
+     }
+    },
+    {
+     "kind": "any_drop_to_zero",
+     "requires_mark": "Challenged"
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "resource_id": "resource:core.martial_focus",
+    "flat": 1
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.guardian.heaven_defying_bulwark_stand_against_the_calamity_i_will_come": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.guardian.heaven_defying_bulwark_stand_against_the_calamity_i_will_come#heaven_defying_bulwark": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "You or allies within 30 feet would take damage from one effect",
+   "requirement": null,
+   "classification": {
+    "kinds": [
+     "ally_damaged"
+    ],
+    "includes_self": true
+   }
+  },
+  "cost": [],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "creatures_in_area",
+    "dice": {
+     "count": 6,
+     "count_formula": null,
+     "sides": 10,
+     "bonus": null,
+     "bonus_formula": null
+    },
+    "flat": 0,
+    "formula": "key_ability_modifier",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant"
+   },
+   {
+    "type": "movement",
+    "applies_to": "creatures_in_area",
+    "flat": 5,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 5,
+    "on": "",
+    "duration": "instant",
+    "only_if_zero": true,
+    "no_opportunity_attacks": true
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.guardian.heaven_defying_bulwark_stand_against_the_calamity_i_will_come#i_will_come": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "teleport",
+    "applies_to": "self",
+    "distance_ft": 1000,
+    "where": "beside_ally"
+   },
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": "pb",
+    "range_ft": 1000,
+    "allow_decline": true,
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "target",
+      "distance_ft": 1000,
+      "beside_user": true
+     }
+    ],
+    "choice_name": "who came with you, touching you"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.guardian.heaven_defying_bulwark_stand_against_the_calamity_i_will_come#stand_against_the_calamity": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "once_per_long_rest",
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "stand_against_the_calamity",
+    "duration": "one_minute",
+    "ends_if_incapacitated": true
+   },
+   {
+    "type": "ends_if_incapacitated",
+    "applies_to": "self",
+    "also_on_move": true
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 30,
+    "duration": "one_minute",
+    "follows_owner": true,
+    "inside": [
+     {
+      "id": "stand_against_the_calamity",
+      "who": "ally",
+      "name": "Stand Against the Calamity",
+      "modifiers": [
+       {
+        "field": "armor_class",
+        "operation": "ADD",
+        "value": 2
+       }
+      ],
+      "rule": {
+       "save_mode": {
+        "STR": "ADVANTAGE",
+        "DEX": "ADVANTAGE",
+        "CON": "ADVANTAGE",
+        "INT": "ADVANTAGE",
+        "WIS": "ADVANTAGE",
+        "CHA": "ADVANTAGE"
+       },
+       "damage_resistance_rules": [
+        {
+         "kind": "reduction",
+         "amount": "pb",
+         "except_damage_types": []
+        }
+       ]
+      },
+      "reading": "Allies inside have +2 AC, Advantage on all saving throws, and take less damage equal to the guardian's Proficiency Bonus."
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.guardian.indomitable_cl_7_1_lr_expend_focus": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "You are reduced to 0 Hit Points",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "drop_to_zero"
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "indomitable",
+    "label": "Indomitable: fights on at 0 Hit Points",
+    "applies_to": "self",
+    "duration": "until_end_of_your_next_turn",
+    "rule": {
+     "fights_at_zero": true
+    },
+    "on_expire": [
+     {
+      "type": "fall_at_zero",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.guardian.inescapable_challenge_cl_7": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "watcher": "any_creature",
+    "by": "enemy",
+    "mark": "Challenged",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "held_at_distance",
+        "applies_to": "target",
+        "mode": "farther",
+        "expires_on": "END_OF_CURRENT_TURN"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ],
+  "min_cl": 7
+ },
+ "tianxia.talent.guardian.one_body_before_heaven": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "Damage would strike an ally within 60 feet",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "ally_damaged",
+    "range_ft": 60
+   },
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": "once_per_week",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "redirect_damage_to_self",
+    "resisted": true,
+    "leaves": 1
+   },
+   {
+    "type": "state",
+    "name": "one_body_before_heaven",
+    "applies_to": "self",
+    "expires_on": "END_OF_CURRENT_TURN"
+   },
+   {
+    "type": "temp_hp",
+    "applies_to": "self",
+    "formula": "5*cl"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 4,
+    "duration": "until_end_of_your_next_turn"
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": "any",
+    "prefer": "all_hostile",
+    "range_ft": 30,
+    "sight": false,
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "harmful": true,
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 14,
+         "sides": 10
+        },
+        "damage_types": [
+         "force",
+         "radiant"
+        ]
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 30,
+        "direction": "away"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 10,
+        "direction": "away"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger": "The same blow would strike another ally",
+     "trigger_reading": {
+      "kind": "ally_damaged",
+      "range_ft": 60,
+      "where": {
+       "while": "one_body_before_heaven"
+      }
+     },
+     "modifies": null,
+     "trigger_events": null
+    },
+    "free": true,
+    "effects": [
+     {
+      "type": "redirect_damage_to_self",
+      "resisted": true,
+      "leaves": 1
+     }
+    ],
+    "name": "One Body Before Heaven: another ally"
+   },
+   {
+    "name": "One Body Before Heaven: their conditions",
+    "activation": {
+     "economy": "no_action",
+     "trigger": "The blow would put a condition on an ally",
+     "trigger_reading": {
+      "kind": "ally_condition_gained",
+      "range_ft": 60,
+      "where": {
+       "while": "one_body_before_heaven",
+       "by": "enemy"
+      }
+     }
+    },
+    "free": true,
+    "after": "condition_applied",
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "ally",
+      "select": "any",
+      "latest": true,
+      "on_success": "take"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.guardian.punishing_challenge_1_turn_per_foe": {
+  "activation": {
+   "economy": "no_action",
+   "requirement": null,
+   "trigger": "When a Challenged foe attacks someone else with Disadvantage",
+   "trigger_reading": {
+    "kind": "ally_attacked",
+    "requires_mark": "Challenged"
+   }
+  },
+  "cost": [],
+  "use_limit": "once_per_turn",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage",
+    "applies_to": "attacker",
+    "formula": "cl",
+    "damage_types": [
+     "psychic",
+     "radiant"
+    ]
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.guardian.punishing_rebuke_1_turn_per_foe": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "once_per_turn",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "shape_spec": {
+     "zone": "GUARDIAN_BASE_PATROL_PRACTICE",
+     "triggers": [],
+     "inside": []
+    }
+   }
+  ],
+  "answers": [
+   {
+    "free": false,
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An enemy in your Patrol Zone attacks an ally",
+     "trigger_reading": {
+      "kind": "ally_attacked",
+      "crosses": "punishing rebuke"
+     }
+    },
+    "use_limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "opportunity_attack",
+      "move_ft": "speed"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.guardian.shield_companion_reaction": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.guardian.singularity_patrol_cl_7": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Patrol Zone"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "shape_spec": {
+     "zone": "GUARDIAN_BASE_PATROL_PRACTICE",
+     "triggers": [
+      {
+       "on": [
+        "start"
+       ],
+       "who": "hostile",
+       "name": "Singularity Patrol",
+       "effects": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "direction": "toward"
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ],
+     "inside": [
+      {
+       "who": "hostile",
+       "id": "singularity_patrol",
+       "name": "Singularity Patrol: moving away costs double",
+       "rule": {
+        "away_extra_ft": 5
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.guardian.steel_hedge_zone": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "shape_spec": {
+     "zone": "GUARDIAN_BASE_PATROL_PRACTICE",
+     "triggers": [],
+     "inside": [],
+     "difficult": "hostile"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.guardian.steel_hide_challenge": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "A foe you Challenged scores a Critical Hit against you",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "critical_hit",
+    "requires_mark": "Challenged"
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "critical_becomes_normal"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Challenged",
+    "applies_to": "attacker"
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.guardian.swift_guardian_focus": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When activating Challenge or Patrol",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Challenge Practice",
+    "Patrol Practice"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "martial_focus": true,
+   "economy": "faster",
+   "effects": []
+  },
+  "upgrades": [
+   {
+    "of": [
+     "GUARDIAN_BASE_CHALLENGE_PRACTICE"
+    ],
+    "from_cl": 10,
+    "options": [
+     {
+      "label": "One creature",
+      "effects": []
+     },
+     {
+      "label": "Every foe within 30 feet",
+      "cost": [
+       [
+        {
+         "resource": "martial_focus",
+         "amount": 1
+        }
+       ]
+      ],
+      "range": {
+       "kind": "feet",
+       "feet": 30
+      },
+      "effects": [
+       {
+        "type": "extra_targets",
+        "who": "hostile",
+        "exclude_first": true,
+        "range_ft": 30,
+        "count": "pb-1",
+        "prefer": "all_hostile",
+        "effects": [
+         {
+          "type": "save",
+          "unless_kind": {
+           "kinds": [
+            "mindless"
+           ]
+          },
+          "ability": "cha",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_success": [],
+          "on_fail": [
+           {
+            "type": "mark",
+            "mark": "Challenged",
+            "applies_to": "target",
+            "duration": {
+             "kind": "minutes",
+             "amount": 1
+            },
+            "bar": {
+             "penalty": {
+              "mode": "DISADVANTAGE",
+              "vs": "others"
+             }
+            },
+            "limit": "pb"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.guardian.take_the_blow_guardian_s_reprisal_punishment_returned": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.guardian.take_the_blow_guardian_s_reprisal_punishment_returned#guardian_s_reprisal": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "After you use Interpose or Take the Blow",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "own_ability",
+     "source_name": "Interpose"
+    },
+    {
+     "kind": "own_ability",
+     "source_name": "Take the Blow"
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_turn",
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "melee weapon",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "weapon_damage": true
+     },
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        99,
+        4,
+        8
+       ]
+      ],
+      "inherit_damage_type": true,
+      "on_hit_bonus": null
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.guardian.take_the_blow_guardian_s_reprisal_punishment_returned#punishment_returned": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "You hit with a melee attack while your Held Harm Pool holds damage",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "own_hit",
+    "melee_only": true,
+    "where": {
+     "self": "deferred_damage"
+    }
+   },
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_round",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "held_harm",
+      "damage_types": [
+       "force"
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   },
+   {
+    "type": "clear_held_harm",
+    "applies_to": "self"
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.guardian.take_the_blow_guardian_s_reprisal_punishment_returned#take_the_blow": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "One ally within 30 feet takes damage",
+   "trigger_reading": {
+    "kind": "ally_damaged",
+    "range_ft": 30
+   }
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "redirect_damage_to_self",
+    "half": true
+   }
+  ]
+ },
+ "tianxia.talent.guardian.the_gate_marches_out": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "target": {
+   "kind": "ally"
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "name": "Patrol Zone",
+    "anchor_id": "target",
+    "area": {
+     "shape": "sphere",
+     "size_ft": {
+      "part_of": "GUARDIAN_BASE_PATROL_PRACTICE",
+      "part": [
+       "area",
+       "size_ft"
+      ]
+     }
+    },
+    "duration": {
+     "kind": "one_minute"
+    },
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "marked Challenged"
+        ],
+        "effects": [
+         {
+          "type": "paid_option",
+          "name": "Patrol Response",
+          "limit": "once_per_round",
+          "ways": [
+           []
+          ],
+          "effects": [
+           {
+            "type": "teleport",
+            "distance_ft": "any",
+            "arrival": true,
+            "applies_to": "self",
+            "beside_center": "Patrol Zone",
+            "speed_pool_ft": 5,
+            "on_arrival": [
+             {
+              "type": "granted_weapon_attack",
+              "at": "target",
+              "melee": true,
+              "unarmed": "too",
+              "on_hit": [
+               {
+                "type": "condition",
+                "condition": "timed_trait",
+                "applies_to": "target",
+                "duration": "until_end_of_turn",
+                "condition_data": {
+                 "rule": {
+                  "no_bonus_actions": true
+                 }
+                }
+               }
+              ]
+             }
+            ],
+            "engage": 5
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "marching_gate",
+    "applies_to": "self",
+    "duration": "one_minute"
+   }
+  ],
+  "options": [],
+  "while_active": [
+   {
+    "name": "Patrol Jump",
+    "state": "marching_gate",
+    "economy": "no_action",
+    "effects": [
+     {
+      "type": "teleport",
+      "distance_ft": "any",
+      "arrival": true,
+      "applies_to": "self",
+      "beside_center": "Patrol Zone",
+      "speed_pool_ft": 5
+     }
+    ]
+   }
+  ]
+ },
+ "version.guardian.resilient_the_wall_without_a_name": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "without": [
+    "GUARDIAN_BASE_CHALLENGE_PRACTICE",
+    "GUARDIAN_BASE_PATROL_PRACTICE"
+   ],
+   "repeats": {
+    "tianxia.talent.guardian.deep_reservoir_up_to_2": [
+     "tianxia.talent.guardian.deep_reservoir_up_to_2#second",
+     "tianxia.talent.guardian.deep_reservoir_up_to_2#third"
+    ]
+   }
+  }
+ },
+ "version.guardian.without_delay_the_immediate_sentinel": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "never": [
+    "tianxia.talent.guardian.deep_reservoir_up_to_2",
+    "TAL_GUARDIAN_DURABLE",
+    "TAL_GUARDIAN_COLD_IRON_CALL"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.guardian.swift_guardian_focus"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

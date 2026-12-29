@@ -1,21 +1,4 @@
-"""Hunt 3 (2026-09-29), bugs 1, 7 and 8: pulls that ran as pushes, "reduce forced movement" typed as free movement, and ranges the
-parser never read.
-
-1. A forced_movement row without a ``direction`` moves its target away from the caster, and the models' rows have no direction, so
-   Chain Counter, Chain Lash, Wind Lash, Cyclone Prison, Collapsing Gap and Gate of the Inner Sea "pulled" by pushing.  The build now
-   reads the direction off the printed words (factory_authoring/typed_structure.derive_forced_movement_directions): "toward you" and
-   "away from you" are the caster, "toward the center" and "away from the point of origin" are the centre of the area the effect fills
-   (combat/typed_executor passes it through as ``_area_centre``; combat/zones does the same for a zone's triggers).
-2. "Reduce forced movement affecting you by 10 feet" was typed as ``movement`` and granted free movement (Chain Armor +10 feet, Deep Root
-   Stance -5).  The engine reduces a push or pull only in the forced_moved reaction, so the row is now a GM rider
-   (typed_structure.movement_that_reduces_forced_movement).
-3. Ember Talisman ("Range: 60 feet") and Binding Talisman ("Range: 30 feet, or thrown 20/60 feet") print Rank / Family / Activation lines
-   above their Range; every unrecognised header line ended the header, so the range was never read and the attack was classed melee
-   (5 feet).  factory_authoring/typed_mechanics.parse_header now knows those lines.
-
-The engine tests run the real authority through the real compiler; the old rows are checked against the build's own passes.
-"""
-
+"""Printed ranges and movement direction in the ability records and in combat."""
 import json
 import re
 from functools import lru_cache
@@ -29,8 +12,6 @@ from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.gate4_engine import Gate4ControllerEngine
-from factory_authoring import typed_structure
-from factory_authoring.typed_mechanics import _range, parse_header, type_mechanic
 from tests import test_forced_movement_reactions as pushes
 from tests import test_zones
 from tests.generic_reactions_support import FOE, foe_bundle
@@ -189,59 +170,15 @@ def test_a_pull_stops_when_it_reaches_the_creature_pulling():
 # ---------------------------------------------- bug 1: the build reads the direction from the printed words
 
 
-def _direction(evidence: str, text: str = "") -> tuple[str | None, str]:
-    return typed_structure.forced_movement_direction(evidence, typed_structure._read(text).lines)
-
-
-@pytest.mark.parametrize("evidence, text, expected", [
-    ("Pull the target 5 feet toward you", "", ("toward", "evidence")),
-    ("pulled 10 feet toward the center", "", ("toward_center", "evidence")),
-    ("Push the target 10 feet away from you", "", ("away", "evidence")),
-    ("push it 10 feet away from the point of origin", "", ("away_center", "evidence")),
-    # the row's own quote names no direction: the phrase after the same verb in the ability's printed line
-    ("pull the target 10 feet", "Failed Save: pull the target 10 feet toward you.", ("toward", "line")),
-    ("Pull it 15 feet.", "Failed Save: Pull it 15 feet toward the center.\nSuccessful Save: Pull it 5 feet.", ("toward_center", "line")),
-    # a push or a pull that names no direction anywhere
-    ("push the target 10 feet", "", ("away", "bare")),
-    ("pull the target 10 feet", "", ("toward", "bare")),
-    # words that do not settle it are left open, and say why
-    ("push or pull the target 10 feet", "", (None, "push-or-pull")),
-    ("reduce forced movement against you by 10 feet", "", (None, "modifier")),
-    ("Pull the creature 10 feet toward the damaged creature", "", (None, "other-anchor")),
-    ("move the target 5 feet", "", (None, "reposition")),
-    ("push the target 10 feet in a direction of your choice", "", (None, "other-way")),
-])
-def test_the_printed_words_give_the_direction(evidence, text, expected):
-    assert _direction(evidence, text) == expected
-
-
-def test_a_phrase_after_another_verb_is_that_verbs_not_the_pulls():
-    text = "Pull the target 10 feet, then move yourself 20 feet toward it."
-    assert _direction("Pull the target 10 feet", text) == ("toward", "bare")  # "toward it" belongs to "move yourself"
-
-
-def test_a_pull_toward_two_different_anchors_is_left_open():
-    text = "Pull the target 15 feet toward you or toward one anchored point you can see."
-    assert _direction("pull the target up to 15 feet toward you or toward one anchored point you can see", text)[0] is None
-
-
-def _mechanic() -> dict:
-    row = lambda evidence, **extra: {"type": "forced_movement", "applies_to": "target", "distance_ft": 10, "evidence": evidence, **extra}  # noqa: E731
-    return {"mechanic_id": "M", "effects": [{"type": "save", "on_fail": [row("pull the target 10 feet")],
-                                             "on_success": [row("push or pull the target 5 feet")]}],
-            "options": [{"label": "kept", "effects": [row("pull the target 5 feet", direction="away")]}],
-            "modifier": {"effects": [row("Push the target 10 feet away from you")]}}
-
-
-def test_the_pass_directs_every_row_it_can_and_keeps_the_rest_as_they_were():
-    mechanic = _mechanic()
-    looked = typed_structure.derive_forced_movement_directions(mechanic, "Failed Save: pull the target 10 feet toward you.")
-    assert mechanic["effects"][0]["on_fail"][0]["direction"] == "toward"  # from the printed line
-    assert "direction" not in mechanic["effects"][0]["on_success"][0]  # "push or pull": the words leave it open
-    assert mechanic["options"][0]["effects"][0]["direction"] == "away"  # an explicit direction is never overwritten
-    assert mechanic["modifier"]["effects"][0]["direction"] == "away"  # rows anywhere in the mechanic are read
-    assert [(row["evidence"], why) for row, direction, why in looked if not direction] == [("push or pull the target 5 feet", "push-or-pull")]
-    assert len(looked) == 3  # the explicitly directed row was not looked at
+def _forced_movement_rows(node):
+    if isinstance(node, dict):
+        if node.get("type") == "forced_movement":
+            yield node
+        for child in node.values():
+            yield from _forced_movement_rows(child)
+    elif isinstance(node, list):
+        for child in node:
+            yield from _forced_movement_rows(child)
 
 
 def test_no_row_that_says_pull_toward_or_away_from_you_or_the_centre_says_the_opposite():
@@ -250,12 +187,10 @@ def test_no_row_that_says_pull_toward_or_away_from_you_or_the_centre_says_the_op
               (r"\baway from (?:the|that|this) (?:[a-z0-9]+ ){0,4}?(?:center|centre|origin)\b", "away_center"))
     wrong = []
     for mid, mechanic in _authority().items():
-        for row in typed_structure._forced_movement_rows(mechanic):
+        for row in _forced_movement_rows(mechanic):
             words, direction = " ".join(str(row.get("evidence") or "").lower().split()), row.get("direction")
             if " or toward" in words or "push" in words and "pull" in words:
                 continue  # two anchors, or a choice of pushing or pulling: left open on purpose
-            if typed_structure._FM_ADJUSTS.search(words) and not typed_structure._FM_STARTS.match(words):
-                continue  # "reduce the movement to 10 feet toward you" changes a move, it is not one
             wrong += [(mid, words, direction) for pattern, want in checks if re.search(pattern, words) and direction != want]
     assert not wrong, wrong[:6]
 
@@ -268,48 +203,10 @@ def test_no_row_that_says_pull_toward_or_away_from_you_or_the_centre_says_the_op
     ("AIR_BASE_WIND_LASH", {"toward", "away"}),  # the Air review (sw-air) made its object-moving Scatter row a rider
 ])
 def test_the_pulls_the_hunt_named_are_typed_as_pulls(mid, expected):
-    assert {row.get("direction") for row in typed_structure._forced_movement_rows(_authority()[mid])} == expected
+    assert {row.get("direction") for row in _forced_movement_rows(_authority()[mid])} == expected
 
 
 # ----------------------------------------------------- bug 7: "reduce forced movement" is not free movement
-
-
-REDUCE = "reduce forced movement affecting you by 10 feet"
-
-
-def test_the_reduction_pass_removes_a_spurious_move():
-    mechanic = {"effects": [{"type": "ac_bonus", "amount": 1, "evidence": "+1 AC"},
-                                                       {"type": "movement", "distance_ft": 10, "applies_to": "self", "evidence": REDUCE}]}
-    taken = typed_structure.movement_that_reduces_forced_movement(mechanic)
-    assert [row["evidence"] for row in taken] == [REDUCE]
-    assert [row["type"] for row in mechanic["effects"]] == ["ac_bonus"]
-    assert not typed_structure.movement_that_reduces_forced_movement(mechanic)  # nothing left to take, no second rider
-
-
-def test_the_reduction_pass_leaves_a_move_that_is_a_move():
-    move = {"type": "movement", "distance_ft": 10, "applies_to": "self", "evidence": "you may move 10 feet without provoking"}
-    mechanic = {"riders": [], "effects": [dict(move)]}
-    assert typed_structure.movement_that_reduces_forced_movement(mechanic) == []
-    assert mechanic["effects"] == [move]
-
-
-def test_the_reduction_pass_drops_a_row_the_ability_already_types_as_a_reduction():
-    """Gravity Anchor Stance's reaction types the reduction as forced_movement (typed_reactions.on_forced_movement reads it)."""
-    reduction = {"type": "forced_movement", "distance_ft": 10, "applies_to": "self", "evidence": f"you {REDUCE}"}
-    mechanic = {"riders": [], "effects": [reduction, {"type": "movement", "distance_ft": 10, "applies_to": "self", "evidence": REDUCE}]}
-    assert len(typed_structure.movement_that_reduces_forced_movement(mechanic)) == 1
-    assert mechanic["effects"] == [reduction]
-
-
-def test_the_reduction_pass_reads_options_and_modifiers():
-    row = {"type": "movement", "distance_ft": 5, "applies_to": "self", "evidence": REDUCE}
-    mechanic = {"riders": [], "effects": [], "options": [{"label": "Brace", "effects": [dict(row)]}],
-                "modifier": {"effects": [dict(row)], "options": [{"label": "Hold", "effects": [dict(row)]}]}}
-    assert len(typed_structure.movement_that_reduces_forced_movement(mechanic)) == 3
-    assert mechanic["options"][0]["effects"] == [] and mechanic["modifier"]["effects"] == [] and mechanic["modifier"]["options"][0]["effects"] == []
-
-
-# ------------------------------------------------------------------------- bug 8: printed ranges are typed
 
 
 def test_ember_talisman_is_a_ranged_attack():
@@ -350,56 +247,11 @@ def test_no_printed_range_line_is_left_untyped():
     assert untyped == set(), untyped
 
 
-def test_a_header_printed_beneath_label_lines_still_gives_its_range():
-    # The former standalone Ember Talisman record is now a bullet in its parent card and prints no
-    # header fields; the parser still reads a header printed beneath label lines.
-    ember = "\n".join(["**Rank:** 1", "**Family:** Common", "**Activation:** Action", "**Range:** 60 feet",
-                       "**Target:** one creature or object", "**Consumed:** one talisman",
-                       "You learn the Ember Talisman formula."])
-    header, body = parse_header(ember.splitlines())
-    assert header == {"range": "60 feet", "target": "one creature or object"}
-    assert body[0] == "You learn the Ember Talisman formula." and not any(line.startswith(("Rank", "Family", "Consumed")) for line in body)
-    mechanic = type_mechanic(EMBER, "Ember Talisman", ember, kind="talent", aspect_id="s", source={"text_sha256": "h"})
-    assert mechanic["range"] == {"kind": "feet", "feet": 60} and mechanic["target"] == {"text": "one creature or object"}
-
-
 def test_a_second_cost_line_does_not_close_the_header_before_its_range():
     """Explosive Pill prints an Ingredient "Cost:" and then a Refinement "Cost:" above its Action Type, Range and Area."""
-    pill = _printed()["tianxia.talent.alchemy.explosive_pill_recipe_volatile"]
-    mechanic = type_mechanic("PILL", "Explosive Pill", pill, kind="talent", aspect_id="s", source={"text_sha256": "h"})
-    assert mechanic["range"] == {"kind": "feet", "feet": 90}
-    assert mechanic["area"] == {"shape": "sphere", "size_ft": 20, "centered_on_self": False}
-
-
-def test_a_field_after_an_intro_still_belongs_to_the_header_but_only_a_few_lines_after():
-    lines = ["Intro one.", "Intro two.", "Range: 30 feet", "Body."]
-    assert parse_header(lines)[0] == {"range": "30 feet"}
-    lines = ["Intro one.", "Intro two.", "Intro three.", "Intro four.", "Range: 30 feet"]
-    assert parse_header(lines)[0] == {}  # too far down: a sentence of the body that happens to start with the word
-    # Simple preparation-time headers belong in metadata, but a whole stat
-    # block beginning with Time must stay in the body, including its other rules.
-    simple = "Time: 10 minutes.\nYou prepare the rite."
-    mechanic = type_mechanic("RITE", "Rite", simple, kind="talent", aspect_id="s", source={})
-    assert mechanic["preparation_time"] == "10 minutes."
-    block = "Time: 8 hours; Range: Touch; Cost: 12 CP. The seed lasts until used."
-    header, body = parse_header(block.splitlines())
-    assert "preparation_time" not in header and body == [block]
-
-
-@pytest.mark.parametrize("value, expected", [
-    ("A point within 60 feet", {"kind": "feet", "feet": 60}),
-    ("An unoccupied space within 120 feet", {"kind": "feet", "feet": 120}),
-    ("within 30 feet of you", {"kind": "feet", "feet": 30}),
-    ("60 feet", {"kind": "feet", "feet": 60}),
-    # two reaches, or a second distance, are the ability's own condition: left as text, not guessed
-    ("Melee reach or 60 feet", {"kind": "special", "feet": None, "text": "Melee reach or 60 feet"}),
-    ("30/90 feet", {"kind": "special", "feet": None, "text": "30/90 feet"}),
-])
-def test_a_range_written_as_within_n_feet_is_that_many_feet(value, expected):
-    assert _range(value) == expected
-
-
-# ------------------------------------------- Bible Range headers vs the typed ranges (COVMAP2R)
+    mechanic = _authority()["tianxia.talent.alchemy.explosive_pill_recipe_volatile"]
+    assert mechanic["range"]["feet"] == 90
+    assert mechanic["area"]["shape"] == "sphere" and mechanic["area"]["size_ft"] == 20
 
 
 _range_header = re.compile(r"\*\*Range:\*\*[ \t]*([^\n]+)")

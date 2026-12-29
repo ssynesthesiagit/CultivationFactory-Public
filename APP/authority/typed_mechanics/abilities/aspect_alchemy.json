@@ -1,0 +1,5586 @@
+{
+ "ALCHEMY_BASE_ALCHEMY_TRAINING": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "ALCHEMY_BASE_FIELD_FORMULA": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "Medicinal Smoke",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        19,
+        4,
+        8
+       ],
+       [
+        20,
+        40,
+        5,
+        8
+       ]
+      ],
+      "formula": "key_ability_modifier"
+     },
+     {
+      "type": "repeat_save",
+      "applies_to": "target",
+      "conditions": [
+       "poisoned",
+       "diseased"
+      ],
+      "count": "1",
+      "advantage": true,
+      "optional": true
+     }
+    ],
+    "target": {
+     "kind": "ally"
+    }
+   },
+   {
+    "label": "Numbing Powder",
+    "area": {
+     "shape": "sphere",
+     "size_ft": 10,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "c5216eefb778151c0cd812b31d7440bd485e1e69d5c0c5aaf8a7b0f09a990af4": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "enemies_in_area",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "poison"
+        ],
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          19,
+          4,
+          8
+         ],
+         [
+          20,
+          40,
+          5,
+          8
+         ]
+        ],
+        "formula": "key_ability_modifier"
+       },
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Corrosive Dregs",
+    "target": {
+     "kind": "any_creature"
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "acid"
+        ],
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          19,
+          4,
+          8
+         ],
+         [
+          20,
+          40,
+          5,
+          8
+         ]
+        ],
+        "formula": "key_ability_modifier"
+       },
+       {
+        "type": "next_damage_taken_bonus",
+        "applies_to": "target",
+        "damage_types": [
+         "acid"
+        ],
+        "formula": "double_pb",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Corrosive Dregs (5-foot space)",
+    "area": {
+     "shape": "cube",
+     "size_ft": 5,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "2608f16f133e5b73f24c44713846536e1d73ed3d1e49191c3e7123ff157312fc": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "applies_to": "enemies_in_area",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "acid"
+        ],
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          19,
+          4,
+          8
+         ],
+         [
+          20,
+          40,
+          5,
+          8
+         ]
+        ],
+        "formula": "key_ability_modifier"
+       },
+       {
+        "type": "next_damage_taken_bonus",
+        "applies_to": "target",
+        "damage_types": [
+         "acid"
+        ],
+        "formula": "double_pb",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Medicinal Smoke (1 Reagent Stock)",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        2,
+        8
+       ],
+       [
+        5,
+        9,
+        3,
+        8
+       ],
+       [
+        10,
+        14,
+        4,
+        8
+       ],
+       [
+        15,
+        19,
+        5,
+        8
+       ],
+       [
+        20,
+        40,
+        6,
+        8
+       ]
+      ],
+      "formula": "key_ability_modifier"
+     },
+     {
+      "type": "repeat_save",
+      "applies_to": "target",
+      "conditions": [
+       "poisoned",
+       "diseased"
+      ],
+      "count": "1",
+      "advantage": true,
+      "optional": true
+     }
+    ],
+    "target": {
+     "kind": "ally"
+    },
+    "cost": [
+     [
+      {
+       "resource": "Reagent Stock",
+       "amount": 1
+      }
+     ]
+    ]
+   },
+   {
+    "label": "Numbing Powder (1 Reagent Stock)",
+    "area": {
+     "shape": "sphere",
+     "size_ft": 15,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "57f3259ac58c27dbe32db59c8f77f75b832af4a72960a9473b662ec9b65725a3": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "enemies_in_area",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "poison"
+        ],
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          2,
+          8
+         ],
+         [
+          5,
+          9,
+          3,
+          8
+         ],
+         [
+          10,
+          14,
+          4,
+          8
+         ],
+         [
+          15,
+          19,
+          5,
+          8
+         ],
+         [
+          20,
+          40,
+          6,
+          8
+         ]
+        ],
+        "formula": "key_ability_modifier"
+       },
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ],
+    "cost": [
+     [
+      {
+       "resource": "Reagent Stock",
+       "amount": 1
+      }
+     ]
+    ]
+   },
+   {
+    "label": "Corrosive Dregs (1 Reagent Stock)",
+    "target": {
+     "kind": "any_creature"
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "acid"
+        ],
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          2,
+          8
+         ],
+         [
+          5,
+          9,
+          3,
+          8
+         ],
+         [
+          10,
+          14,
+          4,
+          8
+         ],
+         [
+          15,
+          19,
+          5,
+          8
+         ],
+         [
+          20,
+          40,
+          6,
+          8
+         ]
+        ],
+        "formula": "key_ability_modifier"
+       },
+       {
+        "type": "next_damage_taken_bonus",
+        "applies_to": "target",
+        "damage_types": [
+         "acid"
+        ],
+        "formula": "double_pb",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ],
+    "cost": [
+     [
+      {
+       "resource": "Reagent Stock",
+       "amount": 1
+      }
+     ]
+    ]
+   },
+   {
+    "label": "Corrosive Dregs (10-foot space) (1 Reagent Stock)",
+    "area": {
+     "shape": "cube",
+     "size_ft": 10,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "06518891c84b0f287173d4b0ac88cdcd3e22354d81d3cdc68d0ac8b55d2a521a": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "applies_to": "enemies_in_area",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "acid"
+        ],
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          2,
+          8
+         ],
+         [
+          5,
+          9,
+          3,
+          8
+         ],
+         [
+          10,
+          14,
+          4,
+          8
+         ],
+         [
+          15,
+          19,
+          5,
+          8
+         ],
+         [
+          20,
+          40,
+          6,
+          8
+         ]
+        ],
+        "formula": "key_ability_modifier"
+       },
+       {
+        "type": "next_damage_taken_bonus",
+        "applies_to": "target",
+        "damage_types": [
+         "acid"
+        ],
+        "formula": "double_pb",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ],
+    "cost": [
+     [
+      {
+       "resource": "Reagent Stock",
+       "amount": 1
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "ALCHEMY_BASE_REAGENT_STOCK": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_ALCHEMY_NUMBING_POWDER": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 10,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "c5216eefb778151c0cd812b31d7440bd485e1e69d5c0c5aaf8a7b0f09a990af4": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "Basic throw",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "enemies_in_area",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "poison"
+        ],
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          19,
+          4,
+          8
+         ],
+         [
+          20,
+          40,
+          5,
+          8
+         ]
+        ],
+        "formula": "key_ability_modifier"
+       },
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "1 Reagent Stock",
+    "cost": [
+     [
+      {
+       "resource": "Reagent Stock",
+       "amount": 1
+      }
+     ]
+    ],
+    "area": {
+     "shape": "sphere",
+     "size_ft": 15,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "57f3259ac58c27dbe32db59c8f77f75b832af4a72960a9473b662ec9b65725a3": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "enemies_in_area",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "poison"
+        ],
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          2,
+          8
+         ],
+         [
+          5,
+          9,
+          3,
+          8
+         ],
+         [
+          10,
+          14,
+          4,
+          8
+         ],
+         [
+          15,
+          19,
+          5,
+          8
+         ],
+         [
+          20,
+          40,
+          6,
+          8
+         ]
+        ],
+        "formula": "key_ability_modifier"
+       },
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.alchemy.antidote_pill_calming_heart_pill_common_bonus_action": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.alchemy.antidote_pill_calming_heart_pill_common_bonus_action#antidote_pill": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [
+      "poisoned"
+     ]
+    },
+    "type": "advantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "saving throws against poison",
+    "duration": "one_hour"
+   },
+   {
+    "type": "repeat_save",
+    "applies_to": "self",
+    "conditions": [
+     "poisoned"
+    ],
+    "count": "1"
+   }
+  ]
+ },
+ "tianxia.talent.alchemy.antidote_pill_calming_heart_pill_common_bonus_action#antidote_pill_calming_heart_pill": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.alchemy.antidote_pill_calming_heart_pill_common_bonus_action#calming_heart_pill": {
+  "activation": {
+   "economy": "bonus_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save_bonus",
+    "applies_to": "self",
+    "flat": 2,
+    "against": [
+     "charmed",
+     "frightened",
+     "category:heart_demon",
+     "concentration"
+    ],
+    "duration": {
+     "kind": "hours",
+     "amount": 1
+    }
+   }
+  ],
+  "rarity": "Common."
+ },
+ "tianxia.talent.alchemy.batch_enhanced_refinement_refinement": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.alchemy.batch_enhanced_refinement_refinement#batch_refinement": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.alchemy.batch_enhanced_refinement_refinement#enhanced_pill_effect": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.alchemy.binding_dregs_corrosive_distillate_furnace": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "text",
+     "text": "1 CP and one Reagent Stock."
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 30,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -15,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn",
+      "max_cl": 4
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn",
+      "min_cl": 5,
+      "becomes": 0
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "no_dash",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn",
+      "condition_data": {
+       "rule": {
+        "no_dash": true
+       },
+       "label": "Cannot take the Dash action"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -5,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "ALCHEMY_BASE_FIELD_FORMULA"
+    ],
+    "by_label": {
+     "Corrosive": {
+      "on_fail": [
+       {
+        "type": "ac_bonus",
+        "applies_to": "target",
+        "flat": -2,
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.alchemy.catch_the_bitter_fraction": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "You or an ally within 60 feet takes Acid or Poison damage.",
+   "trigger_reading": [
+    {
+     "kind": "ally_damaged",
+     "includes_self": true,
+     "range_ft": 60,
+     "damage_types": [
+      "ACID",
+      "POISON"
+     ]
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "target",
+    "dice": {
+     "count": 10,
+     "sides": 10
+    }
+   },
+   {
+    "type": "choose_effects",
+    "name": "Bitter Dregs",
+    "count": 1,
+    "options": [
+     {
+      "label": "Keep the dose",
+      "effects": [
+       {
+        "type": "gain_resource",
+        "applies_to": "self",
+        "resource_id": "resource:named.bitter_dreg",
+        "flat": 1
+       }
+      ]
+     },
+     {
+      "label": "Corrosive Dregs",
+      "while_target": "within 120",
+      "effects": [
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "save",
+         "abilities": [
+          "DEX"
+         ],
+         "next": true
+        },
+        "duration": "until_end_of_turn"
+       },
+       {
+        "type": "same_effects",
+        "of": "ALCHEMY_BASE_FIELD_FORMULA",
+        "option": "Corrosive Dregs"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.alchemy.cauldron_guard_cauldron": {
+  "activation": {
+   "economy": "reaction",
+   "modifies": "none",
+   "requirement": null,
+   "trigger": "Hit by an attack",
+   "trigger_events": [
+    {
+     "kind": "hit"
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "self",
+    "dice": {
+     "count": 1,
+     "sides": 10
+    },
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      10
+     ],
+     [
+      5,
+      9,
+      2,
+      10
+     ],
+     [
+      10,
+      14,
+      3,
+      10
+     ],
+     [
+      15,
+      40,
+      4,
+      10
+     ]
+    ],
+    "formula": "key_ability_modifier",
+    "duration": "instant"
+   },
+   {
+    "type": "rider_step",
+    "no_oa_from_target": true,
+    "label": "Cauldron Guard",
+    "trigger": "an attack hits you",
+    "applies_to": "self",
+    "distance_ft": 10,
+    "duration": "instant"
+   }
+  ]
+ },
+ "tianxia.talent.alchemy.cauldron_sovereign_furnace_craft_support_apex_grounded_master": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 2,
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "fire",
+     "necrotic"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "damage_types": [
+     "poison",
+     "acid"
+    ],
+    "conditions": [
+     "poisoned",
+     "diseased"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "cauldron_sovereign_furnace",
+    "label": "Cauldron-Sovereign Furnace",
+    "free_use": [
+     {
+      "of": [
+       "Field Formula",
+       "Numbing Powder"
+      ],
+      "once": "turn",
+      "economy": "bonus_action",
+      "waives": {
+       "modifier": "tianxia.talent.alchemy.pill_spirit_creation_advanced_pill_forging_core_recipes_realm_evolution#formula_intensification",
+       "cp": 2
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_action",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Instant Dosage",
+      "applies_to": "target",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "Blinded",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "blinded"
+         }
+        ]
+       },
+       {
+        "label": "Deafened",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "deafened"
+         }
+        ]
+       },
+       {
+        "label": "Frightened",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "frightened"
+         }
+        ]
+       },
+       {
+        "label": "Paralyzed",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "paralyzed"
+         }
+        ]
+       },
+       {
+        "label": "Poisoned",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "poisoned"
+         }
+        ]
+       },
+       {
+        "label": "Restrained",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "restrained"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "by": "team",
+    "by_within_ft": 30,
+    "item": true,
+    "about": "actor",
+    "while": "cauldron_sovereign_furnace"
+   },
+   {
+    "type": "on_event",
+    "event": "own_action",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "resource_id": "cp",
+      "applies_to": "target",
+      "formula": "pb"
+     }
+    ],
+    "by": "team",
+    "by_within_ft": 30,
+    "item": true,
+    "about": "actor",
+    "while": "cauldron_sovereign_furnace",
+    "each_creature": true,
+    "limit": "once_per_scene",
+    "once_group": "instant_dosage"
+   },
+   {
+    "type": "on_event",
+    "event": "healed",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Instant Dosage",
+      "applies_to": "target",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "Blinded",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "blinded"
+         }
+        ]
+       },
+       {
+        "label": "Deafened",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "deafened"
+         }
+        ]
+       },
+       {
+        "label": "Frightened",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "frightened"
+         }
+        ]
+       },
+       {
+        "label": "Paralyzed",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "paralyzed"
+         }
+        ]
+       },
+       {
+        "label": "Poisoned",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "poisoned"
+         }
+        ]
+       },
+       {
+        "label": "Restrained",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "restrained"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on": "team",
+    "within_ft": 30,
+    "of": [
+     "tianxia.talent.alchemy.healing_pill_common_bonus_action"
+    ],
+    "while": "cauldron_sovereign_furnace"
+   },
+   {
+    "type": "on_event",
+    "event": "healed",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "resource_id": "cp",
+      "applies_to": "target",
+      "formula": "pb"
+     }
+    ],
+    "on": "team",
+    "within_ft": 30,
+    "of": [
+     "tianxia.talent.alchemy.healing_pill_common_bonus_action"
+    ],
+    "while": "cauldron_sovereign_furnace",
+    "each_creature": true,
+    "limit": "once_per_scene",
+    "once_group": "instant_dosage"
+   },
+   {
+    "type": "on_event",
+    "event": "own_action",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Instant Dosage",
+      "applies_to": "target",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "Blinded",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "blinded"
+         }
+        ]
+       },
+       {
+        "label": "Deafened",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "deafened"
+         }
+        ]
+       },
+       {
+        "label": "Frightened",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "frightened"
+         }
+        ]
+       },
+       {
+        "label": "Paralyzed",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "paralyzed"
+         }
+        ]
+       },
+       {
+        "label": "Poisoned",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "poisoned"
+         }
+        ]
+       },
+       {
+        "label": "Restrained",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "restrained"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "by": "self",
+    "of": [
+     "tianxia.talent.alchemy.antidote_pill_calming_heart_pill_common_bonus_action#antidote_pill",
+     "tianxia.talent.alchemy.antidote_pill_calming_heart_pill_common_bonus_action#calming_heart_pill"
+    ],
+    "while": "cauldron_sovereign_furnace"
+   },
+   {
+    "type": "on_event",
+    "event": "own_action",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "resource_id": "cp",
+      "applies_to": "target",
+      "formula": "pb"
+     }
+    ],
+    "by": "self",
+    "of": [
+     "tianxia.talent.alchemy.antidote_pill_calming_heart_pill_common_bonus_action#antidote_pill",
+     "tianxia.talent.alchemy.antidote_pill_calming_heart_pill_common_bonus_action#calming_heart_pill"
+    ],
+    "while": "cauldron_sovereign_furnace",
+    "each_creature": true,
+    "limit": "once_per_scene",
+    "once_group": "instant_dosage"
+   },
+   {
+    "type": "on_event",
+    "event": "temp_hp_gained",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "resource_id": "cp",
+      "applies_to": "target",
+      "formula": "pb"
+     }
+    ],
+    "on": "team",
+    "within_ft": 90,
+    "of": [
+     "ALCHEMY_BASE_FIELD_FORMULA"
+    ],
+    "by": "self",
+    "while": "cauldron_sovereign_furnace",
+    "each_creature": true,
+    "limit": "once_per_scene",
+    "once_group": "instant_dosage"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "ALCHEMY_BASE_FIELD_FORMULA"
+    ],
+    "while": "cauldron_sovereign_furnace",
+    "set": {
+     "options": [
+      {
+       "label": "Medicinal Smoke",
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "dice": {
+          "count": 5,
+          "sides": 10
+         },
+         "formula": "key_ability_modifier"
+        },
+        {
+         "type": "repeat_save",
+         "applies_to": "target",
+         "conditions": [
+          "poisoned",
+          "diseased"
+         ],
+         "count": "1",
+         "advantage": true,
+         "optional": true
+        },
+        {
+         "type": "choose_effects",
+         "name": "Instant Dosage",
+         "applies_to": "target",
+         "count": 1,
+         "allow_decline": true,
+         "options": [
+          {
+           "label": "Blinded",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "target",
+             "condition": "blinded"
+            }
+           ]
+          },
+          {
+           "label": "Deafened",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "target",
+             "condition": "deafened"
+            }
+           ]
+          },
+          {
+           "label": "Frightened",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "target",
+             "condition": "frightened"
+            }
+           ]
+          },
+          {
+           "label": "Paralyzed",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "target",
+             "condition": "paralyzed"
+            }
+           ]
+          },
+          {
+           "label": "Poisoned",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "target",
+             "condition": "poisoned"
+            }
+           ]
+          },
+          {
+           "label": "Restrained",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "target",
+             "condition": "restrained"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "target": {
+        "kind": "ally"
+       }
+      },
+      {
+       "label": "Numbing Powder",
+       "area": {
+        "shape": "sphere",
+        "size_ft": 15
+       },
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "enemies_in_area",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "poison"
+           ],
+           "dice": {
+            "count": 5,
+            "sides": 10
+           },
+           "formula": "key_ability_modifier"
+          },
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Corrosive Dregs",
+       "target": {
+        "kind": "any_creature"
+       },
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "acid"
+           ],
+           "dice": {
+            "count": 5,
+            "sides": 10
+           },
+           "formula": "key_ability_modifier"
+          },
+          {
+           "type": "next_damage_taken_bonus",
+           "applies_to": "target",
+           "damage_types": [
+            "acid"
+           ],
+           "formula": "double_pb",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Corrosive Dregs (10-foot space)",
+       "area": {
+        "shape": "cube",
+        "size_ft": 10
+       },
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "enemies_in_area",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "acid"
+           ],
+           "dice": {
+            "count": 5,
+            "sides": 10
+           },
+           "formula": "key_ability_modifier"
+          },
+          {
+           "type": "next_damage_taken_bonus",
+           "applies_to": "target",
+           "damage_types": [
+            "acid"
+           ],
+           "formula": "double_pb",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "of": [
+     "TAL_ALCHEMY_NUMBING_POWDER"
+    ],
+    "while": "cauldron_sovereign_furnace",
+    "set": {
+     "area": {
+      "shape": "sphere",
+      "size_ft": 15
+     },
+     "options": null,
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "enemies_in_area",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "poison"
+         ],
+         "dice": {
+          "count": 5,
+          "sides": 10
+         },
+         "formula": "key_ability_modifier"
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.alchemy.choking_smoke_pellet_backdraft_fumes_volatile": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.alchemy.choking_smoke_pellet_backdraft_fumes_volatile#backdraft_fumes": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "when hit in melee",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "hit",
+    "melee_only": true
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "attacker",
+      "dice": {
+       "count": 4,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "poison",
+       "fire"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "roll_target": {
+       "kind": "attack",
+       "preview": {
+        "kind": "attack",
+        "group": "attack"
+       }
+      },
+      "type": "disadvantage",
+      "applies_to": "attacker",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "its remaining attacks this turn",
+      "duration": "until_end_of_turn",
+      "expires_on": "END_OF_CURRENT_TURN"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "attacker",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   }
+  ],
+  "min_cl": 5
+ },
+ "tianxia.talent.alchemy.choking_smoke_pellet_backdraft_fumes_volatile#choking_smoke_pellet": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 15,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "59245608f2f6e410c3b4f2f0d4c5db12254952806b61231da48ace57808ae0c0": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "poison"
+          ],
+          "dice": {
+           "count": 4,
+           "sides": 8
+          }
+         },
+         {
+          "type": "condition",
+          "condition": "silenced",
+          "applies_to": "target",
+          "duration": "until_start_of_next_turn"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ],
+        "applies_to": "enemies_in_area",
+        "save_categories": [
+         "inhaled"
+        ]
+       }
+      ]
+     }
+    ],
+    "obscured": "heavy",
+    "visual": {
+     "obscured": "heavy"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.alchemy.court_of_the_three_legged_cauldron_alchemy_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "feet": 0,
+   "kind": "self"
+  },
+  "area": {
+   "centered_on_self": true,
+   "shape": "emanation",
+   "size_ft": 30,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "1a699be09d2b93652a64e858f86788036fb9375a4c55940c13f5d7d145ae0545": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "state",
+    "name": "three_legged_cauldron",
+    "label": "Court of the Three-Legged Cauldron",
+    "rule": {
+     "check_bonus": {
+      "alchemy": 2
+     }
+    }
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 30,
+    "duration": "concentration",
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "ally",
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "formula": "pb"
+       }
+      ]
+     },
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "enemies_in_area",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "acid",
+           "fire",
+           "poison",
+           "force"
+          ]
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "poisoned",
+          "duration": "until_start_of_next_turn",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "inside": [
+     {
+      "id": "three_legged_cauldron",
+      "who": "ally",
+      "name": "Court of the Three-Legged Cauldron",
+      "modifiers": [
+       {
+        "field": "damage_resistance",
+        "value": "POISON"
+       },
+       {
+        "field": "damage_resistance",
+        "value": "ACID"
+       }
+      ],
+      "reading": "You and allies inside have Resistance to Poison and Acid damage."
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "ALCHEMY_BASE_FIELD_FORMULA"
+    ],
+    "while": "three_legged_cauldron",
+    "set": {
+     "range": {
+      "kind": "feet",
+      "feet": 90
+     },
+     "options": [
+      {
+       "label": "Medicinal Smoke",
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           2,
+           8
+          ],
+          [
+           5,
+           9,
+           3,
+           8
+          ],
+          [
+           10,
+           14,
+           4,
+           8
+          ],
+          [
+           15,
+           19,
+           5,
+           8
+          ],
+          [
+           20,
+           40,
+           6,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier"
+        },
+        {
+         "type": "repeat_save",
+         "applies_to": "target",
+         "conditions": [
+          "poisoned",
+          "diseased"
+         ],
+         "count": "1",
+         "advantage": true,
+         "optional": true
+        }
+       ],
+       "target": {
+        "kind": "ally"
+       }
+      },
+      {
+       "label": "Numbing Powder",
+       "area": {
+        "shape": "sphere",
+        "size_ft": 10
+       },
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "enemies_in_area",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "poison"
+           ],
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             2,
+             8
+            ],
+            [
+             5,
+             9,
+             3,
+             8
+            ],
+            [
+             10,
+             14,
+             4,
+             8
+            ],
+            [
+             15,
+             19,
+             5,
+             8
+            ],
+            [
+             20,
+             40,
+             6,
+             8
+            ]
+           ],
+           "formula": "key_ability_modifier"
+          },
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Corrosive Dregs",
+       "target": {
+        "kind": "any_creature"
+       },
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "acid"
+           ],
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             2,
+             8
+            ],
+            [
+             5,
+             9,
+             3,
+             8
+            ],
+            [
+             10,
+             14,
+             4,
+             8
+            ],
+            [
+             15,
+             19,
+             5,
+             8
+            ],
+            [
+             20,
+             40,
+             6,
+             8
+            ]
+           ],
+           "formula": "key_ability_modifier"
+          },
+          {
+           "type": "next_damage_taken_bonus",
+           "applies_to": "target",
+           "damage_types": [
+            "acid"
+           ],
+           "formula": "double_pb",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Corrosive Dregs (5-foot space)",
+       "area": {
+        "shape": "cube",
+        "size_ft": 5
+       },
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "enemies_in_area",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "acid"
+           ],
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             2,
+             8
+            ],
+            [
+             5,
+             9,
+             3,
+             8
+            ],
+            [
+             10,
+             14,
+             4,
+             8
+            ],
+            [
+             15,
+             19,
+             5,
+             8
+            ],
+            [
+             20,
+             40,
+             6,
+             8
+            ]
+           ],
+           "formula": "key_ability_modifier"
+          },
+          {
+           "type": "next_damage_taken_bonus",
+           "applies_to": "target",
+           "damage_types": [
+            "acid"
+           ],
+           "formula": "double_pb",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Medicinal Smoke (1 Reagent Stock)",
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "dice": {
+          "count": 3,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           3,
+           8
+          ],
+          [
+           5,
+           9,
+           4,
+           8
+          ],
+          [
+           10,
+           14,
+           5,
+           8
+          ],
+          [
+           15,
+           19,
+           6,
+           8
+          ],
+          [
+           20,
+           40,
+           7,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier"
+        },
+        {
+         "type": "repeat_save",
+         "applies_to": "target",
+         "conditions": [
+          "poisoned",
+          "diseased"
+         ],
+         "count": "1",
+         "advantage": true,
+         "optional": true
+        }
+       ],
+       "target": {
+        "kind": "ally"
+       },
+       "cost": [
+        [
+         {
+          "resource": "Reagent Stock",
+          "amount": 1
+         }
+        ]
+       ]
+      },
+      {
+       "label": "Numbing Powder (1 Reagent Stock)",
+       "area": {
+        "shape": "sphere",
+        "size_ft": 15
+       },
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "enemies_in_area",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "poison"
+           ],
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             3,
+             8
+            ],
+            [
+             5,
+             9,
+             4,
+             8
+            ],
+            [
+             10,
+             14,
+             5,
+             8
+            ],
+            [
+             15,
+             19,
+             6,
+             8
+            ],
+            [
+             20,
+             40,
+             7,
+             8
+            ]
+           ],
+           "formula": "key_ability_modifier"
+          },
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage"
+          }
+         ]
+        }
+       ],
+       "cost": [
+        [
+         {
+          "resource": "Reagent Stock",
+          "amount": 1
+         }
+        ]
+       ]
+      },
+      {
+       "label": "Corrosive Dregs (1 Reagent Stock)",
+       "target": {
+        "kind": "any_creature"
+       },
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "acid"
+           ],
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             3,
+             8
+            ],
+            [
+             5,
+             9,
+             4,
+             8
+            ],
+            [
+             10,
+             14,
+             5,
+             8
+            ],
+            [
+             15,
+             19,
+             6,
+             8
+            ],
+            [
+             20,
+             40,
+             7,
+             8
+            ]
+           ],
+           "formula": "key_ability_modifier"
+          },
+          {
+           "type": "next_damage_taken_bonus",
+           "applies_to": "target",
+           "damage_types": [
+            "acid"
+           ],
+           "formula": "double_pb",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage"
+          }
+         ]
+        }
+       ],
+       "cost": [
+        [
+         {
+          "resource": "Reagent Stock",
+          "amount": 1
+         }
+        ]
+       ]
+      },
+      {
+       "label": "Corrosive Dregs (10-foot space) (1 Reagent Stock)",
+       "area": {
+        "shape": "cube",
+        "size_ft": 10
+       },
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "applies_to": "enemies_in_area",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "acid"
+           ],
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             3,
+             8
+            ],
+            [
+             5,
+             9,
+             4,
+             8
+            ],
+            [
+             10,
+             14,
+             5,
+             8
+            ],
+            [
+             15,
+             19,
+             6,
+             8
+            ],
+            [
+             20,
+             40,
+             7,
+             8
+            ]
+           ],
+           "formula": "key_ability_modifier"
+          },
+          {
+           "type": "next_damage_taken_bonus",
+           "applies_to": "target",
+           "damage_types": [
+            "acid"
+           ],
+           "formula": "double_pb",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage"
+          }
+         ]
+        }
+       ],
+       "cost": [
+        [
+         {
+          "resource": "Reagent Stock",
+          "amount": 1
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "of": [
+     "TAL_ALCHEMY_NUMBING_POWDER"
+    ],
+    "while": "three_legged_cauldron",
+    "set": {
+     "range": {
+      "kind": "feet",
+      "feet": 90
+     },
+     "options": [
+      {
+       "label": "Basic throw",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "enemies_in_area",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "poison"
+           ],
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             2,
+             8
+            ],
+            [
+             5,
+             9,
+             3,
+             8
+            ],
+            [
+             10,
+             14,
+             4,
+             8
+            ],
+            [
+             15,
+             19,
+             5,
+             8
+            ],
+            [
+             20,
+             40,
+             6,
+             8
+            ]
+           ],
+           "formula": "key_ability_modifier"
+          },
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "1 Reagent Stock",
+       "cost": [
+        [
+         {
+          "resource": "Reagent Stock",
+          "amount": 1
+         }
+        ]
+       ],
+       "area": {
+        "shape": "sphere",
+        "size_ft": 15
+       },
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "enemies_in_area",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "poison"
+           ],
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             3,
+             8
+            ],
+            [
+             5,
+             9,
+             4,
+             8
+            ],
+            [
+             10,
+             14,
+             5,
+             8
+            ],
+            [
+             15,
+             19,
+             6,
+             8
+            ],
+            [
+             20,
+             40,
+             7,
+             8
+            ]
+           ],
+           "formula": "key_ability_modifier"
+          },
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.alchemy.explosive_pill_recipe_volatile": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "ba192ded5fc0304ee399b161b7c31b8a461530e2387c2599a1409a3f3b827b11": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "applies_to": "creatures_in_area",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "acid",
+       "cold",
+       "fire",
+       "lightning",
+       "poison"
+      ],
+      "dice": {
+       "count": 6,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        5,
+        9,
+        6,
+        6
+       ],
+       [
+        10,
+        14,
+        8,
+        6
+       ],
+       [
+        15,
+        40,
+        10,
+        6
+       ]
+      ]
+     },
+     {
+      "type": "choose_effects",
+      "name": "Explosive Pill",
+      "applies_to": "target",
+      "count": 1,
+      "options": [
+       {
+        "label": "Poisoned",
+        "effects": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "poisoned",
+          "duration": "until_end_of_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Slowed",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": -10,
+          "duration": "until_end_of_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Burning",
+        "effects": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "burning"
+         }
+        ]
+       },
+       {
+        "label": "No Reactions",
+        "effects": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.alchemy.fasting_pill_common": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.alchemy.furnace_vent_volatile": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    },
+    {
+     "resource": "Reagent Stock",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "shape": "cone",
+   "size_ft": 15,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "2eff56e3d3ae858385286b639a4c490c44e427e4a5cdecb86ba53527c99b2cfc": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "enemies_in_area",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "fire",
+       "poison"
+      ],
+      "dice": {
+       "count": 3,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        3,
+        6
+       ],
+       [
+        5,
+        9,
+        5,
+        6
+       ],
+       [
+        10,
+        14,
+        7,
+        6
+       ],
+       [
+        15,
+        40,
+        9,
+        6
+       ]
+      ]
+     },
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "attack",
+       "next": true
+      },
+      "on": "its next attack roll",
+      "duration": "until_removed"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.alchemy.healing_pill_common_bonus_action": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "text:PB times per creature per long rest",
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "healing",
+    "applies_to": "target",
+    "formula": "key_ability_modifier",
+    "dice": {
+     "count": 2,
+     "sides": 8
+    },
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      2,
+      8
+     ],
+     [
+      5,
+      9,
+      4,
+      8
+     ],
+     [
+      10,
+      14,
+      6,
+      8
+     ],
+     [
+      15,
+      40,
+      8,
+      8
+     ]
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.alchemy.heaven_defying_resurrection_pills_legendary_recipes": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.alchemy.heaven_defying_resurrection_pills_legendary_recipes#heaven_defying": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "text",
+     "text": "10,000 gp and one Heavenly Material."
+    },
+    {
+     "resource": "text",
+     "text": "Refinement Cost: 20 CP paid across the refinement."
+    }
+   ]
+  ],
+  "use_limit": "text:One successful Heaven-Defying Pill per year per alchemist unless a Secret Inheritance says otherwise.",
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "preparation_time": "30 days",
+  "effects": []
+ },
+ "tianxia.talent.alchemy.heaven_defying_resurrection_pills_legendary_recipes#heaven_defying_pill": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "preparation_time": "30 days",
+  "effects": []
+ },
+ "tianxia.talent.alchemy.heaven_defying_resurrection_pills_legendary_recipes#nine_revolution_refinement": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.alchemy.heaven_defying_resurrection_pills_legendary_recipes#resurrection_pill": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_kind": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "text",
+     "text": "25,000 gp, a Phoenix Feather or equivalent rebirth material, the heart or core of a CR 20+ creature or equivalent spirit beast, and preserved blood or soul-resonant remains."
+    },
+    {
+     "resource": "text",
+     "text": "Refinement Cost: 25 CP paid across the refinement."
+    }
+   ]
+  ],
+  "preparation_time": "30 days",
+  "effects": [],
+  "prerequisite": "CL 15+, Heaven-Defying Pill."
+ },
+ "tianxia.talent.alchemy.living_pill_spirit_grand_pill_hall_craft_engine_apex": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.alchemy.living_pill_spirit_grand_pill_hall_craft_engine_apex#grand_pill_hall": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "preparation_time": "1 year",
+  "effects": []
+ },
+ "tianxia.talent.alchemy.living_pill_spirit_grand_pill_hall_craft_engine_apex#living_pill_spirit": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.alchemy.meridian_sealing_pill_recipe_volatile": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "acid",
+       "poison"
+      ],
+      "dice": {
+       "count": 4,
+       "sides": 8
+      }
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "no_cp_regain",
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      },
+      "condition_data": {
+       "label": "Cannot regain CP; techniques cost 1 more",
+       "rule": {
+        "cost_plus": {
+         "amount": 1
+        }
+       }
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "no_cp_regain",
+      "duration": "until_start_of_its_next_turn",
+      "condition_data": {
+       "label": "Cannot regain CP; techniques cost 1 more",
+       "rule": {
+        "cost_plus": {
+         "amount": 1
+        }
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.alchemy.pill_devouring_volatile": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "use_limit": "once_per_short_rest",
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "temp_hp",
+    "applies_to": "self",
+    "dice": {
+     "count": 6,
+     "sides": 8
+    },
+    "duration": "one_minute"
+   },
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 15,
+    "duration": "one_minute"
+   },
+   {
+    "type": "roll_modifier",
+    "applies_to": "self",
+    "roll": "damage",
+    "amount": "2d6",
+    "consume": "until_expiry",
+    "scope": {
+     "source": [
+      "ALCHEMY_BASE_FIELD_FORMULA",
+      "TAL_ALCHEMY_NUMBING_POWDER"
+     ]
+    },
+    "duration": "one_minute"
+   },
+   {
+    "type": "roll_modifier",
+    "applies_to": "self",
+    "roll": "save_dc",
+    "amount": 2,
+    "consume": "until_expiry",
+    "scope": {
+     "source": [
+      "ALCHEMY_BASE_FIELD_FORMULA",
+      "TAL_ALCHEMY_NUMBING_POWDER",
+      "tianxia.talent.alchemy.binding_dregs_corrosive_distillate_furnace",
+      "tianxia.talent.alchemy.choking_smoke_pellet_backdraft_fumes_volatile#backdraft_fumes",
+      "tianxia.talent.alchemy.choking_smoke_pellet_backdraft_fumes_volatile#choking_smoke_pellet",
+      "tianxia.talent.alchemy.court_of_the_three_legged_cauldron_alchemy_domain",
+      "tianxia.talent.alchemy.explosive_pill_recipe_volatile",
+      "tianxia.talent.alchemy.furnace_vent_volatile",
+      "tianxia.talent.alchemy.meridian_sealing_pill_recipe_volatile",
+      "tianxia.talent.alchemy.poison_pill_recipe_volatile",
+      "tianxia.talent.alchemy.realm_ascension_pill_immortal_craft_miracle",
+      "tianxia.talent.alchemy.restorative_energy_treacherous_pills_uncommon_recipes#false_medicine_pill",
+      "tianxia.talent.alchemy.ten_thousand_dregs_field_volatile",
+      "tianxia.talent.alchemy.world_within_the_furnace_sovereign_furnace"
+     ]
+    },
+    "duration": "one_minute"
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.alchemy.pill_spirit_creation_advanced_pill_forging_core_recipes_realm_evolution": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.alchemy.pill_spirit_creation_advanced_pill_forging_core_recipes_realm_evolution#advanced_pill_forging": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.alchemy.pill_spirit_creation_advanced_pill_forging_core_recipes_realm_evolution#eternal_pill_formula": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.alchemy.pill_spirit_creation_advanced_pill_forging_core_recipes_realm_evolution#formula_intensification": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you use Field Formula",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Field Formula",
+    "Binding Dregs",
+    "Choking Smoke Pellet",
+    "Furnace Vent",
+    "Numbing Powder",
+    "Poison Pill"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "extra_cp": 2,
+   "effects": [],
+   "options": [
+    {
+     "label": "Larger Damage Dice",
+     "modifier": {
+      "damage_die_steps": {
+       "6": 8,
+       "8": 10
+      }
+     },
+     "effects": []
+    },
+    {
+     "label": "Longer Range",
+     "modifier": {
+      "add_range_ft": 30
+     },
+     "effects": []
+    },
+    {
+     "label": "Larger Area",
+     "modifier": {
+      "add_area_ft": 5
+     },
+     "effects": []
+    },
+    {
+     "label": "Move Self",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "no_opportunity_attacks": true,
+       "duration": "instant"
+      }
+     ]
+    },
+    {
+     "label": "Push Creature",
+     "effects": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "distance_ft": 10,
+       "direction": "away",
+       "duration": "instant"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.alchemy.pill_spirit_creation_advanced_pill_forging_core_recipes_realm_evolution#pill_spirit_creation": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "needs": "with 60 pill_spirit"
+  },
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "healing",
+    "applies_to": "target",
+    "formula": "key_ability_modifier",
+    "dice": {
+     "count": 2,
+     "sides": 8
+    },
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      2,
+      8
+     ],
+     [
+      5,
+      9,
+      4,
+      8
+     ],
+     [
+      10,
+      14,
+      6,
+      8
+     ],
+     [
+      15,
+      40,
+      8,
+      8
+     ]
+    ]
+   }
+  ],
+  "target": {
+   "kind": "ally",
+   "self": true
+  }
+ },
+ "tianxia.talent.alchemy.pill_spirit_creation_advanced_pill_forging_core_recipes_realm_evolution#purification_formula": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "End a poison or disease",
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "conditions": [
+       "poisoned",
+       "diseased"
+      ],
+      "select": "any",
+      "count": 1,
+      "choose_instance": true
+     }
+    ]
+   },
+   {
+    "label": "Advantage on the next save",
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "save",
+       "next": true,
+       "against": [
+        "category:curse",
+        "category:possession",
+        "category:heart_demon"
+       ]
+      },
+      "on": "its next save against a curse, possession, Heart Demon or spiritual injury",
+      "duration": "until_removed"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.alchemy.pill_spirit_creation_advanced_pill_forging_core_recipes_realm_evolution#sect_pill_hall": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "preparation_time": "30 days",
+  "effects": []
+ },
+ "tianxia.talent.alchemy.pill_spirit_creation_advanced_pill_forging_core_recipes_realm_evolution#seven_flavor_furnace": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Seven-Flavor Furnace",
+      "count": 3,
+      "options": [
+       {
+        "label": "Acid",
+        "effects": [
+         {
+          "type": "state",
+          "name": "seven_flavor_acid",
+          "label": "Alchemy may deal Acid",
+          "applies_to": "self",
+          "duration": "scene",
+          "swap_types": {
+           "aspect": "tianxia.aspect.alchemy",
+           "type": "acid"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Cold",
+        "effects": [
+         {
+          "type": "state",
+          "name": "seven_flavor_cold",
+          "label": "Alchemy may deal Cold",
+          "applies_to": "self",
+          "duration": "scene",
+          "swap_types": {
+           "aspect": "tianxia.aspect.alchemy",
+           "type": "cold"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Fire",
+        "effects": [
+         {
+          "type": "state",
+          "name": "seven_flavor_fire",
+          "label": "Alchemy may deal Fire",
+          "applies_to": "self",
+          "duration": "scene",
+          "swap_types": {
+           "aspect": "tianxia.aspect.alchemy",
+           "type": "fire"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Lightning",
+        "effects": [
+         {
+          "type": "state",
+          "name": "seven_flavor_lightning",
+          "label": "Alchemy may deal Lightning",
+          "applies_to": "self",
+          "duration": "scene",
+          "swap_types": {
+           "aspect": "tianxia.aspect.alchemy",
+           "type": "lightning"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Necrotic",
+        "effects": [
+         {
+          "type": "state",
+          "name": "seven_flavor_necrotic",
+          "label": "Alchemy may deal Necrotic",
+          "applies_to": "self",
+          "duration": "scene",
+          "swap_types": {
+           "aspect": "tianxia.aspect.alchemy",
+           "type": "necrotic"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Poison",
+        "effects": [
+         {
+          "type": "state",
+          "name": "seven_flavor_poison",
+          "label": "Alchemy may deal Poison",
+          "applies_to": "self",
+          "duration": "scene",
+          "swap_types": {
+           "aspect": "tianxia.aspect.alchemy",
+           "type": "poison"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Radiant",
+        "effects": [
+         {
+          "type": "state",
+          "name": "seven_flavor_radiant",
+          "label": "Alchemy may deal Radiant",
+          "applies_to": "self",
+          "duration": "scene",
+          "swap_types": {
+           "aspect": "tianxia.aspect.alchemy",
+           "type": "radiant"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Thunder",
+        "effects": [
+         {
+          "type": "state",
+          "name": "seven_flavor_thunder",
+          "label": "Alchemy may deal Thunder",
+          "applies_to": "self",
+          "duration": "scene",
+          "swap_types": {
+           "aspect": "tianxia.aspect.alchemy",
+           "type": "thunder"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "by": "self"
+   }
+  ]
+ },
+ "tianxia.talent.alchemy.poison_pill_recipe_volatile": {
+  "activation": {
+   "economy": "action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Venom Pill",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "poison",
+         "necrotic"
+        ],
+        "dice": {
+         "count": 6,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          5,
+          9,
+          6,
+          8
+         ],
+         [
+          10,
+          14,
+          8,
+          8
+         ],
+         [
+          15,
+          40,
+          10,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "poisoned",
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Nerve Pill",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "poison",
+         "necrotic"
+        ],
+        "dice": {
+         "count": 6,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          5,
+          9,
+          6,
+          8
+         ],
+         [
+          10,
+          14,
+          8,
+          8
+         ],
+         [
+          15,
+          40,
+          10,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "nerve_poison",
+        "duration": "one_minute",
+        "condition_data": {
+         "rule": {
+          "no_reactions": true,
+          "no_bonus_actions": true,
+          "speed_halved": true
+         },
+         "label": "Nerve Pill: no Reactions or Bonus Actions, Speed halved"
+        },
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Rotting Pill",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "poison",
+         "necrotic"
+        ],
+        "dice": {
+         "count": 6,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          5,
+          9,
+          6,
+          8
+         ],
+         [
+          10,
+          14,
+          8,
+          8
+         ],
+         [
+          15,
+          40,
+          10,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "rotting",
+        "duration": "one_minute",
+        "condition_data": {
+         "rule": {
+          "healing_denied": true
+         },
+         "label": "Rotting Pill: cannot regain Hit Points"
+        },
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.alchemy.realm_ascension_pill_immortal_craft_miracle": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ]
+  ],
+  "use_limit": "once_per_week",
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "d7e13e233a7a43d4e720c2b9b81a7233c1bd84d1f02d7fa5e14f0ed1a4af516a": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "healing",
+    "applies_to": "self_and_allies",
+    "dice": {
+     "count": 10,
+     "sides": 10
+    },
+    "formula": "key_ability_modifier"
+   },
+   {
+    "type": "gain_resource",
+    "resource_id": "cp",
+    "applies_to": "self_and_allies",
+    "flat": 10
+   },
+   {
+    "type": "end_effect",
+    "applies_to": "self_and_allies",
+    "conditions": [
+     "blinded",
+     "charmed",
+     "deafened",
+     "frightened",
+     "grappled",
+     "paralyzed",
+     "petrified",
+     "poisoned",
+     "diseased",
+     "prone",
+     "restrained",
+     "stunned",
+     "burning",
+     "bleeding",
+     "sickened",
+     "silenced",
+     "slowed"
+    ],
+    "kinds": [
+     "curse"
+    ],
+    "select": "any",
+    "count": "all"
+   },
+   {
+    "type": "exhaustion",
+    "applies_to": "self_and_allies",
+    "amount": -2
+   },
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "enemies_in_area",
+    "on_fail": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "harmful": true,
+      "select": "beneficial",
+      "count": "all",
+      "spares_secret": true,
+      "each": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 10
+        },
+        "damage_types": [
+         "acid",
+         "fire"
+        ]
+       }
+      ],
+      "most": 2
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 8,
+       "sides": 10
+      },
+      "damage_types": [
+       "acid",
+       "fire"
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.alchemy.refinement_foundations_refinement": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.alchemy.refinement_foundations_refinement#bitter_dregs": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Field Formula",
+    "Numbing Powder"
+   ],
+   "scope": "named",
+   "when": "failed_save",
+   "optional": true,
+   "replace_cost": [
+    {
+     "from": "Reagent Stock",
+     "to": "Bitter Dreg",
+     "amount": 1
+    }
+   ],
+   "effects": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "formula": "pb",
+     "damage_types": [
+      "acid",
+      "poison"
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.alchemy.refinement_foundations_refinement#clean_furnace_method": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.alchemy.refinement_foundations_refinement#ingredient_substitution": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.alchemy.refinement_foundations_refinement#pill_appraisal_furnace_mastery": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.alchemy.refinement_foundations_refinement#rapid_refinement": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.alchemy.refinement_foundations_refinement#sealed_dose_method": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "choose_effects",
+    "name": "Sealed Dose",
+    "count": 1,
+    "options": [
+     {
+      "label": "Medicinal Smoke",
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          19,
+          4,
+          8
+         ],
+         [
+          20,
+          40,
+          5,
+          8
+         ]
+        ],
+        "formula": "key_ability_modifier"
+       },
+       {
+        "type": "repeat_save",
+        "applies_to": "target",
+        "conditions": [
+         "poisoned",
+         "diseased"
+        ],
+        "count": "1",
+        "advantage": true,
+        "optional": true
+       }
+      ]
+     }
+    ],
+    "owned": [
+     "tianxia.talent.alchemy.healing_pill_common_bonus_action",
+     "tianxia.talent.alchemy.antidote_pill_calming_heart_pill_common_bonus_action#antidote_pill",
+     "tianxia.talent.alchemy.antidote_pill_calming_heart_pill_common_bonus_action#calming_heart_pill"
+    ]
+   }
+  ],
+  "target": {
+   "kind": "ally",
+   "lent": true
+  }
+ },
+ "tianxia.talent.alchemy.refinement_foundations_refinement#sealed_dose_method_bitter_dregs": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.alchemy.restorative_energy_treacherous_pills_uncommon_recipes": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.alchemy.restorative_energy_treacherous_pills_uncommon_recipes#false_medicine_pill": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "poisoned",
+      "duration": "until_removed"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "poisoned",
+      "duration": "until_end_of_next_turn"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "any_creature"
+  }
+ },
+ "tianxia.talent.alchemy.restorative_energy_treacherous_pills_uncommon_recipes#pill_of_restoration": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "choose_effects",
+    "name": "Pill of Restoration",
+    "result": "ends one Disease, Poisoned condition, or 1 level of non-0-CP Exhaustion",
+    "count": 1,
+    "options": [
+     {
+      "label": "one Disease",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "diseased",
+        "duration": "instant"
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "disease_parasite",
+        "duration": "instant"
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "dao_disease",
+        "duration": "instant"
+       }
+      ]
+     },
+     {
+      "label": "Poisoned condition",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "poisoned",
+        "duration": "instant"
+       }
+      ]
+     },
+     {
+      "label": "1 level of non-0-CP Exhaustion",
+      "effects": [
+       {
+        "type": "exhaustion",
+        "applies_to": "self",
+        "amount": -1,
+        "spares_empty_pool": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "healing",
+    "applies_to": "self",
+    "dice": {
+     "count": 4,
+     "sides": 8
+    },
+    "formula": "key_ability_modifier"
+   }
+  ],
+  "prerequisite": "CL 5+"
+ },
+ "tianxia.talent.alchemy.restorative_energy_treacherous_pills_uncommon_recipes#qi_infusion_pill_stamina_boiling_pill": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "once_per_short_rest",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "dice": {
+     "count": 2,
+     "sides": 6
+    },
+    "formula": "pb",
+    "resource_id": "cp"
+   }
+  ]
+ },
+ "tianxia.talent.alchemy.restorative_energy_treacherous_pills_uncommon_recipes#smoke_of_returning_breath": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you use Medicinal Smoke",
+   "requirement": null,
+   "modifies": "Medicinal Smoke"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Medicinal Smoke"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "choose_effects",
+     "applies_to": "target",
+     "chooser": "target",
+     "options_from": {
+      "conditions": [
+       "deafened",
+       "blinded"
+      ],
+      "select": "any"
+     },
+     "options": [
+      {
+       "label": "stand_from_prone",
+       "display_label": "Stand from Prone freely",
+       "effects": [
+        {
+         "type": "end_effect",
+         "applies_to": "target",
+         "conditions": [
+          "prone"
+         ],
+         "select": "any",
+         "count": "all"
+        }
+       ]
+      },
+      {
+       "label": "advantage_next_con_save",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "save",
+          "next": true,
+          "against": [],
+          "abilities": [
+           "CON"
+          ],
+          "preview": {
+           "kind": "save",
+           "group": "the next Constitution saving throw it makes before the start of your next turn"
+          }
+         },
+         "on": "the next Constitution saving throw it makes before the start of your next turn",
+         "duration": "until_start_of_next_turn",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ]
+      }
+     ],
+     "count": 1,
+     "allow_decline": true,
+     "name": "Smoke of Returning Breath"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.alchemy.spirit_gathering_pill_common": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.alchemy.ten_thousand_dregs_field_volatile": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "81c720f4e77bc800e093065c0422dd391a9bef4ca60506c1dbb67f0a5521956a": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 20,
+    "duration": "concentration",
+    "difficult": "hostile",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "enemies_in_area",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 5,
+           "sides": 8
+          },
+          "damage_types": [
+           "acid",
+           "poison"
+          ]
+         },
+         {
+          "type": "ac_bonus",
+          "applies_to": "target",
+          "flat": -2,
+          "duration": "until_start_of_next_turn",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         },
+         {
+          "type": "healing_reduction",
+          "applies_to": "target",
+          "duration": "until_start_of_next_turn",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.alchemy.three_mouths_of_the_furnace": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "prefer": "all",
+    "range_ft": 90,
+    "count": 3,
+    "effects": [
+     {
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "Pill Spirit",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_start",
+    "on": "team",
+    "subject": "marked Pill Spirit",
+    "to": "subject",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Pill Spirit",
+      "chooser": "target",
+      "count": 1,
+      "options": [
+       {
+        "label": "Medicinal Smoke",
+        "effects": [
+         {
+          "type": "cast_technique",
+          "name": "Pill Spirit",
+          "of": [
+           "ALCHEMY_BASE_FIELD_FORMULA#medicinal_smoke"
+          ],
+          "from": "target",
+          "at": "target",
+          "paid": true
+         }
+        ]
+       },
+       {
+        "label": "Swallow the spirit",
+        "effects": [
+         {
+          "type": "spend_mark",
+          "applies_to": "target",
+          "mark": "Pill Spirit"
+         },
+         {
+          "type": "healing",
+          "applies_to": "target",
+          "dice": {
+           "count": 12,
+           "sides": 10
+          }
+         },
+         {
+          "type": "gain_resource",
+          "applies_to": "target",
+          "resource_id": "cp",
+          "flat": 8
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.alchemy.world_within_the_furnace_sovereign_furnace": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 8,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 40,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "698f412697396e76aa1226556f15344e4298ab7b540dea2526b5e35d7223b12c": "allies",
+     "9afd1cdacfe6b73210ee8bb5e46fe49e000c7e27022f9b609e1a71038c5a7e8c": "allies",
+     "b035e4f4d3ae44003e06345bc97a16b49b95a76b42d82cacbddbeb7dc8afd3f2": "allies"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Burn Away Dross",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "distance_ft": 40,
+      "duration": "concentration",
+      "triggers": [
+       {
+        "on": [
+         "start"
+        ],
+        "who": "ally",
+        "effects": [
+         {
+          "type": "healing",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          }
+         }
+        ]
+       },
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "ignore_resistance",
+          "applies_to": "target",
+          "damage_types": [
+           "fire",
+           "acid",
+           "poison"
+          ]
+         },
+         {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "applies_to": "enemies_in_area",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 8,
+             "sides": 8
+            },
+            "damage_types": [
+             "fire",
+             "acid",
+             "poison"
+            ]
+           },
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "poisoned",
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           },
+           {
+            "type": "healing_reduction",
+            "applies_to": "target",
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "inside": [
+       {
+        "id": "world_within_the_furnace_saves",
+        "who": "ally",
+        "name": "World Within the Furnace",
+        "rule": {
+         "save_mode": {
+          "STR": "ADVANTAGE",
+          "DEX": "ADVANTAGE",
+          "CON": "ADVANTAGE",
+          "INT": "ADVANTAGE",
+          "WIS": "ADVANTAGE",
+          "CHA": "ADVANTAGE"
+         }
+        },
+        "reading": "Allies inside have Advantage on all saving throws"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Numb the Meridians",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "distance_ft": 40,
+      "duration": "concentration",
+      "triggers": [
+       {
+        "on": [
+         "start"
+        ],
+        "who": "ally",
+        "effects": [
+         {
+          "type": "healing",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          }
+         }
+        ]
+       },
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "ignore_resistance",
+          "applies_to": "target",
+          "damage_types": [
+           "fire",
+           "acid",
+           "poison"
+          ]
+         },
+         {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "applies_to": "enemies_in_area",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 8,
+             "sides": 8
+            },
+            "damage_types": [
+             "fire",
+             "acid",
+             "poison"
+            ]
+           },
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "poisoned",
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           },
+           {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "inside": [
+       {
+        "id": "world_within_the_furnace_saves",
+        "who": "ally",
+        "name": "World Within the Furnace",
+        "rule": {
+         "save_mode": {
+          "STR": "ADVANTAGE",
+          "DEX": "ADVANTAGE",
+          "CON": "ADVANTAGE",
+          "INT": "ADVANTAGE",
+          "WIS": "ADVANTAGE",
+          "CHA": "ADVANTAGE"
+         }
+        },
+        "reading": "Allies inside have Advantage on all saving throws"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Clog the Breath",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "distance_ft": 40,
+      "duration": "concentration",
+      "triggers": [
+       {
+        "on": [
+         "start"
+        ],
+        "who": "ally",
+        "effects": [
+         {
+          "type": "healing",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          }
+         }
+        ]
+       },
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "ignore_resistance",
+          "applies_to": "target",
+          "damage_types": [
+           "fire",
+           "acid",
+           "poison"
+          ]
+         },
+         {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "applies_to": "enemies_in_area",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 8,
+             "sides": 8
+            },
+            "damage_types": [
+             "fire",
+             "acid",
+             "poison"
+            ]
+           },
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "poisoned",
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           },
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "silenced",
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "inside": [
+       {
+        "id": "world_within_the_furnace_saves",
+        "who": "ally",
+        "name": "World Within the Furnace",
+        "rule": {
+         "save_mode": {
+          "STR": "ADVANTAGE",
+          "DEX": "ADVANTAGE",
+          "CON": "ADVANTAGE",
+          "INT": "ADVANTAGE",
+          "WIS": "ADVANTAGE",
+          "CHA": "ADVANTAGE"
+         }
+        },
+        "reading": "Allies inside have Advantage on all saving throws"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "prerequisite": "CL 15+",
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "version.alchemy.field_alchemist": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.alchemy.furnace_vent_volatile"
+     ],
+     "from_cl": 1
+    }
+   ],
+   "brings": {
+    "tianxia.talent.alchemy.choking_smoke_pellet_backdraft_fumes_volatile#choking_smoke_pellet": 1
+   }
+  },
+  "pools": {
+   "reagent stock": "double_pb"
+  }
+ },
+ "version.alchemy.poison_furnace": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "ALCHEMY_BASE_FIELD_FORMULA"
+    ],
+    "by_label": {
+     "Corrosive Dregs": {
+      "on_fail": [
+       {
+        "type": "ac_bonus",
+        "applies_to": "target",
+        "flat": -2,
+        "duration": "until_start_of_your_next_turn",
+        "max_cl": 4
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.alchemy.poison_pill_recipe_volatile"
+     ],
+     "from_cl": 5
+    }
+   ]
+  }
+ }
+}

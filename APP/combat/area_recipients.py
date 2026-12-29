@@ -174,37 +174,6 @@ def _printed_scope(phrase):
 # not describe cannot borrow another payload's clause (a Prone row never inherits a
 # damage clause's permission), and an area whose harm the print never describes has no
 # printed permission to seal.
-_PAYLOAD_CUES = {
-    "save": r"saving throws?|\bsaves?\b",
-    "attack": r"\battacks?\b",
-    "disadvantage": r"disadvantage",
-    "damage": r"\bdamage\b",
-    "extra_damage": r"\bdamage\b",
-    "half_damage": r"\bdamage\b",
-    "condition": (r"\b(?:knocked?\s+prone|fall(?:s|ing)?\s+prone|prone|restrained|blinded|frightened|"
-                  r"stunned|poisoned|grappled|charmed|deafened|condition)\b"),
-}
-_GENERIC_PAYLOAD_CUE = r"saving throws?|\bdamage\b|disadvantage|knocked prone|cannot|can't"
-
-
-def _payload_cue(kind):
-    """The printed words that describe a payload of this kind."""
-    return _PAYLOAD_CUES.get(str(kind), _GENERIC_PAYLOAD_CUE)
-
-
-def _payload_described(row, text):
-    """True when the printed text describes this payload.
-
-    Its own words (the recipient text or the evidence the row was typed from) or a
-    clause of its kind. A payload nothing in the print describes has no printed
-    recipient permission, so it must not be sealed from another payload's clause.
-    """
-    if row.get("recipient_text") or row.get("evidence"):
-        return True
-    cue = _payload_cue(row.get("type"))
-    return any(re.search(cue, clause, re.I) for clause in re.split(r"[.;\n]+", text or ""))
-
-
 def preserve_transformed_payload_scopes(area, original_effects, transformed_effects):
     """Carry sealed permission across a compiler transformation of an existing payload.
 
@@ -233,63 +202,6 @@ def preserve_transformed_payload_scopes(area, original_effects, transformed_effe
         if old_key in scopes:
             scopes[new_key] = scopes[old_key]
     return {**area, "printed_recipient_seal": {**seal, "payload_scopes": scopes}}
-
-
-def printed_recipient_seal(effects, text, area, source_id=None, *, reviewed=False):
-    """Build-time seal of a harmful area's printed recipient permission.
-
-    The authority builder reads the printed text once and stores this dict on
-    the area record as `printed_recipient_seal`. Compilation and execution then
-    read only the seal, so the printed wording cannot change scope.
-    Keys are the content hashes used by `harmful_payload_scopes`.
-    Only a mechanic's own area and its options' areas are sealed; a modifier's
-    area is never read as sealed scope (its forged variant uses the base seal).
-    The seal is derived from the rows the area holds NOW: a payload the print
-    does not describe is not sealed from a sibling's clause, and an area whose
-    harm the print does not describe at all carries no seal (there is no printed
-    permission to freeze, and a seal taken from other rows would be stale).
-    The rows of a ``reviewed`` mechanic were typed from the print, so the print describes them.
-    """
-    if not area or not area.get("size_ft"):
-        return None
-    policies, _roots = _payload_scopes(effects, text or "", {}, source_id=source_id)
-    if not policies:
-        return None  # no harmful payload: nothing to seal
-    if not reviewed and not any(
-            _payload_described(row, text or "") for row in effects or ()
-            if isinstance(row, dict) and _harmful(row, source_id=source_id)):
-        return None  # the print describes no harm here: no printed permission to seal
-    phrase = _harmful_recipient_phrase(effects, text or "", source_id)
-    other = bool(re.search(
-        r"\b(?:each|all|every|any) other creatures?\b|\bcreatures? (?:other than|except) you\b", phrase, re.I))
-    inclusive = (any(isinstance(row, dict) and row.get("all_creatures") is True for row in effects or ())
-                 or bool(re.search(
-                     r"\b(?:each|all|every|any) (?:other )?creatures?\b|\bincluding (?:you|yourself)\b", phrase, re.I)))
-    return {"inclusive": inclusive or other, "other_creatures": other,
-            "chosen": _unrestricted_choice(phrase), "payload_scopes": policies,
-            "cues": _phrase_cues(_tail_phrase(effects, text, area))}
-
-
-def seal_mechanic_areas(mechanic, text):
-    """Authority build, last step: seal each harmful area of a mechanic against its FINAL rows.
-
-    An option's area is sealed from the option's effects; the mechanic's from its own and those of the options without an area.
-    Run after every rewrite (CL dice, option splits, repeat saves, owner edits): the seal's keys are
-    content hashes of the rows, so a seal taken before a later rewrite no longer matches the row the
-    compiler reads, and the scope silently falls back to the default (CL-scaled damage lost "all").
-    A stale seal is removed when the area no longer has a harmful payload the print describes to seal.
-    """
-    options = mechanic.get("options") or []
-    shared = [row for option in options if "area" not in option for row in option.get("effects") or []]
-    for tree in [mechanic, *options]:
-        area = tree.get("area")
-        if not isinstance(area, dict):
-            continue
-        area = {key: value for key, value in area.items() if key != "printed_recipient_seal"}
-        effects = [*(tree.get("effects") or []), *(shared if tree is mechanic else ())]
-        seal = printed_recipient_seal(effects, text or "", area, mechanic.get("mechanic_id"),
-                                      reviewed=mechanic.get("typing_status") == "reviewed_final")
-        tree["area"] = {**area, "printed_recipient_seal": seal} if seal is not None else area
 
 
 def _tail_phrase(effects, text, area):

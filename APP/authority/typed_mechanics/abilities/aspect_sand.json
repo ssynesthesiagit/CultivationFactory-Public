@@ -1,0 +1,3899 @@
+{
+ "SAND_BASE_GATHER_SAND": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "terrain": [
+    "shallow sand terrain"
+   ],
+   "shape": "square",
+   "size_ft": 5,
+   "blocks_by_cl": [
+    [
+     1,
+     4,
+     2
+    ],
+    [
+     5,
+     10,
+     4
+    ],
+    [
+     11,
+     16,
+     6
+    ],
+    [
+     17,
+     40,
+     8
+    ]
+   ],
+   "centered_on_self": false
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "on": "",
+    "duration": "one_minute"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "SAND_BASE_GATHER_SAND"
+    ],
+    "options": [
+     {
+      "label": "Action",
+      "effects": [],
+      "cost": [],
+      "drawn_from": {
+       "of": [
+        "sand",
+        "rubble"
+       ],
+       "there": true,
+       "ground": "sand_source"
+      }
+     },
+     {
+      "label": "Action, conjured",
+      "effects": [],
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 1
+        }
+       ]
+      ],
+      "drawn_from": {
+       "of": [
+        "sand",
+        "rubble"
+       ],
+       "there": false,
+       "ground": "sand_source"
+      }
+     }
+    ]
+   },
+   {
+    "of": [
+     "SAND_BASE_GATHER_SAND"
+    ],
+    "from_cl": 5,
+    "options": [
+     {
+      "label": "Bonus Action",
+      "effects": [],
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 1
+        }
+       ]
+      ],
+      "drawn_from": {
+       "of": [
+        "sand",
+        "rubble"
+       ],
+       "there": true,
+       "ground": "sand_source"
+      },
+      "economy": "bonus_action"
+     },
+     {
+      "label": "Bonus Action, conjured",
+      "effects": [],
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 2
+        }
+       ]
+      ],
+      "drawn_from": {
+       "of": [
+        "sand",
+        "rubble"
+       ],
+       "there": false,
+       "ground": "sand_source"
+      },
+      "economy": "bonus_action"
+     }
+    ]
+   }
+  ]
+ },
+ "SAND_BASE_SCOURING_HAND": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "The target; sand from yourself or any Sand Terrain/Source within 5 feet of the target"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Attack roll: deny its Opportunity Attacks",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "count_formula": null,
+         "sides": 8,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "slashing",
+         "bludgeoning"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "Opportunity Attacks",
+        "duration": "until_start_of_next_turn"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Dexterity save: deny its Opportunity Attacks",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "dex",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "count_formula": null,
+         "sides": 8,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "slashing",
+         "bludgeoning"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "Opportunity Attacks",
+        "duration": "until_start_of_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "count_formula": null,
+         "sides": 8,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [
+         "slashing"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Attack roll: reduce the target's Speed by 5 feet",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "count_formula": null,
+         "sides": 8,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "slashing",
+         "bludgeoning"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -5,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 5,
+        "on": "",
+        "duration": "until_start_of_next_turn"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Dexterity save: reduce the target's Speed by 5 feet",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "dex",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "count_formula": null,
+         "sides": 8,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "slashing",
+         "bludgeoning"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -5,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 5,
+        "on": "",
+        "duration": "until_start_of_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "count_formula": null,
+         "sides": 8,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [
+         "slashing"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_SAND_ABRADING_WARD": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "by": "enemy",
+    "watcher": "any_creature",
+    "subject": "inside sand terrain",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "slashing"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_SAND_HIDDEN_CACHE_OF_GRAINS": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "SAND_BASE_GATHER_SAND"
+    ],
+    "set": {
+     "source_carried": true
+    }
+   }
+  ]
+ },
+ "TAL_SAND_THE_MOUNTAIN_REMEMBERS_IT_IS_DUST": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8
+    }
+   ]
+  ],
+  "use_limit": "once_per_week",
+  "range": {
+   "kind": "feet",
+   "feet": 300
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60,
+   "terrain": [
+    "storming sand terrain"
+   ],
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "e049c302e266dc1659c0459848940b62ff5d5e060508ab707c1c9262309a0c5b": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "enemies_in_area",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 15,
+       "sides": 10
+      },
+      "damage_types": [
+       "force",
+       "slashing",
+       "bludgeoning"
+      ],
+      "duration": "instant"
+     },
+     {
+      "type": "ignore_resistance",
+      "applies_to": "target",
+      "damage_types": [
+       "force",
+       "slashing",
+       "bludgeoning"
+      ]
+     },
+     {
+      "type": "ongoing",
+      "condition": "buried",
+      "applies_to": "target",
+      "duration": "until_removed",
+      "base_condition": "restrained",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      },
+      "speed_delta": -10,
+      "rule": {
+       "save_against": {
+        "mode": "DISADVANTAGE",
+        "against": [
+         "forced_movement",
+         "prone"
+        ],
+        "abilities": [
+         "DEX"
+        ]
+       }
+      }
+     },
+     {
+      "type": "condition",
+      "condition": "blinded",
+      "applies_to": "target",
+      "duration": {
+       "kind": "rounds",
+       "amount": 1
+      }
+     },
+     {
+      "type": "ac_bonus",
+      "applies_to": "target",
+      "flat": -3,
+      "duration": "until_long_rest"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     },
+     {
+      "type": "condition",
+      "condition": "buried",
+      "applies_to": "target",
+      "duration": "until_removed",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      },
+      "condition_data": {
+       "speed_delta": -10,
+       "rule": {
+        "save_against": {
+         "mode": "DISADVANTAGE",
+         "against": [
+          "forced_movement",
+          "prone"
+         ],
+         "abilities": [
+          "DEX"
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "scene"
+   },
+   {
+    "type": "object_damage",
+    "dice": {
+     "count": 15,
+     "sides": 10
+    },
+    "damage_types": [
+     "force"
+    ],
+    "ignore_resistance": true
+   },
+   {
+    "type": "shatter_barriers"
+   },
+   {
+    "type": "end_areas",
+    "kinds": [
+     "formations"
+    ],
+    "spares_secret": true,
+    "check": {
+     "name": "Cultivation Check",
+     "ordinary_below_cl": true
+    }
+   }
+  ],
+  "options": [],
+  "min_cl": 17,
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.sand.core_dune_glass_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.sand.core_dune_glass_arts#devouring_dune_mouth": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": {
+   "terrain": [
+    "deep sand terrain"
+   ],
+   "shape": "sphere",
+   "size_ft": 15,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "f5bb03520c0bbf8ef6bc985192fc5de0b33e39377dc2195e1c3edd250461514b": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "ability": "none",
+    "applies_to": "creatures_in_area",
+    "condition": "none",
+    "damage_types": [],
+    "distance_ft": 15,
+    "duration": "one_minute",
+    "flat": 0,
+    "formula": "none",
+    "on": "",
+    "triggers": [
+     {
+      "effects": [
+       {
+        "ability": "str",
+        "applies_to": "enemies_in_area",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "ability": "none",
+          "applies_to": "target",
+          "condition": "none",
+          "damage_types": [],
+          "direction": "toward_center",
+          "distance_ft": 10,
+          "duration": "instant",
+          "flat": 0,
+          "formula": "none",
+          "on": "",
+          "type": "forced_movement"
+         },
+         {
+          "applies_to": "target",
+          "condition_data": {
+           "speed_delta": -10,
+           "rule": {
+            "save_against": {
+             "mode": "DISADVANTAGE",
+             "against": [
+              "forced_movement",
+              "prone"
+             ],
+             "abilities": [
+              "DEX"
+             ],
+             "next": false
+            }
+           }
+          },
+          "condition": "buried",
+          "duration": "concentration",
+          "type": "condition"
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 4,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "bludgeoning"
+          ],
+          "duration": "instant"
+         }
+        ],
+        "on_success": [],
+        "type": "save"
+       }
+      ],
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile"
+     }
+    ],
+    "type": "zone"
+   },
+   {
+    "type": "state",
+    "name": "devouring_dune",
+    "applies_to": "self",
+    "duration": "concentration"
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Compress the Dune",
+    "state": "devouring_dune",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "rider_zone_targets",
+      "area_source": "tianxia.talent.sand.core_dune_glass_arts#devouring_dune_mouth",
+      "condition": "buried",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "bludgeoning"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sand.core_dune_glass_arts#dune_sea_advance": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "move_ground",
+    "applies_to": "self",
+    "from": "sand terrain",
+    "squares": 6,
+    "distance_ft": 30,
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "damage_types": [
+         "bludgeoning",
+         "slashing"
+        ]
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "direction": "away",
+        "distance_ft": 10
+       },
+       {
+        "type": "condition",
+        "condition": "buried",
+        "applies_to": "target",
+        "condition_data": {
+         "speed_delta": -10,
+         "rule": {
+          "save_against": {
+           "mode": "DISADVANTAGE",
+           "against": [
+            "forced_movement",
+            "prone"
+           ],
+           "abilities": [
+            "DEX"
+           ]
+          }
+         }
+        },
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "STR",
+         "when": "end"
+        }
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sand.core_dune_glass_arts#erosion_scripture": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Grind an object or Barrier: 6d8 Slashing",
+    "effects": [
+     {
+      "type": "object_damage",
+      "dice": {
+       "count": 6,
+       "sides": 8
+      },
+      "damage_types": [
+       "slashing"
+      ],
+      "ignore_resistance": true,
+      "multiplier": 2,
+      "multiplier_for": [
+       [
+        "structure"
+       ],
+       [
+        "barrier"
+       ],
+       [
+        "temporary_barrier"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "label": "corrode an enemy's armor/shield by -2 AC",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "con",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "on_fail": [
+       {
+        "type": "ac_bonus",
+        "applies_to": "target",
+        "ability": "none",
+        "condition": "none",
+        "damage_types": [],
+        "distance_ft": 0,
+        "duration": "until_end_of_your_next_turn",
+        "flat": -2,
+        "formula": "none",
+        "on": ""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Anchor Scour: hold a section or an anchor still",
+    "effects": [
+     {
+      "type": "suppress_area",
+      "pick_within_ft": 90,
+      "of": "any",
+      "section": 5,
+      "check": {
+       "name": "Cultivation Check"
+      },
+      "until": "start_of_your_next_turn"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "Grind stone, armor, weapons, or Barriers"
+  }
+ },
+ "tianxia.talent.sand.core_dune_glass_arts#glass_mirage_reflection": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "attacked",
+     "where": {
+      "self": "near sand terrain"
+     }
+    },
+    {
+     "kind": "technique_targets",
+     "where": {
+      "by": "enemy",
+      "alone": true,
+      "self": "near sand terrain"
+     }
+    }
+   ],
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "fail_act"
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.sand.core_dune_glass_arts#glass_prison": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "restrained",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "concentration"
+     },
+     {
+      "type": "periodic_damage_state",
+      "name": "Glass Prison damage",
+      "label": "Glass Prison: takes 3d8 Piercing (at least your CL) at the start of each of its turns while Restrained",
+      "applies_to": "target",
+      "duration": "concentration",
+      "requires_condition": "restrained",
+      "damage": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "damage_types": [
+         "piercing"
+        ],
+        "duration": "instant",
+        "at_least": "cl"
+       }
+      ]
+     },
+     {
+      "type": "bound_object",
+      "kind": "prison",
+      "name": "Glass Prison",
+      "material": "glass",
+      "ac": "15",
+      "hp": "8*cl",
+      "guards": [
+       "restrained"
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Glass Prison",
+      "applies_to": "target",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ],
+    "on_success": []
+   },
+   {
+    "type": "on_event",
+    "event": "creature_acted",
+    "by": "enemy",
+    "watcher": "marked",
+    "mark": "Glass Prison",
+    "subject": "restrained",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "damage_types": [
+       "piercing"
+      ],
+      "at_least": "cl"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One Buried creature, or one on your Deep Sand",
+   "requires_state": "buried|inside deep sand terrain"
+  }
+ },
+ "tianxia.talent.sand.core_dune_glass_arts#sand_clone_decoy": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "sand_clone_decoy",
+    "applies_to": "self",
+    "duration": "until_start_of_next_turn",
+    "label": "Sand Clone Decoy: an attack that misses you strikes the decoy instead; you shift 15 feet freely and the decoy bursts into Storming Sand"
+   }
+  ],
+  "answers": [
+   {
+    "name": "Sand Clone Decoy",
+    "free": true,
+    "activation": {
+     "economy": "no_action",
+     "trigger": "When an attack misses you",
+     "trigger_reading": {
+      "kind": "missed",
+      "where": {
+       "while": "sand_clone_decoy"
+      }
+     }
+    },
+    "range": {
+     "kind": "self"
+    },
+    "area": {
+     "terrain": [
+      "storming sand terrain"
+     ],
+     "shape": "sphere",
+     "size_ft": 5,
+     "centered_on_self": true
+    },
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "duration": "one_minute"
+     },
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 15,
+      "no_oa": true,
+      "label": "Sand Clone Decoy"
+     },
+     {
+      "type": "state",
+      "name": "sand_clone_spent",
+      "applies_to": "self",
+      "duration": "turn",
+      "ends": [
+       "sand_clone_decoy"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sand.core_dune_glass_arts#sand_memory_witness": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.sand.court_of_ten_thousand_dunes_domain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "terrain": [
+    "shallow sand terrain"
+   ]
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "difficult": "hostile",
+    "follows_owner": true,
+    "duration": "one_minute",
+    "applies_to": "creatures_in_area",
+    "inside": [
+     {
+      "id": "dune_haze",
+      "who": "ally",
+      "name": "Court of Ten Thousand Dunes: drifting haze",
+      "reading": "You and allies inside have Half Cover and ignore Difficult Terrain.",
+      "rule": {
+       "cover": 2,
+       "ignore_difficult": true
+      }
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "ten_thousand_dunes",
+    "applies_to": "self",
+    "duration": "one_minute"
+   }
+  ],
+  "min_cl": 10,
+  "while_active": [
+   {
+    "name": "Deepen the Dunes",
+    "state": "ten_thousand_dunes",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "area": {
+     "shape": "square",
+     "size_ft": 5,
+     "on_own": "court of ten thousand dunes"
+    },
+    "effects": [],
+    "options": [
+     {
+      "label": "To Deep Sand Terrain",
+      "effects": [
+       {
+        "type": "change_ground",
+        "applies_to": "self",
+        "from": "court of ten thousand dunes",
+        "to": "deep sand terrain",
+        "squares": "pb",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 8
+          },
+          "damage_types": [
+           "slashing"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "To Storming Sand Terrain",
+      "effects": [
+       {
+        "type": "change_ground",
+        "applies_to": "self",
+        "from": "court of ten thousand dunes",
+        "to": "storming sand terrain",
+        "squares": "pb",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 8
+          },
+          "damage_types": [
+           "slashing"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sand.dune_bank_reaction_when_you_ally_within_5_ft_of_sand_terrain_is_attacked_0_cp": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When you or an ally within 5 feet of your Sand Terrain is attacked",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "ally_attacked",
+     "includes_self": true,
+     "where": {
+      "subject": "near sand terrain"
+     }
+    }
+   ],
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "target",
+    "flat": 2,
+    "duration": "triggering_attack"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.sand.dune_bank_reaction_when_you_ally_within_5_ft_of_sand_terrain_is_attacked_0_cp"
+    ],
+    "from_cl": 11,
+    "answers": [
+     {
+      "name": "Dune Bank: Three-Quarters Cover",
+      "activation": {
+       "economy": "reaction",
+       "trigger": "When you or an ally within 5 feet of your Sand Terrain is attacked",
+       "trigger_events": null,
+       "trigger_qualifiers": null,
+       "modifies": null,
+       "trigger_reading": [
+        {
+         "kind": "ally_attacked",
+         "includes_self": true,
+         "where": {
+          "subject": "near deep sand terrain|near storming sand terrain"
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "type": "ac_bonus",
+        "applies_to": "target",
+        "flat": 5,
+        "duration": "triggering_attack"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sand.dune_heart_sand_quicksand_gate": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.sand.dune_heart_sand_quicksand_gate#dune_heart_sand": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "effects": [
+     {
+      "type": "move_ground",
+      "applies_to": "self",
+      "name": "Dune-Heart Sand",
+      "from": "sand terrain",
+      "squares": 1,
+      "distance_ft": 10
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sand.dune_heart_sand_quicksand_gate#quicksand_gate": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "terrain": [
+    "deep sand terrain"
+   ],
+   "shape": "square",
+   "size_ft": 10,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "f894387555bd69bb4f578a37e047eb1c3e769937f5f8e1c0cbdc8f1e60961a9e": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "one_minute",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition_data": {
+           "speed_delta": -10,
+           "rule": {
+            "save_against": {
+             "mode": "DISADVANTAGE",
+             "against": [
+              "forced_movement",
+              "prone"
+             ],
+             "abilities": [
+              "DEX"
+             ],
+             "next": false
+            }
+           }
+          },
+          "condition": "buried",
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "STR",
+           "when": "end"
+          }
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ],
+    "recipient_text": "- **Quicksand Gate *(Action, 60 ft, 10-ft square, 1 min, 1 CP)*:** Turn Sand Terrain into **Deep Sand**—enemies entering/starting turn make a Str save or become **Buried** (repeat Str save at end of turn)"
+   }
+  ]
+ },
+ "tianxia.talent.sand.dust_veil_bonus_action_0_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "special",
+   "text": "Until your next turn."
+  },
+  "effects": [
+   {
+    "type": "veil_zone",
+    "applies_to": "self",
+    "duration": "until_start_of_next_turn",
+    "terrain": {
+     "sand terrain": "light",
+     "shallow sand terrain": "light",
+     "deep sand terrain": "light",
+     "storming sand terrain": "heavy"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.sand.glass_burial_mirage_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.sand.glass_burial_mirage_arts#desert_skin_method": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "fire"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [
+      "exhaustion"
+     ],
+     "abilities": [],
+     "preview": {
+      "kind": "save",
+      "group": "vs heat/thirst exhaustion"
+     }
+    },
+    "type": "advantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "vs heat/thirst Exhaustion",
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "desert_skin",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "label": "Desert Skin: hostile sand does nothing to you",
+    "rule": {
+     "terrain_immunity": {
+      "names": [
+       "shallow sand terrain",
+       "deep sand terrain",
+       "storming sand terrain"
+      ],
+      "owner": "any"
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.sand.glass_burial_mirage_arts#dune_wall": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "terrain": [
+     "deep sand terrain"
+    ],
+    "wall": {
+     "cover": "three_quarters",
+     "see_through": true,
+     "blocks_movement": false,
+     "height_ft": 10,
+     "length_ft": 30,
+     "thick_ft": 5,
+     "material": "sand",
+     "difficult": "hostile"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.sand.glass_burial_mirage_arts#glass_edge_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "subject": "buried",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Razor Glass",
+      "applies_to": "target",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "moved",
+    "by": "enemy",
+    "mark": "Razor Glass",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb+key",
+      "damage_types": [
+       "piercing"
+      ]
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Razor Glass",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "SAND_BASE_SCOURING_HAND"
+    ],
+    "damage_types": [
+     "piercing"
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sand.glass_burial_mirage_arts#sand_burrow_step": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": "Sink into Sand Terrain"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "teleport",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 30,
+    "on": "",
+    "duration": "instant"
+   }
+  ],
+  "min_cl": 5
+ },
+ "tianxia.talent.sand.glass_burial_mirage_arts#sand_coffin": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "until_end_of_your_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str_or_con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "dice": {
+       "count": 2,
+       "sides": 8
+      }
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "restrained",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_end_of_your_next_turn"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "silenced",
+      "duration": "until_end_of_your_next_turn"
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "target": {
+   "text": "One Buried creature",
+   "requires_condition": "buried"
+  }
+ },
+ "tianxia.talent.sand.glass_burial_mirage_arts#sand_mirror_mirage": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "roll_target": {
+     "kind": "incoming_attack",
+     "preview": {
+      "kind": "attack",
+      "group": "attack"
+     }
+    },
+    "type": "disadvantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "attack rolls against you",
+    "duration": "until_start_of_next_turn"
+   }
+  ],
+  "min_cl": 5
+ },
+ "tianxia.talent.sand.glass_burial_mirage_arts#sand_needle_volley": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        3,
+        8
+       ],
+       [
+        10,
+        99,
+        5,
+        8
+       ]
+      ],
+      "damage_types": [
+       "piercing"
+      ]
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -10,
+      "duration": "until_start_of_next_turn",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": 2,
+    "range_ft": 90,
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          3,
+          8
+         ],
+         [
+          10,
+          99,
+          5,
+          8
+         ]
+        ],
+        "damage_types": [
+         "piercing"
+        ]
+       },
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -10,
+        "duration": "until_start_of_next_turn",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ],
+    "exclude_first": true,
+    "requires_state": [
+     "near 10 sand terrain"
+    ]
+   }
+  ],
+  "target": {
+   "text": "Up to 3 enemies within 10 feet of your Sand Terrain",
+   "requires_state": [
+    "near 10 sand terrain"
+   ]
+  },
+  "min_cl": 5
+ },
+ "tianxia.talent.sand.glass_burial_mirage_arts#thousand_grain_grip": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When a Buried foe tries to escape",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "creature_d20",
+     "rolls": [
+      "save",
+      "check"
+     ],
+     "conditions": [
+      "buried"
+     ],
+     "where": {
+      "on": "enemy",
+      "subject": "buried"
+     }
+    }
+   ]
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "disadvantage",
+    "applies_to": "target",
+    "on": "its check or save",
+    "roll_target": {
+     "kind": "save"
+    }
+   },
+   {
+    "type": "mark",
+    "mark": "Grain Grip",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_end_of_turn"
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "on": "enemy",
+    "mark": "Grain Grip",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb+key",
+      "damage_types": [
+       "slashing"
+      ]
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Grain Grip",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ],
+  "min_cl": 5
+ },
+ "tianxia.talent.sand.grit_in_the_eyes_0_cp_on_failed_scouring_hand": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "by": "self",
+    "of": [
+     "SAND_BASE_SCOURING_HAND"
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "blinded",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sand.loose_footing_reaction_when_enemy_enters_your_sand_terrain_0_cp": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When an enemy enters your Sand Terrain",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "moved",
+     "crosses": "sand terrain",
+     "at_step": true,
+     "where": {
+      "by": "enemy"
+     }
+    }
+   ]
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "prone",
+      "applies_to": "target"
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.sand.sand_drag_action_60_ft_0_cp": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature standing on Sand Terrain you control"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str_or_dex",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "directed_forced_movement",
+      "applies_to": "target",
+      "distance_ft": 10
+     },
+     {
+      "type": "if_target_state",
+      "in_my_zone": [
+       "deep sand terrain"
+      ],
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "buried",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "STR",
+         "when": "end"
+        },
+        "condition_data": {
+         "speed_delta": -10,
+         "rule": {
+          "save_against": {
+           "mode": "DISADVANTAGE",
+           "against": [
+            "forced_movement",
+            "prone"
+           ],
+           "abilities": [
+            "DEX"
+           ]
+          }
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.sand.sand_out_of_glass": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An attack breaks your Glass Prison or hits a creature inside it.",
+   "trigger_reading": [
+    {
+     "kind": "creature_hit",
+     "subject": [
+      "restrained",
+      "marked Glass Prison"
+     ]
+    },
+    {
+     "kind": "bound_object_broken",
+     "by": "self",
+     "of": [
+      "tianxia.talent.sand.core_dune_glass_arts#glass_prison"
+     ]
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "terrain_patch",
+    "applies_to": "target",
+    "name": "Deep Sand Terrain",
+    "terrain": "deep sand terrain",
+    "radius_ft": 30,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "difficult": "all"
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "range_ft": 0,
+    "sight": false,
+    "area": {
+     "shape": "sphere",
+     "size_ft": 30
+    },
+    "count": "any",
+    "choose": false,
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "disadvantage_if_marked": "Glass Prison",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 30,
+         "sides": 10
+        },
+        "damage_types": [
+         "slashing"
+        ]
+       },
+       {
+        "type": "condition",
+        "condition": "buried",
+        "applies_to": "target",
+        "duration": "one_minute"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "end_effect",
+    "applies_to": "target",
+    "of": [
+     "tianxia.talent.sand.core_dune_glass_arts#glass_prison"
+    ],
+    "select": "any",
+    "count": "all"
+   }
+  ],
+  "options": [],
+  "reaction_target": "subject"
+ },
+ "tianxia.talent.sand.sand_shell_bonus_action_1_min_1_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "temp_hp",
+    "applies_to": "self",
+    "formula": "pb+key",
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "sand_shell",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "label": "Sand Shell: melee attackers are cut while its Temporary HP last"
+   },
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "by": "enemy",
+    "on": "self",
+    "melee": true,
+    "to": "actor",
+    "limit": "once_per_round",
+    "self": "temp_hp",
+    "while": "sand_shell",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "slashing"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sand.sand_sovereign_incarnation_desert_architect_apex": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "area": {
+   "terrain": [
+    "storming sand terrain"
+   ],
+   "shape": "emanation",
+   "size_ft": 15,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "e64a968aadd8c3b45fd4ab48987be3cde930a1f6d9bb075a527e4dec6446dcf9": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 20,
+    "duration": "one_minute"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing",
+     "fire"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "zone",
+    "follows_owner": true,
+    "duration": "one_minute",
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "damage_types": [
+         "slashing"
+        ]
+       },
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition_data": {
+           "speed_delta": -10,
+           "rule": {
+            "save_against": {
+             "mode": "DISADVANTAGE",
+             "against": [
+              "forced_movement",
+              "prone"
+             ],
+             "abilities": [
+              "DEX"
+             ],
+             "next": false
+            }
+           }
+          },
+          "condition": "buried",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "sand_sovereign_form",
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "gain_sense",
+    "sense": "tremorsense",
+    "range_ft": 90
+   },
+   {
+    "type": "condition",
+    "applies_to": "self",
+    "condition": "sand_sovereign_form_body",
+    "condition_data": {
+     "burrow_speed_ft": 60,
+     "label": "Sand-Sovereign: Burrow 60 feet"
+    }
+   }
+  ],
+  "min_cl": 15,
+  "tags": [
+   "Nascent Soul"
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "SAND_BASE_SCOURING_HAND"
+    ],
+    "while": "sand_sovereign_form",
+    "strike": {
+     "dice": [
+      5,
+      10
+     ],
+     "damage_types": [
+      "slashing",
+      "piercing"
+     ],
+     "targets": 2,
+     "on_hit": [
+      {
+       "type": "ac_bonus",
+       "amount": -1,
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    }
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger": "Once per round when hit",
+     "trigger_reading": {
+      "kind": "damaged",
+      "where": {
+       "while": "sand_sovereign_form"
+      }
+     }
+    },
+    "free": true,
+    "use_limit": "once_per_round",
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "half": true,
+      "applies_to": "self"
+     },
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 15,
+      "no_oa": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sand.sand_step_dune_slide": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.sand.sand_step_dune_slide#dune_slide": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": "across sand"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": 10,
+    "min_cl": 1,
+    "max_cl": 4,
+    "no_opportunity_attacks": true,
+    "ignore_difficult_terrain": true
+   },
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": 15,
+    "min_cl": 5,
+    "max_cl": 10,
+    "no_opportunity_attacks": true,
+    "ignore_difficult_terrain": true
+   },
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": 20,
+    "min_cl": 11,
+    "max_cl": 16,
+    "no_opportunity_attacks": true,
+    "ignore_difficult_terrain": true
+   },
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": 30,
+    "min_cl": 17,
+    "max_cl": 40,
+    "no_opportunity_attacks": true,
+    "ignore_difficult_terrain": true
+   }
+  ]
+ },
+ "tianxia.talent.sand.sand_step_dune_slide#sand_step": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.sand.sovereign_desert_cataclysms": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.sand.sovereign_desert_cataclysms#burial_of_the_nameless_army": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 30,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "378dc3024ddaed11d2461a4fa7a9a023604d175deecb308d104da20fbfe31690": "hostile",
+     "efaae33632d50b1f87b34074f23f5421a29f57a42f22ba518ad858a62279e100": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": true,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "rider_choose_area_recipients",
+    "hostile_only": true
+   },
+   {
+    "recipient_text": "Hostile creatures of your choice in the area make a Strength saving throw.",
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition_data": {
+       "escape_move": "half_speed",
+       "speed_delta": -10,
+       "rule": {
+        "save_against": {
+         "mode": "DISADVANTAGE",
+         "against": [
+          "forced_movement",
+          "prone"
+         ],
+         "abilities": [
+          "DEX"
+         ],
+         "next": false
+        }
+       }
+      },
+      "condition": "buried",
+      "duration": "concentration"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "restrained",
+      "duration": "concentration"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition_data": {
+       "escape_move": "half_speed",
+       "speed_delta": -10,
+       "rule": {
+        "save_against": {
+         "mode": "DISADVANTAGE",
+         "against": [
+          "forced_movement",
+          "prone"
+         ],
+         "abilities": [
+          "DEX"
+         ],
+         "next": false
+        }
+       }
+      },
+      "condition": "buried",
+      "duration": "concentration"
+     }
+    ]
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "difficult": false,
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "if_condition",
+        "condition": "restrained",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 6,
+           "sides": 8
+          },
+          "damage_types": [
+           "bludgeoning"
+          ]
+         }
+        ]
+       },
+       {
+        "type": "if_condition",
+        "condition": "buried",
+        "unless": "restrained",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "bludgeoning"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.sand.sovereign_desert_cataclysms#desert_drinks_the_river": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Dry the Body",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "con",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 10,
+         "count_formula": null,
+         "sides": 8,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [
+         "necrotic",
+         "force"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant"
+       },
+       {
+        "type": "healing_reduction",
+        "amount": "none",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 10,
+         "count_formula": null,
+         "sides": 8,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [
+         "necrotic",
+         "force"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant"
+       }
+      ]
+     }
+    ],
+    "target": {
+     "kind": "enemy",
+     "text": "One foe"
+    }
+   },
+   {
+    "label": "Break the Water",
+    "area": {
+     "shape": "cube",
+     "size_ft": 30,
+     "terrain": [
+      "shallow sand terrain"
+     ]
+    },
+    "effects": [
+     {
+      "type": "end_areas",
+      "kinds": [
+       "water",
+       "verdant_growth",
+       "poison",
+       "ice",
+       "flowers"
+      ],
+      "spares_secret": true
+     },
+     {
+      "type": "end_areas",
+      "kinds": [
+       "cloud"
+      ],
+      "hostile": true,
+      "spares_secret": true
+     },
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "name": "Dry Sand",
+      "duration": "one_hour"
+     }
+    ]
+   },
+   {
+    "label": "Desiccate the Object",
+    "effects": [
+     {
+      "type": "object_damage",
+      "dice": {
+       "count": 6,
+       "sides": 8
+      },
+      "damage_types": [
+       "necrotic"
+      ]
+     },
+     {
+      "type": "object_mark",
+      "applies_to": "object",
+      "mark": "Desiccated",
+      "doubles": [
+       "FIRE",
+       "BLUDGEONING",
+       "SLASHING"
+      ]
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One creature, object, area of water, water-based effect, plant mass, ooze, or fluid-bodied creature"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.sand.sovereign_desert_cataclysms#erode_the_path_of_return": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_reading": [
+    {
+     "kind": "technique_used",
+     "range_ft": 120,
+     "where": {
+      "by": "enemy",
+      "actor": "inside sand terrain",
+      "carries": [
+       "teleport",
+       "swap_places",
+       "invisible",
+       "spatial_absence"
+      ]
+     }
+    },
+    {
+     "kind": "leaves_space",
+     "range_ft": 120,
+     "where": {
+      "by": "enemy",
+      "actor": "inside sand terrain",
+      "gait": [
+       "burrow"
+      ]
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex_or_cha",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "fail_act"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 8
+      },
+      "damage_types": [
+       "force",
+       "slashing"
+      ]
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.sand.sovereign_desert_cataclysms#glass_desert_judgment": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "terrain": [
+    "glass terrain"
+   ],
+   "shape": "sphere",
+   "size_ft": 20,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "1447bf5c0ec603a91b0b31a2dd223a1ddfe8315681ac55478ad8d3146e61df55": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "creatures_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 11,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "piercing"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "restrained",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_end_of_your_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "one_minute",
+    "move_through": {
+     "min_ft": 5,
+     "who": "hostile",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "cl",
+       "damage_types": [
+        "piercing"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.sand.sovereign_desert_cataclysms#thousand_mile_sandstorm_body": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "terrain": [
+    "storming sand terrain"
+   ],
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "188608c92fd21d35d7217a97df236bc87938aacd86ad316a2373e6146e760740": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 30,
+    "on": "",
+    "duration": "concentration",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 6,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "slashing"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "blinded",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_start_of_next_turn"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "min_cl": 15,
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.sand.the_dune_turns_over": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "enemy",
+   "requires_state": "buried"
+  },
+  "effects": [
+   {
+    "type": "terrain_patch",
+    "applies_to": "target",
+    "name": "Storming Sand",
+    "terrain": "storming sand terrain",
+    "radius_ft": 10,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "teleport",
+      "applies_to": "target",
+      "distance_ft": "any",
+      "within_user_ft": 90,
+      "in_my_zone": "deep sand terrain"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "prone"
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.sand.track_speaking_sand_action_0_cp": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "version.sand.gourd_bound_sand_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "SAND_BASE_GATHER_SAND"
+    ],
+    "set": {
+     "area": {
+      "blocks_by_cl": [
+       [
+        1,
+        4,
+        4
+       ],
+       [
+        5,
+        10,
+        6
+       ],
+       [
+        11,
+        16,
+        8
+       ],
+       [
+        17,
+        40,
+        10
+       ]
+      ]
+     }
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "TAL_SAND_HIDDEN_CACHE_OF_GRAINS"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.sand.mercy_of_the_open_dune": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.sand.glass_burial_mirage_arts#sand_coffin",
+     "tianxia.talent.sand.sovereign_desert_cataclysms#burial_of_the_nameless_army"
+    ],
+    "change": {
+     "match": {
+      "type": "condition",
+      "condition": "restrained"
+     },
+     "set": {
+      "unless_kind": {
+       "kinds": [
+        "living"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.sand.dust_veil_bonus_action_0_cp"
+    ],
+    "change": {
+     "match": {
+      "type": "veil_zone"
+     },
+     "set": {
+      "triggers": [
+       {
+        "id": "version.sand.mercy_of_the_open_dune",
+        "name": "Dust Veil",
+        "on": [
+         "start"
+        ],
+        "who": "ally",
+        "effects": [
+         {
+          "type": "movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "chooser": "target",
+          "unwilling": false,
+          "no_opportunity_attacks": true
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.sand.dust_veil_bonus_action_0_cp"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

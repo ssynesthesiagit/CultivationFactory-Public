@@ -4,7 +4,6 @@ import copy
 import pytest
 
 from combat.factory_compiler import _attach
-from combat.on_hit_data import seal_on_hit
 from combat.typed_executor import _area_targets
 from tests.solfmmx97r2_damage_stages_support import damage, dealt, execute, save
 from tests.test_typed_executor import _engine_with, _intent
@@ -21,8 +20,7 @@ def test_counted_strikes_spend_bonus_on_first_hit_only(kind, scaled, initial_mis
         attack["first_roll_bonus"] = -200
 
     def run(bonus):
-        rider = {"type": kind, "formula": "pb", "applies_to": "target"}
-        seal_on_hit({"rider": rider})
+        rider = {"type": kind, "on_hit_bonus": None, "formula": "pb", "applies_to": "target"}
         effects = _attach([copy.deepcopy(attack)], [rider], "use") if bonus else [copy.deepcopy(attack)]
         engine, actor = _engine_with({"effects": effects, "numbers": {"pb": 6, "cl": 5,
                                                                      "attack_bonus": 100}}, "SOLFMMX97R4")
@@ -51,8 +49,7 @@ def test_counted_strikes_spend_bonus_on_first_hit_only(kind, scaled, initial_mis
 def test_area_save_recipients_keep_the_same_bonus_roll(kind, outcome):
     branch = save()
     branch["on_success"] = [{"type": "half_damage"}]
-    rider = {"type": kind, "dice": {"count": 1, "sides": 100}, "applies_to": "target"}
-    seal_on_hit({"rider": rider})
+    rider = {"type": kind, "on_hit_bonus": None, "dice": {"count": 1, "sides": 100}, "applies_to": "target"}
     effects = _attach([branch], [rider], "use")
     engine, actor = _engine_with({"effects": effects, "numbers": {"save_dc": 15},
                                  "area": {"shape": "sphere", "size_ft": 500,

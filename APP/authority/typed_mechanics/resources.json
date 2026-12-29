@@ -1,0 +1,2352 @@
+{
+ "affliction adaptation": {
+  "name": "Affliction Adaptation",
+  "kind": "pool",
+  "max": 2,
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Subpath: tianxia.subpath.body.heaven_answering_adaptive_body"
+  ]
+ },
+ "ancestral resonance": {
+  "name": "Ancestral Resonance",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.bloodline_cultivator"
+  ]
+ },
+ "anvil fracture": {
+  "name": "Anvil Fracture",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_removed",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.heaven_anvil_maul_cultivator"
+  ]
+ },
+ "ash charge": {
+  "name": "Ash Charge",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Insight: insight.cremation-furnace-core",
+   "Subpath: tianxia.subpath.qi.cremation_cinder_heart"
+  ]
+ },
+ "ash sentence": {
+  "name": "Ash Sentence",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": 1,
+  "duration": "one_minute",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.cremation_cinder_heart"
+  ]
+ },
+ "bastion section": {
+  "name": "Bastion Section",
+  "kind": "pool",
+  "max": 4,
+  "start": "max",
+  "per_creature": null,
+  "duration": "until_end_of_combat",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.mason_cultivator"
+  ]
+ },
+ "battle hand": {
+  "name": "Battle Hand",
+  "kind": "pool",
+  "max": "pb",
+  "start": "pb",
+  "per_creature": null,
+  "duration": "turn",
+  "max_if_owned": {
+   "tianxia.subpath.body.hundred_hand_battle_mandala.feature.thousand_hand_incarnation": "double_pb"
+  },
+  "owners": [
+   "Subpath: tianxia.subpath.body.hundred_hand_battle_mandala"
+  ]
+ },
+ "beauty mark": {
+  "name": "Beauty Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Aspect: Way of Beauty"
+  ]
+ },
+ "binding seal": {
+  "name": "Binding Seal",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Aspect: Way of Spirit Companions"
+  ]
+ },
+ "bite": {
+  "name": "Bite",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_start_of_your_next_turn",
+  "owners": [
+   "Aspect: Way of the Axe"
+  ]
+ },
+ "bitter dreg": {
+  "name": "Bitter Dreg",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Aspect: Way of Alchemy"
+  ]
+ },
+ "black vein strain": {
+  "name": "Black Vein Strain",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Aspect: Way of Unmaking"
+  ]
+ },
+ "black-wax seal": {
+  "name": "Black-Wax Seal",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.candlemaker"
+  ]
+ },
+ "blackblood pressure": {
+  "name": "Blackblood Pressure",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Foundation: true_blackblood_physique_v0_2C"
+  ]
+ },
+ "blood thread": {
+  "name": "Blood Thread",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Aspect: Way of Blood"
+  ]
+ },
+ "blood-moon mark": {
+  "name": "Blood-Moon Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_removed",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.blood_moon_execution_saber_cultivator"
+  ]
+ },
+ "body beat": {
+  "name": "Body Beat",
+  "kind": "pool",
+  "max": "pb",
+  "max_if_owned": {
+   "tianxia.subpath.body.heaven_thunder_drum_body.feature.heaven_drum_circulation": "pb+2"
+  },
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.subpath.body.heaven_thunder_drum_body"
+  ]
+ },
+ "bond strain": {
+  "name": "Bond Strain",
+  "kind": "pool",
+  "max": 3,
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Aspect: Way of Spirit Companions"
+  ]
+ },
+ "bone bell tone": {
+  "name": "Bone Bell Tone",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Foundation: first_bone_bell_body_v0_2B"
+  ]
+ },
+ "breach mark": {
+  "name": "Breach Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_spent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.oath_ledger_cultivator"
+  ]
+ },
+ "brood": {
+  "name": "Brood",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "scene",
+  "max_if_owned": {
+   "tianxia.subpath.body.ten_thousand_parasite_vessel.feature.ten_thousand_worm_demon_body": "pb+3"
+  },
+  "owners": [
+   "Subpath: tianxia.subpath.body.ten_thousand_parasite_vessel"
+  ]
+ },
+ "burden mark": {
+  "name": "Burden Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_spent",
+  "owners": [
+   "Aspect: Way of Earth",
+   "Subpath: tianxia.subpath.qi.karma_thread_cultivator"
+  ]
+ },
+ "calamity": {
+  "name": "Calamity",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.calamity_devouring_tribulation_vessel"
+  ]
+ },
+ "calamity charge": {
+  "name": "Calamity Charge",
+  "kind": "pool",
+  "max": "pb",
+  "max_if_owned": {
+   "tianxia.subpath.qi.tribulation_vessel.feature.calamity_furnace": "pb+3"
+  },
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.tribulation_vessel"
+  ]
+ },
+ "celestial mark": {
+  "name": "Celestial Mark",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "scene",
+  "max_if_owned": {
+   "tianxia.subpath.body.nine_star_meridian_body.feature.constellation_circuit": "pb+3"
+  },
+  "owners": [
+   "Subpath: tianxia.subpath.body.nine_star_meridian_body"
+  ]
+ },
+ "chain-script seal": {
+  "name": "Chain-Script Seal",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_removed",
+  "owners": [
+   "Aspect: Way of Chains"
+  ]
+ },
+ "character scroll": {
+  "name": "Character Scroll",
+  "kind": "pool",
+  "max": "pb",
+  "start": "max",
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.calligraphy_cultivator"
+  ]
+ },
+ "charge": {
+  "name": "Charge",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_spent",
+  "owners": [
+   "Aspect: Way of Lightning"
+  ]
+ },
+ "charge momentum": {
+  "name": "Charge Momentum",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.iron_rain_cavalry_saber_cultivator"
+  ]
+ },
+ "choreography string": {
+  "name": "Choreography String",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_spent",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.soulstring_dancer"
+  ]
+ },
+ "claim": {
+  "name": "Claim",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_spent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.soul_collateral_contract_cultivator"
+  ]
+ },
+ "contagion token": {
+  "name": "Contagion Token",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_spent",
+  "owners": [
+   "Aspect: Way of Disease"
+  ]
+ },
+ "corruption": {
+  "name": "Corruption",
+  "kind": "pool",
+  "max": 10,
+  "max_if_owned": {
+   "insight.sealed-demon-seed": 12
+  },
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Aspect: Way of the Daemon",
+   "Subpath: tianxia.subpath.qi.calamity_banner_cultivator",
+   "Subpath: tianxia.subpath.qi.demon_prison_seal_cultivator",
+   "Subpath: tianxia.subpath.qi.devil_heart_second_furnace",
+   "Subpath: tianxia.subpath.qi.heaven_devouring_black_cauldron"
+  ]
+ },
+ "course": {
+  "name": "Course",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": 1,
+  "duration": "until_removed",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.culinary_cultivator"
+  ]
+ },
+ "crack": {
+  "name": "Crack",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Aspect: Way of Unmaking"
+  ]
+ },
+ "credence": {
+  "name": "Credence",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.plain_truth_fist"
+  ]
+ },
+ "cxp": {
+  "name": "CXP",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Aspect: Way of Alchemy"
+  ]
+ },
+ "cycle charge": {
+  "name": "Cycle Charge",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "scene",
+  "owners": [
+   "Insight: insight.five-element-meridian-cycle"
+  ]
+ },
+ "damage adaptation": {
+  "name": "Damage Adaptation",
+  "kind": "pool",
+  "max": 3,
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Subpath: tianxia.subpath.body.heaven_answering_adaptive_body"
+  ]
+ },
+ "dawnmark": {
+  "name": "Dawnmark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Aspect: Way of Radiance"
+  ]
+ },
+ "debt imprint": {
+  "name": "Debt Imprint",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Aspect: Way of Karma"
+  ]
+ },
+ "demon mark": {
+  "name": "Demon Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_removed",
+  "owners": [
+   "Aspect: Way of the Daemon"
+  ]
+ },
+ "demon spine": {
+  "name": "Demon Spine",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "scene",
+  "owners": [
+   "Subpath: tianxia.subpath.body.black_thorn_demon_body"
+  ]
+ },
+ "demonic debt": {
+  "name": "Demonic Debt",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Aspect: Way of the Daemon"
+  ]
+ },
+ "depth mark": {
+  "name": "Depth Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_removed",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.black_sea_leviathan_womb"
+  ]
+ },
+ "devil qi": {
+  "name": "Devil Qi",
+  "kind": "pool",
+  "max": "pb",
+  "max_if_owned": {
+   "tianxia.subpath.qi.devil_heart_second_furnace.feature.demon_emperor_s_second_engine": "pb+3"
+  },
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.devil_heart_second_furnace"
+  ]
+ },
+ "devotion": {
+  "name": "Devotion",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.heartbinder"
+  ]
+ },
+ "devoured calamity": {
+  "name": "Devoured Calamity",
+  "kind": "pool",
+  "max": "pb+2",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.calamity_devouring_tribulation_vessel"
+  ]
+ },
+ "devoured essence": {
+  "name": "Devoured Essence",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Aspect: Way of the Daemon",
+   "Subpath: tianxia.subpath.body.heaven_devouring_maw_body"
+  ]
+ },
+ "dose mark": {
+  "name": "Dose Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_removed",
+  "owners": [
+   "Aspect: Way of Poison"
+  ]
+ },
+ "dragon-wind momentum": {
+  "name": "Dragon-Wind Momentum",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Foundation: dragon_wind_vessel_v0_2E"
+  ]
+ },
+ "dread": {
+  "name": "Dread",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.calamity_banner_cultivator"
+  ]
+ },
+ "dream morsel": {
+  "name": "Dream Morsel",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.dream_eater"
+  ]
+ },
+ "dream resonance": {
+  "name": "Dream Resonance",
+  "kind": "pool",
+  "max": 1,
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.dream_qi_cultivator"
+  ]
+ },
+ "dream thread": {
+  "name": "Dream Thread",
+  "kind": "mark",
+  "max": "pb",
+  "start": 0,
+  "per_creature": 1,
+  "duration": "until_removed",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.dreamweaver"
+  ]
+ },
+ "dream-spore mark": {
+  "name": "Dream-Spore Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_removed",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.mushroom_dreamwalker"
+  ]
+ },
+ "edge momentum": {
+  "name": "Edge Momentum",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Aspect: Way of the Saber"
+  ]
+ },
+ "empty bowl mark": {
+  "name": "Empty Bowl Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_spent",
+  "owners": [
+   "Foundation: FOUNDATION_03_EMPTY_BOWL_SOUL_ANCHOR"
+  ]
+ },
+ "erosion mark": {
+  "name": "Erosion Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": 1,
+  "duration": "other",
+  "owners": [
+   "Aspect: Way of Water"
+  ]
+ },
+ "essence": {
+  "name": "Essence",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.heaven_devouring_black_cauldron"
+  ]
+ },
+ "execution mark": {
+  "name": "Execution Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_start_of_your_next_turn",
+  "owners": [
+   "Aspect: Way of the Axe"
+  ]
+ },
+ "extraction needle": {
+  "name": "Extraction Needle",
+  "kind": "pool",
+  "max": "pb",
+  "start": "max",
+  "per_creature": null,
+  "duration": "until_end_of_combat",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.meridian_physician"
+  ]
+ },
+ "false premise": {
+  "name": "False Premise",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_start_of_your_next_turn",
+  "owners": [
+   "Aspect: Way of Illusion"
+  ]
+ },
+ "fate tension": {
+  "name": "Fate Tension",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.fate_reader"
+  ]
+ },
+ "faultline mark": {
+  "name": "Faultline Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Aspect: Way of Glass"
+  ]
+ },
+ "favor": {
+  "name": "Favor",
+  "kind": "pool",
+  "max": "pb",
+  "start": 1,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.ancestral_channeler"
+  ]
+ },
+ "field pill": {
+  "name": "Field Pill",
+  "kind": "pool",
+  "max": "double_pb",
+  "start": "pb",
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.alchemical_cultivator"
+  ]
+ },
+ "final riddle": {
+  "name": "Final Riddle",
+  "kind": "mark",
+  "max": 4,
+  "start": 0,
+  "per_creature": 4,
+  "duration": "until_removed",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.puzzle_cultivator"
+  ]
+ },
+ "flash-drawn talisman": {
+  "name": "Flash-Drawn Talisman",
+  "kind": "pool",
+  "per_creature": null,
+  "duration": "persistent",
+  "max": "pb",
+  "start": "pb",
+  "owners": [
+   "Aspect: Way of Talismans"
+  ]
+ },
+ "forge mark": {
+  "name": "Forge Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_spent",
+  "owners": [
+   "Aspect: Way of the Blacksmith"
+  ]
+ },
+ "fount of life": {
+  "name": "Fount of Life",
+  "kind": "pool",
+  "max": "10xcl",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Aspect: Way of Life"
+  ]
+ },
+ "fracture mark": {
+  "name": "Fracture Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_spent",
+  "owners": [
+   "Aspect: Way of Ice"
+  ]
+ },
+ "fulfillment mark": {
+  "name": "Fulfillment Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_spent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.oath_ledger_cultivator"
+  ]
+ },
+ "funeral ash": {
+  "name": "Funeral Ash",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Foundation: red_lotus_ash_returning_v0_2B"
+  ]
+ },
+ "furnace heat": {
+  "name": "Furnace Heat",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Foundation: furnace_heart_record_v0_2B",
+   "Foundation: jade_furnace_meridian_v0_2B"
+  ]
+ },
+ "gale momentum": {
+  "name": "Gale Momentum",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.saber_wind_cultivator"
+  ]
+ },
+ "glass reflection": {
+  "name": "Glass Reflection",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Foundation: glass_heart_meridian_v0_2A"
+  ]
+ },
+ "glaze": {
+  "name": "Glaze",
+  "kind": "mark",
+  "max": 2,
+  "start": 0,
+  "per_creature": 1,
+  "duration": "other",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.kiln_cultivator"
+  ]
+ },
+ "glazed vessel": {
+  "name": "Glazed Vessel",
+  "kind": "pool",
+  "max": 2,
+  "start": "max",
+  "per_creature": null,
+  "duration": "until_end_of_combat",
+  "max_if_owned": {
+   "tianxia.subpath.qi.kiln_cultivator.feature.emergency_vessel": 3
+  },
+  "owners": [
+   "Subpath: tianxia.subpath.qi.kiln_cultivator"
+  ]
+ },
+ "glow": {
+  "name": "Glow",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Aspect: Way of Radiance"
+  ]
+ },
+ "go stone": {
+  "name": "Go Stone",
+  "kind": "mark",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_removed",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.go_stone_cultivator"
+  ]
+ },
+ "grace imprint": {
+  "name": "Grace Imprint",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Aspect: Way of Karma"
+  ]
+ },
+ "grave debt": {
+  "name": "Grave Debt",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.soul_warden_necromancer"
+  ]
+ },
+ "grave mark": {
+  "name": "Grave Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": 1,
+  "duration": "until_removed",
+  "owners": [
+   "Aspect: Way of Death"
+  ]
+ },
+ "gravebeat": {
+  "name": "Gravebeat",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.thrum_of_the_grave"
+  ]
+ },
+ "great calamity pattern": {
+  "name": "Great Calamity Pattern",
+  "kind": "pool",
+  "max": "half_pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.calamity_devouring_tribulation_vessel"
+  ]
+ },
+ "growth mark": {
+  "name": "Growth Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_end_of_your_next_turn",
+  "owners": [
+   "Aspect: Way of Verdant Growth"
+  ]
+ },
+ "guarding iron": {
+  "name": "Guarding Iron",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Foundation: iron_oath_skin_v0_2B"
+  ]
+ },
+ "harmony": {
+  "name": "Harmony",
+  "kind": "pool",
+  "max": "pb",
+  "max_if_owned": {
+   "tianxia.subpath.qi.yin_yang_cultivator.feature.essence_circulation": "pb+2"
+  },
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.yin_yang_cultivator"
+  ]
+ },
+ "heart aspect": {
+  "name": "Heart Aspect",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.heart_stealing_emotion_cultivator"
+  ]
+ },
+ "heaven's notice": {
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "name": "Heaven's Notice",
+  "owners": [
+   "Aspect: Way of Fate"
+  ]
+ },
+ "heavenly integrity": {
+  "name": "Heavenly Integrity",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Foundation: heavenly_body_v0_2F"
+  ]
+ },
+ "heavy-gold pulse": {
+  "name": "Heavy-Gold Pulse",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Foundation: heavy_gold_body_v0_2C"
+  ]
+ },
+ "impurity": {
+  "name": "Impurity",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Aspect: Way of Hunger"
+  ]
+ },
+ "incense dose": {
+  "name": "Incense Dose",
+  "kind": "pool",
+  "max": "pb",
+  "start": "max",
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.incense_cultivator"
+  ]
+ },
+ "infusion cup": {
+  "name": "Infusion Cup",
+  "kind": "pool",
+  "max": "pb",
+  "start": "max",
+  "per_creature": null,
+  "duration": "until_end_of_combat",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.tea_sage_cultivator"
+  ]
+ },
+ "ink mark": {
+  "name": "Ink Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Aspect: Way of Ink"
+  ]
+ },
+ "inner-sea depth": {
+  "name": "Inner-Sea Depth",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.black_sea_leviathan_womb"
+  ]
+ },
+ "integrity": {
+  "name": "Integrity",
+  "kind": "pool",
+  "max": "pb",
+  "start": "max",
+  "per_creature": null,
+  "duration": "until_end_of_combat",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.soul_bound_artifact_cultivator"
+  ]
+ },
+ "karmic due": {
+  "name": "Karmic Due",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Foundation: karma_knot_root_v0_2B"
+  ]
+ },
+ "karmic imprint": {
+  "name": "Karmic Imprint",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Aspect: Way of Karma",
+   "Subpath: tianxia.subpath.qi.karma_thread_cultivator"
+  ]
+ },
+ "kindled mark": {
+  "name": "Kindled Mark",
+  "kind": "mark",
+  "max": "pb",
+  "start": 0,
+  "per_creature": 1,
+  "duration": "until_end_of_your_next_turn",
+  "owners": [
+   "Aspect: Way of Yang"
+  ]
+ },
+ "knot tension": {
+  "name": "Knot Tension",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.knot_weaver"
+  ]
+ },
+ "life echo": {
+  "name": "Life Echo",
+  "kind": "pool",
+  "max": "pb",
+  "start": 1,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.samsara_wheel_cultivator"
+  ]
+ },
+ "living character": {
+  "name": "Living Character",
+  "kind": "mark",
+  "max": 1,
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.calligraphy_cultivator"
+  ]
+ },
+ "lunar yin dew": {
+  "name": "Lunar Yin Dew",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Foundation: taiyin_lunar_body_v0_2B"
+  ]
+ },
+ "mandate": {
+  "name": "Mandate",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.sovereign_will"
+  ]
+ },
+ "marked star": {
+  "name": "Marked Star",
+  "kind": "mark",
+  "max": 1,
+  "start": 0,
+  "per_creature": 1,
+  "duration": "until_removed",
+  "owners": [
+   "Foundation: seven_star_sword_heart_v0_2B"
+  ]
+ },
+ "masterpiece scroll": {
+  "name": "Masterpiece Scroll",
+  "kind": "pool",
+  "max": 1,
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.painting_cultivator"
+  ]
+ },
+ "maze riddle": {
+  "name": "Maze Riddle",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": 2,
+  "duration": "until_removed",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.puzzle_cultivator"
+  ]
+ },
+ "meal portion": {
+  "name": "Meal Portion",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.culinary_cultivator"
+  ]
+ },
+ "mercy scar": {
+  "name": "Mercy Scar",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.mercy_flayer"
+  ]
+ },
+ "meridian gate": {
+  "name": "Meridian Gate",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": 5,
+  "duration": "other",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.spear_meridian_cultivator"
+  ]
+ },
+ "merit die": {
+  "name": "Merit Die",
+  "kind": "pool",
+  "max": "pb",
+  "start": "max",
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Aspect: Way of Sect Stewardship"
+  ]
+ },
+ "merit mark": {
+  "name": "Merit Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_spent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.karma_thread_cultivator"
+  ]
+ },
+ "minor seal": {
+  "name": "Minor Seal",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.cultivator_of_seals"
+  ]
+ },
+ "mirror trace": {
+  "name": "Mirror Trace",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Foundation: dream_mirror_soul_anchor_v0_2B"
+  ]
+ },
+ "molt debt": {
+  "name": "Molt Debt",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.seraphic_molter"
+  ]
+ },
+ "momentum": {
+  "name": "Momentum",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "scene",
+  "max_if_owned": {
+   "tianxia.subpath.body.returning_heaven_momentum_body.feature.avalanche_meridian_circuit": "pb+3"
+  },
+  "owners": [
+   "Subpath: tianxia.subpath.body.returning_heaven_momentum_body"
+  ]
+ },
+ "momentum mark": {
+  "name": "Momentum Mark",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Aspect: Way of the Warleader"
+  ]
+ },
+ "monkey link": {
+  "name": "Monkey Link",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Aspect: Way of the Monkey"
+  ]
+ },
+ "moon-sea radiance": {
+  "name": "Moon-Sea Radiance",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Foundation: tide_moon_vessel_v0_2B"
+  ]
+ },
+ "nightmare essence": {
+  "name": "Nightmare Essence",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_end_of_combat",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.nightmare_dream_qi_cultivator"
+  ]
+ },
+ "nightmare scar": {
+  "name": "Nightmare Scar",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": 1,
+  "duration": "until_removed",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.dream_eater"
+  ]
+ },
+ "nightmare seed": {
+  "name": "Nightmare Seed",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": 1,
+  "duration": "one_minute",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.nightmare_dream_qi_cultivator"
+  ]
+ },
+ "offering": {
+  "name": "Offering",
+  "kind": "pool",
+  "max": "pb",
+  "start": "max",
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.miko"
+  ]
+ },
+ "old light": {
+  "name": "Old Light",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Foundation: star_sovereign_core_imprint_v0_2B"
+  ]
+ },
+ "omen die": {
+  "name": "Omen Die",
+  "kind": "pool",
+  "max": 20,
+  "start": 0,
+  "per_creature": null,
+  "duration": "scene",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.fate_reader"
+  ]
+ },
+ "overflow calamity": {
+  "name": "Overflow Calamity",
+  "kind": "pool",
+  "max": 2,
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_end_of_turn",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.calamity_devouring_tribulation_vessel"
+  ]
+ },
+ "overkindled mark": {
+  "name": "Overkindled Mark",
+  "kind": "mark",
+  "max": "pb",
+  "start": 0,
+  "per_creature": 1,
+  "duration": "until_end_of_your_next_turn",
+  "owners": [
+   "Aspect: Way of Yang"
+  ]
+ },
+ "pack echo": {
+  "name": "Pack Echo",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Foundation: beast_echo_marrow_v0_2A"
+  ]
+ },
+ "pattern": {
+  "name": "Pattern",
+  "kind": "pool",
+  "max": "half_pb_up",
+  "start": "max",
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.calamity_devouring_tribulation_vessel"
+  ]
+ },
+ "prepared talisman": {
+  "name": "Prepared Talisman",
+  "kind": "pool",
+  "per_creature": null,
+  "duration": "persistent",
+  "max": "pb+key_ability_modifier",
+  "start": "pb+key_ability_modifier",
+  "more_if_owned": {
+   "tianxia.talent.talismans.hidden_sleeve_preparation": 2,
+   "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#formula_library": 1,
+   "insight.talisman-body": "pb"
+  },
+  "owners": [
+   "Aspect: Way of Talismans"
+  ]
+ },
+ "prepared vessel": {
+  "name": "Prepared Vessel",
+  "kind": "pool",
+  "max": "pb",
+  "start": "max",
+  "per_creature": null,
+  "duration": "until_end_of_combat",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.kiln_cultivator"
+  ]
+ },
+ "pressure anchor": {
+  "name": "Pressure Anchor",
+  "kind": "mark",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_removed",
+  "owners": [
+   "Aspect: Way of Force"
+  ]
+ },
+ "pulse seal": {
+  "name": "Pulse Seal",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Aspect: Way of Life"
+  ]
+ },
+ "quicksilver mass": {
+  "name": "Quicksilver Mass",
+  "kind": "pool",
+  "max": "pb",
+  "start": "half_pb_up",
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.living_quicksilver_immortal_embryo"
+  ]
+ },
+ "reagent stock": {
+  "name": "Reagent Stock",
+  "kind": "pool",
+  "max": "pb+key_ability_modifier",
+  "max_if_owned": {
+   "tianxia.talent.alchemy.refinement_foundations_refinement#sealed_dose_method_bitter_dregs": "double_pb+key_ability_modifier"
+  },
+  "start": "max",
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Aspect: Way of Alchemy"
+  ]
+ },
+ "rebirth ember": {
+  "name": "Rebirth Ember",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "scene",
+  "owners": [
+   "Subpath: tianxia.subpath.body.phoenix_rebirth_body"
+  ]
+ },
+ "red gate pulse": {
+  "name": "Red Gate Pulse",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Foundation: nine_red_gates_body_v0_2D"
+  ]
+ },
+ "reed flex": {
+  "name": "Reed Flex",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Foundation: weak_reed_tendons_v0_2B"
+  ]
+ },
+ "reflection trace": {
+  "name": "Reflection Trace",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_removed",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.mirror_speaker"
+  ]
+ },
+ "remnant": {
+  "name": "Remnant",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Aspect: Way of Ash"
+  ]
+ },
+ "remnant cinder": {
+  "name": "Remnant Cinder",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Foundation: ash_born_remnant_core_v0_2B"
+  ]
+ },
+ "revealing ember": {
+  "name": "Revealing Ember",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": 1,
+  "duration": "until_removed",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.cinder_heart_cultivator"
+  ]
+ },
+ "rising mark": {
+  "name": "Rising Mark",
+  "kind": "mark",
+  "max": "pb",
+  "start": 0,
+  "per_creature": 1,
+  "duration": "until_end_of_your_next_turn",
+  "owners": [
+   "Aspect: Way of Yang"
+  ]
+ },
+ "rivalry mark": {
+  "name": "Rivalry Mark",
+  "kind": "mark",
+  "max": 1,
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Aspect: Way of Beauty"
+  ]
+ },
+ "root feed": {
+  "name": "Root Feed",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Aspect: Way of Verdant Growth"
+  ]
+ },
+ "ruin trace": {
+  "name": "Ruin Trace",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": 1,
+  "duration": "one_minute",
+  "owners": [
+   "Aspect: Way of Destruction"
+  ]
+ },
+ "saber wound": {
+  "name": "Saber Wound",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Aspect: Way of the Saber"
+  ]
+ },
+ "satiety": {
+  "name": "Satiety",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "more_if_owned": {
+   "tianxia.talent.hunger.cauldron_stomach_feast_after_the_hunt_demon_meat_without_madness_inner_banquet_furnace": 2,
+   "tianxia.talent.hunger.monster_core_simmer_2_cp_second_stomach_method": 1
+  },
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Aspect: Way of Hunger"
+  ]
+ },
+ "scripture ash": {
+  "name": "Scripture Ash",
+  "kind": "pool",
+  "max": 1,
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.cremation_cinder_heart"
+  ]
+ },
+ "sealed field ration": {
+  "name": "Sealed Field Ration",
+  "kind": "pool",
+  "max": "pb",
+  "start": "max",
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.culinary_cultivator"
+  ]
+ },
+ "sealing mark": {
+  "name": "Sealing Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.cultivator_of_seals"
+  ]
+ },
+ "sect stores": {
+  "name": "Sect Stores",
+  "kind": "pool",
+  "max": 30,
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_end_of_combat",
+  "owners": [
+   "Aspect: Way of Sect Stewardship"
+  ]
+ },
+ "severance edge": {
+  "name": "Severance Edge",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Foundation: sword_bones_v0_2B"
+  ]
+ },
+ "severance mark": {
+  "name": "Severance Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_removed",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.heaven_splitting_conceptual_severance"
+  ]
+ },
+ "shadow mark": {
+  "name": "Shadow Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Aspect: Way of Shadow"
+  ]
+ },
+ "shroud": {
+  "name": "Shroud",
+  "kind": "mark",
+  "max": 1,
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Aspect: Way of Weather"
+  ]
+ },
+ "sketched talisman": {
+  "name": "Sketched Talisman",
+  "kind": "pool",
+  "per_creature": null,
+  "duration": "persistent",
+  "max": "none",
+  "start": 0,
+  "owners": [
+   "Aspect: Way of Talismans"
+  ]
+ },
+ "sky nail": {
+  "name": "Sky Nail",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_removed",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.star_piercing_greatbow_cultivator"
+  ]
+ },
+ "smoke trace": {
+  "name": "Smoke Trace",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_start_of_your_next_turn",
+  "owners": [
+   "Aspect: Way of Smoke"
+  ]
+ },
+ "sorrow burden": {
+  "name": "Sorrow Burden",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.grief_eater"
+  ]
+ },
+ "soul fragment": {
+  "name": "Soul Fragment",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.soul_warden_necromancer"
+  ]
+ },
+ "soul treasure hit points": {
+  "name": "Soul Treasure Hit Points",
+  "kind": "pool",
+  "max": 18,
+  "start": "max",
+  "per_creature": null,
+  "duration": "until_end_of_combat",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.soul_bound_artifact_cultivator"
+  ]
+ },
+ "soul-wick mark": {
+  "name": "Soul-Wick Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.candlemaker"
+  ]
+ },
+ "spear intent": {
+  "name": "Spear Intent",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_start_of_your_next_turn",
+  "owners": [
+   "Aspect: Way of the Spear"
+  ]
+ },
+ "spirit regard": {
+  "name": "Spirit Regard",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Aspect: Way of Spirit Companions"
+  ]
+ },
+ "spirit seed": {
+  "name": "Spirit Seed",
+  "kind": "pool",
+  "max": "pb",
+  "start": "max",
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.harvest_cultivator"
+  ]
+ },
+ "spring dew": {
+  "name": "Spring Dew",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Foundation: verdant_returning_spring_v0_2B"
+  ]
+ },
+ "star intent": {
+  "name": "Star Intent",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Foundation: seven_star_sword_heart_v0_2B"
+  ]
+ },
+ "star mark": {
+  "name": "Star Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": 1,
+  "duration": "other",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.star_piercing_greatbow_cultivator"
+  ]
+ },
+ "stellar mark": {
+  "name": "Stellar Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_start_of_your_next_turn",
+  "owners": [
+   "Aspect: Way of the Stars"
+  ]
+ },
+ "stolen radiance": {
+  "name": "Stolen Radiance",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.halo_eater"
+  ]
+ },
+ "stolen sentiment": {
+  "name": "Stolen Sentiment",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "max_if_owned": {
+   "tianxia.subpath.qi.heart_stealing_emotion_cultivator.feature.sovereign_of_ten_thousand_hearts": "double_pb"
+  },
+  "owners": [
+   "Subpath: tianxia.subpath.qi.heart_stealing_emotion_cultivator"
+  ]
+ },
+ "stolen spark": {
+  "name": "Stolen Spark",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Foundation: black_seam_second_skin_v0_2B"
+  ]
+ },
+ "stored glimpse": {
+  "name": "Stored Glimpse",
+  "kind": "pool",
+  "max": 1,
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.divination_cultivator"
+  ]
+ },
+ "stored thunder": {
+  "name": "Stored Thunder",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.hidden_thunder_draw_saber_cultivator"
+  ]
+ },
+ "supply unit": {
+  "name": "Supply Unit",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.culinary_cultivator"
+  ]
+ },
+ "surge charge": {
+  "name": "Surge Charge",
+  "kind": "pool",
+  "max": 1,
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_end_of_combat",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.artifact_cultivator"
+  ]
+ },
+ "swallowed current": {
+  "name": "Swallowed Current",
+  "kind": "pool",
+  "max": 1,
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.black_sea_leviathan_womb"
+  ]
+ },
+ "sword intent": {
+  "name": "Sword Intent",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_start_of_your_next_turn",
+  "owners": [
+   "Aspect: Way of the Sword",
+   "Subpath: tianxia.subpath.qi.ten_thousand_sword_array_cultivator"
+  ]
+ },
+ "tempering form": {
+  "name": "Tempering Form",
+  "kind": "mark",
+  "max": 2,
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_removed",
+  "owners": [
+   "Subpath: tianxia.subpath.body.thousand_fold_steel_body"
+  ]
+ },
+ "temporal arrears": {
+  "name": "Temporal Arrears",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.well_of_hours"
+  ]
+ },
+ "temporary cp": {
+  "name": "Temporary CP",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_end_of_combat",
+  "owners": [
+   "Aspect: Way of Qiweaving"
+  ]
+ },
+ "tension mark": {
+  "name": "Tension Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_end_of_your_next_turn",
+  "owners": [
+   "Aspect: Way of Puppetry"
+  ]
+ },
+ "thousand-mile prisoner line": {
+  "name": "Thousand-Mile Prisoner Line",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_removed",
+  "owners": [
+   "Aspect: Way of Chains"
+  ]
+ },
+ "threshold mark": {
+  "name": "Threshold Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "other",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.boundary_walker"
+  ]
+ },
+ "thunder charge": {
+  "name": "Thunder Charge",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "scene",
+  "owners": [
+   "Aspect: Way of Lightning",
+   "Subpath: tianxia.subpath.body.adamant_thunderbolt_body"
+  ]
+ },
+ "thunder seal": {
+  "name": "Thunder Seal",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_removed",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.heaven_thunder_storm_soul"
+  ]
+ },
+ "tide flow": {
+  "name": "Tide Flow",
+  "kind": "pool",
+  "max": "pb",
+  "more_if_owned": {
+   "tianxia.subpath.qi.twin_tide_paired_saber_cultivator.feature.endless_shoreline": 2
+  },
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_end_of_combat",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.twin_tide_paired_saber_cultivator"
+  ]
+ },
+ "time debt": {
+  "name": "Time Debt",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.well_of_hours"
+  ]
+ },
+ "toxin burden": {
+  "name": "Toxin Burden",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_removed",
+  "owners": [
+   "Aspect: Way of Poison"
+  ]
+ },
+ "trace": {
+  "name": "Trace",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": 1,
+  "duration": "until_removed",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.poison_cultivator"
+  ]
+ },
+ "trance rhythm": {
+  "name": "Trance Rhythm",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.mudang"
+  ]
+ },
+ "treasury": {
+  "name": "Treasury",
+  "kind": "pool",
+  "max": 3,
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.artifact_cultivator"
+  ]
+ },
+ "tribulation scar": {
+  "name": "Tribulation Scar",
+  "kind": "mark",
+  "max": 1,
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_removed",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.tribulation_vessel"
+  ]
+ },
+ "tribulation spark": {
+  "name": "Tribulation Spark",
+  "kind": "pool",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "persistent",
+  "max_if_owned": {
+   "tianxia.subpath.qi.heaven_thunder_storm_soul.feature.ninefold_heavenly_sentence": "double_pb"
+  },
+  "owners": [
+   "Subpath: tianxia.subpath.qi.heaven_thunder_storm_soul"
+  ]
+ },
+ "unwritten trace": {
+  "name": "Unwritten Trace",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_spent",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.unwritten_footprint"
+  ]
+ },
+ "vein anchor": {
+  "name": "Vein Anchor",
+  "kind": "mark",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_removed",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.dragon_vein_geomancer"
+  ]
+ },
+ "venom stage": {
+  "name": "Venom Stage",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": 3,
+  "duration": "until_removed",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.venomous_poison_cultivator"
+  ]
+ },
+ "void mark": {
+  "name": "Void Mark",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_spent",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.void_touched_cultivator"
+  ]
+ },
+ "void pressure": {
+  "name": "Void Pressure",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": 1,
+  "duration": "other",
+  "owners": [
+   "Aspect: Way of the Void"
+  ]
+ },
+ "vow mark": {
+  "name": "Vow Mark",
+  "kind": "mark",
+  "max": "pb",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_removed",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.heartbinder"
+  ]
+ },
+ "waking dream": {
+  "name": "Waking Dream",
+  "kind": "pool",
+  "max": "pb",
+  "start": "max",
+  "per_creature": null,
+  "duration": "until_end_of_combat",
+  "owners": [
+   "Subpath: tianxia.subpath.qi.nightmare_dream_qi_cultivator"
+  ]
+ },
+ "waning mark": {
+  "name": "Waning Mark",
+  "kind": "mark",
+  "max": "pb",
+  "start": 0,
+  "per_creature": 1,
+  "duration": "until_end_of_your_next_turn",
+  "owners": [
+   "Aspect: Way of Yin"
+  ]
+ },
+ "wax seal": {
+  "name": "Wax Seal",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "one_minute",
+  "owners": [
+   "Aspect: Way of Wax"
+  ]
+ },
+ "witness note": {
+  "name": "Witness Note",
+  "kind": "mark",
+  "max": "none",
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_removed",
+  "owners": [
+   "Subpath: tianxia.tradition.spirit.choir_of_the_unopened_eye"
+  ]
+ }
+}

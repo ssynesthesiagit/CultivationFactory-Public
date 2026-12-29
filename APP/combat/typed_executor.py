@@ -334,7 +334,7 @@ def _sound_dampening_zones(engine: Any) -> list[Any]:
     """Live zones whose typed inside rule is ``sound_dampening``.
 
     The rule key is the data seam (the Dampen Sound zone's inside row in
-    reviewed_final.d); no ability id is consulted. The zone owner must still
+    abilities); no ability id is consulted. The zone owner must still
     own the action that made the zone, so a stray zone record cannot borrow
     another creature's dampening.
     """
@@ -4700,8 +4700,8 @@ def block_if_not_marked(ctx: Context, effect: dict[str, Any]) -> None:
 
 
 def block_forced_movement(ctx: Context, effect: dict[str, Any]) -> None:
-    """A push or a pull.  ``direction`` (factory_authoring/typed_structure.derive_forced_movement_directions reads it from the printed
-    words): "toward" / "away" the caster, "toward_mark" / "away_mark" the nearest of the caster's own ``mark`` (within ``mark_within_ft`` of the creature), "toward_start" where its turn began, "toward_area" the middle of the caster's own ``area`` ("here": the active origin),
+    """A push or a pull. ``direction``:
+    "toward" / "away" the caster, "toward_mark" / "away_mark" the nearest of the caster's own ``mark`` (within ``mark_within_ft`` of the creature), "toward_start" where its turn began, "toward_area" the middle of the caster's own ``area`` ("here": the active origin),
     "toward_center" / "away_center" the centre of the area the effect fills, "onward" / "away_ally" (_set_step), "aside" to the nearest free space out of its user's way, "outside" to the nearest one outside the user's own ``area``, "up" and "down" straight up and down
     ``follow``: the user rises or dives with it; ``before_fall``: effects after a lift, before either lands.
     A condition rule ``ignore_forced_from`` prevents displacement by the listed Aspects.
@@ -8055,7 +8055,7 @@ def _run_effects_in_chain(ctx: Context, effects: list[dict[str, Any]]) -> None:
             if not eligible(ctx, effect, include_deferred=True):
                 continue
             if effect.get("deferred"):
-                # A later trigger is not an effect of using the ability (factory_authoring/typed_structure.mark_deferred).
+                # A later trigger is not an effect of using the ability.
                 if effect.get("type") == "extra_damage" and require_on_hit(effect, ctx.source) is not None:
                     _register_on_hit(ctx, effect)
                 elif effect.get("type") in ("gain_resource", "mark", "spend_resource", "spend_mark"):

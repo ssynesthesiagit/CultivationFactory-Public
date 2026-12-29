@@ -13,7 +13,6 @@ from copy import deepcopy
 
 from combat.canonical import canonical_sha256
 from combat.factory_compiler import compile_character
-from combat.on_hit_data import seal_on_hit
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.h1_support import ROOT, allow_fixture_none_actions, sheet
@@ -70,7 +69,6 @@ def fight(tmp_path, talents=(), *, prepare=(), cause=(), right_talents=(),
         bundle = compile_character(doc, actor_id=aid, reaction_plan={"ask": reaction_ask, **({"options": reaction_options} if reaction_options else {})})
         if effects:
             fixture_effects = deepcopy(list(effects))
-            seal_on_hit({"effects": fixture_effects})
             action_id = "action:test.worker1." + aid
             bundle["actor_template"]["action_ids"].append(action_id)
             bundle["action_catalog"].append({
@@ -96,7 +94,6 @@ def fight(tmp_path, talents=(), *, prepare=(), cause=(), right_talents=(),
             extra_id = "action:test.worker1.extra." + extra_label.replace(" ", "_")
             extra = dict(extra_params)
             extra_effects = deepcopy(list(extra.pop("effects", [])))
-            seal_on_hit({"effects": extra_effects})
             extra_aspect = extra.pop("aspect", None)
             extra_area = extra.pop("area", None)
             bundle["actor_template"]["action_ids"].append(extra_id)

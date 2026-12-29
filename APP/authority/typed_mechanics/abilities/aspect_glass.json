@@ -1,0 +1,4245 @@
+{
+ "GLASS_BASE_CORE_REFRACTION_RESPONSES": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When a creature bearing your Faultline Mark hits you",
+   "trigger_reading": {
+    "kind": "damaged",
+    "requires_mark": "Faultline Mark"
+   }
+  },
+  "cost": [],
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "free": true
+ },
+ "GLASS_BASE_CORE_REFRACTION_RESPONSES#bitter_edge": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "moved",
+     "at_step": true,
+     "min_move_ft": 5,
+     "requires_mark": "Faultline Mark",
+     "range_ft": 1000,
+     "where": {
+      "by": "enemy"
+     }
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "range": {
+   "kind": "feet",
+   "feet": 1000
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "refraction",
+    "name": "Refraction Response",
+    "second_while": "incarnation_of_the_transparent_fault"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Faultline Mark",
+    "applies_to": "target"
+   },
+   {
+    "type": "damage",
+    "applies_to": "target",
+    "formula": "pb",
+    "damage_types": [
+     "slashing"
+    ]
+   },
+   {
+    "type": "speed",
+    "applies_to": "target",
+    "flat": -10,
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "remaining_movement",
+    "applies_to": "target",
+    "flat": -10
+   }
+  ],
+  "free": true,
+  "tags": [
+   "Refraction Response"
+  ]
+ },
+ "GLASS_BASE_CORE_REFRACTION_RESPONSES#break_the_line": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When an object, weapon, door, shield, Barrier or Glass Surface bearing your Faultline Mark takes damage",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [],
+   "keeps_compiling": true
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 1000
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "GLASS_BASE_GLASS_SHARD"
+    ],
+    "attack": {
+     "on_hit": [
+      {
+       "type": "object_mark",
+       "mark": "Faultline Mark",
+       "applies_to": "object",
+       "formula": "pb",
+       "damage_type": "slashing",
+       "group": {
+        "group": "refraction",
+        "name": "Refraction Response",
+        "second_while": "incarnation_of_the_transparent_fault"
+       },
+       "then": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "slashing"
+         ],
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "GLASS_BASE_CORE_REFRACTION_RESPONSES#refracted_step": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "moved",
+     "requires_mark": "Faultline Mark",
+     "range_ft": 1000,
+     "where": {
+      "actor": "near 10 glass surface"
+     }
+    },
+    {
+     "kind": "attacked",
+     "requires_mark": "Faultline Mark",
+     "range_ft": 1000,
+     "where": {
+      "actor": "near 10 glass surface"
+     }
+    },
+    {
+     "kind": "ally_attacked",
+     "requires_mark": "Faultline Mark",
+     "range_ft": 1000,
+     "where": {
+      "actor": "near 10 glass surface"
+     }
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "range": {
+   "kind": "feet",
+   "feet": 1000
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "refraction",
+    "name": "Refraction Response",
+    "second_while": "incarnation_of_the_transparent_fault"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Faultline Mark",
+    "applies_to": "target"
+   },
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": 10,
+    "no_opportunity_attacks": true,
+    "optional": true
+   }
+  ],
+  "free": true,
+  "tags": [
+   "Refraction Response"
+  ]
+ },
+ "GLASS_BASE_CORE_REFRACTION_RESPONSES#shatter_the_seam": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "missed",
+     "requires_mark": "Faultline Mark",
+     "range_ft": 1000
+    },
+    {
+     "kind": "ally_missed",
+     "requires_mark": "Faultline Mark",
+     "range_ft": 1000
+    },
+    {
+     "kind": "creature_save_failed",
+     "requires_mark": "Faultline Mark",
+     "range_ft": 1000
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "range": {
+   "kind": "feet",
+   "feet": 1000
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "refraction",
+    "name": "Refraction Response",
+    "second_while": "incarnation_of_the_transparent_fault"
+   },
+   {
+    "type": "choose_effects",
+    "name": "Shatter the Seam",
+    "count": 1,
+    "options": [
+     {
+      "label": "Detonate its Faultline Mark",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "mark": "Faultline Mark",
+        "applies_to": "target"
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 6
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          2,
+          6
+         ],
+         [
+          5,
+          9,
+          3,
+          6
+         ],
+         [
+          10,
+          14,
+          5,
+          6
+         ],
+         [
+          15,
+          40,
+          7,
+          6
+         ]
+        ],
+        "damage_types": [
+         "slashing"
+        ]
+       },
+       {
+        "type": "terrain_patch",
+        "applies_to": "target",
+        "name": "Shattered Glass Terrain",
+        "terrain": "shattered glass terrain",
+        "radius_ft": 0,
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ]
+     },
+     {
+      "label": "Warning shard: Piercing damage",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "mark": "Faultline Mark",
+        "applies_to": "target"
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "formula": "pb",
+        "damage_types": [
+         "piercing"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "free": true,
+  "tags": [
+   "Refraction Response"
+  ]
+ },
+ "GLASS_BASE_CORE_REFRACTION_RESPONSES#turn_the_angle": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "ally_damaged",
+     "includes_self": true,
+     "requires_mark": "Faultline Mark",
+     "range_ft": 1000,
+     "where": {
+      "subject": "near glass surface"
+     }
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "range": {
+   "kind": "feet",
+   "feet": 1000
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "refraction",
+    "name": "Refraction Response",
+    "second_while": "incarnation_of_the_transparent_fault"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Faultline Mark",
+    "applies_to": "attacker"
+   },
+   {
+    "type": "damage_modifier",
+    "applies_to": "ally",
+    "dice": {
+     "count": 1,
+     "sides": 10
+    },
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      10
+     ],
+     [
+      5,
+      9,
+      2,
+      10
+     ],
+     [
+      10,
+      14,
+      3,
+      10
+     ],
+     [
+      15,
+      40,
+      4,
+      10
+     ]
+    ],
+    "formula": "key_ability_modifier"
+   }
+  ],
+  "free": true,
+  "tags": [
+   "Refraction Response"
+  ]
+ },
+ "GLASS_BASE_FAULTLINE_MARKS": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "You may place a Faultline Mark when one of the following happens"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "GLASS_BASE_FAULTLINE_STRIKE": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "reach",
+   "feet": 5,
+   "weapon_delivery": {
+    "kind": "melee",
+    "unarmed": true,
+    "also_types": [
+     "SLASHING",
+     "PIERCING"
+    ]
+   }
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "text": "One creature or object"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "if_marked",
+      "mark": "Faultline Mark",
+      "applies_to": "target",
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 6
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          6
+         ],
+         [
+          5,
+          9,
+          2,
+          6
+         ],
+         [
+          10,
+          14,
+          3,
+          6
+         ],
+         [
+          15,
+          40,
+          4,
+          6
+         ]
+        ],
+        "damage_types": [
+         "slashing"
+        ],
+        "duration": "instant",
+        "on_hit_bonus": null
+       }
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Faultline Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      },
+      "cap_replacement": "owner"
+     }
+    ],
+    "on_miss": []
+   }
+  ]
+ },
+ "GLASS_BASE_GLASS_SHARD": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "needs": "tempered_glass_body|near 5 glass surface"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature or object"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "piercing",
+       "slashing"
+      ],
+      "duration": "instant",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Faultline Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      },
+      "cap_replacement": "owner"
+     }
+    ],
+    "on_miss": [],
+    "object_target": "any"
+   }
+  ]
+ },
+ "GLASS_BASE_TEMPER_GLASS_SURFACE": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "tempered_glass_body",
+    "label": "Tempered into glass",
+    "duration": "one_minute"
+   },
+   {
+    "type": "zone",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "follows_owner": true,
+    "at_once": 1,
+    "profile": {
+     "counts_as": "glass surface"
+    },
+    "zone_spec": {
+     "name": "Glass Surface",
+     "shape": "cube",
+     "size_ft": 5,
+     "centered_on_self": true,
+     "visual": {
+      "material": "glass"
+     }
+    }
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Temper a Touched Surface",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "feet",
+     "feet": 5
+    },
+    "area": {
+     "shape": "cube",
+     "size_ft": 5
+    },
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "area",
+      "at_once": 1,
+      "profile": {
+       "counts_as": "glass surface"
+      },
+      "visual": {
+       "material": "glass"
+      }
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.tempered_glass_body"
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_GLASS_CAREFUL_FEET_ON_BROKEN_LIGHT": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you move through Shattered Glass Terrain you created",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "moved",
+    "by": "self",
+    "self": "inside shattered glass terrain",
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "on": "your next Acrobatics check or Dexterity saving throw against a visible foe",
+      "duration": "until_start_of_next_turn",
+      "roll_target": {
+       "kind": "check",
+       "checks": [
+        "Acrobatics"
+       ],
+       "inside": {
+        "saves": [
+         "DEX"
+        ]
+       },
+       "preview": {
+        "kind": "save",
+        "group": "your next acrobatics check or dexterity saving throw against a visible foe"
+       },
+       "next": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_GLASS_CLEAN_BREAK": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "Shattering any Glass Surface/mirror/crystal",
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "watcher": "any_creature",
+    "own_summon": "raised_pane",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Clean Break",
+      "applies_to": "self",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "Mark a foe beside it",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "hostile",
+          "count": 1,
+          "within_ft_of_first": 5,
+          "exclude_first": true,
+          "effects": [
+           {
+            "type": "mark",
+            "mark": "Faultline Mark",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_end_of_your_next_turn"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Shift 5 feet",
+        "effects": [
+         {
+          "type": "movement",
+          "applies_to": "self",
+          "distance_ft": 5,
+          "no_opportunity_attacks": true
+         }
+        ]
+       },
+       {
+        "label": "Scatter Shattered Glass Terrain",
+        "effects": [
+         {
+          "type": "terrain_patch",
+          "applies_to": "target",
+          "name": "Shattered Glass Terrain",
+          "terrain": "shattered glass terrain",
+          "radius_ft": 0,
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "by": "self",
+    "of": [
+     "tianxia.talent.glass.shattering_prism_volley"
+    ],
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Clean Break",
+      "applies_to": "self",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "Shift 5 feet",
+        "effects": [
+         {
+          "type": "movement",
+          "applies_to": "self",
+          "distance_ft": 5,
+          "no_opportunity_attacks": true
+         }
+        ]
+       },
+       {
+        "label": "Mark a foe beside you",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "hostile",
+          "count": 1,
+          "range_ft": 5,
+          "effects": [
+           {
+            "type": "mark",
+            "mark": "Faultline Mark",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_end_of_your_next_turn"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_GLASS_GLASS_BONE_GUARD": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you use Temper Glass Surface on your own body",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hit",
+    "on": "self",
+    "by": "enemy",
+    "melee": true,
+    "while": "glass_guard_marks",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Faultline Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "GLASS_BASE_TEMPER_GLASS_SURFACE"
+    ],
+    "options": [
+     {
+      "label": "Guard +1 AC",
+      "effects": [
+       {
+        "type": "if_target_state",
+        "of": "self",
+        "states": [
+         "not heavy_armor"
+        ],
+        "effects": [
+         {
+          "type": "ac_bonus",
+          "applies_to": "self",
+          "flat": 1,
+          "duration": "one_minute"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Guard: soak a physical hit",
+      "effects": [
+       {
+        "type": "damage_reduction",
+        "applies_to": "self",
+        "formula": "pb",
+        "damage_types": [
+         "bludgeoning",
+         "piercing",
+         "slashing"
+        ],
+        "once_per_round": true,
+        "duration": "one_minute"
+       }
+      ]
+     },
+     {
+      "label": "Guard: mark melee attackers",
+      "effects": [
+       {
+        "type": "state",
+        "name": "glass_guard_marks",
+        "duration": "one_minute"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_GLASS_HELD_PANE_METHOD": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "missed",
+    "on": "self",
+    "by": "enemy",
+    "melee": true,
+    "to": "actor",
+    "while": "tempered_glass_body",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Faultline Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "by": "self",
+    "self": "shielded",
+    "of": [
+     "GLASS_BASE_TEMPER_GLASS_SURFACE"
+    ],
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "self",
+      "duration": "one_minute",
+      "follows_owner": true,
+      "at_once": 1,
+      "zone_spec": {
+       "name": "Tempered shield edge",
+       "shape": "cube",
+       "size_ft": 5,
+       "centered_on_self": true,
+       "visual": {
+        "material": "glass"
+       },
+       "inside": [
+        {
+         "id": "shield_edge",
+         "who": "ally",
+         "beside": true,
+         "exclude_owner": true,
+         "name": "Tempered shield edge",
+         "rule": {
+          "cover": 2
+         },
+         "reading": "Half Cover through the clear edge of a tempered shield."
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_GLASS_SHARD_NEEDLE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you use Glass Shard",
+   "requirement": null,
+   "modifies": "Glass Shard"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "GLASS_BASE_GLASS_SHARD"
+    ],
+    "plus_range_ft": 30
+   },
+   {
+    "of": [
+     "GLASS_BASE_GLASS_SHARD"
+    ],
+    "path": "tianxia.path.body_refining",
+    "effects": [
+     {
+      "type": "on_event",
+      "event": "hit",
+      "by": "self",
+      "of": [
+       "GLASS_BASE_GLASS_SHARD"
+      ],
+      "within_ft": 30,
+      "limit": "once_per_turn",
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "damage_types": [
+         "slashing"
+        ],
+        "formula": "key_ability_modifier",
+        "on_hit_bonus": null
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_GLASS_TRANSPARENT_DEFENSE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.glass.a_thousand_pieces_still_fit": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 9
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "one_minute"
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "name": "Glass Surface",
+    "center": "impact",
+    "duration": {
+     "kind": "one_minute"
+    },
+    "wall": {
+     "length_ft": 5,
+     "height_ft": 15,
+     "material": "glass",
+     "see_through": true,
+     "blocks_movement": true,
+     "object": {
+      "ac": "15+pb",
+      "hp": "5*cl",
+      "scope": "wall"
+     }
+    }
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.glass.contact_pane_action_touch_conc_1_min_1_cp": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 5,
+   "placed": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "7f95051fd1cb38e6115b15cf5e2e25c53a33d6eea92bb0ae36ff6c7ef1533206": "hostile",
+     "f9014105692265ed785d6e262411358ed0b379cb5d6f0d96445eb0c9e9bb00d0": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "on": "",
+    "duration": "concentration",
+    "area": {
+     "shape": "cube",
+     "size_ft": 5
+    },
+    "triggers": [
+     {
+      "on": [
+       "enter"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Faultline Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    ],
+    "profile": {
+     "counts_as": "glass surface"
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "enemy",
+    "actor": [
+     "near contact pane",
+     "sheltered"
+    ],
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Faultline Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ]
+   }
+  ],
+  "answers": []
+ },
+ "tianxia.talent.glass.cut_along_the_crack": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "mark": "Faultline Mark",
+    "by": "self",
+    "on": "enemy",
+    "self": "near 5 Glass Surface",
+    "cause": "GLASS_BASE_CORE_REFRACTION_RESPONSES",
+    "optional": true,
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 4
+     }
+    ],
+    "effects": [
+     {
+      "type": "state",
+      "name": "cutting_crack",
+      "range_for": {
+       "GLASS_BASE_GLASS_SHARD": 90
+      },
+      "applies_to": "self",
+      "duration": "until_end_of_turn"
+     },
+     {
+      "type": "cast_technique",
+      "name": "Glass Shard",
+      "of": [
+       "GLASS_BASE_GLASS_SHARD"
+      ],
+      "places": "Glass Surface",
+      "at": "target",
+      "paid": true
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.cutting_crack"
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "GLASS_BASE_GLASS_SHARD"
+    ],
+    "attack": {
+     "on_hit": [
+      {
+       "type": "if_target_state",
+       "of": "self",
+       "states": [
+        "cutting_crack"
+       ],
+       "effects": [
+        {
+         "type": "terrain_patch",
+         "applies_to": "target",
+         "name": "Shattered Glass",
+         "terrain": "shattered glass",
+         "radius_ft": 5,
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.glass.glass_domain_court_of_visible_faults_glass_domain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "22ede0f5dce0707693275a22ef6b3e96a500ccd3bf786c8e8932a99f48b30350": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "on": "",
+    "duration": "concentration",
+    "follows_owner": true,
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "slashing"
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Faultline Mark",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         },
+         {
+          "type": "ongoing",
+          "condition": "visible_fault",
+          "condition_label": "Visible Fault",
+          "applies_to": "target",
+          "duration": "until_start_of_next_turn",
+          "rule": {
+           "check_mode": {
+            "Stealth": "DISADVANTAGE"
+           }
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "inside": [
+     {
+      "id": "glass_guard",
+      "who": "ally",
+      "name": "Court of Visible Faults",
+      "modifiers": [
+       {
+        "field": "armor_class",
+        "operation": "ADD",
+        "value": 1
+       }
+      ],
+      "reading": "Allies inside have +1 AC and see through illusions.",
+      "rule": {
+       "sees_through_illusions": true
+      }
+     }
+    ],
+    "profile": {
+     "counts_as": "glass surface"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.glass.heaven_reveals_the_single_faultline_shattering_counter_miracle": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A visible foe declares any attack, spell, Domain, Realm Evolution, or Secret technique",
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "attacked",
+     "range_ft": 120
+    },
+    {
+     "kind": "ally_attacked",
+     "range_ft": 120
+    },
+    {
+     "kind": "technique_used",
+     "range_ft": 120,
+     "where": {
+      "by": "enemy"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "negate_attack",
+      "applies_to": "self"
+     },
+     {
+      "type": "pending_technique_result",
+      "cancel": true
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 15,
+       "sides": 10
+      },
+      "damage_types": [
+       "slashing",
+       "force"
+      ]
+     },
+     {
+      "type": "condition",
+      "condition": "sovereign_fault",
+      "applies_to": "target",
+      "condition_data": {
+       "label": "Sovereign Fault: the next hit is a critical hit and ignores Resistance and Cover",
+       "rule": {
+        "laid_open": true
+       }
+      },
+      "expires_on": "END_OF_SOURCE_NEXT_TURN"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "pending_technique_result",
+      "halve": true
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 5,
+       "sides": 10
+      },
+      "damage_types": [
+       "slashing",
+       "force"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "any",
+    "subject": "sovereign_fault",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "condition": "sovereign_fault",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.glass.incarnation_of_the_transparent_fault_mirror_architect_apex": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "piercing"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "damage_types": [
+     "slashing"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "incarnation_of_the_transparent_fault",
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "radiant",
+     "force"
+    ],
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "conditions": [
+     "blinded"
+    ],
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "while": "incarnation_of_the_transparent_fault",
+    "mark": "Faultline Mark",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Transparent Fault",
+      "count": 1,
+      "options": [
+       {
+        "label": "One creature takes Slashing damage",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "hostile",
+          "count": 1,
+          "range_ft": 30,
+          "sight": false,
+          "choice_name": "Transparent Fault",
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "slashing"
+            ],
+            "formula": "pb"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "One creature gains Temporary Hit Points",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "ally",
+          "count": 1,
+          "range_ft": 30,
+          "sight": false,
+          "choice_name": "Transparent Fault",
+          "effects": [
+           {
+            "type": "temp_hp",
+            "applies_to": "target",
+            "formula": "pb"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "GLASS_BASE_GLASS_SHARD"
+    ],
+    "while": "incarnation_of_the_transparent_fault",
+    "strike": {
+     "dice": [
+      5,
+      10
+     ],
+     "damage_types": [
+      "slashing",
+      "force"
+     ],
+     "effects": [
+      {
+       "type": "target_cover_ignored",
+       "applies_to": "target",
+       "duration": "this_attack"
+      }
+     ],
+     "on_hit": [
+      {
+       "type": "extra_targets",
+       "count": 1,
+       "who": "hostile",
+       "exclude_first": true,
+       "within_ft_of_first": 30,
+       "prefer": "all_hostile",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 5,
+          "sides": 10
+         },
+         "damage_types": [
+          "slashing",
+          "force"
+         ],
+         "formula": "key_ability_modifier"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "of": [
+     "GLASS_BASE_TEMPER_GLASS_SURFACE"
+    ],
+    "while": "incarnation_of_the_transparent_fault",
+    "set": {
+     "effects": [
+      {
+       "type": "state",
+       "name": "tempered_glass_body",
+       "label": "Tempered into glass",
+       "duration": "one_minute"
+      },
+      {
+       "type": "zone",
+       "applies_to": "self",
+       "duration": "one_minute",
+       "follows_owner": true,
+       "at_once": 5,
+       "profile": {
+        "counts_as": "glass surface"
+       },
+       "zone_spec": {
+        "name": "Glass Surface",
+        "shape": "cube",
+        "size_ft": 5,
+        "centered_on_self": true,
+        "visual": {
+         "material": "glass"
+        }
+       }
+      }
+     ],
+     "while_active": [
+      {
+       "name": "Temper a Touched Surface",
+       "economy": "bonus_action",
+       "range": {
+        "kind": "feet",
+        "feet": 5
+       },
+       "area": {
+        "shape": "cube",
+        "size_ft": 5
+       },
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "area",
+         "at_once": 5,
+         "profile": {
+          "counts_as": "glass surface"
+         },
+         "visual": {
+          "material": "glass"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger": "An enemy within 30 feet hits you",
+     "trigger_reading": {
+      "kind": "hit",
+      "where": {
+       "while": "incarnation_of_the_transparent_fault"
+      },
+      "range_ft": 30
+     }
+    },
+    "free": true,
+    "use_limit": null,
+    "range": {
+     "kind": "feet",
+     "feet": 30
+    },
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Faultline Mark",
+      "applies_to": "attacker",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ]
+   },
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger": "An enemy within 30 feet hits an ally",
+     "trigger_reading": {
+      "kind": "ally_hit",
+      "where": {
+       "while": "incarnation_of_the_transparent_fault"
+      },
+      "range_ft": 30
+     }
+    },
+    "free": true,
+    "use_limit": null,
+    "range": {
+     "kind": "feet",
+     "feet": 30
+    },
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Faultline Mark",
+      "applies_to": "attacker",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Mirror-Step",
+    "state": "incarnation_of_the_transparent_fault",
+    "economy": "bonus_action",
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": 70,
+      "where": "beside:glass_surface"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.glass.lens_of_the_honest_crack_bonus_action_60_ft": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature you can see through a Glass Surface"
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Glass Lens",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_start_of_your_next_turn"
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "creature_acted",
+    "watcher": "marked",
+    "mark": "Glass Lens",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Faultline Mark",
+      "applies_to": "target"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Glass Lens",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.glass.living_pane_sutra_spell_line_crack": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.glass.living_pane_sutra_spell_line_crack#critical_cracks": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "A foe scores a critical hit on you",
+   "requirement": null,
+   "trigger_events": [
+    {
+     "kind": "critical_hit"
+    }
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Faultline Mark",
+    "stacking": 2,
+    "applies_to": "attacker",
+    "duration": {
+     "kind": "until_end_of_your_next_turn"
+    }
+   },
+   {
+    "type": "mark",
+    "mark": "Faultline Mark",
+    "stacking": 2,
+    "applies_to": "attacker",
+    "duration": {
+     "kind": "until_end_of_your_next_turn"
+    }
+   }
+  ],
+  "min_cl": 10,
+  "free": true
+ },
+ "tianxia.talent.glass.living_pane_sutra_spell_line_crack#living_pane_sutra": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "slashing"
+    ],
+    "duration": "special"
+   },
+   {
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [
+      "blinded"
+     ],
+     "abilities": [],
+     "preview": {
+      "kind": "save",
+      "group": "saving throws against being blinded"
+     }
+    },
+    "type": "advantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "saving throws against being Blinded",
+    "duration": "special"
+   }
+  ],
+  "min_cl": 10,
+  "answers": [
+   {
+    "name": "Shatter the Outer Shell",
+    "activation": {
+     "economy": "no_action",
+     "trigger": null,
+     "trigger_events": null,
+     "trigger_qualifiers": null,
+     "modifies": null,
+     "trigger_reading": [
+      {
+       "kind": "drop_to_zero"
+      }
+     ]
+    },
+    "free": true,
+    "use_limit": "once_per_short_rest",
+    "range": {
+     "kind": "self"
+    },
+    "duration": {
+     "kind": "instant"
+    },
+    "effects": [
+     {
+      "type": "hold_at_1hp",
+      "applies_to": "self",
+      "keep": "2*cl"
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "range_ft": 5,
+      "choose": false,
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 8
+        },
+        "damage_types": [
+         "slashing"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.glass.living_pane_sutra_spell_line_crack#spell_line_crack": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "technique_used",
+     "range_ft": 60,
+     "requires_mark": "Faultline Mark"
+    }
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Faultline Mark",
+    "applies_to": "target"
+   },
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "choose_effects",
+      "name": "Spell-Line Crack",
+      "count": 1,
+      "options": [
+       {
+        "label": "Its damage falls by 3d8 + Proficiency Bonus",
+        "effects": [
+         {
+          "type": "pending_technique_result",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "formula": "pb"
+         }
+        ]
+       },
+       {
+        "label": "It takes 4d8 Psychic or Slashing damage",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 4,
+           "sides": 8
+          },
+          "damage_types": [
+           "psychic",
+           "slashing"
+          ]
+         }
+        ]
+       },
+       {
+        "label": "An ally saves against it with Advantage",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "ally",
+          "count": 1,
+          "range_ft": 60,
+          "sight": false,
+          "requires_state": [
+           "caught"
+          ],
+          "effects": [
+           {
+            "type": "pending_technique_result",
+            "applies_to": "target",
+            "shelters": true,
+            "save_mode": "ADVANTAGE"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "min_cl": 10
+ },
+ "tianxia.talent.glass.mirror_bright_witness_reaction": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "Flare a foe's Faultline Mark when it hits an ally",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "ally_hit",
+    "requires_mark": "Faultline Mark"
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "target",
+    "flat": 2,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "triggering_attack"
+   },
+   {
+    "type": "reaction_denied",
+    "applies_to": "attacker",
+    "only_if_miss": true,
+    "duration": "until_start_of_next_turn"
+   }
+  ]
+ },
+ "tianxia.talent.glass.palace_lens_array_break_the_proud_weapon_ten_angle_refraction_testimony": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.glass.palace_lens_array_break_the_proud_weapon_ten_angle_refraction_testimony#break_the_proud_weapon": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When a creature bearing your Faultline Mark hits with a weapon",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "hit",
+     "requires_mark": "Faultline Mark",
+     "range_ft": 1000,
+     "where": {
+      "weapon": true
+     }
+    },
+    {
+     "kind": "ally_hit",
+     "requires_mark": "Faultline Mark",
+     "range_ft": 1000,
+     "where": {
+      "weapon": true
+     }
+    }
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 1000
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Faultline Mark",
+    "applies_to": "target"
+   },
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "damage_types": [
+       "slashing"
+      ]
+     },
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "on": "its next attack",
+      "duration": "until_end_of_your_next_turn",
+      "roll_target": {
+       "kind": "attack",
+       "next": true,
+       "preview": {
+        "kind": "attack",
+        "group": "attack"
+       }
+      }
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "min_cl": 12
+ },
+ "tianxia.talent.glass.palace_lens_array_break_the_proud_weapon_ten_angle_refraction_testimony#mirror_clear_testimony": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.glass.palace_lens_array_break_the_proud_weapon_ten_angle_refraction_testimony#palace_lens_array": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "by": "team",
+    "actor": "near raised pane",
+    "to": "actor",
+    "while": "lens_clear",
+    "effects": [
+     {
+      "type": "state",
+      "name": "lens_sight",
+      "label": "The lens looks past Half Cover",
+      "expires_on": "END_OF_CURRENT_TURN",
+      "rule": {
+       "half_cover_ignored": true
+      }
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.glass.raised_pane_scripture_projected_action_60_ft_conc_1_min_1_cp"
+    ],
+    "options": [
+     {
+      "label": "Raised Pane",
+      "effects": []
+     },
+     {
+      "label": "Lens that looks past Half Cover",
+      "effects": [
+       {
+        "type": "state",
+        "name": "lens_clear",
+        "label": "Clear lens",
+        "applies_to": "self",
+        "duration": "concentration"
+       }
+      ]
+     },
+     {
+      "label": "Lens that dazzles attackers",
+      "effects": [
+       {
+        "type": "state",
+        "name": "lens_dazzling",
+        "label": "Dazzling lens",
+        "applies_to": "self",
+        "duration": "concentration"
+       }
+      ]
+     },
+     {
+      "label": "Lens that catches teleporters",
+      "effects": [
+       {
+        "type": "state",
+        "name": "lens_catching",
+        "label": "Catching lens",
+        "applies_to": "self",
+        "duration": "concentration"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Dazzling Lens",
+    "activation": {
+     "economy": "no_action",
+     "trigger": null,
+     "trigger_events": null,
+     "trigger_qualifiers": null,
+     "modifies": null,
+     "trigger_reading": [
+      {
+       "kind": "attacked",
+       "requires_zone_los": "Raised Pane",
+       "range_ft": 1000,
+       "where": {
+        "while": "lens_dazzling"
+       }
+      },
+      {
+       "kind": "ally_attacked",
+       "requires_zone_los": "Raised Pane",
+       "range_ft": 1000,
+       "where": {
+        "while": "lens_dazzling"
+       }
+      }
+     ]
+    },
+    "free": true,
+    "use_limit": "once_per_turn",
+    "range": {
+     "kind": "feet",
+     "feet": 1000
+    },
+    "duration": {
+     "kind": "instant"
+    },
+    "effects": [
+     {
+      "type": "attack_modifier",
+      "applies_to": "attacker",
+      "flat": 2,
+      "on": "the triggering attack roll",
+      "duration": "instant",
+      "roll_target": {
+       "kind": "attack"
+      }
+     }
+    ]
+   },
+   {
+    "name": "Catching Lens",
+    "activation": {
+     "economy": "no_action",
+     "trigger": null,
+     "trigger_events": null,
+     "trigger_qualifiers": null,
+     "modifies": null,
+     "trigger_reading": [
+      {
+       "kind": "teleported",
+       "range_ft": 1000,
+       "where": {
+        "by": "enemy",
+        "actor": "near raised pane",
+        "while": "lens_catching"
+       }
+      }
+     ]
+    },
+    "free": true,
+    "range": {
+     "kind": "feet",
+     "feet": 1000
+    },
+    "duration": {
+     "kind": "instant"
+    },
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Faultline Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "damage_types": [
+       "slashing"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.glass.palace_lens_array_break_the_proud_weapon_ten_angle_refraction_testimony#ten_angle_refraction": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When you spend a Faultline Mark"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "mark": "Faultline Mark",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "ally",
+      "exclude_self": true,
+      "range_ft": 30,
+      "effects": [
+       {
+        "type": "movement",
+        "applies_to": "ally",
+        "distance_ft": 5
+       },
+       {
+        "type": "if_target_state",
+        "states": [
+         "near glass surface",
+         "covered"
+        ],
+        "effects": [
+         {
+          "type": "temp_hp",
+          "applies_to": "target",
+          "formula": "pb"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.glass.polished_warning_reaction": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When a creature you can see targets you with an attack",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 2,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "triggering_attack"
+   },
+   {
+    "type": "mark",
+    "mark": "Faultline Mark",
+    "applies_to": "attacker",
+    "duration": {
+     "kind": "until_end_of_your_next_turn"
+    },
+    "only_if_miss": true
+   }
+  ]
+ },
+ "tianxia.talent.glass.projected_panes_mobility_study": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.glass.projected_panes_mobility_study#faultline_transfer": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When you spend a Faultline Mark",
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.glass.projected_panes_mobility_study#faultline_transfer_prism_step": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "mark": "Faultline Mark",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "range_ft": 1000,
+      "sight": false,
+      "exclude_first": true,
+      "requires_mark": "Faultline Mark",
+      "allow_decline": true,
+      "choice_name": "Faultline Transfer",
+      "choice_prompt": "Faultline Transfer: whose Faultline Mark jumps to a creature within 5 feet?",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "who": "hostile",
+        "count": 1,
+        "range_from_user": false,
+        "sight": false,
+        "within_ft_of_first": 5,
+        "choice_name": "Faultline Transfer",
+        "choice_prompt": "Faultline Transfer: who takes the mark?",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Faultline Mark",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         },
+         {
+          "type": "extra_targets",
+          "who": "hostile",
+          "count": 1,
+          "range_from_user": false,
+          "sight": false,
+          "within_ft_of_first": 5,
+          "requires_mark": "Faultline Mark",
+          "choose": false,
+          "effects": [
+           {
+            "type": "spend_mark",
+            "mark": "Faultline Mark",
+            "anyone": true,
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "GLASS_BASE_CORE_REFRACTION_RESPONSES#refracted_step"
+    ],
+    "effects": [
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "on": "the next Opportunity Attack it makes",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN",
+      "roll_target": {
+       "kind": "opportunity_attack",
+       "next": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.glass.projected_panes_mobility_study#glass_road": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 30,
+   "width_ft": 5,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "54cffe3379a6b335bde72c5ec88db433615ee0bf62d26633710798a9522ccb3b": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 30,
+    "on": "",
+    "duration": "concentration",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "cross"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "slashing"
+          ],
+          "duration": "instant"
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "prone"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.glass.projected_panes_mobility_study#hidden_crack_study": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Faultline Mark",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_end_of_your_next_turn"
+    }
+   }
+  ],
+  "target": {
+   "kind": "enemy",
+   "text": "One creature you study through glass"
+  }
+ },
+ "tianxia.talent.glass.projected_panes_mobility_study#pane_step_projection": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.glass.raised_pane_scripture_projected_action_60_ft_conc_1_min_1_cp"
+    ],
+    "options": [
+     {
+      "label": "Raised Pane",
+      "effects": []
+     },
+     {
+      "label": "Floating pane beside you, until the end of your next turn",
+      "range": {
+       "kind": "feet",
+       "feet": 10
+      },
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      },
+      "effects": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.glass.projected_panes_mobility_study#projected_panes": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When you float an unanchored pane within 10 feet"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.glass.projected_panes_mobility_study#wall_touch_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.glass.contact_pane_action_touch_conc_1_min_1_cp"
+    ],
+    "set": {
+     "area": {
+      "shape": "cube",
+      "size_ft": 5,
+      "blocks_by_cl": [
+       [
+        1,
+        9,
+        2
+       ],
+       [
+        10,
+        14,
+        3
+       ],
+       [
+        15,
+        40,
+        4
+       ]
+      ],
+      "placed": true
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.glass.projected_panes_mobility_study#wall_touch_scripture_hidden_crack_study": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.glass.raised_pane_scripture_projected_action_60_ft_conc_1_min_1_cp": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "square",
+   "size_ft": 5
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": []
+ },
+ "tianxia.talent.glass.shattering_prism_volley": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "cone",
+   "size_ft": 20,
+   "centered_on_self": false
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Fan of blades: 20-foot cone",
+    "range": {
+     "kind": "self"
+    },
+    "area": {
+     "shape": "cone",
+     "size_ft": 20,
+     "terrain": [
+      "shattered glass terrain"
+     ],
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "294763a9a5749ac406eb3fad163466f6f41572566485c7e31d561d20d1471cfa": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "enemies_in_area",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "slashing",
+         "piercing"
+        ],
+        "dice": {
+         "count": 6,
+         "sides": 6
+        },
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          6,
+          6
+         ],
+         [
+          10,
+          14,
+          8,
+          6
+         ],
+         [
+          15,
+          40,
+          10,
+          6
+         ]
+        ]
+       },
+       {
+        "type": "mark",
+        "mark": "Faultline Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "zone",
+      "applies_to": "area",
+      "terrain": [
+       "shattered glass terrain"
+      ],
+      "duration": "until_end_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "label": "Glass Surface: 15-foot sphere",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "area": {
+     "shape": "sphere",
+     "size_ft": 15,
+     "terrain": [
+      "shattered glass terrain"
+     ],
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "294763a9a5749ac406eb3fad163466f6f41572566485c7e31d561d20d1471cfa": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "enemies_in_area",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "slashing",
+         "piercing"
+        ],
+        "dice": {
+         "count": 6,
+         "sides": 6
+        },
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          6,
+          6
+         ],
+         [
+          10,
+          14,
+          8,
+          6
+         ],
+         [
+          15,
+          40,
+          10,
+          6
+         ]
+        ]
+       },
+       {
+        "type": "mark",
+        "mark": "Faultline Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "zone",
+      "applies_to": "area",
+      "terrain": [
+       "shattered glass terrain"
+      ],
+      "duration": "until_end_of_your_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.glass.thousand_pane_palace_flaw_within_the_golden_technique_glass_coffin": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.glass.thousand_pane_palace_flaw_within_the_golden_technique_glass_coffin#flaw_within_the_golden_technique": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "technique_used",
+     "range_ft": 60,
+     "requires_mark": "Faultline Mark",
+     "where": {
+      "by": "enemy",
+      "tagged": [
+       "Domain",
+       "Realm Evolution",
+       "Nascent Soul"
+      ]
+     }
+    }
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Faultline Mark",
+    "applies_to": "target"
+   },
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "choose_effects",
+      "name": "Flaw Within the Golden Technique",
+      "count": 1,
+      "options": [
+       {
+        "label": "Reduce its damage against all targets by 6d8",
+        "effects": [
+         {
+          "type": "pending_technique_result",
+          "dice": {
+           "count": 6,
+           "sides": 8
+          }
+         }
+        ]
+       },
+       {
+        "label": "It takes 6d10 Slashing or Force damage",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 6,
+           "sides": 10
+          },
+          "damage_types": [
+           "slashing",
+           "force"
+          ]
+         }
+        ]
+       },
+       {
+        "label": "One ally passes its save",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "ally",
+          "count": 1,
+          "range_ft": 60,
+          "sight": false,
+          "requires_state": [
+           "caught"
+          ],
+          "effects": [
+           {
+            "type": "pending_technique_result",
+            "applies_to": "target",
+            "shelters": true,
+            "save_mode": "SUCCESS"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.glass.thousand_pane_palace_flaw_within_the_golden_technique_glass_coffin#glass_coffin_without_death": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 24,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "incapacitated",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "special"
+   },
+   {
+    "type": "ongoing",
+    "condition": "glass_coffin",
+    "condition_label": "Glass Coffin: in stasis behind Total Cover, poison, disease, bleeding and dying held",
+    "applies_to": "target",
+    "duration": {
+     "kind": "hours",
+     "amount": 24
+    },
+    "rule": {
+     "speed_zero": true,
+     "death_saves_held": true,
+     "cover": 99
+    }
+   },
+   {
+    "type": "bound_object",
+    "kind": "shell",
+    "name": "Glass Coffin shell",
+    "material": "glass",
+    "ac": "16+pb",
+    "hp": "10*cl",
+    "guards": [
+     "glass_coffin",
+     "incapacitated"
+    ]
+   }
+  ],
+  "target": {
+   "kind": "ally",
+   "text": "A dying, cursed or unstable ally"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.glass.thousand_pane_palace_flaw_within_the_golden_technique_glass_coffin#thousand_pane_palace": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 5,
+   "blocks_by_cl": [
+    [
+     1,
+     40,
+     10
+    ]
+   ],
+   "placed": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "db074682b0e8b81cff6b798cc2e68dfde16f1e6cae2d21bb9eca0124d302d754": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "area",
+    "duration": "concentration",
+    "profile": {
+     "counts_as": "glass surface"
+    },
+    "visual": {
+     "material": "glass"
+    },
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "cross"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Faultline Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "thousand_pane_palace",
+    "applies_to": "self",
+    "duration": "concentration"
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Shatter the Palace",
+    "state": "thousand_pane_palace",
+    "economy": "action",
+    "range": {
+     "kind": "self"
+    },
+    "duration": {
+     "kind": "instant"
+    },
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "range_ft": 1000,
+      "sight": false,
+      "choose": false,
+      "requires_state": [
+       "near 15 thousand-pane palace"
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 12,
+           "sides": 10
+          },
+          "damage_types": [
+           "slashing",
+           "force"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "blinded",
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.thousand_pane_palace"
+     },
+     {
+      "type": "end_concentration"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.glass.walking_pane_body_lens_of_stored_pressure_refraction_of_the_obvious_blow": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.glass.walking_pane_body_lens_of_stored_pressure_refraction_of_the_obvious_blow#lens_of_stored_pressure": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "of": [
+     "GLASS_BASE_FAULTLINE_STRIKE",
+     "GLASS_BASE_GLASS_SHARD"
+    ],
+    "while": "stored_pressure",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "slashing"
+      ],
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        5,
+        10,
+        1,
+        8
+       ],
+       [
+        11,
+        40,
+        2,
+        8
+       ]
+      ],
+      "formula": "pb",
+      "on_hit_bonus": null
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.stored_pressure"
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "GLASS_BASE_CORE_REFRACTION_RESPONSES#turn_the_angle"
+    ],
+    "effects": [
+     {
+      "type": "state",
+      "name": "stored_pressure",
+      "label": "Stored pressure: your next Glass Shard or Faultline Strike hits harder",
+      "applies_to": "self",
+      "duration": "until_removed"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.glass.walking_pane_body_lens_of_stored_pressure_refraction_of_the_obvious_blow#refraction_of_the_obvious_blow": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Refraction Response",
+   "requirement": null,
+   "trigger": "When a marked creature misses you with an attack roll",
+   "keeps_compiling": true
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "answers": [
+   {
+    "name": "Refraction of the Obvious Blow",
+    "free": true,
+    "use_limit": "once_per_round",
+    "range": {
+     "kind": "feet",
+     "feet": 1000
+    },
+    "activation": {
+     "economy": "no_action",
+     "trigger": "A marked foe misses you",
+     "trigger_reading": [
+      {
+       "kind": "missed",
+       "requires_mark": "Faultline Mark"
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Faultline Mark",
+      "applies_to": "target"
+     },
+     {
+      "type": "choose_effects",
+      "name": "Refraction of the Obvious Blow",
+      "count": 1,
+      "options": [
+       {
+        "label": "Detonate its Faultline Mark",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 6
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            2,
+            6
+           ],
+           [
+            5,
+            9,
+            3,
+            6
+           ],
+           [
+            10,
+            14,
+            5,
+            6
+           ],
+           [
+            15,
+            40,
+            7,
+            6
+           ]
+          ],
+          "damage_types": [
+           "slashing"
+          ]
+         },
+         {
+          "type": "terrain_patch",
+          "applies_to": "target",
+          "name": "Shattered Glass Terrain",
+          "terrain": "shattered glass terrain",
+          "radius_ft": 0,
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Warning shard: Piercing damage",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "piercing"
+          ],
+          "formula": "pb"
+         }
+        ]
+       },
+       {
+        "label": "Shift 10 feet",
+        "effects": [
+         {
+          "type": "movement",
+          "applies_to": "self",
+          "distance_ft": 10,
+          "no_opportunity_attacks": true,
+          "optional": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.glass.walking_pane_body_lens_of_stored_pressure_refraction_of_the_obvious_blow#walking_pane_body": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Glass-Bone Guard"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hit",
+    "on": "self",
+    "by": "enemy",
+    "melee": true,
+    "while": "tempered_glass_body",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Faultline Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     },
+     {
+      "type": "mark",
+      "mark": "Walking Pane",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ],
+    "limit": "once_per_round"
+   },
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "mark": "Faultline Mark",
+    "effects": [
+     {
+      "type": "if_marked",
+      "mark": "Walking Pane",
+      "applies_to": "target",
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "self",
+        "formula": "pb"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "GLASS_BASE_TEMPER_GLASS_SURFACE"
+    ],
+    "options": [
+     {
+      "label": "Two boons: AC and soak",
+      "effects": [
+       {
+        "type": "if_target_state",
+        "of": "self",
+        "states": [
+         "not heavy_armor"
+        ],
+        "effects": [
+         {
+          "type": "ac_bonus",
+          "applies_to": "self",
+          "flat": 1,
+          "duration": "one_minute"
+         }
+        ]
+       },
+       {
+        "type": "damage_reduction",
+        "applies_to": "self",
+        "formula": "pb",
+        "damage_types": [
+         "bludgeoning",
+         "piercing",
+         "slashing"
+        ],
+        "once_per_round": true,
+        "duration": "one_minute"
+       }
+      ]
+     },
+     {
+      "label": "Two boons: AC and mark",
+      "effects": [
+       {
+        "type": "if_target_state",
+        "of": "self",
+        "states": [
+         "not heavy_armor"
+        ],
+        "effects": [
+         {
+          "type": "ac_bonus",
+          "applies_to": "self",
+          "flat": 1,
+          "duration": "one_minute"
+         }
+        ]
+       },
+       {
+        "type": "state",
+        "name": "glass_guard_marks",
+        "duration": "one_minute"
+       }
+      ]
+     },
+     {
+      "label": "Two boons: soak and mark",
+      "effects": [
+       {
+        "type": "damage_reduction",
+        "applies_to": "self",
+        "formula": "pb",
+        "damage_types": [
+         "bludgeoning",
+         "piercing",
+         "slashing"
+        ],
+        "once_per_round": true,
+        "duration": "one_minute"
+       },
+       {
+        "type": "state",
+        "name": "glass_guard_marks",
+        "duration": "one_minute"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "version.glass.architect_of_panes": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.glass.raised_pane_scripture_projected_action_60_ft_conc_1_min_1_cp"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.glass.glass_bone_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "GLASS_BASE_TEMPER_GLASS_SURFACE"
+    ],
+    "rows": {
+     "damage_reduction": {
+      "formula": "pb+2"
+     }
+    }
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.glass.raised_pane_scripture_projected_action_60_ft_conc_1_min_1_cp",
+    "tianxia.talent.glass.projected_panes_mobility_study#pane_step_projection",
+    "tianxia.talent.glass.projected_panes_mobility_study#glass_road",
+    "tianxia.talent.glass.palace_lens_array_break_the_proud_weapon_ten_angle_refraction_testimony#palace_lens_array",
+    "tianxia.talent.glass.thousand_pane_palace_flaw_within_the_golden_technique_glass_coffin#thousand_pane_palace"
+   ],
+   "gives": [
+    {
+     "of": [
+      "TAL_GLASS_GLASS_BONE_GUARD"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.glass.lens_seer_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.glass.lens_of_the_honest_crack_bonus_action_60_ft"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.glass.mirror_bright_witness_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.glass.mirror_bright_witness_reaction"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.glass.shard_cutter_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "on": "enemy",
+    "limit": "once_per_turn",
+    "aspects": [
+     "tianxia.aspect.glass"
+    ],
+    "subject": "marked",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "TAL_GLASS_SHARD_NEEDLE"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,3031 @@
+{
+ "TAL_TRAP_AIMED_SHOT": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TRAP_BASE_DART_MECHANISM"
+    ],
+    "options": [
+     {
+      "label": "Aimed Shot",
+      "effects": [
+       {
+        "type": "zone",
+        "name": "Dart Mechanism",
+        "duration": "one_minute",
+        "difficult": false,
+        "obscured": false,
+        "trap": {
+         "reach_ft": 90
+        },
+        "triggers": [
+         {
+          "on": [
+           "enter"
+          ],
+          "who": "hostile",
+          "effects": [
+           {
+            "type": "attack",
+            "attack_kind": "cultivation_ranged",
+            "count": 1,
+            "on_hit": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "dice_by_cl": [
+               [
+                1,
+                4,
+                1,
+                8
+               ],
+               [
+                5,
+                10,
+                2,
+                8
+               ],
+               [
+                11,
+                16,
+                3,
+                8
+               ],
+               [
+                17,
+                40,
+                4,
+                8
+               ]
+              ],
+              "formula": "key_ability_modifier",
+              "damage_types": [
+               "PIERCING"
+              ]
+             }
+            ],
+            "on_miss": []
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_TRAP_BLUNT_DART": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TRAP_BASE_DART_MECHANISM"
+    ],
+    "options": [
+     {
+      "label": "Blunt Dart",
+      "effects": [
+       {
+        "type": "zone",
+        "name": "Dart Mechanism",
+        "duration": "one_minute",
+        "difficult": false,
+        "obscured": false,
+        "trap": {
+         "reach_ft": 90
+        },
+        "triggers": [
+         {
+          "on": [
+           "enter"
+          ],
+          "who": "hostile",
+          "effects": [
+           {
+            "type": "attack",
+            "attack_kind": "cultivation_ranged",
+            "count": 1,
+            "on_hit": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "dice_by_cl": [
+               [
+                1,
+                4,
+                1,
+                10
+               ],
+               [
+                5,
+                10,
+                2,
+                10
+               ],
+               [
+                11,
+                16,
+                3,
+                10
+               ],
+               [
+                17,
+                40,
+                4,
+                10
+               ]
+              ],
+              "formula": "key_ability_modifier",
+              "damage_types": [
+               "BLUDGEONING"
+              ]
+             }
+            ],
+            "on_miss": []
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_TRAP_DEADLY_DART": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TRAP_BASE_DART_MECHANISM"
+    ],
+    "options": [
+     {
+      "label": "Deadly Dart",
+      "effects": [
+       {
+        "type": "zone",
+        "name": "Dart Mechanism",
+        "duration": "one_minute",
+        "difficult": false,
+        "obscured": false,
+        "trap": {
+         "reach_ft": 90
+        },
+        "triggers": [
+         {
+          "on": [
+           "enter"
+          ],
+          "who": "hostile",
+          "effects": [
+           {
+            "type": "attack",
+            "attack_kind": "cultivation_ranged",
+            "count": 1,
+            "on_hit": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "dice_by_cl": [
+               [
+                1,
+                4,
+                1,
+                10
+               ],
+               [
+                5,
+                10,
+                2,
+                10
+               ],
+               [
+                11,
+                16,
+                3,
+                10
+               ],
+               [
+                17,
+                40,
+                4,
+                10
+               ]
+              ],
+              "formula": "key_ability_modifier",
+              "damage_types": [
+               "PIERCING",
+               "SLASHING"
+              ]
+             }
+            ],
+            "on_miss": []
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_TRAP_THE_EMPTY_ROAD_WAS_NEVER_EMPTY": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "Initiative is rolled, OR an enemy enters within 60 ft",
+   "requirement": null,
+   "trigger_events": [
+    {
+     "kind": "initiative",
+     "reading": "Initiative is rolled, OR an enemy enters within 60 ft"
+    },
+    {
+     "kind": "enters_range",
+     "range_ft": 60,
+     "self_only": true,
+     "reading": "Initiative is rolled, OR an enemy enters within 60 ft"
+    }
+   ],
+   "trigger_qualifiers": {
+    "requires_resource": null,
+    "requires_zone_los": null,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "includes_self": false,
+    "reactor_hears": false,
+    "once": null
+   }
+  },
+  "cost": [],
+  "use_limit": "once_per_long_rest",
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "80ed82a73d05c9d98e8a3c0bbcd29aa157fa476f02872260937372ecdca6ac08": "hostile",
+     "d848cbe789d08d55a97407e485ef943a54b7b14bbac8bea168a8b7b39bc91c20": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "empty_road_was_never_empty",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "label": "The Empty Road Was Never Empty"
+   },
+   {
+    "type": "set_traps",
+    "count": "pb",
+    "within_ft": 60,
+    "layered": true,
+    "beyond_limit": true,
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 10
+      },
+      "damage_types": [
+       "piercing",
+       "force"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "trap_triggered",
+    "by": "self",
+    "while": "empty_road_was_never_empty",
+    "within_ft": 60,
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "spring_trap"
+     },
+     {
+      "type": "attack",
+      "attack_kind": "weapon",
+      "count": 1,
+      "on_hit": [],
+      "on_miss": []
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "TRAP_BASE_ACTIVATION_TRAP": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 5,
+   "centered_on_self": false,
+   "blocks_by_cl": [
+    [
+     1,
+     4,
+     1
+    ],
+    [
+     5,
+     9,
+     2
+    ],
+    [
+     10,
+     14,
+     3
+    ],
+    [
+     15,
+     40,
+     4
+    ]
+   ]
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Caltrops or ball bearings",
+    "effects": [
+     {
+      "type": "zone",
+      "name": "Activation Trap",
+      "duration": "one_minute",
+      "trap": {
+       "reach_ft": 5
+      },
+      "triggers": [
+       {
+        "on": [
+         "enter"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "terrain_patch",
+          "name": "Caltrops",
+          "difficult": "all",
+          "radius_ft": 0,
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "An alchemy bomb, Alchemist's Fire or Acid",
+    "effects": [
+     {
+      "type": "zone",
+      "name": "Activation Trap",
+      "duration": "one_minute",
+      "trap": {
+       "reach_ft": 5,
+       "holds": {
+        "of": [
+         "tianxia.talent.alchemy.explosive_pill_recipe_volatile",
+         "tianxia.talent.alchemy.choking_smoke_pellet_backdraft_fumes_volatile#choking_smoke_pellet",
+         "tianxia.talent.alchemy.meridian_sealing_pill_recipe_volatile",
+         "tianxia.talent.alchemy.poison_pill_recipe_volatile",
+         "tianxia.talent.alchemy.binding_dregs_corrosive_distillate_furnace",
+         "tianxia.talent.alchemy.furnace_vent_volatile",
+         "ALCHEMY_BASE_FIELD_FORMULA",
+         "TAL_ALCHEMY_NUMBING_POWDER",
+         "consumable"
+        ]
+       }
+      },
+      "triggers": [
+       {
+        "on": [
+         "enter"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "release_technique",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TRAP_BASE_DART_MECHANISM": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 5,
+   "centered_on_self": false,
+   "blocks_by_cl": [
+    [
+     1,
+     4,
+     1
+    ],
+    [
+     5,
+     9,
+     2
+    ],
+    [
+     10,
+     14,
+     3
+    ],
+    [
+     15,
+     40,
+     4
+    ]
+   ],
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "5bfbb359559c859301c821eabbbdf01476110e79359e8b7ae4bcef71717ab444": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "Dart",
+    "effects": [
+     {
+      "type": "zone",
+      "name": "Dart Mechanism",
+      "duration": "one_minute",
+      "difficult": false,
+      "obscured": false,
+      "trap": {
+       "reach_ft": 90
+      },
+      "triggers": [
+       {
+        "on": [
+         "enter"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "attack",
+          "attack_kind": "cultivation_ranged",
+          "count": 1,
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice_by_cl": [
+             [
+              1,
+              4,
+              1,
+              6
+             ],
+             [
+              5,
+              10,
+              2,
+              6
+             ],
+             [
+              11,
+              16,
+              3,
+              6
+             ],
+             [
+              17,
+              40,
+              4,
+              6
+             ]
+            ],
+            "formula": "key_ability_modifier",
+            "damage_types": [
+             "PIERCING"
+            ]
+           }
+          ],
+          "on_miss": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TRAP_BASE_SET_TRAP": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null,
+   "button": true
+  },
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "hours",
+   "amount": 1
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "set_traps",
+    "count": "pb",
+    "within_ft": 60,
+    "duration": {
+     "kind": "hours",
+     "amount": 1
+    }
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TRAP_BASE_TRIPWIRE",
+     "TRAP_BASE_DART_MECHANISM",
+     "TRAP_BASE_ACTIVATION_TRAP"
+    ],
+    "zone": {
+     "unoccupied": true
+    }
+   }
+  ]
+ },
+ "TRAP_BASE_THE_THREE_BASE_TRAP_PATTERNS": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TRAP_BASE_TRAPS_TRAINING": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TRAP_BASE_TRIPWIRE": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 5,
+   "centered_on_self": false,
+   "blocks_by_cl": [
+    [
+     1,
+     4,
+     1
+    ],
+    [
+     5,
+     9,
+     2
+    ],
+    [
+     10,
+     14,
+     3
+    ],
+    [
+     15,
+     40,
+     4
+    ]
+   ],
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "f01b6a43481bd2bc5d14459e68f579bb370a1dca3f2692c6397ca720d5727167": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "name": "Tripwire",
+    "duration": "one_minute",
+    "difficult": false,
+    "obscured": false,
+    "trap": {
+     "reach_ft": 5,
+     "stays": true,
+     "wary": true
+    },
+    "triggers": [
+     {
+      "on": [
+       "enter"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "DEX",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.trap.alarm_trap_snare": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 5,
+   "centered_on_self": false,
+   "blocks_by_cl": [
+    [
+     1,
+     4,
+     1
+    ],
+    [
+     5,
+     9,
+     2
+    ],
+    [
+     10,
+     14,
+     3
+    ],
+    [
+     15,
+     40,
+     4
+    ]
+   ]
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "name": "Alarm Trap",
+    "duration": "one_minute",
+    "difficult": false,
+    "obscured": false,
+    "trap": {
+     "reach_ft": 5
+    },
+    "triggers": [
+     {
+      "on": [
+       "enter"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "condition": "hidden",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.trap.combat_rigging_launchers_chained_triggers": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.trap.combat_rigging_launchers_chained_triggers#aerial_rigging": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.trap.combat_rigging_launchers_chained_triggers#chained_mechanism": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "trap_triggered",
+    "by": "self",
+    "effects": [
+     {
+      "type": "spring_trap",
+      "within_ft": 30
+     }
+    ],
+    "limit": "once_per_turn"
+   }
+  ]
+ },
+ "tianxia.talent.trap.combat_rigging_launchers_chained_triggers#layered_mechanism": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "button": true,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "rig_trap",
+    "layer": true
+   }
+  ]
+ },
+ "tianxia.talent.trap.combat_rigging_launchers_chained_triggers#stop_drop_and_control": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_action",
+    "action": "disengage",
+    "by": "self",
+    "costs": [
+     {
+      "resource_id": "resource:core.martial_focus",
+      "amount": 1
+     }
+    ],
+    "effects": [
+     {
+      "type": "state",
+      "name": "drop_a_trap",
+      "applies_to": "self",
+      "duration": "until_end_of_current_turn",
+      "label": "Stop, Drop, and Control: a free trap"
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "drop_a_trap",
+    "declares_only": true,
+    "applies_to": "self",
+    "free_use": [
+     {
+      "of": [
+       "Dart Mechanism",
+       "Tripwire",
+       "Net",
+       "Noose",
+       "Flash Trap",
+       "Terrain Trap",
+       "Alarm Trap"
+      ],
+      "once": "turn",
+      "costless": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.trap.combat_rigging_launchers_chained_triggers#trap_launcher": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "trap_launcher",
+    "applies_to": "self",
+    "duration": "until_end_of_current_turn",
+    "label": "Trap Launcher: your traps fly as far as your ranged weapon shoots",
+    "range_for": {
+     "TRAP_BASE_DART_MECHANISM": "ranged_weapon",
+     "TRAP_BASE_TRIPWIRE": "ranged_weapon",
+     "tianxia.talent.trap.net_dart_or_snare": "ranged_weapon",
+     "tianxia.talent.trap.noose_snare": "ranged_weapon",
+     "tianxia.talent.trap.flash_trap_snare": "ranged_weapon",
+     "tianxia.talent.trap.terrain_trap_snare": "ranged_weapon",
+     "tianxia.talent.trap.alarm_trap_snare": "ranged_weapon"
+    }
+   }
+  ],
+  "prerequisite": "CL 5+"
+ },
+ "tianxia.talent.trap.combat_rigging_launchers_chained_triggers#trap_wielder": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TRAP_BASE_TRIPWIRE",
+     "TRAP_BASE_DART_MECHANISM",
+     "TRAP_BASE_ACTIVATION_TRAP"
+    ],
+    "zone": {
+     "unoccupied": false
+    }
+   }
+  ]
+ },
+ "tianxia.talent.trap.combat_rigging_launchers_chained_triggers#trapped_shield": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature misses you with a melee attack while you wield the shield",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "missed",
+    "melee_only": true,
+    "where": {
+     "self": "shielded"
+    }
+   },
+   "modifies": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        10,
+        2,
+        6
+       ],
+       [
+        11,
+        16,
+        3,
+        6
+       ],
+       [
+        17,
+        40,
+        4,
+        6
+       ]
+      ],
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "PIERCING"
+      ]
+     }
+    ],
+    "on_miss": []
+   }
+  ]
+ },
+ "tianxia.talent.trap.core_rigging_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.trap.core_rigging_arts#falling_sky_mechanism": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "TRAP_BASE_DART_MECHANISM"
+    ],
+    "subject": "flying",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "STR",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "ongoing",
+        "condition": "grounded",
+        "condition_label": "Fly Speed 0",
+        "applies_to": "target",
+        "duration": "until_end_of_next_turn",
+        "rule": {
+         "flight_disabled": true
+        }
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.trap.core_rigging_arts#interlocking_lattice": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.trap.core_rigging_arts#prepared_escape_route": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A trap goes off within 30 feet",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "trap_triggered",
+    "range_ft": 30
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": "half_speed",
+    "no_opportunity_attacks": true
+   }
+  ]
+ },
+ "tianxia.talent.trap.core_rigging_arts#pursuit_lattice": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.trap.combat_rigging_launchers_chained_triggers#stop_drop_and_control"
+    ],
+    "effects": [
+     {
+      "type": "state",
+      "name": "drop_a_trap",
+      "declares_only": true,
+      "applies_to": "self",
+      "free_use": [
+       {
+        "of": [
+         "Dart Mechanism",
+         "Tripwire",
+         "Net",
+         "Noose",
+         "Flash Trap",
+         "Terrain Trap",
+         "Alarm Trap"
+        ],
+        "once": "turn",
+        "costless": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.trap.court_of_the_hidden_nail_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "amount": 4,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "7cb6d6b0ec8a3df7937c87b0997c8c5c6645cfd3d57be764b458438008b37740": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "court_of_the_hidden_nail",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "label": "Court of the Hidden Nail",
+    "free_use": [
+     {
+      "of": [
+       "Dart Mechanism",
+       "Tripwire",
+       "Net",
+       "Noose",
+       "Flash Trap",
+       "Terrain Trap",
+       "Alarm Trap"
+      ],
+      "once": "turn",
+      "costless": true,
+      "range_for": {
+       "TRAP_BASE_DART_MECHANISM": 30,
+       "TRAP_BASE_TRIPWIRE": 30,
+       "tianxia.talent.trap.net_dart_or_snare": 30,
+       "tianxia.talent.trap.noose_snare": 30,
+       "tianxia.talent.trap.flash_trap_snare": 30,
+       "tianxia.talent.trap.terrain_trap_snare": 30,
+       "tianxia.talent.trap.alarm_trap_snare": 30
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "trap_triggered",
+    "by": "self",
+    "while": "court_of_the_hidden_nail",
+    "within_ft": 30,
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "damage_types": [
+       "piercing",
+       "slashing"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.trap.every_dart_has_a_string": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 9
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "retrieval_cords",
+    "label": "Retrieval Cords",
+    "applies_to": "self",
+    "duration": "one_minute"
+   },
+   {
+    "type": "each_area",
+    "area": "Dart Mechanism",
+    "choose": true,
+    "count": 5,
+    "within_ft": 120,
+    "effects": [
+     {
+      "type": "fit_trap",
+      "while_state": "retrieval_cords",
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "sides": 10
+        },
+        "damage_types": [
+         "piercing"
+        ]
+       },
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "each_area",
+          "area": "Tripwire | Activation Trap | Net | Alarm Trap | Flash Trap | Noose | Terrain Trap",
+          "choose": true,
+          "count": 1,
+          "within_ft": 120,
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "direction": "toward_area",
+            "area": "here",
+            "distance_ft": 60,
+            "optional_distance_ft": true
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_miss": [
+       {
+        "type": "rearm_trap"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.trap.false_trigger_trigger": {
+  "activation": {
+   "economy": "no_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "button": true,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "rig_trap",
+    "rig": "false_trigger"
+   }
+  ]
+ },
+ "tianxia.talent.trap.flash_trap_snare": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 5,
+   "centered_on_self": false,
+   "blocks_by_cl": [
+    [
+     1,
+     4,
+     1
+    ],
+    [
+     5,
+     9,
+     2
+    ],
+    [
+     10,
+     14,
+     3
+    ],
+    [
+     15,
+     40,
+     4
+    ]
+   ],
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "50700e9c758d53fd07d06a34567785157ba1f339e692740d1fad3e127a3a67ab": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "name": "Flash Trap",
+    "duration": "one_minute",
+    "difficult": false,
+    "obscured": false,
+    "trap": {
+     "reach_ft": 5
+    },
+    "triggers": [
+     {
+      "on": [
+       "enter"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "DEX",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "condition",
+          "condition": "blinded",
+          "applies_to": "target",
+          "expires_on": "END_OF_HOLDER_NEXT_TURN"
+         }
+        ],
+        "on_success": []
+       },
+       {
+        "type": "extra_targets",
+        "who": "any",
+        "within_ft_of_first": 5,
+        "sight": false,
+        "choose": false,
+        "count": "any",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "DEX",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "condition",
+            "condition": "blinded",
+            "applies_to": "target",
+            "expires_on": "END_OF_HOLDER_NEXT_TURN"
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.trap.magic_trigger": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TRAP_BASE_ACTIVATION_TRAP"
+    ],
+    "from_cl": 5,
+    "options": [
+     {
+      "label": "A talisman or another activated item",
+      "effects": [
+       {
+        "type": "zone",
+        "name": "Activation Trap",
+        "duration": "one_minute",
+        "trap": {
+         "reach_ft": 5,
+         "holds": {
+          "of": [
+           "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#binding_talisman",
+           "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#ghost_warding_talisman",
+           "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#qi_storage_talisman",
+           "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#ember_talisman",
+           "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#healing_talisman",
+           "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#message_talisman",
+           "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#purifying_talisman",
+           "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#revealing_talisman",
+           "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#warding_talisman",
+           "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#demon_subduing_tag",
+           "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_bomb",
+           "consumable"
+          ]
+         }
+        },
+        "triggers": [
+         {
+          "on": [
+           "enter"
+          ],
+          "who": "hostile",
+          "effects": [
+           {
+            "type": "release_technique",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.trap.net_dart_or_snare": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 5,
+   "centered_on_self": false,
+   "blocks_by_cl": [
+    [
+     1,
+     4,
+     1
+    ],
+    [
+     5,
+     9,
+     2
+    ],
+    [
+     10,
+     14,
+     3
+    ],
+    [
+     15,
+     40,
+     4
+    ]
+   ],
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "02dc98b111afda35dfce1afe162026a170527485ce113da34be13b4a49e50c6f": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "name": "Net",
+    "duration": "one_minute",
+    "difficult": false,
+    "obscured": false,
+    "trap": {
+     "reach_ft": 5
+    },
+    "triggers": [
+     {
+      "on": [
+       "enter"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "DEX",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "condition",
+          "condition": "restrained",
+          "applies_to": "target",
+          "duration": "until_removed",
+          "action_escape": {
+           "ability": "STR_OR_DEX",
+           "name": "Net"
+          }
+         },
+         {
+          "type": "bound_object",
+          "name": "Net",
+          "ac": "save_dc",
+          "hp": "2*cl",
+          "guards": [
+           "restrained"
+          ],
+          "applies_to": "target"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.trap.noose_snare": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 5,
+   "centered_on_self": false,
+   "blocks_by_cl": [
+    [
+     1,
+     4,
+     1
+    ],
+    [
+     5,
+     9,
+     2
+    ],
+    [
+     10,
+     14,
+     3
+    ],
+    [
+     15,
+     40,
+     4
+    ]
+   ],
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "5aba4d1988772d88068c57a06a6a7e249785073aa25fafc22c46c9c6d4f11c21": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "name": "Noose",
+    "duration": "one_minute",
+    "difficult": false,
+    "obscured": false,
+    "trap": {
+     "reach_ft": 5
+    },
+    "triggers": [
+     {
+      "on": [
+       "enter"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "DEX",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "condition",
+          "condition": "restrained",
+          "applies_to": "target",
+          "duration": "until_removed",
+          "action_escape": {
+           "ability": "STR_OR_DEX",
+           "name": "Noose"
+          },
+          "condition_label": "Noose: Restrained, cannot speak or breathe",
+          "condition_data": {
+           "rule": {
+            "silenced": true
+           }
+          }
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.trap.opportunist_reaction": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature sets off one of your traps",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "trap_triggered",
+    "where": {
+     "by": "self"
+    }
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "weapon",
+    "count": 1,
+    "on_hit": [],
+    "on_miss": []
+   }
+  ]
+ },
+ "tianxia.talent.trap.persistent_trap_deployment": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 24
+  },
+  "target": {
+   "kind": "self"
+  },
+  "effects": [
+   {
+    "type": "set_traps",
+    "count": 1,
+    "within_ft": 60,
+    "duration": {
+     "kind": "hours",
+     "amount": 24
+    }
+   }
+  ],
+  "preparation_time": "10 minutes"
+ },
+ "tianxia.talent.trap.razor_wire_snare": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TRAP_BASE_TRIPWIRE"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "zone",
+       "name": "Tripwire",
+       "duration": "one_minute",
+       "difficult": false,
+       "obscured": false,
+       "trap": {
+        "reach_ft": 5,
+        "stays": true,
+        "wary": true
+       },
+       "triggers": [
+        {
+         "on": [
+          "enter"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "DEX",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "condition",
+             "condition": "prone",
+             "applies_to": "target"
+            },
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice_by_cl": [
+              [
+               1,
+               4,
+               1,
+               6
+              ],
+              [
+               5,
+               10,
+               2,
+               6
+              ],
+              [
+               11,
+               16,
+               3,
+               6
+              ],
+              [
+               17,
+               40,
+               4,
+               6
+              ]
+             ],
+             "damage_types": [
+              "SLASHING"
+             ]
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.trap.remote_trigger_trigger_reaction_within_30_ft": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An enemy comes within 30 feet",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "enters_range",
+    "range_ft": 30
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "spring_trap"
+   }
+  ],
+  "answers": [
+   {
+    "name": "Remote Trigger: spoil its save",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An enemy within 30 feet makes a Dexterity save against your trap",
+     "trigger_reading": {
+      "kind": "creature_d20",
+      "rolls": [
+       "save"
+      ],
+      "save_abilities": [
+       "dex"
+      ],
+      "range_ft": 30,
+      "where": {
+       "of": [
+        "TRAP_BASE_DART_MECHANISM",
+        "TRAP_BASE_TRIPWIRE",
+        "tianxia.talent.trap.net_dart_or_snare",
+        "tianxia.talent.trap.noose_snare",
+        "tianxia.talent.trap.flash_trap_snare",
+        "tianxia.talent.trap.terrain_trap_snare",
+        "tianxia.talent.trap.alarm_trap_snare"
+       ]
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "save"
+      },
+      "on": "the save"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.trap.scripted_release": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TRAP_BASE_ACTIVATION_TRAP"
+    ],
+    "from_cl": 10,
+    "options": [
+     {
+      "label": "A technique you know",
+      "effects": [
+       {
+        "type": "zone",
+        "name": "Activation Trap",
+        "duration": "one_minute",
+        "trap": {
+         "reach_ft": 5,
+         "holds": {
+          "max_cp": 99,
+          "economies": [
+           "ACTION",
+           "BONUS_ACTION"
+          ]
+         }
+        },
+        "triggers": [
+         {
+          "on": [
+           "enter"
+          ],
+          "who": "hostile",
+          "effects": [
+           {
+            "type": "release_technique",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.trap.sneaky_trapper_trap_expert_trapper_s_recovery_reaction": {
+  "activation": {
+   "economy": "reaction",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "A creature fails its save against your trap or takes damage from it",
+   "trigger_reading": {
+    "kind": "trap_triggered",
+    "where": {
+     "by": "self",
+     "harmed": true,
+     "pool_below": {
+      "resource_id": "resource:core.martial_focus",
+      "than": 1
+     }
+    }
+   }
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "resource_id": "resource:core.martial_focus",
+    "flat": 1
+   }
+  ]
+ },
+ "tianxia.talent.trap.sovereign_mechanism_warfare": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.trap.sovereign_mechanism_warfare#heaven_net_battlefield": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.trap.net_dart_or_snare"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "zone",
+       "name": "Net",
+       "duration": "one_minute",
+       "difficult": {
+        "who": "hostile",
+        "flying": true
+       },
+       "obscured": false,
+       "trap": {
+        "reach_ft": 5
+       },
+       "triggers": [
+        {
+         "on": [
+          "enter"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "DEX",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "condition",
+             "condition": "restrained",
+             "applies_to": "target",
+             "duration": "until_removed",
+             "action_escape": {
+              "ability": "STR_OR_DEX",
+              "name": "Net"
+             },
+             "condition_data": {
+              "rule": {
+               "flight_suspended": true
+              }
+             }
+            },
+            {
+             "type": "bound_object",
+             "name": "Net",
+             "ac": "save_dc",
+             "hp": "2*cl",
+             "guards": [
+              "restrained"
+             ],
+             "applies_to": "target"
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.trap.sovereign_mechanism_warfare#hundred_mechanism_scripture": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "set_traps",
+    "count": 3,
+    "within_ft": 5
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.trap.sovereign_mechanism_warfare#the_route_was_chosen_already": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "any",
+    "limit": "once_per_scene",
+    "effects": [
+     {
+      "type": "set_traps",
+      "count": "pb",
+      "within_ft": 60
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.trap.sovereign_mechanism_warfare#trap_within_the_trap": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "trap_clicked",
+    "by": "self",
+    "effects": [
+     {
+      "type": "copy_trap"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.trap.springboard_catch": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "an ally within 10 feet of your Tripwire fails a Dexterity save against an area effect",
+   "trigger_reading": [
+    {
+     "kind": "creature_save_failed",
+     "where": {
+      "subject": [
+       "friend",
+       "near 10 tripwire"
+      ],
+      "area": true,
+      "forces_save": [
+       "DEX"
+      ]
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "teleport",
+    "applies_to": "target",
+    "distance_ft": 40,
+    "this_save": "escape_area"
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.trap.terrain_trap_snare": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 5,
+   "centered_on_self": false,
+   "blocks_by_cl": [
+    [
+     1,
+     4,
+     1
+    ],
+    [
+     5,
+     9,
+     2
+    ],
+    [
+     10,
+     14,
+     3
+    ],
+    [
+     15,
+     40,
+     4
+    ]
+   ]
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "Set it",
+    "effects": [
+     {
+      "type": "zone",
+      "name": "Terrain Trap",
+      "duration": "one_minute",
+      "difficult": false,
+      "obscured": false,
+      "trap": {
+       "reach_ft": 5
+      },
+      "triggers": [
+       {
+        "on": [
+         "enter"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "terrain_patch",
+          "name": "Wire and caltrops",
+          "difficult": "all",
+          "radius_ft": 10,
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "It bursts at once",
+    "effects": [
+     {
+      "type": "zone",
+      "name": "Wire and caltrops",
+      "shape": "sphere",
+      "size_ft": 10,
+      "blocks": 1,
+      "duration": "one_minute",
+      "difficult": "all",
+      "obscured": false
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.trap.thaumic_sink": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 5,
+   "centered_on_self": false,
+   "blocks_by_cl": [
+    [
+     1,
+     4,
+     1
+    ],
+    [
+     5,
+     9,
+     2
+    ],
+    [
+     10,
+     14,
+     3
+    ],
+    [
+     15,
+     40,
+     4
+    ]
+   ],
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "3d9a70ec843415f75c63e62069160c98d8b25d2951cd9a73954668508b649e72": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Antimagic Dart",
+    "effects": [
+     {
+      "type": "zone",
+      "name": "Antimagic Trap",
+      "duration": "one_minute",
+      "trap": {
+       "reach_ft": 90
+      },
+      "triggers": [
+       {
+        "on": [
+         "enter"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "attack",
+          "attack_kind": "cultivation_ranged",
+          "count": 1,
+          "on_hit": [
+           {
+            "type": "suppress_system",
+            "applies_to": "target",
+            "of": [
+             "all"
+            ],
+            "duration": "until_end_of_your_next_turn"
+           },
+           {
+            "type": "escape_option",
+            "guards": [
+             "system_sealed_all"
+            ],
+            "kind": "certain",
+            "name": "Pull out the Antimagic Dart"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Antimagic Field",
+    "effects": [
+     {
+      "type": "zone",
+      "name": "Antimagic Trap",
+      "duration": "one_minute",
+      "trap": {
+       "reach_ft": 5
+      },
+      "triggers": [
+       {
+        "on": [
+         "enter"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "zone",
+          "zone_spec": {
+           "name": "Antimagic Field",
+           "shape": "sphere",
+           "size_ft": 10,
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           },
+           "visual": {
+            "material": "void"
+           },
+           "triggers": [],
+           "inside": [
+            {
+             "id": "antimagic",
+             "who": "any",
+             "name": "Antimagic Field",
+             "rule": {
+              "no_cp_spend": true,
+              "no_cp_regain": true,
+              "bars_techniques": true,
+              "bars_features": [
+               "any"
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.trap.warning_trigger_trigger": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When you set a trap"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "version.trap.battle_trapper": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TRAP_BASE_DART_MECHANISM",
+     "TRAP_BASE_TRIPWIRE",
+     "tianxia.talent.trap.flash_trap_snare",
+     "tianxia.talent.trap.noose_snare",
+     "tianxia.talent.trap.terrain_trap_snare",
+     "tianxia.talent.trap.net_dart_or_snare",
+     "tianxia.talent.trap.alarm_trap_snare",
+     "TRAP_BASE_ACTIVATION_TRAP",
+     "tianxia.talent.trap.thaumic_sink"
+    ],
+    "set": {
+     "area": {
+      "needs_foe": true
+     }
+    }
+   }
+  ],
+  "version": {
+   "without": [
+    "TRAP_BASE_SET_TRAP"
+   ],
+   "brings": {
+    "tianxia.talent.trap.combat_rigging_launchers_chained_triggers#trap_wielder": 1
+   }
+  }
+ },
+ "version.trap.focused_trapper_darts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "never": [
+    "tianxia.talent.trap.alarm_trap_snare",
+    "tianxia.talent.trap.flash_trap_snare",
+    "tianxia.talent.trap.noose_snare",
+    "tianxia.talent.trap.razor_wire_snare",
+    "tianxia.talent.trap.terrain_trap_snare"
+   ],
+   "without": [
+    "TRAP_BASE_TRIPWIRE",
+    "TRAP_BASE_ACTIVATION_TRAP"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.trap.sneaky_trapper_trap_expert_trapper_s_recovery_reaction"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.trap.focused_trapper_snares": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "never": [
+    "TAL_TRAP_AIMED_SHOT",
+    "TAL_TRAP_BLUNT_DART",
+    "TAL_TRAP_DEADLY_DART"
+   ],
+   "without": [
+    "TRAP_BASE_DART_MECHANISM"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.trap.sneaky_trapper_trap_expert_trapper_s_recovery_reaction"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.trap.slow_worker": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TRAP_BASE_DART_MECHANISM",
+     "TRAP_BASE_TRIPWIRE",
+     "TRAP_BASE_ACTIVATION_TRAP"
+    ],
+    "needs": "unacted",
+    "numbers": {
+     "save_dc": 2
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.trap.persistent_trap_deployment"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

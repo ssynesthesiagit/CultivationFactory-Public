@@ -72,6 +72,9 @@ LASTING_KINDS = frozenset({
 _DISABLED = ("inert", "gm_only", "manual", "setting_only", "player_only")
 _NO_STOP: frozenset[str] = frozenset()
 _FRIENDLY_TARGETS = {"SELF", "ALLY_OR_SELF"}
+_SKILLS = ("Acrobatics", "Animal Handling", "Arcana", "Athletics", "Deception", "History", "Insight",
+           "Intimidation", "Investigation", "Medicine", "Nature", "Perception", "Performance", "Persuasion",
+           "Religion", "Sleight of Hand", "Stealth", "Survival")
 _ABILITY_CODES = {"STR", "DEX", "CON", "INT", "WIS", "CHA"}
 _ALLOWED_FORMULAS = {"pb", "cl", "half_pb", "double_pb", "triple_pb", "cl_x5",
                      "key_ability_modifier", "attack_ability_modifier", "none"}
@@ -142,7 +145,6 @@ def _condition_rule(effect: dict[str, Any]) -> dict[str, Any]:
 
 
 def _condition_value(effect: dict[str, Any], target_kind: str, rule: dict[str, Any]) -> int:
-    from factory_authoring.roll_targets import _SKILLS
 
     # These are executable flags. Presentation-only pill_tone/effect_kind and
     # the prose _rule do not demonstrate an implemented combat benefit.

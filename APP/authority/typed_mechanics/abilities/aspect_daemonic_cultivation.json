@@ -1,0 +1,5022 @@
+{
+ "TAL_DAEMONIC_CULTIVATION_DAEMONIC_AUGMENT": {
+  "activation": {
+   "economy": "special",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ],
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "stamina"
+    }
+   ],
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "devoured_essence"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "all_targets": true,
+   "any_aspect": true,
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "devoured_essence",
+      "amount": 1
+     }
+    ]
+   ],
+   "extra_cp": 1,
+   "limit": "once_per_turn",
+   "optional": true,
+   "scope": "any_aspect_technique",
+   "scope_kinds": [
+    "any_aspect_technique",
+    "any_attack"
+   ],
+   "when": "use",
+   "options": [
+    {
+     "label": "Add +PB damage",
+     "effects": [
+      {
+       "applies_to": "target",
+       "formula": "pb",
+       "type": "extra_damage",
+       "on_hit_bonus": null
+      }
+     ]
+    },
+    {
+     "label": "Impose Disadvantage on a Concentration save",
+     "effects": [
+      {
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "on": "a Concentration save caused by the hit",
+       "roll_target": {
+        "kind": "concentration",
+        "next": true,
+        "preview": {
+         "group": "a Concentration save caused by the hit",
+         "kind": "save"
+        }
+       },
+       "type": "disadvantage"
+      }
+     ]
+    },
+    {
+     "label": "Ignore ordinary Resistance",
+     "effects": [
+      {
+       "type": "ignore_resistance",
+       "applies_to": "target",
+       "damage_types": [
+        "necrotic",
+        "psychic",
+        "fire",
+        "poison",
+        "acid",
+        "force",
+        "bludgeoning",
+        "piercing",
+        "slashing"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Gain PB Temporary HP",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "TAL_DAEMONIC_CULTIVATION_DEMON_SEED": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ],
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "stamina"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "hit_riders": [
+     {
+      "attack_kinds": [
+       "any"
+      ],
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "damage_types": [
+         "necrotic",
+         "psychic",
+         "force"
+        ],
+        "dice": {
+         "count": 1,
+         "sides": 4
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          4
+         ],
+         [
+          5,
+          10,
+          1,
+          6
+         ],
+         [
+          11,
+          16,
+          1,
+          8
+         ],
+         [
+          17,
+          40,
+          1,
+          10
+         ]
+        ],
+        "on_hit_bonus": null
+       }
+      ],
+      "once_per_turn": true
+     }
+    ],
+    "name": "Demon Seed",
+    "rounds": 10,
+    "type": "stance"
+   },
+   {
+    "type": "temp_hp",
+    "applies_to": "self",
+    "dice": {
+     "bonus_formula": "key_ability_modifier"
+    },
+    "formula": "pb",
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "demon_seed",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "label": "Demon Seed"
+   }
+  ]
+ },
+ "TAL_DAEMONIC_CULTIVATION_DEVOUR_ESSENCE": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "Within range, a hostile creature drops to 0 HP, fails a save against your Daemonic talent, or suffers Frightened/exhaustion from your act.",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "any_drop_to_zero",
+     "range_ft": 30,
+     "where": {
+      "on": "enemy"
+     }
+    },
+    {
+     "kind": "creature_save_failed",
+     "range_ft": 30,
+     "where": {
+      "by": "self",
+      "aspects": [
+       "tianxia.aspect.daemonic_cultivation"
+      ]
+     }
+    }
+   ]
+  },
+  "cost": [],
+  "range": {
+   "feet": 30,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "remove_condition",
+    "applies_to": "self",
+    "condition": "state.essence_ready"
+   },
+   {
+    "type": "state",
+    "name": "essence_taken",
+    "applies_to": "self",
+    "duration": "until_end_of_current_turn",
+    "label": "Essence devoured"
+   },
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "resource_id": "resource:named.devoured_essence",
+    "flat": 1
+   },
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "by": "self",
+    "condition": "frightened",
+    "on": "enemy",
+    "within_ft": 30,
+    "unless": "essence_taken",
+    "effects": [
+     {
+      "type": "state",
+      "name": "essence_ready",
+      "applies_to": "self",
+      "duration": "until_end_of_current_turn",
+      "label": "Essence within reach"
+     },
+     {
+      "type": "target_reaction",
+      "applies_to": "self",
+      "options": [
+       {
+        "label": "Devour Essence",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "self",
+          "condition": "state.essence_ready"
+         },
+         {
+          "type": "state",
+          "name": "essence_taken",
+          "applies_to": "self",
+          "duration": "until_end_of_current_turn",
+          "label": "Essence devoured"
+         },
+         {
+          "type": "gain_resource",
+          "applies_to": "self",
+          "resource_id": "resource:named.devoured_essence",
+          "flat": 1
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "by": "self",
+    "condition": "exhaustion",
+    "on": "enemy",
+    "within_ft": 30,
+    "unless": "essence_taken",
+    "effects": [
+     {
+      "type": "state",
+      "name": "essence_ready",
+      "applies_to": "self",
+      "duration": "until_end_of_current_turn",
+      "label": "Essence within reach"
+     },
+     {
+      "type": "target_reaction",
+      "applies_to": "self",
+      "options": [
+       {
+        "label": "Devour Essence",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "self",
+          "condition": "state.essence_ready"
+         },
+         {
+          "type": "state",
+          "name": "essence_taken",
+          "applies_to": "self",
+          "duration": "until_end_of_current_turn",
+          "label": "Essence devoured"
+         },
+         {
+          "type": "gain_resource",
+          "applies_to": "self",
+          "resource_id": "resource:named.devoured_essence",
+          "flat": 1
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "on": "enemy",
+    "within_ft": 30,
+    "unless": "essence_taken",
+    "effects": [
+     {
+      "type": "state",
+      "name": "essence_ready",
+      "applies_to": "self",
+      "duration": "until_end_of_current_turn",
+      "label": "Essence within reach"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "by": "self",
+    "aspects": [
+     "tianxia.aspect.daemonic_cultivation"
+    ],
+    "on": "enemy",
+    "within_ft": 30,
+    "unless": "essence_taken",
+    "effects": [
+     {
+      "type": "state",
+      "name": "essence_ready",
+      "applies_to": "self",
+      "duration": "until_end_of_current_turn",
+      "label": "Essence within reach"
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "state": "essence_ready",
+    "name": "Devour Essence (Bonus Action)",
+    "economy": "bonus_action",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.essence_ready"
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.devoured_essence",
+      "flat": 1
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.a_mouth_behind_the_wound": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An enemy damages you while your Demon Seed is active",
+   "classification": {
+    "requires_resource": null
+   },
+   "trigger_reading": [
+    {
+     "kind": "damaged",
+     "where": {
+      "self": "demon_seed",
+      "by": "enemy"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    },
+    {
+     "resource": "devoured_essence",
+     "amount": 1,
+     "amount_max": 3,
+     "per_unit": {
+      "count": 4,
+      "sides": 10
+     }
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "self",
+    "dice": {
+     "count": 4,
+     "sides": 10
+    }
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark#black_claw_manifestation": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "requires_state": "demon_seed"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "special",
+   "amount": null,
+   "concentration": false,
+   "text": "While Demon Seed is active"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "black_claws",
+    "label": "Black-Claw Manifestation: your Unarmed Strikes may deal Slashing, Piercing, Necrotic or Force damage",
+    "applies_to": "self",
+    "duration": "until_removed",
+    "unarmed_types": [
+     "slashing",
+     "piercing",
+     "necrotic",
+     "force"
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Black-Claw Manifestation",
+      "count": 1,
+      "options": [
+       {
+        "label": "Gain Temporary Hit Points",
+        "effects": [
+         {
+          "type": "temp_hp",
+          "applies_to": "self",
+          "formula": "pb"
+         }
+        ]
+       },
+       {
+        "label": "Shift 5 feet",
+        "effects": [
+         {
+          "type": "rider_step",
+          "distance_ft": 5,
+          "no_oa": true,
+          "label": "Black-Claw Manifestation"
+         }
+        ]
+       }
+      ],
+      "allow_decline": true
+     }
+    ],
+    "of": [
+     "unarmed"
+    ],
+    "limit": "once_per_turn",
+    "while": "black_claws"
+   },
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.black_claws"
+     }
+    ],
+    "on": "self",
+    "condition": "state.demon_seed"
+   }
+  ],
+  "options": [],
+  "target": {
+   "kind": "self"
+  }
+ },
+ "tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark#demon_mark": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null,
+   "requires_state": "demon_seed"
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ],
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "devoured_essence"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "applies_to": "target",
+      "deferred": true,
+      "duration": "one_minute",
+      "formula": "pb",
+      "on_hit_bonus": {
+       "attach_to_attack": false,
+       "bound": true,
+       "clause": " it",
+       "limit": "once_per_turn",
+       "named": false,
+       "trigger": "damage"
+      },
+      "type": "extra_damage"
+     },
+     {
+      "applies_to": "self",
+      "deferred": true,
+      "evidence": "gain 1 Devoured Essence when it drops to 0 HP",
+      "flat": 1,
+      "formula": "none",
+      "type": "gain_resource",
+      "resource_id": "resource:named.devoured_essence"
+     },
+     {
+      "applies_to": "target",
+      "distance_ft": 60,
+      "duration": "one_minute",
+      "on": "Hide within 60 ft",
+      "roll_target": {
+       "kind": "check",
+       "next": false,
+       "checks": [
+        "Stealth"
+       ]
+      },
+      "type": "disadvantage"
+     },
+     {
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      },
+      "mark": "Demon Mark",
+      "type": "mark"
+     }
+    ],
+    "on_success": [],
+    "type": "save"
+   }
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark#dread_appetite": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null,
+   "needs_target": "not marked dread appetite immunity",
+   "requires_state": "demon_seed"
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ],
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "devoured_essence"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "if_target_state",
+      "applies_to": "target",
+      "conditions": [
+       "frightened"
+      ],
+      "effects": [
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -10,
+        "duration": "until_end_of_your_next_turn"
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "condition",
+        "condition": "frightened",
+        "applies_to": "target",
+        "duration": "until_end_of_your_next_turn"
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "mark",
+      "mark": "Dread Appetite immunity",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      }
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.daemonic_cultivation.black_sun_over_the_dantian_corrupt_the_righteous_law": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.daemonic_cultivation.black_sun_over_the_dantian_corrupt_the_righteous_law#black_sun_over_the_dantian": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "requires_state": "demon_seed"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "devoured_essence",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "no_cp_regain",
+      "duration": "until_end_of_your_next_turn"
+     },
+     {
+      "type": "mark",
+      "mark": "Black Sun",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "mark",
+      "mark": "Dimmed Dantian",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "paid",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Black Sun",
+      "applies_to": "target"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "psychic",
+       "necrotic"
+      ],
+      "dice": {
+       "count": 4,
+       "sides": 8
+      },
+      "duration": "instant"
+     }
+    ],
+    "watcher": "any_creature",
+    "mark": "Black Sun",
+    "spent": [
+     "resource:core.qi",
+     "resource:core.stamina",
+     "resource:core.resonance"
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "paid",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Dimmed Dantian",
+      "applies_to": "target"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "psychic",
+       "necrotic"
+      ],
+      "formula": "pb"
+     }
+    ],
+    "watcher": "any_creature",
+    "mark": "Dimmed Dantian",
+    "spent": [
+     "resource:core.qi",
+     "resource:core.stamina",
+     "resource:core.resonance"
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.black_sun_over_the_dantian_corrupt_the_righteous_law#corrupt_the_righteous_law": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "A foe within 60 feet heals, gains Temporary Hit Points, ends a condition or raises a Barrier",
+   "trigger_events": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "healed",
+     "range_ft": 60,
+     "where": {
+      "on": "enemy"
+     }
+    },
+    {
+     "kind": "temp_hp_gained",
+     "range_ft": 60,
+     "where": {
+      "on": "enemy"
+     }
+    },
+    {
+     "kind": "technique_used",
+     "range_ft": 60,
+     "where": {
+      "by": "enemy",
+      "carries": [
+       "cure"
+      ]
+     }
+    },
+    {
+     "kind": "area_made",
+     "range_ft": 60,
+     "where": {
+      "by": "enemy",
+      "walled": true
+     }
+    }
+   ],
+   "requires_state": "demon_seed"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "devoured_essence",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Cut the healing",
+    "answers": [
+     "healed"
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "healing_reduction",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "formula": "pb",
+        "pending_gain": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Cut the Temporary Hit Points",
+    "answers": [
+     "temp_hp_gained"
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "healing_reduction",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "formula": "pb",
+        "pending_gain": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "The condition stays",
+    "answers": [
+     "technique_used"
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "law_corrupted",
+        "applies_to": "target",
+        "duration": "until_end_of_current_turn",
+        "condition_data": {
+         "label": "Corrupted law: the next condition it tries to end stays",
+         "rule": {
+          "removal_denied": true
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Weaken the Barrier",
+    "answers": [
+     "area_made"
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "weaken_barrier",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.bloodless_devouring_borrow_the_monster_s_shape_black_merit_smile": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.daemonic_cultivation.bloodless_devouring_borrow_the_monster_s_shape_black_merit_smile#black_merit_smile": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.daemonic_cultivation.bloodless_devouring_borrow_the_monster_s_shape_black_merit_smile#bloodless_devouring": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "when damaging a Bloodied foe",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "own_hit",
+    "where": {
+     "subject": "bloodied"
+    }
+   },
+   "requires_state": "demon_seed"
+  },
+  "cost": [
+   [
+    {
+     "resource": "devoured_essence",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_turn",
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "ability": "none",
+    "applies_to": "self",
+    "condition": "none",
+    "damage_types": [],
+    "distance_ft": 0,
+    "duration": "instant",
+    "flat": 0,
+    "formula": "key_ability_modifier",
+    "on": "",
+    "type": "healing"
+   },
+   {
+    "type": "gain_resource",
+    "resource_id": "cp",
+    "ability": "none",
+    "applies_to": "self",
+    "condition": "none",
+    "damage_types": [],
+    "distance_ft": 0,
+    "duration": "instant",
+    "flat": 1,
+    "formula": "none",
+    "on": ""
+   },
+   {
+    "ability": "none",
+    "applies_to": "self",
+    "condition": "none",
+    "damage_types": [],
+    "distance_ft": 0,
+    "duration": "instant",
+    "flat": 0,
+    "formula": "pb",
+    "on": "",
+    "type": "temp_hp"
+   },
+   {
+    "dice": null,
+    "formula": "text:twice your proficiency bonus",
+    "type": "temp_hp"
+   },
+   {
+    "type": "if_creature_kind",
+    "kinds": [
+     "daemonic",
+     "fiend",
+     "undead",
+     "possessing spirit"
+    ],
+    "effects": []
+   }
+  ],
+  "options": [
+   {
+    "label": "Regain HP",
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "self",
+      "formula": "key_ability_modifier",
+      "dice": {
+       "bonus_formula": "pb"
+      },
+      "flat": 0
+     }
+    ]
+   },
+   {
+    "label": "Regain CP",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "flat": 1,
+      "resource_id": "cp"
+     }
+    ]
+   },
+   {
+    "label": "Gain Temporary HP",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "pb",
+      "dice": {
+       "bonus_formula": "pb"
+      },
+      "flat": 0
+     }
+    ]
+   },
+   {
+    "label": "Reduce Corruption",
+    "effects": [
+     {
+      "type": "if_creature_kind",
+      "kinds": [
+       "daemonic",
+       "fiend",
+       "undead",
+       "possessing spirit"
+      ],
+      "effects": [
+       {
+        "type": "spend_resource",
+        "resource_id": "resource:named.corruption",
+        "applies_to": "self",
+        "flat": 1
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.bloodless_devouring_borrow_the_monster_s_shape_black_merit_smile#borrow_the_monster_s_shape": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "after devouring a beast/monstrosity/fiend"
+  },
+  "cost": [],
+  "use_limit": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "poison"
+      ],
+      "formula": "pb",
+      "on_hit_bonus": null
+     }
+    ],
+    "limit": "once_per_turn",
+    "while": "monster_venom"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_DAEMONIC_CULTIVATION_DEVOUR_ESSENCE",
+     "tianxia.talent.daemonic_cultivation.bloodless_devouring_borrow_the_monster_s_shape_black_merit_smile#bloodless_devouring"
+    ],
+    "effects": [
+     {
+      "type": "if_creature_kind",
+      "kinds": [
+       "beast",
+       "monstrosity",
+       "fiend"
+      ],
+      "effects": [
+       {
+        "type": "choose_effects",
+        "name": "Borrow the Monster's Shape",
+        "count": 1,
+        "options": [
+         {
+          "label": "Climb at half Speed",
+          "effects": [
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "monster_shape"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_swim"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_eyes"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_nose"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_venom"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_horns"
+           },
+           {
+            "type": "condition",
+            "condition": "monster_shape",
+            "applies_to": "self",
+            "duration": "until_long_rest",
+            "condition_data": {
+             "label": "Borrow the Monster's Shape: Climb Speed equal to half your Speed",
+             "climb_speed_ft": "half_walk"
+            }
+           }
+          ]
+         },
+         {
+          "label": "Swim at half Speed",
+          "effects": [
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "monster_shape"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_climb"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_eyes"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_nose"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_venom"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_horns"
+           },
+           {
+            "type": "condition",
+            "condition": "monster_shape",
+            "applies_to": "self",
+            "duration": "until_long_rest",
+            "condition_data": {
+             "label": "Borrow the Monster's Shape: Swim Speed equal to half your Speed",
+             "swim_speed_ft": "half_walk"
+            }
+           }
+          ]
+         },
+         {
+          "label": "+1 AC without armor",
+          "effects": [
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "monster_shape"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_climb"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_swim"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_eyes"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_nose"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_venom"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_horns"
+           },
+           {
+            "type": "if_target_state",
+            "states": [
+             "not armored"
+            ],
+            "effects": [
+             {
+              "type": "condition",
+              "condition": "monster_shape",
+              "applies_to": "self",
+              "duration": "until_long_rest",
+              "condition_data": {
+               "label": "Borrow the Monster's Shape: +1 AC without armor",
+               "ac": 1
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "label": "Darkvision 60 feet",
+          "effects": [
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "monster_shape"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_climb"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_swim"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_nose"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_venom"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_horns"
+           },
+           {
+            "type": "state",
+            "name": "monster_eyes",
+            "label": "Borrow the Monster's Shape: Darkvision 60 feet",
+            "applies_to": "self",
+            "duration": "until_long_rest"
+           },
+           {
+            "type": "gain_sense",
+            "applies_to": "self",
+            "sense": "darkvision",
+            "range_ft": 60,
+            "requires_condition": "condition:typed.state.monster_eyes"
+           }
+          ]
+         },
+         {
+          "label": "Keen Smell",
+          "effects": [
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "monster_shape"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_climb"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_swim"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_eyes"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_venom"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_horns"
+           },
+           {
+            "type": "condition",
+            "condition": "monster_shape",
+            "applies_to": "self",
+            "duration": "until_long_rest",
+            "condition_data": {
+             "label": "Keen Smell",
+             "rule": {
+              "check_mode": {
+               "Perception": "ADVANTAGE"
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "label": "Venom glands: Poison damage once per turn",
+          "effects": [
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "monster_shape"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_climb"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_swim"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_eyes"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_nose"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_horns"
+           },
+           {
+            "type": "state",
+            "name": "monster_venom",
+            "label": "Borrow the Monster's Shape: your proficiency bonus as Poison damage once per turn on a hit",
+            "applies_to": "self",
+            "duration": "until_long_rest"
+           }
+          ]
+         },
+         {
+          "label": "Horns or fangs: a larger unarmed die",
+          "effects": [
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "monster_shape"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_climb"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_swim"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_eyes"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_nose"
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.monster_venom"
+           },
+           {
+            "type": "state",
+            "name": "monster_horns",
+            "label": "Borrow the Monster's Shape: your unarmed die is one step larger, up to a d10",
+            "applies_to": "self",
+            "duration": "until_long_rest",
+            "unarmed_step_to": 10
+           }
+          ]
+         }
+        ],
+        "allow_decline": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.consume_fear_profane_breakthrough_pressure_demon_court_retainer": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.daemonic_cultivation.consume_fear_profane_breakthrough_pressure_demon_court_retainer#consume_fear_refine_command": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "min_cl": 5,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark#dread_appetite"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "resource:named.devoured_essence",
+         "flat": 1
+        },
+        {
+         "type": "if_target_state",
+         "applies_to": "target",
+         "conditions": [
+          "frightened"
+         ],
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -10,
+           "duration": "until_end_of_your_next_turn"
+          },
+          {
+           "type": "choose_effects",
+           "name": "Consume Fear",
+           "count": 1,
+           "options": [
+            {
+             "label": "Strip its Reactions",
+             "effects": [
+              {
+               "type": "reaction_denied",
+               "applies_to": "target",
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Force it to drop an item",
+             "effects": [
+              {
+               "type": "save",
+               "applies_to": "target",
+               "ability": "str",
+               "dc": "technique_save_dc",
+               "on_fail": [
+                {
+                 "type": "drop_item",
+                 "applies_to": "target"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": "Bar it from an ally",
+             "effects": [
+              {
+               "type": "movement_bar",
+               "applies_to": "target",
+               "avoid": "ally",
+               "duration": "until_end_of_your_next_turn"
+              }
+             ]
+            },
+            {
+             "label": "Move 10 feet freely",
+             "effects": [
+              {
+               "type": "movement",
+               "mode": "move",
+               "applies_to": "self",
+               "distance_ft": 10,
+               "no_opportunity_attacks": true
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "otherwise": [
+          {
+           "type": "condition",
+           "condition": "frightened",
+           "applies_to": "target",
+           "duration": "until_end_of_your_next_turn"
+          }
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "mark",
+         "mark": "Dread Appetite immunity",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_removed"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.consume_fear_profane_breakthrough_pressure_demon_court_retainer#demon_court_retainer": {
+  "activation": {
+   "economy": "no_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "You drop a creature to 0 Hit Points",
+   "trigger_reading": {
+    "kind": "own_kill"
+   },
+   "trigger_events": null,
+   "requires_state": "demon_seed"
+  },
+  "cost": [
+   [
+    {
+     "resource": "devoured_essence",
+     "amount": 2
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "demon_echo",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "label": "Demonic echo: one Bonus Action"
+   }
+  ],
+  "free": true,
+  "prerequisite": "CL 5+",
+  "while_active": [
+   {
+    "state": "demon_echo",
+    "name": "Demon Court Retainer: Help",
+    "economy": "bonus_action",
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "ally",
+      "on": "the next attack roll or check it helps with",
+      "duration": "until_start_of_your_next_turn",
+      "roll_target": {
+       "kind": "attack",
+       "next": true
+      }
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.demon_echo"
+     }
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "kind": "ally",
+     "count": 1
+    }
+   },
+   {
+    "state": "demon_echo",
+    "name": "Demon Court Retainer: menace",
+    "economy": "bonus_action",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "frightened",
+        "duration": "until_end_of_your_next_turn"
+       }
+      ]
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.demon_echo"
+     }
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "kind": "creature",
+     "count": 1
+    }
+   },
+   {
+    "state": "demon_echo",
+    "name": "Demon Court Retainer: strike",
+    "economy": "bonus_action",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "necrotic"
+      ],
+      "dice": {
+       "count": 2,
+       "sides": 6
+      }
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.demon_echo"
+     }
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "kind": "creature",
+     "count": 1
+    }
+   }
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.consume_fear_profane_breakthrough_pressure_demon_court_retainer#profane_breakthrough_pressure": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.daemonic_cultivation.demon_emperor_incarnation_sovereign_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "requires_state": "demon_seed"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "devoured_essence",
+     "amount": 15,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing",
+     "necrotic",
+     "psychic",
+     "poison"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "on": "saving throws against Frightened, Charmed, Poisoned, Grappled, and Restrained",
+    "duration": "one_minute",
+    "roll_target": {
+     "kind": "save",
+     "against": [
+      "charmed",
+      "frightened",
+      "grappled",
+      "poisoned",
+      "restrained"
+     ],
+     "preview": {
+      "kind": "save",
+      "group": "saving throws against Frightened, Charmed, Poisoned, Grappled, and Restrained"
+     }
+    }
+   },
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": 60,
+    "hover": true,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "state",
+    "name": "demon_emperor_incarnation",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "label": "Demon Emperor Incarnation",
+    "on_expire": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.corruption",
+      "flat": 1
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "while": "demon_emperor_incarnation",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.devoured_essence",
+      "flat": 1
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "on": "enemy",
+    "limit": "once_per_turn",
+    "while": "demon_emperor_incarnation",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Daemonic Augment",
+      "count": 1,
+      "options": [
+       {
+        "label": "Add +PB damage",
+        "effects": [
+         {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "formula": "pb",
+          "inherit_damage_type": true,
+          "on_hit_bonus": null
+         }
+        ]
+       },
+       {
+        "label": "Impose Disadvantage on a Concentration save",
+        "effects": [
+         {
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "on": "a Concentration save caused by the hit",
+          "roll_target": {
+           "kind": "concentration",
+           "next": true,
+           "preview": {
+            "group": "a Concentration save caused by the hit",
+            "kind": "save"
+           }
+          },
+          "type": "disadvantage"
+         }
+        ]
+       },
+       {
+        "label": "Gain PB Temporary HP",
+        "effects": [
+         {
+          "type": "temp_hp",
+          "applies_to": "self",
+          "formula": "pb"
+         }
+        ]
+       }
+      ],
+      "result": "is hit"
+     },
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 10
+      },
+      "inherit_damage_type": true,
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.demon_shadow_step_thousand_hunger_adaptation_mutant": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.daemonic_cultivation.demon_shadow_step_thousand_hunger_adaptation_mutant#demon_shadow_step": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "requires_state": "demon_seed"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "devoured_essence",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "until_end_of_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "teleport",
+    "applies_to": "self",
+    "distance_ft": 30,
+    "where": "next_to:marked Demon Mark,frightened,bloodied"
+   },
+   {
+    "type": "state",
+    "name": "shadow_step",
+    "applies_to": "self",
+    "duration": "until_end_of_current_turn",
+    "label": "Demon-Shadow Step: next melee hit"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "on": "enemy",
+    "melee": true,
+    "while": "shadow_step",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.shadow_step"
+     },
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "necrotic",
+       "psychic"
+      ],
+      "formula": "pb",
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.demon_shadow_step_thousand_hunger_adaptation_mutant#thousand_hunger_adaptation": {
+  "activation": {
+   "economy": "no_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "You take Acid, Cold, Fire, Lightning, Necrotic, Poison, Psychic, Radiant, Thunder, or Force damage",
+   "trigger_events": null,
+   "trigger_reading": {
+    "kind": "damaged",
+    "where": {
+     "types": [
+      "acid",
+      "cold",
+      "fire",
+      "force",
+      "lightning",
+      "necrotic",
+      "poison",
+      "psychic",
+      "radiant",
+      "thunder"
+     ]
+    }
+   },
+   "requires_state": "demon_seed"
+  },
+  "cost": [
+   [
+    {
+     "resource": "devoured_essence",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "$triggering_type"
+    ],
+    "duration": "until_start_of_your_next_turn"
+   }
+  ],
+  "free": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.daemonic_cultivation.demon_shadow_step_thousand_hunger_adaptation_mutant#thousand_hunger_adaptation"
+    ],
+    "from_cl": 11,
+    "set": {
+     "effects": [
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "$triggering_type"
+       ],
+       "duration": "until_end_of_your_next_turn"
+      }
+     ]
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.daemonic_cultivation.demon_shadow_step_thousand_hunger_adaptation_mutant#thousand_hunger_adaptation"
+    ],
+    "from_cl": 17,
+    "set": {
+     "effects": [
+      {
+       "type": "resistance",
+       "applies_to": "self",
+       "damage_types": [
+        "$triggering_type"
+       ],
+       "duration": "until_end_of_your_next_turn"
+      },
+      {
+       "type": "stance",
+       "name": "Thousand-Hunger Adaptation",
+       "rounds": 10,
+       "hit_riders": [
+        {
+         "attack_kinds": [
+          "any"
+         ],
+         "once_per_turn": true,
+         "label": "Thousand-Hunger Adaptation",
+         "effects": [
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "damage_types": [
+            "$triggering_type"
+           ],
+           "dice": {
+            "count": 2,
+            "sides": 6
+           },
+           "on_hit_bonus": null
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "stance.thousand_hunger_adaptation"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.demon_skin_reinforcement_mutant_seed": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "You take damage while Demon Seed is active",
+   "requirement": null,
+   "classification": {
+    "kinds": [
+     "damaged"
+    ],
+    "requires_resource": null
+   },
+   "trigger_events": null,
+   "trigger_reading": {
+    "kind": "damaged",
+    "where": {
+     "while": "demon_seed"
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ],
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "stamina"
+    }
+   ],
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "devoured_essence"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "self",
+    "dice": {
+     "count": 1,
+     "sides": 10
+    },
+    "formula": "key_ability_modifier",
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      10
+     ],
+     [
+      5,
+      9,
+      2,
+      10
+     ],
+     [
+      10,
+      14,
+      3,
+      10
+     ],
+     [
+      15,
+      40,
+      4,
+      10
+     ]
+    ]
+   },
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "resource_id": "resource:named.devoured_essence",
+    "flat": 1,
+    "only_if_zero": true
+   }
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.demon_sovereign_aura_domain_tyrant": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "requires_state": "demon_seed"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 7,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "devoured_essence",
+     "amount": 7,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "1c6b6d4818610d6d7f1eecfbbbeb67a10eaa007a0473961785189742cfc2ec0d": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 30,
+    "duration": "concentration",
+    "follows_owner": true,
+    "inside": [
+     {
+      "id": "demon_sovereign",
+      "who": "ally",
+      "name": "Demon Sovereign Aura",
+      "rule": {
+       "save_against": {
+        "mode": "ADVANTAGE",
+        "against": [
+         "frightened"
+        ]
+       }
+      },
+      "reading": "Allies inside have Advantage on saves against Frightened."
+     }
+    ],
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "necrotic",
+           "psychic"
+          ],
+          "dice": {
+           "count": 3,
+           "sides": 8
+          }
+         },
+         {
+          "type": "ongoing",
+          "condition": "sovereign_dread",
+          "applies_to": "target",
+          "condition_label": "Demon Sovereign Aura: Disadvantage on saves against Daemonic talents",
+          "duration": "until_start_of_your_next_turn",
+          "rule": {
+           "save_against": {
+            "mode": "DISADVANTAGE",
+            "of_source": true,
+            "aspect": "tianxia.aspect.daemonic_cultivation"
+           }
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "on": [
+       "start"
+      ],
+      "who": "ally",
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "pb"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.demonic_technique_theft_parasite": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger_events": [
+    {
+     "kind": "technique_used",
+     "range_ft": 60
+    }
+   ],
+   "trigger_qualifiers": {
+    "includes_self": false,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": null,
+    "reactor_hears": false,
+    "requires_resource": null,
+    "requires_zone_los": null
+   },
+   "requires_state": "demon_seed"
+  },
+  "cost": [
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ],
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "devoured_essence"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "actor_check": {
+     "kind": "cultivation",
+     "label": "Cultivation Check"
+    },
+    "target_check": {
+     "kind": "dc",
+     "basis": "save_dc",
+     "label": "the caster's Save DC"
+    },
+    "on_success": [
+     {
+      "type": "choose_effects",
+      "name": "Demonic Technique Theft",
+      "count": 1,
+      "options": [
+       {
+        "label": "Resistance to its damage type",
+        "effects": [
+         {
+          "type": "resistance",
+          "applies_to": "self",
+          "damage_types": [
+           "$triggering_type"
+          ],
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Add 1d8 of its element to your next hit",
+        "effects": [
+         {
+          "type": "stance",
+          "name": "Stolen Echo",
+          "rounds": 2,
+          "hit_riders": [
+           {
+            "attack_kinds": [
+             "any"
+            ],
+            "once_per_turn": true,
+            "label": "Demonic Technique Theft",
+            "effects": [
+             {
+              "type": "extra_damage",
+              "applies_to": "target",
+              "damage_types": [
+               "$triggering_type"
+              ],
+              "dice": {
+               "count": 1,
+               "sides": 8
+              },
+              "on_hit_bonus": null
+             },
+             {
+              "type": "remove_condition",
+              "applies_to": "self",
+              "condition": "stance.stolen_echo"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Step 15 feet",
+        "effects": [
+         {
+          "type": "rider_step",
+          "applies_to": "self",
+          "distance_ft": 15
+         }
+        ]
+       }
+      ],
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.devour_the_scripture_fragment_demon_bone_regeneration": {
+  "activation": {
+   "economy": "no_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "At the start of your turn",
+   "trigger_reading": {
+    "kind": "own_turn_start",
+    "where": {
+     "while": "demon_seed",
+     "self": "wounded"
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "devoured_essence",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "healing",
+    "applies_to": "self",
+    "dice": {
+     "count": 1,
+     "sides": 8
+    },
+    "formula": "key_ability_modifier"
+   }
+  ],
+  "free": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.daemonic_cultivation.demonic_technique_theft_parasite"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "contest_against",
+       "applies_to": "target",
+       "actor_check": {
+        "kind": "cultivation",
+        "label": "Cultivation Check"
+       },
+       "target_check": {
+        "kind": "dc",
+        "basis": "save_dc",
+        "label": "the caster's Save DC"
+       },
+       "on_success": [
+        {
+         "type": "choose_effects",
+         "name": "Demonic Technique Theft",
+         "count": 1,
+         "options": [
+          {
+           "label": "Resistance to its damage type",
+           "effects": [
+            {
+             "type": "resistance",
+             "applies_to": "self",
+             "damage_types": [
+              "$triggering_type"
+             ],
+             "duration": "until_end_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "Add 1d8 of its element to your next hit",
+           "effects": [
+            {
+             "type": "stance",
+             "name": "Stolen Echo",
+             "rounds": 2,
+             "hit_riders": [
+              {
+               "attack_kinds": [
+                "any"
+               ],
+               "once_per_turn": true,
+               "label": "Demonic Technique Theft",
+               "effects": [
+                {
+                 "type": "extra_damage",
+                 "applies_to": "target",
+                 "damage_types": [
+                  "$triggering_type"
+                 ],
+                 "dice": {
+                  "count": 1,
+                  "sides": 8
+                 },
+                 "on_hit_bonus": null
+                },
+                {
+                 "type": "remove_condition",
+                 "applies_to": "self",
+                 "condition": "stance.stolen_echo"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Step 15 feet",
+           "effects": [
+            {
+             "type": "rider_step",
+             "applies_to": "self",
+             "distance_ft": 15
+            }
+           ]
+          },
+          {
+           "label": "Devour the Scripture Fragment: use the technique yourself once",
+           "cost": [
+            [
+             {
+              "resource": "devoured_essence",
+              "amount": 3
+             }
+            ]
+           ],
+           "effects": [
+            {
+             "type": "gain_resource",
+             "applies_to": "self",
+             "resource_id": "resource:named.corruption",
+             "flat": 1
+            },
+            {
+             "type": "take_ability",
+             "applies_to": "self",
+             "duration": "until_end_of_your_next_turn"
+            }
+           ]
+          }
+         ],
+         "applies_to": "self"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.heaven_spiting_recovery_hunger": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "Drop to 0 HP",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "drop_to_zero",
+     "where": {
+      "while": "demon_seed"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "devoured_essence",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "hold_at_1hp",
+    "applies_to": "self",
+    "keep": 1
+   },
+   {
+    "type": "temp_hp",
+    "applies_to": "self",
+    "dice": null,
+    "flat": 0,
+    "formula": "double_pb",
+    "duration": "instant"
+   },
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "flat": 1,
+    "formula": "none",
+    "duration": "instant",
+    "resource_id": "resource:named.corruption"
+   },
+   {
+    "type": "remove_condition",
+    "condition": "prone",
+    "applies_to": "self"
+   }
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.hunger_refining_breath_hunger": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "requires_state": "demon_seed"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "special",
+   "feet": null,
+   "text": "30-foot cone"
+  },
+  "area": {
+   "shape": "cone",
+   "size_ft": 30,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "371017f61b8d84ed33ddc2cd4840365664b07efa7244daec8028583ab9100a17": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "rider_defeats",
+    "effects": [
+     {
+      "type": "save",
+      "recipient_text": "Creatures in the cone make Constitution saving throws.",
+      "applies_to": "creatures_in_area",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "creatures_in_area",
+        "dice": {
+         "count": 2,
+         "sides": 6
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          2,
+          6
+         ],
+         [
+          5,
+          10,
+          3,
+          6
+         ],
+         [
+          11,
+          16,
+          5,
+          6
+         ],
+         [
+          17,
+          40,
+          7,
+          6
+         ]
+        ],
+        "damage_types": [
+         "necrotic",
+         "poison"
+        ]
+       },
+       {
+        "roll_target": {
+         "kind": "save",
+         "next": true
+        },
+        "type": "disadvantage",
+        "applies_to": "target",
+        "on": "the next saving throw made before the end of your next turn",
+        "duration": "until_end_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.inner_demon_incarnation_seed_mutant": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "devoured_essence",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "hit_riders": [
+     {
+      "attack_kinds": [
+       "any"
+      ],
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "damage_types": [
+         "necrotic",
+         "psychic",
+         "force"
+        ],
+        "dice": {
+         "count": 1,
+         "sides": 4
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          4
+         ],
+         [
+          5,
+          10,
+          1,
+          6
+         ],
+         [
+          11,
+          16,
+          1,
+          8
+         ],
+         [
+          17,
+          40,
+          1,
+          10
+         ]
+        ],
+        "on_hit_bonus": null
+       }
+      ],
+      "once_per_turn": true
+     }
+    ],
+    "name": "Demon Seed",
+    "rounds": 10,
+    "type": "stance"
+   },
+   {
+    "type": "temp_hp",
+    "applies_to": "self",
+    "dice": {
+     "bonus_formula": "key_ability_modifier"
+    },
+    "formula": "pb",
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "demon_seed",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "label": "Demon Seed"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "necrotic",
+     "psychic"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "condition",
+    "applies_to": "self",
+    "condition": "travel_speed",
+    "duration": "one_minute",
+    "condition_data": {
+     "fly_speed_ft": "walk",
+     "label": "Inner Demon Incarnation: Fly Speed equal to your walking Speed"
+    }
+   },
+   {
+    "type": "state",
+    "name": "inner_demon",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "label": "Inner Demon Incarnation",
+    "on_expire": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.corruption",
+      "flat": 1
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger": "A second Daemonic Augment this turn, on a different hit",
+     "trigger_events": null,
+     "modifies": null,
+     "trigger_reading": {
+      "kind": "own_hit",
+      "where": {
+       "while": "inner_demon",
+       "on": "enemy"
+      }
+     }
+    },
+    "free": true,
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ],
+     [
+      {
+       "resource": "stamina",
+       "amount": 1
+      }
+     ],
+     [
+      {
+       "resource": "devoured_essence",
+       "amount": 1
+      }
+     ]
+    ],
+    "use_limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Daemonic Augment",
+      "count": 1,
+      "options": [
+       {
+        "label": "Add +PB damage",
+        "effects": [
+         {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "formula": "pb",
+          "inherit_damage_type": true,
+          "on_hit_bonus": null
+         }
+        ]
+       },
+       {
+        "label": "Impose Disadvantage on a Concentration save",
+        "effects": [
+         {
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "on": "a Concentration save caused by the hit",
+          "roll_target": {
+           "kind": "concentration",
+           "next": true,
+           "preview": {
+            "group": "a Concentration save caused by the hit",
+            "kind": "save"
+           }
+          },
+          "type": "disadvantage"
+         }
+        ]
+       },
+       {
+        "label": "Gain PB Temporary HP",
+        "effects": [
+         {
+          "type": "temp_hp",
+          "applies_to": "self",
+          "formula": "pb"
+         }
+        ]
+       }
+      ],
+      "result": "is hit"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.parasite_meridian_needle_parasite": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null,
+   "requires_state": "demon_seed"
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ],
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "stamina"
+    }
+   ],
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "devoured_essence"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "Weapon attack",
+    "range": {
+     "kind": "reach",
+     "feet": 5
+    },
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "weapon",
+      "strike_with": "weapon",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "weapon_damage": true
+       },
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "rider_menu",
+          "id": "needle_parasite",
+          "count": 1,
+          "label": "Meridian Needle: choose one effect",
+          "options": [
+           {
+            "id": "healing",
+            "label": "It cannot regain Hit Points",
+            "effects": [
+             {
+              "type": "ongoing",
+              "condition": "needle_healing",
+              "condition_label": "Meridian Needle: no healing",
+              "applies_to": "target",
+              "duration": "until_start_of_your_next_turn",
+              "rule": {
+               "healing_denied": true
+              }
+             }
+            ]
+           },
+           {
+            "id": "focus",
+            "label": "Disadvantage on its next Concentration save",
+            "effects": [
+             {
+              "type": "ongoing",
+              "condition": "needle_focus",
+              "condition_label": "Meridian Needle: Concentration",
+              "applies_to": "target",
+              "duration": "until_start_of_your_next_turn",
+              "rule": {
+               "save_against": {
+                "mode": "DISADVANTAGE",
+                "against": [
+                 "concentration"
+                ],
+                "abilities": [],
+                "next": true
+               }
+              }
+             }
+            ]
+           },
+           {
+            "id": "speed",
+            "label": "Its Speed drops by 10 feet",
+            "effects": [
+             {
+              "type": "speed",
+              "applies_to": "target",
+              "flat": -10,
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Unarmed Strike",
+    "range": {
+     "kind": "reach",
+     "feet": 5
+    },
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "unarmed",
+      "strike_with": "unarmed",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "weapon_damage": true
+       },
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "rider_menu",
+          "id": "needle_parasite",
+          "count": 1,
+          "label": "Meridian Needle: choose one effect",
+          "options": [
+           {
+            "id": "healing",
+            "label": "It cannot regain Hit Points",
+            "effects": [
+             {
+              "type": "ongoing",
+              "condition": "needle_healing",
+              "condition_label": "Meridian Needle: no healing",
+              "applies_to": "target",
+              "duration": "until_start_of_your_next_turn",
+              "rule": {
+               "healing_denied": true
+              }
+             }
+            ]
+           },
+           {
+            "id": "focus",
+            "label": "Disadvantage on its next Concentration save",
+            "effects": [
+             {
+              "type": "ongoing",
+              "condition": "needle_focus",
+              "condition_label": "Meridian Needle: Concentration",
+              "applies_to": "target",
+              "duration": "until_start_of_your_next_turn",
+              "rule": {
+               "save_against": {
+                "mode": "DISADVANTAGE",
+                "against": [
+                 "concentration"
+                ],
+                "abilities": [],
+                "next": true
+               }
+              }
+             }
+            ]
+           },
+           {
+            "id": "speed",
+            "label": "Its Speed drops by 10 feet",
+            "effects": [
+             {
+              "type": "speed",
+              "applies_to": "target",
+              "flat": -10,
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Cultivation Attack",
+    "range": {
+     "kind": "feet",
+     "feet": 30
+    },
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          19,
+          4,
+          8
+         ],
+         [
+          20,
+          40,
+          5,
+          8
+         ]
+        ],
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "necrotic"
+        ]
+       },
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "rider_menu",
+          "id": "needle_parasite",
+          "count": 1,
+          "label": "Meridian Needle: choose one effect",
+          "options": [
+           {
+            "id": "healing",
+            "label": "It cannot regain Hit Points",
+            "effects": [
+             {
+              "type": "ongoing",
+              "condition": "needle_healing",
+              "condition_label": "Meridian Needle: no healing",
+              "applies_to": "target",
+              "duration": "until_start_of_your_next_turn",
+              "rule": {
+               "healing_denied": true
+              }
+             }
+            ]
+           },
+           {
+            "id": "focus",
+            "label": "Disadvantage on its next Concentration save",
+            "effects": [
+             {
+              "type": "ongoing",
+              "condition": "needle_focus",
+              "condition_label": "Meridian Needle: Concentration",
+              "applies_to": "target",
+              "duration": "until_start_of_your_next_turn",
+              "rule": {
+               "save_against": {
+                "mode": "DISADVANTAGE",
+                "against": [
+                 "concentration"
+                ],
+                "abilities": [],
+                "next": true
+               }
+              }
+             }
+            ]
+           },
+           {
+            "id": "speed",
+            "label": "Its Speed drops by 10 feet",
+            "effects": [
+             {
+              "type": "speed",
+              "applies_to": "target",
+              "flat": -10,
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.second_furnace_demon_heart_seed": {
+  "activation": {
+   "economy": "no_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "At the start of your turn with 0 CP or 0 Stamina",
+   "trigger_events": null,
+   "trigger_reading": [
+    {
+     "kind": "own_turn_start",
+     "where": {
+      "while": "demon_seed",
+      "pool_below": {
+       "resource_id": "cp",
+       "than": 1
+      }
+     }
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": "once_per_turn",
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "resource_id": "resource:named.corruption",
+    "flat": 1
+   },
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "resource_id": "resource:named.devoured_essence",
+    "flat": 1
+   }
+  ],
+  "free": true,
+  "upgrades": [
+   {
+    "of": [
+     "TAL_DAEMONIC_CULTIVATION_DEMON_SEED"
+    ],
+    "effects": [
+     {
+      "type": "resource_capacity",
+      "resource_id": "resource:named.devoured_essence",
+      "bonus": "pb",
+      "duration": "one_minute"
+     },
+     {
+      "type": "on_event",
+      "event": "paid",
+      "by": "self",
+      "spent": "resource:named.devoured_essence",
+      "limit": "once_per_turn",
+      "while": "demon_seed",
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "self",
+        "formula": "pb"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.steal_the_enemy_s_heaven_ten_thousand_demon_sutra": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.daemonic_cultivation.steal_the_enemy_s_heaven_ten_thousand_demon_sutra#steal_the_enemy_s_heaven": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "against a non-Secret technique",
+   "requirement": null,
+   "trigger_events": [
+    {
+     "kind": "technique_used",
+     "range_ft": 120
+    }
+   ],
+   "requires_state": "demon_seed"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "devoured_essence",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "actor_check": {
+     "kind": "cultivation",
+     "label": "Cultivation Check"
+    },
+    "target_check": {
+     "kind": "cultivation",
+     "label": "Cultivation Check"
+    },
+    "on_success": [
+     {
+      "type": "choose_effects",
+      "name": "Steal the Enemy's Heaven",
+      "count": 2,
+      "options": [
+       {
+        "label": "Resistance to its damage type",
+        "effects": [
+         {
+          "type": "resistance",
+          "applies_to": "self",
+          "damage_types": [
+           "$triggering_type"
+          ],
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "One target rerolls a save",
+        "effects": [
+         {
+          "type": "state",
+          "name": "stolen_heaven",
+          "label": "Steal the Enemy's Heaven: one save may be rolled again",
+          "applies_to": "self",
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Gain 3 Devoured Essence",
+        "effects": [
+         {
+          "type": "gain_resource",
+          "applies_to": "self",
+          "resource_id": "resource:named.devoured_essence",
+          "flat": 3
+         }
+        ]
+       },
+       {
+        "label": "Echo a burst for 6d10",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "$triggering_type"
+          ],
+          "dice": {
+           "count": 6,
+           "sides": 10
+          }
+         }
+        ]
+       }
+      ],
+      "applies_to": "self"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.steal_the_enemy_s_heaven_ten_thousand_demon_sutra#ten_thousand_demon_sutra": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "imprint": [
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "resource_id": "resource:named.corruption",
+    "flat": 1
+   }
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.the_demon_that_ate_its_own_name": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null,
+   "button": true
+  },
+  "use_limit": "text:once per campaign arc",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "end_effect",
+    "applies_to": "self",
+    "select": "hostile",
+    "count": "all"
+   },
+   {
+    "type": "spend_resource",
+    "applies_to": "self",
+    "resource_id": "cp",
+    "flat": 999
+   },
+   {
+    "type": "spend_resource",
+    "applies_to": "self",
+    "resource_id": "resource:named.devoured_essence",
+    "flat": 999
+   },
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "resource_id": "resource:named.corruption",
+    "flat": 3
+   },
+   {
+    "type": "ongoing",
+    "condition": "nameless",
+    "applies_to": "self",
+    "condition_label": "Nameless: no Fate, Karma, or divination by name reaches you",
+    "rule": {},
+    "duration": {
+     "kind": "hours",
+     "amount": 24
+    }
+   },
+   {
+    "type": "regain_reaction",
+    "economy": "action"
+   },
+   {
+    "type": "state",
+    "name": "nameless_strike",
+    "applies_to": "self",
+    "duration": "until_end_of_your_next_turn",
+    "label": "The next Daemonic strike adds 14d10"
+   },
+   {
+    "type": "heal_to_half",
+    "applies_to": "self"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "on": "enemy",
+    "while": "nameless_strike",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.nameless_strike"
+     },
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "necrotic",
+       "force"
+      ],
+      "dice": {
+       "count": 14,
+       "sides": 10
+      },
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger": "You drop to 0 Hit Points",
+     "trigger_events": null,
+     "modifies": null,
+     "trigger_reading": {
+      "kind": "drop_to_zero"
+     }
+    },
+    "free": true,
+    "use_limit": "text:once per campaign arc",
+    "effects": [
+     {
+      "type": "hold_at_1hp",
+      "applies_to": "self",
+      "keep": 1
+     },
+     {
+      "type": "healing",
+      "applies_to": "self",
+      "max_hp_divisor": 1
+     },
+     {
+      "type": "end_effect",
+      "applies_to": "self",
+      "select": "hostile",
+      "count": "all"
+     },
+     {
+      "type": "spend_resource",
+      "applies_to": "self",
+      "resource_id": "cp",
+      "flat": 999
+     },
+     {
+      "type": "spend_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.devoured_essence",
+      "flat": 999
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.corruption",
+      "flat": 3
+     },
+     {
+      "type": "ongoing",
+      "condition": "nameless",
+      "applies_to": "self",
+      "condition_label": "Nameless: no Fate, Karma, or divination by name reaches you",
+      "rule": {},
+      "duration": {
+       "kind": "hours",
+       "amount": 24
+      }
+     },
+     {
+      "type": "regain_reaction",
+      "economy": "action"
+     },
+     {
+      "type": "state",
+      "name": "nameless_strike",
+      "applies_to": "self",
+      "duration": "until_end_of_your_next_turn",
+      "label": "The next Daemonic strike adds 14d10"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.the_seed_finds_another_host": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "needs": [
+    "demon_seed"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "target": {
+   "kind": "enemy"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 30,
+       "sides": 10
+      },
+      "damage_types": [
+       "psychic"
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Seed Offshoot",
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      },
+      "repeat_save": {
+       "ability": "CHA",
+       "when": "end"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_start",
+    "on": "enemy",
+    "subject": "marked Seed Offshoot",
+    "to": "subject",
+    "effects": [
+     {
+      "type": "spend_resource",
+      "applies_to": "target",
+      "resource_id": "cp",
+      "flat": 3,
+      "regained_as": "cp"
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.devoured_essence",
+      "flat": 1
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.daemonic_cultivation.thousand_mouth_devouring_art_hunger": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "requires_state": "demon_seed"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 7,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "devoured_essence",
+     "amount": 7,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "rider_targets",
+    "automatic_side": "enemies",
+    "range_ft": 60,
+    "count": "pb",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "count_formula": null,
+         "sides": 8,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [
+         "necrotic",
+         "psychic",
+         "force"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant"
+       },
+       {
+        "type": "gain_resource",
+        "applies_to": "self",
+        "flat": 1,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "resource_id": "resource:named.devoured_essence"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate#hell_opens_beneath_the_sect_gate": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null,
+   "requires_state": "demon_seed"
+  },
+  "cost": [
+   [
+    {
+     "amount": 15,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ],
+   [
+    {
+     "amount": 15,
+     "amount_formula": null,
+     "resource": "devoured_essence"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "centered_on_self": false,
+   "shape": "sphere",
+   "size_ft": 120,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "8a885669dd2ee20570fb160c413241abfe5416e43898a0d2899d01003ae49a23": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "who": "hostile",
+      "on": [
+       "enter",
+       "start"
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "recipient_text": "Enemies that enter or start their turn inside make Wisdom saving throws.",
+        "applies_to": "enemies_in_area",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "enemies_in_area",
+          "dice": {
+           "count": 8,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "psychic",
+           "necrotic",
+           "fire",
+           "force"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "condition",
+          "applies_to": "enemies_in_area",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "frightened",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_start_of_next_turn"
+         },
+         {
+          "type": "choose_effects",
+          "name": "Hell Opens Beneath the Sect Gate",
+          "count": 1,
+          "allow_decline": true,
+          "result": "failed its Wisdom saving throw",
+          "options": [
+           {
+            "label": "Lose Resistance to Necrotic",
+            "effects": [
+             {
+              "type": "suppress_resistance",
+              "applies_to": "target",
+              "damage_types": [
+               "necrotic"
+              ],
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           },
+           {
+            "label": "Lose Resistance to Psychic",
+            "effects": [
+             {
+              "type": "suppress_resistance",
+              "applies_to": "target",
+              "damage_types": [
+               "psychic"
+              ],
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           },
+           {
+            "label": "Lose Resistance to Fire",
+            "effects": [
+             {
+              "type": "suppress_resistance",
+              "applies_to": "target",
+              "damage_types": [
+               "fire"
+              ],
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           },
+           {
+            "label": "Lose Resistance to Force",
+            "effects": [
+             {
+              "type": "suppress_resistance",
+              "applies_to": "target",
+              "damage_types": [
+               "force"
+              ],
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           },
+           {
+            "label": "Lose Resistance to Acid",
+            "effects": [
+             {
+              "type": "suppress_resistance",
+              "applies_to": "target",
+              "damage_types": [
+               "acid"
+              ],
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           },
+           {
+            "label": "Lose Resistance to Bludgeoning",
+            "effects": [
+             {
+              "type": "suppress_resistance",
+              "applies_to": "target",
+              "damage_types": [
+               "bludgeoning"
+              ],
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           },
+           {
+            "label": "Lose Resistance to Cold",
+            "effects": [
+             {
+              "type": "suppress_resistance",
+              "applies_to": "target",
+              "damage_types": [
+               "cold"
+              ],
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           },
+           {
+            "label": "Lose Resistance to Lightning",
+            "effects": [
+             {
+              "type": "suppress_resistance",
+              "applies_to": "target",
+              "damage_types": [
+               "lightning"
+              ],
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           },
+           {
+            "label": "Lose Resistance to Piercing",
+            "effects": [
+             {
+              "type": "suppress_resistance",
+              "applies_to": "target",
+              "damage_types": [
+               "piercing"
+              ],
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           },
+           {
+            "label": "Lose Resistance to Poison",
+            "effects": [
+             {
+              "type": "suppress_resistance",
+              "applies_to": "target",
+              "damage_types": [
+               "poison"
+              ],
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           },
+           {
+            "label": "Lose Resistance to Radiant",
+            "effects": [
+             {
+              "type": "suppress_resistance",
+              "applies_to": "target",
+              "damage_types": [
+               "radiant"
+              ],
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           },
+           {
+            "label": "Lose Resistance to Slashing",
+            "effects": [
+             {
+              "type": "suppress_resistance",
+              "applies_to": "target",
+              "damage_types": [
+               "slashing"
+              ],
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           },
+           {
+            "label": "Lose Resistance to Thunder",
+            "effects": [
+             {
+              "type": "suppress_resistance",
+              "applies_to": "target",
+              "damage_types": [
+               "thunder"
+              ],
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "damage",
+          "applies_to": "enemies_in_area",
+          "flat": 0,
+          "formula": "pb",
+          "damage_types": [
+           "psychic",
+           "necrotic",
+           "fire",
+           "force"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "watcher": "any_creature",
+    "on": "enemy",
+    "subject": "inside hell opens beneath the sect gate",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "flat": 1,
+      "resource_id": "resource:named.devoured_essence"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate#world_devouring_maw": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "requires_state": "demon_seed"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "devoured_essence",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 40,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "b30eeab4d5f7476903f94cdfa85d7fa8234efa685e05d6cfd185582ea691b07e": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "rider_defeats",
+    "effects": [
+     {
+      "type": "rider_targets",
+      "area_only": true,
+      "effects": [
+       {
+        "type": "save",
+        "recipient_text": "Enemies save",
+        "applies_to": "enemies_in_area",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "enemies_in_area",
+          "dice": {
+           "count": 12,
+           "count_formula": null,
+           "sides": 10,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "necrotic",
+           "psychic",
+           "force"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "enemies_in_area",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 30,
+          "on": "toward the center",
+          "duration": "instant",
+          "direction": "toward_center"
+         },
+         {
+          "type": "mark",
+          "mark": "Demon Mark",
+          "applies_to": "target",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "enemies_in_area",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 10,
+          "on": "toward the center",
+          "duration": "instant",
+          "direction": "toward_center"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "per_defeat": []
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "version.daemonic_cultivation.blood_demon_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "on": "enemy",
+    "subject": "bloodied",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "pb"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "on": "enemy",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_thirst"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_start",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "name": "blood_thirst",
+      "label": "Blood Thirst",
+      "applies_to": "self",
+      "duration": "until_removed",
+      "rule": {
+       "healing_minus_source_pb": 1
+      }
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.daemonic_cultivation.bloodless_devouring_borrow_the_monster_s_shape_black_merit_smile#bloodless_devouring"
+    ],
+    "rows": {
+     "healing": {
+      "dice": {
+       "count": 1,
+       "sides": 8,
+       "bonus_formula": "pb"
+      }
+     }
+    }
+   }
+  ],
+  "version": {}
+ },
+ "version.daemonic_cultivation.corpse_demon_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "within_ft": 30,
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.devoured_essence",
+      "flat": 1
+     }
+    ]
+   }
+  ],
+  "version": {}
+ },
+ "version.daemonic_cultivation.heavenly_demon_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.daemonic_cultivation.black_sun_over_the_dantian_corrupt_the_righteous_law#black_sun_over_the_dantian",
+     "tianxia.talent.daemonic_cultivation.consume_fear_profane_breakthrough_pressure_demon_court_retainer#demon_court_retainer",
+     "tianxia.talent.daemonic_cultivation.demon_shadow_step_thousand_hunger_adaptation_mutant#demon_shadow_step",
+     "tianxia.talent.daemonic_cultivation.demon_sovereign_aura_domain_tyrant",
+     "tianxia.talent.daemonic_cultivation.parasite_meridian_needle_parasite"
+    ],
+    "damage": {
+     "step": 0,
+     "dice": 0,
+     "types": [
+      "radiant",
+      "psychic"
+     ]
+    }
+   },
+   {
+    "of": [
+     "TAL_DAEMONIC_CULTIVATION_DEMON_SEED",
+     "tianxia.talent.daemonic_cultivation.inner_demon_incarnation_seed_mutant",
+     "tianxia.talent.daemonic_cultivation.the_demon_that_ate_its_own_name",
+     "tianxia.talent.daemonic_cultivation.thousand_mouth_devouring_art_hunger",
+     "tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate#world_devouring_maw"
+    ],
+    "damage": {
+     "step": 0,
+     "dice": 0,
+     "types": [
+      "radiant",
+      "psychic",
+      "force"
+     ]
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.daemonic_cultivation.hunger_refining_breath_hunger"
+    ],
+    "damage": {
+     "step": 0,
+     "dice": 0,
+     "types": [
+      "radiant",
+      "psychic",
+      "poison"
+     ]
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate#hell_opens_beneath_the_sect_gate"
+    ],
+    "damage": {
+     "step": 0,
+     "dice": 0,
+     "types": [
+      "radiant",
+      "psychic",
+      "fire",
+      "force"
+     ]
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.daemonic_cultivation.black_sun_over_the_dantian_corrupt_the_righteous_law#corrupt_the_righteous_law"
+    ],
+    "by_label": {
+     "": {
+      "effects": [
+       {
+        "type": "state",
+        "name": "corrupted_save",
+        "applies_to": "target",
+        "duration": "until_removed",
+        "next_save": true,
+        "rule": {
+         "no_save_advantage": [
+          "STR",
+          "DEX",
+          "CON",
+          "INT",
+          "WIS",
+          "CHA"
+         ]
+        }
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "version": {}
+ },
+ "version.daemonic_cultivation.inner_demon_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "by": "enemy",
+    "on": "self",
+    "abilities": [
+     "WIS"
+    ],
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.corruption",
+      "flat": 1
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "by": "self",
+    "of": [
+     "tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark#dread_appetite"
+    ],
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "self",
+      "formula": "pb"
+     }
+    ]
+   }
+  ],
+  "version": {}
+ }
+}

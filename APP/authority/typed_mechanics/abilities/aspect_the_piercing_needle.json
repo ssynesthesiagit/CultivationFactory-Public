@@ -1,0 +1,4057 @@
+{
+ "TAL_FENCING_FEINT": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Feint"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "roll_target": {
+     "kind": "attack",
+     "next": true,
+     "vs": true,
+     "preview": {
+      "kind": "attack",
+      "group": "attack"
+     }
+    },
+    "type": "advantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "the next attack roll you make against that enemy",
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "mark",
+    "mark": "Feinted",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_end_of_turn"
+    }
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FENCING_FEINT"
+    ],
+    "from_cl": 5,
+    "set": {
+     "activation": {
+      "economy": "bonus_action"
+     }
+    }
+   }
+  ]
+ },
+ "TAL_FENCING_READ_FOE": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_kind": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "effects": []
+ },
+ "THE_PIERCING_NEEDLE_BASE_FATAL_THRUST": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "Once per turn when you hit a creature with a Needle weapon while you have Advantage (or after Feinting it) | Cost: 0 CP",
+   "requirement": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "melee": true,
+    "with": [
+     "piercing",
+     "finesse",
+     "light"
+    ],
+    "limit": "once_per_turn",
+    "advantage": true,
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "piercing"
+      ],
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        9,
+        2,
+        6
+       ],
+       [
+        10,
+        14,
+        3,
+        6
+       ],
+       [
+        15,
+        40,
+        4,
+        6
+       ]
+      ]
+     },
+     {
+      "type": "if_target_state",
+      "conditions": [
+       "bleed_air"
+      ],
+      "effects": [
+       {
+        "type": "remove_condition",
+        "condition": "bleed_air",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "choose_effects",
+      "riders": "Exploit",
+      "name": "Exploit",
+      "result": "was hit by Fatal Thrust",
+      "allow_decline": true,
+      "more_while": "sovereign_needle_incarnation"
+     },
+     {
+      "type": "if_state",
+      "names": [
+       "sovereign_needle_incarnation"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 10
+        },
+        "damage_types": [
+         "piercing",
+         "force"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "melee": true,
+    "with": [
+     "piercing",
+     "finesse",
+     "light"
+    ],
+    "limit": "once_per_turn",
+    "advantage": false,
+    "mark": "Feinted",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "piercing"
+      ],
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        9,
+        2,
+        6
+       ],
+       [
+        10,
+        14,
+        3,
+        6
+       ],
+       [
+        15,
+        40,
+        4,
+        6
+       ]
+      ]
+     },
+     {
+      "type": "if_target_state",
+      "conditions": [
+       "bleed_air"
+      ],
+      "effects": [
+       {
+        "type": "remove_condition",
+        "condition": "bleed_air",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "choose_effects",
+      "riders": "Exploit",
+      "name": "Exploit",
+      "result": "was hit by Fatal Thrust",
+      "allow_decline": true,
+      "more_while": "sovereign_needle_incarnation"
+     },
+     {
+      "type": "if_state",
+      "names": [
+       "sovereign_needle_incarnation"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 10
+        },
+        "damage_types": [
+         "piercing",
+         "force"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "THE_PIERCING_NEEDLE_BASE_GRACEFUL_FOOTWORK": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "mark": "Feinted",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "distance_ft": 10,
+      "no_opportunity_attacks": true
+     }
+    ]
+   }
+  ]
+ },
+ "THE_PIERCING_NEEDLE_BASE_PIERCING_NEEDLE_TRAINING": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_piercing_needle.a_second_heartbeat": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_save_succeeded",
+    "by": "self",
+    "on": "enemy",
+    "aspects": [
+     "tianxia.aspect.the_piercing_needle"
+    ],
+    "limit": "once_per_turn",
+    "optional": true,
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 9
+     }
+    ],
+    "effects": [
+     {
+      "type": "roll_modifier",
+      "applies_to": "self",
+      "roll": "attack",
+      "mode": "ADVANTAGE",
+      "consume": "next",
+      "duration": "until_end_of_turn"
+     },
+     {
+      "type": "attack",
+      "attack_kind": "weapon",
+      "strike_with": "weapon",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "piercing"
+        ],
+        "dice": {
+         "count": 34,
+         "sides": 10
+        }
+       },
+       {
+        "type": "choose_effects",
+        "riders": "Exploit",
+        "name": "Second Exploit",
+        "count": 1,
+        "allow_decline": true
+       }
+      ],
+      "on_miss": [
+       {
+        "type": "use_now",
+        "of": "TAL_FENCING_FEINT",
+        "free": true
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.the_piercing_needle.bind_weapon_guard": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "grappled",
+      "applies_to": "target",
+      "until_escape": true
+     },
+     {
+      "type": "condition",
+      "condition": "weapon_bound",
+      "applies_to": "target",
+      "condition_data": {
+       "label": "Its weapon is bound to your blade: it cannot pick it up or attack with it",
+       "rule": {
+        "no_pick_up": true
+       }
+      },
+      "duration": "until_removed"
+     }
+    ],
+    "condition": "disarmed",
+    "by": "self",
+    "on": "enemy"
+   },
+   {
+    "type": "on_event",
+    "event": "escaped",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "weapon_bound"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "disarmed"
+     }
+    ],
+    "on": "self",
+    "to": "actor",
+    "actor": "weapon_bound"
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.core_needle_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "weapon",
+    "count": 1,
+    "on_hit": [],
+    "evidence": "make one attack"
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.core_needle_arts#bleed_air": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "if_bloodied",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "rolled_condition_rounds",
+        "condition": "bleed_air",
+        "duration_dice": {
+         "count": 1,
+         "sides": 4,
+         "modifier": 0
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "condition": "bleed_air",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 5,
+       "sides": 8
+      },
+      "damage_types": [
+       "piercing",
+       "force"
+      ]
+     },
+     {
+      "type": "condition",
+      "condition": "incapacitated",
+      "applies_to": "target",
+      "duration": "until_start_of_its_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.core_needle_arts#heart_needle_counter": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An enemy within 30 feet casts or attacks",
+   "trigger_events": [
+    {
+     "kind": "attacked",
+     "range_ft": 30
+    },
+    {
+     "kind": "ally_attacked",
+     "range_ft": 30
+    },
+    {
+     "kind": "technique_used",
+     "range_ft": 30
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "strike_with": "weapon",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "weapon_damage": true
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        9,
+        2,
+        6
+       ],
+       [
+        10,
+        14,
+        3,
+        6
+       ],
+       [
+        15,
+        40,
+        4,
+        6
+       ]
+      ],
+      "damage_types": [
+       "piercing"
+      ]
+     },
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "harmful": true,
+      "on_fail": [
+       {
+        "type": "disadvantage",
+        "roll": "triggering_attack",
+        "roll_target": {
+         "kind": "attack"
+        },
+        "applies_to": "target"
+       },
+       {
+        "type": "lose_concentration",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.core_needle_arts#meridian_sealing_bind": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "escape_failed",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Meridian-Sealing Bind",
+      "count": 1,
+      "options": [
+       {
+        "label": "No Reactions",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "sealing_bind_still",
+          "applies_to": "target",
+          "condition_data": {
+           "label": "Meridian-Sealing Bind: no Reactions",
+           "rule": {
+            "no_reactions": true
+           }
+          },
+          "duration": "until_removed"
+         }
+        ]
+       },
+       {
+        "label": "Disadvantage attacking anyone other than you",
+        "effects": [
+         {
+          "type": "creature_bar",
+          "applies_to": "target",
+          "bar": {
+           "penalty": {
+            "mode": "DISADVANTAGE",
+            "vs": "others"
+           }
+          },
+          "label": "Meridian-Sealing Bind: Disadvantage attacking anyone but the needle's owner",
+          "duration": "until_removed"
+         }
+        ]
+       },
+       {
+        "label": "−2 to Concentration saves",
+        "effects": [
+         {
+          "type": "roll_modifier",
+          "applies_to": "target",
+          "roll": "concentration",
+          "amount": -2,
+          "consume": "held",
+          "duration": "until_removed"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on": "self",
+    "to": "actor",
+    "actor": "weapon_bound"
+   },
+   {
+    "type": "on_event",
+    "event": "escaped",
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "of": [
+       "tianxia.talent.the_piercing_needle.core_needle_arts#meridian_sealing_bind"
+      ],
+      "select": "any",
+      "count": "all"
+     }
+    ],
+    "on": "self",
+    "to": "actor"
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.core_needle_arts#phantom_feint": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "teleport",
+    "applies_to": "self",
+    "distance_ft": 25
+   },
+   {
+    "type": "state",
+    "name": "phantom_feint",
+    "applies_to": "self",
+    "expires_on": "END_OF_CURRENT_TURN"
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.core_needle_arts#seven_star_piercing_line": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 60,
+   "width_ft": 5,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "61a4538801e8f6fe27b1a3fb253199bd7fbc6fc4f204e01e4cbe65e0517b9379": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "applies_to": "enemies_in_area",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 8,
+       "sides": 8
+      },
+      "damage_types": [
+       "piercing",
+       "force"
+      ],
+      "formula": "key_ability_modifier"
+     },
+     {
+      "type": "choose_effects",
+      "riders": "Exploit",
+      "name": "Seven-Star Piercing Line",
+      "count": 1,
+      "result": "was pierced"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.core_needle_arts#sever_the_guard": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When your Fatal Thrust hits",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "own_hit",
+     "where": {
+      "melee": true,
+      "with": [
+       "piercing",
+       "finesse",
+       "light"
+      ],
+      "advantage": true
+     }
+    },
+    {
+     "kind": "own_hit",
+     "where": {
+      "melee": true,
+      "with": [
+       "piercing",
+       "finesse",
+       "light"
+      ],
+      "advantage": false,
+      "subject": "marked"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 2
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ]
+  ],
+  "use_limit": "once_per_turn",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage",
+    "applies_to": "target",
+    "dice": {
+     "count": 3,
+     "sides": 8
+    },
+    "damage_types": [
+     "force"
+    ]
+   },
+   {
+    "type": "end_effect",
+    "applies_to": "target",
+    "select": "beneficial",
+    "defensive_only": true,
+    "choose_instance": true,
+    "spares_secret": true,
+    "on_success": "suppress",
+    "until": "actor_start"
+   },
+   {
+    "type": "break_guard",
+    "applies_to": "target",
+    "shield": true,
+    "by": "anyone",
+    "duration": "until_start_of_your_next_turn"
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.the_piercing_needle.core_needle_arts#shadow_strike": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "needle_shadow_strike",
+      "applies_to": "target",
+      "duration": {
+       "kind": "rounds",
+       "amount": "half_pb"
+      },
+      "condition_data": {
+       "rule": {
+        "exhaustion_level": 1
+       },
+       "label": "1 level of Exhaustion"
+      }
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.core_needle_arts#soul_strike": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "roll_modifier",
+      "roll": "save",
+      "amount": -2,
+      "consume": "until_expiry",
+      "applies_to": "target",
+      "duration": {
+       "kind": "rounds",
+       "amount": "pb"
+      }
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.core_needle_arts#vacuum_slice": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "weapon_delivery": {
+    "kind": "melee"
+   }
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 30,
+   "width_ft": 5,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "9706aae0f54280524d391ec6804e74075d85393aa89c53532dd286b5c851b9e2": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "weapon",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "weapon_damage": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.court_of_measured_openings_martial_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "range": null,
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "state",
+    "name": "court_of_measured_openings",
+    "label": "Court of Measured Openings",
+    "applies_to": "self",
+    "ends_if_incapacitated": true,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "rule": {
+     "rolls": [
+      {
+       "roll": "attack",
+       "mode": "ADVANTAGE",
+       "once_per_turn": "court_of_measured_openings"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.double_feint_feint_1_stamina_cp": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FENCING_FEINT"
+    ],
+    "options": [
+     {
+      "label": "Feint",
+      "effects": []
+     },
+     {
+      "label": "Double Feint",
+      "cost": [
+       [
+        {
+         "resource": "stamina",
+         "amount": 1
+        }
+       ],
+       [
+        {
+         "resource": "cp",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "on": "attack rolls you make against that enemy",
+        "duration": "until_end_of_turn",
+        "roll_target": {
+         "kind": "attack",
+         "vs": true,
+         "preview": {
+          "kind": "attack",
+          "group": "attack"
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.expert_feint_feint": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Feint",
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FENCING_FEINT"
+    ],
+    "set": {
+     "activation": {
+      "economy": "bonus_action"
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.exploit_feint_footwork_evolutions": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_piercing_needle.exploit_feint_footwork_evolutions#crane_wing_advance": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "moved",
+    "by": "self",
+    "while": "crane_wing_advance",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "range_ft": 5,
+      "count": "any",
+      "prefer": "all_hostile",
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "no_opportunity_attacks",
+        "applies_to": "target",
+        "expires_on": "END_OF_CURRENT_TURN"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "THE_PIERCING_NEEDLE_BASE_GRACEFUL_FOOTWORK"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "own_hit",
+       "by": "self",
+       "mark": "Feinted",
+       "limit": "once_per_turn",
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "self",
+         "distance_ft": 15,
+         "no_opportunity_attacks": true
+        },
+        {
+         "type": "state",
+         "name": "crane_wing_advance",
+         "applies_to": "self",
+         "expires_on": "END_OF_CURRENT_TURN"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.exploit_feint_footwork_evolutions#lung_pierce": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "silenced",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     },
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "on": "Constitution saving throws to maintain Concentration",
+      "roll_target": {
+       "kind": "concentration",
+       "next": false,
+       "preview": {
+        "kind": "save",
+        "group": "constitution saving throws to maintain concentration"
+       },
+       "inside": {
+        "saves": [
+         "CON"
+        ]
+       }
+      },
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.exploit_feint_footwork_evolutions#returning_point": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "melee": true,
+    "with": [
+     "piercing",
+     "finesse",
+     "light"
+    ],
+    "limit": "once_per_turn",
+    "once_group": "returning_point",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "no_opportunity_attacks": true
+     }
+    ],
+    "advantage": true
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "melee": true,
+    "with": [
+     "piercing",
+     "finesse",
+     "light"
+    ],
+    "limit": "once_per_turn",
+    "once_group": "returning_point",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "no_opportunity_attacks": true
+     }
+    ],
+    "mark": "Feinted"
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.exploit_feint_footwork_evolutions#three_step_feint": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FENCING_FEINT"
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "range_ft": 5,
+      "allow_decline": true,
+      "exclude_first": true,
+      "choice_name": "Three-Step Feint",
+      "effects": [
+       {
+        "roll_target": {
+         "kind": "attack",
+         "next": true,
+         "vs": true,
+         "preview": {
+          "kind": "attack",
+          "group": "attack"
+         }
+        },
+        "type": "advantage",
+        "applies_to": "self",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "the next attack roll you make against that enemy",
+        "duration": "until_end_of_turn"
+       },
+       {
+        "type": "mark",
+        "mark": "Feinted",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_turn"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.exploit_feint_footwork_evolutions#vital_point": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "maximize",
+    "damage_types": [
+     "piercing"
+    ]
+   },
+   {
+    "type": "condition",
+    "condition": "vital_point_bleed",
+    "applies_to": "target",
+    "duration": "until_start_of_its_next_turn",
+    "condition_data": {
+     "label": "Vital Point: Bleed at the start of its next turn"
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "by": "any",
+    "condition": "vital_point_bleed",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "piercing"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#ankle_strike": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "prone",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -10,
+      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#arm_strike": {
+  "activation": {
+   "economy": "passive",
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "STR_OR_CON",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "armed"
+      ],
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "disarmed",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       "not armed"
+      ],
+      "effects": [
+       {
+        "type": "next_d20_mode",
+        "applies_to": "target",
+        "mode": "DISADVANTAGE",
+        "kinds": [
+         "attack"
+        ],
+        "duration": "one_minute"
+       }
+      ]
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#chest_strike": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "distance_ft": 0,
+    "forbids_physiology": {
+     "any": [
+      "vulnerable_core"
+     ]
+    },
+    "physiology_note": "{name} has no vulnerable chest, core or comparable center of breath, so Chest Strike has nothing to affect.",
+    "on_fail": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "poisoned",
+      "duration": "until_start_of_next_turn"
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#distracting_blades": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "no_opportunity_attacks",
+    "applies_to": "target",
+    "expires_on": "START_OF_SOURCE_NEXT_TURN"
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#face_strike": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "blinded",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "one_minute"
+     },
+     {
+      "type": "escape_option",
+      "guards": [
+       "blinded"
+      ],
+      "kind": "certain",
+      "help": true,
+      "name": "Wipe the eyes clear"
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#hamstring": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "speed",
+    "applies_to": "target",
+    "halved": true,
+    "expires_on": "END_OF_HOLDER_NEXT_TURN"
+   },
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "no_dash",
+      "applies_to": "target",
+      "expires_on": "END_OF_HOLDER_NEXT_TURN",
+      "condition_data": {
+       "rule": {
+        "no_dash": true
+       },
+       "label": "Cannot take the Dash action"
+      }
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#leg_slash": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "speed",
+    "applies_to": "target",
+    "halved": true,
+    "duration": "until_start_of_next_turn",
+    "forbids_physiology": {
+     "any": [
+      "vulnerable_limbs"
+     ]
+    },
+    "physiology_note": "{name} has no vulnerable limb, joint or other means of movement, so Leg Slash has nothing to affect."
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#repositioning_strike": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "if_size_at_most",
+    "larger": 1,
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "target",
+      "distance_ft": 5,
+      "forced": true,
+      "no_opportunity_attacks": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#skewer": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When you apply an Exploit to an attack",
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "choose_effects",
+    "riders": "Exploit",
+    "name": "Skewer",
+    "count": 2,
+    "result": "was hit by Fatal Thrust"
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#to_the_hilt": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "suppress_resistance",
+    "applies_to": "target",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "duration": {
+     "kind": "rounds",
+     "amount": "half_pb_up"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#wide_open": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "help_advantage"
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.fatal_opening_feint": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_piercing_needle.fencing_focus_feint": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "condition": "disarmed",
+    "by": "self",
+    "on": "enemy",
+    "effects": [
+     {
+      "type": "state",
+      "name": "fencing_focus",
+      "label": "Fencing Focus: may regain Martial Focus",
+      "duration": "until_end_of_turn"
+     }
+    ]
+   },
+   {
+    "type": "if_state",
+    "applies_to": "self",
+    "names": [
+     "fencing_focus"
+    ],
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:core.martial_focus",
+      "flat": 1
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FENCING_FEINT"
+    ],
+    "effects": [
+     {
+      "type": "state",
+      "name": "fencing_focus",
+      "label": "Fencing Focus: may regain Martial Focus",
+      "duration": "until_end_of_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.greater_feint_feint_expend_focus": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you Feint",
+   "requirement": null,
+   "modifies": "Feint"
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Feint"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "martial_focus": true,
+   "effects": [
+    {
+     "type": "save",
+     "ability": "wis",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "help_advantage",
+       "all": true,
+       "duration": "until_end_of_your_next_turn"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.the_piercing_needle.group_cover_footwork": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "on": "self",
+    "by": "enemy",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "range_ft": 120,
+      "within_ft_of_first": 5,
+      "exclude_first": true,
+      "sight": false,
+      "effects": [
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "on": "attack rolls against you",
+        "roll_target": {
+         "kind": "attack",
+         "vs": true,
+         "preview": {
+          "kind": "attack",
+          "group": "attack"
+         }
+        },
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.guard_thrust_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_piercing_needle.guard_thrust_arts#flash_point_lunge": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "move_then_attack",
+    "distance_ft": 30,
+    "no_oa": true,
+    "weapon_attack": true
+   },
+   {
+    "type": "if_moved",
+    "min_ft": 15,
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "on": "the next attack",
+      "duration": "until_end_of_turn",
+      "roll_target": {
+       "kind": "attack",
+       "next": true,
+       "preview": {
+        "kind": "attack",
+        "group": "attack"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "attack",
+    "attack_kind": "melee weapon",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "weapon_damage": true
+     },
+     {
+      "type": "if_moved",
+      "min_ft": 15,
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 6
+        },
+        "damage_types": [
+         "piercing"
+        ]
+       }
+      ]
+     }
+    ],
+    "on_miss": []
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.guard_thrust_arts#needle_catching_reversal": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "missed",
+    "on": "self",
+    "by": "enemy",
+    "answered_with": [
+     "tianxia.talent.the_piercing_needle.parry_and_riposte_guard_reaction"
+    ],
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:core.martial_focus",
+      "flat": 1
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damage_reduced",
+    "on": "self",
+    "by": "enemy",
+    "answered_with": [
+     "tianxia.talent.the_piercing_needle.parry_and_riposte_guard_reaction"
+    ],
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:core.martial_focus",
+      "flat": 1
+     }
+    ],
+    "to_zero": true
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.the_piercing_needle.parry_and_riposte_guard_reaction"
+    ],
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:core.martial_focus",
+      "flat": 1,
+      "only_if_zero": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.guard_thrust_arts#parry_anything": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "ranged weapon attacks and targeted spell/Qi attacks",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "hit",
+    "ranged_only": true
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Parry and Riposte"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "Guard",
+   "precondition": "if in range",
+   "effects": [
+    {
+     "type": "lane4_parry_ranged",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.the_piercing_needle.guard_thrust_arts#thread_the_armor": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When your thrust hits",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "own_hit",
+    "where": {
+     "melee": true,
+     "with": [
+      "piercing",
+      "finesse",
+      "light"
+     ]
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 2
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ]
+  ],
+  "use_limit": "once_per_turn",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "target",
+    "flat": -2,
+    "duration": "until_start_of_your_next_turn",
+    "harmful": true
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.the_piercing_needle.guard_thrust_arts#three_point_flurry": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "melee weapon",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "weapon_damage": true
+     }
+    ],
+    "on_miss": []
+   },
+   {
+    "type": "attack",
+    "attack_kind": "melee weapon",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "weapon_damage": true
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 0,
+       "sides": 6
+      },
+      "damage_types": [
+       "piercing"
+      ],
+      "formula": "pb"
+     }
+    ],
+    "on_miss": []
+   },
+   {
+    "type": "attack",
+    "attack_kind": "melee weapon",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "weapon_damage": true
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 0,
+       "sides": 6
+      },
+      "damage_types": [
+       "piercing"
+      ],
+      "formula": "2*pb"
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "target": {
+   "text": "One Feinted target",
+   "requires_mark": "Feinted"
+  }
+ },
+ "tianxia.talent.the_piercing_needle.guard_thrust_arts#vacuum_cut": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Needle weapon attack"
+   ],
+   "scope": "attack_or_aspect_technique",
+   "scope_filter": {
+    "weapon_groups": [
+     "piercing",
+     "finesse",
+     "light"
+    ],
+    "delivery": "melee"
+   },
+   "when": "use",
+   "optional": true,
+   "group": "Realm Evolution",
+   "martial_focus": true,
+   "add_range_ft": 25,
+   "add_range_ft_by_cl": [
+    [
+     1,
+     9,
+     25
+    ],
+    [
+     10,
+     14,
+     55
+    ],
+    [
+     15,
+     40,
+     85
+    ]
+   ],
+   "row_set": [
+    {
+     "type": "damage",
+     "set": {
+      "damage_types": [
+       "piercing",
+       "force"
+      ]
+     }
+    }
+   ]
+  },
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FENCING_FEINT"
+    ],
+    "set": {
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.lunge_thrust_1_turn": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Unarmed Strike",
+    "melee weapon attack"
+   ],
+   "scope": "attack_or_aspect_technique",
+   "precondition": "once per turn",
+   "scope_filter": {
+    "attack_flags": [
+     "unarmed"
+    ],
+    "weapon_groups": [
+     "piercing",
+     "finesse",
+     "light",
+     "heavy",
+     "versatile",
+     "melee"
+    ],
+    "delivery": "melee"
+   },
+   "when": "use",
+   "optional": true,
+   "limit": "once_per_turn",
+   "add_range_ft": 5,
+   "effects": [
+    {
+     "type": "response_use",
+     "group": "lunge_thrust",
+     "name": "Lunge Thrust",
+     "per": "turn"
+    },
+    {
+     "type": "movement",
+     "applies_to": "self",
+     "distance_ft": 5
+    }
+   ]
+  }
+ },
+ "tianxia.talent.the_piercing_needle.offer_the_wrist": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature you Feinted since the start of your last turn makes a melee attack against an ally within your reach",
+   "trigger_reading": [
+    {
+     "kind": "ally_attacked",
+     "melee_only": true,
+     "melee_reach": true,
+     "where": {
+      "actor": "marked Recent Feint|marked Feinted"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "negate_attack"
+     },
+     {
+      "type": "condition",
+      "condition": "grappled",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "condition",
+      "condition": "weapon_bound",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn",
+      "condition_data": {
+       "label": "Bind Weapon",
+       "rule": {
+        "no_pick_up": true
+       }
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "ac_bonus",
+      "formula": "pb",
+      "applies_to": "protected",
+      "duration": "triggering_attack"
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FENCING_FEINT"
+    ],
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Recent Feint",
+      "applies_to": "target",
+      "duration": {
+       "kind": "rounds",
+       "amount": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.parry_and_riposte_guard_reaction": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An attack hits you while you hold a Needle weapon",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "hit",
+    "melee_only": true,
+    "where": {
+     "self": "wielding piercing,finesse,light"
+    }
+   }
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "formula": "pb",
+    "duration": "triggering_attack"
+   },
+   {
+    "type": "if_state",
+    "names": [
+     "sovereign_needle_incarnation"
+    ],
+    "effects": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "self",
+      "flat": 2,
+      "duration": "triggering_attack"
+     }
+    ]
+   },
+   {
+    "type": "damage_modifier",
+    "applies_to": "self",
+    "dice": {
+     "count": 1,
+     "sides": 10
+    },
+    "formula": "dex+pb"
+   },
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "strike_with": "weapon",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "weapon_damage": true
+     }
+    ],
+    "on_miss": [],
+    "only_if_zero": true
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "on": "self",
+    "by": "enemy",
+    "answered_with": [
+     "tianxia.talent.the_piercing_needle.parry_and_riposte_guard_reaction"
+    ],
+    "by_within_ft": 5,
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_melee",
+      "strike_with": "weapon",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "weapon_damage": true
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "on": "self",
+    "by": "enemy",
+    "answered_with": [
+     "tianxia.talent.the_piercing_needle.parry_and_riposte_guard_reaction"
+    ],
+    "by_within_ft": 5,
+    "while": "sovereign_needle_incarnation",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_melee",
+      "strike_with": "weapon",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "weapon_damage": true
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.seam_finding_eye": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "THE_PIERCING_NEEDLE_BASE_FATAL_THRUST"
+    ],
+    "effects": [
+     {
+      "type": "ignore_resistance",
+      "damage_types": [
+       "piercing"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques#empty_hand_open_meridian": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "healing_reduction",
+      "applies_to": "target",
+      "amount": "none",
+      "duration": "until_end_of_your_next_turn"
+     },
+     {
+      "type": "condition",
+      "condition": "no_cp_regain",
+      "applies_to": "target",
+      "duration": "until_end_of_your_next_turn"
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques#heart_stopping_reversal": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "You would be reduced to 0 HP by damage from a creature you can perceive.",
+   "requirement": null,
+   "requires_sight": true
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "hold_at_1hp",
+    "applies_to": "self",
+    "keep": 1
+   },
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "strike_with": "weapon",
+    "on_hit": [
+     {
+      "type": "damage",
+      "weapon_damage": true
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "piercing"
+      ],
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        9,
+        2,
+        6
+       ],
+       [
+        10,
+        14,
+        3,
+        6
+       ],
+       [
+        15,
+        40,
+        4,
+        6
+       ]
+      ]
+     },
+     {
+      "type": "choose_effects",
+      "riders": "Exploit",
+      "name": "Exploit",
+      "result": "was hit by Fatal Thrust",
+      "allow_decline": true
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques#needle_through_ten_thousand_guards": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "reach",
+   "feet": 5,
+   "weapon_delivery": {
+    "kind": "melee"
+   }
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "move_then_attack",
+    "distance_ft": "speed",
+    "no_oa": true,
+    "weapon_attack": true,
+    "strike_passed": "pb",
+    "advantage_each": true
+   },
+   {
+    "type": "attack",
+    "attack_kind": "weapon",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "weapon_damage": true
+     },
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 8
+      },
+      "damage_types": [
+       "piercing",
+       "force"
+      ],
+      "on_hit_bonus": null
+     },
+     {
+      "type": "choose_effects",
+      "riders": "Exploit",
+      "name": "Exploit",
+      "count": 1,
+      "result": "was struck in passing",
+      "allow_decline": true
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques#needle_through_ten_thousand_shields": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 90,
+   "width_ft": 5,
+   "spreads": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "3b8652d1d5e09b550cdaa84a6b988c18a55f8367fd975b11dde597b88787dcd4": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "shatter_barriers"
+   },
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "applies_to": "creatures_in_area",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 12,
+       "sides": 10
+      },
+      "damage_types": [
+       "piercing",
+       "force"
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "stunned",
+      "duration": {
+       "kind": "rounds",
+       "amount": 1
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques#no_space_between_thought_and_steel": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.the_piercing_needle.guard_thrust_arts#vacuum_cut"
+    ],
+    "set": {
+     "modifier": {
+      "targets": [
+       "Needle weapon attack"
+      ],
+      "scope": "attack_or_aspect_technique",
+      "scope_filter": {
+       "weapon_groups": [
+        "piercing",
+        "finesse",
+        "light"
+       ],
+       "delivery": "melee"
+      },
+      "when": "use",
+      "optional": true,
+      "group": "Realm Evolution",
+      "martial_focus": true,
+      "add_range_ft": 85,
+      "add_range_ft_by_cl": null
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques#unanswerable_riposte": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A single-target melee, ranged, or technique attack targets you",
+   "trigger_events": [
+    {
+     "kind": "attacked"
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "negate_attack"
+   },
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "strike_with": "weapon",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "weapon_damage": true
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "flat": 24,
+      "damage_types": [
+       "piercing"
+      ]
+     }
+    ],
+    "on_miss": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "weapon_damage": true
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "flat": 24,
+      "damage_types": [
+       "piercing"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "condition",
+    "condition": "vital_point_bleed",
+    "applies_to": "target",
+    "duration": "until_start_of_its_next_turn",
+    "condition_data": {
+     "label": "Vital Point: Bleed at the start of its next turn"
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "by": "any",
+    "condition": "vital_point_bleed",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "piercing"
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques#zero_distance_execution": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 9,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 9,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "move_then_attack",
+    "distance_ft": 60,
+    "no_oa": true,
+    "weapon_attack": true
+   },
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "on": "the next attack",
+    "duration": "until_end_of_turn",
+    "roll_target": {
+     "kind": "attack",
+     "next": true,
+     "preview": {
+      "kind": "attack",
+      "group": "attack"
+     }
+    }
+   },
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_miss": [],
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 12,
+       "sides": 10
+      },
+      "damage_types": [
+       "piercing"
+      ],
+      "formula": "key_ability_modifier"
+     },
+     {
+      "type": "if_bloodied",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 10
+        },
+        "damage_types": [
+         "piercing"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "choose_effects",
+      "riders": "Exploit",
+      "name": "Zero-Distance Execution",
+      "count": 2,
+      "result": "was pierced"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "enemy",
+   "requires_mark": "Feinted",
+   "requires_condition": "bloodied"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.swift_disengage": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "melee": true,
+    "with": [
+     "piercing",
+     "finesse",
+     "light"
+    ],
+    "limit": "once_per_turn",
+    "advantage": true,
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "no_opportunity_attacks",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN",
+      "on": "cannot make opportunity attacks against you"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "melee": true,
+    "with": [
+     "piercing",
+     "finesse",
+     "light"
+    ],
+    "limit": "once_per_turn",
+    "mark": "Feinted",
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "no_opportunity_attacks",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN",
+      "on": "cannot make opportunity attacks against you"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.the_one_opening_beneath_heaven_duelist_single_target_execution": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "move_then_attack",
+    "distance_ft": "speed",
+    "no_oa": true,
+    "ignore_nonmagical_difficult": true,
+    "hostile_spaces": 0,
+    "attack_during": false
+   },
+   {
+    "type": "break_guard",
+    "applies_to": "target",
+    "shield": true,
+    "cover": false,
+    "next": true,
+    "axe": false
+   },
+   {
+    "type": "target_cover_ignored",
+    "applies_to": "target",
+    "duration": "this_attack"
+   },
+   {
+    "type": "ignore_resistance",
+    "applies_to": "target",
+    "damage_types": [
+     "piercing",
+     "force"
+    ]
+   },
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "on": "this attack roll",
+    "duration": "instant",
+    "roll_target": {
+     "kind": "attack",
+     "preview": {
+      "kind": "attack",
+      "group": "attack"
+     }
+    }
+   },
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "piercing",
+       "force"
+      ],
+      "dice": {
+       "count": 16,
+       "sides": 10
+      },
+      "formula": "key_ability_modifier"
+     },
+     {
+      "type": "choose_effects",
+      "riders": "Exploit",
+      "name": "The One Opening Beneath Heaven",
+      "count": 3,
+      "result": "was pierced",
+      "free": true
+     },
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "beneficial",
+      "defensive_only": true,
+      "count": "all",
+      "spares_secret": true
+     },
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "stunned",
+        "duration": "until_end_of_your_next_turn"
+       }
+      ],
+      "on_success": []
+     },
+     {
+      "type": "healing_reduction",
+      "applies_to": "target",
+      "amount": "none",
+      "duration": {
+       "kind": "rounds",
+       "amount": 2
+      }
+     },
+     {
+      "type": "condition",
+      "condition": "no_cp_regain",
+      "applies_to": "target",
+      "duration": {
+       "kind": "rounds",
+       "amount": 2
+      }
+     }
+    ],
+    "on_miss": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "break_guard",
+      "applies_to": "target",
+      "shield": true,
+      "cover": false,
+      "next": false,
+      "axe": false,
+      "by": "anyone",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "lowest_critical": 15
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.traitorous_blade_guard": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "effects": [
+     {
+      "type": "take_weapon"
+     },
+     {
+      "type": "with_reaction",
+      "economy": "bonus_action",
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "weapon",
+        "count": 1
+       }
+      ]
+     }
+    ],
+    "condition": "disarmed",
+    "by": "self",
+    "on": "enemy",
+    "self": "free_hand",
+    "optional": true,
+    "name": "Traitorous Blade"
+   }
+  ]
+ },
+ "tianxia.talent.the_piercing_needle.zero_motion_duelist_zenith_sovereign_needle_incarnation": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "state",
+    "name": "sovereign_needle_incarnation",
+    "label": "Sovereign Needle Incarnation",
+    "applies_to": "self",
+    "ends_if_incapacitated": true,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "rule": {
+     "unprovoking": true,
+     "used_twice": [
+      "THE_PIERCING_NEEDLE_BASE_FATAL_THRUST"
+     ]
+    }
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 20,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "by": "enemy",
+    "within_ft": 60,
+    "while": "sovereign_needle_incarnation",
+    "effects": [
+     {
+      "type": "use_now",
+      "of": "TAL_FENCING_FEINT"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "while": "sovereign_needle_incarnation",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "range_ft": 60,
+      "count": 1,
+      "effects": [
+       {
+        "type": "use_now",
+        "of": "TAL_FENCING_FEINT"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "by": "ally",
+    "while": "sovereign_needle_incarnation",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "range_ft": 60,
+      "count": 1,
+      "effects": [
+       {
+        "type": "use_now",
+        "of": "TAL_FENCING_FEINT"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "version.the_piercing_needle.imprecise_blade": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "THE_PIERCING_NEEDLE_BASE_FATAL_THRUST"
+    ],
+    "rows": {
+     "on_event": {
+      "with": null,
+      "of": [
+       "weapon"
+      ]
+     }
+    },
+    "rewrite": {
+     "op": "none"
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.the_piercing_needle.parry_and_riposte_guard_reaction"
+    ],
+    "set": {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "An attack hits you",
+      "trigger_reading": {
+       "kind": "hit",
+       "melee_only": true,
+       "where": {
+        "self": "wielding melee"
+       }
+      }
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques#needle_through_ten_thousand_shields"
+    ],
+    "drop": [
+     "shatter_barriers"
+    ]
+   },
+   {
+    "of": [
+     "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#ankle_strike",
+     "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#arm_strike"
+    ],
+    "numbers": {
+     "save_dc": 1
+    }
+   }
+  ],
+  "version": {}
+ }
+}

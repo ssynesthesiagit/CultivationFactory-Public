@@ -1,0 +1,2073 @@
+{
+ "EQUIPMENT_BASE_ARMAMENTS_TRAINING": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.equipment.ancestral_battle_dress_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul#ancestral_battle_dress"
+    ],
+    "rewrite": {
+     "then": {
+      "always": [
+       {
+        "type": "temp_hp",
+        "applies_to": "self",
+        "formula": "2*pb+key"
+       }
+      ],
+      "success": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 10
+        },
+        "damage_types": [
+         "radiant",
+         "force"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.equipment.beast_hide_harness_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.equipment.black_armor_legion_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "requires_armor": true
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "watcher": "self",
+    "limit": "once_per_scene",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "2*pb+key"
+     }
+    ],
+    "self": "not surprised"
+   }
+  ]
+ },
+ "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe#breath_aligned_armor": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "requires_armor": true
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe#brigandine_robe_scripture": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "when you are hit by an attack",
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "none",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "pb",
+    "duration": "triggering_attack"
+   }
+  ],
+  "modifier": {
+   "targets": [],
+   "scope": "any_attack",
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "While your armor is concealed by Hidden Plates",
+   "effects": []
+  }
+ },
+ "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe#qi_conductive_lacing": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "requires_armor": true
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "technique_paid",
+    "by": "self",
+    "aspects": [
+     "tianxia.aspect.equipment"
+    ],
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "2*pb"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.equipment.circuit_armor_guard": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "requires_armor": true
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "Circuit Armor",
+    "label": "Circuit Armor",
+    "applies_to": "self",
+    "duration": "one_minute"
+   },
+   {
+    "type": "damage_reduction",
+    "applies_to": "self",
+    "formula": "pb+key",
+    "once_per_round": true,
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "enemy",
+    "on": "self",
+    "melee": true,
+    "limit": "once_per_round",
+    "while": "Circuit Armor",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "formula": "key",
+        "damage_types": [
+         "force"
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.equipment.draw_the_laces_tight": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": "Fitted Armor",
+   "needs": "armored"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "target": {
+   "kind": "ally",
+   "requires_state": [
+    "armored"
+   ]
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "applies_to": "target",
+    "mark": "Linked Laces",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   }
+  ],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.equipment.lamellar_flow_guard",
+     "tianxia.talent.equipment.mountain_pattern_shell_iron_rain_readiness_guard#iron_rain_readiness",
+     "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe#brigandine_robe_scripture"
+    ],
+    "set": {
+     "guards_for": {
+      "mark": "Linked Laces",
+      "within_ft": 60,
+      "then": [
+       {
+        "type": "temp_hp",
+        "applies_to": "self",
+        "dice": {
+         "count": 4,
+         "sides": 10
+        }
+       },
+       {
+        "type": "temp_hp",
+        "applies_to": "ally",
+        "dice": {
+         "count": 4,
+         "sides": 10
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.equipment.forbidden_armaments_branches_carry_corruption_sect_consequences": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "requires_armor": true
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "death_save_failed",
+    "on": "self",
+    "limit": "once_per_long_rest",
+    "effects": [
+     {
+      "type": "death_save_now",
+      "applies_to": "self",
+      "result": "success"
+     }
+    ],
+    "min_cl": 10
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.equipment.lamellar_flow_guard"
+    ],
+    "from_cl": 5,
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "self",
+      "formula": "pb",
+      "damage_types": [
+       "bludgeoning",
+       "piercing",
+       "slashing"
+      ]
+     }
+    ]
+   },
+   {
+    "of": [
+     "tianxia.talent.equipment.circuit_armor_guard"
+    ],
+    "from_cl": 10,
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "formula": "pb"
+     },
+     {
+      "type": "state",
+      "name": "Parasite Harness",
+      "label": "Parasite Harness",
+      "applies_to": "self",
+      "duration": "one_minute",
+      "on_expire": [
+       {
+        "type": "damage",
+        "applies_to": "self",
+        "formula": "pb",
+        "damage_types": [
+         "necrotic"
+        ],
+        "bypass_temporary_hp": true,
+        "unreducible": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "of": [
+     "tianxia.talent.equipment.walking_fortress_scripture_sovereign_battle_dress_form"
+    ],
+    "from_cl": 15,
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "Heaven-Defying War Shell: Resistance to one more type (2 CP)",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:core.qi",
+         "amount": 2
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.stamina",
+         "amount": 2
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.resonance",
+         "amount": 2
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "choose_effects",
+        "name": "Heaven-Defying War Shell",
+        "options": [
+         {
+          "label": "Fire",
+          "effects": [
+           {
+            "type": "resistance",
+            "applies_to": "self",
+            "damage_types": [
+             "fire"
+            ],
+            "duration": "one_minute"
+           }
+          ]
+         },
+         {
+          "label": "Cold",
+          "effects": [
+           {
+            "type": "resistance",
+            "applies_to": "self",
+            "damage_types": [
+             "cold"
+            ],
+            "duration": "one_minute"
+           }
+          ]
+         },
+         {
+          "label": "Lightning",
+          "effects": [
+           {
+            "type": "resistance",
+            "applies_to": "self",
+            "damage_types": [
+             "lightning"
+            ],
+            "duration": "one_minute"
+           }
+          ]
+         },
+         {
+          "label": "Acid",
+          "effects": [
+           {
+            "type": "resistance",
+            "applies_to": "self",
+            "damage_types": [
+             "acid"
+            ],
+            "duration": "one_minute"
+           }
+          ]
+         },
+         {
+          "label": "Thunder",
+          "effects": [
+           {
+            "type": "resistance",
+            "applies_to": "self",
+            "damage_types": [
+             "thunder"
+            ],
+            "duration": "one_minute"
+           }
+          ]
+         },
+         {
+          "label": "Poison",
+          "effects": [
+           {
+            "type": "resistance",
+            "applies_to": "self",
+            "damage_types": [
+             "poison"
+            ],
+            "duration": "one_minute"
+           }
+          ]
+         },
+         {
+          "label": "Necrotic",
+          "effects": [
+           {
+            "type": "resistance",
+            "applies_to": "self",
+            "damage_types": [
+             "necrotic"
+            ],
+            "duration": "one_minute"
+           }
+          ]
+         },
+         {
+          "label": "Radiant",
+          "effects": [
+           {
+            "type": "resistance",
+            "applies_to": "self",
+            "damage_types": [
+             "radiant"
+            ],
+            "duration": "one_minute"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Injury-Transfer Armor",
+    "min_cl": 15,
+    "economy": "reaction",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "You take damage",
+     "trigger_reading": {
+      "kind": "damaged"
+     }
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 4,
+       "amount_formula": null
+      }
+     ]
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "any",
+      "exclude_self": true,
+      "range_ft": 60,
+      "requires_state": [
+       "cursed"
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "formula": "half_trigger_damage",
+          "damage_types": [
+           "force"
+          ]
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.equipment.hidden_brigandine_assassin_robe": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When Brigandine Robe Scripture causes an attack to miss",
+   "requirement": null,
+   "modifies": "Brigandine Robe Scripture"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe#brigandine_robe_scripture"
+    ],
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "distance_ft": 15,
+      "only_if_miss": true,
+      "no_opportunity_attacks": true,
+      "duration": "instant"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.equipment.instant_harness_underplate_channels": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.equipment.instant_harness_underplate_channels#instant_harness": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "handle_item",
+    "applies_to": "self",
+    "ways": [
+     "don",
+     "doff"
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.equipment.instant_harness_underplate_channels#instant_harness"
+    ],
+    "from_cl": 15,
+    "set": {
+     "activation": {
+      "economy": "bonus_action"
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.equipment.instant_harness_underplate_channels#underplate_channels": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.equipment.lamellar_flow_guard": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When you take bludgeoning, piercing, or slashing damage while wearing your Fitted Armor",
+   "requirement": null,
+   "requires_armor": true
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "self",
+    "dice": {
+     "count": 2,
+     "count_formula": null,
+     "sides": 8,
+     "bonus": null,
+     "bonus_formula": null
+    },
+    "flat": 0,
+    "formula": "pb",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "dice_by_cl": [
+     [
+      1,
+      9,
+      2,
+      8
+     ],
+     [
+      10,
+      14,
+      3,
+      8
+     ],
+     [
+      15,
+      40,
+      4,
+      8
+     ]
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.equipment.mingguang_bright_armor_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When a creature fails its saving throw against Mirror-Bright Armor",
+   "requirement": null,
+   "modifies": "Mirror-Bright Armor"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "temp_hp",
+    "dice": null,
+    "formula": "pb"
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Mirror-Bright Armor"
+   ],
+   "scope": "named",
+   "when": "failed_save",
+   "optional": false,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "pb",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "special"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.equipment.mirror_bright_armor_guard": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "requires_armor": true
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": "pb",
+    "range_ft": 30,
+    "choice_name": "Mirror-Bright Armor: whom to challenge",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "creature_bar",
+        "applies_to": "target",
+        "bar": {
+         "penalty": {
+          "mode": "DISADVANTAGE",
+          "vs": "others"
+         }
+        },
+        "duration": "until_start_of_your_next_turn",
+        "label": "Disadvantage on attacks against anyone other than the challenger"
+       },
+       {
+        "type": "mark",
+        "mark": "Mirror-Bright",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.equipment.mirror_bright_armor_guard"
+    ],
+    "from_cl": 10,
+    "effects": [
+     {
+      "type": "on_event",
+      "event": "attacked",
+      "by": "enemy",
+      "on": "ally",
+      "mark": "Mirror-Bright",
+      "limit": "once_per_turn",
+      "to": "actor",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "damage_types": [
+         "radiant",
+         "psychic"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.equipment.mountain_pattern_grand_shell": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "while wearing medium or heavy Fitted Armor, when you take bludgeoning, piercing, or slashing damage",
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "pb",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": {
+     "kind": "rounds",
+     "amount": 1
+    }
+   }
+  ]
+ },
+ "tianxia.talent.equipment.mountain_pattern_shell_iron_rain_readiness_guard": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.equipment.mountain_pattern_shell_iron_rain_readiness_guard#iron_rain_readiness": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "hit",
+     "ranged_only": true
+    },
+    {
+     "kind": "damaged",
+     "where": {
+      "from_save": [
+       "DEX"
+      ],
+      "area": true
+     }
+    }
+   ],
+   "trigger": "Hit by a ranged attack, or you fail a Dexterity save against an area",
+   "modifies": null,
+   "requires_armor": true
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "self",
+    "dice": {
+     "count": 3,
+     "count_formula": null,
+     "sides": 10,
+     "bonus": null,
+     "bonus_formula": null
+    },
+    "flat": 0,
+    "formula": "pb",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "dice_by_cl": [
+     [
+      1,
+      14,
+      3,
+      10
+     ],
+     [
+      15,
+      40,
+      4,
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.equipment.mountain_pattern_shell_iron_rain_readiness_guard#mountain_pattern_shell": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "requires_armor": "medium_or_heavy"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "save_advantage",
+    "against": [
+     "prone",
+     "forced_movement"
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.equipment.proficiencies_mobility": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.equipment.proficiencies_mobility#armor_ease": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.equipment.proficiencies_mobility#armor_training": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.equipment.proficiencies_mobility#proficiencies": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.equipment.proficiencies_mobility#quick_harness": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.equipment.proficiencies_mobility#shield_training": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.equipment.proficiencies_mobility#sleep_in_armor": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.equipment.proficiencies_mobility#sure_harness": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.equipment.robes_concealment_reactive_guard": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.equipment.robes_concealment_reactive_guard#field_maintenance": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "roll_target": {
+     "kind": null,
+     "inside": {
+      "exclude": true
+     }
+    },
+    "type": "advantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "Advantage cleaning, oiling, patching, or relacing armor",
+    "duration": "special"
+   }
+  ]
+ },
+ "tianxia.talent.equipment.robes_concealment_reactive_guard#helmet_discipline": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "A Critical Hit against you",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "critical_hit"
+   },
+   "modifies": null,
+   "requires_armor": true
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "critical_becomes_normal"
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.equipment.robes_concealment_reactive_guard#hidden_plates": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.equipment.robes_concealment_reactive_guard#padded_layers": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "pb",
+    "damage_types": [
+     "bludgeoning"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": {
+     "kind": "rounds",
+     "amount": 1
+    }
+   }
+  ]
+ },
+ "tianxia.talent.equipment.robes_concealment_reactive_guard#reinforced_robes": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "key_ability_modifier",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "while wearing no armor and using no Shield",
+    "duration": "special"
+   }
+  ]
+ },
+ "tianxia.talent.equipment.shed_the_iron_scales": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": "Fitted Armor",
+   "needs": "armored"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 11
+    }
+   ]
+  ],
+  "area": {
+   "shape": "cone",
+   "size_ft": 90,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "e3d9451c3c6f8b0d8bcb73ab84efd4290939c1b238d23c486653fc59b11a99ca": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "applies_to": "enemies_in_area",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 30,
+       "sides": 10
+      },
+      "damage_types": [
+       "piercing"
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "blinded",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "shed_iron_scales",
+    "applies_to": "self",
+    "rule": {
+     "ac": -2
+    },
+    "duration": "until_start_of_your_next_turn"
+   }
+  ],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.equipment.instant_harness_underplate_channels#instant_harness"
+    ],
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.shed_iron_scales"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul#ancestral_battle_dress": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "when you fail a saving throw",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [],
+   "scope": "any_save",
+   "when": "failed_save",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "wearing it as your Fitted Armor",
+   "effects": []
+  }
+ },
+ "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul#armor_answers_the_soul": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "handle_item",
+    "applies_to": "self",
+    "ways": [
+     "don"
+    ],
+    "within_ft": 120
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul#soul_sealed_armor": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "when reduced to 0 HP",
+   "trigger_reading": [
+    {
+     "kind": "drop_to_zero"
+    }
+   ],
+   "requires_armor": true
+  },
+  "cost": [],
+  "use_limit": "text:once per long rest",
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "hold_at_1hp",
+    "applies_to": "self",
+    "keep": "4*cl"
+   }
+  ]
+ },
+ "tianxia.talent.equipment.walking_fortress_scripture_sovereign_battle_dress_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "requires_armor": true
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "enemy",
+    "on": "self",
+    "melee": true,
+    "limit": "once_per_round",
+    "while": "Walking Fortress",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 10
+        },
+        "damage_types": [
+         "force"
+        ]
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 15,
+        "direction": "away"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Fire",
+    "effects": [
+     {
+      "type": "state",
+      "name": "Walking Fortress",
+      "label": "Walking Fortress",
+      "applies_to": "self",
+      "duration": "one_minute"
+     },
+     {
+      "type": "ac_bonus",
+      "applies_to": "self",
+      "amount": 2,
+      "duration": "one_minute"
+     },
+     {
+      "type": "resistance",
+      "applies_to": "self",
+      "damage_types": [
+       "bludgeoning",
+       "piercing",
+       "slashing",
+       "fire"
+      ],
+      "duration": "one_minute"
+     },
+     {
+      "type": "immunity",
+      "applies_to": "self",
+      "conditions": [
+       "prone",
+       "forced_movement",
+       "critical_hit"
+      ],
+      "duration": "one_minute"
+     }
+    ]
+   },
+   {
+    "label": "Cold",
+    "effects": [
+     {
+      "type": "state",
+      "name": "Walking Fortress",
+      "label": "Walking Fortress",
+      "applies_to": "self",
+      "duration": "one_minute"
+     },
+     {
+      "type": "ac_bonus",
+      "applies_to": "self",
+      "amount": 2,
+      "duration": "one_minute"
+     },
+     {
+      "type": "resistance",
+      "applies_to": "self",
+      "damage_types": [
+       "bludgeoning",
+       "piercing",
+       "slashing",
+       "cold"
+      ],
+      "duration": "one_minute"
+     },
+     {
+      "type": "immunity",
+      "applies_to": "self",
+      "conditions": [
+       "prone",
+       "forced_movement",
+       "critical_hit"
+      ],
+      "duration": "one_minute"
+     }
+    ]
+   },
+   {
+    "label": "Lightning",
+    "effects": [
+     {
+      "type": "state",
+      "name": "Walking Fortress",
+      "label": "Walking Fortress",
+      "applies_to": "self",
+      "duration": "one_minute"
+     },
+     {
+      "type": "ac_bonus",
+      "applies_to": "self",
+      "amount": 2,
+      "duration": "one_minute"
+     },
+     {
+      "type": "resistance",
+      "applies_to": "self",
+      "damage_types": [
+       "bludgeoning",
+       "piercing",
+       "slashing",
+       "lightning"
+      ],
+      "duration": "one_minute"
+     },
+     {
+      "type": "immunity",
+      "applies_to": "self",
+      "conditions": [
+       "prone",
+       "forced_movement",
+       "critical_hit"
+      ],
+      "duration": "one_minute"
+     }
+    ]
+   },
+   {
+    "label": "Acid",
+    "effects": [
+     {
+      "type": "state",
+      "name": "Walking Fortress",
+      "label": "Walking Fortress",
+      "applies_to": "self",
+      "duration": "one_minute"
+     },
+     {
+      "type": "ac_bonus",
+      "applies_to": "self",
+      "amount": 2,
+      "duration": "one_minute"
+     },
+     {
+      "type": "resistance",
+      "applies_to": "self",
+      "damage_types": [
+       "bludgeoning",
+       "piercing",
+       "slashing",
+       "acid"
+      ],
+      "duration": "one_minute"
+     },
+     {
+      "type": "immunity",
+      "applies_to": "self",
+      "conditions": [
+       "prone",
+       "forced_movement",
+       "critical_hit"
+      ],
+      "duration": "one_minute"
+     }
+    ]
+   },
+   {
+    "label": "Thunder",
+    "effects": [
+     {
+      "type": "state",
+      "name": "Walking Fortress",
+      "label": "Walking Fortress",
+      "applies_to": "self",
+      "duration": "one_minute"
+     },
+     {
+      "type": "ac_bonus",
+      "applies_to": "self",
+      "amount": 2,
+      "duration": "one_minute"
+     },
+     {
+      "type": "resistance",
+      "applies_to": "self",
+      "damage_types": [
+       "bludgeoning",
+       "piercing",
+       "slashing",
+       "thunder"
+      ],
+      "duration": "one_minute"
+     },
+     {
+      "type": "immunity",
+      "applies_to": "self",
+      "conditions": [
+       "prone",
+       "forced_movement",
+       "critical_hit"
+      ],
+      "duration": "one_minute"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "version.equipment.iron_clad_vanguard": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "EQUIPMENT_BASE_ARMAMENTS_TRAINING",
+     "tianxia.talent.equipment.ancestral_battle_dress_scripture",
+     "tianxia.talent.equipment.beast_hide_harness_scripture",
+     "tianxia.talent.equipment.black_armor_legion_scripture",
+     "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe",
+     "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe#breath_aligned_armor",
+     "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe#brigandine_robe_scripture",
+     "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe#qi_conductive_lacing",
+     "tianxia.talent.equipment.circuit_armor_guard",
+     "tianxia.talent.equipment.forbidden_armaments_branches_carry_corruption_sect_consequences",
+     "tianxia.talent.equipment.hidden_brigandine_assassin_robe",
+     "tianxia.talent.equipment.instant_harness_underplate_channels",
+     "tianxia.talent.equipment.instant_harness_underplate_channels#instant_harness",
+     "tianxia.talent.equipment.instant_harness_underplate_channels#underplate_channels",
+     "tianxia.talent.equipment.lamellar_flow_guard",
+     "tianxia.talent.equipment.mingguang_bright_armor_scripture",
+     "tianxia.talent.equipment.mirror_bright_armor_guard",
+     "tianxia.talent.equipment.mountain_pattern_grand_shell",
+     "tianxia.talent.equipment.mountain_pattern_shell_iron_rain_readiness_guard",
+     "tianxia.talent.equipment.mountain_pattern_shell_iron_rain_readiness_guard#iron_rain_readiness",
+     "tianxia.talent.equipment.mountain_pattern_shell_iron_rain_readiness_guard#mountain_pattern_shell",
+     "tianxia.talent.equipment.proficiencies_mobility",
+     "tianxia.talent.equipment.proficiencies_mobility#armor_ease",
+     "tianxia.talent.equipment.proficiencies_mobility#armor_training",
+     "tianxia.talent.equipment.proficiencies_mobility#proficiencies",
+     "tianxia.talent.equipment.proficiencies_mobility#quick_harness",
+     "tianxia.talent.equipment.proficiencies_mobility#shield_training",
+     "tianxia.talent.equipment.proficiencies_mobility#sleep_in_armor",
+     "tianxia.talent.equipment.proficiencies_mobility#sure_harness",
+     "tianxia.talent.equipment.robes_concealment_reactive_guard",
+     "tianxia.talent.equipment.robes_concealment_reactive_guard#field_maintenance",
+     "tianxia.talent.equipment.robes_concealment_reactive_guard#helmet_discipline",
+     "tianxia.talent.equipment.robes_concealment_reactive_guard#hidden_plates",
+     "tianxia.talent.equipment.robes_concealment_reactive_guard#padded_layers",
+     "tianxia.talent.equipment.robes_concealment_reactive_guard#reinforced_robes",
+     "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul",
+     "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul#ancestral_battle_dress",
+     "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul#armor_answers_the_soul",
+     "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul#soul_sealed_armor",
+     "tianxia.talent.equipment.walking_fortress_scripture_sovereign_battle_dress_form",
+     "version.equipment.iron_clad_vanguard",
+     "version.equipment.unarmored_robe_master"
+    ],
+    "needs": "heavy_armor"
+   },
+   {
+    "of": [
+     "EQUIPMENT_BASE_ARMAMENTS_TRAINING",
+     "tianxia.talent.equipment.ancestral_battle_dress_scripture",
+     "tianxia.talent.equipment.beast_hide_harness_scripture",
+     "tianxia.talent.equipment.black_armor_legion_scripture",
+     "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe",
+     "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe#breath_aligned_armor",
+     "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe#brigandine_robe_scripture",
+     "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe#qi_conductive_lacing",
+     "tianxia.talent.equipment.circuit_armor_guard",
+     "tianxia.talent.equipment.forbidden_armaments_branches_carry_corruption_sect_consequences",
+     "tianxia.talent.equipment.hidden_brigandine_assassin_robe",
+     "tianxia.talent.equipment.instant_harness_underplate_channels",
+     "tianxia.talent.equipment.instant_harness_underplate_channels#instant_harness",
+     "tianxia.talent.equipment.instant_harness_underplate_channels#underplate_channels",
+     "tianxia.talent.equipment.lamellar_flow_guard",
+     "tianxia.talent.equipment.mingguang_bright_armor_scripture",
+     "tianxia.talent.equipment.mirror_bright_armor_guard",
+     "tianxia.talent.equipment.mountain_pattern_grand_shell",
+     "tianxia.talent.equipment.mountain_pattern_shell_iron_rain_readiness_guard",
+     "tianxia.talent.equipment.mountain_pattern_shell_iron_rain_readiness_guard#iron_rain_readiness",
+     "tianxia.talent.equipment.mountain_pattern_shell_iron_rain_readiness_guard#mountain_pattern_shell",
+     "tianxia.talent.equipment.proficiencies_mobility",
+     "tianxia.talent.equipment.proficiencies_mobility#armor_ease",
+     "tianxia.talent.equipment.proficiencies_mobility#armor_training",
+     "tianxia.talent.equipment.proficiencies_mobility#proficiencies",
+     "tianxia.talent.equipment.proficiencies_mobility#quick_harness",
+     "tianxia.talent.equipment.proficiencies_mobility#shield_training",
+     "tianxia.talent.equipment.proficiencies_mobility#sleep_in_armor",
+     "tianxia.talent.equipment.proficiencies_mobility#sure_harness",
+     "tianxia.talent.equipment.robes_concealment_reactive_guard",
+     "tianxia.talent.equipment.robes_concealment_reactive_guard#field_maintenance",
+     "tianxia.talent.equipment.robes_concealment_reactive_guard#helmet_discipline",
+     "tianxia.talent.equipment.robes_concealment_reactive_guard#hidden_plates",
+     "tianxia.talent.equipment.robes_concealment_reactive_guard#padded_layers",
+     "tianxia.talent.equipment.robes_concealment_reactive_guard#reinforced_robes",
+     "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul",
+     "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul#ancestral_battle_dress",
+     "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul#armor_answers_the_soul",
+     "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul#soul_sealed_armor",
+     "tianxia.talent.equipment.walking_fortress_scripture_sovereign_battle_dress_form",
+     "version.equipment.iron_clad_vanguard",
+     "version.equipment.unarmored_robe_master"
+    ],
+    "rows": {
+     "damage_modifier": {
+      "formula": "pb+1"
+     },
+     "damage_reduction": {
+      "formula": "pb+key+1"
+     }
+    }
+   }
+  ],
+  "version": {
+   "brings": {
+    "tianxia.talent.equipment.proficiencies_mobility#armor_training": 1,
+    "tianxia.talent.equipment.proficiencies_mobility#sure_harness": 1
+   }
+  }
+ },
+ "version.equipment.unarmored_robe_master": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.equipment.draw_the_laces_tight",
+     "tianxia.talent.equipment.shed_the_iron_scales"
+    ],
+    "change": {
+     "match": {
+      "needs": "armored"
+     },
+     "set": {
+      "needs": "not heavy_armor"
+     }
+    }
+   },
+   {
+    "of": [
+     "EQUIPMENT_BASE_ARMAMENTS_TRAINING",
+     "tianxia.talent.equipment.ancestral_battle_dress_scripture",
+     "tianxia.talent.equipment.beast_hide_harness_scripture",
+     "tianxia.talent.equipment.black_armor_legion_scripture",
+     "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe",
+     "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe#breath_aligned_armor",
+     "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe#brigandine_robe_scripture",
+     "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe#qi_conductive_lacing",
+     "tianxia.talent.equipment.circuit_armor_guard",
+     "tianxia.talent.equipment.forbidden_armaments_branches_carry_corruption_sect_consequences",
+     "tianxia.talent.equipment.hidden_brigandine_assassin_robe",
+     "tianxia.talent.equipment.instant_harness_underplate_channels",
+     "tianxia.talent.equipment.instant_harness_underplate_channels#instant_harness",
+     "tianxia.talent.equipment.instant_harness_underplate_channels#underplate_channels",
+     "tianxia.talent.equipment.lamellar_flow_guard",
+     "tianxia.talent.equipment.mingguang_bright_armor_scripture",
+     "tianxia.talent.equipment.mirror_bright_armor_guard",
+     "tianxia.talent.equipment.mountain_pattern_grand_shell",
+     "tianxia.talent.equipment.mountain_pattern_shell_iron_rain_readiness_guard",
+     "tianxia.talent.equipment.mountain_pattern_shell_iron_rain_readiness_guard#iron_rain_readiness",
+     "tianxia.talent.equipment.mountain_pattern_shell_iron_rain_readiness_guard#mountain_pattern_shell",
+     "tianxia.talent.equipment.proficiencies_mobility",
+     "tianxia.talent.equipment.proficiencies_mobility#armor_ease",
+     "tianxia.talent.equipment.proficiencies_mobility#armor_training",
+     "tianxia.talent.equipment.proficiencies_mobility#proficiencies",
+     "tianxia.talent.equipment.proficiencies_mobility#quick_harness",
+     "tianxia.talent.equipment.proficiencies_mobility#shield_training",
+     "tianxia.talent.equipment.proficiencies_mobility#sleep_in_armor",
+     "tianxia.talent.equipment.proficiencies_mobility#sure_harness",
+     "tianxia.talent.equipment.robes_concealment_reactive_guard",
+     "tianxia.talent.equipment.robes_concealment_reactive_guard#field_maintenance",
+     "tianxia.talent.equipment.robes_concealment_reactive_guard#helmet_discipline",
+     "tianxia.talent.equipment.robes_concealment_reactive_guard#hidden_plates",
+     "tianxia.talent.equipment.robes_concealment_reactive_guard#padded_layers",
+     "tianxia.talent.equipment.robes_concealment_reactive_guard#reinforced_robes",
+     "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul",
+     "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul#ancestral_battle_dress",
+     "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul#armor_answers_the_soul",
+     "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul#soul_sealed_armor",
+     "tianxia.talent.equipment.walking_fortress_scripture_sovereign_battle_dress_form",
+     "version.equipment.iron_clad_vanguard",
+     "version.equipment.unarmored_robe_master"
+    ],
+    "needs": "not heavy_armor"
+   },
+   {
+    "of": [
+     "tianxia.talent.equipment.soul_sealed_armor_ancestral_battle_dress_armor_answers_the_soul#soul_sealed_armor",
+     "tianxia.talent.equipment.mountain_pattern_shell_iron_rain_readiness_guard#iron_rain_readiness",
+     "tianxia.talent.equipment.lamellar_flow_guard",
+     "tianxia.talent.equipment.mirror_bright_armor_guard",
+     "tianxia.talent.equipment.walking_fortress_scripture_sovereign_battle_dress_form",
+     "tianxia.talent.equipment.circuit_armor_guard",
+     "tianxia.talent.equipment.black_armor_legion_scripture",
+     "tianxia.talent.equipment.robes_concealment_reactive_guard#helmet_discipline",
+     "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe#qi_conductive_lacing",
+     "tianxia.talent.equipment.forbidden_armaments_branches_carry_corruption_sect_consequences",
+     "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe#breath_aligned_armor"
+    ],
+    "change": {
+     "match": {
+      "requires_armor": true
+     },
+     "set": {
+      "requires_armor": false
+     }
+    }
+   }
+  ],
+  "version": {
+   "brings": {
+    "tianxia.talent.equipment.robes_concealment_reactive_guard#reinforced_robes": 1
+   },
+   "equipment": {
+    "aspect": "tianxia.aspect.equipment",
+    "excludes_armor": [
+     "medium",
+     "heavy"
+    ]
+   }
+  }
+ }
+}

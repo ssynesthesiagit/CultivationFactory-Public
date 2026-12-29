@@ -1,0 +1,3030 @@
+{
+ "ILLUSION_BASE_PLANT_FALSE_PREMISE": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "mark",
+      "mark": "False Premise",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "TAL_ILLUSION_APPLY_GLAMER": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "text",
+     "text": "As the glamer talent"
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 10,
+   "concentration": true
+  },
+  "target": {
+   "kind": "ally_or_self"
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Glamer",
+    "stance": "helpful",
+    "applies_to": "ally",
+    "duration": {
+     "kind": "concentration"
+    }
+   }
+  ]
+ },
+ "TAL_ILLUSION_CREATE_FIGMENT": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 10,
+   "centered_on_self": false,
+   "size_ft_by_cl": [
+    [
+     1,
+     4,
+     10
+    ],
+    [
+     5,
+     9,
+     15
+    ],
+    [
+     10,
+     14,
+     20
+    ],
+    [
+     15,
+     40,
+     30
+    ]
+   ]
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 10,
+   "concentration": true
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Sight",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "distance_ft": 10,
+      "name": "Figment",
+      "duration": "concentration"
+     }
+    ]
+   },
+   {
+    "label": "Sound",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "distance_ft": 10,
+      "name": "Figment",
+      "duration": "concentration"
+     }
+    ]
+   },
+   {
+    "label": "Sight and sound",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "distance_ft": 10,
+      "name": "Figment",
+      "duration": "concentration"
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_ILLUSION_MINOR_ILLUSION": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": {
+   "centered_on_self": false,
+   "shape": "cube",
+   "size_ft": 5
+  },
+  "duration": {
+   "amount": 10,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "Image",
+    "effects": [
+     {
+      "type": "zone",
+      "name": "Image",
+      "applies_to": "creatures_in_area"
+     }
+    ]
+   },
+   {
+    "label": "Sound",
+    "effects": [
+     {
+      "type": "zone",
+      "name": "Sound",
+      "applies_to": "creatures_in_area"
+     }
+    ]
+   },
+   {
+    "label": "Smell",
+    "effects": [
+     {
+      "type": "zone",
+      "name": "Smell",
+      "applies_to": "creatures_in_area"
+     }
+    ]
+   },
+   {
+    "label": "Simple texture",
+    "effects": [
+     {
+      "type": "zone",
+      "name": "Simple texture",
+      "applies_to": "creatures_in_area"
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_ILLUSION_MISDIRECTION_RESPONSES": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "A creature bearing your False Premise attacks",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "attacked",
+     "by": "enemy",
+     "requires_mark": "False Premise",
+     "range_ft": 60,
+     "where": {
+      "self": "not misdirected"
+     }
+    },
+    {
+     "kind": "ally_attacked",
+     "by": "enemy",
+     "requires_mark": "False Premise",
+     "range_ft": 60,
+     "where": {
+      "self": "not misdirected"
+     }
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "state",
+    "name": "misdirected",
+    "label": "A Misdirection Response used",
+    "applies_to": "self",
+    "duration": "until_start_of_your_next_turn"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "False Premise",
+    "applies_to": "target"
+   },
+   {
+    "type": "choose_effects",
+    "name": "Misdirection Response",
+    "count": 1,
+    "options": [
+     {
+      "label": "Wrong Angle",
+      "effects": [
+       {
+        "type": "disadvantage",
+        "roll": "triggering_attack",
+        "roll_target": {
+         "kind": "attack"
+        },
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "label": "Lost Timing",
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "reaction_denied",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ]
+     },
+     {
+      "label": "Wasted Step",
+      "effects": [
+       {
+        "type": "remaining_movement",
+        "applies_to": "target",
+        "flat": -15
+       }
+      ]
+     },
+     {
+      "label": "False Opening",
+      "effects": [
+       {
+        "type": "advantage",
+        "roll_target": {
+         "kind": "incoming_attack",
+         "next": true
+        },
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "free": true,
+  "answers": [
+   {
+    "name": "Misdirection: its Reaction",
+    "free": true,
+    "optional": true,
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "activation": {
+     "economy": "no_action",
+     "trigger": "A creature bearing your False Premise takes a Reaction",
+     "trigger_reading": {
+      "kind": "creature_acts",
+      "economies": [
+       "REACTION"
+      ],
+      "requires_mark": "False Premise",
+      "range_ft": 60,
+      "where": {
+       "self": "not misdirected"
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "state",
+      "name": "misdirected",
+      "label": "A Misdirection Response used",
+      "applies_to": "self",
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "False Premise",
+      "applies_to": "target"
+     },
+     {
+      "type": "choose_effects",
+      "name": "Misdirection Response",
+      "count": 1,
+      "options": [
+       {
+        "label": "Lost Timing",
+        "effects": [
+         {
+          "type": "fail_act",
+          "applies_to": "target"
+         },
+         {
+          "type": "condition",
+          "condition": "reaction_denied",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
+         }
+        ]
+       },
+       {
+        "label": "False Opening",
+        "effects": [
+         {
+          "type": "advantage",
+          "roll_target": {
+           "kind": "incoming_attack",
+           "next": true
+          },
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Misdirection: its step",
+    "free": true,
+    "optional": true,
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "activation": {
+     "economy": "no_action",
+     "trigger": "A creature bearing your False Premise moves",
+     "trigger_reading": {
+      "kind": "moved",
+      "at_step": true,
+      "min_move_ft": 5,
+      "requires_mark": "False Premise",
+      "range_ft": 60,
+      "where": {
+       "self": "not misdirected"
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "state",
+      "name": "misdirected",
+      "label": "A Misdirection Response used",
+      "applies_to": "self",
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "False Premise",
+      "applies_to": "target"
+     },
+     {
+      "type": "choose_effects",
+      "name": "Misdirection Response",
+      "count": 1,
+      "options": [
+       {
+        "label": "Wasted Step",
+        "effects": [
+         {
+          "type": "remaining_movement",
+          "applies_to": "target",
+          "flat": -15
+         }
+        ]
+       },
+       {
+        "label": "Lost Timing",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "reaction_denied",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
+         }
+        ]
+       },
+       {
+        "label": "False Opening",
+        "effects": [
+         {
+          "type": "advantage",
+          "roll_target": {
+           "kind": "incoming_attack",
+           "next": true
+          },
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_ILLUSION_PHANTOM_STING": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "psychic"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "mark",
+        "mark": "False Premise",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ],
+      "on_success": []
+     }
+    ],
+    "on_miss": []
+   }
+  ]
+ },
+ "tianxia.talent.illusion.a_blade_in_every_empty_hand": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 11
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "exclude_self": true,
+    "range_ft": 120,
+    "sight": false,
+    "count": "any",
+    "bearing_mark": "Glamer",
+    "effects": [
+     {
+      "type": "state",
+      "name": "phantom_weapon",
+      "applies_to": "target",
+      "duration": "one_minute"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "ally",
+    "actor": "phantom_weapon",
+    "on": "enemy",
+    "subject": "marked False Premise",
+    "limit": "once_per_turn",
+    "each_creature": "actor",
+    "optional": true,
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "False Premise",
+      "applies_to": "target"
+     },
+     {
+      "type": "cast_technique",
+      "name": "Phantom Sting",
+      "of": [
+       "TAL_ILLUSION_PHANTOM_STING"
+      ],
+      "at": "target",
+      "paid": true,
+      "from": "actor"
+     }
+    ],
+    "chooser": "actor"
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.illusion.borrowed_voice_action_60_ft_conc_10_min": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 5
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 10,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "name": "Borrowed Voice",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration"
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Move Borrowed Voice",
+    "economy": "bonus_action",
+    "effects": [
+     {
+      "type": "move_typed_area",
+      "applies_to": "self",
+      "area_source": "tianxia.talent.illusion.borrowed_voice_action_60_ft_conc_10_min",
+      "distance_ft": 30,
+      "choice": "move_voice",
+      "label": "Move Borrowed Voice"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.illusion.complex_figments_1_cp": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.illusion.false_double_reaction_1_cp": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature you can perceive targets you with an attack roll",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "negate_attack",
+    "chance_d20": 11
+   }
+  ]
+ },
+ "tianxia.talent.illusion.false_obstruction_action_60_ft_10_ft_cube_conc_1_min_1_cp": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 10,
+   "centered_on_self": false
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 10,
+    "on": "",
+    "duration": "concentration",
+    "obscured": "light",
+    "inside": [
+     {
+      "id": "false_obstruction",
+      "who": "any",
+      "name": "False Obstruction",
+      "rule": {
+       "attacked_with_if_sight": "DISADVANTAGE"
+      }
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.illusion.high_tier_glamers_control": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "restrained",
+    "evidence": "become Restrained"
+   }
+  ]
+ },
+ "tianxia.talent.illusion.high_tier_glamers_control#greater_invisibility": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "applies_to": "ally",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "invisible",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "concentration"
+   }
+  ]
+ },
+ "tianxia.talent.illusion.high_tier_glamers_control#intelligent_illusion": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.illusion.high_tier_glamers_control#mirage": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "special",
+   "feet": null,
+   "text": "1 mile"
+  },
+  "area": {
+   "shape": "special",
+   "size_ft": null,
+   "text": "Up to one 1-mile cube"
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 24,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.illusion.high_tier_glamers_control#substantial_phantasm": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "shape_spec": {
+     "zone": "TAL_ILLUSION_CREATE_FIGMENT",
+     "triggers": [
+      {
+       "id": "tianxia.talent.illusion.high_tier_glamers_control#substantial_phantasm",
+       "name": "Substantial Phantasm",
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "int",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "condition",
+           "condition": "restrained",
+           "applies_to": "target",
+           "duration": "until_removed"
+          },
+          {
+           "type": "escape_option",
+           "guards": [
+            "restrained"
+           ],
+           "kind": "check",
+           "abilities": [
+            "INT"
+           ],
+           "skill": "Investigation",
+           "name": "Substantial Phantasm (Study the illusion)"
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "zone",
+    "shape_spec": {
+     "zone": "tianxia.talent.illusion.false_obstruction_action_60_ft_10_ft_cube_conc_1_min_1_cp",
+     "triggers": [
+      {
+       "id": "tianxia.talent.illusion.high_tier_glamers_control#substantial_phantasm",
+       "name": "Substantial Phantasm",
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "int",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "condition",
+           "condition": "restrained",
+           "applies_to": "target",
+           "duration": "until_removed"
+          },
+          {
+           "type": "escape_option",
+           "guards": [
+            "restrained"
+           ],
+           "kind": "check",
+           "abilities": [
+            "INT"
+           ],
+           "skill": "Investigation",
+           "name": "Substantial Phantasm (Study the illusion)"
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.illusion.high_tier_glamers_control#unreliable_witness": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "a foe that just succeeded on Perception, Insight, or Investigation",
+   "trigger_events": [],
+   "trigger_qualifiers": {
+    "includes_self": false,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": null,
+    "reactor_hears": false,
+    "requires_resource": null,
+    "requires_zone_los": null
+   }
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.illusion.illusion_domain_court_of_false_premises_domain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "392854c391d0168fcb56ed1b032c3beb930dfa886fda1d3de5694978beeef15e": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 30,
+    "duration": "concentration",
+    "centered_on_self": true,
+    "follows_owner": true,
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "psychic"
+          ],
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "duration": "instant"
+         },
+         {
+          "type": "mark",
+          "mark": "False Premise",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
+         },
+         {
+          "type": "ongoing",
+          "condition": "false_court",
+          "applies_to": "target",
+          "duration": "concentration",
+          "rule": {
+           "check_mode": {
+            "Investigation": "DISADVANTAGE",
+            "Perception": "DISADVANTAGE"
+           }
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "on": [
+       "leave"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "condition": "false_court",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ],
+    "inside": [
+     {
+      "id": "false_court_allies",
+      "who": "ally",
+      "name": "Court of False Premises: you and allies",
+      "rule": {
+       "check_mode": {
+        "Stealth": "ADVANTAGE",
+        "Deception": "ADVANTAGE"
+       }
+      },
+      "modifiers": [
+       {
+        "field": "armor_class",
+        "operation": "ADD",
+        "value": 2
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.illusion.illusory_disguise_action_60_ft_conc_10_min_1_cp": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 10,
+   "concentration": true
+  },
+  "effects": []
+ },
+ "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   },
+   {
+    "type": "disadvantage",
+    "on": "attacks until its next turn",
+    "evidence": "Disadvantage on attacks until its next turn",
+    "roll_target": null
+   },
+   {
+    "type": "advantage",
+    "on": "Deception/Performance)",
+    "evidence": "Advantage on Deception/Performance)",
+    "roll_target": null
+   }
+  ]
+ },
+ "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#impossible_premise": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 7,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "int",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "psychic"
+      ],
+      "dice": {
+       "count": 12,
+       "sides": 10
+      }
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "stunned",
+      "duration": "until_end_of_next_turn"
+     },
+     {
+      "type": "ongoing",
+      "condition": "impossible_premise",
+      "condition_label": "Impossible Premise: one ally or hazard is an illusion to it",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "rule": {},
+      "repeat_save": {
+       "ability": "INT",
+       "when": "end"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     },
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "attack"
+      },
+      "on": "attack rolls",
+      "expires_on": "START_OF_TARGET_NEXT_TURN"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "one foe"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#mirage_city": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "special",
+   "feet": null,
+   "text": "1 mile"
+  },
+  "duration": {
+   "kind": "days",
+   "amount": 7,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#permanent_illusion": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Create Figment",
+    "False Obstruction",
+    "Obscuring Glamer",
+    "Greater Invisibility",
+    "Illusory Disguise"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "extra_cp": 8,
+   "duration": {
+    "kind": "scene",
+    "amount": null,
+    "concentration": false
+   }
+  }
+ },
+ "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#thousand_face_procession": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 8,
+   "concentration": false
+  },
+  "effects": [],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#world_of_false_premises": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "11fb695a05263258176b8a9c299d4e6b61c72912f21f1730dc0e8d8028e4cb98": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 60,
+    "on": "",
+    "duration": "concentration",
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "psychic"
+          ],
+          "duration": "instant"
+         },
+         {
+          "type": "mark",
+          "applies_to": "target",
+          "mark": "False Premise",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "centered_on_self": true,
+    "follows_owner": true,
+    "inside": [
+     {
+      "id": "world_of_false_premises",
+      "who": "hostile",
+      "name": "World of False Premises",
+      "rule": {
+       "check_mode": {
+        "Investigation": "DISADVANTAGE"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.illusion.insistent_premise_1_cp_selective_premise_0_cp": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.illusion.obscuring_glamer_action_60_ft_conc_1_min": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "text": "One willing creature or object"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "team",
+    "actor": [
+     "obscuring_glamer"
+    ],
+    "to": "actor",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "condition": "obscuring_glamer",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "team",
+    "actor": [
+     "obscuring_glamer"
+    ],
+    "to": "actor",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "condition": "obscuring_glamer",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "by": "team",
+    "actor": [
+     "obscuring_glamer"
+    ],
+    "to": "actor",
+    "attack": false,
+    "effects": [
+     {
+      "type": "remove_condition",
+      "condition": "obscuring_glamer",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "team",
+    "actor": [
+     "glamer_unseen"
+    ],
+    "to": "actor",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "condition": "glamer_unseen",
+      "applies_to": "target"
+     },
+     {
+      "type": "remove_condition",
+      "condition": "invisible",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "team",
+    "actor": [
+     "glamer_unseen"
+    ],
+    "to": "actor",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "condition": "glamer_unseen",
+      "applies_to": "target"
+     },
+     {
+      "type": "remove_condition",
+      "condition": "invisible",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "by": "team",
+    "actor": [
+     "glamer_unseen"
+    ],
+    "to": "actor",
+    "attack": false,
+    "effects": [
+     {
+      "type": "remove_condition",
+      "condition": "glamer_unseen",
+      "applies_to": "target"
+     },
+     {
+      "type": "remove_condition",
+      "condition": "invisible",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Blurred",
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "obscuring_glamer",
+      "applies_to": "ally",
+      "condition_data": {
+       "rule": {
+        "attacked_with": "DISADVANTAGE"
+       },
+       "label": "Obscuring Glamer: attacks against it have Disadvantage until it attacks or casts"
+      },
+      "duration": "concentration"
+     }
+    ]
+   },
+   {
+    "label": "Invisible",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "invisible",
+      "applies_to": "ally",
+      "duration": "concentration"
+     },
+     {
+      "type": "condition",
+      "condition": "glamer_unseen",
+      "applies_to": "ally",
+      "condition_data": {
+       "label": "Obscuring Glamer: Invisible until it attacks or casts"
+      },
+      "duration": "concentration"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.illusion.phantom_prison_illusory_army_consensus_lie": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   },
+   {
+    "type": "disadvantage",
+    "on": "attacks until leaving (half damage on success)",
+    "evidence": "Disadvantage on attacks until leaving (half damage on success)",
+    "roll_target": null
+   }
+  ]
+ },
+ "tianxia.talent.illusion.phantom_prison_illusory_army_consensus_lie#consensus_lie": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 30,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "34af9f99fc9c96dfec09674d116f64cfde50da22381b57c794c5904bf1c0dad2": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "rider_choose_area_recipients"
+   },
+   {
+    "type": "save",
+    "applies_to": "creatures_in_area",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "ongoing",
+      "condition": "consensus_lie",
+      "condition_label": "Consensus Lie: a shared False Premise",
+      "applies_to": "target",
+      "duration": "concentration",
+      "rule": {
+       "save_against": {
+        "mode": "DISADVANTAGE",
+        "against": [
+         "tianxia.talent.illusion.phantom_prison_illusory_army_consensus_lie#consensus_lie"
+        ]
+       }
+      }
+     },
+     {
+      "type": "mark",
+      "mark": "False Premise",
+      "applies_to": "target",
+      "duration": {
+       "kind": "concentration"
+      }
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.illusion.phantom_prison_illusory_army_consensus_lie#illusory_army": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 30,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "81060f6283b9673c6e5a82d416c80846637b2f7f215a3ca590b13e52417a53a7": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "recipient_text": "When a hostile creature enters the area for the first time on a turn or starts its turn there, it makes a Wisdom saving throw.",
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 4,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "psychic"
+          ],
+          "duration": "instant"
+         },
+         {
+          "type": "ongoing",
+          "condition": "illusory_army",
+          "applies_to": "target",
+          "duration": "concentration",
+          "rule": {
+           "attacks_have": "DISADVANTAGE"
+          },
+          "turn_start_effects": []
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "on": [
+       "leave"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "condition": "illusory_army",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.illusion.phantom_prison_illusory_army_consensus_lie#phantom_prison": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 4,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "int",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "psychic"
+      ],
+      "dice": {
+       "count": 6,
+       "sides": 8
+      },
+      "duration": "instant"
+     },
+     {
+      "type": "ongoing",
+      "condition": "phantom_prison",
+      "applies_to": "target",
+      "duration": "concentration",
+      "rule": {
+       "speed_zero": true
+      },
+      "repeat_save": {
+       "ability": "INT",
+       "when": "end"
+      }
+     },
+     {
+      "type": "mark",
+      "mark": "Phantom Prison",
+      "applies_to": "target",
+      "duration": {
+       "kind": "concentration"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "teleported",
+    "by": "enemy",
+    "on": "enemy",
+    "mark": "Phantom Prison",
+    "effects": [
+     {
+      "type": "damage",
+      "damage_types": [
+       "psychic"
+      ],
+      "dice": {
+       "count": 3,
+       "sides": 8
+      }
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One creature"
+  }
+ },
+ "tianxia.talent.illusion.potent_phantasm_phantasm": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "shape_spec": {
+     "zone": "TAL_ILLUSION_CREATE_FIGMENT",
+     "triggers": [
+      {
+       "id": "tianxia.talent.illusion.potent_phantasm_phantasm",
+       "name": "Potent Phantasm",
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "int",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "psychic"
+           ],
+           "dice": {
+            "count": 4,
+            "sides": 6
+           },
+           "dice_by_cl": [
+            [
+             5,
+             9,
+             4,
+             6
+            ],
+            [
+             10,
+             14,
+             6,
+             6
+            ],
+            [
+             15,
+             40,
+             8,
+             6
+            ]
+           ]
+          },
+          {
+           "type": "mark",
+           "mark": "False Premise",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           }
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "zone",
+    "shape_spec": {
+     "zone": "tianxia.talent.illusion.false_obstruction_action_60_ft_10_ft_cube_conc_1_min_1_cp",
+     "triggers": [
+      {
+       "id": "tianxia.talent.illusion.potent_phantasm_phantasm",
+       "name": "Potent Phantasm",
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "int",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "psychic"
+           ],
+           "dice": {
+            "count": 4,
+            "sides": 6
+           },
+           "dice_by_cl": [
+            [
+             5,
+             9,
+             4,
+             6
+            ],
+            [
+             10,
+             14,
+             6,
+             6
+            ],
+            [
+             15,
+             40,
+             8,
+             6
+            ]
+           ]
+          },
+          {
+           "type": "mark",
+           "mark": "False Premise",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           }
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.illusion.sensory_aura_tactical_illusions": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "Bounce an unspent False Premise",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.illusion.sensory_aura_tactical_illusions#control_figment": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 5,
+   "placed": true
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "suppress_area",
+    "applies_to": "creatures_in_area",
+    "section": "all",
+    "take": "illusion",
+    "check": {
+     "name": "Cultivation Check"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.illusion.sensory_aura_tactical_illusions#greater_illusion": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.illusion.sensory_aura_tactical_illusions#illusionary_terrain": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.illusion.sensory_aura_tactical_illusions#premise_transfer_premise_chain": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "You trigger a Misdirection Response",
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "mark": "False Premise",
+    "cause": "TAL_ILLUSION_MISDIRECTION_RESPONSES",
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "Premise Chain: spend 1 CP",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:core.qi",
+         "amount": 1
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.stamina",
+         "amount": 1
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.resonance",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "False Premise",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Premise Transfer",
+    "activation": {
+     "economy": "reaction",
+     "trigger": null,
+     "trigger_events": null,
+     "trigger_reading": {
+      "kind": "turn_end",
+      "range_ft": 60,
+      "requires_mark": "False Premise",
+      "where": {
+       "by": "enemy"
+      }
+     }
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "False Premise",
+      "applies_to": "target"
+     },
+     {
+      "type": "choose_willing",
+      "range_ft": 30,
+      "target_only": true,
+      "allow_hostile_target": true,
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "False Premise",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.illusion.sensory_aura_tactical_illusions#programmed_illusion": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.illusion.sensory_aura_tactical_illusions#veiled_illusion": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.illusion.sovereign_illusion_incarnation_phantom_subterfuge_apex": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "illusion_sovereign",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "condition_data": {
+     "label": "Illusion-Sovereign: two Misdirection Responses each round",
+     "rule": {
+      "used_twice": [
+       "TAL_ILLUSION_MISDIRECTION_RESPONSES"
+      ]
+     }
+    }
+   },
+   {
+    "type": "state",
+    "name": "sovereign_illusion_incarnation",
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "free_use": [
+     {
+      "of": [
+       "Create Figment",
+       "Plant False Premise"
+      ],
+      "once": null,
+      "economy": "bonus_action"
+     }
+    ]
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "damage_types": [
+     "psychic"
+    ],
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "disadvantage",
+    "applies_to": "attacker",
+    "roll_target": {
+     "kind": "incoming_attack",
+     "preview": {
+      "kind": "attack",
+      "group": "attack"
+     }
+    },
+    "on": "attack rolls against you"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_ILLUSION_PHANTOM_STING"
+    ],
+    "while": "sovereign_illusion_incarnation",
+    "strike": {
+     "dice": [
+      5,
+      10
+     ],
+     "on_hit": [
+      {
+       "type": "mark",
+       "mark": "False Premise",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      },
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "no_oa": true
+      }
+     ]
+    }
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger": "An attack misses you",
+     "trigger_reading": {
+      "kind": "missed",
+      "where": {
+       "while": "sovereign_illusion_incarnation"
+      }
+     }
+    },
+    "free": true,
+    "use_limit": null,
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": 20
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.illusion.the_one_false_premise_beneath_heaven_supreme_narrative_illusion": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": {
+   "text": "up to PB enemies (or one boss)"
+  },
+  "effects": [
+   {
+    "type": "rider_targets",
+    "count": "pb",
+    "range_ft": 120,
+    "hostile_only": true,
+    "applies_to": "target",
+    "harmful": true,
+    "effects": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 15,
+         "sides": 10
+        },
+        "damage_types": [
+         "psychic"
+        ]
+       },
+       {
+        "type": "ongoing",
+        "condition": "false_premise",
+        "condition_label": "False Premise",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "rule": {},
+        "repeat_save": {
+         "ability": "WIS",
+         "when": "end"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 10
+        },
+        "damage_types": [
+         "psychic"
+        ]
+       },
+       {
+        "type": "ongoing",
+        "condition": "false_premise",
+        "condition_label": "False Premise",
+        "applies_to": "target",
+        "duration": "until_end_of_next_turn",
+        "rule": {}
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.illusion.the_vanishing_exit": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "moved",
+    "by": "enemy",
+    "actor": [
+     "inside Figment",
+     "marked False Premise"
+    ],
+    "self": "not misdirected",
+    "to": "actor",
+    "optional": true,
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 4
+     }
+    ],
+    "effects": [
+     {
+      "type": "state",
+      "name": "misdirected",
+      "applies_to": "self",
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "False Premise",
+      "applies_to": "target"
+     },
+     {
+      "type": "save",
+      "ability": "int",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "teleport",
+        "where": "Figment",
+        "applies_to": "target",
+        "distance_ft": "any"
+       },
+       {
+        "type": "remaining_movement",
+        "applies_to": "target",
+        "becomes": 0
+       }
+      ],
+      "on_success": [
+       {
+        "type": "paid_option",
+        "name": "Shift the Figment",
+        "ways": [
+         []
+        ],
+        "effects": [
+         {
+          "type": "move_typed_area",
+          "area": "Figment",
+          "distance_ft": 30
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "version.illusion.brutal_phantasm_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_ILLUSION_MISDIRECTION_RESPONSES"
+    ],
+    "first": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "psychic"
+      ]
+     }
+    ]
+   }
+  ],
+  "version": {}
+ },
+ "version.illusion.imageless_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "brings": {
+    "tianxia.talent.illusion.sensory_aura_tactical_illusions#greater_illusion": 1
+   }
+  }
+ },
+ "version.illusion.pure_stage_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "ILLUSION_BASE_PLANT_FALSE_PREMISE",
+     "TAL_ILLUSION_APPLY_GLAMER",
+     "TAL_ILLUSION_CREATE_FIGMENT",
+     "TAL_ILLUSION_MINOR_ILLUSION",
+     "TAL_ILLUSION_MISDIRECTION_RESPONSES",
+     "tianxia.talent.illusion.borrowed_voice_action_60_ft_conc_10_min",
+     "tianxia.talent.illusion.complex_figments_1_cp",
+     "tianxia.talent.illusion.false_double_reaction_1_cp",
+     "tianxia.talent.illusion.false_obstruction_action_60_ft_10_ft_cube_conc_1_min_1_cp",
+     "tianxia.talent.illusion.high_tier_glamers_control",
+     "tianxia.talent.illusion.high_tier_glamers_control#greater_invisibility",
+     "tianxia.talent.illusion.high_tier_glamers_control#intelligent_illusion",
+     "tianxia.talent.illusion.high_tier_glamers_control#mirage",
+     "tianxia.talent.illusion.high_tier_glamers_control#substantial_phantasm",
+     "tianxia.talent.illusion.high_tier_glamers_control#unreliable_witness",
+     "tianxia.talent.illusion.illusion_domain_court_of_false_premises_domain",
+     "tianxia.talent.illusion.illusory_disguise_action_60_ft_conc_10_min_1_cp",
+     "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions",
+     "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#impossible_premise",
+     "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#mirage_city",
+     "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#permanent_illusion",
+     "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#thousand_face_procession",
+     "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#world_of_false_premises",
+     "tianxia.talent.illusion.insistent_premise_1_cp_selective_premise_0_cp",
+     "tianxia.talent.illusion.obscuring_glamer_action_60_ft_conc_1_min",
+     "tianxia.talent.illusion.phantom_prison_illusory_army_consensus_lie",
+     "tianxia.talent.illusion.phantom_prison_illusory_army_consensus_lie#consensus_lie",
+     "tianxia.talent.illusion.phantom_prison_illusory_army_consensus_lie#illusory_army",
+     "tianxia.talent.illusion.phantom_prison_illusory_army_consensus_lie#phantom_prison",
+     "tianxia.talent.illusion.potent_phantasm_phantasm",
+     "tianxia.talent.illusion.sensory_aura_tactical_illusions",
+     "tianxia.talent.illusion.sensory_aura_tactical_illusions#control_figment",
+     "tianxia.talent.illusion.sensory_aura_tactical_illusions#greater_illusion",
+     "tianxia.talent.illusion.sensory_aura_tactical_illusions#illusionary_terrain",
+     "tianxia.talent.illusion.sensory_aura_tactical_illusions#premise_transfer_premise_chain",
+     "tianxia.talent.illusion.sensory_aura_tactical_illusions#programmed_illusion",
+     "tianxia.talent.illusion.sensory_aura_tactical_illusions#veiled_illusion",
+     "tianxia.talent.illusion.sovereign_illusion_incarnation_phantom_subterfuge_apex",
+     "tianxia.talent.illusion.the_one_false_premise_beneath_heaven_supreme_narrative_illusion",
+     "version.illusion.brutal_phantasm_scripture",
+     "version.illusion.imageless_scripture",
+     "version.illusion.pure_stage_scripture",
+     "version.illusion.veilbound_scripture"
+    ],
+    "drop": [
+     "damage",
+     "extra_damage"
+    ]
+   }
+  ],
+  "version": {
+   "without": [
+    "TAL_ILLUSION_PHANTOM_STING"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.illusion.borrowed_voice_action_60_ft_conc_10_min",
+      "tianxia.talent.illusion.illusory_disguise_action_60_ft_conc_10_min_1_cp"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.illusion.veilbound_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_ILLUSION_APPLY_GLAMER",
+     "tianxia.talent.illusion.illusory_disguise_action_60_ft_conc_10_min_1_cp"
+    ],
+    "set": {
+     "duration": {
+      "kind": "hours",
+      "amount": 1,
+      "concentration": true
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.illusion.high_tier_glamers_control#greater_invisibility",
+     "tianxia.talent.illusion.obscuring_glamer_action_60_ft_conc_1_min"
+    ],
+    "set": {
+     "duration": {
+      "kind": "minutes",
+      "amount": 10,
+      "concentration": true
+     }
+    }
+   }
+  ],
+  "version": {
+   "without": [
+    "TAL_ILLUSION_CREATE_FIGMENT"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.illusion.illusory_disguise_action_60_ft_conc_10_min_1_cp",
+      "tianxia.talent.illusion.obscuring_glamer_action_60_ft_conc_1_min",
+      "tianxia.talent.illusion.sensory_aura_tactical_illusions#veiled_illusion"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

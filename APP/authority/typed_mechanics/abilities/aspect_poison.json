@@ -1,0 +1,4771 @@
+{
+ "POISON_BASE_APPRAISE_THE_VENOM": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30,
+   "text": "Touch or 30 ft"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature, corpse, object, wound, food, drink, weapon, sample, patch of terrain, or visible contamination source",
+   "kind": "any_creature"
+  },
+  "effects": [
+   {
+    "type": "read_creature",
+    "applies_to": "target",
+    "facts": [
+     "poison"
+    ]
+   },
+   {
+    "type": "state",
+    "name": "antidote_profile",
+    "applies_to": "self",
+    "duration": "until_long_rest",
+    "label": "Antidote Profile",
+    "records": {
+     "select": "any",
+     "conditions": [
+      "poisoned",
+      "mark:dose mark",
+      "mark:toxin burden"
+     ]
+    },
+    "most": "pb"
+   }
+  ]
+ },
+ "POISON_BASE_DELIVER_THE_DOSE": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature or object"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "object_target": "any",
+    "object_on_hit_effects": [
+     "object_damage"
+    ],
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "poison",
+       "acid"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "object_damage",
+      "dice": {
+       "count": 1,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "acid"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "save",
+      "ability": "con",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "mark",
+        "mark": "Dose Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "stacking": "PB"
+       },
+       {
+        "type": "if_failed_by",
+        "min": 5,
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "poisoned",
+          "applies_to": "target",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "type": "if_failed_by",
+        "min": 1,
+        "max": 4,
+        "effects": [
+         {
+          "type": "paid_option",
+          "name": "Spend 1 CP: Poisoned",
+          "ways": [
+           [
+            {
+             "resource_id": "resource:core.qi",
+             "amount": 1
+            }
+           ],
+           [
+            {
+             "resource_id": "resource:core.stamina",
+             "amount": 1
+            }
+           ],
+           [
+            {
+             "resource_id": "resource:core.resonance",
+             "amount": 1
+            }
+           ]
+          ],
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "poisoned",
+            "applies_to": "target",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_success": []
+     }
+    ],
+    "on_miss": []
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "weapon": true,
+    "optional": true,
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "mark",
+        "mark": "Dose Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "stacking": "PB"
+       },
+       {
+        "type": "if_failed_by",
+        "min": 5,
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "poisoned",
+          "applies_to": "target",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "type": "if_failed_by",
+        "min": 1,
+        "max": 4,
+        "effects": [
+         {
+          "type": "paid_option",
+          "name": "Spend 1 CP: Poisoned",
+          "ways": [
+           [
+            {
+             "resource_id": "resource:core.qi",
+             "amount": 1
+            }
+           ],
+           [
+            {
+             "resource_id": "resource:core.stamina",
+             "amount": 1
+            }
+           ],
+           [
+            {
+             "resource_id": "resource:core.resonance",
+             "amount": 1
+            }
+           ]
+          ],
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "poisoned",
+            "applies_to": "target",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_success": []
+     }
+    ],
+    "without": [
+     "unarmed"
+    ],
+    "limit": "once_per_turn_per_target"
+   }
+  ]
+ },
+ "POISON_BASE_INGRAIN_THE_TOXIN": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "special",
+   "text": "Until the target finishes a long rest or receives treatment"
+  },
+  "target": {
+   "text": "One creature with at least 2 Dose Marks from you"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Bitter Breath",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Dose Mark",
+      "stacking": "PB",
+      "applies_to": "target",
+      "count": 2
+     },
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "roll_target": {
+         "kind": "save",
+         "next": true,
+         "against": [],
+         "abilities": [
+          "CON"
+         ],
+         "preview": {
+          "kind": "save",
+          "group": "its next constitution saving throw"
+         },
+         "inside": {
+          "saves": [
+           "CON"
+          ]
+         }
+        },
+        "type": "disadvantage",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "con",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "its next Constitution saving throw",
+        "duration": "until_removed"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
+   {
+    "label": "Sluggish Breath",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Dose Mark",
+      "stacking": "PB",
+      "applies_to": "target",
+      "count": 2
+     },
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -5,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "until_removed"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
+   {
+    "label": "Clouded Meridian",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Dose Mark",
+      "stacking": "PB",
+      "applies_to": "target",
+      "count": 2
+     },
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "roll_modifier",
+        "applies_to": "target",
+        "roll": "save",
+        "amount": "-1d4",
+        "consume": "next",
+        "duration": "until_removed"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
+   {
+    "label": "Bitter Blood",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Dose Mark",
+      "stacking": "PB",
+      "applies_to": "target",
+      "count": 2
+     },
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "healing_reduction",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "pb",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "until_removed",
+        "next": true
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
+   {
+    "label": "Clouded Senses",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Dose Mark",
+      "stacking": "PB",
+      "applies_to": "target",
+      "count": 2
+     },
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "on": "its next Wisdom (Perception) check",
+        "duration": "until_removed",
+        "roll_target": {
+         "kind": "check",
+         "next": true,
+         "checks": [
+          "Perception"
+         ],
+         "preview": {
+          "kind": "check",
+          "group": "its next wisdom (perception) check"
+         }
+        }
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
+   {
+    "label": "Heavy Pulse",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Dose Mark",
+      "stacking": "PB",
+      "applies_to": "target",
+      "count": 2
+     },
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "roll_target": {
+         "kind": "save",
+         "next": true,
+         "against": [],
+         "abilities": [
+          "DEX"
+         ],
+         "preview": {
+          "kind": "save",
+          "group": "its next dexterity saving throw"
+         },
+         "inside": {
+          "saves": [
+           "DEX"
+          ]
+         }
+        },
+        "type": "disadvantage",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "dex",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "its next Dexterity saving throw",
+        "duration": "until_removed"
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "no_dash",
+        "duration": "until_end_of_next_turn"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.poison.a_cure_in_every_drop": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "One Dose",
+    "target": {
+     "kind": "enemy",
+     "requires_mark": "Dose Mark"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Dose Mark",
+      "applies_to": "target"
+     },
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "exclude_self": true,
+      "range_ft": 60,
+      "count": 1,
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "dice": {
+         "count": 5,
+         "sides": 10
+        }
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "any",
+        "conditions": [
+         "poisoned"
+        ],
+        "count": "all",
+        "companions": {
+         "recorded_in": "antidote_profile",
+         "of": [
+          "tianxia.talent.poison.numbing_dose_1_cp_when_target_fails_save_vs_deliver_the_dose",
+          "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#paralytic_dose",
+          "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#corrosive_dose"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Two Doses",
+    "target": {
+     "kind": "enemy",
+     "requires_mark": "Dose Mark",
+     "mark_count": 2
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Dose Mark",
+      "count": 2,
+      "applies_to": "target"
+     },
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "exclude_self": true,
+      "range_ft": 60,
+      "count": 2,
+      "prefer": "all",
+      "effects": {
+       "part_of": "tianxia.talent.poison.a_cure_in_every_drop",
+       "part": [
+        "options",
+        0,
+        "effects",
+        1,
+        "effects"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Three Doses",
+    "target": {
+     "kind": "enemy",
+     "requires_mark": "Dose Mark",
+     "mark_count": 3
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Dose Mark",
+      "count": 3,
+      "applies_to": "target"
+     },
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "exclude_self": true,
+      "range_ft": 60,
+      "count": 3,
+      "prefer": "all",
+      "effects": {
+       "part_of": "tianxia.talent.poison.a_cure_in_every_drop",
+       "part": [
+        "options",
+        0,
+        "effects",
+        1,
+        "effects"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.poison.antidote_art_1_cp_on_appraise_the_venom": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "on Appraise the Venom",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Appraise the Venom"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "extra_cp": 1,
+   "options": [
+    {
+     "label": "End Poisoned",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "poisoned"
+      }
+     ]
+    },
+    {
+     "label": "Repeat Save vs Toxin",
+     "effects": [
+      {
+       "type": "repeat_save",
+       "applies_to": "target",
+       "conditions": [
+        "poisoned",
+        "affliction",
+        "dao_poison"
+       ],
+       "count": "1"
+      }
+     ]
+    },
+    {
+     "label": "Remove Dose Mark",
+     "effects": [
+      {
+       "type": "spend_mark",
+       "mark": "Dose Mark",
+       "applies_to": "target",
+       "anyone": true
+      }
+     ]
+    },
+    {
+     "label": "Neutralize Poison Dose",
+     "effects": [
+      {
+       "type": "remove_object_affliction",
+       "kinds": [
+        "poison"
+       ],
+       "grade": "ordinary"
+      }
+     ]
+    },
+    {
+     "label": "Advantage vs Poison",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "target",
+       "on": "the next save against poison",
+       "duration": "one_hour",
+       "roll_target": {
+        "kind": "save",
+        "next": true,
+        "against": [
+         "poisoned",
+         "damage:poison"
+        ],
+        "preview": {
+         "kind": "save",
+         "group": "next poison save for 1 hour"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.poison.bitter_trace": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you hit a creature with Deliver the Dose",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Deliver the Dose"
+   ],
+   "scope": "named",
+   "when": "replace_save",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Dose Mark",
+     "stacking": "PB",
+     "applies_to": "target",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    }
+   ]
+  }
+ },
+ "tianxia.talent.poison.coated_weapon_bonus_action_1_min_1_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": {
+   "text": "One weapon, natural weapon, unarmed strike, or set of up to 10 pieces of ammunition"
+  },
+  "effects": [
+   {
+    "type": "chosen_weapon",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "ally",
+      "duration": "one_minute",
+      "deferred": true,
+      "formula": "pb",
+      "damage_types": [
+       "poison",
+       "acid"
+      ],
+      "on_hit_bonus": {
+       "trigger": "hit",
+       "limit": "once_per_turn",
+       "bound": false,
+       "named": false,
+       "clause": "",
+       "attach_to_attack": true
+      },
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "mark",
+          "mark": "Dose Mark",
+          "stacking": "PB",
+          "applies_to": "target",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          }
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     },
+     {
+      "type": "state",
+      "name": "coated_weapon",
+      "applies_to": "self",
+      "duration": "one_minute"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#cultivation_severing_toxin": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#five_venom_formula": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 5,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "type": "menu",
+    "id": "five_venom_formula",
+    "name": "Five-Venom Formula",
+    "label": "Choose two Venom Effects (Failed Save) or one (Successful Save)",
+    "count": 2,
+    "cast_only": true,
+    "options": [
+     "Heart-Burn",
+     "Tendon-Rot",
+     "Eye-Haze",
+     "Breath-Choke",
+     "Weak-Pulse"
+    ],
+    "default": [
+     "Heart-Burn",
+     "Tendon-Rot"
+    ]
+   },
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "affliction",
+      "applies_to": "target",
+      "menu": "five_venom_formula",
+      "name": "Five-Venom Formula",
+      "duration": "concentration",
+      "parts": {
+       "Heart-Burn": {
+        "periodic": {
+         "dice": {
+          "count": 3,
+          "sides": 8
+         },
+         "types": [
+          "poison"
+         ]
+        }
+       },
+       "Tendon-Rot": {
+        "companions": [
+         "no_dash"
+        ],
+        "start_effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "halved": true,
+          "duration": "until_end_of_turn"
+         }
+        ]
+       },
+       "Eye-Haze": {
+        "companions": [
+         "blinded"
+        ]
+       },
+       "Breath-Choke": {
+        "rule": {
+         "no_reactions": true
+        },
+        "companions": [
+         "silenced"
+        ]
+       },
+       "Weak-Pulse": {
+        "rule": {
+         "healing_halved": true
+        }
+       }
+      },
+      "repeat_save": {
+       "ability": "con",
+       "ends": "all"
+      }
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "halved": true,
+      "duration": "until_start_of_its_next_turn",
+      "menu": "five_venom_formula",
+      "option": "Tendon-Rot"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "affliction",
+      "applies_to": "target",
+      "menu": "five_venom_formula",
+      "name": "Five-Venom Formula",
+      "duration": "until_start_of_your_next_turn",
+      "parts": {
+       "Heart-Burn": {
+        "periodic": {
+         "dice": {
+          "count": 3,
+          "sides": 8
+         },
+         "types": [
+          "poison"
+         ]
+        }
+       },
+       "Tendon-Rot": {
+        "companions": [
+         "no_dash"
+        ]
+       },
+       "Eye-Haze": {
+        "companions": [
+         "blinded"
+        ]
+       },
+       "Breath-Choke": {
+        "rule": {
+         "no_reactions": true
+        },
+        "companions": [
+         "silenced"
+        ]
+       },
+       "Weak-Pulse": {
+        "rule": {
+         "healing_halved": true
+        }
+       }
+      },
+      "menu_success": true
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "halved": true,
+      "duration": "until_start_of_your_next_turn",
+      "menu": "five_venom_formula",
+      "option": "Tendon-Rot",
+      "menu_success": true
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One creature with at least 1 Dose Mark or Toxin Burden from you",
+   "requires_mark": [
+    "Dose Mark",
+    "Toxin Burden"
+   ]
+  }
+ },
+ "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#miasma_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "poison",
+     "acid"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "concentration"
+   },
+   {
+    "type": "condition",
+    "condition": "miasma_form_body",
+    "applies_to": "self",
+    "duration": "concentration",
+    "condition_data": {
+     "label": "Miasma Form: Resistance to nonmagical Bludgeoning, Piercing and Slashing damage",
+     "rule": {
+      "damage_resistance_rules": [
+       {
+        "kind": "resistance",
+        "damage_types": [
+         "BLUDGEONING",
+         "PIERCING",
+         "SLASHING"
+        ],
+        "mundane_only": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": 30,
+    "hover": true,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1,
+     "concentration": true
+    }
+   },
+   {
+    "type": "creature_passage",
+    "applies_to": "self",
+    "duration": "concentration"
+   },
+   {
+    "type": "check_against",
+    "applies_to": "self",
+    "abilities": [
+     "STR",
+     "DEX"
+    ],
+    "against": [
+     "grappled",
+     "restrained"
+    ],
+    "mode": "ADVANTAGE",
+    "duration": "concentration"
+   },
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "duration": "concentration",
+    "on": "saving throws to escape being Grappled or Restrained",
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [
+      "grappled",
+      "restrained"
+     ]
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "passed",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Dose Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "stacking": "PB"
+     }
+    ],
+    "by": "self",
+    "on": "other",
+    "while": "miasma_form_body",
+    "limit": "once_per_turn"
+   }
+  ]
+ },
+ "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#perfected_counterdose": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "button": null,
+   "trigger_reading": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "while_active": [
+   {
+    "name": "Perfected Counterdose",
+    "state": "antidote_profile",
+    "economy": "action",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 3
+      }
+     ]
+    ],
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "poisoned"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Dose Mark",
+      "applies_to": "self",
+      "anyone": true,
+      "all": true
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Toxin Burden",
+      "applies_to": "self",
+      "anyone": true
+     },
+     {
+      "type": "end_effect",
+      "applies_to": "self",
+      "kinds": [
+       "poison"
+      ],
+      "select": "hostile",
+      "on_success": "end"
+     },
+     {
+      "type": "resistance",
+      "applies_to": "self",
+      "damage_types": [
+       "poison",
+       "acid"
+      ],
+      "duration": "one_hour"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#soul_venom_method": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Deliver the Dose",
+   "requirement": null,
+   "trigger": "Infuse your Poison talents with spiritual venom"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Deliver the Dose",
+    "Coated Weapon",
+    "Five-Venom Formula",
+    "Miasma Form",
+    "Corrosive Dose",
+    "Toxic Cloud",
+    "Venomous Strike",
+    "Ten Thousand Poison Wind",
+    "Poison Domain: Court of the Thousand Toxins",
+    "Venom-Sovereign Incarnation"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "affecting spirits, ghosts, undead, and constructs",
+   "damage_type": [
+    "psychic",
+    "necrotic"
+   ],
+   "effects": []
+  }
+ },
+ "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#thousand_poison_immunity": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "answers": [
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger": "When you take Poison damage",
+     "trigger_reading": {
+      "kind": "damaged",
+      "where": {
+       "types": [
+        "poison"
+       ]
+      }
+     }
+    },
+    "free": true,
+    "use_limit": "once_per_short_rest",
+    "effects": [
+     {
+      "type": "immunity",
+      "applies_to": "self",
+      "damage_types": [
+       "poison"
+      ],
+      "duration": "triggering_attack"
+     },
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "pb+key"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#venom_in_the_wound": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "on": "enemy",
+    "subject": "bloodied|bleeding",
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "Venom in the Wound: spend 2 CP",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:core.qi",
+         "amount": 2
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.stamina",
+         "amount": 2
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.resonance",
+         "amount": 2
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "if_target_state",
+        "applies_to": "target",
+        "conditions": [
+         "bleeding"
+        ],
+        "effects": [
+         {
+          "type": "next_d20_mode",
+          "applies_to": "target",
+          "mode": "DISADVANTAGE",
+          "kinds": [
+           "save"
+          ],
+          "duration": "until_end_of_current_turn"
+         }
+        ]
+       },
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "mark",
+          "mark": "Toxin Burden",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_removed"
+          },
+          "stacking": "PB"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "mark",
+          "mark": "Dose Mark",
+          "applies_to": "target",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          },
+          "stacking": "PB"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.poison.court_of_the_thousand_toxins_domain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "area": {
+   "shape": "emanation",
+   "size_ft": 20,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "35c1ced5a3054c1a44c52648fdfc92aa0adb01861b145bbb24211589ea39c265": "hostile",
+     "55a7daa5fa73341adeafd97f2e4f487306ff87f01d9aa7c29f5a426c1503f873": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "thousand_toxins",
+    "applies_to": "self",
+    "duration": "concentration"
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "follows_owner": true,
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "poison",
+           "acid"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "poisoned",
+          "applies_to": "target",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "inside": [
+     {
+      "id": "toxins_allies",
+      "who": "ally",
+      "name": "Court of the Thousand Toxins",
+      "rule": {
+       "damage_resistances": [
+        "POISON"
+       ],
+       "save_against": {
+        "mode": "ADVANTAGE",
+        "against": [
+         "poisoned",
+         "poison",
+         "toxin"
+        ],
+        "abilities": []
+       }
+      },
+      "reading": "Allies inside resist Poison damage and have Advantage on saves against Poisoned and Toxin Effects."
+     },
+     {
+      "id": "toxins_haze",
+      "who": "hostile",
+      "name": "Court of the Thousand Toxins: haze",
+      "rule": {
+       "check_mode": {
+        "Perception": "DISADVANTAGE"
+       }
+      },
+      "reading": "The area is lightly obscured to enemies: Disadvantage on Perception checks."
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "by": "any",
+    "on": "enemy",
+    "within_ft": 20,
+    "while": "thousand_toxins",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Dose Mark",
+      "applies_to": "target",
+      "stacking": "PB",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.poison.delayed_lingering_venom_body_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.poison.delayed_lingering_venom_body_arts#black_antidote_method": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When you hit with Deliver the Dose while you hold a purged toxin's residue",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "own_hit",
+    "where": {
+     "by": "self",
+     "of": [
+      "POISON_BASE_DELIVER_THE_DOSE"
+     ],
+     "while": "venom_residue"
+    }
+   },
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_damage",
+    "applies_to": "target",
+    "damage_types": [
+     "poison",
+     "acid"
+    ],
+    "formula": "pb+key",
+    "on_hit_bonus": null
+   },
+   {
+    "type": "if_state",
+    "names": [
+     "antidote_profile"
+    ],
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "poison",
+       "acid"
+      ],
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "self",
+    "condition": "state.venom_residue"
+   }
+  ],
+  "free": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.poison.antidote_art_1_cp_on_appraise_the_venom"
+    ],
+    "set": {
+     "modifier": {
+      "targets": [
+       "Appraise the Venom"
+      ],
+      "scope": "named",
+      "when": "use",
+      "optional": true,
+      "extra_cp": 1,
+      "options": [
+       {
+        "label": "End Poisoned",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "poisoned"
+         },
+         {
+          "type": "state",
+          "name": "venom_residue",
+          "applies_to": "self",
+          "duration": "until_long_rest",
+          "label": "Venom Residue"
+         }
+        ]
+       },
+       {
+        "label": "Repeat Save vs Toxin",
+        "effects": [
+         {
+          "type": "repeat_save",
+          "applies_to": "target",
+          "conditions": [
+           "poisoned",
+           "affliction",
+           "dao_poison"
+          ],
+          "count": "1"
+         }
+        ]
+       },
+       {
+        "label": "Remove Dose Mark",
+        "effects": [
+         {
+          "type": "spend_mark",
+          "mark": "Dose Mark",
+          "applies_to": "target",
+          "anyone": true
+         },
+         {
+          "type": "state",
+          "name": "venom_residue",
+          "applies_to": "self",
+          "duration": "until_long_rest",
+          "label": "Venom Residue"
+         }
+        ]
+       },
+       {
+        "label": "Neutralize Poison Dose",
+        "effects": [
+         {
+          "type": "remove_object_affliction",
+          "kinds": [
+           "poison"
+          ],
+          "grade": "ordinary"
+         }
+        ]
+       },
+       {
+        "label": "Advantage vs Poison",
+        "effects": [
+         {
+          "type": "advantage",
+          "applies_to": "target",
+          "on": "the next save against poison",
+          "duration": "one_hour",
+          "roll_target": {
+           "kind": "save",
+           "next": true,
+           "against": [
+            "poisoned",
+            "damage:poison"
+           ],
+           "preview": {
+            "kind": "save",
+            "group": "next poison save for 1 hour"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.poison.delayed_lingering_venom_body_arts#deepen_the_burden": {
+  "activation": {
+   "economy": "bonus_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Dose Mark",
+    "stacking": "PB",
+    "count": 2,
+    "applies_to": "target"
+   },
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "mark",
+      "mark": "Toxin Burden",
+      "stacking": "PB",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "mark",
+      "mark": "Toxin Burden",
+      "stacking": "PB",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_scene"
+      }
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One creature bearing 2 of your Dose Marks",
+   "requires_mark": "Dose Mark"
+  },
+  "answers": [
+   {
+    "name": "Deepen the Burden (on hit)",
+    "free": true,
+    "activation": {
+     "economy": "no_action",
+     "trigger": "When you hit a creature bearing 2 of your Dose Marks",
+     "trigger_reading": {
+      "kind": "own_hit",
+      "requires_mark": "Dose Mark",
+      "where": {
+       "mark": "Dose Mark",
+       "mark_count": 2
+      }
+     }
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Dose Mark",
+      "stacking": "PB",
+      "count": 2,
+      "applies_to": "target"
+     },
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "mark",
+        "mark": "Toxin Burden",
+        "stacking": "PB",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_removed"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "mark",
+        "mark": "Toxin Burden",
+        "stacking": "PB",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_scene"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.poison.delayed_lingering_venom_body_arts#delayed_dose": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 5280
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Dormant Dose",
+    "applies_to": "target",
+    "harmful": true
+   },
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "poison",
+       "acid"
+      ],
+      "dice": {
+       "count": 4,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        4,
+        6
+       ],
+       [
+        10,
+        14,
+        6,
+        6
+       ],
+       [
+        15,
+        40,
+        8,
+        6
+       ]
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "poisoned",
+      "duration": "until_start_of_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "by": "self",
+    "mark": "Dose Mark",
+    "on": "enemy",
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "Delayed Dose: spend 2 CP to keep it dormant",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:core.qi",
+         "amount": 2
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.stamina",
+         "amount": 2
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.resonance",
+         "amount": 2
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "spend_mark",
+        "mark": "Dose Mark",
+        "applies_to": "target",
+        "count": 1
+       },
+       {
+        "type": "mark",
+        "mark": "Dormant Dose",
+        "applies_to": "target",
+        "duration": {
+         "kind": "hours",
+         "amount": 1
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One creature with your Dormant Dose",
+   "requires_mark": "Dormant Dose"
+  }
+ },
+ "tianxia.talent.poison.delayed_lingering_venom_body_arts#hidden_toxin_hand": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.poison.delayed_lingering_venom_body_arts#lingering_meridian_venom": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "touch"
+  },
+  "area": null,
+  "duration": {
+   "amount": 7,
+   "concentration": false,
+   "kind": "days"
+  },
+  "preparation_time": "1 minute",
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "roll_modifier",
+      "applies_to": "target",
+      "roll": "save",
+      "amount": -1,
+      "consume": "held",
+      "duration": "until_removed"
+     },
+     {
+      "type": "choose_effects",
+      "name": "Venom symptom",
+      "result": "failed the save",
+      "options": [
+       {
+        "label": "Meridian Numbness: it regains 1 fewer Cultivation Point each time",
+        "effects": [
+         {
+          "type": "ongoing",
+          "condition": "lingering_meridian_venom",
+          "condition_label": "Lingering Meridian Venom: it regains 1 fewer Cultivation Point each time",
+          "applies_to": "target",
+          "duration": "until_removed",
+          "rule": {
+           "cp_regain": {
+            "less": 1
+           }
+          }
+         }
+        ]
+       },
+       {
+        "label": "Bitter Foundation: Disadvantage on its first Cultivation Check each day",
+        "effects": [
+         {
+          "type": "next_d20_mode",
+          "applies_to": "target",
+          "mode": "DISADVANTAGE",
+          "kinds": [
+           "cultivation"
+          ],
+          "duration": {
+           "kind": "hours",
+           "amount": 24
+          }
+         }
+        ]
+       },
+       {
+        "label": "Closed Channels",
+        "effects": [
+         {
+          "type": "ongoing",
+          "condition": "lingering_meridian_venom",
+          "condition_label": "Lingering Meridian Venom: Closed Channels",
+          "applies_to": "target",
+          "duration": "until_removed",
+          "rule": {
+           "no_cost_reduction": true
+          }
+         }
+        ]
+       },
+       {
+        "label": "Toxin Fatigue",
+        "effects": [
+         {
+          "type": "exhaustion",
+          "amount": 1,
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One Incapacitated creature with at least 1 Toxin Burden from you",
+   "requires_mark": "Toxin Burden",
+   "requires_state": "incapacitated"
+  }
+ },
+ "tianxia.talent.poison.delayed_lingering_venom_body_arts#venom_body_method": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_save_succeeded",
+    "by": "self",
+    "against": [
+     "poisoned"
+    ],
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "pb"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.poison.irritating_dust_action_30_ft_10_ft_radius_1_cp": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 10,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "2e1bcff6a4ba468e732639c29c6e1cdda11643bd49b6a9dac62c96755f1d5289": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "rider_choose_area_recipients",
+    "label": "Irritating Dust"
+   },
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "reaction_denied",
+      "applies_to": "creatures_in_area",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn"
+     },
+     {
+      "roll_target": {
+       "kind": "check",
+       "checks": [
+        "Perception"
+       ],
+       "preview": {
+        "kind": "check",
+        "group": "wisdom (perception) checks"
+       }
+      },
+      "type": "disadvantage",
+      "applies_to": "creatures_in_area",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "wis",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "Wisdom (Perception) checks",
+      "duration": "until_start_of_next_turn"
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.poison.mild_inoculation": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When you roll Initiative",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "initiative"
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": 1,
+    "range_ft": 60,
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Inoculated",
+      "applies_to": "target",
+      "duration": {
+       "kind": "hours",
+       "amount": 24
+      }
+     },
+     {
+      "type": "advantage",
+      "applies_to": "target",
+      "on": "the next save against poison",
+      "roll_target": {
+       "kind": "save",
+       "next": true,
+       "against": [
+        "poisoned",
+        "damage:poison"
+       ]
+      },
+      "expires_on": "UNTIL_REMOVED"
+     }
+    ]
+   }
+  ],
+  "free": true,
+  "upgrades": [
+   {
+    "of": [
+     "POISON_BASE_APPRAISE_THE_VENOM"
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": 1,
+      "range_ft": 600,
+      "bearing_mark": "Inoculated",
+      "effects": [
+       {
+        "type": "resistance",
+        "applies_to": "target",
+        "damage_types": [
+         "poison"
+        ],
+        "duration": {
+         "kind": "hours",
+         "amount": 1
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.poison.numbing_dose_1_cp_when_target_fails_save_vs_deliver_the_dose": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "A creature fails the save against your Deliver the Dose",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "creature_save_failed",
+    "where": {
+     "by": "self",
+     "of": [
+      "POISON_BASE_DELIVER_THE_DOSE"
+     ]
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "speed",
+    "flat": -10,
+    "applies_to": "target",
+    "expires_on": "START_OF_SOURCE_NEXT_TURN"
+   },
+   {
+    "type": "reaction_denied",
+    "applies_to": "target",
+    "expires_on": "START_OF_SOURCE_NEXT_TURN"
+   }
+  ],
+  "free": true,
+  "answers": [
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger": "A creature saves against your Deliver the Dose",
+     "trigger_reading": {
+      "kind": "creature_save_succeeded",
+      "where": {
+       "by": "self",
+       "of": [
+        "POISON_BASE_DELIVER_THE_DOSE"
+       ]
+      }
+     }
+    },
+    "free": true,
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "speed",
+      "flat": -5,
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.poison.poison_domain_court_of_the_thousand_toxins_cl_10": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 20,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "6309e1fc329282a7f23781d9a842d2a7e7b736b1440a899e9cef4b21c489b9dd": "hostile",
+     "55a7daa5fa73341adeafd97f2e4f487306ff87f01d9aa7c29f5a426c1503f873": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "enemies_in_area",
+    "follows_owner": true,
+    "obscured": "light",
+    "visual": {
+     "obscured": "light"
+    },
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "enemies_in_area",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "poison",
+           "acid"
+          ],
+          "duration": "instant"
+         },
+         {
+          "type": "condition",
+          "condition": "poisoned",
+          "applies_to": "target",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "inside": [
+     {
+      "id": "toxins_allies",
+      "who": "ally",
+      "name": "Court of the Thousand Toxins",
+      "rule": {
+       "damage_resistances": [
+        "POISON"
+       ],
+       "save_against": {
+        "mode": "ADVANTAGE",
+        "against": [
+         "poisoned",
+         "poison",
+         "toxin"
+        ],
+        "abilities": []
+       }
+      },
+      "reading": "Allies inside resist Poison damage and have Advantage on saves against Poisoned and Toxin Effects."
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "thousand_toxins",
+    "applies_to": "self",
+    "duration": "concentration"
+   },
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "by": "any",
+    "on": "enemy",
+    "within_ft": 20,
+    "while": "thousand_toxins",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Dose Mark",
+      "applies_to": "target",
+      "stacking": "PB",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.poison.poison_sense": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.poison.poison_sense#toxin_acid": {
+  "activation": {
+   "economy": "passive"
+  },
+  "effects": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "upgrades": [
+   {
+    "of": [
+     "POISON_BASE_DELIVER_THE_DOSE",
+     "tianxia.talent.poison.coated_weapon_bonus_action_1_min_1_cp",
+     "tianxia.talent.poison.court_of_the_thousand_toxins_domain",
+     "tianxia.talent.poison.delayed_lingering_venom_body_arts#black_antidote_method",
+     "tianxia.talent.poison.delayed_lingering_venom_body_arts#delayed_dose",
+     "tianxia.talent.poison.poison_domain_court_of_the_thousand_toxins_cl_10",
+     "tianxia.talent.poison.poison_that_kills_the_dao",
+     "tianxia.talent.poison.sovereign_venom_arts#ten_thousand_poison_wind",
+     "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#toxic_cloud",
+     "tianxia.talent.poison.venom_sovereign_incarnation_apex_attrition#virulent_presence",
+     "tianxia.talent.poison.venomous_strike_1_turn_on_poison_coated_hit_1_cp"
+    ],
+    "damage": {
+     "types": [
+      "acid"
+     ]
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#soul_venom_method"
+    ],
+    "change": {
+     "match": {
+      "scope": "named"
+     },
+     "set": {
+      "damage_type": [
+       "acid"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.poison.poison_sense#toxin_necrotic": {
+  "activation": {
+   "economy": "passive"
+  },
+  "effects": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "upgrades": [
+   {
+    "of": [
+     "POISON_BASE_DELIVER_THE_DOSE",
+     "tianxia.talent.poison.coated_weapon_bonus_action_1_min_1_cp",
+     "tianxia.talent.poison.court_of_the_thousand_toxins_domain",
+     "tianxia.talent.poison.delayed_lingering_venom_body_arts#black_antidote_method",
+     "tianxia.talent.poison.delayed_lingering_venom_body_arts#delayed_dose",
+     "tianxia.talent.poison.poison_domain_court_of_the_thousand_toxins_cl_10",
+     "tianxia.talent.poison.poison_that_kills_the_dao",
+     "tianxia.talent.poison.sovereign_venom_arts#ten_thousand_poison_wind",
+     "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#toxic_cloud",
+     "tianxia.talent.poison.venom_sovereign_incarnation_apex_attrition#virulent_presence",
+     "tianxia.talent.poison.venomous_strike_1_turn_on_poison_coated_hit_1_cp"
+    ],
+    "damage": {
+     "types": [
+      "necrotic"
+     ]
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#soul_venom_method"
+    ],
+    "change": {
+     "match": {
+      "scope": "named"
+     },
+     "set": {
+      "damage_type": [
+       "necrotic"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.poison.poison_sense#toxin_poison": {
+  "activation": {
+   "economy": "passive"
+  },
+  "effects": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "upgrades": [
+   {
+    "of": [
+     "POISON_BASE_DELIVER_THE_DOSE",
+     "tianxia.talent.poison.coated_weapon_bonus_action_1_min_1_cp",
+     "tianxia.talent.poison.court_of_the_thousand_toxins_domain",
+     "tianxia.talent.poison.delayed_lingering_venom_body_arts#black_antidote_method",
+     "tianxia.talent.poison.delayed_lingering_venom_body_arts#delayed_dose",
+     "tianxia.talent.poison.poison_domain_court_of_the_thousand_toxins_cl_10",
+     "tianxia.talent.poison.poison_that_kills_the_dao",
+     "tianxia.talent.poison.sovereign_venom_arts#ten_thousand_poison_wind",
+     "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#toxic_cloud",
+     "tianxia.talent.poison.venom_sovereign_incarnation_apex_attrition#virulent_presence",
+     "tianxia.talent.poison.venomous_strike_1_turn_on_poison_coated_hit_1_cp"
+    ],
+    "damage": {
+     "types": [
+      "poison"
+     ]
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#soul_venom_method"
+    ],
+    "change": {
+     "match": {
+      "scope": "named"
+     },
+     "set": {
+      "damage_type": [
+       "poison"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.poison.poison_sense#toxin_psychic": {
+  "activation": {
+   "economy": "passive"
+  },
+  "effects": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "upgrades": [
+   {
+    "of": [
+     "POISON_BASE_DELIVER_THE_DOSE",
+     "tianxia.talent.poison.coated_weapon_bonus_action_1_min_1_cp",
+     "tianxia.talent.poison.court_of_the_thousand_toxins_domain",
+     "tianxia.talent.poison.delayed_lingering_venom_body_arts#black_antidote_method",
+     "tianxia.talent.poison.delayed_lingering_venom_body_arts#delayed_dose",
+     "tianxia.talent.poison.poison_domain_court_of_the_thousand_toxins_cl_10",
+     "tianxia.talent.poison.poison_that_kills_the_dao",
+     "tianxia.talent.poison.sovereign_venom_arts#ten_thousand_poison_wind",
+     "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#toxic_cloud",
+     "tianxia.talent.poison.venom_sovereign_incarnation_apex_attrition#virulent_presence",
+     "tianxia.talent.poison.venomous_strike_1_turn_on_poison_coated_hit_1_cp"
+    ],
+    "damage": {
+     "types": [
+      "psychic"
+     ]
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#soul_venom_method"
+    ],
+    "change": {
+     "match": {
+      "scope": "named"
+     },
+     "set": {
+      "damage_type": [
+       "psychic"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.poison.poison_that_kills_the_dao": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 14,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "text": "One creature carrying your Dose Mark or Toxin Burden",
+   "requires_mark": [
+    "Dose Mark",
+    "Toxin Burden"
+   ]
+  },
+  "effects": [
+   {
+    "type": "ignore_resistance",
+    "applies_to": "target",
+    "damage_types": [
+     "poison",
+     "necrotic"
+    ],
+    "immunity_as_resistance": true
+   },
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 15,
+       "sides": 10
+      },
+      "damage_types": [
+       "poison",
+       "necrotic"
+      ],
+      "duration": "instant"
+     },
+     {
+      "type": "lose_concentration",
+      "applies_to": "target"
+     },
+     {
+      "type": "ongoing",
+      "condition": "dao_poison",
+      "applies_to": "target",
+      "duration": "concentration",
+      "rule": {
+       "healing_denied": true,
+       "immunity_as_resistance": true,
+       "save_against": {
+        "mode": "DISADVANTAGE",
+        "of_source": true
+       }
+      },
+      "turn_start_effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 5,
+         "sides": 10
+        },
+        "damage_types": [
+         "poison",
+         "necrotic"
+        ],
+        "duration": "instant"
+       }
+      ],
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     },
+     {
+      "type": "ongoing",
+      "condition": "dao_poison_backlash",
+      "applies_to": "target",
+      "duration": "until_end_of_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "paid",
+    "spent": [
+     "resource:core.qi",
+     "resource:core.stamina",
+     "resource:core.resonance"
+    ],
+    "by": "enemy",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "conditions": [
+       "dao_poison",
+       "dao_poison_backlash"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 10
+        },
+        "damage_types": [
+         "poison",
+         "necrotic"
+        ],
+        "duration": "instant"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.poison.serious_ingrained_toxin_stages_treating_serious_ingrained_toxin": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.poison.serious_ingrained_toxin_stages_treating_serious_ingrained_toxin#serious_ingrained_toxin_stages": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.poison.serious_ingrained_toxin_stages_treating_serious_ingrained_toxin#treating_serious_ingrained_toxin": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.poison.sovereign_venom_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.poison.sovereign_venom_arts#perfect_antidote": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 8
+  },
+  "preparation_time": "10 minutes",
+  "effects": [
+   {
+    "type": "remove_condition",
+    "applies_to": "target",
+    "condition": "poisoned"
+   },
+   {
+    "type": "end_effect",
+    "applies_to": "target",
+    "kinds": [
+     "poison"
+    ],
+    "select": "any",
+    "count": "all",
+    "on_success": "end"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "target",
+    "damage_types": [
+     "poison",
+     "acid"
+    ],
+    "duration": {
+     "kind": "hours",
+     "amount": 8
+    }
+   }
+  ],
+  "target": {
+   "text": "Yourself or one willing creature"
+  }
+ },
+ "tianxia.talent.poison.sovereign_venom_arts#ten_thousand_poison_wind": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "5d2d4177fb3c253732b386372f401e881ee0de3f68b747feba59115d3ef604a7": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "recipient_text": "enemies entering or starting their turn inside make a Con save",
+        "applies_to": "enemies_in_area",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "creatures_in_area",
+          "dice": {
+           "count": 8,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "poison",
+           "acid",
+           "necrotic"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "condition",
+          "applies_to": "creatures_in_area",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "poisoned",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_start_of_next_turn",
+          "expires_on": "START_OF_SELF_NEXT_TURN"
+         },
+         {
+          "type": "mark",
+          "mark": "Dose Mark",
+          "stacking": "PB",
+          "applies_to": "target",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "creatures_in_area",
+          "dice": {
+           "count": 8,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "poison",
+           "acid",
+           "necrotic"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         }
+        ],
+        "save_categories": [
+         "inhaled"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.poison.sovereign_venom_arts#thousand_day_dao_venom": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.poison.sovereign_venom_arts#valley_of_poisonous_immortals": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.poison.the_second_dose_is_air": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "needs_target": "marked Toxin Burden|marked 2 Dose Mark"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "enemy",
+   "count": 1,
+   "requires_mark": [
+    "Toxin Burden",
+    "Dose Mark"
+   ]
+  },
+  "effects": [
+   {
+    "type": "choose_effects",
+    "name": "Exhale",
+    "count": 1,
+    "options": [
+     {
+      "label": "Toxin Burden",
+      "while_target": "marked Toxin Burden",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "applies_to": "target",
+        "mark": "Toxin Burden"
+       }
+      ]
+     },
+     {
+      "label": "Two Dose Marks",
+      "while_target": "marked 2 Dose Mark",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "applies_to": "target",
+        "mark": "Dose Mark",
+        "count": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "acid"
+      ],
+      "dice": {
+       "count": 30,
+       "sides": 10
+      }
+     },
+     {
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "Toxin Burden",
+      "stacking": "PB",
+      "duration": {
+       "kind": "until_long_rest"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     },
+     {
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "Dose Mark",
+      "stacking": "PB",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": "any",
+    "from": [
+     "first"
+    ],
+    "sight": false,
+    "range_ft": 0,
+    "area": {
+     "shape": "cone",
+     "size_ft": 30
+    },
+    "choose": false,
+    "effects": [
+     {
+      "part_of": "tianxia.talent.poison.the_second_dose_is_air",
+      "part": [
+       "effects",
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#corrosive_dose": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "on Poison/Acid damage",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "ability": "none",
+    "applies_to": "target",
+    "condition": "none",
+    "damage_types": [
+     "acid"
+    ],
+    "dice": {
+     "bonus": null,
+     "bonus_formula": null,
+     "count": 2,
+     "count_formula": null,
+     "sides": 6
+    },
+    "dice_by_cl": [
+     [
+      1,
+      9,
+      2,
+      6
+     ],
+     [
+      10,
+      14,
+      3,
+      6
+     ],
+     [
+      15,
+      40,
+      4,
+      6
+     ]
+    ],
+    "distance_ft": 0,
+    "duration": "instant",
+    "flat": 0,
+    "formula": "none",
+    "on": "",
+    "on_hit_bonus": null,
+    "type": "extra_damage"
+   },
+   {
+    "ability": "con",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN",
+      "flat": -2,
+      "type": "ac_bonus"
+     },
+     {
+      "applies_to": "target",
+      "damage_types": [
+       "poison",
+       "acid"
+      ],
+      "type": "suppress_resistance",
+      "duration": "until_start_of_your_next_turn",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ],
+    "on_success": [
+     {
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN",
+      "type": "ac_bonus",
+      "flat": -1
+     }
+    ],
+    "type": "save"
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "on": "enemy",
+    "weapon_of": "coated_weapon",
+    "name": "Corrosive Dose",
+    "optional": true,
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 2
+     }
+    ],
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [
+       "acid"
+      ],
+      "dice": {
+       "bonus": null,
+       "bonus_formula": null,
+       "count": 2,
+       "count_formula": null,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        2,
+        6
+       ],
+       [
+        10,
+        14,
+        3,
+        6
+       ],
+       [
+        15,
+        40,
+        4,
+        6
+       ]
+      ],
+      "distance_ft": 0,
+      "duration": "instant",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "on_hit_bonus": null,
+      "type": "extra_damage"
+     },
+     {
+      "ability": "con",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "applies_to": "target",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN",
+        "flat": -2,
+        "type": "ac_bonus"
+       },
+       {
+        "applies_to": "target",
+        "damage_types": [
+         "poison",
+         "acid"
+        ],
+        "type": "suppress_resistance",
+        "duration": "until_start_of_your_next_turn",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       }
+      ],
+      "on_success": [
+       {
+        "applies_to": "target",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN",
+        "type": "ac_bonus",
+        "flat": -1
+       }
+      ],
+      "type": "save"
+     }
+    ]
+   }
+  ],
+  "modifier": {
+   "damage_type": "acid",
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [
+      "acid"
+     ],
+     "dice": {
+      "bonus": null,
+      "bonus_formula": null,
+      "count": 2,
+      "count_formula": null,
+      "sides": 6
+     },
+     "dice_by_cl": [
+      [
+       1,
+       9,
+       2,
+       6
+      ],
+      [
+       10,
+       14,
+       3,
+       6
+      ],
+      [
+       15,
+       40,
+       4,
+       6
+      ]
+     ],
+     "distance_ft": 0,
+     "duration": "instant",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "on_hit_bonus": null,
+     "type": "extra_damage"
+    },
+    {
+     "ability": "con",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "flat": -2,
+       "type": "ac_bonus"
+      },
+      {
+       "applies_to": "target",
+       "damage_types": [
+        "poison",
+        "acid"
+       ],
+       "type": "suppress_resistance",
+       "duration": "until_start_of_your_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ],
+     "on_success": [
+      {
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "type": "ac_bonus",
+       "flat": -1
+      }
+     ],
+     "type": "save"
+    }
+   ],
+   "extra_cp": 2,
+   "group": "Poison",
+   "limit": "none",
+   "optional": true,
+   "precondition": "",
+   "scope": "named",
+   "targets": [
+    "Deliver the Dose"
+   ],
+   "when": "hit"
+  }
+ },
+ "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#paralytic_dose": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "A creature fails the save against your Deliver the Dose",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "creature_save_failed",
+    "where": {
+     "by": "self",
+     "of": [
+      "POISON_BASE_DELIVER_THE_DOSE"
+     ]
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ]
+  ],
+  "use_limit": "once_per_turn",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "held_fast",
+    "applies_to": "target",
+    "expires_on": "START_OF_SOURCE_NEXT_TURN"
+   },
+   {
+    "type": "condition",
+    "condition": "bound_balance",
+    "applies_to": "target",
+    "expires_on": "START_OF_SOURCE_NEXT_TURN"
+   },
+   {
+    "type": "reaction_denied",
+    "applies_to": "target",
+    "expires_on": "START_OF_SOURCE_NEXT_TURN"
+   },
+   {
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [],
+     "abilities": [
+      "DEX"
+     ],
+     "preview": {
+      "kind": "save",
+      "group": "dexterity saving throws"
+     },
+     "inside": {
+      "saves": [
+       "DEX"
+      ]
+     }
+    },
+    "type": "disadvantage",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "Dexterity saving throws",
+    "duration": "until_start_of_your_next_turn"
+   }
+  ],
+  "free": true,
+  "once_group": "paralytic_dose",
+  "answers": [
+   {
+    "name": "Paralytic Dose: the hit already spent CP",
+    "free": true,
+    "activation": {
+     "economy": "no_action",
+     "trigger": "A creature fails the save against your Deliver the Dose",
+     "trigger_reading": {
+      "kind": "creature_save_failed",
+      "where": {
+       "by": "self",
+       "of": [
+        "POISON_BASE_DELIVER_THE_DOSE"
+       ],
+       "spent": [
+        "resource:core.qi",
+        "resource:core.stamina",
+        "resource:core.resonance"
+       ]
+      }
+     }
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "held_fast",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     },
+     {
+      "type": "condition",
+      "condition": "bound_balance",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     },
+     {
+      "roll_target": {
+       "kind": "save",
+       "next": false,
+       "against": [],
+       "abilities": [
+        "DEX"
+       ],
+       "preview": {
+        "kind": "save",
+        "group": "dexterity saving throws"
+       },
+       "inside": {
+        "saves": [
+         "DEX"
+        ]
+       }
+      },
+      "type": "disadvantage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "Dexterity saving throws",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "use_limit": "once_per_turn",
+    "once_group": "paralytic_dose"
+   }
+  ]
+ },
+ "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#toxic_cloud": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 15,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "6741cdfe21c90d60db815207ccfe444eb67fc5873981d5dd16b0ce2963504314": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "recipient_text": "Enemies entering or starting their turn inside make a Con save",
+        "applies_to": "enemies_in_area",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "enemies_in_area",
+          "dice": {
+           "count": 3,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "poison",
+           "acid"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            3,
+            8
+           ],
+           [
+            10,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            7,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "condition",
+          "applies_to": "enemies_in_area",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "poisoned",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_start_of_next_turn",
+          "expires_on": "START_OF_SELF_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "enemies_in_area",
+          "dice": {
+           "count": 3,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "poison",
+           "acid"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            3,
+            8
+           ],
+           [
+            10,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            7,
+            8
+           ]
+          ]
+         }
+        ],
+        "save_categories": [
+         "inhaled"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.poison.venom_sovereign_incarnation_apex_attrition": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.poison.venom_sovereign_incarnation_apex_attrition#20_ft_speed": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 20,
+    "duration": "one_minute"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "amount": 3,
+    "duration": "one_minute"
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "damage_types": [
+     "poison"
+    ],
+    "conditions": [
+     "poisoned"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "acid",
+     "necrotic"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "venom_sovereign",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "trail": {
+     "name": "Venomous trail",
+     "terrain": "venomous trail",
+     "difficult": "all",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "POISON_BASE_DELIVER_THE_DOSE"
+    ],
+    "while": "venom_sovereign",
+    "strike": {
+     "dice": [
+      6,
+      10
+     ],
+     "on_hit": [
+      {
+       "type": "mark",
+       "mark": "Dose Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "stacking": "PB"
+      },
+      {
+       "type": "mark",
+       "mark": "Toxin Burden",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       },
+       "stacking": "PB"
+      }
+     ],
+     "effects": [
+      {
+       "type": "ignore_resistance",
+       "applies_to": "target",
+       "damage_types": [
+        "poison",
+        "acid"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.poison.venom_sovereign_incarnation_apex_attrition#deliver_the_dose": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.poison.venom_sovereign_incarnation_apex_attrition#virulent_presence": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 20
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "watcher": "any_creature",
+    "by": "enemy",
+    "within_ft": 20,
+    "while": "venom_sovereign",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "applies_to": "target",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "choose_effects",
+        "name": "Virulent Presence",
+        "applies_to": "target",
+        "count": 1,
+        "options": [
+         {
+          "label": "Poison or Acid damage",
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 4,
+             "sides": 8
+            },
+            "damage_types": [
+             "poison",
+             "acid"
+            ]
+           }
+          ]
+         },
+         {
+          "label": "Poisoned",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "poisoned",
+            "applies_to": "target",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           }
+          ]
+         },
+         {
+          "label": "No Reactions",
+          "effects": [
+           {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           }
+          ]
+         },
+         {
+          "label": "Halved healing",
+          "effects": [
+           {
+            "type": "healing_reduction",
+            "amount": "half",
+            "applies_to": "target",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 4,
+           "sides": 8
+          },
+          "damage_types": [
+           "poison",
+           "acid"
+          ]
+         }
+        ]
+       }
+      ],
+      "save_categories": [
+       "inhaled"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.poison.venomous_strike_1_turn_on_poison_coated_hit_1_cp": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "You hit with Deliver the Dose, a coated weapon, a natural weapon, or an unarmed strike carrying your Poison cultivation",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_turn",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "ability": "none",
+    "applies_to": "target",
+    "condition": "poisoned",
+    "damage_types": [],
+    "distance_ft": 0,
+    "duration": "until_start_of_next_turn",
+    "flat": 0,
+    "formula": "none",
+    "on": "",
+    "type": "condition",
+    "expires_on": "START_OF_TARGET_NEXT_TURN"
+   },
+   {
+    "ability": "none",
+    "applies_to": "target",
+    "condition": "none",
+    "damage_types": [
+     "acid",
+     "poison"
+    ],
+    "dice": {
+     "bonus": null,
+     "bonus_formula": null,
+     "count": 1,
+     "count_formula": null,
+     "sides": 6
+    },
+    "dice_by_cl": [
+     [
+      1,
+      9,
+      1,
+      6
+     ],
+     [
+      10,
+      14,
+      2,
+      6
+     ],
+     [
+      15,
+      40,
+      3,
+      6
+     ]
+    ],
+    "distance_ft": 0,
+    "duration": "instant",
+    "flat": 0,
+    "formula": "none",
+    "on": "",
+    "on_hit_bonus": null,
+    "type": "extra_damage"
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "on": "enemy",
+    "weapon_of": "coated_weapon",
+    "name": "Venomous Strike",
+    "optional": true,
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 1
+     }
+    ],
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [
+       "poison",
+       "acid"
+      ],
+      "dice": {
+       "bonus": null,
+       "bonus_formula": null,
+       "count": 1,
+       "count_formula": null,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        1,
+        6
+       ],
+       [
+        10,
+        14,
+        2,
+        6
+       ],
+       [
+        15,
+        40,
+        3,
+        6
+       ]
+      ],
+      "distance_ft": 0,
+      "duration": "instant",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "on_hit_bonus": null,
+      "type": "extra_damage"
+     },
+     {
+      "ability": "con",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "applies_to": "target",
+        "condition": "poisoned",
+        "expires_on": "START_OF_SELF_NEXT_TURN",
+        "type": "condition"
+       }
+      ],
+      "on_success": [
+       {
+        "applies_to": "target",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN",
+        "on": "its next attack roll",
+        "roll_target": {
+         "kind": "attack",
+         "next": true,
+         "preview": {
+          "kind": "attack",
+          "group": "its next attack roll"
+         }
+        },
+        "type": "disadvantage"
+       }
+      ],
+      "type": "save"
+     }
+    ],
+    "limit": "once_per_turn"
+   }
+  ],
+  "modifier": {
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [
+      "poison",
+      "acid"
+     ],
+     "dice": {
+      "bonus": null,
+      "bonus_formula": null,
+      "count": 1,
+      "count_formula": null,
+      "sides": 6
+     },
+     "dice_by_cl": [
+      [
+       1,
+       9,
+       1,
+       6
+      ],
+      [
+       10,
+       14,
+       2,
+       6
+      ],
+      [
+       15,
+       40,
+       3,
+       6
+      ]
+     ],
+     "distance_ft": 0,
+     "duration": "instant",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "on_hit_bonus": null,
+     "type": "extra_damage"
+    },
+    {
+     "ability": "con",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "applies_to": "target",
+       "condition": "poisoned",
+       "expires_on": "START_OF_SELF_NEXT_TURN",
+       "type": "condition"
+      }
+     ],
+     "on_success": [
+      {
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "on": "its next attack roll",
+       "roll_target": {
+        "kind": "attack",
+        "next": true,
+        "preview": {
+         "kind": "attack",
+         "group": "its next attack roll"
+        }
+       },
+       "type": "disadvantage"
+      }
+     ],
+     "type": "save"
+    }
+   ],
+   "extra_cp": 1,
+   "group": "",
+   "limit": "once_per_turn",
+   "optional": true,
+   "precondition": "",
+   "scope": "named",
+   "targets": [
+    "Deliver the Dose"
+   ],
+   "when": "hit"
+  }
+ },
+ "version.poison.delayed_hand_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "POISON_BASE_DELIVER_THE_DOSE"
+    ],
+    "damage": {
+     "step": -1,
+     "dice": 0
+    }
+   }
+  ],
+  "version": {
+   "brings": {
+    "tianxia.talent.poison.delayed_lingering_venom_body_arts#delayed_dose": 1,
+    "tianxia.talent.poison.delayed_lingering_venom_body_arts#hidden_toxin_hand": 10
+   }
+  }
+ },
+ "version.poison.merciful_toxicologist_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "never": [
+    "tianxia.talent.poison.core_venom_formulas_cultivation_severing_toxin#cultivation_severing_toxin",
+    "tianxia.talent.poison.sovereign_venom_arts#thousand_day_dao_venom",
+    "tianxia.talent.poison.poison_that_kills_the_dao"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.poison.antidote_art_1_cp_on_appraise_the_venom"
+     ],
+     "from_cl": 1
+    },
+    {
+     "of": [
+      "tianxia.talent.poison.mild_inoculation"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.poison.one_venom_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.poison.poison_sense#toxin_poison",
+      "tianxia.talent.poison.poison_sense#toxin_acid",
+      "tianxia.talent.poison.poison_sense#toxin_necrotic",
+      "tianxia.talent.poison.poison_sense#toxin_psychic"
+     ],
+     "from_cl": 1
+    },
+    {
+     "of": [
+      "tianxia.talent.poison.venomous_strike_1_turn_on_poison_coated_hit_1_cp",
+      "tianxia.talent.poison.delayed_lingering_venom_body_arts#deepen_the_burden"
+     ],
+     "from_cl": 1
+    }
+   ],
+   "choices": {
+    "tianxia.talent.poison.poison_sense#toxin_poison": "Signature toxin: Poison",
+    "tianxia.talent.poison.poison_sense#toxin_acid": "Signature toxin: Acid",
+    "tianxia.talent.poison.poison_sense#toxin_necrotic": "Toxin: Necrotic",
+    "tianxia.talent.poison.poison_sense#toxin_psychic": "Toxin: Psychic"
+   }
+  }
+ }
+}

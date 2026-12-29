@@ -1,0 +1,3721 @@
+{
+ "DEATH_BASE_UNDEAD_SERVANT_REFERENCE_STAT_BLOCKS": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": []
+ },
+ "TAL_DEATH_CORPSE_SERVANT_STAT_BLOCK": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_DEATH_GRAVE_FORMATION_STAT_BLOCK": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_DEATH_GRAVE_SENSE": {
+  "activation": {
+   "economy": "special",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30,
+   "note": "Grows with CL: 60 feet at CL 5 (carried on the grave_sense grant in combat/rules/senses.json)."
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": []
+ },
+ "TAL_DEATH_LESSER_CORPSE_SERVANT_STAT_BLOCK": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "count_formula": null,
+       "sides": 6,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "bludgeoning",
+       "slashing",
+       "necrotic"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 5,
+      "on": "",
+      "duration": "instant"
+     }
+    ],
+    "on_miss": []
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "poison"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "special"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 10,
+    "formula": "pb",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "special"
+   }
+  ]
+ },
+ "TAL_DEATH_NO_RETURN_EDICT": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 13,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "necrotic"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "ongoing",
+      "condition": "no_temp_hp",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "rule": {
+       "healing_denied": true,
+       "death_prevention_denied": true,
+       "temp_hp_denied": true
+      },
+      "repeat_save": {
+       "ability": "CON"
+      },
+      "turn_start_effects": []
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     },
+     {
+      "type": "healing_reduction",
+      "amount": "none",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "TAL_DEATH_ROUSE_LESSER_DEAD": {
+  "activation": {
+   "economy": "ritual",
+   "requirement": "You must have enough unused Death Control Limit to maintain the servant, and the target must be a legal corpse under the Corpse Availability rules.",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "touch"
+  },
+  "area": null,
+  "duration": {
+   "amount": 8,
+   "concentration": false,
+   "kind": "hours"
+  },
+  "preparation_time": "10 minutes",
+  "target": {
+   "text": "One Common corpse or suitable set of remains"
+  },
+  "effects": []
+ },
+ "TAL_DEATH_WITHERING_HAND": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "special",
+   "feet": null,
+   "text": "Melee reach or 60 feet"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ],
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "necrotic"
+      ]
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "options": [
+   {
+    "label": "Touch",
+    "range": {
+     "kind": "touch",
+     "feet": 5
+    },
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ],
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "necrotic"
+        ],
+        "max_cl": 4
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ],
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "necrotic",
+         "cold"
+        ],
+        "min_cl": 5
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   },
+   {
+    "label": "Bolt",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ],
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "necrotic"
+        ],
+        "max_cl": 4
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ],
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "necrotic",
+         "cold"
+        ],
+        "min_cl": 5
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.death.a_grave_at_every_heel": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "summon": {
+    "creature": "lesser_corpse_servant",
+    "group": "heel_servant",
+    "arrives": "action",
+    "count": 3,
+    "command": "bonus_action",
+    "command_range_ft": 60,
+    "command_group": "death",
+    "command_group_name": "Death servants",
+    "limit": [
+     {
+      "count": 3
+     }
+    ],
+    "replace_first": {
+     "of": [
+      "TAL_DEATH_WITHERING_HAND#touch"
+     ],
+     "mark": "Grave Mark"
+    },
+    "per_target": true
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": 3,
+    "range_ft": 120,
+    "bearing_mark": "Grave Mark",
+    "effects": [
+     {
+      "type": "if_marked",
+      "mark": "Grave Mark",
+      "effects": [
+       {
+        "type": "summon",
+        "group": "heel_servant",
+        "within_ft_of_target": 5,
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        }
+       },
+       {
+        "type": "cast_technique",
+        "name": "A Grave at Every Heel",
+        "of": [
+         "TAL_DEATH_WITHERING_HAND#touch"
+        ],
+        "at": "target",
+        "from": "target",
+        "paid": true,
+        "again": true
+       }
+      ]
+     }
+    ],
+    "each": true
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "advantage",
+    "on": "saves vs Frightened inside",
+    "evidence": "Advantage on saves vs Frightened inside",
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [
+      "frightened"
+     ],
+     "abilities": [],
+     "preview": {
+      "kind": "save",
+      "group": "saves vs frightened inside"
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#bone_bastion": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "wall": {
+     "cover": "three_quarters",
+     "height_ft": 10,
+     "length_ft": 15,
+     "thick_ft": 1,
+     "material": "bone",
+     "object": {
+      "ac": 15,
+      "hp": "5*cl",
+      "scope": "wall",
+      "immune": [
+       "POISON",
+       "PSYCHIC"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#deathly_passage": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "teleport",
+    "applies_to": "self",
+    "distance_ft": 60,
+    "duration": "instant",
+    "where": "remains"
+   }
+  ]
+ },
+ "tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#ghost_lantern": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "summon",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "hours",
+    "group": "ghost_lantern"
+   },
+   {
+    "type": "advantage",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "saves vs Frightened inside",
+    "duration": "one_hour",
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [
+      "frightened"
+     ],
+     "abilities": [],
+     "preview": {
+      "kind": "save",
+      "group": "saves vs frightened inside"
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#soul_hook": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 8
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "necrotic"
+      ]
+     },
+     {
+      "type": "ongoing",
+      "condition": "death_soul_hook",
+      "applies_to": "target",
+      "duration": "concentration",
+      "rule": {
+       "speed_zero": true
+      },
+      "repeat_save": {
+       "ability": "CHA"
+      },
+      "turn_start_effects": []
+     }
+    ],
+    "on_success": [],
+    "only_kind": [
+     "ghost",
+     "undead",
+     "incorporeal undead",
+     "possessing spirit"
+    ]
+   }
+  ],
+  "target": {
+   "text": "Ghost, undead, or possessing spirit"
+  }
+ },
+ "tianxia.talent.death.bone_ward_last_breath_witness": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.death.bone_ward_last_breath_witness#bone_ward": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "You or an ally within 30 feet takes damage",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "ally",
+    "dice": {
+     "count": 1,
+     "sides": 10
+    },
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      10
+     ],
+     [
+      5,
+      9,
+      2,
+      10
+     ],
+     [
+      10,
+      14,
+      3,
+      10
+     ],
+     [
+      15,
+      40,
+      4,
+      10
+     ]
+    ],
+    "flat": 0,
+    "formula": "key_ability_modifier"
+   },
+   {
+    "type": "damage_modifier",
+    "applies_to": "ally",
+    "formula": "pb",
+    "protected_if": {
+     "state": "corpse 10"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.death.bone_ward_last_breath_witness#last_breath_witness": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "A creature you can perceive within 30 feet drops to 0 HP or dies"
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.death.corpse_servant_corpse_command": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "text",
+     "text": "4 CPControl Load: 1"
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "special",
+   "amount": null,
+   "concentration": false,
+   "text": "Until destroyed or dismissed"
+  },
+  "preparation_time": "1 hour",
+  "target": {
+   "text": "One Common or Notable corpse"
+  },
+  "effects": []
+ },
+ "tianxia.talent.death.court_of_the_ninth_grave_death_domain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 7,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "30277d8a340ffa47f4e3c0c3dcb3eabaa9ca14319c24780cab0b7cdd69baee04": "hostile",
+     "b916071484e09968053dca4ca5b03b04df99aa78ae3394e7621c6911755cb371": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 30,
+    "duration": "concentration",
+    "centered_on_self": true,
+    "follows_owner": true,
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "necrotic"
+          ],
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "duration": "instant"
+         },
+         {
+          "type": "mark",
+          "mark": "Grave Mark",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_removed"
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "inside": [
+     {
+      "id": "grave_allies",
+      "who": "ally",
+      "name": "Court of the Ninth Grave: allies",
+      "rule": {
+       "damage_resistances": [
+        "NECROTIC"
+       ],
+       "death_save_mode": {
+        "mode": "ADVANTAGE"
+       }
+      }
+     },
+     {
+      "id": "grave_undead",
+      "who": "ally",
+      "kinds": [
+       "undead"
+      ],
+      "name": "Court of the Ninth Grave: undead",
+      "modifiers": [
+       {
+        "field": "armor_class",
+        "operation": "ADD",
+        "value": 2
+       }
+      ],
+      "own_summon": "death"
+     },
+     {
+      "id": "grave_healing",
+      "who": "hostile",
+      "name": "Court of the Ninth Grave: healing halved",
+      "rule": {
+       "healing_halved": true
+      }
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "ninth_grave",
+    "applies_to": "self",
+    "duration": "concentration",
+    "label": "Court of the Ninth Grave"
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "servant",
+    "on": "enemy",
+    "actor": [
+     "inside court of the ninth grave"
+    ],
+    "while": "ninth_grave",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "necrotic"
+      ],
+      "dice": {
+       "count": 1,
+       "sides": 8
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.death.death_sovereign_incarnation_sovereign_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "area": {
+   "shape": "emanation",
+   "size_ft": 20,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "65a21e55e8f93e895144a3831df6919672940c329684ca27e298abe9cf654148": "hostile",
+     "781bc4b1cdacee2104fd35559000652c2b8fef036e3fa470e9ec98bfd3e03d6c": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": 60,
+    "hover": true,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "necrotic"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "cold"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "applies_to": "enemies_in_area",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 4,
+           "sides": 8
+          },
+          "damage_types": [
+           "necrotic"
+          ]
+         },
+         {
+          "type": "healing_reduction",
+          "amount": "none",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "follows_owner": true
+   },
+   {
+    "type": "state",
+    "name": "death_sovereign_incarnation",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "free_use": [
+     {
+      "of": [
+       "Withering Hand"
+      ],
+      "once": "turn"
+     },
+     {
+      "of": [
+       "Command Death servants"
+      ],
+      "once": "turn"
+     }
+    ]
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "damage_types": [
+     "poison"
+    ],
+    "conditions": [
+     "frightened",
+     "exhaustion"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "servant",
+    "on": "enemy",
+    "by_within_ft": 60,
+    "while": "death_sovereign_incarnation",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "necrotic"
+      ],
+      "dice": {
+       "count": 2,
+       "sides": 8
+      }
+     }
+    ]
+   },
+   {
+    "type": "condition",
+    "condition": "sovereign_form",
+    "applies_to": "self",
+    "condition_data": {
+     "label": "Sovereign Form: Resistance to non-cultivated weapons",
+     "rule": {
+      "damage_resistance_rules": [
+       {
+        "kind": "resistance",
+        "damage_types": [
+         "BLUDGEONING",
+         "PIERCING",
+         "SLASHING"
+        ],
+        "mundane_only": true,
+        "attacks_only": true
+       }
+      ]
+     }
+    },
+    "duration": "one_minute"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_DEATH_WITHERING_HAND"
+    ],
+    "while": "death_sovereign_incarnation",
+    "strike": {
+     "dice": [
+      6,
+      10
+     ],
+     "damage_types": [
+      "necrotic",
+      "cold"
+     ],
+     "on_hit": [
+      {
+       "type": "healing_reduction",
+       "amount": "none",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.death.deathless_guard_corpse_command": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "reducing damage to an adjacent ally",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.death.grave_chill_mark_for_the_grave_withering": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   },
+   {
+    "type": "disadvantage",
+    "on": "death saves",
+    "evidence": "Disadvantage on death saves",
+    "roll_target": {
+     "kind": "death_save",
+     "first": false
+    }
+   }
+  ]
+ },
+ "tianxia.talent.death.grave_chill_mark_for_the_grave_withering#grave_chill": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        2,
+        8
+       ],
+       [
+        5,
+        9,
+        4,
+        8
+       ],
+       [
+        10,
+        14,
+        6,
+        8
+       ],
+       [
+        15,
+        40,
+        8,
+        8
+       ]
+      ],
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "necrotic"
+      ]
+     },
+     {
+      "type": "healing_reduction",
+      "amount": "none",
+      "applies_to": "target",
+      "duration": "until_start_of_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     },
+     {
+      "type": "healing_reduction",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "pb",
+      "on": "healing it receives before the start of your next turn",
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One creature"
+  }
+ },
+ "tianxia.talent.death.grave_chill_mark_for_the_grave_withering#mark_for_the_grave": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Grave Mark",
+    "applies_to": "target",
+    "duration": {
+     "kind": "one_minute"
+    }
+   },
+   {
+    "roll_target": {
+     "kind": "death_save",
+     "first": false
+    },
+    "type": "disadvantage",
+    "applies_to": "target",
+    "on": "death saving throws",
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "retinue",
+    "on": "enemy",
+    "mark": "Grave Mark",
+    "types": [
+     "necrotic"
+    ],
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "necrotic"
+      ],
+      "formula": "pb"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.death.grave_chill_mark_for_the_grave_withering#rotting_grasp": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "special",
+   "feet": null,
+   "text": "Melee reach"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ],
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "necrotic"
+      ]
+     },
+     {
+      "roll_target": {
+       "kind": "save",
+       "next": true,
+       "against": [],
+       "abilities": [
+        "STR",
+        "CON"
+       ],
+       "preview": {
+        "kind": "save",
+        "group": "the next strength saving throw or constitution saving throw it makes"
+       },
+       "inside": {
+        "saves": [
+         "STR",
+         "CON"
+        ]
+       }
+      },
+      "type": "disadvantage",
+      "applies_to": "target",
+      "on": "the target's next Strength or Constitution save",
+      "duration": "until_removed"
+     }
+    ],
+    "on_miss": []
+   },
+   {
+    "type": "object_damage",
+    "dice": {
+     "count": 2,
+     "sides": 8
+    },
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      8
+     ],
+     [
+      5,
+      9,
+      2,
+      8
+     ],
+     [
+      10,
+      14,
+      3,
+      8
+     ],
+     [
+      15,
+      40,
+      4,
+      8
+     ]
+    ],
+    "formula": "key_ability_modifier",
+    "damage_types": [
+     "necrotic"
+    ],
+    "multiplier": 2,
+    "attack_roll": true,
+    "needs": [
+     "unattended"
+    ],
+    "forbids": [
+     "magical"
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.death.grave_formation_bone_general_corpse_command": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": "You must have enough unused Death Control Limit to maintain the formation, and the remains must be sufficient to support its chosen size."
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 24,
+   "concentration": false
+  },
+  "target": {
+   "text": "A pile of corpses, battlefield remains, ossuary, mass grave, or prepared corpse array"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "turn_start",
+    "by": "servant",
+    "own_summon": "grave_formation",
+    "subject": [
+     "corpse 10",
+     "below_half"
+    ],
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "formula": "pb",
+      "to_half": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Bone General",
+      "count": 2,
+      "options": [
+       {
+        "label": "+2 AC",
+        "effects": [
+         {
+          "type": "on_summon",
+          "summon": "corpse_servant",
+          "all": true,
+          "effects": [
+           {
+            "type": "ac_bonus",
+            "applies_to": "target",
+            "flat": 2,
+            "duration": "until_removed"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "+3 x CL Hit Points",
+        "effects": [
+         {
+          "type": "on_summon",
+          "summon": "corpse_servant",
+          "all": true,
+          "effects": [
+           {
+            "type": "raise_maximum_hp",
+            "formula": "cl",
+            "times": 3
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Climb and Swim Speed",
+        "effects": [
+         {
+          "type": "on_summon",
+          "summon": "corpse_servant",
+          "all": true,
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "bone_general_climb",
+            "applies_to": "target",
+            "duration": "until_removed",
+            "condition_data": {
+             "label": "Climbs and swims as fast as it walks",
+             "climb_speed_ft": 30,
+             "swim_speed_ft": 30
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "+5 ft reach",
+        "effects": [
+         {
+          "type": "on_summon",
+          "summon": "corpse_servant",
+          "all": true,
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "bone_general_reach",
+            "applies_to": "target",
+            "duration": "until_removed",
+            "condition_data": {
+             "label": "+5 feet of reach",
+             "rule": {
+              "melee_plus_ft": 5
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Large size",
+        "effects": [
+         {
+          "type": "on_summon",
+          "summon": "corpse_servant",
+          "all": true,
+          "effects": [
+           {
+            "type": "size_change",
+            "applies_to": "target",
+            "size": "Large",
+            "duration": "until_removed"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "+1d8 Necrotic damage",
+        "effects": [
+         {
+          "type": "on_summon",
+          "summon": "corpse_servant",
+          "all": true,
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "bone_general_necrotic",
+            "applies_to": "target",
+            "duration": "until_removed",
+            "condition_data": {
+             "label": "+1d8 Necrotic damage"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "by": "self"
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "necrotic"
+      ],
+      "dice": {
+       "count": 1,
+       "sides": 8
+      }
+     }
+    ],
+    "on": "enemy",
+    "by": "corpse_servant",
+    "actor": [
+     "bone_general_necrotic"
+    ]
+   }
+  ],
+  "preparation_time": "1 hour"
+ },
+ "tianxia.talent.death.grave_meridian_awakening_realm_evolution": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "on": "enemy",
+    "aspects": [
+     "tianxia.aspect.death"
+    ],
+    "subject": [
+     "cannot_heal"
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "servant",
+      "sight": false,
+      "range_from_user": false,
+      "choice_prompt": "{action}: one undead servant may shift 10 feet",
+      "effects": [
+       {
+        "type": "movement",
+        "applies_to": "target",
+        "distance_ft": 10
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": []
+ },
+ "tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue#ghostly_retinue": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 8,
+   "concentration": false
+  },
+  "preparation_time": "1 hour",
+  "effects": []
+ },
+ "tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue#grave_tax": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "Foe heals/gains Temp HP",
+   "requirement": null,
+   "classification": {
+    "kinds": [
+     "healed",
+     "temp_hp_gained"
+    ],
+    "range_ft": 60
+   },
+   "trigger_reading": [
+    {
+     "kind": "healed",
+     "range_ft": 60,
+     "where": {
+      "on": "enemy"
+     }
+    },
+    {
+     "kind": "temp_hp_gained",
+     "range_ft": 60,
+     "where": {
+      "on": "enemy"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "target",
+    "dice": {
+     "count": 3,
+     "count_formula": null,
+     "sides": 8,
+     "bonus": null,
+     "bonus_formula": null
+    },
+    "flat": 0,
+    "formula": "key_ability_modifier",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "pending_gain": true,
+    "harmful": true
+   },
+   {
+    "type": "choose_effects",
+    "name": "Grave Tax",
+    "count": 1,
+    "options": [
+     {
+      "label": "Regain Cultivation Points",
+      "effects": [
+       {
+        "type": "gain_resource",
+        "resource_id": "cp",
+        "formula": "pb",
+        "applies_to": "self"
+       }
+      ]
+     },
+     {
+      "label": "Heal a servant by what was drained",
+      "effects": [
+       {
+        "type": "on_summon",
+        "summon": "death",
+        "effects": [
+         {
+          "type": "healing",
+          "applies_to": "target",
+          "flat": "$drained"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "only_if_zero": true
+   }
+  ]
+ },
+ "tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue#harvest_the_fallen": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "Creature drops to 0 HP or dies within 60 feet",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Regain PB CP",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "formula": "pb",
+      "resource_id": "cp"
+     }
+    ]
+   },
+   {
+    "label": "Heal a Servant 2 × CL HP",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "ally",
+      "exclude_self": true,
+      "range_ft": 60,
+      "sight": false,
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "formula": "2*cl"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Move a Servant its Speed",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "ally",
+      "exclude_self": true,
+      "range_ft": 60,
+      "sight": false,
+      "effects": [
+       {
+        "type": "movement",
+        "applies_to": "ally",
+        "distance_ft": 30
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Place a Grave Mark",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Grave Mark",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   }
+  ]
+ },
+ "tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet#command_the_unquiet": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 6,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "type": "if_target_state",
+    "states": [
+     "summoned"
+    ],
+    "effects": [
+     {
+      "type": "contest_against",
+      "applies_to": "target",
+      "actor_check": {
+       "kind": "cultivation",
+       "label": "Cultivation"
+      },
+      "target_check": {
+       "kind": "cultivation",
+       "label": "Cultivation"
+      },
+      "master_answers": true,
+      "on_success": [
+       {
+        "type": "condition",
+        "condition": "charmed",
+        "applies_to": "target",
+        "duration": "concentration"
+       },
+       {
+        "type": "condition",
+        "condition": "commanded_unquiet",
+        "applies_to": "target",
+        "duration": "concentration",
+        "condition_data": {
+         "bar": {
+          "joins_side": true
+         },
+         "label": "Commanded: it obeys whoever stilled it"
+        }
+       }
+      ]
+     }
+    ],
+    "otherwise": [
+     {
+      "type": "save",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "charmed",
+        "applies_to": "target",
+        "duration": "concentration"
+       },
+       {
+        "type": "condition",
+        "condition": "commanded_unquiet",
+        "applies_to": "target",
+        "duration": "concentration",
+        "condition_data": {
+         "bar": {
+          "joins_side": true
+         },
+         "label": "Commanded: it obeys whoever stilled it"
+        }
+       }
+      ]
+     }
+    ],
+    "only_kind": [
+     "undead",
+     "ghost"
+    ]
+   }
+  ],
+  "target": {
+   "kind": "any_creature"
+  }
+ },
+ "tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet#mortality_seal": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 5,
+       "sides": 8
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "necrotic"
+      ]
+     },
+     {
+      "type": "ongoing",
+      "condition": "mortality_seal",
+      "applies_to": "target",
+      "duration": "concentration",
+      "rule": {
+       "healing_denied": true,
+       "temp_hp_denied": true,
+       "no_regeneration": true,
+       "death_prevention_denied": true
+      },
+      "repeat_save": {
+       "ability": "CON"
+      },
+      "turn_start_effects": []
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     },
+     {
+      "type": "healing_reduction",
+      "amount": "none",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet#soul_funeral": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 8,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "radiant",
+       "necrotic"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        40,
+        8,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ],
+    "only_kind": [
+     "ghost",
+     "undead",
+     "undead creature",
+     "possessing entity"
+    ]
+   }
+  ],
+  "target": {
+   "text": "undead, ghost, or possessing entity"
+  }
+ },
+ "tianxia.talent.death.orthodox_rites_utility": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.death.orthodox_rites_utility#corpse_courier": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.death.orthodox_rites_utility#death_mask": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "feigning_death",
+    "label": "Death Mask",
+    "applies_to": "target",
+    "duration": {
+     "kind": "hours",
+     "amount": 1
+    }
+   }
+  ],
+  "target": {
+   "kind": "ally_or_self",
+   "count": 1
+  }
+ },
+ "tianxia.talent.death.orthodox_rites_utility#funerary_preservation": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "days",
+   "amount": 7,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.death.orthodox_rites_utility#orthodox_rites": {
+  "activation": {
+   "economy": "ritual",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "touch"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "preparation_time": "10 minutes",
+  "effects": [],
+  "target": {
+   "text": "a corpse, skull, or death echo"
+  }
+ },
+ "tianxia.talent.death.orthodox_rites_utility#quiet_burial": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "touch"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "damage",
+    "applies_to": "target",
+    "damage_types": [
+     "radiant",
+     "necrotic"
+    ],
+    "dice": {
+     "count": 2,
+     "sides": 8
+    },
+    "formula": "key_ability_modifier",
+    "only_kind": [
+     "undead",
+     "ghost"
+    ]
+   }
+  ],
+  "target": {
+   "text": "an undead/ghost disrupting a grave"
+  }
+ },
+ "tianxia.talent.death.orthodox_rites_utility#speak_with_the_departed": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.death.strategic_projects_nascent_soul": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.death.strategic_projects_nascent_soul#legion_of_the_restless_dead": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "special",
+   "feet": null
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 24,
+   "concentration": false
+  },
+  "preparation_time": "1 hour",
+  "effects": []
+ },
+ "tianxia.talent.death.strategic_projects_nascent_soul#mausoleum_of_quiet_souls": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "30 days",
+  "effects": []
+ },
+ "tianxia.talent.death.the_grave_emperor_opens_the_ninth_gate": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "area": {
+   "shape": "emanation",
+   "size_ft": 120,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "f65cb23d0dcd2069844d25ebcf5de6cec3c596fa0b43716953c74a87a4e96e13": "hostile",
+     "d01f3b9242644c10a2d6e24ca3a84179f20015e20f8b6d094b6f28e16e1decb1": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "effects": [
+     {
+      "type": "summon",
+      "group": "ninth_gate_risen",
+      "within_ft_of_target": 5
+     }
+    ],
+    "on": "any",
+    "within_ft": 120,
+    "kinds": [
+     "living"
+    ],
+    "while": "ninth_gate"
+   },
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "effects": [
+     {
+      "type": "on_summon",
+      "summon": "ninth_gate_risen",
+      "all": true,
+      "ends": true
+     }
+    ],
+    "on": "self",
+    "condition": "state.ninth_gate"
+   }
+  ],
+  "options": [
+   {
+    "label": "Orthodox Gate",
+    "effects": [
+     {
+      "type": "summon",
+      "group": "ninth_gate_orthodox"
+     },
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "follows_owner": true,
+      "inside": [
+       {
+        "id": "orthodox_gate",
+        "who": "ally",
+        "name": "Orthodox Ninth Gate",
+        "reading": "Immune to Necrotic and Frightened, Advantage on death saves.",
+        "rule": {
+         "condition_immunities": [
+          "frightened"
+         ],
+         "death_save_mode": {
+          "mode": "ADVANTAGE"
+         },
+         "damage_resistance_rules": [
+          {
+           "kind": "immunity",
+           "damage_types": [
+            "NECROTIC"
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "type": "save",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "applies_to": "enemies_in_area",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "severed_from_command",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "condition_data": {
+         "rule": {
+          "no_master": true
+         },
+         "label": "Nobody commands it"
+        }
+       }
+      ],
+      "only_kind": {
+       "kinds": [
+        "undead",
+        "ghost"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Forbidden Gate",
+    "effects": [
+     {
+      "type": "summon",
+      "group": "ninth_gate_forbidden"
+     },
+     {
+      "type": "save",
+      "applies_to": "enemies_in_area",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 14,
+         "sides": 10
+        },
+        "damage_types": [
+         "necrotic"
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "state",
+      "name": "ninth_gate",
+      "label": "The Forbidden Ninth Gate stands open",
+      "applies_to": "self",
+      "duration": "one_minute"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.death.the_pallbearer_s_burden": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A living ally within 60 feet drops to 0 HP.",
+   "trigger_reading": [
+    {
+     "kind": "any_drop_to_zero",
+     "range_ft": 60,
+     "where": {
+      "on": "ally",
+      "subject": "not kind undead",
+      "to": "subject",
+      "self": "with 60 death"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_summon",
+    "summon": "death",
+    "choose": "Choose a servant",
+    "required": true,
+    "within_ft": 60,
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "target",
+      "saved_cell": "first",
+      "distance_ft": "any",
+      "unwilling": false
+     },
+     {
+      "type": "movement",
+      "applies_to": "target",
+      "distance_ft": "speed",
+      "carry_first": true
+     },
+     {
+      "type": "transfer_hp",
+      "limit": "4*cl"
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.death.throne_of_borrowed_bones_black_procession_road_soul_treasury": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Throne of Borrowed Bones",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 6
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "state",
+      "name": "throne_of_borrowed_bones",
+      "applies_to": "self",
+      "lends_origin": {
+       "type": "origin_choice",
+       "summon": "death",
+       "aspect": "tianxia.aspect.death"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Black Procession Road",
+    "activation": {
+     "economy": "action"
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 10
+      }
+     ]
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 5280
+    },
+    "area": {
+     "shape": "cube",
+     "size_ft": 5,
+     "on_remains": "beside"
+    },
+    "duration": {
+     "kind": "minutes",
+     "amount": 1,
+     "concentration": true
+    },
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "duration": "concentration",
+      "name": "Black Procession Road",
+      "triggers": [
+       {
+        "on": [
+         "enter"
+        ],
+        "who": "ally",
+        "roster": "ally",
+        "name": "onto the death-road",
+        "effects": [
+         {
+          "type": "through_portal",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "open_far_end",
+      "range_ft": 5280,
+      "where": "remains"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "answers": [
+   {
+    "name": "Soul Treasury",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A creature dies within 60 feet",
+     "trigger_reading": {
+      "kind": "any_drop_to_zero",
+      "range_ft": 60,
+      "where": {
+       "on": "enemy"
+      }
+     }
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 10
+      }
+     ]
+    ],
+    "use_limit": "once_per_long_rest",
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "soul_treasury",
+      "applies_to": "target",
+      "duration": "until_removed",
+      "condition_data": {
+       "rule": {
+        "soul_held": true
+       },
+       "label": "Its soul is held: nothing calls it back"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.death.withering_field_corpse_explosion": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   }
+  ]
+ },
+ "tianxia.talent.death.withering_field_corpse_explosion#corpse_explosion": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 15,
+   "centered_on_self": false,
+   "recipients": "all",
+   "on_remains": true
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Necrotic",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "creatures_in_area",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "sides": 6
+        },
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          6,
+          6
+         ],
+         [
+          10,
+          14,
+          8,
+          6
+         ],
+         [
+          15,
+          40,
+          10,
+          6
+         ]
+        ],
+        "damage_types": [
+         "necrotic"
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ],
+    "area": {
+     "shape": "sphere",
+     "size_ft": 15,
+     "centered_on_self": false,
+     "recipients": "all",
+     "on_remains": true,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "928c974ac67f23248683022e33eed8ba05aa8962c3364f198aefb52e1e4deb72": "hostile"
+      },
+      "cues": {
+       "enemy": false,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    }
+   },
+   {
+    "label": "Piercing",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "creatures_in_area",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "sides": 6
+        },
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          6,
+          6
+         ],
+         [
+          10,
+          14,
+          8,
+          6
+         ],
+         [
+          15,
+          40,
+          10,
+          6
+         ]
+        ],
+        "damage_types": [
+         "piercing"
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ],
+    "area": {
+     "shape": "sphere",
+     "size_ft": 15,
+     "centered_on_self": false,
+     "recipients": "all",
+     "on_remains": true,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "34c1dcc366262d4644944cd3042190dfa144bae5dc12a1bd40d776d807728cf6": "hostile"
+      },
+      "cues": {
+       "enemy": false,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    }
+   }
+  ]
+ },
+ "tianxia.talent.death.withering_field_corpse_explosion#withering_field": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 15,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "bc081ed1707766831d4146a40cb6af2cf9a2c54bc00d6b03809e3f39241af739": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "necrotic"
+          ],
+          "dice": {
+           "count": 4,
+           "sides": 6
+          },
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            4,
+            6
+           ],
+           [
+            10,
+            14,
+            6,
+            6
+           ],
+           [
+            15,
+            40,
+            8,
+            6
+           ]
+          ]
+         },
+         {
+          "type": "ongoing",
+          "condition": "withering_field",
+          "applies_to": "target",
+          "duration": "concentration",
+          "rule": {
+           "healing_halved": true
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "on": [
+       "leave"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "condition": "withering_field",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "version.death.bound_retinue_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_DEATH_WITHERING_HAND"
+    ],
+    "at_most_ft": 5,
+    "effects": [
+     {
+      "type": "origin_choice",
+      "summon": "death"
+     }
+    ]
+   },
+   {
+    "of": [
+     "TAL_DEATH_ROUSE_LESSER_DEAD"
+    ],
+    "set": {
+     "duration": {
+      "kind": "hours",
+      "amount": 24,
+      "concentration": false
+     }
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.death.corpse_servant_corpse_command"
+     ],
+     "from_cl": 5
+    }
+   ]
+  }
+ },
+ "version.death.corpse_tethered_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.death.corpse_servant_corpse_command"
+     ],
+     "from_cl": 5
+    }
+   ],
+   "brings": {
+    "tianxia.talent.death.orthodox_rites_utility#corpse_courier": 1
+   }
+  }
+ },
+ "version.death.funeral_keeper_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.death.throne_of_borrowed_bones_black_procession_road_soul_treasury"
+    ],
+    "set": {
+     "answers": []
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.death.orthodox_rites_utility#funerary_preservation",
+      "tianxia.talent.death.orthodox_rites_utility#quiet_burial",
+      "tianxia.talent.death.mortality_seal_soul_funeral_command_the_unquiet#soul_funeral"
+     ],
+     "from_cl": 1
+    }
+   ],
+   "never": [
+    "tianxia.talent.death.bone_bastion_ghost_lantern_deathly_passage_soul_hook#soul_hook",
+    "tianxia.talent.death.withering_field_corpse_explosion#corpse_explosion",
+    "tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue#grave_tax",
+    "tianxia.talent.death.strategic_projects_nascent_soul#legion_of_the_restless_dead"
+   ]
+  }
+ },
+ "version.death.hungry_grave_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "within_ft": 30,
+    "free": false,
+    "optional": true,
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "cl"
+     },
+     {
+      "type": "state",
+      "name": "hungry_grave",
+      "label": "Your next Death talent costs 2 CP less",
+      "applies_to": "self",
+      "duration": "until_removed",
+      "rule": {
+       "cost_cut": {
+        "amount": 2,
+        "minimum": 0,
+        "aspect": "tianxia.aspect.death"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "version": {}
+ },
+ "version.death.silent_grave_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "never": [
+    "tianxia.talent.death.withering_field_corpse_explosion#corpse_explosion",
+    "tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue#grave_tax",
+    "TAL_DEATH_NO_RETURN_EDICT"
+   ],
+   "brings": {
+    "tianxia.talent.death.orthodox_rites_utility#speak_with_the_departed": 1,
+    "tianxia.talent.death.orthodox_rites_utility#quiet_burial": 1
+   }
+  }
+ }
+}

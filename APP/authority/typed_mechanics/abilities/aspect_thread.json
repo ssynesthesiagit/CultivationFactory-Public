@@ -1,0 +1,4823 @@
+{
+ "TAL_THREAD_THE_SINGLE_THREAD_THROUGH_HEAVEN": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 300
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Sever the Thread",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "force",
+         "slashing"
+        ],
+        "dice": {
+         "count": 15,
+         "sides": 10
+        },
+        "ignore_resistance": true
+       },
+       {
+        "type": "choose_effects",
+        "name": "Sever two bonds",
+        "count": 2,
+        "options": [
+         {
+          "label": "Weapon from hand: disarmed, and it cannot be called back",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "disarmed",
+            "applies_to": "target",
+            "duration": "one_minute",
+            "condition_data": {
+             "rule": {
+              "calls_within_ft": 0
+             }
+            },
+            "repeat_save": {
+             "ability": "CHA",
+             "when": "end"
+            }
+           }
+          ]
+         },
+         {
+          "label": "Caster from spell: Concentration, Domain and summons collapse",
+          "effects": [
+           {
+            "type": "lose_concentration",
+            "applies_to": "target"
+           },
+           {
+            "type": "end_areas",
+            "everywhere": true,
+            "theirs": true,
+            "kinds": [
+             "any"
+            ]
+           },
+           {
+            "type": "sever_calls",
+            "applies_to": "target"
+           }
+          ]
+         },
+         {
+          "label": "Life from body: no healing and no help from its allies",
+          "effects": [
+           {
+            "type": "ongoing",
+            "applies_to": "target",
+            "condition": "no_healing",
+            "duration": "one_minute",
+            "rule": {
+             "healing_denied": true,
+             "no_ally_help": true
+            },
+            "repeat_save": {
+             "ability": "CHA",
+             "when": "end"
+            }
+           }
+          ]
+         },
+         {
+          "label": "Puppet from master, rider from mount",
+          "effects": [
+           {
+            "type": "sever_calls",
+            "applies_to": "target",
+            "mount": true
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "force",
+         "slashing"
+        ],
+        "dice": {
+         "count": 4,
+         "sides": 10
+        },
+        "ignore_resistance": true
+       },
+       {
+        "type": "choose_effects",
+        "name": "Sever two bonds",
+        "count": 2,
+        "options": [
+         {
+          "label": "Weapon from hand: disarmed, and it cannot be called back",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "disarmed",
+            "applies_to": "target",
+            "duration": "until_end_of_your_next_turn",
+            "condition_data": {
+             "rule": {
+              "calls_within_ft": 0
+             }
+            }
+           }
+          ]
+         },
+         {
+          "label": "Caster from spell: Concentration, Domain and summons collapse",
+          "effects": [
+           {
+            "type": "lose_concentration",
+            "applies_to": "target"
+           },
+           {
+            "type": "end_areas",
+            "everywhere": true,
+            "theirs": true,
+            "kinds": [
+             "any"
+            ]
+           },
+           {
+            "type": "sever_calls",
+            "applies_to": "target"
+           }
+          ]
+         },
+         {
+          "label": "Life from body: no healing and no help from its allies",
+          "effects": [
+           {
+            "type": "ongoing",
+            "applies_to": "target",
+            "condition": "no_healing",
+            "duration": "until_end_of_your_next_turn",
+            "rule": {
+             "healing_denied": true,
+             "no_ally_help": true
+            }
+           }
+          ]
+         },
+         {
+          "label": "Puppet from master, rider from mount",
+          "effects": [
+           {
+            "type": "sever_calls",
+            "applies_to": "target",
+            "mount": true
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Tighten: an ally to your side",
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "target",
+      "distance_ft": 300,
+      "beside_user": true
+     }
+    ],
+    "target": {
+     "text": "One willing ally"
+    }
+   },
+   {
+    "label": "Tighten: yank an enemy to you",
+    "effects": [
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 120,
+      "direction": "toward"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "THREAD_BASE_DRAW_THE_LINE": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 20,
+   "text": "Mundane 20 feet, Qi Thread 30 feet."
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature, object, weapon, surface, or unattended item within range."
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "slashing",
+       "bludgeoning"
+      ],
+      "formula": "key_ability_modifier",
+      "duration": "instant",
+      "dice": {
+       "count": 1,
+       "sides": 6
+      }
+     },
+     {
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "Thread Line",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      },
+      "stacking": "PB"
+     }
+    ],
+    "on_miss": [],
+    "object_target": "any"
+   }
+  ],
+  "options": [
+   {
+    "label": "Pull",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "slashing",
+         "bludgeoning"
+        ],
+        "formula": "key_ability_modifier",
+        "duration": "instant",
+        "dice": {
+         "count": 1,
+         "sides": 6
+        }
+       },
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Thread Line",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        },
+        "stacking": "PB"
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 5,
+        "direction": "toward",
+        "duration": "instant"
+       }
+      ],
+      "on_miss": [],
+      "object_target": "any"
+     }
+    ]
+   },
+   {
+    "label": "Snare",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "slashing",
+         "bludgeoning"
+        ],
+        "formula": "key_ability_modifier",
+        "duration": "instant",
+        "dice": {
+         "count": 1,
+         "sides": 6
+        }
+       },
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Thread Line",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        },
+        "stacking": "PB"
+       },
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -5,
+        "duration": "until_start_of_next_turn"
+       }
+      ],
+      "on_miss": [],
+      "object_target": "any"
+     }
+    ]
+   },
+   {
+    "label": "Pull (Qi Thread)",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "slashing",
+         "bludgeoning"
+        ],
+        "formula": "key_ability_modifier",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          10,
+          2,
+          8
+         ],
+         [
+          11,
+          16,
+          3,
+          8
+         ],
+         [
+          17,
+          40,
+          4,
+          8
+         ]
+        ],
+        "dice": {
+         "count": 1,
+         "sides": 8
+        }
+       },
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Thread Line",
+        "duration": {
+         "kind": "one_minute"
+        },
+        "stacking": "PB"
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 5,
+        "direction": "toward",
+        "duration": "instant"
+       }
+      ],
+      "on_miss": [],
+      "object_target": "any"
+     }
+    ],
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 30
+    }
+   },
+   {
+    "label": "Snare (Qi Thread)",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "slashing",
+         "bludgeoning"
+        ],
+        "formula": "key_ability_modifier",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          10,
+          2,
+          8
+         ],
+         [
+          11,
+          16,
+          3,
+          8
+         ],
+         [
+          17,
+          40,
+          4,
+          8
+         ]
+        ],
+        "dice": {
+         "count": 1,
+         "sides": 8
+        }
+       },
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Thread Line",
+        "duration": {
+         "kind": "one_minute"
+        },
+        "stacking": "PB"
+       },
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -5,
+        "duration": "until_start_of_next_turn"
+       }
+      ],
+      "on_miss": [],
+      "object_target": "any"
+     }
+    ],
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 30
+    }
+   }
+  ],
+  "replaces_attack": 1
+ },
+ "THREAD_BASE_LISTEN_THROUGH_TENSION": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "A creature on one of your Thread Lines",
+   "requires_mark": "Thread Line",
+   "kind": "any_creature"
+  },
+  "effects": [
+   {
+    "roll_target": {
+     "kind": "check",
+     "checks": [
+      "Perception",
+      "Insight",
+      "Survival"
+     ],
+     "preview": {
+      "kind": "check",
+      "group": "wisdom (perception), wisdom (insight), or wisdom (survival) checks against the target"
+     }
+    },
+    "type": "advantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "Advantage on Perception/Insight/Survival against it",
+    "duration": "until_end_of_your_next_turn"
+   }
+  ]
+ },
+ "THREAD_BASE_SPOOL_AND_STRAND": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "button": true
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "qi_thread",
+    "label": "Qi Thread",
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "rule": {
+     "mark_lasts": {
+      "Thread Line": "one_minute"
+     }
+    }
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "THREAD_BASE_DRAW_THE_LINE"
+    ],
+    "while": "qi_thread",
+    "set": {
+     "options": [
+      {
+       "label": "Pull (Qi Thread)",
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "cultivation_ranged",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "slashing",
+            "bludgeoning"
+           ],
+           "formula": "key_ability_modifier",
+           "duration": "instant",
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             8
+            ],
+            [
+             5,
+             10,
+             2,
+             8
+            ],
+            [
+             11,
+             16,
+             3,
+             8
+            ],
+            [
+             17,
+             40,
+             4,
+             8
+            ]
+           ],
+           "dice": {
+            "count": 1,
+            "sides": 8
+           }
+          },
+          {
+           "type": "mark",
+           "applies_to": "target",
+           "mark": "Thread Line",
+           "duration": {
+            "kind": "one_minute"
+           },
+           "stacking": "PB"
+          },
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "direction": "toward",
+           "duration": "instant"
+          }
+         ],
+         "on_miss": [],
+         "object_target": "any"
+        }
+       ],
+       "cost": [],
+       "range": {
+        "kind": "feet",
+        "feet": 30
+       }
+      },
+      {
+       "label": "Snare (Qi Thread)",
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "cultivation_ranged",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "slashing",
+            "bludgeoning"
+           ],
+           "formula": "key_ability_modifier",
+           "duration": "instant",
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             8
+            ],
+            [
+             5,
+             10,
+             2,
+             8
+            ],
+            [
+             11,
+             16,
+             3,
+             8
+            ],
+            [
+             17,
+             40,
+             4,
+             8
+            ]
+           ],
+           "dice": {
+            "count": 1,
+            "sides": 8
+           }
+          },
+          {
+           "type": "mark",
+           "applies_to": "target",
+           "mark": "Thread Line",
+           "duration": {
+            "kind": "one_minute"
+           },
+           "stacking": "PB"
+          },
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -5,
+           "duration": "until_start_of_next_turn"
+          }
+         ],
+         "on_miss": [],
+         "object_target": "any"
+        }
+       ],
+       "cost": [],
+       "range": {
+        "kind": "feet",
+        "feet": 30
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "THREAD_BASE_THREADED_STRIKE": {
+  "activation": {
+   "economy": "linked_modifier",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "once_per_turn",
+  "range": {
+   "kind": "special",
+   "feet": null,
+   "text": "The attack's normal reach."
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "by": "enemy",
+    "on": "self",
+    "actor": "marked draw the guard",
+    "effects": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "self",
+      "flat": 1,
+      "duration": "triggering_attack"
+     }
+    ]
+   }
+  ],
+  "modifier": {
+   "effects": [],
+   "group": "",
+   "optional": true,
+   "options": [
+    {
+     "effects": [
+      {
+       "applies_to": "self",
+       "distance_ft": 5,
+       "duration": "instant",
+       "type": "movement"
+      },
+      {
+       "applies_to": "target",
+       "duration": "until_end_of_turn",
+       "type": "ignore_oa_from_target"
+      }
+     ],
+     "label": "Follow the Sleeve"
+    },
+    {
+     "label": "Tighten the Wrist",
+     "effects": [
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "on": "its next Opportunity Attack",
+       "roll_target": {
+        "kind": "opportunity_attack",
+        "next": true
+       },
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "label": "Draw the Guard: +1 AC against it until your next turn",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Draw the Guard",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ]
+    },
+    {
+     "label": "Draw the Guard: Advantage on your next Thread Attack against it",
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "attack",
+        "next": true,
+        "vs": true,
+        "of": [
+         "THREAD_BASE_DRAW_THE_LINE",
+         "tianxia.aspect.thread"
+        ]
+       },
+       "on": "your next Thread Attack against it",
+       "duration": "until_end_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "label": "Weighted Knot",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "inherit_damage_type": true,
+       "on_hit_bonus": null
+      }
+     ]
+    },
+    {
+     "label": "Attach a Thread Line",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Thread Line",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       },
+       "stacking": "PB"
+      }
+     ]
+    }
+   ],
+   "precondition": "",
+   "scope": "named",
+   "targets": [
+    "melee weapon attack",
+    "Unarmed Strike"
+   ],
+   "when": "hit",
+   "scope_filter": {
+    "attack_flags": [
+     "melee",
+     "unarmed"
+    ]
+   }
+  }
+ },
+ "tianxia.talent.thread.binding_knot_action_or_replace_1_attack_1_cp_or_focus": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 20
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "grappled",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_end_of_next_turn"
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "replaces_attack": true
+ },
+ "tianxia.talent.thread.cutting_thread_passive_0_cp_mundane_1_cp_qi": {
+  "activation": {
+   "economy": "linked_modifier",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "melee": true,
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        10,
+        2,
+        8
+       ],
+       [
+        11,
+        16,
+        3,
+        8
+       ],
+       [
+        17,
+        40,
+        4,
+        8
+       ]
+      ],
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "slashing"
+      ]
+     }
+    ]
+   }
+  ],
+  "modifier": {
+   "damage_type": "slashing",
+   "effects": [],
+   "extra_cp": 1,
+   "group": "",
+   "limit": "none",
+   "optional": true,
+   "precondition": "",
+   "scope": "named",
+   "targets": [
+    "Draw the Line"
+   ],
+   "when": "hit"
+  },
+  "upgrades": [
+   {
+    "of": [
+     "THREAD_BASE_DRAW_THE_LINE"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "slashing"
+         ],
+         "formula": "key_ability_modifier",
+         "duration": "instant",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           10,
+           2,
+           8
+          ],
+          [
+           11,
+           16,
+           3,
+           8
+          ],
+          [
+           17,
+           40,
+           4,
+           8
+          ]
+         ],
+         "dice": {
+          "count": 1,
+          "sides": 8
+         }
+        },
+        {
+         "type": "mark",
+         "applies_to": "target",
+         "mark": "Thread Line",
+         "stacking": "PB",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        }
+       ],
+       "on_miss": [],
+       "object_target": "any"
+      }
+     ],
+     "options": [
+      {
+       "label": "Pull",
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "cultivation_ranged",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "slashing"
+           ],
+           "formula": "key_ability_modifier",
+           "duration": "instant",
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             8
+            ],
+            [
+             5,
+             10,
+             2,
+             8
+            ],
+            [
+             11,
+             16,
+             3,
+             8
+            ],
+            [
+             17,
+             40,
+             4,
+             8
+            ]
+           ],
+           "dice": {
+            "count": 1,
+            "sides": 8
+           }
+          },
+          {
+           "type": "mark",
+           "applies_to": "target",
+           "mark": "Thread Line",
+           "stacking": "PB",
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           }
+          },
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "direction": "toward",
+           "duration": "instant"
+          }
+         ],
+         "on_miss": [],
+         "object_target": "any"
+        }
+       ]
+      },
+      {
+       "label": "Snare",
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "cultivation_ranged",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "slashing"
+           ],
+           "formula": "key_ability_modifier",
+           "duration": "instant",
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             8
+            ],
+            [
+             5,
+             10,
+             2,
+             8
+            ],
+            [
+             11,
+             16,
+             3,
+             8
+            ],
+            [
+             17,
+             40,
+             4,
+             8
+            ]
+           ],
+           "dice": {
+            "count": 1,
+            "sides": 8
+           }
+          },
+          {
+           "type": "mark",
+           "applies_to": "target",
+           "mark": "Thread Line",
+           "stacking": "PB",
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           }
+          },
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -5,
+           "duration": "until_start_of_next_turn"
+          }
+         ],
+         "on_miss": [],
+         "object_target": "any"
+        }
+       ]
+      },
+      {
+       "label": "Pull (Qi Thread)",
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "cultivation_ranged",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "slashing"
+           ],
+           "formula": "key_ability_modifier",
+           "duration": "instant",
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             8
+            ],
+            [
+             5,
+             10,
+             2,
+             8
+            ],
+            [
+             11,
+             16,
+             3,
+             8
+            ],
+            [
+             17,
+             40,
+             4,
+             8
+            ]
+           ],
+           "dice": {
+            "count": 1,
+            "sides": 8
+           }
+          },
+          {
+           "type": "mark",
+           "applies_to": "target",
+           "mark": "Thread Line",
+           "stacking": "PB",
+           "duration": {
+            "kind": "one_minute"
+           }
+          },
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "direction": "toward",
+           "duration": "instant"
+          }
+         ],
+         "on_miss": [],
+         "object_target": "any"
+        }
+       ],
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ]
+       ],
+       "range": {
+        "kind": "feet",
+        "feet": 30
+       }
+      },
+      {
+       "label": "Snare (Qi Thread)",
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "cultivation_ranged",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "slashing"
+           ],
+           "formula": "key_ability_modifier",
+           "duration": "instant",
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             8
+            ],
+            [
+             5,
+             10,
+             2,
+             8
+            ],
+            [
+             11,
+             16,
+             3,
+             8
+            ],
+            [
+             17,
+             40,
+             4,
+             8
+            ]
+           ],
+           "dice": {
+            "count": 1,
+            "sides": 8
+           }
+          },
+          {
+           "type": "mark",
+           "applies_to": "target",
+           "mark": "Thread Line",
+           "stacking": "PB",
+           "duration": {
+            "kind": "one_minute"
+           }
+          },
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -5,
+           "duration": "until_start_of_next_turn"
+          }
+         ],
+         "on_miss": [],
+         "object_target": "any"
+        }
+       ],
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ]
+       ],
+       "range": {
+        "kind": "feet",
+        "feet": 30
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.thread.garrote_thread_action_5_ft_or_10_ft_on_tethered_foe_1_cp_or_focus": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ],
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "bludgeoning",
+       "slashing"
+      ],
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "silenced",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "options": [
+   {
+    "label": "5 ft",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ],
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "bludgeoning",
+         "slashing"
+        ],
+        "duration": "instant"
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "silenced",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   },
+   {
+    "label": "Tethered foe, 10 ft",
+    "range": {
+     "kind": "feet",
+     "feet": 10
+    },
+    "target": {
+     "requires_mark": "Thread Line"
+    },
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ],
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "bludgeoning",
+         "slashing"
+        ],
+        "duration": "instant"
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "silenced",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.thread.hidden_fiber_action_0_cp_1_cp_qi": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Trip-line",
+    "area": {
+     "shape": "line",
+     "size_ft": 20,
+     "width_ft": 5
+    },
+    "effects": [
+     {
+      "type": "zone",
+      "name": "Thread Line",
+      "duration": "until_end_of_your_next_turn",
+      "line": true,
+      "visual": {
+       "material": "silk"
+      },
+      "trap": {
+       "reach_ft": 5,
+       "stays": true
+      },
+      "triggers": []
+     }
+    ]
+   },
+   {
+    "label": "Qi Thread trip-line",
+    "area": {
+     "shape": "line",
+     "size_ft": 30,
+     "width_ft": 5
+    },
+    "effects": [
+     {
+      "type": "zone",
+      "name": "Thread Line",
+      "duration": "one_minute",
+      "line": true,
+      "visual": {
+       "material": "silk"
+      },
+      "trap": {
+       "reach_ft": 5,
+       "stays": true
+      },
+      "triggers": []
+     }
+    ],
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#hundred_line_weaving": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "range_ft": 120,
+      "requires_mark": "Thread Line",
+      "allow_decline": true,
+      "choice_name": "Hundred-Line Weaving: which Thread Line holds a turn longer?",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Thread Line",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        },
+        "stacking": "PB",
+        "again": true
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "THREAD_BASE_DRAW_THE_LINE"
+    ],
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "Hundred-Line Weaving: a second target",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:core.qi",
+         "amount": 1
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.stamina",
+         "amount": 1
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.resonance",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "extra_targets",
+        "who": "hostile",
+        "count": 1,
+        "range_ft": 30,
+        "exclude_first": true,
+        "effects": [
+         {
+          "type": "same_effects",
+          "of": "itself"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#loom_of_the_narrow_gate": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": {
+   "shape": "wall",
+   "size_ft": 30,
+   "thick_ft": 5,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "e196b33a39a00628d78ed226325ea82db6b7034e85839a216cfce193035710a7": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "minutes",
+    "difficult": "hostile",
+    "triggers": [
+     {
+      "on": [
+       "enter"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "with_reaction",
+        "effects": [
+         {
+          "type": "attack",
+          "attack_kind": "cultivation_ranged",
+          "count": 1,
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 1,
+             "sides": 8
+            },
+            "dice_by_cl": [
+             [
+              1,
+              4,
+              1,
+              8
+             ],
+             [
+              5,
+              10,
+              2,
+              8
+             ],
+             [
+              11,
+              16,
+              3,
+              8
+             ],
+             [
+              17,
+              40,
+              4,
+              8
+             ]
+            ],
+            "formula": "key_ability_modifier",
+            "damage_types": [
+             "slashing",
+             "bludgeoning"
+            ]
+           },
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 2,
+             "sides": 8
+            },
+            "damage_types": [
+             "slashing"
+            ]
+           },
+           {
+            "type": "mark",
+            "applies_to": "target",
+            "mark": "Thread Line",
+            "duration": {
+             "kind": "until_end_of_your_next_turn"
+            },
+            "stacking": "PB"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#meridian_lock": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "restrained",
+      "duration": "until_end_of_your_next_turn"
+     },
+     {
+      "type": "condition",
+      "condition": "meridian_lock",
+      "applies_to": "target",
+      "duration": "until_end_of_your_next_turn",
+      "condition_data": {
+       "label": "Meridian Lock: no techniques to move, teleport or escape",
+       "rule": {
+        "bars_techniques": [
+         "movement",
+         "teleport",
+         "swap_places",
+         "general_flight",
+         "reaction_move",
+         "rider_step",
+         "remove_condition"
+        ],
+        "no_willing_teleport": true
+       }
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "halved": true,
+      "duration": "until_end_of_your_next_turn"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One creature bearing your Thread Line",
+   "requires_mark": "Thread Line"
+  }
+ },
+ "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#puppet_line_correction": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": []
+ },
+ "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#severing_silk": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "applies_to": "target",
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "force",
+       "slashing"
+      ],
+      "dice": {
+       "count": 4,
+       "sides": 8
+      },
+      "formula": "key_ability_modifier"
+     },
+     {
+      "type": "contest_against",
+      "applies_to": "target",
+      "actor_check": {
+       "kind": "cultivation",
+       "label": "Cultivation Check"
+      },
+      "target_check": {
+       "kind": "dc",
+       "basis": "save_dc",
+       "label": "the target's Save DC"
+      },
+      "on_success": [
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "choose_instance": true,
+        "on_success": "end",
+        "spares_secret": true
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "replaces_attack": true
+ },
+ "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#soul_silk_thread": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "subject": "marked thread line",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 6
+      },
+      "damage_types": [
+       "psychic"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#soul_silk_thread_red_thread_of_debt": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#steel_silk_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#stitch_the_broken_technique": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "when you or tethered ally fails Concentration",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#webbed_mirror_defense": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A ranged attack hits you",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "hit",
+    "ranged_only": true
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "self",
+    "dice": {
+     "count": 1,
+     "sides": 8
+    },
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      8
+     ],
+     [
+      5,
+      10,
+      2,
+      8
+     ],
+     [
+      11,
+      16,
+      3,
+      8
+     ],
+     [
+      17,
+      40,
+      4,
+      8
+     ]
+    ],
+    "formula": "pb"
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "range_ft": 30,
+    "count": 1,
+    "only_if_zero": true,
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          10,
+          2,
+          8
+         ],
+         [
+          11,
+          16,
+          3,
+          8
+         ],
+         [
+          17,
+          40,
+          4,
+          8
+         ]
+        ],
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "slashing",
+         "bludgeoning"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.thread.needle_guide": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "with": [
+     "thrown"
+    ],
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Thread Line",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      },
+      "stacking": "PB"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "self",
+    "with": [
+     "thrown"
+    ],
+    "effects": [
+     {
+      "type": "recover_weapon",
+      "applies_to": "self",
+      "within_ft": 120
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#binding_sleeve_method": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Binding Knot"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Binding Knot"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "effects": [],
+   "options": [
+    {
+     "label": "Weapon Hand",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "grappled",
+       "applies_to": "target",
+       "duration": "until_end_of_next_turn",
+       "condition_data": {
+        "rule": {
+         "attacks_have": "DISADVANTAGE"
+        },
+        "label": "Binding Knot: Weapon Hand"
+       }
+      }
+     ]
+    },
+    {
+     "label": "Foot",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "grappled",
+       "applies_to": "target",
+       "duration": "until_end_of_next_turn",
+       "condition_data": {
+        "rule": {},
+        "label": "Binding Knot: Foot"
+       }
+      }
+     ]
+    },
+    {
+     "label": "Wing",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "grappled",
+       "applies_to": "target",
+       "duration": "until_end_of_next_turn",
+       "condition_data": {
+        "rule": {
+         "flight_disabled": true
+        },
+        "label": "Binding Knot: Wing"
+       }
+      }
+     ]
+    },
+    {
+     "label": "Tail or Balance",
+     "effects": [
+      {
+       "type": "condition",
+       "condition": "grappled",
+       "applies_to": "target",
+       "duration": "until_end_of_next_turn",
+       "condition_data": {
+        "rule": {
+         "save_mode": {
+          "DEX": "DISADVANTAGE"
+         }
+        },
+        "label": "Binding Knot: Tail or Balance"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#borrow_the_ally_s_arm": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#meridian_snare": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Arm Line",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "duration": "instant",
+        "on_fail": [
+         {
+          "type": "ongoing",
+          "condition": "arm_line",
+          "condition_label": "Arm Line",
+          "applies_to": "target",
+          "duration": "until_end_of_your_next_turn",
+          "rule": {
+           "attacks_have": "DISADVANTAGE"
+          }
+         }
+        ],
+        "on_success": []
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   },
+   {
+    "label": "Foot Line",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "duration": "instant",
+        "on_fail": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "provenance": "meridian_constriction",
+          "duration": "until_end_of_your_next_turn",
+          "becomes": 0
+         }
+        ],
+        "on_success": []
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   },
+   {
+    "label": "Breath Line",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "duration": "instant",
+        "on_fail": [
+         {
+          "type": "condition",
+          "condition": "silenced",
+          "applies_to": "target",
+          "duration": "until_end_of_your_next_turn"
+         },
+         {
+          "type": "disadvantage",
+          "roll_target": {
+           "kind": "concentration",
+           "preview": {
+            "kind": "save",
+            "group": "constitution saving throws to maintain concentration"
+           },
+           "inside": {
+            "saves": [
+             "CON"
+            ]
+           }
+          },
+          "on": "Constitution saving throws to maintain Concentration",
+          "applies_to": "target",
+          "duration": "until_end_of_your_next_turn"
+         }
+        ],
+        "on_success": []
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   },
+   {
+    "label": "Reflex Line",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "duration": "instant",
+        "on_fail": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_end_of_your_next_turn"
+         }
+        ],
+        "on_success": []
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#meridian_stitch": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30,
+   "text": "Touch, or 30 feet through an active Qi Thread."
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "End Poisoned",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "poisoned",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   },
+   {
+    "label": "end a Speed-reduction/Restraint",
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "modifiers": [
+       "speed_halved",
+       "speed_ft"
+      ],
+      "conditions": [
+       "restrained"
+      ],
+      "select": "any",
+      "choose_instance": true,
+      "on_success": "end",
+      "duration": "instant"
+     }
+    ]
+   },
+   {
+    "label": "grant 2d8 + key mod HP",
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        10,
+        2,
+        8
+       ],
+       [
+        11,
+        40,
+        4,
+        8
+       ]
+      ],
+      "flat": 0,
+      "formula": "key_ability_modifier"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#needle_thread_physician": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.thread.surgeon_s_stitch_action_touch_1_cp_or_focus"
+    ],
+    "plus": "pb"
+   }
+  ]
+ },
+ "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#qi_thread_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "optional": true,
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 1
+     }
+    ],
+    "name": "Qi Thread drawn out beforehand (1 CP)",
+    "effects": [
+     {
+      "type": "state",
+      "name": "qi_thread",
+      "label": "Qi Thread",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      },
+      "rule": {
+       "mark_lasts": {
+        "Thread Line": "one_minute"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "THREAD_BASE_SPOOL_AND_STRAND"
+    ],
+    "set": {
+     "duration": {
+      "kind": "minutes",
+      "amount": 10
+     },
+     "effects": [
+      {
+       "type": "state",
+       "name": "qi_thread",
+       "label": "Qi Thread",
+       "applies_to": "self",
+       "duration": {
+        "kind": "minutes",
+        "amount": 10
+       },
+       "rule": {
+        "mark_lasts": {
+         "Thread Line": "one_minute"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#reeling_silk_body": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "Once per turn when you hit with Threaded Strike or Draw the Line",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_action",
+    "by": "self",
+    "action": "dodge",
+    "self": "near 300 thread line",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:core.martial_focus",
+      "flat": 1
+     }
+    ]
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Threaded Strike",
+    "Draw the Line"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": true,
+   "limit": "once_per_turn",
+   "options": [
+    {
+     "label": "Move Yourself",
+     "effects": [
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "duration": "instant"
+      },
+      {
+       "type": "ignore_oa_from_target",
+       "applies_to": "target"
+      }
+     ]
+    },
+    {
+     "label": "Move the Target",
+     "effects": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "distance_ft": 5,
+       "duration": "instant"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#silk_web_field": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "square",
+   "size_ft": 15,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "22e737e2e79c6ee2f89f8030be925ad08fb58a1ae739ea5b94c6b304b3dd7b97": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "dex",
+        "on_fail": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "becomes": 0,
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "count_formula": null,
+           "sides": 6,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "slashing"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ],
+    "difficult": "hostile",
+    "name": "Silk Web Field",
+    "sections": {
+     "ac": "save_dc",
+     "hp": 1
+    }
+   }
+  ],
+  "options": [
+   {
+    "area": {
+     "shape": "square",
+     "size_ft": 15,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "22e737e2e79c6ee2f89f8030be925ad08fb58a1ae739ea5b94c6b304b3dd7b97": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "zone",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "enemies_in_area",
+          "ability": "dex",
+          "on_fail": [
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "becomes": 0,
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           },
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 2,
+             "count_formula": null,
+             "sides": 6,
+             "bonus": null,
+             "bonus_formula": null
+            },
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [
+             "slashing"
+            ],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "instant"
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       }
+      ],
+      "difficult": "hostile",
+      "name": "Silk Web Field",
+      "sections": {
+       "ac": "save_dc",
+       "hp": 1
+      }
+     }
+    ],
+    "label": "15-foot square"
+   },
+   {
+    "area": {
+     "shape": "sphere",
+     "size_ft": 10,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "22e737e2e79c6ee2f89f8030be925ad08fb58a1ae739ea5b94c6b304b3dd7b97": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "zone",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "enemies_in_area",
+          "ability": "dex",
+          "on_fail": [
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "becomes": 0,
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           },
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 2,
+             "count_formula": null,
+             "sides": 6,
+             "bonus": null,
+             "bonus_formula": null
+            },
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [
+             "slashing"
+            ],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "instant"
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       }
+      ],
+      "difficult": "hostile",
+      "name": "Silk Web Field",
+      "sections": {
+       "ac": "save_dc",
+       "hp": 1
+      }
+     }
+    ],
+    "label": "10-foot radius"
+   }
+  ]
+ },
+ "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#stitch_the_falling_body": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An ally within Thread range falls, is shoved or is knocked Prone",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_reading": [
+    {
+     "kind": "ally_forced_moved",
+     "range_ft": 30
+    },
+    {
+     "kind": "ally_condition_gained",
+     "conditions": [
+      "prone"
+     ],
+     "range_ft": 30
+    },
+    {
+     "kind": "ally_damaged",
+     "range_ft": 30,
+     "where": {
+      "of": [
+       "system:combat.falling"
+      ]
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "ally",
+    "formula": "5*cl"
+   },
+   {
+    "type": "prevent_condition"
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "target",
+    "condition": "prone"
+   },
+   {
+    "type": "movement",
+    "applies_to": "target",
+    "distance_ft": 10,
+    "no_opportunity_attacks": true
+   }
+  ]
+ },
+ "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#thread_through_the_crowd": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "creature_passage",
+    "applies_to": "self",
+    "duration": "until_end_of_turn",
+    "no_oa": "crossed",
+    "requires_mark": "Thread Line"
+   },
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": 20,
+    "no_opportunity_attacks": true,
+    "duration": "instant"
+   }
+  ]
+ },
+ "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#threaded_weapon_orbit": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "threaded_weapon_orbit",
+    "applies_to": "self",
+    "duration": "one_minute"
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Orbiting Weapon",
+    "state": "threaded_weapon_orbit",
+    "economy": "action",
+    "replaces_attack": true,
+    "range": {
+     "kind": "feet",
+     "feet": 15
+    },
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "melee weapon",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 6,
+         "weapon": true,
+         "weapon_group": "melee"
+        },
+        "formula": "key_ability_modifier"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.thread.silk_step_bonus_action_0_cp_mundane_1_cp_qi": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 10,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "creature_passage",
+    "applies_to": "self",
+    "duration": "until_end_of_turn",
+    "no_oa": false,
+    "requires_mark": "Thread Line"
+   },
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": 15,
+    "no_opportunity_attacks": false
+   }
+  ]
+ },
+ "tianxia.talent.thread.snaring_crossing_reaction_when_foe_crosses_a_thread_line_1_cp_or_focus": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When foe crosses a Thread Line",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "line_crossed",
+    "where": {
+     "line": "thread line"
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "special",
+   "text": "Your Thread Lines."
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "duration": "instant",
+    "on_fail": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": 0,
+      "becomes": 0,
+      "expires_on": "END_OF_CURRENT_TURN"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -10,
+      "expires_on": "END_OF_CURRENT_TURN"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.thread.sovereign_thread_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.thread.sovereign_thread_arts#borrowed_limb_scripture": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "choose_effects",
+      "name": "Borrowed Limb",
+      "chooser": "self",
+      "count": 1,
+      "options": [
+       {
+        "label": "Drop a held weapon",
+        "effects": [
+         {
+          "type": "drop_item",
+          "applies_to": "target"
+         }
+        ]
+       },
+       {
+        "label": "Step 5 feet",
+        "effects": [
+         {
+          "type": "movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "no_opportunity_attacks": true
+         }
+        ]
+       },
+       {
+        "label": "Fall Prone",
+        "effects": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "prone"
+         }
+        ]
+       },
+       {
+        "label": "Waste its Reaction",
+        "effects": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_start_of_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Swing one melee attack at its own ally",
+        "effects": [
+         {
+          "type": "granted_weapon_attack",
+          "by": "target",
+          "melee": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "target": {
+   "kind": "enemy",
+   "requires_mark": "Thread Line",
+   "mark_count": 2
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.thread.sovereign_thread_arts#dao_spinning_cocoon": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "ongoing",
+    "applies_to": "target",
+    "condition": "cocooned",
+    "condition_label": "Dao-Spinning Cocoon: behind Total Cover",
+    "duration": "concentration",
+    "rule": {
+     "cover": 99
+    },
+    "turn_start_effects": [
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      }
+     }
+    ]
+   },
+   {
+    "type": "bound_object",
+    "kind": "shell",
+    "name": "Dao-Spinning Cocoon",
+    "material": "silk",
+    "ac": "save_dc",
+    "hp": "10*cl",
+    "guards": [
+     "cocooned"
+    ],
+    "native_lifecycle": true,
+    "resist": [
+     "SLASHING",
+     "PIERCING",
+     "BLUDGEONING",
+     "ACID",
+     "COLD",
+     "LIGHTNING",
+     "THUNDER",
+     "RADIANT",
+     "NECROTIC"
+    ]
+   }
+  ],
+  "target": {
+   "kind": "ally_or_self"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.thread.sovereign_thread_arts#heaven_net_casting": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 30,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "7efc324f635056405043bdcb4c57bebfd4046a32b93775a4538b7d5d6341295c": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "if_target_state",
+    "states": [
+     "flying"
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "thread_net_flight",
+        "applies_to": "target",
+        "duration": "concentration",
+        "condition_data": {
+         "rule": {
+          "flight_disabled": true
+         },
+         "label": "Caught in the Heaven-Net: cannot fly"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -20,
+        "movement_mode": "fly",
+        "duration": "until_start_of_its_next_turn"
+       }
+      ]
+     }
+    ],
+    "applies_to": "enemies_in_area",
+    "otherwise": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "count_formula": null,
+         "sides": 8,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [
+         "slashing"
+        ],
+        "duration": "instant"
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "restrained",
+        "duration": "concentration"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
+   {
+    "type": "zone"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.thread.sovereign_thread_arts#life_line_stitch": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "Reaction when creature in Thread range drops to 0 HP",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "any_drop_to_zero"
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "healing",
+    "applies_to": "target",
+    "flat": 1,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant"
+   },
+   {
+    "type": "temp_hp",
+    "applies_to": "target",
+    "flat": 20,
+    "duration": {
+     "kind": "until_removed"
+    }
+   },
+   {
+    "type": "condition",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "prone",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "stance": "helpful"
+   },
+   {
+    "type": "condition",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "restrained",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "target_next_turn",
+    "stance": "helpful"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.thread.sovereign_thread_arts#sever_the_battle_line": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Battle Line",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_end_of_your_next_turn"
+    }
+   },
+   {
+    "type": "extra_targets",
+    "who": "any",
+    "count": 1,
+    "range_ft": 120,
+    "exclude_first": true,
+    "choice_name": "Sever the Battle Line: the line to which other creature?",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Battle Line",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "who": "any",
+    "count": 2,
+    "range_ft": 600,
+    "sight": false,
+    "choose": false,
+    "requires_mark": "Battle Line",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "held_at_distance",
+        "applies_to": "target",
+        "mode": "closer",
+        "anchor": {
+         "mark": "Battle Line"
+        },
+        "duration": "until_end_of_your_next_turn"
+       },
+       {
+        "type": "condition",
+        "condition": "severed_line",
+        "applies_to": "target",
+        "duration": "until_end_of_your_next_turn",
+        "condition_data": {
+         "label": "Severed Line: no Help, healing or buff from the other end",
+         "rule": {
+          "no_ally_help": "Battle Line"
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "aid_barred",
+    "by": "any",
+    "to": "actor",
+    "actor": "severed_line",
+    "subject": "marked battle line",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ]
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "enemy",
+   "text": "One of the two creatures"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.thread.sovereign_thread_arts#the_seam_between_wounds": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.thread.sovereign_thread_arts#world_spanning_loom_seed": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.thread.surgeon_s_stitch_action_touch_1_cp_or_focus": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One willing creature or yourself."
+  },
+  "effects": [
+   {
+    "type": "healing",
+    "applies_to": "target",
+    "formula": "key_ability_modifier",
+    "hit_dice": 1
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "target",
+    "condition": "bleeding"
+   },
+   {
+    "type": "mark",
+    "applies_to": "target",
+    "mark": "Surgeon's Stitch",
+    "duration": {
+     "kind": "until_removed"
+    },
+    "once_per_creature": true
+   }
+  ]
+ },
+ "tianxia.talent.thread.ten_thousand_thread_domain_domain_sovereign_loom": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "eafb7388ccb2f20916af97cc3ee07ae34867e955a9f949197e23f7ed5cfec3b9": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "aspects": [
+     "tianxia.aspect.thread"
+    ],
+    "while": "ten_thousand_thread_domain",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Sovereign Loom",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "+PB Force damage",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "formula": "pb",
+          "damage_types": [
+           "force"
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Pull 10 ft",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "toward",
+          "distance_ft": 10
+         }
+        ]
+       },
+       {
+        "label": "Snare: -20 ft Speed",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": -20,
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Trip",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ]
+       },
+       {
+        "label": "Disarm",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "disarmed",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Action",
+    "effects": [
+     {
+      "type": "state",
+      "name": "ten_thousand_thread_domain",
+      "applies_to": "self",
+      "duration": "one_minute",
+      "rule": {
+       "mark_limit": {
+        "marks": [
+         "thread line"
+        ],
+        "plus": "pb"
+       }
+      }
+     },
+     {
+      "type": "ac_bonus",
+      "applies_to": "self",
+      "flat": 3,
+      "duration": "one_minute"
+     },
+     {
+      "type": "zone",
+      "follows_owner": true,
+      "difficult": "hostile",
+      "triggers": [
+       {
+        "on": [
+         "start"
+        ],
+        "who": "hostile",
+        "requires_mark": "Thread Line",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 4,
+           "sides": 10
+          },
+          "formula": "key_ability_modifier",
+          "damage_types": [
+           "force",
+           "psychic",
+           "slashing"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Bonus Action",
+    "economy": "bonus_action",
+    "effects": [
+     {
+      "type": "state",
+      "name": "ten_thousand_thread_domain",
+      "applies_to": "self",
+      "duration": "one_minute",
+      "rule": {
+       "mark_limit": {
+        "marks": [
+         "thread line"
+        ],
+        "plus": "pb"
+       }
+      }
+     },
+     {
+      "type": "ac_bonus",
+      "applies_to": "self",
+      "flat": 3,
+      "duration": "one_minute"
+     },
+     {
+      "type": "zone",
+      "follows_owner": true,
+      "difficult": "hostile",
+      "triggers": [
+       {
+        "on": [
+         "start"
+        ],
+        "who": "hostile",
+        "requires_mark": "Thread Line",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 4,
+           "sides": 10
+          },
+          "formula": "key_ability_modifier",
+          "damage_types": [
+           "force",
+           "psychic",
+           "slashing"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Silk-Line Stride",
+    "state": "ten_thousand_thread_domain",
+    "economy": "no_action",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "distance_ft": 40,
+      "mode": "move",
+      "no_opportunity_attacks": true
+     },
+     {
+      "type": "response_use",
+      "group": "silk_line_stride",
+      "name": "Silk-Line Stride",
+      "per": "turn"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.thread.the_running_stitch": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "ally",
+   "count": 4,
+   "requires_mark": "Thread Line"
+  },
+  "effects": [
+   {
+    "type": "choose_effects",
+    "applies_to": "target",
+    "name": "The Running Stitch",
+    "count": 1,
+    "options": [
+     {
+      "label": "Keep the line",
+      "effects": [
+       {
+        "type": "same_effects",
+        "of": "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#meridian_stitch"
+       }
+      ]
+     },
+     {
+      "label": "Cut the line",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "applies_to": "target",
+        "mark": "Thread Line"
+       },
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "3*pb"
+       },
+       {
+        "type": "choose_effects",
+        "name": "Meridian Stitch",
+        "count": 2,
+        "options": {
+         "part_of": "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#meridian_stitch",
+         "part": [
+          "options"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.thread.threaded_guard_reaction_when_you_or_a_tethered_ally_is_hit_1_cp_or_focus": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "You or a tethered ally is hit",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "hit"
+    },
+    {
+     "kind": "ally_hit",
+     "range_ft": 30,
+     "requires_mark": "Thread Line"
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "self",
+    "dice": {
+     "count": 1,
+     "count_formula": null,
+     "sides": 8,
+     "bonus": null,
+     "bonus_formula": null
+    },
+    "flat": 0,
+    "formula": "pb",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      8
+     ],
+     [
+      5,
+      10,
+      2,
+      8
+     ],
+     [
+      11,
+      16,
+      3,
+      8
+     ],
+     [
+      17,
+      40,
+      4,
+      8
+     ]
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.thread.weight_on_a_string_thread_the_weapon_unseen_hem": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "recover_weapon",
+    "applies_to": "self",
+    "within_ft": 30
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "self",
+    "with": [
+     "thrown"
+    ],
+    "effects": [
+     {
+      "type": "with_reaction",
+      "effects": [
+       {
+        "type": "recover_weapon",
+        "applies_to": "self",
+        "within_ft": 120
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.thread.wind_the_spool_backward": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "needs": [
+    "foe 120 marked Thread Line"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 11
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "self"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": 4,
+    "range_ft": 120,
+    "bearing_mark": "Thread Line",
+    "prefer": "all",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 0,
+      "from": [
+       "self"
+      ],
+      "to": [
+       "targets"
+      ],
+      "area": {
+       "shape": "line",
+       "size_ft": 120,
+       "width_ft": 5
+      },
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 30,
+           "sides": 10
+          },
+          "damage_types": [
+           "slashing"
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ],
+      "each": true,
+      "overlap": [
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "save",
+         "next": true
+        }
+       },
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 30,
+           "sides": 10
+          },
+          "damage_types": [
+           "slashing"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "spend_mark",
+      "applies_to": "target",
+      "mark": "Thread Line"
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "version.thread.needle_mender_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.thread.cutting_thread_passive_0_cp_mundane_1_cp_qi"
+    ],
+    "damage": {
+     "step": -1,
+     "dice": 0
+    }
+   },
+   {
+    "of": [
+     "THREAD_BASE_DRAW_THE_LINE"
+    ],
+    "beside": [
+     "tianxia.talent.thread.cutting_thread_passive_0_cp_mundane_1_cp_qi"
+    ],
+    "damage": {
+     "step": -1,
+     "dice": 0
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.thread.surgeon_s_stitch_action_touch_1_cp_or_focus",
+     "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#meridian_stitch"
+    ],
+    "plus": "pb"
+   }
+  ],
+  "version": {}
+ },
+ "version.thread.razor_silk_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "aspects": [
+     "tianxia.aspect.thread"
+    ],
+    "types": [
+     "slashing"
+    ],
+    "subject": "marked Thread Line",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "inherit_damage_type": false,
+      "on_hit_bonus": null,
+      "damage_types": [
+       "slashing"
+      ]
+     }
+    ]
+   }
+  ],
+  "version": {}
+ },
+ "version.thread.red_thread_oath_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "never": [
+    "tianxia.talent.thread.sovereign_thread_arts#borrowed_limb_scripture"
+   ]
+  }
+ }
+}

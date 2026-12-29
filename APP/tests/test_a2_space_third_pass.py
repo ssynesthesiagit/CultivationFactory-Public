@@ -2,7 +2,7 @@
 
 Anchored Soul's spatial-save Advantage is typed data
 (``insight.anchored-soul`` path_passive save_advantage in
-reviewed_final.d/a2_space_insights.json, read by path_numbers.save_mode and
+typed_mechanics/abilities, read by path_numbers.save_mode and
 the general save paths), so its positive table tests below stay: the
 multi-save scoping test and the Exile initial+repeat test prove it. Its
 optional immediate return was implemented only by the stripped

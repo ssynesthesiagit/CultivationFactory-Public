@@ -1,0 +1,2960 @@
+{
+ "BEASTMASTERY_BASE_CLIMB_ONTO_A_BIGGER_CREATURE": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "needs_target": "larger 2"
+  },
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "enemy"
+  },
+  "effects": [
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "harmful": true,
+    "actor_check": {
+     "options": [
+      {
+       "kind": "check",
+       "ability": "STR",
+       "skill": "Athletics",
+       "label": "Strength (Athletics)"
+      },
+      {
+       "kind": "check",
+       "ability": "DEX",
+       "skill": "Acrobatics",
+       "label": "Dexterity (Acrobatics)"
+      }
+     ]
+    },
+    "target_check": {
+     "kind": "check",
+     "ability": "DEX",
+     "skill": "Acrobatics",
+     "label": "Dexterity (Acrobatics)"
+    },
+    "on_success": [
+     {
+      "type": "mount_up",
+      "free": true
+     }
+    ]
+   }
+  ]
+ },
+ "BEASTMASTERY_BASE_OVERRUN": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "touch"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Overrun",
+    "economy": "action",
+    "effects": [
+     {
+      "type": "size_gate",
+      "larger_by": 0,
+      "if_larger": [
+       {
+        "type": "disadvantage",
+        "applies_to": "self",
+        "roll_target": {
+         "kind": "check",
+         "next": true,
+         "checks": [
+          "Athletics",
+          "Animal Handling"
+         ]
+        },
+        "expires_on": "END_OF_CURRENT_TURN"
+       }
+      ]
+     },
+     {
+      "type": "size_gate",
+      "larger_by": -1,
+      "otherwise": [
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "roll_target": {
+         "kind": "check",
+         "next": true,
+         "checks": [
+          "Athletics",
+          "Animal Handling"
+         ]
+        },
+        "expires_on": "END_OF_CURRENT_TURN"
+       }
+      ]
+     },
+     {
+      "type": "contest_against",
+      "applies_to": "target",
+      "harmful": true,
+      "actor_check": {
+       "options": [
+        {
+         "kind": "check",
+         "ability": "STR",
+         "skill": "Athletics",
+         "label": "Strength (Athletics)"
+        }
+       ]
+      },
+      "target_check": {
+       "kind": "check",
+       "ability": "STR",
+       "skill": "Athletics",
+       "label": "Strength (Athletics)"
+      },
+      "on_success": [
+       {
+        "type": "mark",
+        "mark": "Overrun",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_turn"
+        }
+       },
+       {
+        "type": "creature_passage",
+        "applies_to": "self",
+        "duration": "until_end_of_turn",
+        "requires_mark": "Overrun"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Overrun (Bonus Action)",
+    "economy": "bonus_action",
+    "effects": [
+     {
+      "type": "size_gate",
+      "larger_by": 0,
+      "if_larger": [
+       {
+        "type": "disadvantage",
+        "applies_to": "self",
+        "roll_target": {
+         "kind": "check",
+         "next": true,
+         "checks": [
+          "Athletics",
+          "Animal Handling"
+         ]
+        },
+        "expires_on": "END_OF_CURRENT_TURN"
+       }
+      ]
+     },
+     {
+      "type": "size_gate",
+      "larger_by": -1,
+      "otherwise": [
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "roll_target": {
+         "kind": "check",
+         "next": true,
+         "checks": [
+          "Athletics",
+          "Animal Handling"
+         ]
+        },
+        "expires_on": "END_OF_CURRENT_TURN"
+       }
+      ]
+     },
+     {
+      "type": "contest_against",
+      "applies_to": "target",
+      "harmful": true,
+      "actor_check": {
+       "options": [
+        {
+         "kind": "check",
+         "ability": "STR",
+         "skill": "Athletics",
+         "label": "Strength (Athletics)"
+        }
+       ]
+      },
+      "target_check": {
+       "kind": "check",
+       "ability": "STR",
+       "skill": "Athletics",
+       "label": "Strength (Athletics)"
+      },
+      "on_success": [
+       {
+        "type": "mark",
+        "mark": "Overrun",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_turn"
+        }
+       },
+       {
+        "type": "creature_passage",
+        "applies_to": "self",
+        "duration": "until_end_of_turn",
+        "requires_mark": "Overrun"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "BEASTMASTERY_BASE_RIDER_PACKAGE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "BEASTMASTERY_BASE_RIDER_PACKAGE#skillful_riding": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "BEASTMASTERY_BASE_RIDER_PACKAGE#steed": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "BEASTMASTERY_BASE_TAMER_PACKAGE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "8 hours",
+  "effects": []
+ },
+ "TAL_BEASTMASTERY_CALL_BEAST": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "TAL_BEASTMASTERY_DEFENSIVE_RIDER": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "An attack targets your mount while you ride it",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "ally_attacked",
+    "range_ft": 5,
+    "where": {
+     "on": "mount",
+     "unless": "meat_shield"
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "redirect_attack"
+   }
+  ],
+  "free": true
+ },
+ "TAL_BEASTMASTERY_EXTRA_BEASTMASTERY_PACKAGE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_BEASTMASTERY_MOUNTED_MANEUVERS": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "button": true,
+   "needs": "mount_ready"
+  },
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "enemy"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Shove: Push 5 ft",
+    "effects": [
+     {
+      "type": "mount_do",
+      "do": "attack",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str_or_dex",
+        "dc": "technique_save_dc",
+        "basis": "strength",
+        "applies_to": "target",
+        "on_success": [],
+        "on_fail": [
+         {
+          "type": "forced_movement",
+          "distance_ft": 5,
+          "direction": "away",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Shove: Prone",
+    "effects": [
+     {
+      "type": "mount_do",
+      "do": "attack",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str_or_dex",
+        "dc": "technique_save_dc",
+        "basis": "strength",
+        "applies_to": "target",
+        "on_success": [],
+        "on_fail": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.beastmastery.accomplice_bonus_action": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "You help the Beast Ally",
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "ally",
+      "on": "one attack roll",
+      "roll_target": {
+       "kind": "attack",
+       "next": true
+      },
+      "duration": "until_end_of_turn"
+     }
+    ]
+   },
+   {
+    "label": "The Beast Ally helps you",
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "on": "one attack roll",
+      "roll_target": {
+       "kind": "attack",
+       "next": true
+      },
+      "duration": "until_end_of_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.beastmastery.acrobatic_mount": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "BEASTMASTERY_BASE_OVERRUN",
+     "BEASTMASTERY_BASE_CLIMB_ONTO_A_BIGGER_CREATURE"
+    ],
+    "checks": [
+     {
+      "kind": "check",
+      "ability": "WIS",
+      "skill": "Animal Handling",
+      "label": "Wisdom (Animal Handling)"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.beastmastery.beast_tamer_tamer_coercive": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.beastmastery.beast_tamer_tamer_coercive#beast_tamer": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 10,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "only_kind": {
+     "kinds": [
+      "beast"
+     ],
+     "instinct": true
+    },
+    "on_success": [
+     {
+      "type": "resist_ability",
+      "applies_to": "target",
+      "mode": "immune",
+      "name": "Beast Tamer",
+      "expires_on": "UNTIL_REMOVED"
+     }
+    ],
+    "on_fail": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "tamed",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      },
+      "condition_data": {
+       "bar": {
+        "joins_side": true,
+        "fragile": "source_side"
+       },
+       "label": "Tamed: serves its tamer until the tamer or an ally of the tamer harms it"
+      }
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "target": {
+   "kind": "enemy"
+  }
+ },
+ "tianxia.talent.beastmastery.beast_tamer_tamer_coercive#distant_tamer": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Beast Tamer",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Beast Tamer"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": false,
+   "limit": "none",
+   "add_range_ft": 90
+  },
+  "min_cl": 7
+ },
+ "tianxia.talent.beastmastery.beast_tamer_tamer_coercive#enduring_control": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Beast Tamer"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": false,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "effects": [],
+   "duration": {
+    "kind": "hours",
+    "amount": 8,
+    "concentration": false
+   }
+  }
+ },
+ "tianxia.talent.beastmastery.broad_skills_wild_speaker_tamer": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.beastmastery.broad_skills_wild_speaker_tamer#broad_skills": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.beastmastery.beast_tamer_tamer_coercive#beast_tamer"
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "only_kind": {
+       "kinds": [
+        "aberration",
+        "celestial",
+        "construct",
+        "dragon",
+        "elemental",
+        "fey",
+        "fiend",
+        "giant",
+        "monstrosity",
+        "ooze",
+        "plant",
+        "undead"
+       ],
+       "instinct": true
+      },
+      "on_success": [
+       {
+        "type": "resist_ability",
+        "applies_to": "target",
+        "mode": "immune",
+        "name": "Beast Tamer",
+        "expires_on": "UNTIL_REMOVED"
+       }
+      ],
+      "on_fail": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "tamed",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        },
+        "condition_data": {
+         "bar": {
+          "joins_side": true,
+          "fragile": "source_side"
+         },
+         "label": "Tamed: serves its tamer until the tamer or an ally of the tamer harms it"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.beastmastery.broad_skills_wild_speaker_tamer#wild_speaker": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.beastmastery.bronco_buster_rider_coercive": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "size_gate",
+      "larger_by": 0,
+      "if_larger": [
+       {
+        "type": "save",
+        "ability": "cha",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "only_kind": {
+         "kinds": [
+          "beast"
+         ]
+        },
+        "on_success": [],
+        "on_fail": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "broken_in",
+          "duration": "until_removed",
+          "condition_data": {
+           "bar": {
+            "joins_side": true
+           },
+           "label": "Broken in: a willing mount until it makes its save"
+          },
+          "repeat_save": {
+           "ability": "CHA",
+           "when": "start"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "by": "self",
+    "of": [
+     "grapple"
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "BEASTMASTERY_BASE_CLIMB_ONTO_A_BIGGER_CREATURE"
+    ],
+    "effects": [
+     {
+      "type": "on_summon",
+      "summon": "mount",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "cha",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "only_kind": {
+         "kinds": [
+          "beast"
+         ]
+        },
+        "on_success": [],
+        "on_fail": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "broken_in",
+          "duration": "until_removed",
+          "condition_data": {
+           "bar": {
+            "joins_side": true
+           },
+           "label": "Broken in: a willing mount until it makes its save"
+          },
+          "repeat_save": {
+           "ability": "CHA",
+           "when": "start"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.beastmastery.call_across_the_wild_worlds_sovereign_pack_mind": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null,
+   "modifies": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": {
+   "kind": "self"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Call Across the Wild Worlds",
+    "economy": "action",
+    "use_limit": "once_per_long_rest",
+    "effects": [
+     {
+      "type": "on_summon",
+      "summon": "beast_ally",
+      "effects": [
+       {
+        "type": "teleport",
+        "applies_to": "target",
+        "distance_ft": 10000,
+        "no_opportunity_attacks": true,
+        "beside_user": true
+       }
+      ],
+      "within_ft": 10000
+     }
+    ]
+   },
+   {
+    "label": "Sovereign Pack Mind",
+    "economy": "bonus_action",
+    "use_limit": "once_per_long_rest",
+    "effects": [
+     {
+      "type": "state",
+      "name": "sovereign_pack_mind",
+      "label": "Sovereign Pack Mind",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.beastmastery.court_of_fang_and_rein_martial_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "area": {
+   "centered_on_self": true,
+   "shape": "emanation",
+   "size_ft": 30,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "3247ff09035cc024477315bd3e5fe4c85f02768a95e5d1ed60fcca45abaf4d97": "allies",
+     "c494a224992adc96073ce941b069fe9c62b78b9ab0693f7219083f39cec9df66": "allies"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "court_of_fang_and_rein",
+    "label": "Court of Fang and Rein",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 30,
+    "duration": "one_minute",
+    "follows_owner": true,
+    "inside": [
+     {
+      "id": "court_pack",
+      "who": "ally",
+      "is": "my pack",
+      "name": "Court of Fang and Rein",
+      "reading": "+15 ft Speed, Advantage against forced movement, no natural Difficult Terrain.",
+      "modifiers": [
+       {
+        "field": "speed_ft",
+        "operation": "ADD",
+        "value": 15
+       }
+      ],
+      "rule": {
+       "save_against": {
+        "mode": "ADVANTAGE",
+        "against": [
+         "forced_movement"
+        ]
+       },
+       "ignore_difficult": true
+      }
+     },
+     {
+      "id": "court_prey",
+      "who": "hostile",
+      "is": "beset 2 beast_ally",
+      "name": "Court of Fang and Rein: surrounded",
+      "reading": "Speed is 10 ft lower and it cannot Disengage.",
+      "modifiers": [
+       {
+        "field": "speed_ft",
+        "operation": "ADD",
+        "value": -10
+       }
+      ],
+      "rule": {
+       "no_disengage": true
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "inherit_damage_type": true,
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "on_hit_bonus": null
+     }
+    ],
+    "by": "self",
+    "on": "enemy",
+    "limit": "once_per_turn",
+    "once_group": "court_hit_self",
+    "by_within_ft": 30,
+    "while": "court_of_fang_and_rein"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "inherit_damage_type": true,
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "on_hit_bonus": null
+     }
+    ],
+    "by": "beast_ally",
+    "on": "enemy",
+    "limit": "once_per_turn",
+    "once_group": "court_hit_beast_ally",
+    "by_within_ft": 30,
+    "while": "court_of_fang_and_rein"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "One Beast Ally acts",
+      "count": 1,
+      "options": [
+       {
+        "label": "Dash",
+        "effects": [
+         {
+          "type": "on_summon",
+          "summon": "beast_ally",
+          "effects": [
+           {
+            "type": "movement",
+            "applies_to": "target",
+            "distance_ft": "speed"
+           }
+          ],
+          "within_ft": 30
+         }
+        ]
+       },
+       {
+        "label": "Disengage",
+        "effects": [
+         {
+          "type": "on_summon",
+          "summon": "beast_ally",
+          "effects": [
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "slipping_away",
+            "duration": "until_start_of_your_next_turn",
+            "condition_data": {
+             "rule": {
+              "unprovoking": true
+             },
+             "label": "Disengaged: its movement provokes no Opportunity Attacks"
+            }
+           }
+          ],
+          "within_ft": 30
+         }
+        ]
+       },
+       {
+        "label": "Help",
+        "effects": [
+         {
+          "type": "advantage",
+          "applies_to": "target",
+          "on": "the next attack roll against it",
+          "roll_target": {
+           "kind": "incoming_attack",
+           "next": true
+          },
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "by": "self",
+    "on": "enemy",
+    "limit": "once_per_round",
+    "while": "court_of_fang_and_rein",
+    "self": "with 30 beast_ally"
+   }
+  ]
+ },
+ "tianxia.talent.beastmastery.defensive_teamwork_reaction": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "While within a Beast Ally's reach, when an attack targets you or that ally",
+   "classification": {
+    "kinds": [
+     "ally_attacked"
+    ],
+    "includes_self": true
+   }
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "target",
+    "flat": 2,
+    "duration": "triggering_attack",
+    "flat_by_cl": [
+     [
+      1,
+      9,
+      2
+     ],
+     [
+      10,
+      40,
+      3
+     ]
+    ]
+   }
+  ],
+  "range_scale": "subject_reach",
+  "subject_relation": "beast_ally_or_self"
+ },
+ "tianxia.talent.beastmastery.double_team_reaction": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "A Beast Ally hits, Grapples or Shoves a foe you can strike",
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "creature_hit",
+     "where": {
+      "by": "beast_ally",
+      "on": "enemy"
+     },
+     "range_ft": 600
+    },
+    {
+     "kind": "ally_grapple_succeeded",
+     "where": {
+      "by": "beast_ally"
+     },
+     "range_ft": 600
+    }
+   ]
+  },
+  "range": {
+   "kind": "feet",
+   "feet": 600
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "granted_weapon_attack",
+    "at": "target"
+   }
+  ]
+ },
+ "tianxia.talent.beastmastery.focusing_connection_bonus_action": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "martial_focus_regain",
+    "applies_to": "self"
+   }
+  ]
+ },
+ "tianxia.talent.beastmastery.great_beast_charge_rider": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null,
+   "modifies": null,
+   "needs": "mount_ready"
+  },
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "enemy"
+  },
+  "effects": [
+   {
+    "type": "move_then_attack",
+    "distance_ft": "speed",
+    "ignore_nonmagical_difficult": true,
+    "hostile_spaces": 9,
+    "no_oa_from_target": true
+   },
+   {
+    "type": "mount_do",
+    "do": "attack",
+    "effects": []
+   },
+   {
+    "type": "attack",
+    "attack_kind": "melee weapon",
+    "count": 1,
+    "on_miss": [],
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "weapon_damage": true
+     },
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "bludgeoning",
+       "piercing",
+       "force"
+      ],
+      "dice": {
+       "count": 5,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        5,
+        8
+       ],
+       [
+        15,
+        40,
+        7,
+        8
+       ]
+      ],
+      "on_hit_bonus": null
+     },
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_success": [],
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 15,
+        "direction": "away"
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "prone"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.beastmastery.lookout_mount_training": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.beastmastery.mass_tame_permanent_control_tamer_coercive": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_kind": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.beastmastery.mass_tame_permanent_control_tamer_coercive#mass_tame": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.beastmastery.beast_tamer_tamer_coercive#beast_tamer"
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": "pb-1",
+      "who": "hostile",
+      "exclude_first": true,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "cha",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "only_kind": {
+         "kinds": [
+          "beast"
+         ],
+         "instinct": true
+        },
+        "on_success": [
+         {
+          "type": "resist_ability",
+          "applies_to": "target",
+          "mode": "immune",
+          "name": "Beast Tamer",
+          "expires_on": "UNTIL_REMOVED"
+         }
+        ],
+        "on_fail": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "tamed",
+          "duration": {
+           "kind": "minutes",
+           "amount": 10
+          },
+          "condition_data": {
+           "bar": {
+            "joins_side": true,
+            "fragile": "source_side"
+           },
+           "label": "Tamed: serves its tamer until the tamer or an ally of the tamer harms it"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.beastmastery.mass_tame_permanent_control_tamer_coercive#permanent_control": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "preparation_time": "8 hours",
+  "effects": []
+ },
+ "tianxia.talent.beastmastery.meat_shield_bonus_action_0_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null,
+   "modifies": null,
+   "needs": "mounted"
+  },
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "special",
+   "text": "Until ended"
+  },
+  "target": {
+   "kind": "self"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "North",
+    "effects": [
+     {
+      "type": "shield_face",
+      "applies_to": "self",
+      "edge": "north",
+      "width_ft": 5,
+      "cover": 99,
+      "duration": "until_removed"
+     },
+     {
+      "type": "state",
+      "name": "meat_shield",
+      "label": "Meat Shield"
+     }
+    ]
+   },
+   {
+    "label": "South",
+    "effects": [
+     {
+      "type": "shield_face",
+      "applies_to": "self",
+      "edge": "south",
+      "width_ft": 5,
+      "cover": 99,
+      "duration": "until_removed"
+     },
+     {
+      "type": "state",
+      "name": "meat_shield",
+      "label": "Meat Shield"
+     }
+    ]
+   },
+   {
+    "label": "West",
+    "effects": [
+     {
+      "type": "shield_face",
+      "applies_to": "self",
+      "edge": "west",
+      "width_ft": 5,
+      "cover": 99,
+      "duration": "until_removed"
+     },
+     {
+      "type": "state",
+      "name": "meat_shield",
+      "label": "Meat Shield"
+     }
+    ]
+   },
+   {
+    "label": "East",
+    "effects": [
+     {
+      "type": "shield_face",
+      "applies_to": "self",
+      "edge": "east",
+      "width_ft": 5,
+      "cover": 99,
+      "duration": "until_removed"
+     },
+     {
+      "type": "state",
+      "name": "meat_shield",
+      "label": "Meat Shield"
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger": "You are attacked while riding",
+     "requirement": null,
+     "modifies": null,
+     "trigger_reading": {
+      "kind": "attacked",
+      "where": {
+       "self": "mounted"
+      }
+     }
+    },
+    "cost": [
+     [
+      {
+       "resource": "martial_focus",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "shield_face",
+      "applies_to": "self",
+      "width_ft": 5,
+      "cover": 99,
+      "duration": "until_removed"
+     },
+     {
+      "type": "state",
+      "name": "meat_shield",
+      "label": "Meat Shield"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.beastmastery.mounted_offense": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "inherit_damage_type": true,
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "on_hit_bonus": null
+     }
+    ],
+    "by": "self",
+    "on": "enemy",
+    "melee": true,
+    "walked_ft": 15,
+    "self": "mounted",
+    "limit": "once_per_turn"
+   }
+  ]
+ },
+ "tianxia.talent.beastmastery.one_rider_one_beast_rider_bond_apex": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null,
+   "modifies": null,
+   "needs": "mounted"
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 25,
+    "duration": "one_minute"
+   },
+   {
+    "type": "condition",
+    "applies_to": "self",
+    "condition": "ignore_difficult",
+    "duration": "one_minute"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 2,
+    "duration": "one_minute"
+   },
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "on": "Dexterity saving throws",
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "abilities": [
+      "DEX"
+     ],
+     "inside": {
+      "saves": [
+       "DEX"
+      ]
+     }
+    },
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_summon",
+    "summon": "mount",
+    "effects": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": 25,
+      "duration": "one_minute"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "ignore_difficult",
+      "duration": "one_minute"
+     },
+     {
+      "type": "ac_bonus",
+      "applies_to": "target",
+      "flat": 2,
+      "duration": "one_minute"
+     },
+     {
+      "type": "advantage",
+      "applies_to": "target",
+      "on": "Dexterity saving throws",
+      "roll_target": {
+       "kind": "save",
+       "next": false,
+       "abilities": [
+        "DEX"
+       ],
+       "inside": {
+        "saves": [
+         "DEX"
+        ]
+       }
+      },
+      "duration": "one_minute"
+     },
+     {
+      "type": "resistance",
+      "applies_to": "target",
+      "damage_types": [
+       "bludgeoning",
+       "piercing",
+       "slashing"
+      ],
+      "duration": "one_minute"
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "one_rider_one_beast",
+    "label": "One Rider, One Beast"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "force"
+      ],
+      "dice": {
+       "count": 2,
+       "sides": 10
+      },
+      "on_hit_bonus": null
+     },
+     {
+      "type": "ignore_oa_from_target",
+      "applies_to": "target"
+     }
+    ],
+    "by": "self",
+    "on": "enemy",
+    "while": "one_rider_one_beast"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "force"
+      ],
+      "dice": {
+       "count": 2,
+       "sides": 10
+      },
+      "on_hit_bonus": null
+     },
+     {
+      "type": "ignore_oa_from_target",
+      "applies_to": "target"
+     }
+    ],
+    "by": "mount",
+    "on": "enemy",
+    "while": "one_rider_one_beast"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.beastmastery.pack_attack_pack": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.beastmastery.pack_encirclement_shared_guard": {
+  "activation": {
+   "economy": "no_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "button": true,
+   "needs": "mounted",
+   "needs_target": "my beast_ally"
+  },
+  "range": {
+   "kind": "feet",
+   "feet": 15
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "ally",
+   "text": "A willing mount within 15 feet"
+  },
+  "effects": [
+   {
+    "type": "mount_up",
+    "free": true,
+    "applies_to": "target"
+   },
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "effects": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "encircled",
+      "duration": "until_end_of_turn",
+      "condition_data": {
+       "rule": {
+        "no_disengage": true
+       },
+       "label": "Encircled: cannot Disengage"
+      }
+     }
+    ],
+    "by": "enemy",
+    "subject": "beset 2 beast_ally"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -10,
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "by": "beast_ally",
+    "on": "enemy",
+    "subject": "beset 2 beast_ally",
+    "limit": "once_per_round"
+   },
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "effects": [
+     {
+      "type": "on_summon",
+      "summon": "beast_ally",
+      "effects": [
+       {
+        "type": "move_without_provoking",
+        "applies_to": "target",
+        "distance_ft": 5
+       }
+      ]
+     }
+    ],
+    "by": "enemy",
+    "actor": "beset 2 beast_ally"
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger": "You are attacked beside your companion",
+     "requirement": null,
+     "modifies": null,
+     "trigger_reading": {
+      "kind": "attacked",
+      "range_ft": 1000,
+      "where": {
+       "self": "with 5 beast_ally"
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "target",
+      "flat": 3,
+      "duration": "triggering_attack"
+     }
+    ]
+   },
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger": "Your companion is attacked beside you",
+     "requirement": null,
+     "modifies": null,
+     "trigger_reading": {
+      "kind": "ally_attacked",
+      "where": {
+       "on": "beast_ally",
+       "within_ft": 5
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "target",
+      "flat": 3,
+      "duration": "triggering_attack"
+     }
+    ]
+   },
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger": "You are damaged beside your companion",
+     "requirement": null,
+     "modifies": null,
+     "trigger_reading": {
+      "kind": "damaged",
+      "range_ft": 1000,
+      "where": {
+       "self": "with 5 beast_ally"
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "move_without_provoking",
+      "applies_to": "self",
+      "distance_ft": 5
+     }
+    ]
+   },
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger": "Your companion is damaged beside you",
+     "requirement": null,
+     "modifies": null,
+     "trigger_reading": {
+      "kind": "ally_damaged",
+      "where": {
+       "on": "beast_ally",
+       "within_ft": 5
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "on_summon",
+      "summon": "beast_ally",
+      "effects": [
+       {
+        "type": "move_without_provoking",
+        "applies_to": "target",
+        "distance_ft": 5
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.beastmastery.run_down_skirmish_rider": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "button": true,
+   "needs": "mounted"
+  },
+  "use_limit": "once_per_turn",
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "self"
+  },
+  "effects": [
+   {
+    "type": "mount_do",
+    "do": "disengage",
+    "bonus": true
+   }
+  ]
+ },
+ "tianxia.talent.beastmastery.run_the_quarry_between_you": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "needs": "with 120 beast_ally"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": "speed",
+    "no_opportunity_attacks": true,
+    "arrival": true,
+    "to_strike": true
+   },
+   {
+    "type": "extra_targets",
+    "count": 1,
+    "who": "ally",
+    "requires_state": [
+     "my beast_ally"
+    ],
+    "range_ft": 120,
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "target",
+      "distance_ft": "speed",
+      "no_opportunity_attacks": true,
+      "to_strike": true,
+      "chooser": "target"
+     },
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "in_strike_reach"
+        ],
+        "effects": [
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "save",
+           "next": true
+          }
+         }
+        ]
+       },
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "piercing"
+          ],
+          "dice": {
+           "count": 30,
+           "sides": 10
+          }
+         },
+         {
+          "type": "on_summon",
+          "summon": "beast_ally",
+          "first": true,
+          "effects": [
+           {
+            "type": "movement",
+            "applies_to": "target",
+            "distance_ft": 60,
+            "carry_first": true
+           }
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ],
+      "within_ft_of_first": "reach",
+      "range_from_user": false
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.beastmastery.spirit_beast_covenant_bond": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "preparation_time": "8 hours",
+  "effects": []
+ },
+ "tianxia.talent.beastmastery.steady_handler_focus": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.beastmastery.swarm_master_tamer_pack": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.beastmastery.ten_thousand_beast_procession_tamer_sovereign_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "area": {
+   "centered_on_self": true,
+   "shape": "emanation",
+   "size_ft": 60,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "6cd438eec1492b20d4d9105bea5aec77dffdf553f58981c6055bb1c0d93f961e": "allies",
+     "c0a2675d0a47f827cc5aa222022e3397543939cf7a510b8ad8c1f68162c96301": "allies"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "state",
+    "name": "ten_thousand_beast_procession",
+    "label": "Ten-Thousand-Beast Procession",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "zone",
+    "duration": "one_minute",
+    "follows_owner": true,
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "force",
+           "bludgeoning"
+          ],
+          "dice": {
+           "count": 4,
+           "sides": 10
+          }
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "prone"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "inside": [
+     {
+      "id": "procession_beasts",
+      "who": "ally",
+      "is": "my beast_ally",
+      "name": "Ten-Thousand-Beast Procession",
+      "reading": "+20 ft Speed; Advantage on saves against being Frightened or Charmed.",
+      "modifiers": [
+       {
+        "field": "speed_ft",
+        "operation": "ADD",
+        "value": 20
+       }
+      ],
+      "rule": {
+       "save_against": {
+        "mode": "ADVANTAGE",
+        "against": [
+         "frightened",
+         "charmed"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "force"
+      ],
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "on_hit_bonus": null
+     }
+    ],
+    "by": "beast_ally",
+    "on": "enemy",
+    "limit": "once_per_turn",
+    "by_within_ft": 60,
+    "while": "ten_thousand_beast_procession"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.beastmastery.the_first_pact_beneath_heaven": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "You or a Beast Ally would drop to 0 HP",
+   "trigger_events": [
+    {
+     "kind": "ally_drop_to_zero",
+     "range_ft": 120,
+     "where": {
+      "on": "beast_ally"
+     }
+    },
+    {
+     "kind": "drop_to_zero"
+    }
+   ],
+   "trigger_qualifiers": {
+    "includes_self": false,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": null,
+    "reactor_hears": false,
+    "requires_resource": null,
+    "requires_zone_los": null
+   },
+   "modifies": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "hold_at_1hp",
+    "applies_to": "ally",
+    "keep": "5*cl"
+   },
+   {
+    "type": "on_summon",
+    "summon": "beast_ally",
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "target",
+      "distance_ft": 120,
+      "no_opportunity_attacks": true,
+      "beside_user": true,
+      "to_strike": true
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "first_pact",
+    "label": "The First Pact Beneath Heaven",
+    "applies_to": "self",
+    "expires_on": "END_OF_HOLDER_NEXT_TURN"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "force"
+      ],
+      "dice": {
+       "count": 8,
+       "sides": 10
+      },
+      "on_hit_bonus": null
+     }
+    ],
+    "by": "self",
+    "on": "enemy",
+    "limit": "once_per_scene",
+    "once_group": "first_pact_self",
+    "while": "first_pact"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "force"
+      ],
+      "dice": {
+       "count": 8,
+       "sides": 10
+      },
+      "on_hit_bonus": null
+     }
+    ],
+    "by": "beast_ally",
+    "on": "enemy",
+    "limit": "once_per_scene",
+    "once_group": "first_pact_beast_ally",
+    "while": "first_pact"
+   },
+   {
+    "type": "granted_weapon_attack"
+   },
+   {
+    "type": "granted_weapon_attack",
+    "summon": "beast_ally"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.beastmastery.the_smallest_fang": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "needs_target": "my beast_ally",
+   "improve_summon": {
+    "creature": "beast_ally",
+    "owner_numbers": "borrowed_fang",
+    "specials": [
+     {
+      "id": "help_strike",
+      "name": "Help: aid the owner’s attack",
+      "parameters": {
+       "requires_condition": "condition:typed.state.borrowed_fang"
+      },
+      "effects": [
+       {
+        "type": "movement",
+        "applies_to": "self",
+        "distance_ft": "speed",
+        "arrival": true,
+        "no_opportunity_attacks": true,
+        "to_strike": true,
+        "chooser": "target"
+       },
+       {
+        "type": "extra_targets",
+        "who": "hostile",
+        "range_ft": 5,
+        "count": 1,
+        "effects": [
+         {
+          "type": "advantage",
+          "applies_to": "owner",
+          "roll_target": {
+           "kind": "attack",
+           "vs": "target",
+           "next": true
+          },
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "target": {
+   "kind": "ally",
+   "requires_state": "my beast_ally"
+  },
+  "effects": [
+   {
+    "type": "temp_hp",
+    "applies_to": "target",
+    "formula": "5*cl",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "state",
+    "name": "borrowed_fang",
+    "label": "The Smallest Fang",
+    "applies_to": "target",
+    "duration": "one_minute"
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.beastmastery.trainer": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "general_skill_expertise",
+    "skill": "Animal Handling",
+    "ability": "WIS",
+    "evidence": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md:63"
+   }
+  ]
+ },
+ "tianxia.talent.beastmastery.trampling_line_shared_saddle_rhythm_rider": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.beastmastery.trampling_line_shared_saddle_rhythm_rider#shared_saddle_rhythm": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Shared Saddle Rhythm",
+      "count": 1,
+      "options": [
+       {
+        "label": "Regain Martial Focus",
+        "effects": [
+         {
+          "type": "martial_focus_regain",
+          "applies_to": "self"
+         }
+        ]
+       },
+       {
+        "label": "Shift 5 feet",
+        "effects": [
+         {
+          "type": "move_without_provoking",
+          "applies_to": "self",
+          "distance_ft": 5
+         }
+        ]
+       },
+       {
+        "label": "Mount: Temporary HP",
+        "effects": [
+         {
+          "type": "on_summon",
+          "summon": "mount",
+          "effects": [
+           {
+            "type": "temp_hp",
+            "applies_to": "target",
+            "formula": "double_pb"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "by": "self",
+    "of": [
+     "mounts.dash",
+     "mounts.disengage",
+     "mounts.dodge",
+     "tianxia.talent.beastmastery.run_down_skirmish_rider"
+    ],
+    "limit": "once_per_round"
+   }
+  ]
+ },
+ "tianxia.talent.beastmastery.trampling_line_shared_saddle_rhythm_rider#trampling_line": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When your mount succeeds on Overrun"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Overrun"
+   ],
+   "scope": "named",
+   "when": "success",
+   "optional": true,
+   "limit": "once_per_turn",
+   "options": [
+    {
+     "label": "Push 10 Feet",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         1,
+         9,
+         2,
+         8
+        ],
+        [
+         10,
+         14,
+         3,
+         8
+        ],
+        [
+         15,
+         40,
+         4,
+         8
+        ]
+       ],
+       "formula": "mount_str",
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "duration": "instant"
+      },
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "distance_ft": 10,
+       "direction": "away"
+      }
+     ]
+    },
+    {
+     "label": "Knock Prone",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         1,
+         9,
+         2,
+         8
+        ],
+        [
+         10,
+         14,
+         3,
+         8
+        ],
+        [
+         15,
+         40,
+         4,
+         8
+        ]
+       ],
+       "formula": "mount_str",
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "duration": "instant"
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "prone"
+      }
+     ]
+    },
+    {
+     "label": "Mount Moves 10 Feet",
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         1,
+         9,
+         2,
+         8
+        ],
+        [
+         10,
+         14,
+         3,
+         8
+        ],
+        [
+         15,
+         40,
+         4,
+         8
+        ]
+       ],
+       "formula": "mount_str",
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "duration": "instant"
+      },
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 10
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "version.beastmastery.gentle_herdkeeper": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "on_summon",
+      "summon": "tame",
+      "all": true,
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "double_pb"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.beastmastery.beast_tamer_tamer_coercive",
+    "tianxia.talent.beastmastery.bronco_buster_rider_coercive",
+    "tianxia.talent.beastmastery.mass_tame_permanent_control_tamer_coercive"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.beastmastery.broad_skills_wild_speaker_tamer",
+      "tianxia.talent.beastmastery.trainer"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.beastmastery.monster_tamer": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.beastmastery.broad_skills_wild_speaker_tamer"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.beastmastery.offensive_rider": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "melee": true,
+    "self": "mount moved 20",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula_by_cl": [
+       [
+        1,
+        9,
+        "pb"
+       ],
+       [
+        10,
+        40,
+        "2*pb"
+       ]
+      ],
+      "inherit_damage_type": true,
+      "on_hit_bonus": null,
+      "formula": "pb"
+     }
+    ]
+   }
+  ],
+  "version": {
+   "without": [
+    "BEASTMASTERY_BASE_RIDER_PACKAGE#skillful_riding"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.beastmastery.run_down_skirmish_rider"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

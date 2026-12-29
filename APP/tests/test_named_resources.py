@@ -2,7 +2,7 @@
 
 Combat tracked only Qi, Resonance, Stamina, Martial Focus and each Foundation's pool; Devoured Essence, Edge
 Momentum and the rest were rules text, costs in them were dropped (the ability ran free), and marks typed as
-resources were never placed. tools/type_resources.py names each owner's resources; the builder records them;
+resources were never placed. resources.json names each owner's resources; the builder records them;
 the compiler gives a character a combat resource for each pool of an Aspect/Foundation/Path it has; own-act
 triggers (typed_reactions.on_own_event) run the generators.
 """
@@ -13,7 +13,6 @@ from combat import typed_executor, typed_reactions
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
 from combat.typed_executor import Context
-from factory_authoring.typed_structure import resources_as_marks
 from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -81,19 +80,6 @@ def test_a_generator_fires_on_your_own_hit_once_per_round():
     typed_reactions.on_own_event(engine, actor, foe, "own_hit", ranged=False)
     assert actor.resources[ESSENCE] == 1  # once per round
     assert actor.reaction_available  # a free generator never spends the Reaction
-
-
-def test_marks_typed_as_resources_are_placed():
-    """"The target gains 1 Dose Mark" is a mark on the target; "you gain 1 Thunder Charge" is your own pool, and
-    the mark "Charge" is not the pool "Charge Momentum"."""
-    effects = [{"type": "gain_resource", "applies_to": "self", "flat": 1, "evidence": "The target gains 1 Dose Mark"},
-               {"type": "gain_resource", "applies_to": "self", "flat": 1, "evidence": "gain 1 Thunder Charge"},
-               {"type": "gain_resource", "applies_to": "self", "flat": 1, "evidence": "Gain 1 Charge Momentum after you move toward a creature"},
-               {"type": "spend_resource", "applies_to": "self", "flat": 2, "evidence": "You spend 2 Dose Marks on the target"}]
-    out = resources_as_marks(effects, ["Dose Mark", "Charge"], ["Charge Momentum"])
-    assert [(row["type"], row.get("mark")) for row in out] == [("mark", "Dose Mark"), ("gain_resource", None), ("gain_resource", None),
-                                                               ("spend_mark", "Dose Mark")]
-    assert out[0]["applies_to"] == "target"
 
 
 def _yin_yang_engine():

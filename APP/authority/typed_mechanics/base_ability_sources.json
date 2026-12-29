@@ -4046,5 +4046,17 @@
     "heading": "- **Moonless Auditor"
    }
   }
- }
+ },
+ "mundane_gear": [
+  "tianxia.mortal.gear.acid",
+  "tianxia.mortal.gear.alchemist_s_fire",
+  "tianxia.mortal.gear.ball_bearings",
+  "tianxia.mortal.gear.caltrops",
+  "tianxia.mortal.gear.chain",
+  "tianxia.mortal.gear.healer_s_kit",
+  "tianxia.mortal.gear.manacles",
+  "tianxia.mortal.gear.net",
+  "tianxia.mortal.gear.oil",
+  "tianxia.mortal.gear.rope"
+ ]
 }

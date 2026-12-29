@@ -4945,7 +4945,7 @@ def _offer_technique_reaction(engine: Any, reactor: Any, actor: Any, kind: str, 
             disadvantage = bool(attack_disadvantage_rows)
             # A mode this row prints for the triggering roll: it names the roll of the technique in flight (see the
             # docstring). Which roll it modifies is typed on the row as `roll` ("triggering_attack" or "triggering_save",
-            # reviewed_final.d); the presentation text in `on` decides nothing (PRIVCONV). Only a row answered with that
+            # abilities); the presentation text in `on` decides nothing (PRIVCONV). Only a row answered with that
             # technique's own typed data can scope the grant this way.
             in_flight = incoming is not None
             triggering_save_advantage = in_flight and any(
@@ -5020,7 +5020,7 @@ def _offer_technique_reaction(engine: Any, reactor: Any, actor: Any, kind: str, 
 
 # ---------------------------------------------------------------- on_event
 # One seam for every non-Reaction "when X happens" rule (the Bible is LAW; the GM is
-# automated). A typed ``on_event`` row (reviewed_final.d) names an engine event and the effects that run
+# automated). A typed ``on_event`` row (abilities) names an engine event and the effects that run
 # after it; this dispatcher collects those rows from every active mechanic and matches them. It is inert
 # for a character whose data names none. Interceptors (replace a save, redirect a teleport) are not riders
 # and stay in the reaction machinery.

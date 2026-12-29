@@ -1,0 +1,3933 @@
+{
+ "TAL_YANG_DAWN_REFUSES_RESTRAINT": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_save_succeeded",
+    "subject": "dawn_resolve",
+    "on": "team",
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "hostile",
+      "categories": [
+       "speed"
+      ],
+      "conditions": [
+       "reaction_denied"
+      ],
+      "otherwise": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "pb"
+       }
+      ]
+     },
+     {
+      "type": "remove_condition",
+      "condition": "dawn_resolve",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Complete Resolve"
+   ],
+   "scope": "named",
+   "when": "use",
+   "effects": [
+    {
+     "type": "condition",
+     "condition": "dawn_resolve",
+     "applies_to": "target",
+     "expires_on": "END_OF_CURRENT_TURN"
+    }
+   ]
+  }
+ },
+ "TAL_YANG_KINDLED_RESPONSES": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_YANG_KINDLED_RESPONSES#complete_aim": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null,
+   "trigger_events": [
+    {
+     "includes_self": false,
+     "kind": "creature_d20",
+     "requires_mark": "Kindled Mark",
+     "rolls": [
+      "attack"
+     ]
+    }
+   ],
+   "trigger_qualifiers": {
+    "includes_self": false,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": null,
+    "reactor_hears": false,
+    "requires_resource": null,
+    "requires_zone_los": null
+   },
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "TAL_YANG_KINDLED_RESPONSES#complete_breath": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When the marked subject regains Hit Points or gains Temporary HP",
+   "requirement": null,
+   "trigger_events": [
+    {
+     "includes_self": true,
+     "kind": "temp_hp_gained",
+     "requires_mark": "Kindled Mark"
+    },
+    {
+     "includes_self": true,
+     "kind": "healed",
+     "requires_mark": "Kindled Mark"
+    }
+   ],
+   "trigger_qualifiers": {
+    "requires_resource": null,
+    "requires_zone_los": null,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "includes_self": false,
+    "reactor_hears": false,
+    "once": "round"
+   }
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "recovery_bonus",
+    "applies_to": "target",
+    "dice": {
+     "count": 1,
+     "sides": 6,
+     "bonus_formula": "pb"
+    }
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Kindled Mark",
+    "applies_to": "target"
+   }
+  ],
+  "free": true,
+  "once": "round",
+  "once_group": "TAL_YANG_SPENDING_A_RISING_MARK"
+ },
+ "TAL_YANG_KINDLED_RESPONSES#complete_force": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "creature_hit",
+    "where": {
+     "by": "team",
+     "actor": "marked Kindled Mark"
+    }
+   },
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage",
+    "applies_to": "target",
+    "damage_types": [],
+    "inherit_damage_type": true,
+    "formula": "key_ability_modifier",
+    "dice": {
+     "count": 1,
+     "sides": 6
+    },
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      6
+     ],
+     [
+      5,
+      10,
+      2,
+      6
+     ],
+     [
+      11,
+      16,
+      3,
+      6
+     ],
+     [
+      17,
+      40,
+      4,
+      6
+     ]
+    ]
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Kindled Mark",
+    "applies_to": "ally"
+   }
+  ],
+  "free": true,
+  "once": "round",
+  "once_group": "TAL_YANG_SPENDING_A_RISING_MARK"
+ },
+ "TAL_YANG_KINDLED_RESPONSES#complete_resolve": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When the marked subject makes a saving throw",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_reading": {
+    "kind": "creature_d20",
+    "requires_mark": "Kindled Mark",
+    "rolls": [
+     "save"
+    ],
+    "allies": true,
+    "includes_self": true
+   }
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "roll_target": {
+     "kind": "save"
+    },
+    "type": "attack_modifier",
+    "applies_to": "target",
+    "dice": {
+     "count": 1,
+     "sides": 4
+    },
+    "dice_by_cl": [
+     [
+      1,
+      10,
+      1,
+      4
+     ],
+     [
+      11,
+      40,
+      1,
+      6
+     ]
+    ],
+    "on": "the saving throw",
+    "stance": "helpful"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Kindled Mark",
+    "applies_to": "target"
+   }
+  ],
+  "free": true,
+  "once": "round",
+  "once_group": "TAL_YANG_SPENDING_A_RISING_MARK"
+ },
+ "TAL_YANG_KINDLED_RESPONSES#complete_step": {
+  "activation": {
+   "economy": "no_action",
+   "requirement": null,
+   "trigger": null,
+   "trigger_events": null,
+   "trigger_reading": {
+    "kind": "ally_turn_start",
+    "includes_self": true,
+    "requires_mark": "Kindled Mark",
+    "where": {
+     "subject": "out_of_reach"
+    }
+   }
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "speed",
+    "applies_to": "target",
+    "flat": 10,
+    "max_cl": 10,
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "speed",
+    "applies_to": "target",
+    "flat": 15,
+    "min_cl": 11,
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Kindled Mark",
+    "applies_to": "target"
+   }
+  ],
+  "free": true,
+  "once": "round",
+  "once_group": "TAL_YANG_SPENDING_A_RISING_MARK",
+  "options": []
+ },
+ "TAL_YANG_OVERBRIGHT_TRAIL": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "cause": "TAL_YANG_OVERKINDLED_RESPONSES#overexpose",
+    "effects": [
+     {
+      "type": "exposed",
+      "applies_to": "target",
+      "benefits": "hidden",
+      "against": "anyone",
+      "range_ft": 60,
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "cause": "TAL_YANG_OVERKINDLED_RESPONSES#overcommit_step",
+    "effects": [
+     {
+      "type": "exposed",
+      "applies_to": "target",
+      "benefits": "hidden",
+      "against": "anyone",
+      "range_ft": 60,
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "TAL_YANG_OVERKINDLED_RESPONSES": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_YANG_OVERKINDLED_RESPONSES#overcommit_step": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When the marked subject moves at least 10 feet",
+   "requirement": null,
+   "trigger_events": [
+    {
+     "kind": "moved",
+     "min_move_ft": 10,
+     "requires_mark": "Overkindled Mark",
+     "reading": "The foe moves 10+ ft"
+    }
+   ],
+   "trigger_qualifiers": {
+    "requires_resource": null,
+    "requires_zone_los": null,
+    "min_move_ft": 10,
+    "movement_measure": null,
+    "includes_self": false,
+    "reactor_hears": false,
+    "once": "round"
+   }
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "choose_effects",
+    "name": "Overcommit Step",
+    "count": 1,
+    "options": [
+     {
+      "label": "Deny its Reactions",
+      "effects": [
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     },
+     {
+      "label": "Push it 5 feet farther",
+      "effects": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 5,
+        "direction": "onward"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Overkindled Mark",
+    "applies_to": "target"
+   }
+  ],
+  "free": true,
+  "once": "round",
+  "once_group": "TAL_YANG_SPENDING_A_RISING_MARK"
+ },
+ "TAL_YANG_OVERKINDLED_RESPONSES#overexpose": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When the foe tries to Hide, turn Invisible, or slip into shadow",
+   "requirement": null,
+   "trigger_events": [
+    {
+     "kind": "became_hidden",
+     "requires_mark": "Overkindled Mark",
+     "reading": "The foe tries to Hide, turn Invisible, or slip into shadow"
+    }
+   ],
+   "trigger_qualifiers": {
+    "requires_resource": null,
+    "requires_zone_los": null,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "includes_self": false,
+    "reactor_hears": false,
+    "once": "round"
+   }
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "exposed",
+    "applies_to": "target",
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Overkindled Mark",
+    "applies_to": "target"
+   }
+  ],
+  "free": true,
+  "once": "round",
+  "once_group": "TAL_YANG_SPENDING_A_RISING_MARK"
+ },
+ "TAL_YANG_OVERKINDLED_RESPONSES#overgrown_recovery": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When the marked subject regains Hit Points, gains Temporary HP, or restores CP",
+   "requirement": null,
+   "trigger_events": [
+    {
+     "kind": "temp_hp_gained",
+     "requires_mark": "Overkindled Mark",
+     "reading": "The foe regains HP, gains Temp HP, or restores CP"
+    },
+    {
+     "kind": "cp_restored",
+     "requires_mark": "Overkindled Mark",
+     "reading": "The foe regains HP, gains Temp HP, or restores CP"
+    },
+    {
+     "kind": "healed",
+     "requires_mark": "Overkindled Mark",
+     "reading": "The foe regains HP, gains Temp HP, or restores CP"
+    }
+   ],
+   "trigger_qualifiers": {
+    "requires_resource": null,
+    "requires_zone_los": null,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "includes_self": false,
+    "reactor_hears": false,
+    "once": "round"
+   }
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "next_damage_taken_bonus",
+    "applies_to": "target",
+    "formula": "pb",
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Overkindled Mark",
+    "applies_to": "target"
+   }
+  ],
+  "free": true,
+  "once": "round",
+  "once_group": "TAL_YANG_SPENDING_A_RISING_MARK"
+ },
+ "TAL_YANG_OVERKINDLED_RESPONSES#overheat_force": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "After the foe attacks, deals damage, or forces a save",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "creature_acted",
+     "requires_mark": "Overkindled Mark",
+     "where": {
+      "strikes": true
+     }
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage",
+    "applies_to": "target",
+    "dice": {
+     "count": 1,
+     "sides": 6
+    },
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      6
+     ],
+     [
+      5,
+      10,
+      2,
+      6
+     ],
+     [
+      11,
+      16,
+      3,
+      6
+     ],
+     [
+      17,
+      40,
+      4,
+      6
+     ]
+    ],
+    "formula": "key_ability_modifier",
+    "damage_types": [
+     "fire",
+     "radiant"
+    ]
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Overkindled Mark",
+    "applies_to": "target"
+   }
+  ],
+  "free": true,
+  "once": "round",
+  "once_group": "TAL_YANG_SPENDING_A_RISING_MARK"
+ },
+ "TAL_YANG_OVERKINDLED_RESPONSES#overstrain_technique": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When the marked foe spends CP, uses a spell slot, activates a limited-use feature, or uses a named cultivation technique",
+   "requirement": null,
+   "trigger_events": [
+    {
+     "kind": "technique_used",
+     "requires_mark": "Overkindled Mark"
+    }
+   ],
+   "trigger_qualifiers": {
+    "requires_resource": null,
+    "requires_zone_los": null,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "includes_self": false,
+    "reactor_hears": false,
+    "once": "round"
+   }
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "overstrained",
+    "applies_to": "target",
+    "expires_on": "END_OF_HOLDER_NEXT_TURN",
+    "condition_data": {
+     "label": "Overstrained: the same technique again brands it"
+    }
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Overkindled Mark",
+    "applies_to": "target"
+   },
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "by": "enemy",
+    "about": "actor",
+    "subject": "overstrained",
+    "repeats": "overstrained",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Overkindled Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ]
+   }
+  ],
+  "free": true,
+  "once": "round",
+  "once_group": "TAL_YANG_SPENDING_A_RISING_MARK"
+ },
+ "TAL_YANG_SPENDING_A_RISING_MARK": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When a marked subject acts",
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_YANG_SUNLIT_OPENING": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "team",
+    "actor": "aim_completed",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "incoming_attack"
+      },
+      "shared_next_attack": true,
+      "expires_on": "END_OF_SOURCE_NEXT_TURN"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "subject": "aim_broke_it",
+    "on": "enemy",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "incoming_attack"
+      },
+      "shared_next_attack": true,
+      "expires_on": "END_OF_SOURCE_NEXT_TURN"
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_YANG_KINDLED_RESPONSES#complete_aim"
+    ],
+    "rewrite": {
+     "then": {
+      "success": [
+       {
+        "type": "condition",
+        "condition": "aim_completed",
+        "applies_to": "target",
+        "expires_on": "END_OF_CURRENT_TURN"
+       }
+      ],
+      "failure": [
+       {
+        "type": "condition",
+        "condition": "aim_broke_it",
+        "applies_to": "target",
+        "expires_on": "END_OF_CURRENT_TURN"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "TAL_YANG_SURPLUS_STEP": {
+  "activation": {
+   "economy": "no_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "moved",
+    "by": "team",
+    "about": "actor",
+    "subject": "surplus_step",
+    "least": 20,
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "formula": "pb"
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "modifier": {
+   "targets": [
+    "Complete Step"
+   ],
+   "scope": "named",
+   "when": "use",
+   "effects": [
+    {
+     "type": "condition",
+     "condition": "ignore_difficult",
+     "applies_to": "target",
+     "duration": "until_end_of_turn"
+    },
+    {
+     "type": "condition",
+     "condition": "surplus_step",
+     "applies_to": "target",
+     "expires_on": "END_OF_CURRENT_TURN"
+    }
+   ]
+  }
+ },
+ "YANG_BASE_FORCE_THE_RISING": {
+  "activation": {
+   "trigger": "When a visible enemy within 60 ft hits with an attack, forces a save, heals, spends CP, or casts a spell",
+   "trigger_reading": [
+    {
+     "kind": "hit",
+     "range_ft": 60
+    },
+    {
+     "kind": "ally_hit",
+     "range_ft": 60
+    },
+    {
+     "kind": "healed",
+     "range_ft": 60
+    },
+    {
+     "kind": "technique_used",
+     "range_ft": 60,
+     "min_cost": 1
+    },
+    {
+     "kind": "save_forced",
+     "range_ft": 60,
+     "where": {
+      "to": "actor"
+     }
+    }
+   ],
+   "economy": "reaction",
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Overkindled Mark",
+    "applies_to": "attacker",
+    "duration": {
+     "kind": "until_end_of_your_next_turn"
+    }
+   }
+  ],
+  "after": "event",
+  "min_cp_cost": 1
+ },
+ "YANG_BASE_KINDLE_THE_RISING": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Kindled Mark",
+    "applies_to": "ally",
+    "duration": {
+     "kind": "until_end_of_your_next_turn"
+    }
+   }
+  ]
+ },
+ "YANG_BASE_RISING_THREAD": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "YANG_BASE_RISING_THREAD#rising_thread": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ],
+      "damage_types": [
+       "fire",
+       "radiant",
+       "force"
+      ],
+      "formula": "key_ability_modifier"
+     },
+     {
+      "type": "mark",
+      "mark": "Overkindled Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.yang.core_noon_supremacy": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.yang.core_noon_supremacy#life_refuses_closure": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "when willing ally drops to 0 HP",
+   "trigger_events": [
+    {
+     "kind": "ally_drop_to_zero",
+     "range_ft": 60
+    }
+   ],
+   "trigger_qualifiers": {
+    "includes_self": false,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": null,
+    "reactor_hears": false,
+    "requires_resource": null,
+    "requires_zone_los": null
+   }
+  },
+  "cost": [
+   [
+    {
+     "amount": 6,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "text:once per long rest per creature",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "kind": "until_removed",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "hold_at_1hp",
+    "applies_to": "ally",
+    "keep": 1
+   },
+   {
+    "type": "speed",
+    "applies_to": "ally",
+    "flat": 10,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "until_end_of_next_turn"
+   },
+   {
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [
+      "frightened"
+     ],
+     "abilities": [],
+     "preview": {
+      "kind": "save",
+      "group": "saving throws against frightened"
+     }
+    },
+    "type": "advantage",
+    "applies_to": "ally",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "Advantage vs Frightened",
+    "duration": "until_end_of_next_turn"
+   },
+   {
+    "type": "extra_damage",
+    "applies_to": "ally",
+    "dice": {
+     "count": 2,
+     "sides": 8
+    },
+    "damage_types": [
+     "radiant"
+    ],
+    "deferred": true,
+    "on_hit_bonus": {
+     "trigger": "hit",
+     "limit": "next",
+     "bound": false,
+     "named": false,
+     "clause": "",
+     "attach_to_attack": true
+    }
+   },
+   {
+    "type": "mark",
+    "mark": "Kindled Mark",
+    "applies_to": "ally",
+    "duration": {
+     "kind": "until_end_of_your_next_turn"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.yang.core_noon_supremacy#meridian_overcompletion": {
+  "activation": {
+   "economy": "no_action",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Overstrain Technique"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "after_technique",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "con",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 5,
+          "sides": 8
+         },
+         "damage_types": [
+          "fire",
+          "radiant",
+          "force"
+         ]
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_next_turn",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "extra_cp": 4
+  }
+ },
+ "tianxia.talent.yang.core_noon_supremacy#noon_reveals_the_hidden_work": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 6,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 0,
+   "kind": "self"
+  },
+  "area": {
+   "centered_on_self": true,
+   "shape": "emanation",
+   "size_ft": 60,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "b5ed5482485721b7f6687ad6656d68c7c43f307e8db32e29878b56f1359acb2b": "hostile",
+     "cba290be198d9459e7a039b39e545a3cbe549d3f8a98fb43918cb897a9397a34": "hostile",
+     "b4f8e53269336b48f608574828c96909c4097ac9c9ffeb422bcca6daa72e9d43": "hostile",
+     "224278c802fdee8c0c87ad21b2cbd34deb41fe398a34ee8507158082e0023a73": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 60,
+    "duration": "concentration",
+    "follows_owner": true,
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "if_target_state",
+        "conditions": [
+         "invisible"
+        ],
+        "states": [
+         "hidden"
+        ],
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Overkindled Mark",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         },
+         {
+          "type": "ongoing",
+          "condition": "noon_revealed",
+          "applies_to": "target",
+          "duration": "until_end_of_your_next_turn",
+          "rule": {
+           "save_against": {
+            "mode": "DISADVANTAGE",
+            "of_source": true,
+            "aspect": "tianxia.aspect.yang"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "became_hidden",
+    "by": "enemy",
+    "about": "actor",
+    "within_ft": 60,
+    "inside": "noon reveals the hidden work",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Overkindled Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     },
+     {
+      "type": "ongoing",
+      "condition": "noon_revealed",
+      "applies_to": "target",
+      "duration": "until_end_of_your_next_turn",
+      "rule": {
+       "save_against": {
+        "mode": "DISADVANTAGE",
+        "of_source": true,
+        "aspect": "tianxia.aspect.yang"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "technique_paid",
+    "by": "enemy",
+    "about": "actor",
+    "within_ft": 60,
+    "inside": "noon reveals the hidden work",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Overkindled Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     },
+     {
+      "type": "ongoing",
+      "condition": "noon_revealed",
+      "applies_to": "target",
+      "duration": "until_end_of_your_next_turn",
+      "rule": {
+       "save_against": {
+        "mode": "DISADVANTAGE",
+        "of_source": true,
+        "aspect": "tianxia.aspect.yang"
+       }
+      }
+     }
+    ],
+    "aspects": [
+     "tianxia.aspect.illusion",
+     "tianxia.aspect.dark"
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "technique_free",
+    "by": "enemy",
+    "about": "actor",
+    "within_ft": 60,
+    "inside": "noon reveals the hidden work",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Overkindled Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     },
+     {
+      "type": "ongoing",
+      "condition": "noon_revealed",
+      "applies_to": "target",
+      "duration": "until_end_of_your_next_turn",
+      "rule": {
+       "save_against": {
+        "mode": "DISADVANTAGE",
+        "of_source": true,
+        "aspect": "tianxia.aspect.yang"
+       }
+      }
+     }
+    ],
+    "aspects": [
+     "tianxia.aspect.illusion",
+     "tianxia.aspect.dark"
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.yang.core_noon_supremacy#summer_orders_the_seed": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 24,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.yang.core_noon_supremacy#the_action_becomes_more_real": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "answers": [
+   {
+    "name": "Complete Force at its height",
+    "activation": {
+     "economy": "no_action",
+     "trigger": null,
+     "trigger_events": null,
+     "trigger_reading": {
+      "kind": "creature_hit",
+      "where": {
+       "by": "team",
+       "actor": "marked Kindled Mark"
+      }
+     }
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 3
+      }
+     ]
+    ],
+    "use_limit": "once_per_round",
+    "free": true,
+    "once": "round",
+    "once_group": "TAL_YANG_SPENDING_A_RISING_MARK",
+    "range": {
+     "kind": "feet",
+     "feet": 120
+    },
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [],
+      "inherit_damage_type": true,
+      "formula": "key_ability_modifier",
+      "flat_by_cl": [
+       [
+        10,
+        10,
+        12
+       ],
+       [
+        11,
+        16,
+        18
+       ],
+       [
+        17,
+        40,
+        24
+       ]
+      ]
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Kindled Mark",
+      "applies_to": "ally"
+     }
+    ]
+   },
+   {
+    "name": "Complete Breath at its height",
+    "activation": {
+     "economy": "no_action",
+     "trigger": null,
+     "trigger_events": [
+      {
+       "includes_self": true,
+       "kind": "temp_hp_gained",
+       "requires_mark": "Kindled Mark"
+      },
+      {
+       "includes_self": true,
+       "kind": "healed",
+       "requires_mark": "Kindled Mark"
+      }
+     ]
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 3
+      }
+     ]
+    ],
+    "use_limit": "once_per_round",
+    "free": true,
+    "once": "round",
+    "once_group": "TAL_YANG_SPENDING_A_RISING_MARK",
+    "effects": [
+     {
+      "type": "recovery_bonus",
+      "applies_to": "target",
+      "flat": 6,
+      "formula": "pb"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Kindled Mark",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "name": "Complete Step without end",
+    "activation": {
+     "economy": "no_action",
+     "trigger": null,
+     "trigger_events": null,
+     "trigger_reading": {
+      "kind": "ally_turn_start",
+      "includes_self": true,
+      "requires_mark": "Kindled Mark",
+      "where": {
+       "subject": "out_of_reach"
+      }
+     }
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 3
+      }
+     ]
+    ],
+    "use_limit": "once_per_round",
+    "free": true,
+    "once": "round",
+    "once_group": "TAL_YANG_SPENDING_A_RISING_MARK",
+    "range": {
+     "kind": "feet",
+     "feet": 120
+    },
+    "effects": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": 10,
+      "max_cl": 10,
+      "duration": "until_end_of_turn",
+      "expires_on": "START_OF_TARGET_NEXT_TURN"
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": 15,
+      "min_cl": 11,
+      "duration": "until_end_of_turn",
+      "expires_on": "START_OF_TARGET_NEXT_TURN"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Kindled Mark",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.yang.furnace_backlash_1_cp_on_overheat_force": {
+  "activation": {
+   "economy": "no_action",
+   "requirement": null,
+   "trigger": "You spend an Overkindled Mark with Overheat Force"
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Overheat Force"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "extra_cp": 1,
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "applies_to": "attacker",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "reaction_denied",
+       "applies_to": "attacker",
+       "expires_on": "START_OF_TARGET_NEXT_TURN"
+      }
+     ],
+     "on_success": []
+    }
+   ]
+  }
+ },
+ "tianxia.talent.yang.heat_passes_from_hand_to_hand": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "enemy",
+    "actor": [
+     "passing_heat",
+     "marked Overkindled Mark"
+    ],
+    "to": "actor",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "state.passing_heat"
+     },
+     {
+      "type": "choose_effects",
+      "count": 1,
+      "allow_decline": true,
+      "name": "Overheat Force",
+      "options": [
+       {
+        "label": "Spend Overkindled Mark",
+        "effects": [
+         {
+          "type": "same_effects",
+          "of": "TAL_YANG_OVERKINDLED_RESPONSES#overheat_force"
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "fire"
+          ],
+          "dice": {
+           "count": 4,
+           "sides": 10
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_YANG_KINDLED_RESPONSES#complete_force"
+    ],
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "Heat Passes from Hand to Hand",
+      "limit": "once_per_round",
+      "ways": [
+       []
+      ],
+      "effects": [
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Overkindled Mark",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       },
+       {
+        "type": "state",
+        "name": "passing_heat",
+        "label": "Passing Heat",
+        "applies_to": "target",
+        "duration": "until_end_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.yang.kindle_the_wounded_breath_bonus_action_60_ft_2_cp_1_sr_per_ally": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "text:once per short rest per creature",
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "healing",
+    "applies_to": "target",
+    "dice": {
+     "count": 1,
+     "count_formula": null,
+     "sides": 8,
+     "bonus": null,
+     "bonus_formula": null
+    },
+    "flat": 0,
+    "formula": "key_ability_modifier",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "dice_by_cl": [
+     [
+      1,
+      10,
+      1,
+      8
+     ],
+     [
+      11,
+      16,
+      2,
+      8
+     ],
+     [
+      17,
+      40,
+      3,
+      8
+     ]
+    ]
+   },
+   {
+    "type": "mark",
+    "mark": "Kindled Mark",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_end_of_your_next_turn"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.yang.noon_without_end": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "enemy",
+   "count": 4,
+   "requires_mark": "Overkindled Mark"
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Overkindled Mark",
+    "applies_to": "target"
+   },
+   {
+    "type": "extra_targets",
+    "count": 1,
+    "who": "ally",
+    "range_ft": 120,
+    "requires_state": [
+     "not noon_kindled"
+    ],
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Kindled Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     },
+     {
+      "type": "state",
+      "name": "noon_kindled",
+      "label": "Noon Without End",
+      "applies_to": "target",
+      "duration": "until_end_of_your_next_turn"
+     },
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "conditions": [
+       "pp_dazed",
+       "drunken_dazed",
+       "brute_dazed",
+       "stunned"
+      ],
+      "select": "any",
+      "choose_instance": true,
+      "on_success": "end"
+     }
+    ],
+    "exclude_self": true
+   },
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "mark": "Kindled Mark",
+    "subject": "noon_kindled",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "state.noon_kindled"
+     },
+     {
+      "type": "gain_resource",
+      "resource_id": "cp",
+      "flat": 5,
+      "applies_to": "target"
+     }
+    ],
+    "to": "subject"
+   }
+  ],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_YANG_KINDLED_RESPONSES#complete_aim",
+     "tianxia.talent.yang.core_noon_supremacy#the_action_becomes_more_real"
+    ],
+    "rewrite": {
+     "for": {
+      "rolls": [
+       "attack"
+      ]
+     },
+     "paired_spend": {
+      "state": "noon_kindled",
+      "answers": [
+       "TAL_YANG_KINDLED_RESPONSES#complete_force"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.yang.sovereign_completion_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.yang.sovereign_completion_arts#dawn_commands_the_fallen_breath": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "You or an ally within 60 feet would die",
+   "trigger_events": [
+    {
+     "includes_self": true,
+     "kind": "ally_drop_to_zero",
+     "range_ft": 60
+    }
+   ],
+   "trigger_qualifiers": {
+    "includes_self": true,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": null,
+    "reactor_hears": false,
+    "requires_resource": null,
+    "requires_zone_los": null
+   }
+  },
+  "cost": [
+   [
+    {
+     "amount": 11,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "hold_at_1hp",
+    "applies_to": "ally",
+    "keep": 1
+   },
+   {
+    "type": "temp_hp",
+    "applies_to": "ally",
+    "flat": 30
+   },
+   {
+    "type": "remove_condition",
+    "condition": "prone",
+    "applies_to": "ally"
+   },
+   {
+    "type": "mark",
+    "mark": "Kindled Mark",
+    "applies_to": "ally",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "speed",
+    "applies_to": "ally",
+    "flat": 20,
+    "duration": "until_end_of_next_turn"
+   },
+   {
+    "type": "disadvantage",
+    "applies_to": "ally",
+    "roll_target": {
+     "kind": "opportunity_attack",
+     "side": "target"
+    },
+    "on": "Opportunity Attacks against it",
+    "duration": "until_end_of_next_turn"
+   },
+   {
+    "type": "advantage",
+    "applies_to": "ally",
+    "roll_target": {
+     "kind": "attack",
+     "next": true
+    }
+   },
+   {
+    "type": "extra_damage",
+    "applies_to": "ally",
+    "dice": {
+     "count": 4,
+     "sides": 10
+    },
+    "damage_types": [
+     "radiant"
+    ],
+    "deferred": true,
+    "on_hit_bonus": {
+     "trigger": "hit",
+     "limit": "next",
+     "bound": false,
+     "named": false,
+     "clause": "",
+     "attach_to_attack": true
+    },
+    "on": "its next strike"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.yang.sovereign_completion_arts#no_seal_holds_the_sun": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 9,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "feet": 90,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "harmful": true,
+    "on_success": [],
+    "on_fail": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "any",
+      "count": 1,
+      "choose_instance": true,
+      "spares_secret": true,
+      "kinds": [
+       "curse",
+       "prison",
+       "barrier",
+       "ward"
+      ],
+      "modifiers": [
+       "armor_class",
+       "damage_resistance",
+       "damage_immunity"
+      ],
+      "conditions": [
+       "silenced",
+       "restrained",
+       "cannot_teleport",
+       "no_cp_regain",
+       "held_fast"
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "count": "any",
+      "who": "hostile",
+      "range_from_user": false,
+      "within_ft_of_first": 15,
+      "sight": false,
+      "prefer": "all_hostile",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 8,
+         "sides": 10
+        },
+        "damage_types": [
+         "radiant"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "any_creature",
+   "text": "a creature bearing your Mark",
+   "requires_mark": [
+    "Kindled Mark",
+    "Overkindled Mark"
+   ]
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.yang.sovereign_completion_arts#ten_thousand_motions_become_noon": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 11,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "feet": 120,
+   "kind": "feet"
+  },
+  "area": {
+   "centered_on_self": false,
+   "shape": "sphere",
+   "size_ft": 60,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "e422ed8bfc95b7fc2b97e0b5f22c53b07562560b93a03010582016b26a0025ec": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 60,
+    "duration": "concentration",
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "ally",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Kindled Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        },
+        "harmful": false
+       }
+      ]
+     },
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "if_target_state",
+        "conditions": [
+         "invisible"
+        ],
+        "states": [
+         "hidden",
+         "obscured"
+        ],
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Overkindled Mark",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 5,
+           "sides": 8
+          },
+          "damage_types": [
+           "radiant"
+          ],
+          "duration": "instant"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.yang.sovereign_completion_arts#the_action_cannot_stay_small": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": {
+    "includes_self": false,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": null,
+    "reactor_hears": false,
+    "requires_resource": null,
+    "requires_zone_los": null
+   },
+   "trigger": null,
+   "trigger_reading": {
+    "kind": "creature_acted",
+    "range_ft": 90,
+    "requires_mark": "Overkindled Mark"
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 9
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "fire",
+       "radiant"
+      ],
+      "dice": {
+       "count": 8,
+       "sides": 10
+      }
+     },
+     {
+      "type": "stop_movement",
+      "applies_to": "target"
+     },
+     {
+      "type": "creations_vulnerable",
+      "applies_to": "target"
+     }
+    ],
+    "on_success": []
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Overkindled Mark",
+    "applies_to": "target"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "once": "scene",
+  "once_group": "tianxia.talent.yang.sovereign_completion_arts#the_action_cannot_stay_small",
+  "answers": [
+   {
+    "name": "The Action Cannot Stay Small: double the damage",
+    "activation": {
+     "economy": "reaction",
+     "trigger": null,
+     "trigger_events": null,
+     "trigger_reading": {
+      "kind": "creature_hit",
+      "where": {
+       "by": "team",
+       "actor": "marked Kindled Mark",
+       "least": 22
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "fire",
+       "radiant",
+       "force"
+      ],
+      "formula": "trigger_damage"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Kindled Mark",
+      "applies_to": "ally"
+     }
+    ],
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 9
+      }
+     ]
+    ],
+    "once": "scene",
+    "once_group": "tianxia.talent.yang.sovereign_completion_arts#the_action_cannot_stay_small",
+    "range": {
+     "kind": "feet",
+     "feet": 90
+    }
+   },
+   {
+    "name": "The Action Cannot Stay Small: 4d10 more damage",
+    "activation": {
+     "economy": "reaction",
+     "trigger": null,
+     "trigger_events": null,
+     "trigger_reading": {
+      "kind": "creature_hit",
+      "where": {
+       "by": "team",
+       "actor": "marked Kindled Mark"
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "fire",
+       "radiant",
+       "force"
+      ],
+      "dice": {
+       "count": 4,
+       "sides": 10
+      }
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Kindled Mark",
+      "applies_to": "ally"
+     }
+    ],
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 9
+      }
+     ]
+    ],
+    "once": "scene",
+    "once_group": "tianxia.talent.yang.sovereign_completion_arts#the_action_cannot_stay_small",
+    "range": {
+     "kind": "feet",
+     "feet": 90
+    }
+   },
+   {
+    "name": "The Action Cannot Stay Small: double the healing",
+    "activation": {
+     "economy": "reaction",
+     "trigger": null,
+     "trigger_events": [
+      {
+       "includes_self": true,
+       "kind": "healed",
+       "requires_mark": "Kindled Mark",
+       "where": {
+        "least": 22
+       }
+      }
+     ],
+     "trigger_reading": null
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 9
+      }
+     ]
+    ],
+    "once": "scene",
+    "once_group": "tianxia.talent.yang.sovereign_completion_arts#the_action_cannot_stay_small",
+    "range": {
+     "kind": "feet",
+     "feet": 90
+    },
+    "effects": [
+     {
+      "type": "recovery_bonus",
+      "applies_to": "target",
+      "formula": "trigger_damage"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Kindled Mark",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "name": "The Action Cannot Stay Small: 4d10 more healing",
+    "activation": {
+     "economy": "reaction",
+     "trigger": null,
+     "trigger_events": [
+      {
+       "includes_self": true,
+       "kind": "healed",
+       "requires_mark": "Kindled Mark"
+      }
+     ],
+     "trigger_reading": null
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 9
+      }
+     ]
+    ],
+    "once": "scene",
+    "once_group": "tianxia.talent.yang.sovereign_completion_arts#the_action_cannot_stay_small",
+    "range": {
+     "kind": "feet",
+     "feet": 90
+    },
+    "effects": [
+     {
+      "type": "recovery_bonus",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 10
+      }
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Kindled Mark",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.yang.sovereign_yang_incarnation_sovereign_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": 60,
+    "hover": true,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "duration": "one_minute"
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "damage_types": [
+     "fire",
+     "radiant"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "sovereign_yang_incarnation",
+    "free_use": [
+     {
+      "of": [
+       "Kindle the Rising"
+      ],
+      "once": "turn"
+     }
+    ],
+    "duration": "one_minute",
+    "rule": {
+     "mark_limit": {
+      "marks": [
+       "kindled mark",
+       "overkindled mark",
+       "rising mark"
+      ],
+      "plus": "pb"
+     },
+     "used_twice": [
+      "TAL_YANG_SPENDING_A_RISING_MARK"
+     ]
+    }
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "YANG_BASE_RISING_THREAD#rising_thread"
+    ],
+    "while": "sovereign_yang_incarnation",
+    "strike": {
+     "dice": [
+      6,
+      10
+     ],
+     "effects": [
+      {
+       "type": "ignore_resistance",
+       "applies_to": "target",
+       "damage_types": [
+        "fire",
+        "radiant",
+        "force"
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.yang.summer_pressure_no_shelter_for_stagnation": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "on": "self",
+    "mark": "Kindled Mark",
+    "effects": [
+     {
+      "type": "light",
+      "applies_to": "self",
+      "light": "RADIANCE_BASE_GLOW",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "cause": "TAL_YANG_OVERKINDLED_RESPONSES#overheat_force",
+    "subject": "unmoved",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "fire",
+       "radiant"
+      ],
+      "formula": "pb"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "cause": "TAL_YANG_OVERKINDLED_RESPONSES#overcommit_step",
+    "subject": "unmoved",
+    "effects": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -10,
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.yang.the_completed_action_beneath_heaven": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": null,
+   "classification": {
+    "kinds": [
+     "technique_used"
+    ]
+   },
+   "trigger_events": [
+    {
+     "kind": "creature_acts",
+     "range_ft": 120,
+     "economies": [
+      "ACTION"
+     ]
+    }
+   ],
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 15,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_week",
+  "range": {
+   "feet": 120,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "Empower an ally",
+    "who": "ally",
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "completed_action",
+      "applies_to": "target",
+      "expires_on": "END_OF_CURRENT_TURN",
+      "condition_data": {
+       "rule": {
+        "highest_dice": true,
+        "ignores_resistance": true
+       },
+       "label": "Its dice show their highest number and ignore Resistance"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Overcomplete an enemy",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "fire",
+         "radiant",
+         "force"
+        ],
+        "dice": {
+         "count": 18,
+         "sides": 10
+        }
+       },
+       {
+        "type": "condition",
+        "condition": "stunned",
+        "applies_to": "target",
+        "expires_on": "END_OF_SOURCE_NEXT_TURN"
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "defensive_only": true,
+        "count": "all"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "subject_relation": "any",
+  "answers": [
+   {
+    "name": "Its extra Move and Action",
+    "activation": {
+     "economy": "no_action",
+     "trigger": null,
+     "trigger_events": null,
+     "trigger_reading": {
+      "kind": "creature_acted",
+      "range_ft": 120,
+      "where": {
+       "subject": "completed_action"
+      }
+     }
+    },
+    "free": true,
+    "effects": [
+     {
+      "type": "remove_condition",
+      "condition": "completed_action",
+      "applies_to": "target"
+     },
+     {
+      "type": "another_action",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#completing_flame_mantle": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "flame_mantle",
+    "label": "Completing Flame Mantle",
+    "duration": "concentration"
+   },
+   {
+    "type": "zone",
+    "profile": {
+     "grappling_owner": 1
+    },
+    "area": {
+     "shape": "emanation",
+     "size_ft": 10,
+     "centered_on_self": true
+    },
+    "follows_owner": true,
+    "triggers": [
+     {
+      "on": [
+       "grappler_start"
+      ],
+      "who": "any",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "attacker",
+        "flat": 0,
+        "formula": "pb+key",
+        "damage_types": [
+         "fire",
+         "radiant"
+        ],
+        "duration": "concentration"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "by": "self",
+    "on": "self",
+    "mark": "Kindled Mark",
+    "while": "flame_mantle",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "ally",
+      "range_ft": 10,
+      "exclude_self": true,
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Kindled Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "enemy",
+    "on": "self",
+    "melee": true,
+    "while": "flame_mantle",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "attacker",
+      "damage_types": [
+       "fire",
+       "radiant"
+      ],
+      "formula": "pb+key"
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_YANG_KINDLED_RESPONSES#complete_force"
+    ],
+    "while": "flame_mantle",
+    "strike": {
+     "effects": [
+      {
+       "type": "declare_damage_type",
+       "applies_to": "self",
+       "damage_types": [
+        "fire",
+        "radiant",
+        "force"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#force_completion": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "Complete Force",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Complete Force"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "extra_cp": 2,
+   "effects": [
+    {
+     "type": "size_gate",
+     "larger_by": 1,
+     "if_larger": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_success": [],
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "direction": "away_ally",
+         "distance_ft": 10,
+         "on": "",
+         "duration": "instant"
+        }
+       ]
+      }
+     ],
+     "otherwise": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "direction": "away_ally",
+       "distance_ft": 10,
+       "on": "",
+       "duration": "instant"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#radiant_overpressure": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "You spend an Overkindled Mark",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Overheat Force",
+    "Overexpose",
+    "Overcommit Step",
+    "Overgrown Recovery",
+    "Overstrain Technique"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "extra_cp": 2,
+   "effects": [
+    {
+     "type": "light",
+     "applies_to": "target",
+     "light": "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#radiant_overpressure",
+     "duration": "until_start_of_next_turn"
+    },
+    {
+     "type": "exposed",
+     "applies_to": "target",
+     "benefits": "invisible",
+     "against": "anyone",
+     "requires_visible_light": true,
+     "light": "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#radiant_overpressure",
+     "duration": "until_start_of_next_turn"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#seal_breaking_warmth": {
+  "activation": {
+   "economy": "no_action",
+   "requirement": null,
+   "trigger": "You spend a Kindled Mark with Complete Resolve or Complete Step"
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [],
+  "modifier": {
+   "targets": [
+    "Complete Resolve",
+    "Complete Step"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "extra_cp": 2,
+   "effects": [
+    {
+     "type": "repeat_save",
+     "applies_to": "target",
+     "conditions": [
+      "restrained",
+      "paralyzed",
+      "stunned",
+      "reaction_denied",
+      "slowed",
+      "speed_reduced",
+      "speed_halved",
+      "speed_zero"
+     ],
+     "count": "1"
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "target",
+     "formula": "pb"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#solar_pursuit": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "until_end_of_your_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Overexpose"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "extra_cp": 2,
+   "effects": [
+    {
+     "type": "exposed",
+     "applies_to": "target",
+     "against": "self",
+     "range_ft": 300,
+     "expires_on": "END_OF_SOURCE_NEXT_TURN"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#twofold_rising": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Kindle Two Creatures",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Kindled Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     },
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "ally",
+      "exclude_first": true,
+      "range_ft": 60,
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Kindled Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Rising Thread and self-apply a Kindled Mark",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ],
+        "damage_types": [
+         "fire",
+         "radiant",
+         "force"
+        ],
+        "formula": "key_ability_modifier"
+       },
+       {
+        "type": "mark",
+        "mark": "Overkindled Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       },
+       {
+        "type": "mark",
+        "mark": "Kindled Mark",
+        "applies_to": "self",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#unfinished_bloom": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "centered_on_self": false,
+   "shape": "sphere",
+   "size_ft": 10
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "type": "menu",
+    "id": "unfinished_bloom",
+    "name": "Unfinished Bloom",
+    "label": "Choose a Bloom",
+    "count": 1,
+    "options": [
+     "Grasping Bloom",
+     "Ripening Bloom"
+    ],
+    "default": [
+     "Grasping Bloom"
+    ],
+    "cast_only": true
+   },
+   {
+    "type": "zone",
+    "distance_ft": 60,
+    "difficult": null,
+    "inside": [],
+    "menu_parts": [
+     {
+      "menu": "unfinished_bloom",
+      "option": "Grasping Bloom",
+      "difficult": "hostile",
+      "triggers": [
+       {
+        "on": [
+         "start"
+        ],
+        "who": "hostile",
+        "name": "Grasping Bloom",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 6
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "radiant",
+           "piercing"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "menu": "unfinished_bloom",
+      "option": "Ripening Bloom",
+      "triggers": [
+       {
+        "on": [
+         "start"
+        ],
+        "who": "ally",
+        "name": "Ripening Bloom",
+        "effects": [
+         {
+          "type": "temp_hp",
+          "applies_to": "target",
+          "formula": "pb"
+         },
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "amount": 5,
+          "duration": "until_start_of_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.yang.yang_domain_court_of_unfinished_noon_domain": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 7,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "centered_on_self": true,
+   "shape": "emanation",
+   "size_ft": 30,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "bf970f467bf77ef1f2d2c13b0a8ae4b0a7d1a6d89b6169ec848aff0af076a8c4": "hostile",
+     "68a1697dad7b81d20fb9fca8f66d6b60da1e1b4e4a5f61a73e2134022a108eed": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "state",
+    "name": "unfinished_noon",
+    "applies_to": "self",
+    "duration": "concentration",
+    "label": "Mark Limit + key modifier; a second Rising Mark each round",
+    "rule": {
+     "mark_limit": {
+      "marks": [
+       "kindled mark",
+       "overkindled mark",
+       "rising mark"
+      ],
+      "plus": "key_ability_modifier"
+     },
+     "used_twice": [
+      "TAL_YANG_SPENDING_A_RISING_MARK"
+     ]
+    }
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "follows_owner": true,
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "requires_mark": "Overkindled Mark",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "damage_types": [
+         "fire",
+         "radiant"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "ally",
+    "by_within_ft": 30,
+    "to": "actor",
+    "while": "unfinished_noon",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Kindled Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "version.yang.gentle_sun": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "by": "self",
+    "on": "ally",
+    "subject": "bloodied",
+    "mark": "Kindled Mark",
+    "effects": [
+     {
+      "type": "extend_mark",
+      "mark": "Kindled Mark",
+      "turns": 1
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "YANG_BASE_RISING_THREAD#rising_thread"
+    ],
+    "rows": {
+     "damage": {
+      "for_kind": {
+       "half": true,
+       "subject": "not enemy"
+      }
+     },
+     "extra_damage": {
+      "for_kind": {
+       "half": true,
+       "subject": "not enemy"
+      }
+     }
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.yang.kindle_the_wounded_breath_bonus_action_60_ft_2_cp_1_sr_per_ally"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.yang.relentless_summer": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.yang.core_noon_supremacy#summer_orders_the_seed"
+    ],
+    "set": {
+     "duration": {
+      "kind": "days",
+      "amount": 7,
+      "concentration": false
+     }
+    }
+   }
+  ],
+  "version": {
+   "brings": {
+    "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#unfinished_bloom": 5
+   }
+  }
+ },
+ "version.yang.revealing_noon": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "by": "self",
+    "mark": "Kindled Mark",
+    "effects": [
+     {
+      "type": "light",
+      "applies_to": "self",
+      "duration": "until_end_of_turn"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "by": "self",
+    "mark": "Overkindled Mark",
+    "effects": [
+     {
+      "type": "light",
+      "applies_to": "self",
+      "duration": "until_end_of_turn"
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_YANG_OVERKINDLED_RESPONSES#overexpose",
+     "TAL_YANG_OVERBRIGHT_TRAIL"
+    ],
+    "change": {
+     "match": {
+      "type": "exposed"
+     },
+     "set": {
+      "duration": "until_end_of_next_turn",
+      "expires_on": "END_OF_SOURCE_NEXT_TURN"
+     }
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "TAL_YANG_OVERBRIGHT_TRAIL"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.yang.unforgiving_noon": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "by": "self",
+    "on": "enemy",
+    "mark": "Overkindled Mark",
+    "subject": "pressed_us",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "fire",
+       "radiant"
+      ],
+      "owner_chooses_type": true,
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_YANG_KINDLED_RESPONSES#complete_step",
+     "tianxia.talent.yang.summer_pressure_no_shelter_for_stagnation",
+     "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#unfinished_bloom",
+     "tianxia.talent.yang.core_noon_supremacy#life_refuses_closure",
+     "tianxia.talent.yang.sovereign_completion_arts#dawn_commands_the_fallen_breath",
+     "tianxia.talent.yang.core_noon_supremacy#the_action_becomes_more_real"
+    ],
+    "rows": {
+     "speed": {
+      "no_disengage": true
+     }
+    }
+   }
+  ],
+  "version": {}
+ }
+}

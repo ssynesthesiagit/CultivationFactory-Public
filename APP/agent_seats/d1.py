@@ -19,7 +19,7 @@ def finite_number(value, minimum, maximum=None):
     return value
 
 
-# Same wording as tools/d1/d1_server.py, sent by the client when the owner's
+# Sent by the client when the owner's
 # local AI app (protocol "local-app") hosts d1 and expects named questions.
 INSTRUCTIONS = ("Choose the offered combat plan, follow-up, or reaction that best helps this fighter's team. "
                 "Use only what the fighter perceives. Respect costs and fighting style. "

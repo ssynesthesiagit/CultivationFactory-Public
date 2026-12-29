@@ -11,7 +11,6 @@ from combat.factory_compiler import _does_something, compile_character
 from combat.gate2_engine import Gate2Engine
 from combat.gate4_context import build_decision_context
 from combat.gate4_policy import PolicyLibrary
-from combat.on_hit_data import seal_on_hit
 from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,9 +26,9 @@ def test_does_something_reads_through_deliveries_and_ignores_text():
     assert _does_something([{"type": "attack", "on_hit": [{"type": "damage", "dice": {"count": 1, "sides": 6}}]}])
     assert _does_something([{"type": "temp_hp", "flat": 5}])
     # A later trigger counts only when combat registers it (a "when you hit" bonus, a resource or mark watch).
-    hit = {"type": "extra_damage", "deferred": True,
+    hit = {"type": "extra_damage", "on_hit_bonus": {"trigger": "hit", "limit": "once_per_turn", "bound": False,
+           "named": False, "clause": " a creature", "attach_to_attack": True}, "deferred": True,
            "evidence": "Once per turn when you hit a creature, deal 1d6 extra damage"}
-    seal_on_hit({"hit": hit})
     assert _does_something([hit])
     assert not _does_something([{"type": "condition", "deferred": True, "evidence": "When it drops to 0 HP, it is frightened"}])
 

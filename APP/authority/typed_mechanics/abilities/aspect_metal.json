@@ -1,0 +1,4313 @@
+{
+ "METAL_BASE_MAGNET_HAND": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "As an Action",
+    "effects": [
+     {
+      "type": "displace_object",
+      "name": "Magnet Hand",
+      "distance_ft": 15,
+      "within_ft": 30,
+      "size": "small",
+      "materials": [
+       "iron",
+       "steel",
+       "mithral",
+       "adamantine",
+       "metal"
+      ]
+     }
+    ]
+   },
+   {
+    "label": "As a Bonus Action",
+    "effects": [
+     {
+      "type": "displace_object",
+      "name": "Magnet Hand",
+      "distance_ft": 15,
+      "within_ft": 30,
+      "size": "small",
+      "materials": [
+       "iron",
+       "steel",
+       "mithral",
+       "adamantine",
+       "metal"
+      ]
+     }
+    ],
+    "economy": "bonus_action"
+   }
+  ]
+ },
+ "METAL_BASE_METAL_APPRAISAL": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "effects": []
+ },
+ "METAL_BASE_METAL_QI_AWAKENING": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "effects": []
+ },
+ "METAL_BASE_SHARPEN": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "chosen_weapon",
+    "held": true,
+    "effects": [
+     {
+      "type": "state",
+      "name": "sharpen",
+      "label": "Sharpen",
+      "applies_to": "self",
+      "duration": "one_minute"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "on": "enemy",
+    "while": "sharpen",
+    "limit": "once_per_turn",
+    "weapon_of": "sharpen",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "slashing",
+       "piercing"
+      ],
+      "formula": "pb"
+     }
+    ]
+   }
+  ]
+ },
+ "METAL_BASE_WEIGHT": {
+  "activation": {
+   "economy": "bonus_action",
+   "needs_target": "in_metal"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "a metal-armored enemy"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "flat": 5,
+      "distance_ft": 5,
+      "direction": "away"
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -5,
+      "damage_types": [],
+      "duration": "until_end_of_turn"
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "options": [
+   {
+    "label": "Push 5 feet (Bonus Action)",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "flat": 5,
+        "distance_ft": 5,
+        "direction": "away"
+       },
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -5,
+        "damage_types": [],
+        "duration": "until_end_of_turn"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
+   {
+    "label": "Pull 5 feet (Bonus Action)",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "flat": 5,
+        "distance_ft": 5,
+        "direction": "toward"
+       },
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -5,
+        "damage_types": [],
+        "duration": "until_end_of_turn"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
+   {
+    "label": "Push 5 feet (Action)",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "flat": 5,
+        "distance_ft": 5,
+        "direction": "away"
+       },
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -5,
+        "damage_types": [],
+        "duration": "until_end_of_turn"
+       }
+      ],
+      "on_success": []
+     }
+    ],
+    "economy": "action"
+   },
+   {
+    "label": "Pull 5 feet (Action)",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "flat": 5,
+        "distance_ft": 5,
+        "direction": "toward"
+       },
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -5,
+        "damage_types": [],
+        "duration": "until_end_of_turn"
+       }
+      ],
+      "on_success": []
+     }
+    ],
+    "economy": "action"
+   }
+  ]
+ },
+ "TAL_METAL_NEEDLE_FLICK": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature or object"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "object_target": "any",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "dice": {
+       "count": 1,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "damage_types": [
+       "piercing",
+       "slashing"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ],
+      "formula": "key_ability_modifier"
+     }
+    ],
+    "on_miss": [],
+    "bonus_if_target": {
+     "state": "in_metal",
+     "bonus": 1
+    }
+   }
+  ]
+ },
+ "TAL_METAL_ORE_SENSE_BREATH": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.metal.conductor_s_palm_reaction_1_cp": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A melee metal weapon attack misses you, or a metal projectile hits you",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "hit",
+     "ranged_only": true,
+     "where": {
+      "with": [
+       "metal"
+      ]
+     }
+    },
+    {
+     "kind": "missed",
+     "melee_only": true,
+     "where": {
+      "with": [
+       "metal"
+      ]
+     }
+    }
+   ],
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "Catch the projectile",
+    "answers": [
+     "hit"
+    ],
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "self",
+      "dice": {
+       "count": 1,
+       "sides": 10
+      },
+      "formula": "key+cl",
+      "on": "reduce the triggering damage"
+     }
+    ]
+   },
+   {
+    "label": "Turn the blow",
+    "answers": [
+     "missed"
+    ],
+    "effects": [
+     {
+      "type": "redirect_miss",
+      "range_ft": 5
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.metal.control_magnetism_resonance_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.metal.control_magnetism_resonance_arts#armor_splitting_cut": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "On hit",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "own_hit"
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ignore_resistance",
+    "applies_to": "target",
+    "damage_types": [
+     "slashing",
+     "piercing"
+    ]
+   },
+   {
+    "type": "extra_damage",
+    "applies_to": "target",
+    "dice": {
+     "count": 3,
+     "count_formula": null,
+     "sides": 6,
+     "bonus": null,
+     "bonus_formula": null
+    },
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "slashing"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "on_hit_bonus": null
+   },
+   {
+    "type": "choose_effects",
+    "name": "Armor-Splitting Cut",
+    "count": 1,
+    "result": "is cut",
+    "options": [
+     {
+      "label": "Crack worn armor or shield: -2 AC until repaired",
+      "effects": [
+       {
+        "type": "ac_bonus",
+        "applies_to": "target",
+        "flat": -2,
+        "duration": "until_removed"
+       }
+      ]
+     },
+     {
+      "label": "Natural armor or Barrier: -2 AC until the end of your next turn",
+      "effects": [
+       {
+        "type": "ac_bonus",
+        "applies_to": "target",
+        "flat": -2,
+        "duration": "until_end_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.metal.control_magnetism_resonance_arts#bell_metal_counter": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "when you are attacked in melee",
+   "trigger_events": [
+    {
+     "kind": "missed",
+     "melee_only": true
+    },
+    {
+     "kind": "hit",
+     "melee_only": true
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 10,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "2f3ed0d9af69d9bb3a6a275a180d101702eef63028b6d9a660ebe54064ba7b92": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "self",
+    "dice": {
+     "count": 2,
+     "sides": 8
+    },
+    "formula": "key_ability_modifier",
+    "on": "reduce the triggering damage"
+   },
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "thunder"
+      ],
+      "dice": {
+       "count": 3,
+       "sides": 6
+      },
+      "duration": "instant"
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "flat": 10,
+      "distance_ft": 10,
+      "direction": "away"
+     }
+    ],
+    "on_success": [],
+    "applies_to": "enemies_in_area"
+   }
+  ]
+ },
+ "tianxia.talent.metal.control_magnetism_resonance_arts#iron_filings_cloud": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 15,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "28154800e0d9f2bf8cae64a087aa0046fff072c72c22fdb428b122b5570d0323": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "slashing"
+          ],
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "duration": "instant"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target",
+          "duration": "instant"
+         }
+        ],
+        "applies_to": "enemies_in_area"
+       },
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "halved": true,
+        "expires_on": "START_OF_TARGET_NEXT_TURN"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.metal.control_magnetism_resonance_arts#magnet_step": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Move Toward",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 30,
+      "on": "",
+      "duration": "instant",
+      "no_opportunity_attacks": true
+     }
+    ]
+   },
+   {
+    "label": "Move Away",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 30,
+      "on": "",
+      "duration": "instant",
+      "no_opportunity_attacks": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.metal.control_magnetism_resonance_arts#meridian_nail": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 8,
+       "bonus_formula": "key_ability_modifier"
+      },
+      "damage_types": [
+       "piercing"
+      ]
+     },
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "meridian_nail",
+        "applies_to": "target",
+        "condition_data": {
+         "label": "Meridian Nail: Speed 0, no flying or teleporting until it is pulled out",
+         "rule": {
+          "speed_zero": true,
+          "flight_disabled": true,
+          "no_teleport": true
+         }
+        },
+        "duration": "until_removed"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
+   {
+    "type": "bearer_action",
+    "state": "meridian_nail",
+    "economy": "bonus_action",
+    "name": "Pull the Meridian Nail out (1d8 Piercing)",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "meridian_nail"
+     },
+     {
+      "type": "damage",
+      "applies_to": "self",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "damage_types": [
+       "piercing"
+      ]
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One creature"
+  }
+ },
+ "tianxia.talent.metal.control_magnetism_resonance_arts#ore_root_snare": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 15,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "608ef8c0d648ed2b0d0184e5d000a7ee62a83066f69efd140a6a3f301f2f826e": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "piercing"
+      ],
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "restrained",
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      }
+     }
+    ],
+    "on_success": [],
+    "applies_to": "enemies_in_area"
+   }
+  ]
+ },
+ "tianxia.talent.metal.core_metal_supremacy": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.metal.core_metal_supremacy#command_the_hidden_blade": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "damage_types": [
+       "slashing",
+       "piercing"
+      ],
+      "formula": "key_ability_modifier"
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "answers": [
+   {
+    "name": "Command the Hidden Blade: Intercept",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 4
+      }
+     ]
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "activation": {
+     "economy": "reaction",
+     "trigger": "When a metal weapon hits you or an ally",
+     "trigger_events": null,
+     "trigger_qualifiers": null,
+     "modifies": null,
+     "trigger_reading": [
+      {
+       "kind": "hit",
+       "where": {
+        "with": [
+         "metal"
+        ]
+       }
+      },
+      {
+       "kind": "ally_hit",
+       "range_ft": 60,
+       "where": {
+        "with": [
+         "metal"
+        ]
+       }
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "attacker",
+      "on_fail": [
+       {
+        "type": "negate_attack"
+       },
+       {
+        "type": "redirect_miss",
+        "from_attacker_ft": 10
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.metal.core_metal_supremacy#dissonant_bell_break": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "sphere",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "4418a6b666831ba74a4ee3194b9beca0df174baf700647a3ddfedd5128bd2559": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "dice": {
+       "count": 7,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "damage_types": [
+       "thunder"
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "enemies_in_area",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "stunned",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_end_of_your_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ],
+    "applies_to": "enemies_in_area"
+   }
+  ]
+ },
+ "tianxia.talent.metal.core_metal_supremacy#iron_sand_river": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 90,
+   "centered_on_self": false,
+   "width_ft": 10,
+   "surface_translation": {
+    "max_ft": 30,
+    "ai_preference": "hostiles"
+   },
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "662d2ef90767e82011b3d588d39ce4124dea6dc48b47fda61e13719b73b950b5": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "slashing"
+          ],
+          "dice": {
+           "count": 6,
+           "sides": 8
+          },
+          "duration": "instant"
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "flat": 20,
+          "distance_ft": 20,
+          "direction": "away"
+         }
+        ],
+        "on_success": [],
+        "applies_to": "enemies_in_area"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.metal.core_metal_supremacy#loadstone_prison": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "needs_target": "size Huge"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "ongoing",
+      "applies_to": "target",
+      "condition": "restrained",
+      "duration": "concentration",
+      "turn_start_effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "bludgeoning"
+        ],
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "duration": "instant"
+       }
+      ]
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "flat": 15,
+      "distance_ft": 15,
+      "direction": "toward"
+     }
+    ],
+    "on_success": [],
+    "applies_to": "target",
+    "disadvantage_if_state": "in_metal"
+   }
+  ],
+  "target": {
+   "text": "a Huge or smaller creature"
+  }
+ },
+ "tianxia.talent.metal.core_metal_supremacy#metal_body_formation": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "size_ft": 30,
+   "shape": "emanation",
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "963fde3f9390c2b4e816443ed023193c8136aec02caf6808636a13e170068a2c": "allies",
+     "1feb95f7b006ea59125a41e2e8ddfb64100079df46ec7b2a3c5a63ead375da44": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 2,
+    "damage_types": [],
+    "duration": "concentration"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "allies_in_area",
+    "flat": 2,
+    "damage_types": [],
+    "duration": "concentration"
+   },
+   {
+    "type": "extra_damage",
+    "applies_to": "self",
+    "damage_types": [
+     "slashing",
+     "piercing"
+    ],
+    "deferred": true,
+    "duration": "concentration",
+    "formula": "pb",
+    "on_hit_bonus": {
+     "attach_to_attack": true,
+     "bound": false,
+     "clause": " with a weapon",
+     "named": false,
+     "trigger": "hit",
+     "limit": null
+    }
+   },
+   {
+    "type": "extra_damage",
+    "applies_to": "allies_in_area",
+    "damage_types": [
+     "slashing",
+     "piercing"
+    ],
+    "deferred": true,
+    "duration": "concentration",
+    "formula": "pb",
+    "on_hit_bonus": {
+     "attach_to_attack": true,
+     "bound": false,
+     "clause": " with a weapon",
+     "named": false,
+     "trigger": "hit",
+     "limit": null
+    }
+   },
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "on": [
+       "enter"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "slashing"
+          ],
+          "dice": {
+           "count": 3,
+           "sides": 6
+          },
+          "duration": "instant"
+         }
+        ],
+        "on_success": [],
+        "applies_to": "enemies_in_area"
+       }
+      ]
+     }
+    ],
+    "move_through": {
+     "min_ft": 5,
+     "inclusive": true,
+     "who": "hostile",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "slashing"
+         ],
+         "dice": {
+          "count": 3,
+          "sides": 6
+         },
+         "duration": "instant"
+        }
+       ],
+       "on_success": [],
+       "applies_to": "enemies_in_area"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.metal.core_metal_supremacy#thousand_edge_rain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 25,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "35f886312be418175022eac0e70bf83971e5e5d35a7ee0fdbcc1c7ba134e0279": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "rider_choose_area_recipients"
+   },
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "dice": {
+       "count": 8,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "damage_types": [
+       "piercing",
+       "slashing"
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "creatures_in_area",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.metal.core_metal_supremacy#white_tiger_severance": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "line",
+   "size_ft": 60,
+   "width_ft": 5,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "39c31eaaa15e5599c2e6ce322aa535b75a358ee4f7b8cdac081ce5f2a7c477c1": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "creatures_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "below_half"
+      ],
+      "effects": [
+       {
+        "type": "suppress_resistance",
+        "applies_to": "target",
+        "damage_types": [
+         "slashing"
+        ],
+        "duration": "until_start_of_your_next_turn"
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "damage_types": [
+         "slashing"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 9,
+       "sides": 8
+      },
+      "damage_types": [
+       "slashing"
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.metal.forbidden_metal_iron_stain_gm_permission_required": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.metal.forbidden_metal_iron_stain_gm_permission_required#corpse_iron_tracking_nail": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Corpse-Iron",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_end_of_scene"
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "aspects": [
+     "tianxia.aspect.metal"
+    ],
+    "mark": "Corpse-Iron",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "damage_types": [
+       "necrotic"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.metal.forbidden_metal_iron_stain_gm_permission_required#dantian_iron_seal": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 24
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "choose_effects",
+      "name": "Dantian Iron Seal",
+      "count": 1,
+      "options": [
+       {
+        "label": "Suppress one Aspect",
+        "effects": [
+         {
+          "type": "suppress_system",
+          "applies_to": "target",
+          "of": [
+           "aspect"
+          ],
+          "duration": {
+           "kind": "hours",
+           "amount": 24
+          }
+         }
+        ]
+       },
+       {
+        "label": "Halve its Cultivation Point recovery",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "dantian_sealed",
+          "applies_to": "target",
+          "condition_data": {
+           "label": "Dantian sealed: it regains half the Cultivation Points",
+           "rule": {
+            "cp_regain": {
+             "half": true
+            }
+           }
+          },
+          "duration": {
+           "kind": "hours",
+           "amount": 24
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "target": {
+   "kind": "enemy",
+   "text": "One creature"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.metal.forbidden_metal_iron_stain_gm_permission_required#living_meridian_nail": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "meridian_nail",
+      "applies_to": "target",
+      "condition_data": {
+       "label": "Living Meridian Nail: cannot spend CP",
+       "rule": {
+        "no_cp_spend": true
+       }
+      },
+      "duration": "until_removed"
+     },
+     {
+      "type": "escape_option",
+      "guards": [
+       "meridian_nail"
+      ],
+      "kind": "save",
+      "abilities": [
+       "CON"
+      ],
+      "name": "Living Meridian Nail"
+     }
+    ],
+    "on_success": []
+   },
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "condition": "meridian_nail",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 6
+      },
+      "damage_types": [
+       "piercing"
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.metal.forbidden_metal_iron_stain_gm_permission_required#soul_cage_bell": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.metal.iron_bone_internal_method_hundred_needles_fan": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.metal.iron_bone_internal_method_hundred_needles_fan#hundred_needles_fan": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "centered_on_self": false,
+   "shape": "cone",
+   "size_ft": 30,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "629c7662dc2b25b337436715eefedcf001cd1c7575ed520ea62c5d02742212f0": "hostile",
+     "42713ba8f0a495f07f214d323c285a424ff0138ea9fe85ef6329117da31208be": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Formed metal",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "creatures_in_area",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 8
+        },
+        "damage_types": [
+         "piercing"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          4,
+          8
+         ],
+         [
+          10,
+          14,
+          6,
+          8
+         ],
+         [
+          15,
+          40,
+          8,
+          8
+         ]
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Scatter real needles, coins or filings",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "creatures_in_area",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 8
+        },
+        "damage_types": [
+         "piercing"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          4,
+          8
+         ],
+         [
+          10,
+          14,
+          6,
+          8
+         ],
+         [
+          15,
+          40,
+          8,
+          8
+         ]
+        ],
+        "formula": "pb"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.metal.iron_bone_internal_method_hundred_needles_fan#iron_bone_internal_method": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 2,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "concentration"
+   },
+   {
+    "type": "condition",
+    "condition": "iron_bone_internal_method",
+    "applies_to": "self",
+    "duration": "concentration",
+    "condition_data": {
+     "label": "Iron-Bone Internal Method: Resistance to nonmagical Bludgeoning, Piercing and Slashing damage",
+     "rule": {
+      "damage_resistance_rules": [
+       {
+        "kind": "resistance",
+        "damage_types": [
+         "BLUDGEONING",
+         "PIERCING",
+         "SLASHING"
+        ],
+        "mundane_only": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "saving throws against forced movement and Poison",
+    "duration": "concentration",
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [
+      "forced_movement",
+      "poisoned",
+      "damage:poison"
+     ],
+     "abilities": [],
+     "preview": {
+      "kind": "save",
+      "group": "saving throws against forced movement or Poison"
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.metal.iron_skin_moment_reaction_when_hit_1_cp": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "when you are hit by an attack",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "damage_types": [],
+    "duration": "triggering_attack",
+    "flat_by_cl": [
+     [
+      1,
+      9,
+      3
+     ],
+     [
+      10,
+      40,
+      4
+     ]
+    ]
+   },
+   {
+    "type": "damage_modifier",
+    "applies_to": "self",
+    "formula": "pb",
+    "on": "reduce the triggering damage"
+   }
+  ]
+ },
+ "tianxia.talent.metal.loadstone_tug_bonus_action_30_ft_1_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One enemy carrying metal or wearing metal armor"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Pull 15 feet",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "bears_metal"
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "toward",
+          "distance_ft": 15
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Push 15 feet",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "bears_metal"
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "away",
+          "distance_ft": 15
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Wrench its weapon away",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "bears_metal"
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "if_failed_by",
+          "min": 5,
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "disarmed",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.metal.needle_becomes_the_north_pole": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_METAL_NEEDLE_FLICK"
+    ],
+    "attack": {
+     "on_hit": [
+      {
+       "type": "choose_effects",
+       "name": "Drive the Needle",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Lodestone",
+         "costs": [
+          [
+           "cp",
+           5
+          ]
+         ],
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Lodestone",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_turn"
+           }
+          },
+          {
+           "type": "extra_targets",
+           "who": "hostile",
+           "count": 3,
+           "within_ft_of_first": 30,
+           "range_from_user": false,
+           "exclude_first": true,
+           "allow_none": true,
+           "prefer": "all_hostile",
+           "effects": [
+            {
+             "type": "save",
+             "applies_to": "target",
+             "ability": "str",
+             "dc": "technique_save_dc",
+             "disadvantage_if_state": "in_metal",
+             "on_fail": [
+              {
+               "type": "forced_movement",
+               "applies_to": "target",
+               "direction": "toward_mark",
+               "mark": "Lodestone",
+               "mark_within_ft": 30,
+               "distance_ft": 30
+              },
+              {
+               "type": "condition",
+               "applies_to": "target",
+               "condition": "prone",
+               "duration": "until_removed"
+              }
+             ],
+             "on_success": [
+              {
+               "type": "forced_movement",
+               "applies_to": "target",
+               "direction": "toward_mark",
+               "mark": "Lodestone",
+               "mark_within_ft": 30,
+               "distance_ft": 5
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "spend_mark",
+           "mark": "Lodestone",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.metal.ninefold_adamant_body_grounded_juggernaut_apex": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 8,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 0,
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "state",
+    "name": "ninefold_adamant_body",
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing",
+     "poison",
+     "lightning"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 4,
+    "duration": "one_minute"
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "conditions": [
+     "prone",
+     "forced_movement",
+     "bleeding"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "while": "ninefold_adamant_body",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "double_pb",
+      "damage_types": [
+       "slashing",
+       "piercing"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_METAL_NEEDLE_FLICK"
+    ],
+    "while": "ninefold_adamant_body",
+    "strike": {
+     "dice": [
+      5,
+      10
+     ],
+     "damage_types": [
+      "piercing",
+      "slashing"
+     ],
+     "attacks": 2
+    }
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger": "When hit by a melee attack",
+     "trigger_reading": {
+      "kind": "hit",
+      "where": {
+       "while": "ninefold_adamant_body",
+       "melee": true
+      }
+     }
+    },
+    "use_limit": null,
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "attacker",
+      "formula": "pb+key_ability_modifier",
+      "damage_types": [
+       "piercing"
+      ]
+     }
+    ]
+   },
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger": "A critical hit against you",
+     "trigger_reading": {
+      "kind": "hit",
+      "where": {
+       "while": "ninefold_adamant_body",
+       "critical": true
+      }
+     }
+    },
+    "free": true,
+    "use_limit": null,
+    "effects": [
+     {
+      "type": "critical_becomes_normal"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.metal.ring_the_flaw_action_30_ft_0_cp": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "An enemy's armor, weapon, or construct shell"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "disadvantage_if_kind": "construct",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 6
+      },
+      "damage_types": [
+       "thunder"
+      ]
+     },
+     {
+      "type": "ac_bonus",
+      "applies_to": "target",
+      "flat": -2,
+      "duration": "until_start_of_next_turn",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.metal.sovereign_metal_techniques": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.metal.sovereign_metal_techniques#bell_of_shattered_weapons": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 8,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "09dbf4badbbce80682b047a062621f7295c2a09286a0e2a5be9e5a98a0ae98a1": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "recipient_text": "Each enemy in the area makes a Constitution saving throw.",
+    "applies_to": "enemies_in_area",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "dice": {
+       "count": 9,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "damage_types": [
+       "thunder"
+      ]
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       "wielding metal"
+      ],
+      "effects": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "disarmed"
+       }
+      ]
+     },
+     {
+      "type": "lose_concentration",
+      "applies_to": "target"
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.metal.sovereign_metal_techniques#domain_of_ten_thousand_blades": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "fedfbc35ef9741088b70dadb5765518fb3dc3460e744a12cb355c7319ae4050d": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "replace_owned_zones",
+    "mechanic_ids": [
+     "tianxia.talent.metal.sovereign_metal_techniques#domain_of_ten_thousand_blades"
+    ],
+    "domain_expression": true
+   },
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "who": "hostile",
+      "on": [
+       "enter",
+       "start"
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "recipient_text": "When a hostile creature enters the aura for the first time on a turn or starts its turn there, it makes a Dexterity saving throw.",
+        "applies_to": "enemies_in_area",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "dice": {
+           "count": 5,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "damage_types": [
+           "piercing",
+           "slashing"
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "duration": "concentration",
+    "follows_owner": true,
+    "applies_to": "creatures_in_area",
+    "inside": [
+     {
+      "id": "ten_thousand_blades",
+      "who": "hostile",
+      "name": "Domain of Ten Thousand Blades",
+      "rule": {
+       "shield_useless": true
+      },
+      "reading": "Enemies inside gain nothing from their Shields."
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "ten_thousand_blades",
+    "applies_to": "self",
+    "duration": "concentration"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "while_active": [
+   {
+    "name": "Blade Volleys",
+    "state": "ten_thousand_blades",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 3,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 10
+        },
+        "damage_types": [
+         "piercing",
+         "slashing"
+        ]
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.metal.sovereign_metal_techniques#heaven_piercing_nail": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 150
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 12,
+       "sides": 10
+      },
+      "damage_types": [
+       "piercing"
+      ],
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "restrained",
+      "duration": {
+       "kind": "until_removed"
+      }
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "cannot_teleport",
+      "duration": {
+       "kind": "until_removed"
+      }
+     },
+     {
+      "type": "escape_option",
+      "guards": [
+       "restrained",
+       "cannot_teleport"
+      ],
+      "kind": "save",
+      "abilities": [
+       "STR"
+      ],
+      "name": "Heaven-Piercing Nail"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One creature"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.metal.sovereign_metal_techniques#mountain_ore_dictate": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Fortress Wall",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1,
+     "concentration": false
+    },
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "wall": {
+       "blocks_movement": true,
+       "blocks_sight": true,
+       "height_ft": 10,
+       "length_ft": 60,
+       "thick_ft": 5,
+       "material": "metal",
+       "object": {
+        "ac": 18,
+        "hp": "25*cl",
+        "scope": "wall",
+        "immune": [
+         "POISON",
+         "PSYCHIC"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Collapsing Pillars",
+    "area": {
+     "shape": "sphere",
+     "size_ft": 30,
+     "centered_on_self": false,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "35ab0b6c90b5e98692388631cbd405180c3cafa8a4f5d1a82dca2a0f4b0b1f66": "hostile"
+      },
+      "cues": {
+       "enemy": false,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "bludgeoning"
+        ],
+        "dice": {
+         "count": 11,
+         "sides": 10
+        }
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "restrained",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": [],
+      "applies_to": "enemies_in_area"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.metal.sovereign_metal_techniques#white_tiger_killing_star": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "if_bloodied",
+    "applies_to": "target",
+    "before_damage": true,
+    "effects": [
+     {
+      "type": "ignore_resistance",
+      "applies_to": "target",
+      "damage_types": [
+       "slashing",
+       "force"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "slashing",
+       "force"
+      ],
+      "dice": {
+       "count": 13,
+       "sides": 10
+      },
+      "duration": "instant"
+     },
+     {
+      "type": "if_bloodied",
+      "applies_to": "target",
+      "before_damage": true,
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 10
+        },
+        "damage_types": [
+         "slashing",
+         "force"
+        ],
+        "duration": "instant",
+        "on_hit_bonus": null
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "duration": "instant"
+     }
+    ],
+    "applies_to": "target"
+   },
+   {
+    "type": "if_target_state",
+    "states": [
+     "down"
+    ],
+    "effects": [
+     {
+      "type": "reduce_to_zero",
+      "applies_to": "target",
+      "dies": true
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One creature you can see"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.metal.tempered_edge_0_cp_on_weapon_or_metal_hit": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "weapon"
+    ],
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        10,
+        2,
+        8
+       ],
+       [
+        11,
+        40,
+        3,
+        8
+       ]
+      ],
+      "damage_types": [
+       "slashing",
+       "piercing"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "aspects": [
+     "tianxia.aspect.metal"
+    ],
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        10,
+        2,
+        8
+       ],
+       [
+        11,
+        40,
+        3,
+        8
+       ]
+      ],
+      "damage_types": [
+       "slashing",
+       "piercing"
+      ],
+      "on_hit_bonus": null
+     }
+    ],
+    "without": [
+     "weapon"
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.metal.ten_thousand_metal_sovereign_edict": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_week",
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 90,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "8379e0736bb7662fbe157f4ac042e162cb4c1972a7f936157fb81d0e758788ee": "hostile",
+     "09079034f749602aa26c248f6a838c20c17aaacd1b8e420bf3b1e70ad6ef3ed8": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "applies_to": "enemies_in_area",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 15,
+       "sides": 10
+      },
+      "damage_types": [
+       "slashing",
+       "piercing"
+      ]
+     },
+     {
+      "type": "strike_weapon",
+      "applies_to": "target",
+      "effects": []
+     },
+     {
+      "type": "condition",
+      "condition": "disarmed",
+      "applies_to": "target"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "duration": "one_minute"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "allies_in_area",
+    "flat": 3,
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "allies_in_area",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "body_bell_of_iron",
+    "applies_to": "self",
+    "duration": {
+     "kind": "until_end_of_your_next_turn"
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "aspects": [
+     "tianxia.aspect.metal"
+    ],
+    "limit": "once_per_turn",
+    "while": "body_bell_of_iron",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 8
+      },
+      "damage_types": [
+       "slashing",
+       "piercing"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "type": "zone",
+    "applies_to": "self",
+    "zone_spec": {
+     "name": "The Ore Remembers the Mountain",
+     "shape": "sphere",
+     "size_ft": 60,
+     "centered_on_self": true,
+     "difficult": "hostile",
+     "duration": {
+      "kind": "until_end_of_your_next_turn"
+     },
+     "visual": {
+      "material": "metal"
+     },
+     "move_through": {
+      "min_ft": 10,
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "formula": "cl",
+        "damage_types": [
+         "piercing"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "choose_effects",
+    "name": "Regional metal decrees",
+    "count": 3,
+    "allow_decline": true,
+    "options": [
+     {
+      "label": "All Weapons Bow: pull 30 feet",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "count": "any",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 30,
+            "direction": "toward"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "choose_effects",
+            "name": "All Weapons Bow",
+            "count": 1,
+            "options": [
+             {
+              "label": "Moved 5 feet",
+              "effects": [
+               {
+                "type": "forced_movement",
+                "applies_to": "target",
+                "distance_ft": 5,
+                "direction": "away"
+               }
+              ]
+             },
+             {
+              "label": "It keeps its grip and its ground",
+              "effects": []
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "who": "hostile",
+        "range_ft": 5280,
+        "requires_state": [
+         "bears_metal|inside the ore remembers the mountain"
+        ],
+        "sight": false
+       }
+      ]
+     },
+     {
+      "label": "All Weapons Bow: push 30 feet",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "count": "any",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 30,
+            "direction": "away"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "choose_effects",
+            "name": "All Weapons Bow",
+            "count": 1,
+            "options": [
+             {
+              "label": "Moved 5 feet",
+              "effects": [
+               {
+                "type": "forced_movement",
+                "applies_to": "target",
+                "distance_ft": 5,
+                "direction": "away"
+               }
+              ]
+             },
+             {
+              "label": "It keeps its grip and its ground",
+              "effects": []
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "who": "hostile",
+        "range_ft": 5280,
+        "requires_state": [
+         "bears_metal|inside the ore remembers the mountain"
+        ],
+        "sight": false
+       }
+      ]
+     },
+     {
+      "label": "All Weapons Bow: knock Prone",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "count": "any",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "condition",
+            "condition": "prone",
+            "applies_to": "target"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "choose_effects",
+            "name": "All Weapons Bow",
+            "count": 1,
+            "options": [
+             {
+              "label": "Moved 5 feet",
+              "effects": [
+               {
+                "type": "forced_movement",
+                "applies_to": "target",
+                "distance_ft": 5,
+                "direction": "away"
+               }
+              ]
+             },
+             {
+              "label": "It keeps its grip and its ground",
+              "effects": []
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "who": "hostile",
+        "range_ft": 5280,
+        "requires_state": [
+         "bears_metal|inside the ore remembers the mountain"
+        ],
+        "sight": false
+       }
+      ]
+     },
+     {
+      "label": "All Weapons Bow: drop one metal item",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "count": "any",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "drop_item",
+            "applies_to": "target"
+           }
+          ],
+          "on_success": []
+         }
+        ],
+        "who": "hostile",
+        "range_ft": 5280,
+        "requires_state": [
+         "bears_metal|inside the ore remembers the mountain"
+        ],
+        "sight": false
+       }
+      ]
+     },
+     {
+      "label": "The Edge Finds the Gap",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "count": "double_pb",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 8,
+             "sides": 8
+            },
+            "damage_types": [
+             "slashing",
+             "piercing"
+            ]
+           },
+           {
+            "type": "healing_reduction",
+            "amount": "none",
+            "applies_to": "target",
+            "duration": "until_end_of_next_turn"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage"
+           }
+          ]
+         }
+        ],
+        "who": "hostile",
+        "range_ft": 5280,
+        "requires_state": [
+         "bears_metal|armored|armed|kind construct"
+        ]
+       }
+      ]
+     },
+     {
+      "label": "The Bell Names the Flaw: a ward, barrier or formation",
+      "effects": [
+       {
+        "type": "end_areas",
+        "kinds": [
+         "any"
+        ],
+        "hostile": true,
+        "spares_secret": true,
+        "everywhere": true,
+        "one": true,
+        "until": "end_of_your_next_turn",
+        "check": {
+         "name": "Metal Check"
+        },
+        "weaken": true
+       }
+      ]
+     },
+     {
+      "label": "The Bell Names the Flaw: an armor technique or metal defense",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "count": 1,
+        "effects": [
+         {
+          "type": "end_effect",
+          "applies_to": "target",
+          "select": "beneficial",
+          "kinds": [
+           "defense"
+          ],
+          "choose_instance": true,
+          "on_success": "suppress",
+          "until": "actor",
+          "check": {
+           "name": "Metal Check",
+           "default_dc": 15
+          },
+          "on_failure": "suppress"
+         },
+         {
+          "type": "read_creature",
+          "applies_to": "target",
+          "only": [
+           "ac",
+           "resistances"
+          ]
+         }
+        ],
+        "who": "hostile",
+        "range_ft": 5280
+       }
+      ]
+     },
+     {
+      "label": "The Tiger Passes Judgment",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "count": "any",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "wis",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "condition",
+            "condition": "judged",
+            "applies_to": "target",
+            "condition_data": {
+             "label": "No Reactions; Invisibility does not help it against the Tiger",
+             "rule": {
+              "no_reactions": true,
+              "no_benefit_from": [
+               "invisible"
+              ],
+              "against_source": true
+             }
+            },
+            "duration": "until_end_of_next_turn"
+           },
+           {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "on": "its next attack roll",
+            "duration": "until_end_of_next_turn",
+            "roll_target": {
+             "kind": "attack",
+             "next": true
+            }
+           }
+          ],
+          "on_success": [
+           {
+            "type": "condition",
+            "condition": "judged",
+            "applies_to": "target",
+            "condition_data": {
+             "label": "No Reactions",
+             "rule": {
+              "no_reactions": true
+             }
+            },
+            "duration": "until_start_of_its_next_turn"
+           }
+          ]
+         }
+        ],
+        "who": "hostile",
+        "range_ft": 5280,
+        "requires_state": [
+         "bloodied|frightened|armed|armored|inside the ore remembers the mountain"
+        ],
+        "sight": false
+       }
+      ]
+     }
+    ],
+    "applies_to": "self"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.metal.the_tiger_rings_the_bell": {
+  "activation": {
+   "economy": "action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "enemy",
+   "count": 1
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "applies_to": "target",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 30,
+       "sides": 10
+      },
+      "damage_types": [
+       "thunder"
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "if_bloodied",
+    "applies_to": "target",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "exclude_self": true,
+      "count": "any",
+      "prefer": "all",
+      "within_ft_of_first": 60,
+      "effects": [
+       {
+        "type": "chosen_weapon",
+        "effects": [
+         {
+          "type": "roll_modifier",
+          "applies_to": "target",
+          "roll": "damage",
+          "formula": "pb",
+          "consume": "until_expiry",
+          "once_per_turn": "sharpen",
+          "duration": "one_minute"
+         },
+         {
+          "type": "roll_modifier",
+          "applies_to": "target",
+          "roll": "critical",
+          "lowest": 17,
+          "vs": "first",
+          "consume": "until_expiry",
+          "duration": "one_minute"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.metal.white_tiger_glance_bonus_action_30_ft_1_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One Bloodied enemy",
+   "kind": "any_creature"
+  },
+  "effects": [
+   {
+    "type": "if_bloodied",
+    "applies_to": "target",
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "on": "your next Metal or weapon attack against it before the end of this turn",
+      "duration": "until_end_of_turn",
+      "roll_target": {
+       "kind": "attack",
+       "next": true,
+       "preview": {
+        "kind": "attack",
+        "group": "attack"
+       },
+       "vs": true
+      }
+     },
+     {
+      "type": "roll_modifier",
+      "applies_to": "self",
+      "roll": "critical",
+      "consume": "next",
+      "lowest": 19,
+      "duration": "until_end_of_turn",
+      "vs": true
+     }
+    ]
+   }
+  ]
+ },
+ "version.metal.iron_body_only": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_METAL_NEEDLE_FLICK",
+     "tianxia.talent.metal.control_magnetism_resonance_arts#meridian_nail",
+     "tianxia.talent.metal.core_metal_supremacy#command_the_hidden_blade",
+     "tianxia.talent.metal.forbidden_metal_iron_stain_gm_permission_required#living_meridian_nail"
+    ],
+    "at_most_ft": 15
+   },
+   {
+    "of": [
+     "tianxia.talent.metal.iron_bone_internal_method_hundred_needles_fan#iron_bone_internal_method"
+    ],
+    "set": {
+     "min_cl": 5
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.metal.iron_skin_moment_reaction_when_hit_1_cp"
+     ],
+     "from_cl": 1
+    }
+   ],
+   "brings": {
+    "tianxia.talent.metal.iron_bone_internal_method_hundred_needles_fan#iron_bone_internal_method": 1
+   }
+  }
+ },
+ "version.metal.loadstone_vow": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "METAL_BASE_SHARPEN",
+     "TAL_METAL_NEEDLE_FLICK",
+     "tianxia.talent.metal.control_magnetism_resonance_arts#armor_splitting_cut",
+     "tianxia.talent.metal.control_magnetism_resonance_arts#iron_filings_cloud",
+     "tianxia.talent.metal.core_metal_supremacy#command_the_hidden_blade",
+     "tianxia.talent.metal.core_metal_supremacy#iron_sand_river",
+     "tianxia.talent.metal.core_metal_supremacy#metal_body_formation",
+     "tianxia.talent.metal.core_metal_supremacy#thousand_edge_rain",
+     "tianxia.talent.metal.core_metal_supremacy#white_tiger_severance",
+     "tianxia.talent.metal.sovereign_metal_techniques#domain_of_ten_thousand_blades",
+     "tianxia.talent.metal.sovereign_metal_techniques#white_tiger_killing_star",
+     "tianxia.talent.metal.tempered_edge_0_cp_on_weapon_or_metal_hit",
+     "tianxia.talent.metal.ten_thousand_metal_sovereign_edict"
+    ],
+    "damage": {
+     "step": 0,
+     "dice": 0,
+     "types": [
+      "bludgeoning"
+     ]
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.metal.core_metal_supremacy#loadstone_prison",
+     "tianxia.talent.metal.loadstone_tug_bonus_action_30_ft_1_cp"
+    ],
+    "rows": {
+     "forced_movement": {
+      "distance_ft": 30
+     }
+    }
+   },
+   {
+    "of": [
+     "METAL_BASE_MAGNET_HAND"
+    ],
+    "rows": {
+     "displace_object": {
+      "distance_ft": 30
+     }
+    }
+   },
+   {
+    "of": [
+     "METAL_BASE_WEIGHT"
+    ],
+    "rows": {
+     "forced_movement": {
+      "distance_ft": 10
+     }
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.metal.loadstone_tug_bonus_action_30_ft_1_cp"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.metal.needle_ascetic": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_METAL_NEEDLE_FLICK"
+    ],
+    "plus_range_ft": 30
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.metal.sovereign_metal_techniques#mountain_ore_dictate",
+    "tianxia.talent.metal.control_magnetism_resonance_arts#bell_metal_counter",
+    "tianxia.talent.metal.core_metal_supremacy#dissonant_bell_break",
+    "tianxia.talent.metal.sovereign_metal_techniques#bell_of_shattered_weapons",
+    "tianxia.talent.metal.forbidden_metal_iron_stain_gm_permission_required#soul_cage_bell"
+   ],
+   "brings": {
+    "tianxia.talent.metal.iron_bone_internal_method_hundred_needles_fan#hundred_needles_fan": 5
+   }
+  }
+ },
+ "version.metal.ore_root_mine": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "name": "ore_root_mine",
+      "label": "Ore-Root Mine",
+      "applies_to": "self",
+      "duration": "until_removed",
+      "rule": {
+       "cost_plus": {
+        "amount": 1,
+        "aspect": "tianxia.aspect.metal",
+        "while": "not grounded|natural 0 water"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "TAL_METAL_ORE_SENSE_BREATH"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.metal.white_tiger_slaughter": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "subject": "bloodied",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null,
+      "dice": {
+       "count": 1,
+       "sides": 6
+      }
+     }
+    ]
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.metal.iron_skin_moment_reaction_when_hit_1_cp",
+    "tianxia.talent.metal.control_magnetism_resonance_arts#bell_metal_counter",
+    "tianxia.talent.metal.control_magnetism_resonance_arts#ore_root_snare"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.metal.white_tiger_glance_bonus_action_30_ft_1_cp"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

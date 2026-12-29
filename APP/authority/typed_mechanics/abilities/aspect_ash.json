@@ -1,0 +1,3421 @@
+{
+ "ASH_BASE_ASHFALL": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "terrain": [
+    "ash terrain"
+   ],
+   "shape": "sphere",
+   "size_ft": 15,
+   "centered_on_self": false
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "area",
+    "terrain": [
+     "ash terrain"
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Lingering Ashfall",
+    "activation": {
+     "economy": "no_action"
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 2
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "linger_area",
+      "record": "ASH_BASE_ASHFALL"
+     }
+    ]
+   }
+  ]
+ },
+ "ASH_BASE_CINDER_BRAND": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "fire",
+       "necrotic",
+       "psychic"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        19,
+        4,
+        8
+       ],
+       [
+        20,
+        40,
+        5,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Ashen Brand",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      },
+      "rule": {
+       "temp_hp_denied": true,
+       "suppress_hide": true
+      }
+     }
+    ],
+    "on_miss": []
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "ASH_BASE_CINDER_BRAND"
+    ],
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Cinder Brand",
+      "count": 1,
+      "allow_decline": true,
+      "result": "was hit",
+      "options": [
+       {
+        "label": "It regains fewer Hit Points",
+        "effects": [
+         {
+          "type": "healing_reduction",
+          "applies_to": "target",
+          "formula": "double_pb",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Leave a Remnant beside it",
+        "effects": [
+         {
+          "type": "terrain_patch",
+          "applies_to": "target",
+          "name": "Remnant",
+          "terrain": "ash terrain",
+          "at_once": "pb",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          },
+          "within_ft": 5
+         }
+        ]
+       },
+       {
+        "label": "Move a Remnant up to 15 feet",
+        "effects": [
+         {
+          "type": "move_ground",
+          "applies_to": "self",
+          "from": "remnant",
+          "squares": 1,
+          "distance_ft": 15
+         }
+        ]
+       },
+       {
+        "label": "Strip its Temporary Hit Points",
+        "effects": [
+         {
+          "type": "strip_temp_hp",
+          "applies_to": "target",
+          "formula": "double_pb"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "ASH_TAL_ASHEN_BURIAL": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "text": "One creature"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        5,
+        9,
+        3,
+        8
+       ],
+       [
+        10,
+        14,
+        5,
+        8
+       ],
+       [
+        15,
+        40,
+        7,
+        8
+       ]
+      ],
+      "damage_types": [
+       "fire",
+       "necrotic",
+       "psychic"
+      ]
+     },
+     {
+      "type": "rider_repeat_group",
+      "name": "Ashen Burial",
+      "duration": "concentration",
+      "ends_concentration": true,
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "restrained",
+        "applies_to": "target",
+        "duration": "concentration",
+        "repeat_save": {
+         "ability": "STR",
+         "when": "end"
+        }
+       },
+       {
+        "type": "condition",
+        "condition": "smothered",
+        "applies_to": "target",
+        "duration": "concentration"
+       },
+       {
+        "type": "periodic_damage_state",
+        "name": "Ashen Burial damage",
+        "label": "Ashen Burial: damaged at the start of each of its turns",
+        "applies_to": "target",
+        "duration": "concentration",
+        "requires_condition": "restrained",
+        "damage": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            5,
+            9,
+            3,
+            8
+           ],
+           [
+            10,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            7,
+            8
+           ]
+          ],
+          "damage_types": [
+           "fire",
+           "necrotic",
+           "psychic"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -15,
+      "duration": "until_start_of_next_turn",
+      "expires_on": "START_OF_TARGET_NEXT_TURN"
+     }
+    ]
+   }
+  ],
+  "min_cl": 5
+ },
+ "ASH_TAL_CINDER_BURST": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "centered_on_self": false,
+   "shape": "cone",
+   "size_ft": 15,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "8e8b2324c4dd2a0e7f88ed3a1d4cbd1589bacd64de24649294fc90ff9cd37529": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [
+       "fire",
+       "necrotic"
+      ],
+      "dice": {
+       "bonus": null,
+       "bonus_formula": null,
+       "count": 3,
+       "count_formula": null,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        3,
+        6
+       ],
+       [
+        5,
+        9,
+        5,
+        6
+       ],
+       [
+        10,
+        14,
+        7,
+        6
+       ],
+       [
+        15,
+        40,
+        9,
+        6
+       ]
+      ],
+      "distance_ft": 0,
+      "duration": "instant",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "type": "damage"
+     },
+     {
+      "type": "condition",
+      "condition": "smothered",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ],
+    "type": "save"
+   }
+  ]
+ },
+ "ASH_TAL_CREMATION_PRISON": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "text": "One creature"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "damage_types": [
+       "fire"
+      ]
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "damage_types": [
+       "necrotic"
+      ]
+     },
+     {
+      "type": "rider_repeat_group",
+      "name": "Cremation Prison",
+      "duration": "concentration",
+      "ends_concentration": true,
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "restrained",
+        "applies_to": "target",
+        "duration": "concentration",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
+       },
+       {
+        "type": "condition",
+        "condition": "smothered",
+        "applies_to": "target",
+        "duration": "concentration"
+       },
+       {
+        "type": "healing_reduction",
+        "amount": "none",
+        "applies_to": "target",
+        "duration": "concentration",
+        "expires_on": "CONCENTRATION_END"
+       },
+       {
+        "type": "periodic_damage_state",
+        "name": "Cremation Prison damage",
+        "label": "Cremation Prison: damaged at the start of each of its turns",
+        "applies_to": "target",
+        "duration": "concentration",
+        "requires_condition": "restrained",
+        "damage": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "fire"
+          ]
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "necrotic"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "damage_types": [
+       "fire",
+       "necrotic"
+      ]
+     },
+     {
+      "type": "condition",
+      "condition": "smothered",
+      "applies_to": "target",
+      "expires_on": "START_OF_TARGET_NEXT_TURN"
+     }
+    ]
+   }
+  ],
+  "min_cl": 10
+ },
+ "ASH_TAL_RUINOUS_ASH": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "applies_to": "target",
+    "on_hit": [
+     {
+      "type": "if_creature_kind",
+      "kinds": [
+       "construct"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "fire",
+         "necrotic"
+        ],
+        "dice": {
+         "count": 6,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          5,
+          9,
+          6,
+          8
+         ],
+         [
+          10,
+          14,
+          8,
+          8
+         ],
+         [
+          15,
+          40,
+          10,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "if_dropped_by_attack",
+        "effects": [
+         {
+          "type": "terrain_patch",
+          "applies_to": "target",
+          "name": "Remnant",
+          "terrain": "ash terrain",
+          "at_once": "pb",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          },
+          "two_if_large": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "object_damage",
+      "attack_roll": false,
+      "dice": {
+       "count": 6,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        5,
+        9,
+        6,
+        8
+       ],
+       [
+        10,
+        14,
+        8,
+        8
+       ],
+       [
+        15,
+        40,
+        10,
+        8
+       ]
+      ],
+      "damage_types": [
+       "fire",
+       "necrotic"
+      ],
+      "multiplier": 2,
+      "ignore_threshold": true,
+      "multiplier_for": [
+       [
+        "wood"
+       ],
+       [
+        "cloth"
+       ],
+       [
+        "paper"
+       ],
+       [
+        "stone",
+        "fragile"
+       ],
+       [
+        "structure",
+        "burned"
+       ]
+      ],
+      "on_destroy": {
+       "ground": {
+        "type": "terrain_patch",
+        "applies_to": "self",
+        "name": "Remnant",
+        "terrain": "ash terrain",
+        "at_once": "pb",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "two_if_large": true
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.ash.an_empty_shape_in_the_soot": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An attack hits you in Ash Terrain.",
+   "trigger_reading": [
+    {
+     "kind": "hit",
+     "where": {
+      "self": [
+       "inside ash terrain",
+       "near 60 remnant"
+      ]
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "negate_attack"
+   },
+   {
+    "type": "teleport",
+    "applies_to": "self",
+    "distance_ft": 60,
+    "where": "remnant"
+   },
+   {
+    "type": "change_ground",
+    "from": "remnant",
+    "squares": 1,
+    "near_ft": 60
+   },
+   {
+    "type": "zone",
+    "name": "Remnant",
+    "placed_at": "departure",
+    "area": {
+     "shape": "cube",
+     "size_ft": 5
+    },
+    "terrain": [
+     "ash terrain"
+    ],
+    "at_once": "pb",
+    "duration": "one_minute"
+   },
+   {
+    "type": "if_marked",
+    "mark": "Ashen Brand",
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "smothered",
+      "applies_to": "target",
+      "duration": "until_end_of_its_next_turn"
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.ash.ash_clone": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 5,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 30,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "summon"
+   },
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "watcher": "any_creature",
+    "own_summon": "ash_clone",
+    "effects": [
+     {
+      "type": "terrain_patch",
+      "applies_to": "target",
+      "name": "Final Collapse",
+      "terrain": "ash terrain",
+      "radius_ft": 15,
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     },
+     {
+      "type": "extra_targets",
+      "who": "any",
+      "count": "any",
+      "within_ft_of_first": 15,
+      "exclude_first": true,
+      "sight": false,
+      "choose": false,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 4,
+           "sides": 8
+          },
+          "damage_types": [
+           "fire",
+           "necrotic"
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "min_cl": 10
+ },
+ "tianxia.talent.ash.ash_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 4,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "cinder_form_capabilities",
+    "applies_to": "self",
+    "duration": "concentration",
+    "condition_data": {
+     "fly_speed_ft": 40,
+     "flight_hover": true,
+     "rule": {
+      "damage_resistance_rules": [
+       {
+        "kind": "resistance",
+        "damage_types": [
+         "BLUDGEONING",
+         "PIERCING",
+         "SLASHING"
+        ],
+        "mundane_only": false
+       },
+       {
+        "kind": "resistance",
+        "damage_types": [
+         "FIRE",
+         "NECROTIC"
+        ]
+       }
+      ]
+     },
+     "label": "Fly 40 feet and Hover; Resistance to Bludgeoning, Piercing, Slashing, Fire and Necrotic damage"
+    }
+   },
+   {
+    "type": "creature_passage",
+    "applies_to": "self",
+    "no_oa": false,
+    "duration": "concentration"
+   },
+   {
+    "type": "state",
+    "name": "ash_form",
+    "applies_to": "self",
+    "duration": "concentration"
+   },
+   {
+    "type": "on_event",
+    "event": "passed_through",
+    "by": "self",
+    "on": "enemy",
+    "limit": "once_per_turn",
+    "while": "ash_form",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 6
+      },
+      "damage_types": [
+       "fire",
+       "necrotic"
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Ashen Brand",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      },
+      "rule": {
+       "temp_hp_denied": true,
+       "suppress_hide": true
+      }
+     }
+    ]
+   }
+  ],
+  "min_cl": 5
+ },
+ "tianxia.talent.ash.ash_sovereign_incarnation": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 14,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "fire"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "type": "immunity",
+    "damage_types": [
+     "necrotic"
+    ]
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute",
+    "conditions": [
+     "smothered"
+    ]
+   },
+   {
+    "type": "condition",
+    "condition": "cinder_form_capabilities",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "condition_data": {
+     "fly_speed_ft": 60,
+     "flight_hover": true,
+     "rule": {
+      "damage_resistance_rules": [
+       {
+        "kind": "resistance",
+        "except_damage_types": [
+         "FORCE",
+         "RADIANT"
+        ]
+       }
+      ]
+     },
+     "label": "Fly 60 feet and Hover; Resistance to all damage except Force and Radiant"
+    }
+   },
+   {
+    "type": "state",
+    "name": "ash_sovereign_incarnation",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "free_use": [
+     {
+      "of": [
+       "Ashen Step"
+      ],
+      "once": "turn",
+      "keep_economy": true,
+      "costless": true
+     }
+    ],
+    "range_for": {
+     "tianxia.talent.ash.ashen_step": 60
+    }
+   },
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": 60,
+    "hover": true,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "acid",
+     "bludgeoning",
+     "cold",
+     "lightning",
+     "piercing",
+     "poison",
+     "psychic",
+     "slashing",
+     "thunder"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "creature_passage",
+    "applies_to": "self",
+    "no_oa": false,
+    "duration": "one_minute"
+   }
+  ],
+  "min_cl": 15,
+  "tags": [
+   "Nascent Soul"
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "ASH_BASE_CINDER_BRAND"
+    ],
+    "while": "ash_sovereign_incarnation",
+    "strike": {
+     "dice": [
+      6,
+      10
+     ],
+     "on_hit": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "smothered",
+       "duration": "until_start_of_next_turn",
+       "expires_on": "START_OF_TARGET_NEXT_TURN"
+      },
+      {
+       "type": "extra_targets",
+       "count": 1,
+       "who": "hostile",
+       "exclude_first": true,
+       "within_ft_of_first": 10,
+       "prefer": "all_hostile",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 3,
+          "sides": 10
+         },
+         "damage_types": [
+          "fire",
+          "necrotic",
+          "psychic"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.ash.ash_ward": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "You or an ally within 30 feet takes damage"
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "ally",
+    "dice": {
+     "count": 1,
+     "count_formula": null,
+     "sides": 10,
+     "bonus": null,
+     "bonus_formula": null
+    },
+    "flat": 0,
+    "formula": "key_ability_modifier",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "damage reduction",
+    "duration": "instant",
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      10
+     ],
+     [
+      5,
+      9,
+      2,
+      10
+     ],
+     [
+      10,
+      14,
+      3,
+      10
+     ],
+     [
+      15,
+      40,
+      4,
+      10
+     ]
+    ]
+   },
+   {
+    "type": "if_target_state",
+    "states": [
+     "near ash terrain|near smoke veil|near fire terrain"
+    ],
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "ally",
+      "formula": "pb"
+     },
+     {
+      "type": "terrain_patch",
+      "applies_to": "attacker",
+      "name": "Remnant",
+      "terrain": "ash terrain",
+      "at_once": "pb",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.ash.ashen_step": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 30,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "Any space you can see",
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": 30,
+      "duration": "instant",
+      "no_opportunity_attacks": true
+     }
+    ]
+   },
+   {
+    "label": "45 feet from ash, smoke or beside fire",
+    "range": {
+     "kind": "feet",
+     "feet": 45
+    },
+    "activation": {
+     "economy": "bonus_action",
+     "needs": "near ash terrain|near smoke veil|near fire terrain"
+    },
+    "effects": [
+     {
+      "type": "terrain_patch",
+      "applies_to": "self",
+      "name": "Remnant",
+      "terrain": "ash terrain",
+      "at_once": "pb",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     },
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": 45,
+      "duration": "instant",
+      "no_opportunity_attacks": true
+     }
+    ]
+   },
+   {
+    "label": "45 feet into ash or smoke",
+    "range": {
+     "kind": "feet",
+     "feet": 45
+    },
+    "effects": [
+     {
+      "type": "terrain_patch",
+      "applies_to": "self",
+      "name": "Remnant",
+      "terrain": "ash terrain",
+      "at_once": "pb",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     },
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": 45,
+      "duration": "instant",
+      "no_opportunity_attacks": true,
+      "where": "ash terrain or smoke veil or fire terrain"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.ash.ashen_trail_brand_augment": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you apply Ashen Brand",
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Cinder Brand"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": true,
+   "extra_cp": 1,
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "mark",
+       "mark": "Ashen Brand",
+       "applies_to": "target",
+       "duration": {
+        "kind": "hours",
+        "amount": 8
+       },
+       "rule": {
+        "temp_hp_denied": true,
+        "suppress_hide": true
+       }
+      }
+     ],
+     "on_success": []
+    }
+   ]
+  }
+ },
+ "tianxia.talent.ash.ashen_wasteland_ashfall_talent": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 6,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 90,
+   "kind": "feet"
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 25,
+   "centered_on_self": false,
+   "terrain": [
+    "ash terrain"
+   ],
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "973607c06090eaad93d4bf194fba0c1370a5d28b8c4d4cb3f6bec18edad7d461": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 25,
+    "on": "",
+    "duration": "concentration",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 6,
+           "count_formula": null,
+           "sides": 6,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "fire",
+           "necrotic",
+           "psychic"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            10,
+            14,
+            6,
+            6
+           ],
+           [
+            15,
+            40,
+            8,
+            6
+           ]
+          ]
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "smothered",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_start_of_next_turn",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "min_cl": 10
+ },
+ "tianxia.talent.ash.ashes_of_the_fallen": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When a creature within 60 feet drops to 0 HP or a Construct or Barrier is destroyed",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "any_drop_to_zero",
+     "any_subject": true,
+     "range_ft": 60
+    },
+    {
+     "kind": "structure_destroyed",
+     "any_subject": true,
+     "range_ft": 60
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_round",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "terrain_patch",
+    "applies_to": "target",
+    "name": "Remnant",
+    "terrain": "ash terrain",
+    "at_once": "pb",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "choose_effects",
+    "name": "Ashes of the Fallen",
+    "count": 1,
+    "result": "fell",
+    "options": [
+     {
+      "label": "Ashfall and 4d8 damage",
+      "effects": [
+       {
+        "type": "terrain_patch",
+        "applies_to": "target",
+        "name": "Ashfall",
+        "terrain": "ash terrain",
+        "radius_ft": 15,
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       },
+       {
+        "type": "extra_targets",
+        "who": "hostile",
+        "count": "any",
+        "within_ft_of_first": 15,
+        "exclude_first": true,
+        "sight": false,
+        "choose": false,
+        "effects": [
+         {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 4,
+             "sides": 8
+            },
+            "damage_types": [
+             "fire",
+             "necrotic"
+            ]
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Temporary Hit Points",
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "self",
+        "formula": "3*pb+key"
+       }
+      ]
+     },
+     {
+      "label": "Move up to 20 feet",
+      "effects": [
+       {
+        "type": "movement",
+        "mode": "move",
+        "applies_to": "self",
+        "distance_ft": 20,
+        "no_opportunity_attacks": true
+       }
+      ]
+     },
+     {
+      "label": "Your next Ash talent costs 3 CP less",
+      "effects": [
+       {
+        "type": "state",
+        "name": "reclaimed_qi",
+        "label": "Your next Ash talent costs 3 CP less",
+        "applies_to": "self",
+        "duration": "until_end_of_your_next_turn",
+        "rule": {
+         "cost_cut": {
+          "aspect": "tianxia.aspect.ash",
+          "amount": 3,
+          "minimum": 1
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.ash.ashes_of_the_forgotten_age": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 15,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "feet": 120,
+   "kind": "feet"
+  },
+  "area": {
+   "centered_on_self": false,
+   "shape": "sphere",
+   "size_ft": 60,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "33c1a292ea15470d8c2cba5c284b1f024b6108ea9c82ca6be2552d93db401f93": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 60,
+    "on": "",
+    "duration": "concentration",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "count_formula": null,
+           "sides": 10,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "fire"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "count_formula": null,
+           "sides": 10,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "necrotic"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_start_of_next_turn",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         },
+         {
+          "type": "condition",
+          "condition": "smothered",
+          "applies_to": "target",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         },
+         {
+          "type": "healing_reduction",
+          "amount": "none",
+          "expires_on": "START_OF_TARGET_NEXT_TURN",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_start_of_next_turn"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_start_of_next_turn",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         },
+         {
+          "type": "healing_reduction",
+          "amount": "half",
+          "expires_on": "START_OF_TARGET_NEXT_TURN",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_start_of_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "inside": [
+     {
+      "id": "forgotten_age",
+      "who": "any",
+      "name": "Ashes of the Forgotten Age",
+      "kinds": [
+       "Construct"
+      ],
+      "rule": {
+       "no_regeneration": true
+      }
+     }
+    ],
+    "profile": {
+     "double_damage": [
+      "temporary_barrier"
+     ],
+     "no_rising": true
+    }
+   },
+   {
+    "type": "put_out_lights"
+   }
+  ],
+  "min_cl": 17,
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.ash.burial_ground_ashfall_augment": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Ashfall"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "Augment",
+   "extra_cp": 2,
+   "effects": [
+    {
+     "type": "feed_area",
+     "area": "ashfall",
+     "with": "remnant",
+     "within_ft": 15,
+     "most": "pb",
+     "options": [
+      {
+       "label": "Radius +5 ft",
+       "grow_ft": 5
+      },
+      {
+       "label": "+1d6 damage",
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "most": 3
+      },
+      {
+       "label": "One enemy inside: Disadvantage on its first save against it",
+       "effects": [
+        {
+         "type": "extra_targets",
+         "who": "hostile",
+         "count": 1,
+         "area_only": true,
+         "range_ft": 0,
+         "effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "save",
+            "next": true,
+            "against": [
+             "aspect:ash"
+            ]
+           },
+           "duration": "one_minute"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "A fresh Remnant when Ashfall ends",
+       "becomes": {
+        "type": "terrain_patch",
+        "name": "Remnant",
+        "terrain": "ash terrain",
+        "at_once": "pb",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.ash.court_of_the_last_ember_ash_domain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 7,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "terrain": [
+    "ash terrain"
+   ],
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "3c9f1fca59e5782ae097887e815e8705671effb8505424fd472cd522eb209ceb": "allies"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 30,
+    "on": "",
+    "duration": "concentration",
+    "centered_on_self": true,
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "fire",
+           "necrotic",
+           "psychic"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_start_of_its_next_turn",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          }
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "smothered",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_start_of_its_next_turn",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         },
+         {
+          "type": "rider_menu",
+          "id": "ash_court_outcome",
+          "label": "Choose Speed halved or healing received is 0",
+          "count": 1,
+          "options": [
+           {
+            "id": "speed",
+            "label": "Halve its Speed until the start of its next turn",
+            "effects": [
+             {
+              "type": "speed",
+              "applies_to": "target",
+              "halved": true,
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+             }
+            ]
+           },
+           {
+            "id": "healing",
+            "label": "Healing it receives is 0 until its next turn starts",
+            "effects": [
+             {
+              "type": "healing_reduction",
+              "applies_to": "target",
+              "amount": "none",
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         },
+         {
+          "type": "healing_reduction",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "double_pb",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_start_of_its_next_turn",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "inside": [
+     {
+      "id": "allied_cinder_shelter",
+      "who": "ally",
+      "name": "Court of the Last Ember: you and allies",
+      "rule": {
+       "terrain_immunity": {
+        "names": [
+         "ash terrain"
+        ],
+        "owner": "source"
+       },
+       "damage_resistances": [
+        "FIRE",
+        "NECROTIC"
+       ],
+       "step_after_enemy_miss_ft": 10,
+       "check_mode": {
+        "Stealth": "ADVANTAGE"
+       }
+      }
+     },
+     {
+      "id": "enemy_cinder_pressure",
+      "who": "hostile",
+      "name": "Court of the Last Ember: enemy pressure",
+      "rule": {
+       "temp_hp_denied": true,
+       "concentration_disadvantage_if": "smothered",
+       "suppress_hide": true
+      }
+     }
+    ],
+    "difficult": "hostile",
+    "obscured": "light"
+   }
+  ],
+  "options": [],
+  "min_cl": 10
+ },
+ "tianxia.talent.ash.deep_cinder_brand_brand_augment": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "on": "enemy",
+    "aspects": [
+     "tianxia.aspect.ash"
+    ],
+    "limit": "once_per_turn_per_target",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Deep Cinder Brand",
+      "count": 1,
+      "allow_decline": true,
+      "result": "took Ash damage",
+      "options": [
+       {
+        "label": "Speed reduced by 15 feet",
+        "cost": [
+         [
+          {
+           "resource": "cp",
+           "amount": 2
+          }
+         ]
+        ],
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 6
+          },
+          "dice_by_cl": [
+           [
+            5,
+            9,
+            2,
+            6
+           ],
+           [
+            10,
+            14,
+            3,
+            6
+           ],
+           [
+            15,
+            40,
+            4,
+            6
+           ]
+          ],
+          "damage_types": [
+           "fire",
+           "necrotic",
+           "psychic"
+          ]
+         },
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": -15,
+          "damage_types": [],
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Disadvantage on its next Concentration save and attack roll",
+        "cost": [
+         [
+          {
+           "resource": "cp",
+           "amount": 2
+          }
+         ]
+        ],
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 6
+          },
+          "dice_by_cl": [
+           [
+            5,
+            9,
+            2,
+            6
+           ],
+           [
+            10,
+            14,
+            3,
+            6
+           ],
+           [
+            15,
+            40,
+            4,
+            6
+           ]
+          ],
+          "damage_types": [
+           "fire",
+           "necrotic",
+           "psychic"
+          ]
+         },
+         {
+          "roll_target": {
+           "kind": "concentration",
+           "next": true,
+           "preview": {
+            "kind": "save",
+            "group": "its next concentration saving throw"
+           }
+          },
+          "type": "disadvantage",
+          "applies_to": "target",
+          "on": "its next Concentration saving throw",
+          "duration": "until_start_of_your_next_turn"
+         },
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "on": "its next attack roll",
+          "duration": "until_start_of_your_next_turn",
+          "roll_target": {
+           "kind": "attack",
+           "preview": {
+            "kind": "attack",
+            "group": "attack"
+           },
+           "next": true
+          }
+         }
+        ]
+       },
+       {
+        "label": "Healing received is halved",
+        "cost": [
+         [
+          {
+           "resource": "cp",
+           "amount": 2
+          }
+         ]
+        ],
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 6
+          },
+          "dice_by_cl": [
+           [
+            5,
+            9,
+            2,
+            6
+           ],
+           [
+            10,
+            14,
+            3,
+            6
+           ],
+           [
+            15,
+            40,
+            4,
+            6
+           ]
+          ],
+          "damage_types": [
+           "fire",
+           "necrotic",
+           "psychic"
+          ]
+         },
+         {
+          "type": "healing_reduction",
+          "amount": "half",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "min_cl": 5
+ },
+ "tianxia.talent.ash.every_grave_calls_its_own": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "needs": [
+    "near 120 remnant"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 11
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": "any",
+    "range_ft": 120,
+    "bearing_mark": "Ashen Brand",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "direction": "toward_center",
+        "distance_ft": 120
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "necrotic"
+        ],
+        "dice": {
+         "count": 30,
+         "sides": 10
+        }
+       },
+       {
+        "type": "if_target_state",
+        "states": [
+         "at center"
+        ],
+        "effects": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "restrained",
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ],
+    "pair": {
+     "area": "Remnant",
+     "within_ft": 120
+    },
+    "sight": false,
+    "prefer": "all"
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.ash.funeral_ash_ritual": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 30,
+   "evidence": "30-foot radius"
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 24,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.ash.heaven_cremating_ashstorm": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 12,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": null,
+  "area": {
+   "shape": "cone",
+   "size_ft": 120,
+   "centered_on_self": false,
+   "terrain": [
+    "ash terrain"
+   ],
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "ea7d96be889db6c8f05df97262fe704bac99b5fd628bc4366554bd4c416e8454": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 12,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "fire",
+       "necrotic",
+       "psychic"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "smothered",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_end_of_your_next_turn"
+     },
+     {
+      "type": "healing_reduction",
+      "applies_to": "target",
+      "amount": "none",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 120,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "type": "terrain_patch",
+    "applies_to": "self",
+    "name": "Remnant",
+    "terrain": "ash terrain",
+    "at_once": "pb",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "inside": "heaven-cremating ashstorm"
+   },
+   {
+    "type": "terrain_patch",
+    "applies_to": "self",
+    "name": "Remnant",
+    "terrain": "ash terrain",
+    "at_once": "pb",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "inside": "heaven-cremating ashstorm"
+   },
+   {
+    "type": "terrain_patch",
+    "applies_to": "self",
+    "name": "Remnant",
+    "terrain": "ash terrain",
+    "at_once": "pb",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "inside": "heaven-cremating ashstorm"
+   }
+  ],
+  "min_cl": 15,
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.ash.read_the_ruins_ritual": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.ash.remnant_harvest": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Reclaim Qi",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "area": {
+     "shape": "square",
+     "size_ft": 5,
+     "on_own": "remnant"
+    },
+    "effects": [
+     {
+      "type": "change_ground",
+      "from": "remnant",
+      "squares": 1
+     },
+     {
+      "type": "state",
+      "name": "reclaimed_qi",
+      "label": "Your next Ash talent costs 2 CP less",
+      "applies_to": "self",
+      "duration": "until_end_of_turn",
+      "rule": {
+       "cost_cut": {
+        "aspect": "tianxia.aspect.ash",
+        "amount": 2,
+        "minimum": 0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Ash Detonation",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "area": {
+     "shape": "square",
+     "size_ft": 5,
+     "on_own": "remnant",
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "8f5f7ab16890609ba39bb77c8e4e8f32c5d0f48ee933d788f0ffc281f686e4df": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "change_ground",
+      "from": "remnant",
+      "squares": 1,
+      "within_ft": 10,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            5,
+            9,
+            3,
+            8
+           ],
+           [
+            10,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            7,
+            8
+           ]
+          ],
+          "damage_types": [
+           "fire",
+           "necrotic"
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Cinder Shell",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "area": {
+     "shape": "square",
+     "size_ft": 5,
+     "on_own": "remnant"
+    },
+    "effects": [
+     {
+      "type": "change_ground",
+      "from": "remnant",
+      "squares": 1
+     },
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "2*pb+key"
+     }
+    ]
+   },
+   {
+    "label": "Ash Drift",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "area": {
+     "shape": "square",
+     "size_ft": 5,
+     "on_own": "remnant"
+    },
+    "effects": [
+     {
+      "type": "change_ground",
+      "from": "remnant",
+      "squares": 1
+     },
+     {
+      "type": "movement",
+      "mode": "move",
+      "applies_to": "self",
+      "distance_ft": 20,
+      "no_opportunity_attacks": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.ash.rolling_ashfall_ashfall_augment": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "move_typed_area",
+    "applies_to": "self",
+    "area_source": "ASH_BASE_ASHFALL",
+    "distance_ft": 30,
+    "choice": "rolling_ashfall",
+    "label": "Rolling Ashfall: move one of your Ashfall areas",
+    "perceived_aim": true
+   }
+  ]
+ },
+ "tianxia.talent.ash.smothering_cloud_ashfall_talent": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you cast Ashfall",
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Ashfall"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "extra_cp": 4,
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 4,
+            "sides": 6
+           },
+           "dice_by_cl": [
+            [
+             5,
+             9,
+             4,
+             6
+            ],
+            [
+             10,
+             14,
+             6,
+             6
+            ],
+            [
+             15,
+             40,
+             8,
+             6
+            ]
+           ],
+           "damage_types": [
+            "fire",
+            "necrotic",
+            "psychic"
+           ]
+          },
+          {
+           "type": "condition",
+           "condition": "smothered",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.ash.soot_in_the_lungs_ashfall_talent": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you cast Ashfall",
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Ashfall"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "extra_cp": 1,
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "creatures_in_area",
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 1,
+            "sides": 8
+           },
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             8
+            ],
+            [
+             5,
+             9,
+             2,
+             8
+            ],
+            [
+             10,
+             14,
+             3,
+             8
+            ],
+            [
+             15,
+             40,
+             4,
+             8
+            ]
+           ],
+           "damage_types": [
+            "fire",
+            "necrotic"
+           ]
+          },
+          {
+           "type": "condition",
+           "condition": "smothered",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage"
+          },
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.ash.world_after_the_fire": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 12,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "feet": 120,
+   "kind": "feet"
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60,
+   "centered_on_self": false,
+   "terrain": [
+    "ash terrain"
+   ],
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "5999a8dd634e0115c353026db8caaeb26b9df9e23f263631465deb7cd793b208": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 60,
+    "on": "",
+    "duration": "concentration",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 8,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "fire",
+           "necrotic",
+           "psychic"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "smothered",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_start_of_next_turn"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "inside": [
+     {
+      "id": "allied_ash_shelter",
+      "who": "ally",
+      "name": "World After the Fire: allied shelter",
+      "rule": {
+       "terrain_immunity": {
+        "names": [
+         "ash terrain"
+        ],
+        "owner": "any"
+       },
+       "hide_in_light_obscurement": true,
+       "damage_resistances": [
+        "FIRE",
+        "NECROTIC"
+       ]
+      },
+      "exclude_owner": true
+     },
+     {
+      "id": "enemy_ash_pressure",
+      "who": "hostile",
+      "name": "World After the Fire: enemy pressure",
+      "rule": {
+       "no_dash": true,
+       "temp_hp_denied": true,
+       "concentration_mode": "DISADVANTAGE",
+       "healing_minus_source_pb": 2
+      }
+     }
+    ],
+    "difficult": "hostile",
+    "obscured": "light",
+    "recipient_text": "- **Enemies:** Cannot Dash, cannot gain Temporary HP, have Disadvantage on Concentration saves, and reduce healing by `2 × PB`"
+   }
+  ],
+  "min_cl": 15,
+  "tags": [
+   "Nascent Soul"
+  ]
+ }
+}

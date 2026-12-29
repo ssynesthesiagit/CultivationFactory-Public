@@ -1,0 +1,2725 @@
+{
+ "BARRAGE_BASE_BARRAGE": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": "Wielding a ranged or thrown weapon"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.barrage.a_quiver_of_near_misses": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "self",
+    "melee": false,
+    "own_turn": true,
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 4
+     }
+    ],
+    "costless_when": [
+     {
+      "while": "quiver_of_misses"
+     }
+    ],
+    "optional": true,
+    "effects": [
+     {
+      "type": "response_use",
+      "group": "circling_shots",
+      "per": "turn",
+      "times": 3
+     },
+     {
+      "type": "state",
+      "name": "quiver_of_misses",
+      "label": "Quiver of Near Misses",
+      "applies_to": "self",
+      "duration": "until_end_of_turn"
+     },
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "range_ft": 60,
+      "who": "ally",
+      "exclude_self": true,
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Circling Shot",
+        "applies_to": "target",
+        "stacking": 3,
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "answers": [
+   {
+    "name": "Circling Shot",
+    "free": true,
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An attack hits a guarded ally.",
+     "trigger_reading": [
+      {
+       "kind": "ally_hit",
+       "where": {
+        "subject": "marked Circling Shot"
+       }
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "protected",
+      "dice": {
+       "count": 8,
+       "sides": 10
+      }
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Circling Shot",
+      "applies_to": "protected"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.barrage.battlefield_scavenger_arsenal": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null,
+   "button": true
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "requires_mark": "Embedded"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 4
+      },
+      "damage_types": [
+       "slashing"
+      ]
+     }
+    ],
+    "on_success": []
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Embedded",
+    "applies_to": "target"
+   },
+   {
+    "type": "recover_weapon",
+    "within_ft": 5,
+    "applies_to": "self"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "thrown"
+    ],
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Embedded",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      }
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Rip your weapon out of a creature",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 4
+        },
+        "damage_types": [
+         "slashing"
+        ]
+       }
+      ],
+      "on_success": []
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Embedded",
+      "applies_to": "target"
+     },
+     {
+      "type": "recover_weapon",
+      "within_ft": 5,
+      "applies_to": "self"
+     }
+    ]
+   },
+   {
+    "label": "Pick up your weapons within reach",
+    "range": {
+     "kind": "self"
+    },
+    "target": {},
+    "effects": [
+     {
+      "type": "recover_weapon",
+      "within_ft": 5,
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.barrage.blitz_focus_hammering_shots_focus": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.barrage.blitz_focus_hammering_shots_focus#blitz_focus": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "weapon": true,
+    "melee": false,
+    "hits": {
+     "least": 2,
+     "anyone": true
+    },
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:core.martial_focus",
+      "flat": 1
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.barrage.blitz_focus_hammering_shots_focus#hammering_shots": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.barrage.blowback_barrage_mobile_barrage_blitz": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.barrage.blowback_barrage_mobile_barrage_blitz#blowback_barrage": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "weapon": true,
+    "melee": false,
+    "hits": {
+     "least": 2
+    },
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 10,
+        "direction": "away",
+        "on_collision": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target",
+          "duration": "instant"
+         }
+        ]
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.barrage.blowback_barrage_mobile_barrage_blitz#mobile_barrage": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "weapon": true,
+    "melee": false,
+    "own_turn": true,
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "move_without_provoking",
+      "applies_to": "self",
+      "distance_ft": 15,
+      "optional": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.barrage.cascading_barrage_arrow_catching_reversal": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_kill",
+    "by": "self",
+    "limit": "once_per_turn",
+    "once_group": "cascading_barrage",
+    "with": [
+     "ammunition",
+     "thrown"
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "exclude_first": true,
+      "range_ft": 60,
+      "allow_decline": true,
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "weapon_ranged",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "weapon_damage": true
+         }
+        ],
+        "on_miss": [],
+        "strike_with": "ranged"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "critical": true,
+    "limit": "once_per_turn",
+    "once_group": "cascading_barrage",
+    "with": [
+     "ammunition",
+     "thrown"
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "exclude_first": true,
+      "range_ft": 60,
+      "allow_decline": true,
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "weapon_ranged",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "weapon_damage": true
+         }
+        ],
+        "on_miss": [],
+        "strike_with": "ranged"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.barrage.intercepting_shot_guard"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "negate_attack",
+       "contest": "attack",
+       "technique": [
+        {
+         "type": "damage_reduction",
+         "applies_to": "target",
+         "next": true,
+         "dice": {
+          "count": 2,
+          "sides": 4,
+          "weapon": true
+         },
+         "formula": "pb",
+         "duration": "until_end_of_turn"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "extra_targets",
+         "who": "hostile",
+         "count": 1,
+         "range_ft": 60,
+         "allow_decline": true,
+         "effects": [
+          {
+           "type": "attack",
+           "attack_kind": "weapon_ranged",
+           "count": 1,
+           "on_hit": [
+            {
+             "type": "damage",
+             "weapon_damage": true
+            }
+           ],
+           "strike_with": "ranged"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.barrage.redirection_blitz"
+    ],
+    "effects": [
+     {
+      "type": "state",
+      "name": "ten_angle_shot",
+      "label": "Shots bend up to three times",
+      "applies_to": "self",
+      "duration": "until_end_of_turn",
+      "rule": {
+       "bends": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.barrage.ceaseless_ammunition_returning_arsenal_realm_evolution_arsenal": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.barrage.ceaseless_ammunition_returning_arsenal_realm_evolution_arsenal#ceaseless_ammunition": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.barrage.ceaseless_ammunition_returning_arsenal_realm_evolution_arsenal#returning_arsenal": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "self",
+    "effects": [
+     {
+      "type": "recover_weapon",
+      "within_ft": 90,
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.barrage.cone_of_death_volley": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "cone",
+   "size_ft": 30,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "3df9f6ef0a32acd563591000a1ef703101dc0f0955d5f44d8d9b9eb8955ac96c": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "ranged weapon",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        5,
+        9,
+        1,
+        8
+       ],
+       [
+        10,
+        14,
+        2,
+        8
+       ],
+       [
+        15,
+        40,
+        3,
+        8
+       ]
+      ],
+      "damage_types": [],
+      "on_hit_bonus": null
+     }
+    ],
+    "evidence": "Make one ranged weapon attack"
+   }
+  ]
+ },
+ "tianxia.talent.barrage.court_of_falling_stars_martial_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "state",
+    "name": "court_of_falling_stars",
+    "label": "Court of Falling Stars",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "rule": {
+     "ranged_plus_ft": 40
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "melee": false,
+    "weapon": true,
+    "while": "court_of_falling_stars",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "damage_types": [
+       "force",
+       "piercing"
+      ],
+      "on_hit_bonus": null
+     }
+    ],
+    "answers_own": true
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "hits": {
+     "least": 2,
+     "anyone": true
+    },
+    "limit": "once_per_turn",
+    "while": "court_of_falling_stars",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:core.martial_focus",
+      "flat": 1
+     }
+    ],
+    "answers_own": true
+   }
+  ],
+  "answers": [
+   {
+    "name": "Court of Falling Stars: free shot",
+    "activation": {
+     "economy": "no_action",
+     "free": true,
+     "trigger": "An enemy enters or moves within 30 feet of you",
+     "trigger_reading": {
+      "kind": "moved",
+      "at_step": true,
+      "min_move_ft": 5,
+      "range_ft": 30,
+      "requires_sight": true,
+      "where": {
+       "by": "enemy",
+       "provoking": true,
+       "while": "court_of_falling_stars"
+      }
+     }
+    },
+    "cost": [],
+    "range": {
+     "kind": "feet",
+     "feet": 30
+    },
+    "use_limit": "once_per_round",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "weapon_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "weapon_damage": true
+       }
+      ],
+      "strike_with": "ranged"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz#distracting_shot": {
+  "activation": {
+   "economy": "bonus_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "distracting_shot",
+    "label": "Distracting Shot",
+    "applies_to": "self",
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "roll_target": {
+     "kind": "attack",
+     "next": true
+    },
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "limit": "once_per_turn",
+    "with": [
+     "ammunition",
+     "thrown"
+    ],
+    "while": "distracting_shot",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 4,
+       "weapon": true
+      },
+      "inherit_damage_type": true,
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz#mixed_barrage": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.barrage.heaven_splitting_line_volley": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "feet": null,
+   "kind": "special",
+   "text": "300-ft line, 15 ft wide (enemies only)"
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 300,
+   "width_ft": 15,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "77cb272995e9c97e49b9d9bae7535449a79b94ef4d2a4af7faf426533f293380": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "recipient_text": "Enemies in the line make a Dexterity save",
+    "applies_to": "enemies_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "creatures_in_area",
+      "flat": 0,
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice": {
+       "count": 15,
+       "sides": 4,
+       "weapon": true
+      },
+      "formula": "2*key"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "prone",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.barrage.hundred_arrow_passage_volley": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": null,
+   "kind": "special",
+   "text": "120-foot line, 10 feet wide"
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 120,
+   "width_ft": 10,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "9abc52015b1a7a5ebafaa9012004b5fc23ea4be53301d071ef77b081eae371bc": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "recipient_text": "Enemies inside make Dexterity saving throws.",
+    "applies_to": "enemies_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "creatures_in_area",
+      "flat": 0,
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice": {
+       "count": 7,
+       "sides": 4,
+       "weapon": true
+      },
+      "formula": "key_ability_modifier"
+     },
+     {
+      "type": "damage",
+      "applies_to": "creatures_in_area",
+      "flat": 0,
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice": {
+       "count": 2,
+       "sides": 4,
+       "weapon": true
+      },
+      "min_cl": 15
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.barrage.intercepting_shot_guard": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "A ranged attack passes within 30 ft",
+   "trigger_events": [
+    {
+     "kind": "ally_attacked",
+     "ranged_only": true,
+     "includes_self": true
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "negate_attack",
+    "contest": "attack",
+    "technique": [
+     {
+      "type": "damage_reduction",
+      "applies_to": "target",
+      "next": true,
+      "dice": {
+       "count": 2,
+       "sides": 4,
+       "weapon": true
+      },
+      "formula": "pb",
+      "duration": "until_end_of_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.barrage.needle_rain_burst_volley": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": null,
+   "kind": "weapon"
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 15,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "03b1a62f6197bdbf21b4518917416ba475517120e369b670b91dd9c0edafa6f1": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "recipient_text": "Enemies inside make Dexterity saving throws.",
+    "applies_to": "enemies_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "creatures_in_area",
+      "flat": 0,
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice": {
+       "count": 4,
+       "sides": 4,
+       "weapon": true
+      },
+      "formula": "key_ability_modifier"
+     },
+     {
+      "type": "damage",
+      "applies_to": "creatures_in_area",
+      "flat": 0,
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice": {
+       "count": 2,
+       "sides": 4,
+       "weapon": true
+      },
+      "min_cl": 10
+     },
+     {
+      "type": "damage",
+      "applies_to": "creatures_in_area",
+      "flat": 0,
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice": {
+       "count": 2,
+       "sides": 4,
+       "weapon": true
+      },
+      "min_cl": 15
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -10,
+      "damage_types": [],
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.barrage.one_arrow_becomes_ten_thousand": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "feet",
+   "feet": 300
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "ignore_resistance",
+      "applies_to": "target",
+      "damage_types": [
+       "piercing",
+       "force"
+      ]
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "piercing",
+       "force"
+      ],
+      "dice": {
+       "count": 19,
+       "sides": 10
+      },
+      "formula": "2*key",
+      "duration": "instant"
+     },
+     {
+      "type": "extra_targets",
+      "count": "any",
+      "who": "hostile",
+      "range_ft": 20,
+      "range_from_user": false,
+      "within_ft_of_first": 20,
+      "exclude_self": true,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "piercing",
+           "force"
+          ],
+          "dice": {
+           "count": 8,
+           "sides": 10
+          },
+          "duration": "instant"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target",
+          "duration": "instant"
+         }
+        ],
+        "applies_to": "target"
+       }
+      ]
+     }
+    ],
+    "on_miss": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "duration": "instant"
+     }
+    ],
+    "type": "attack",
+    "advantage": true
+   },
+   {
+    "type": "object_damage",
+    "attack_roll": true,
+    "dice": {
+     "count": 22,
+     "sides": 10
+    },
+    "damage_types": [
+     "piercing",
+     "force"
+    ],
+    "needs": [
+     "structure"
+    ],
+    "ignore_resistance": true
+   }
+  ],
+  "weapon_delivery": {
+   "family": null,
+   "kind": "ranged",
+   "special_attack": false
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.barrage.pinning_volley_blitz": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "weapon": true,
+    "melee": false,
+    "hits": {
+     "least": 2
+    },
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "restrained",
+        "applies_to": "target",
+        "duration": "until_start_of_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "halved": true,
+        "duration": "until_start_of_next_turn"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.barrage.redirection_blitz": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "redirection",
+    "label": "The next ranged attack bends round what stands in the way",
+    "applies_to": "self",
+    "duration": "until_end_of_turn",
+    "rule": {
+     "bends": 1
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.redirection"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.ricochet_scripture"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.ten_angle_shot"
+     }
+    ],
+    "by": "self",
+    "with": [
+     "ammunition",
+     "thrown"
+    ],
+    "while": "redirection"
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.redirection"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.ricochet_scripture"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.ten_angle_shot"
+     }
+    ],
+    "by": "self",
+    "with": [
+     "ammunition",
+     "thrown"
+    ],
+    "while": "redirection",
+    "watcher": "any_creature"
+   }
+  ],
+  "options": [
+   {
+    "label": "Forgo the Bonus Action shot",
+    "effects": [
+     {
+      "type": "state",
+      "name": "redirection",
+      "label": "The next ranged attack bends round what stands in the way",
+      "applies_to": "self",
+      "duration": "until_end_of_turn",
+      "rule": {
+       "bends": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "For 1 CP",
+    "min_cl": 5,
+    "activation": {
+     "economy": "no_action"
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "state",
+      "name": "redirection",
+      "label": "The next ranged attack bends round what stands in the way",
+      "applies_to": "self",
+      "duration": "until_end_of_turn",
+      "rule": {
+       "bends": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.barrage.ricochet_scripture_splitting_rhythm_stair_shot": {
+  "activation": {
+   "economy": "action",
+   "requirement": "Ammunition suitable for embedding into a surface",
+   "trigger": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 25,
+   "width_ft": 5,
+   "size_ft_by_cl": [
+    [
+     5,
+     5,
+     25
+    ],
+    [
+     6,
+     6,
+     30
+    ],
+    [
+     7,
+     7,
+     35
+    ],
+    [
+     8,
+     8,
+     40
+    ],
+    [
+     9,
+     9,
+     45
+    ],
+    [
+     10,
+     10,
+     50
+    ],
+    [
+     11,
+     11,
+     55
+    ],
+    [
+     12,
+     12,
+     60
+    ],
+    [
+     13,
+     13,
+     65
+    ],
+    [
+     14,
+     14,
+     70
+    ],
+    [
+     15,
+     15,
+     75
+    ],
+    [
+     16,
+     16,
+     80
+    ],
+    [
+     17,
+     17,
+     85
+    ],
+    [
+     18,
+     18,
+     90
+    ],
+    [
+     19,
+     19,
+     95
+    ],
+    [
+     20,
+     40,
+     100
+    ]
+   ],
+   "recipients": "all",
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "4b0330af58e704710b2fd936531232fe837be1f8e487bb0e2cd1b0fd2d486aab": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "spend_projectiles",
+    "pieces": 1,
+    "allow_thrown": false,
+    "ammunition_ids": [
+     "tianxia.mortal.gear.arrows_20",
+     "tianxia.mortal.gear.bolts_20",
+     "tianxia.mortal.gear.needles_50"
+    ],
+    "stock_label": "arrows, bolts, or comparable embedding ammunition"
+   },
+   {
+    "type": "zone",
+    "name": "Stair Shot",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "difficult": false,
+    "obscured": false,
+    "inside": [
+     {
+      "id": "stair",
+      "who": "any",
+      "name": "Stair Shot",
+      "reading": "Walks up and down the arrows without a check",
+      "rule": {
+       "climb_speed_ft": 30,
+       "climb_without_check": true
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.splitting_rhythm"
+     }
+    ],
+    "by": "self",
+    "with": [
+     "ammunition",
+     "thrown"
+    ],
+    "while": "splitting_rhythm"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Splitting Rhythm",
+      "count": 1,
+      "options": [
+       {
+        "label": "Move 10 feet",
+        "effects": [
+         {
+          "type": "movement",
+          "applies_to": "self",
+          "distance_ft": 10
+         }
+        ]
+       },
+       {
+        "label": "+PB damage on your next shot",
+        "effects": [
+         {
+          "type": "state",
+          "name": "splitting_rhythm",
+          "label": "+PB damage on the next shot",
+          "applies_to": "self",
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "by": "self",
+    "weapon": true,
+    "melee": false,
+    "hits": {
+     "least": 2,
+     "anyone": true
+    },
+    "limit": "once_per_turn"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.barrage.redirection_blitz"
+    ],
+    "effects": [
+     {
+      "type": "state",
+      "name": "ricochet_scripture",
+      "label": "Shots bend up to twice",
+      "applies_to": "self",
+      "duration": "until_end_of_turn",
+      "rule": {
+       "bends": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.barrage.sky_net_suppression_volley": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 90,
+   "kind": "feet"
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 25,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "952aebd52650716aee5a995062ed774266f2ad50d5d95d551947172f6dbb803a": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "enemies_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 25,
+    "on": "",
+    "duration": "concentration",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 4,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "piercing",
+           "slashing"
+          ],
+          "duration": "instant"
+         },
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "halved": true,
+          "duration": "until_start_of_next_turn",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "no_dash",
+          "duration": "until_start_of_next_turn",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         },
+         {
+          "type": "condition",
+          "condition": "sky_net_no_climbing",
+          "applies_to": "target",
+          "condition_data": {
+           "cannot_gain_altitude": 1,
+           "label": "Sky-Net Suppression: cannot fly higher"
+          },
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ],
+      "id": "sky_net",
+      "name": "Sky-Net Suppression"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.barrage.sovereign_arsenal_tempo_martial_mastery_apex_grounded_barrage": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "sovereign_arsenal_tempo",
+    "label": "Sovereign Arsenal Tempo",
+    "duration": "one_minute",
+    "rule": {
+     "endless_ammunition": true
+    }
+   },
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 20,
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "ammunition",
+     "thrown"
+    ],
+    "while": "sovereign_arsenal_tempo",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "by": "self",
+    "while": "sovereign_arsenal_tempo",
+    "with": [
+     "ammunition",
+     "thrown"
+    ],
+    "effects": [
+     {
+      "type": "target_cover_ignored",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "recover_weapon",
+      "within_ft": 600,
+      "applies_to": "self"
+     }
+    ],
+    "by": "self",
+    "with": [
+     "thrown"
+    ],
+    "while": "sovereign_arsenal_tempo"
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "effects": [
+     {
+      "type": "recover_weapon",
+      "within_ft": 600,
+      "applies_to": "self"
+     }
+    ],
+    "by": "self",
+    "with": [
+     "thrown"
+    ],
+    "while": "sovereign_arsenal_tempo",
+    "watcher": "any_creature"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.barrage.spinning_shot_blitz": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.barrage.suppressing_fire_covering_volley_blitz": {
+  "activation": {
+   "economy": "bonus_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "missed",
+    "on": "ally",
+    "mark": "Covering Volley",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Covering Volley",
+      "applies_to": "target"
+     },
+     {
+      "type": "movement",
+      "applies_to": "target",
+      "distance_ft": 10,
+      "no_opportunity_attacks": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "on": "ally",
+    "mark": "Covering Volley",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Covering Volley",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Suppressing Fire",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Suppressing Fire",
+      "chooser": "target",
+      "result": "is pinned down",
+      "count": 1,
+      "options": [
+       {
+        "label": "Duck: Speed halved and -2 to attacks",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "halved": true,
+          "expires_on": "END_OF_HOLDER_NEXT_TURN"
+         },
+         {
+          "type": "roll_modifier",
+          "applies_to": "target",
+          "roll": "attack",
+          "amount": -2,
+          "consume": "until_expiry",
+          "harmful": true,
+          "expires_on": "END_OF_HOLDER_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "label": "Push through: two ranged attacks against you",
+        "effects": [
+         {
+          "type": "attack",
+          "attack_kind": "weapon_ranged",
+          "count": 2,
+          "on_hit": [
+           {
+            "type": "damage",
+            "weapon_damage": true
+           }
+          ],
+          "on_miss": [],
+          "strike_with": "ranged"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Covering Volley",
+    "who": "ally",
+    "target": {
+     "kind": "ally"
+    },
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Covering Volley",
+      "applies_to": "ally",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     },
+     {
+      "type": "disadvantage",
+      "applies_to": "ally",
+      "roll_target": {
+       "kind": "incoming_attack"
+      },
+      "shared_next_attack": true,
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.barrage.ten_thousand_projectile_rain_volley": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "feet": 150,
+   "kind": "feet"
+  },
+  "area": {
+   "centered_on_self": false,
+   "shape": "sphere",
+   "size_ft": 60,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "7dd2353a788e3a94c91f2b13fa42bf1f74791ab09136c7913f59a2f7d5cf4f3b": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "extra_targets",
+    "count": "any",
+    "who": "hostile",
+    "area_only": true,
+    "range_ft": 0,
+    "sight": false,
+    "prefer": "all_hostile",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "flat": 0,
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice": {
+         "count": 14,
+         "sides": 4,
+         "weapon": true
+        },
+        "formula": "2*key"
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "restrained",
+        "duration": "until_end_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.barrage.two_ranks_one_bow": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "two_ranks",
+    "label": "Two Ranks, One Bow",
+    "applies_to": "self",
+    "duration": "one_minute"
+   }
+  ],
+  "options": [],
+  "free_follow_up": {
+   "while": "two_ranks",
+   "of": "BARRAGE_BASE_BARRAGE",
+   "label": "Volley",
+   "effects": [
+    {
+     "type": "cast_technique",
+     "name": "Volley",
+     "of": [
+      "tianxia.talent.barrage.cone_of_death_volley",
+      "tianxia.talent.barrage.needle_rain_burst_volley",
+      "tianxia.talent.barrage.hundred_arrow_passage_volley"
+     ],
+     "paid": true,
+     "from": "target"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.barrage.vigilant_sharpshooter_quick_draw_arsenal_arsenal": {
+  "activation": {
+   "economy": "reaction",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "An enemy moves within 15 feet of you",
+   "trigger_reading": {
+    "kind": "moved",
+    "at_step": true,
+    "min_move_ft": 5,
+    "range_ft": 15,
+    "requires_sight": true,
+    "where": {
+     "by": "enemy",
+     "provoking": true,
+     "self": "focused"
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 15
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "weapon_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "weapon_damage": true
+     }
+    ],
+    "strike_with": "ranged"
+   }
+  ]
+ },
+ "version.barrage.archer_s_rhythm": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "BARRAGE_BASE_BARRAGE",
+     "tianxia.talent.barrage.battlefield_scavenger_arsenal",
+     "tianxia.talent.barrage.blitz_focus_hammering_shots_focus",
+     "tianxia.talent.barrage.blitz_focus_hammering_shots_focus#blitz_focus",
+     "tianxia.talent.barrage.blitz_focus_hammering_shots_focus#hammering_shots",
+     "tianxia.talent.barrage.blowback_barrage_mobile_barrage_blitz",
+     "tianxia.talent.barrage.blowback_barrage_mobile_barrage_blitz#blowback_barrage",
+     "tianxia.talent.barrage.blowback_barrage_mobile_barrage_blitz#mobile_barrage",
+     "tianxia.talent.barrage.cascading_barrage_arrow_catching_reversal",
+     "tianxia.talent.barrage.ceaseless_ammunition_returning_arsenal_realm_evolution_arsenal",
+     "tianxia.talent.barrage.ceaseless_ammunition_returning_arsenal_realm_evolution_arsenal#ceaseless_ammunition",
+     "tianxia.talent.barrage.ceaseless_ammunition_returning_arsenal_realm_evolution_arsenal#returning_arsenal",
+     "tianxia.talent.barrage.cone_of_death_volley",
+     "tianxia.talent.barrage.court_of_falling_stars_martial_domain",
+     "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz",
+     "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz#distracting_shot",
+     "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz#mixed_barrage",
+     "tianxia.talent.barrage.heaven_splitting_line_volley",
+     "tianxia.talent.barrage.hundred_arrow_passage_volley",
+     "tianxia.talent.barrage.intercepting_shot_guard",
+     "tianxia.talent.barrage.needle_rain_burst_volley",
+     "tianxia.talent.barrage.one_arrow_becomes_ten_thousand",
+     "tianxia.talent.barrage.pinning_volley_blitz",
+     "tianxia.talent.barrage.redirection_blitz",
+     "tianxia.talent.barrage.ricochet_scripture_splitting_rhythm_stair_shot",
+     "tianxia.talent.barrage.sky_net_suppression_volley",
+     "tianxia.talent.barrage.sovereign_arsenal_tempo_martial_mastery_apex_grounded_barrage",
+     "tianxia.talent.barrage.spinning_shot_blitz",
+     "tianxia.talent.barrage.suppressing_fire_covering_volley_blitz",
+     "tianxia.talent.barrage.ten_thousand_projectile_rain_volley",
+     "tianxia.talent.barrage.vigilant_sharpshooter_quick_draw_arsenal_arsenal",
+     "version.barrage.archer_s_rhythm",
+     "version.barrage.hidden_weapon_scripture",
+     "version.barrage.mobile_fusillade"
+    ],
+    "needs": "wielding bow+not dan_gong"
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz#distracting_shot",
+      "tianxia.talent.barrage.redirection_blitz"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.barrage.hidden_weapon_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "limit": "once_per_turn",
+    "with": [
+     "thrown",
+     "dart",
+     "needle",
+     "knife",
+     "dan_gong"
+    ],
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "BARRAGE_BASE_BARRAGE",
+     "tianxia.talent.barrage.battlefield_scavenger_arsenal",
+     "tianxia.talent.barrage.blitz_focus_hammering_shots_focus",
+     "tianxia.talent.barrage.blitz_focus_hammering_shots_focus#blitz_focus",
+     "tianxia.talent.barrage.blitz_focus_hammering_shots_focus#hammering_shots",
+     "tianxia.talent.barrage.blowback_barrage_mobile_barrage_blitz",
+     "tianxia.talent.barrage.blowback_barrage_mobile_barrage_blitz#blowback_barrage",
+     "tianxia.talent.barrage.blowback_barrage_mobile_barrage_blitz#mobile_barrage",
+     "tianxia.talent.barrage.cascading_barrage_arrow_catching_reversal",
+     "tianxia.talent.barrage.ceaseless_ammunition_returning_arsenal_realm_evolution_arsenal",
+     "tianxia.talent.barrage.ceaseless_ammunition_returning_arsenal_realm_evolution_arsenal#ceaseless_ammunition",
+     "tianxia.talent.barrage.ceaseless_ammunition_returning_arsenal_realm_evolution_arsenal#returning_arsenal",
+     "tianxia.talent.barrage.cone_of_death_volley",
+     "tianxia.talent.barrage.court_of_falling_stars_martial_domain",
+     "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz",
+     "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz#distracting_shot",
+     "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz#mixed_barrage",
+     "tianxia.talent.barrage.heaven_splitting_line_volley",
+     "tianxia.talent.barrage.hundred_arrow_passage_volley",
+     "tianxia.talent.barrage.intercepting_shot_guard",
+     "tianxia.talent.barrage.needle_rain_burst_volley",
+     "tianxia.talent.barrage.one_arrow_becomes_ten_thousand",
+     "tianxia.talent.barrage.pinning_volley_blitz",
+     "tianxia.talent.barrage.redirection_blitz",
+     "tianxia.talent.barrage.ricochet_scripture_splitting_rhythm_stair_shot",
+     "tianxia.talent.barrage.sky_net_suppression_volley",
+     "tianxia.talent.barrage.sovereign_arsenal_tempo_martial_mastery_apex_grounded_barrage",
+     "tianxia.talent.barrage.spinning_shot_blitz",
+     "tianxia.talent.barrage.suppressing_fire_covering_volley_blitz",
+     "tianxia.talent.barrage.ten_thousand_projectile_rain_volley",
+     "tianxia.talent.barrage.vigilant_sharpshooter_quick_draw_arsenal_arsenal",
+     "version.barrage.archer_s_rhythm",
+     "version.barrage.hidden_weapon_scripture",
+     "version.barrage.mobile_fusillade"
+    ],
+    "needs": "wielding thrown,dart,needle,knife,dan_gong"
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.barrage.vigilant_sharpshooter_quick_draw_arsenal_arsenal"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.barrage.mobile_fusillade": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "BARRAGE_BASE_BARRAGE",
+     "tianxia.talent.barrage.battlefield_scavenger_arsenal",
+     "tianxia.talent.barrage.blitz_focus_hammering_shots_focus",
+     "tianxia.talent.barrage.blitz_focus_hammering_shots_focus#blitz_focus",
+     "tianxia.talent.barrage.blitz_focus_hammering_shots_focus#hammering_shots",
+     "tianxia.talent.barrage.blowback_barrage_mobile_barrage_blitz",
+     "tianxia.talent.barrage.blowback_barrage_mobile_barrage_blitz#blowback_barrage",
+     "tianxia.talent.barrage.blowback_barrage_mobile_barrage_blitz#mobile_barrage",
+     "tianxia.talent.barrage.cascading_barrage_arrow_catching_reversal",
+     "tianxia.talent.barrage.ceaseless_ammunition_returning_arsenal_realm_evolution_arsenal",
+     "tianxia.talent.barrage.ceaseless_ammunition_returning_arsenal_realm_evolution_arsenal#ceaseless_ammunition",
+     "tianxia.talent.barrage.ceaseless_ammunition_returning_arsenal_realm_evolution_arsenal#returning_arsenal",
+     "tianxia.talent.barrage.cone_of_death_volley",
+     "tianxia.talent.barrage.court_of_falling_stars_martial_domain",
+     "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz",
+     "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz#distracting_shot",
+     "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz#mixed_barrage",
+     "tianxia.talent.barrage.heaven_splitting_line_volley",
+     "tianxia.talent.barrage.hundred_arrow_passage_volley",
+     "tianxia.talent.barrage.intercepting_shot_guard",
+     "tianxia.talent.barrage.needle_rain_burst_volley",
+     "tianxia.talent.barrage.one_arrow_becomes_ten_thousand",
+     "tianxia.talent.barrage.pinning_volley_blitz",
+     "tianxia.talent.barrage.redirection_blitz",
+     "tianxia.talent.barrage.ricochet_scripture_splitting_rhythm_stair_shot",
+     "tianxia.talent.barrage.sky_net_suppression_volley",
+     "tianxia.talent.barrage.sovereign_arsenal_tempo_martial_mastery_apex_grounded_barrage",
+     "tianxia.talent.barrage.spinning_shot_blitz",
+     "tianxia.talent.barrage.suppressing_fire_covering_volley_blitz",
+     "tianxia.talent.barrage.ten_thousand_projectile_rain_volley",
+     "tianxia.talent.barrage.vigilant_sharpshooter_quick_draw_arsenal_arsenal",
+     "version.barrage.archer_s_rhythm",
+     "version.barrage.hidden_weapon_scripture",
+     "version.barrage.mobile_fusillade"
+    ],
+    "needs": "moved 10"
+   }
+  ],
+  "version": {
+   "brings": {
+    "tianxia.talent.barrage.blowback_barrage_mobile_barrage_blitz#mobile_barrage": 1
+   }
+  }
+ }
+}

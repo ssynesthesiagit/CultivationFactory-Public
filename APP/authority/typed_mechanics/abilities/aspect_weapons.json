@@ -1,0 +1,2608 @@
+{
+ "WEAPONS_BASE_APPLY_WEAPON_METHOD": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "WEAPONS_BASE_READY_THE_IMPLEMENT": {
+  "activation": {
+   "economy": "no_action",
+   "button": true
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Draw or stow",
+    "once_group": "ready_implement",
+    "effects": [
+     {
+      "type": "handle_item",
+      "applies_to": "self",
+      "ways": [
+       "draw",
+       "stow"
+      ],
+      "with": [
+       "not unarmed"
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Swap kit",
+    "economy": "bonus_action",
+    "effects": [
+     {
+      "type": "handle_item",
+      "applies_to": "self",
+      "ways": [
+       "draw",
+       "stow"
+      ],
+      "kit": true
+     }
+    ]
+   }
+  ]
+ },
+ "WEAPONS_BASE_WEAPON_LITERACY": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.weapons.arsenal_student_repeatable": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "tianxia.talent.weapons.concealed_carry_method": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "limit": "once_per_scene",
+    "with": [
+     "concealed",
+     "hidden"
+    ],
+    "effects": [
+     {
+      "type": "choose_method",
+      "name": "Concealed Carry",
+      "kinds": [
+       "minor"
+      ],
+      "only": [
+       "Hidden"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.weapons.core_formation_cl_10": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.weapons.core_formation_cl_10#court_of_ten_thousand_weapons": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    },
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    },
+    {
+     "resource": "stamina",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 20,
+   "centered_on_self": true,
+   "follows_owner": true
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "follows_owner": true,
+    "area": {
+     "shape": "emanation",
+     "size_ft": 20,
+     "centered_on_self": true,
+     "follows_owner": true
+    },
+    "duration": {
+     "kind": "minutes",
+     "amount": 1,
+     "concentration": true
+    },
+    "inside": [
+     {
+      "id": "court",
+      "name": "Court of Ten Thousand Weapons",
+      "who": "hostile",
+      "rule": {
+       "attack_penalty": -1
+      }
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "court_of_weapons",
+    "label": "Court of Ten Thousand Weapons",
+    "applies_to": "self",
+    "duration": "concentration"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "limit": "once_per_turn",
+    "while": "court_of_weapons",
+    "of": [
+     "weapon"
+    ],
+    "effects": [
+     {
+      "type": "choose_method",
+      "name": "Court of Ten Thousand Weapons",
+      "kinds": [
+       "minor"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.weapons.core_formation_cl_10#master_of_strange_implements": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.weapons.core_formation_cl_10#thousand_change_weapon_step": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "limit": "once_per_turn",
+    "walked_ft": 10,
+    "of": [
+     "weapon"
+    ],
+    "effects": [
+     {
+      "type": "choose_method",
+      "name": "Thousand-Change Weapon Step",
+      "kinds": [
+       "minor"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.weapons.core_formation_cl_10#weapon_breaking_retort": {
+  "activation": {
+   "economy": "reaction",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "when missed in melee",
+   "trigger_reading": {
+    "kind": "missed",
+    "melee_only": true
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "weapon_damage": true
+     },
+     {
+      "type": "choose_method",
+      "name": "Weapon-Breaking Retort",
+      "kinds": [
+       "major"
+      ],
+      "only": [
+       "Breaking"
+      ],
+      "any_weapon": true
+     }
+    ],
+    "on_miss": []
+   }
+  ]
+ },
+ "tianxia.talent.weapons.foundation_arsenal_mastery": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.weapons.foundation_arsenal_mastery#adaptive_arsenal": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "weapon_method",
+    "by": "self",
+    "new_family": true,
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "martial_focus_regain",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.weapons.foundation_arsenal_mastery#armory_of_the_road": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "conditions": [
+     "disarmed"
+    ],
+    "on": "self",
+    "limit": "once_per_short_rest",
+    "effects": [
+     {
+      "type": "handle_item",
+      "applies_to": "self",
+      "ways": [
+       "draw"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.weapons.foundation_arsenal_mastery#binding_line": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "method_landed",
+    "by": "self",
+    "method": [
+     "Hooking",
+     "Pinning"
+    ],
+    "effects": [
+     {
+      "type": "held_at_distance",
+      "applies_to": "target",
+      "mode": "farther",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     },
+     {
+      "type": "escape_option",
+      "guards": [
+       "held_at_distance"
+      ],
+      "kind": "check",
+      "abilities": [
+       "STR"
+      ],
+      "skills": {
+       "STR": "Athletics"
+      },
+      "name": "Binding Line"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.weapons.foundation_arsenal_mastery#break_the_guard": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.weapons.foundation_arsenal_mastery#formation_weapon_drill": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.weapons.foundation_arsenal_mastery#returning_dart_line_shifting_grip_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "self": "wielding flexible,returning,returning line",
+    "effects": [
+     {
+      "type": "recover_weapon",
+      "within_ft": 60
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.weapons.foundation_arsenal_mastery#shifting_grip_scripture": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "reach_bonus",
+    "feet": 5,
+    "attacks": {
+     "groups": [
+      "versatile",
+      "polearm",
+      "flexible"
+     ]
+    },
+    "state": "long_grip",
+    "label": "Long Grip"
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "self": "wielding versatile,polearm,flexible",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Shifting Grip",
+      "count": 1,
+      "options": [
+       {
+        "label": "Close Grip: no Disadvantage beside an enemy",
+        "effects": [
+         {
+          "type": "state",
+          "name": "close_grip",
+          "label": "Close Grip",
+          "applies_to": "self",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Long Grip: 5 feet more reach",
+        "effects": [
+         {
+          "type": "state",
+          "name": "long_grip",
+          "label": "Long Grip: 5 feet more reach",
+          "applies_to": "self",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Guard Grip: 1 more AC",
+        "effects": [
+         {
+          "type": "ac_bonus",
+          "applies_to": "self",
+          "flat": 1,
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       }
+      ],
+      "allow_decline": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.weapons.hook_catch_and_turn": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "method_landed",
+    "by": "self",
+    "method": [
+     "Hooking"
+    ],
+    "with": [
+     "hooking+disarming",
+     "flexible+returning"
+    ],
+    "effects": [
+     {
+      "type": "choose_method",
+      "name": "Hook, Catch, and Turn",
+      "kinds": [
+       "major"
+      ],
+      "only": [
+       "Hooking: Pull",
+       "Hooking: No reactions",
+       "Hooking: Weapon disadvantage"
+      ],
+      "landed": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.weapons.iron_against_iron": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "weapon_method",
+    "by": "self",
+    "method": [
+     "Breaking"
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "ongoing",
+        "condition": "iron_against_iron",
+        "applies_to": "target",
+        "rule": {
+         "attack_penalty": -2
+        },
+        "turn_start_effects": [],
+        "duration": "instant",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.weapons.long_weapon_measure": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "answers": [
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An enemy enters the reach of your Reach weapon",
+     "trigger_reading": {
+      "kind": "enters_range",
+      "at_step": true,
+      "melee_reach": true
+     }
+    },
+    "use_limit": "once_per_round",
+    "effects": [
+     {
+      "type": "opportunity_attack",
+      "with": [
+       "reach"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.weapons.nascent_soul_cl_15": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.weapons.nascent_soul_cl_15#empty_hand_full_armory": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "optional": true,
+    "limit": "once_per_scene",
+    "once_group": "tianxia.talent.weapons.nascent_soul_cl_15#empty_hand_full_armory",
+    "effects": [
+     {
+      "type": "grab_improvised"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "improvised"
+    ],
+    "effects": [
+     {
+      "type": "choose_method",
+      "name": "Empty Hand, Full Armory",
+      "kinds": [
+       "minor",
+       "major"
+      ],
+      "any_weapon": true,
+      "paid": true
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Empty Hand, Full Armory: draw",
+    "activation": {
+     "economy": "reaction",
+     "trigger_reading": {
+      "kind": "enters_range",
+      "at_step": true,
+      "melee_reach": true,
+      "where": {
+       "self": "not improvised"
+      }
+     }
+    },
+    "once": "scene",
+    "once_group": "tianxia.talent.weapons.nascent_soul_cl_15#empty_hand_full_armory",
+    "range": {
+     "kind": "self"
+    },
+    "duration": {
+     "kind": "instant"
+    },
+    "effects": [
+     {
+      "type": "grab_improvised"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.weapons.nascent_soul_cl_15#one_weapon_ten_thousand_forms": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "chosen_weapon",
+      "held": true,
+      "effects": [
+       {
+        "type": "state",
+        "name": "signature_weapon",
+        "label": "Signature Weapon",
+        "applies_to": "self",
+        "duration": "fight"
+       }
+      ]
+     },
+     {
+      "type": "choose_effects",
+      "name": "One Weapon, Ten Thousand Forms: the flexible Method Tag",
+      "count": 1,
+      "options": [
+       {
+        "label": "Guarding Method",
+        "effects": [
+         {
+          "type": "state",
+          "name": "form_guarding",
+          "label": "Signature Weapon: Guarding Method",
+          "applies_to": "self",
+          "duration": "fight"
+         }
+        ]
+       },
+       {
+        "label": "Pressing Method",
+        "effects": [
+         {
+          "type": "state",
+          "name": "form_pressing",
+          "label": "Signature Weapon: Pressing Method",
+          "applies_to": "self",
+          "duration": "fight"
+         }
+        ]
+       },
+       {
+        "label": "Measuring Method",
+        "effects": [
+         {
+          "type": "state",
+          "name": "form_measuring",
+          "label": "Signature Weapon: Measuring Method",
+          "applies_to": "self",
+          "duration": "fight"
+         }
+        ]
+       },
+       {
+        "label": "Hidden Method",
+        "effects": [
+         {
+          "type": "state",
+          "name": "form_hidden",
+          "label": "Signature Weapon: Hidden Method",
+          "applies_to": "self",
+          "duration": "fight"
+         }
+        ]
+       },
+       {
+        "label": "Hooking Method",
+        "effects": [
+         {
+          "type": "state",
+          "name": "form_hooking",
+          "label": "Signature Weapon: Hooking Method",
+          "applies_to": "self",
+          "duration": "fight"
+         }
+        ]
+       },
+       {
+        "label": "Pinning Method",
+        "effects": [
+         {
+          "type": "state",
+          "name": "form_pinning",
+          "label": "Signature Weapon: Pinning Method",
+          "applies_to": "self",
+          "duration": "fight"
+         }
+        ]
+       },
+       {
+        "label": "Breaking Method",
+        "effects": [
+         {
+          "type": "state",
+          "name": "form_breaking",
+          "label": "Signature Weapon: Breaking Method",
+          "applies_to": "self",
+          "duration": "fight"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "weapon_method",
+    "by": "self",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "damage_types": [
+       "force"
+      ]
+     }
+    ],
+    "weapon_of": "signature_weapon"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "weapon_of": "signature_weapon",
+    "while": "form_guarding",
+    "effects": [
+     {
+      "type": "choose_method",
+      "name": "Signature Weapon: Guarding Method",
+      "kinds": [
+       "minor",
+       "major"
+      ],
+      "only": [
+       "Guarding"
+      ],
+      "any_weapon": true,
+      "paid": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "weapon_of": "signature_weapon",
+    "while": "form_pressing",
+    "effects": [
+     {
+      "type": "choose_method",
+      "name": "Signature Weapon: Pressing Method",
+      "kinds": [
+       "minor",
+       "major"
+      ],
+      "only": [
+       "Pressing"
+      ],
+      "any_weapon": true,
+      "paid": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "weapon_of": "signature_weapon",
+    "while": "form_measuring",
+    "effects": [
+     {
+      "type": "choose_method",
+      "name": "Signature Weapon: Measuring Method",
+      "kinds": [
+       "minor",
+       "major"
+      ],
+      "only": [
+       "Measuring: +1 to hit",
+       "Measuring: Slow"
+      ],
+      "any_weapon": true,
+      "paid": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "weapon_of": "signature_weapon",
+    "while": "form_hidden",
+    "effects": [
+     {
+      "type": "choose_method",
+      "name": "Signature Weapon: Hidden Method",
+      "kinds": [
+       "minor",
+       "major"
+      ],
+      "only": [
+       "Hidden"
+      ],
+      "any_weapon": true,
+      "paid": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "weapon_of": "signature_weapon",
+    "while": "form_hooking",
+    "effects": [
+     {
+      "type": "choose_method",
+      "name": "Signature Weapon: Hooking Method",
+      "kinds": [
+       "minor",
+       "major"
+      ],
+      "only": [
+       "Hooking: Pull",
+       "Hooking: No reactions",
+       "Hooking: Weapon disadvantage"
+      ],
+      "any_weapon": true,
+      "paid": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "weapon_of": "signature_weapon",
+    "while": "form_pinning",
+    "effects": [
+     {
+      "type": "choose_method",
+      "name": "Signature Weapon: Pinning Method",
+      "kinds": [
+       "minor",
+       "major"
+      ],
+      "only": [
+       "Pinning"
+      ],
+      "any_weapon": true,
+      "paid": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "weapon_of": "signature_weapon",
+    "while": "form_breaking",
+    "effects": [
+     {
+      "type": "choose_method",
+      "name": "Signature Weapon: Breaking Method",
+      "kinds": [
+       "minor",
+       "major"
+      ],
+      "only": [
+       "Breaking"
+      ],
+      "any_weapon": true,
+      "paid": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.weapons.nascent_soul_cl_15#sovereign_arsenal_incarnation": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    },
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 10,
+     "amount_formula": null
+    },
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "amount": 3,
+    "duration": "one_minute"
+   },
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 20,
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "sovereign_arsenal",
+    "label": "Sovereign Arsenal Incarnation",
+    "applies_to": "self",
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "limit": "once_per_turn",
+    "of": [
+     "weapon"
+    ],
+    "while": "sovereign_arsenal",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 10
+      },
+      "on_hit_bonus": null,
+      "damage_types": [
+       "force"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "limit": "once_per_turn",
+    "of": [
+     "weapon"
+    ],
+    "once_group": "sovereign_arsenal_methods",
+    "while": "sovereign_arsenal",
+    "effects": [
+     {
+      "type": "choose_method",
+      "name": "Sovereign Arsenal: a Minor Method",
+      "kinds": [
+       "minor"
+      ]
+     },
+     {
+      "type": "choose_method",
+      "name": "Sovereign Arsenal: a Major Method",
+      "kinds": [
+       "major"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit#body_armament_method": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "$pick"
+    ],
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "half_pb_up"
+     }
+    ]
+   }
+  ],
+  "pick_of": "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit#profile_specialist"
+ },
+ "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit#profile_specialist": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "pick": "jian",
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "jian"
+    ],
+    "name": "Jian",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "roll_modifier",
+      "applies_to": "self",
+      "roll": "attack",
+      "amount": 2,
+      "vs": true,
+      "consume": "next",
+      "duration": "until_end_of_your_next_turn",
+      "facing": "within 5"
+     }
+    ]
+   },
+   {
+    "pick": "duan_jian",
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "duan_jian"
+    ],
+    "name": "Duan Jian",
+    "within_ft": 5,
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "no_oa": true,
+      "label": "Duan Jian"
+     }
+    ]
+   },
+   {
+    "pick": "dao",
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "dao"
+    ],
+    "name": "Dao",
+    "walked_ft": 10,
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "slashing"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "pick": "hu_die_dao",
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "hu_die_dao"
+    ],
+    "name": "Hu Die Dao",
+    "self": "paired",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "roll_modifier",
+      "applies_to": "target",
+      "roll": "attack",
+      "amount": -1,
+      "vs": true,
+      "consume": "until_expiry",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "pick": "gou_shuang_gou",
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "gou_shuang_gou"
+    ],
+    "name": "Gou",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "no_opportunity_attacks",
+        "on": "cannot make Opportunity Attacks against you",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
+   {
+    "pick": "fu",
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "fu"
+    ],
+    "name": "Fu",
+    "subject": "shielded|dodging",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "pick": "tie_jian",
+    "type": "on_event",
+    "event": "missed",
+    "by": "self",
+    "with": [
+     "tie_jian"
+    ],
+    "name": "Tie Jian",
+    "margin": 2,
+    "limit": "once_per_short_rest",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Guard Pressured",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     },
+     {
+      "type": "roll_modifier",
+      "applies_to": "target",
+      "roll": "attacked",
+      "amount": -1,
+      "consume": "next",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "pick": "tie_bian",
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "tie_bian"
+    ],
+    "name": "Tie Bian",
+    "subject": "armored",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "pick": "chui",
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "chui"
+    ],
+    "name": "Chui",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 5,
+        "direction": "away",
+        "max_size_cells": 2
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
+   {
+    "pick": "tie_chi",
+    "type": "on_event",
+    "event": "technique_used",
+    "x": "self",
+    "name": "Tie Chi",
+    "by": "enemy",
+    "about": "actor",
+    "self": "wielding tie_chi",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Casting",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ]
+   },
+   {
+    "pick": "tie_chi",
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "tie_chi"
+    ],
+    "name": "Tie Chi",
+    "subject": "marked Casting",
+    "effects": [
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "opportunity_attack",
+       "next": true
+      },
+      "duration": "until_end_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "pick": "bi_shou",
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "bi_shou"
+    ],
+    "name": "Bi Shou",
+    "advantage": true,
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "pick": "emei_ci",
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "emei_ci"
+    ],
+    "name": "Emei Ci",
+    "effects": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "emei_ci_pinned",
+      "duration": "until_start_of_your_next_turn",
+      "condition_data": {
+       "label": "Emei Ci: no benefit from Hidden",
+       "rule": {
+        "no_benefit_from": [
+         "hidden"
+        ],
+        "against_source": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pick": "mao",
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "mao"
+    ],
+    "name": "Mao",
+    "walked_ft": 20,
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "damage_types": [
+       "piercing"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "pick": "gun",
+    "type": "on_event",
+    "event": "own_action",
+    "by": "self",
+    "name": "Gun",
+    "action": "dodge",
+    "self": "wielding gun",
+    "effects": [
+     {
+      "type": "state",
+      "name": "gun_ready",
+      "label": "Gun: ready after the Dodge",
+      "applies_to": "self",
+      "duration": "until_end_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "pick": "gun",
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "gun"
+    ],
+    "name": "Gun",
+    "while": "gun_ready",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.gun_ready"
+     }
+    ]
+   },
+   {
+    "pick": "guandao_yanyuedao",
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "guandao_yanyuedao"
+    ],
+    "name": "Guandao",
+    "effects": [
+     {
+      "type": "if_size_larger",
+      "min_size": "Large",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": -10,
+          "duration": "until_start_of_your_next_turn"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "pick": "yue_ya_chan",
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "yue_ya_chan"
+    ],
+    "name": "Yue Ya Chan",
+    "subject": "kind undead|kind spirit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "pick": "cha_hu_cha",
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "cha_hu_cha"
+    ],
+    "name": "Cha / Hu Cha",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "roll_modifier",
+        "applies_to": "target",
+        "roll": "attack",
+        "mode": "DISADVANTAGE",
+        "vs": true,
+        "consume": "until_expiry",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
+   {
+    "pick": "duan_cha",
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "duan_cha"
+    ],
+    "name": "Duan Cha",
+    "within_ft": 5,
+    "effects": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "duan_cha_pinned",
+      "duration": "until_end_of_your_next_turn",
+      "condition_data": {
+       "label": "Duan Cha: pinned",
+       "rule": {
+        "saves_against_it": "ADVANTAGE",
+        "saves_against_of": [
+         "grapple",
+         "shove"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pick": "ji",
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "ji"
+    ],
+    "name": "Ji",
+    "subject": "mounted|flying|hurried",
+    "effects": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -10,
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "pick": "ge",
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "ge"
+    ],
+    "name": "Ge",
+    "subject": "moved 5",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "choose_effects",
+        "name": "Ge",
+        "count": 1,
+        "options": [
+         {
+          "label": "Pull it 10 feet",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 10,
+            "direction": "toward"
+           }
+          ]
+         },
+         {
+          "label": "Pull it 5 feet",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 5,
+            "direction": "toward"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
+   {
+    "pick": "liu_xing_chui",
+    "type": "on_event",
+    "event": "missed",
+    "by": "self",
+    "with": [
+     "liu_xing_chui"
+    ],
+    "name": "Liu Xing Chui",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "exclude_first": true,
+      "within_ft_of_first": 5,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "formula": "pb",
+          "damage_types": [
+           "bludgeoning"
+          ]
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "pick": "jie_bian",
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "jie_bian"
+    ],
+    "name": "Jie Bian",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "ignore_oa_from_target",
+      "applies_to": "target",
+      "duration": "until_end_of_turn"
+     }
+    ]
+   },
+   {
+    "pick": "san_jie_gun",
+    "type": "on_event",
+    "event": "missed",
+    "on": "self",
+    "name": "San Jie Gun",
+    "effects": [
+     {
+      "type": "roll_modifier",
+      "applies_to": "self",
+      "roll": "attack",
+      "amount": 2,
+      "consume": "next",
+      "duration": "until_end_of_your_next_turn"
+     }
+    ],
+    "melee": true,
+    "self": "wielding san_jie_gun"
+   },
+   {
+    "pick": "gong_jian",
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "gong_jian"
+    ],
+    "name": "Gong Jian",
+    "subject": "not moved 5",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "piercing"
+      ],
+      "on_hit_bonus": null
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "gong_jian_seen",
+      "duration": "until_start_of_your_next_turn",
+      "condition_data": {
+       "label": "Gong Jian: its square is known",
+       "rule": {
+        "no_benefit_from": [
+         "hidden"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "pick": "nu_gong",
+    "type": "on_event",
+    "event": "aimed",
+    "by": "self",
+    "name": "Nu Gong",
+    "self": [
+     "sheltered",
+     "wielding nu_gong"
+    ],
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "state",
+      "name": "nu_gong_shot",
+      "label": "Nu Gong: Half Cover ignored",
+      "applies_to": "self",
+      "duration": "until_end_of_turn",
+      "rule": {
+       "half_cover_ignored": true
+      }
+     }
+    ]
+   },
+   {
+    "pick": "tong_zhu",
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "tong_zhu"
+    ],
+    "name": "Tong Zhu",
+    "unseen": true,
+    "effects": [
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "pick": "fei_biao",
+    "type": "path_passive",
+    "kind": "range_reach",
+    "ft": 10,
+    "group": "fei_biao"
+   }
+  ],
+  "upgrades": [
+   {
+    "pick": "dao",
+    "of": [
+     "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit#profile_specialist"
+    ],
+    "beside": [
+     "SABERS_BASE_SABER_LINE_PRESSURE"
+    ],
+    "effects": [
+     {
+      "pick": "dao",
+      "type": "on_event",
+      "event": "own_hit",
+      "by": "self",
+      "with": [
+       "dao"
+      ],
+      "name": "Dao",
+      "walked_ft": 10,
+      "limit": "once_per_turn",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Guard Pressured",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "pick": "zi_wu",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A melee attack misses you",
+     "trigger_reading": {
+      "kind": "missed",
+      "melee_only": true,
+      "where": {
+       "self": "wielding zi_wu"
+      }
+     }
+    },
+    "range": {
+     "kind": "feet",
+     "feet": 5
+    },
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Zi-Wu",
+      "count": 1,
+      "options": [
+       {
+        "label": "Disarm",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "drop_item",
+            "applies_to": "target"
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       },
+       {
+        "label": "Bind",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "grappled",
+            "duration": "until_removed"
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       },
+       {
+        "label": "Shove 5 feet",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 5,
+            "direction": "away"
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       },
+       {
+        "label": "Shove Prone",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "prone"
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "pick": "qiang",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An enemy enters your reach",
+     "trigger_reading": {
+      "kind": "enters_range",
+      "at_step": true,
+      "melee_reach": true,
+      "where": {
+       "self": "wielding qiang"
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "opportunity_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit#qi_conduit_method_armament_conduit_initiate_casting_hand_weapon_method": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.weapons.path_weapon_methods_casting_hand_conduit#spirit_heirloom_method": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.weapons.profile_lesson_foundation_rule": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.weapons.soft_weapon_discipline": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When you miss with a Flexible weapon attack"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "self",
+    "of": [
+     "tianxia.mortal.weapon.jie_bian",
+     "tianxia.mortal.weapon.liu_xing_chui",
+     "tianxia.mortal.weapon.san_jie_gun"
+    ],
+    "effects": [
+     {
+      "type": "disadvantage",
+      "applies_to": "self",
+      "roll_target": {
+       "kind": "opportunity_attack",
+       "side": "target"
+      },
+      "on": "Opportunity Attacks against you",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.weapons.the_armory_opens_outward": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "target": {
+   "kind": "self"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": 4,
+    "range_ft": 90,
+    "prefer": "all",
+    "effects": [
+     {
+      "type": "name_family",
+      "grant": {
+       "type": "mark",
+       "mark": "Open Armory",
+       "applies_to": "target",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "answers": [
+   {
+    "name": "Weapon Guard",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "another chosen ally in reach is hit",
+     "trigger_reading": [
+      {
+       "kind": "ally_hit",
+       "where": {
+        "self": "not empty_handed"
+       }
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "ally",
+      "flat": 3,
+      "duration": "triggering_attack"
+     },
+     {
+      "type": "choose_effects",
+      "count": 1,
+      "allow_decline": true,
+      "name": "Weapon Guard",
+      "options": [
+       {
+        "label": "Exchange places",
+        "effects": [
+         {
+          "type": "swap_places",
+          "applies_to": "ally"
+         },
+         {
+          "type": "temp_hp",
+          "applies_to": "self",
+          "formula": "5*pb"
+         }
+        ]
+       }
+      ],
+      "only_if_miss": true
+     }
+    ],
+    "lent_to": "marked Open Armory",
+    "guard_party": "Open Armory"
+   }
+  ]
+ },
+ "tianxia.talent.weapons.the_tool_you_put_away": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "weapon": true,
+    "effects": [
+     {
+      "type": "choose_method",
+      "name": "The Tool You Put Away",
+      "kinds": [
+       "major"
+      ],
+      "remembered": "stored_method"
+     }
+    ],
+    "while": "stored_method"
+   }
+  ],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "WEAPONS_BASE_READY_THE_IMPLEMENT"
+    ],
+    "rows": {
+     "handle_item": {
+      "on_change": [
+       {
+        "type": "choose_method",
+        "name": "The Tool You Put Away",
+        "kinds": [
+         "major"
+        ],
+        "remember": "stored_method"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.weapons.weapon_guard_reaction_when_hit_in_melee": {
+  "activation": {
+   "economy": "reaction",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "when hit in melee",
+   "trigger_reading": {
+    "kind": "hit",
+    "melee_only": true
+   }
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 2,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "triggering_attack",
+    "flat_by_cl": [
+     [
+      1,
+      10,
+      2
+     ],
+     [
+      11,
+      40,
+      3
+     ]
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "on": "self",
+    "by": "enemy",
+    "to": "actor",
+    "answered_with": [
+     "tianxia.talent.weapons.weapon_guard_reaction_when_hit_in_melee"
+    ],
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "no_oa": true,
+      "label": "Weapon Guard"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.weapons.weapon_thrower_s_sleeve": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ }
+}

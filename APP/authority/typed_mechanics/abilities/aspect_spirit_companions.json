@@ -1,0 +1,3508 @@
+{
+ "SPIRIT_COMPANIONS_BASE_FORGE_THE_BOND": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "enemy"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ],
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "necrotic",
+       "psychic",
+       "cold",
+       "fire",
+       "lightning",
+       "radiant",
+       "poison",
+       "force"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "needs": [
+    "not spirit_recovering",
+    "not absent bonded_spirit"
+   ]
+  },
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "enemy"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ],
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "nature"
+      ]
+     }
+    ]
+   }
+  ],
+  "pick_of": "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE",
+  "expression": {
+   "realm": "base"
+  }
+ },
+ "SPIRIT_COMPANIONS_BASE_READ_THE_SPIRIT_NATURE": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "any_creature"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Quick Read",
+    "economy": "bonus_action",
+    "effects": [
+     {
+      "type": "read_creature",
+      "applies_to": "target",
+      "facts": [
+       "creature_type",
+       "conditions"
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Spirit Regard",
+      "applies_to": "target",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Deep Read",
+    "economy": "action",
+    "effects": [
+     {
+      "type": "read_creature",
+      "applies_to": "target",
+      "facts": [
+       "creature_type",
+       "conditions"
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Spirit Regard",
+      "applies_to": "target",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_SPIRIT_COMPANIONS_BINDING_SEAL": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "needs_target": "restrained|grappled|incapacitated|bound"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "enemy"
+  },
+  "effects": [
+   {
+    "type": "aspect_check",
+    "applies_to": "target",
+    "harmful": true,
+    "only_kind": {
+     "kinds": [
+      "spirit"
+     ]
+    },
+    "name": "Binding Seal",
+    "dc_of": "target_save_dc",
+    "on_success": [
+     {
+      "type": "mark",
+      "mark": "Binding Seal",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      }
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "bound_spirit",
+      "duration": "until_removed",
+      "condition_data": {
+       "bar": {
+        "joins_side": true
+       },
+       "label": "Bound by a Binding Seal"
+      }
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.bond_strain",
+      "flat": 1
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_SPIRIT_COMPANIONS_COVENANT_BOND": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "TAL_SPIRIT_COMPANIONS_MANIFESTATION_LIMITS": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "effects": [
+     {
+      "type": "state",
+      "name": "spirit_recovering",
+      "label": "Spirit recovering in its vessel",
+      "applies_to": "self",
+      "expires_on": "END_OF_SCENE"
+     }
+    ],
+    "on": "spirit"
+   }
+  ]
+ },
+ "tianxia.talent.spirit_companions.an_offering_of_breath": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "ally_or_self"
+  },
+  "effects": [
+   {
+    "type": "healing",
+    "applies_to": "target",
+    "dice": {
+     "count": 6,
+     "sides": 10
+    }
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "range_ft": 60,
+    "count": 1,
+    "allow_decline": true,
+    "effects": [
+     {
+      "type": "use_now",
+      "of": "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE",
+      "free": true
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.spirit_companions.ancestral_ear": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "amount": 3,
+    "evidence": "+3 AC"
+   },
+   {
+    "type": "advantage",
+    "on": "saves against mental/spiritual control and deal `+3d10` Nature damage once per turn",
+    "evidence": "Advantage on saves against mental/spiritual control and deal `+3d10` Nature damage once per turn",
+    "roll_target": null
+   }
+  ]
+ },
+ "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#avatar_hosting": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": 60,
+    "hover": true,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "amount": 3,
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "choose_effects",
+    "name": "Avatar Hosting: two Resistances",
+    "count": 2,
+    "options": [
+     {
+      "label": "nature",
+      "effects": [
+       {
+        "type": "resistance",
+        "applies_to": "self",
+        "damage_types": [
+         "nature"
+        ],
+        "duration": "one_minute"
+       }
+      ],
+      "each_nature": true
+     }
+    ]
+   },
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "on": "saves against mental and spiritual control",
+    "roll_target": {
+     "kind": "save",
+     "against": [
+      "charmed",
+      "frightened",
+      "dominated",
+      "possessed"
+     ]
+    },
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "avatar_hosting",
+    "label": "Avatar Hosting",
+    "applies_to": "self"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "nature"
+      ],
+      "dice": {
+       "count": 3,
+       "sides": 10
+      },
+      "on_hit_bonus": null
+     }
+    ],
+    "by": "self",
+    "limit": "once_per_turn",
+    "while": "avatar_hosting"
+   }
+  ],
+  "pick_of": "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE",
+  "expression": {
+   "quick_in": "avatar_hosting"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#court_between_breaths": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60,
+   "centered_on_self": true,
+   "follows_owner": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "f7ecca45e4067f85a1c608004428678e4f3bf190077531c4cf2030184ed793a0": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "follows_owner": true,
+    "area": {
+     "shape": "emanation",
+     "size_ft": 60,
+     "centered_on_self": true,
+     "follows_owner": true
+    },
+    "duration": {
+     "kind": "minutes",
+     "amount": 1,
+     "concentration": true
+    },
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "psychic",
+         "radiant",
+         "nature"
+        ],
+        "dice": {
+         "count": 4,
+         "sides": 8
+        }
+       }
+      ]
+     },
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "any",
+      "effects": [
+       {
+        "type": "if_creature_kind",
+        "applies_to": "target",
+        "kinds": [
+         "spirit"
+        ],
+        "effects": [
+         {
+          "type": "exposed",
+          "applies_to": "target",
+          "benefits": "invisible",
+          "against": "anyone",
+          "duration": "until_start_of_its_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "name": "Court Between Breaths"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#great_spirit_covenant": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#heaven_sealing_binding": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "preparation_time": "1 hour",
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#ninefold_spirit_court": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#rebirth_of_the_broken_spirit": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "preparation_time": "8 hours",
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#sovereign_nature_expression": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "pick_of": "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE",
+  "expression": {
+   "realm": "Core Formation"
+  }
+ },
+ "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#true_name_mercy": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "preparation_time": "1 hour",
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#world_root_shrine": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.call_the_little_shrine_short_rest": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "advantage",
+    "on": "1 Nature-linked check, a minor movement mode (Climb/Swim/glide), or `+1d6` Nature damage once per turn",
+    "evidence": "Advantage on 1 Nature-linked check, a minor movement mode (Climb/Swim/glide), or `+1d6` Nature damage once per turn",
+    "roll_target": {
+     "kind": "check",
+     "checks": [
+      "Nature"
+     ],
+     "preview": {
+      "kind": "check",
+      "group": "1 nature-linked check, a minor movement mode (climb/swim/glide), or `+1d6` nature damage once per turn"
+     }
+    }
+   },
+   {
+    "type": "disadvantage",
+    "on": "the hostile check)",
+    "evidence": "Disadvantage on the hostile check)",
+    "roll_target": null
+   }
+  ]
+ },
+ "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#battle_manifestation": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.bond_strain",
+      "flat": 1
+     }
+    ],
+    "on": "spirit"
+   }
+  ]
+ },
+ "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#bind_the_violent_ghost": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_kind": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#bind_the_violent_ghost_break_the_cruel_seal_punishing_seal": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#break_the_cruel_seal": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "needs_target": "bound_spirit"
+  },
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "end_effect",
+    "applies_to": "target",
+    "conditions": [
+     "bound_spirit"
+    ],
+    "select": "any",
+    "count": 1,
+    "choose_instance": true,
+    "check": {
+     "name": "Cultivation Check"
+    },
+    "on_success": "suppress",
+    "success_rounds": 10,
+    "on_failure": "none"
+   }
+  ],
+  "target": {
+   "kind": "any_creature"
+  }
+ },
+ "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#combat_manifestations": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you command a bonded spirit to manifest",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#dual_nature_expression": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#external_spirit_source": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE"
+    ],
+    "effects": [
+     {
+      "type": "origin_choice",
+      "summon": "spirit"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#guardian_spirit_posture": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "needs_target": "with 10 spirit"
+  },
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "The first attack against it has Disadvantage",
+    "effects": [
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "incoming_attack",
+       "next": true
+      },
+      "on": "the first attack against it",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "label": "The first attack against it has Disadvantage (guardian spirit: also PB temporary Hit Points)",
+    "effects": [
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "incoming_attack",
+       "next": true
+      },
+      "on": "the first attack against it",
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "formula": "pb"
+     }
+    ]
+   },
+   {
+    "label": "+PB AC",
+    "effects": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "target",
+      "formula": "pb",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "label": "+PB AC (guardian spirit: also PB temporary Hit Points)",
+    "effects": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "target",
+      "formula": "pb",
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "formula": "pb"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "ally",
+   "self": true
+  }
+ },
+ "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#hosted_battle_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "nature"
+      ],
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "on_hit_bonus": null
+     }
+    ],
+    "by": "self",
+    "limit": "once_per_turn",
+    "while": "spirit_claws"
+   }
+  ],
+  "options": [
+   {
+    "label": "Claws, horns or bark: +1d6 damage once per turn",
+    "effects": [
+     {
+      "type": "state",
+      "name": "spirit_claws",
+      "label": "Hosted Battle Form",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Advantage on your next check",
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "on": "the next check tied to the spirit's nature",
+      "roll_target": {
+       "kind": "check",
+       "next": true,
+       "checks": [
+        "ALL"
+       ]
+      },
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Climb Speed equal to your Speed",
+    "effects": [
+     {
+      "type": "condition",
+      "applies_to": "self",
+      "condition": "battle_form_climb",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "condition_data": {
+       "passive_traits": [
+        {
+         "kind": "movement_speed_grant",
+         "mode": "climb",
+         "basis": "walk",
+         "numerator": 1,
+         "denominator": 1
+        }
+       ],
+       "label": "Climbing form"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Swim Speed equal to your Speed",
+    "effects": [
+     {
+      "type": "condition",
+      "applies_to": "self",
+      "condition": "battle_form_swim",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "condition_data": {
+       "passive_traits": [
+        {
+         "kind": "movement_speed_grant",
+         "mode": "swim",
+         "basis": "walk",
+         "numerator": 1,
+         "denominator": 1
+        }
+       ],
+       "label": "Swiming form"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Glide: no damage from falling",
+    "effects": [
+     {
+      "type": "condition",
+      "applies_to": "self",
+      "condition": "battle_form_glide",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "condition_data": {
+       "rule": {
+        "fall_damage_immune": true
+       },
+       "label": "Gliding form"
+      }
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "self"
+  }
+ },
+ "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#independent_counsel": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "trigger_kind": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#nature_talent_investment": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "pick_of": "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE",
+  "expression": {
+   "realm": "Mortal"
+  }
+ },
+ "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#oath_written_in_incense": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "effects": [
+     {
+      "type": "roll_modifier",
+      "applies_to": "self",
+      "roll": "save_dc",
+      "amount": 1,
+      "consume": "held",
+      "scope": {
+       "source": [
+        "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#manifest_spirit_domain",
+        "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE"
+       ]
+      },
+      "duration": "until_removed"
+     }
+    ],
+    "by": "self"
+   }
+  ]
+ },
+ "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#punishing_seal": {
+  "activation": {
+   "economy": "reaction",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When a spirit bound by your Binding Seal attacks you or an ally",
+   "trigger_events": [
+    {
+     "kind": "attacked",
+     "where": {
+      "actor": "marked Binding Seal"
+     }
+    },
+    {
+     "kind": "ally_attacked",
+     "where": {
+      "actor": "marked Binding Seal"
+     }
+    }
+   ],
+   "trigger_qualifiers": {
+    "includes_self": false,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": null,
+    "reactor_hears": false,
+    "requires_resource": null,
+    "requires_zone_los": null
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "damage",
+    "applies_to": "attacker",
+    "dice": {
+     "count": 1,
+     "sides": 8
+    },
+    "formula": "key_ability_modifier",
+    "damage_types": [
+     "psychic",
+     "force"
+    ]
+   },
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "resource_id": "resource:named.bond_strain",
+    "flat": 1
+   }
+  ]
+ },
+ "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#shrine_anchor": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#spirit_ridden_weapon": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "needs": [
+    "not spirit_recovering",
+    "not absent bonded_spirit"
+   ]
+  },
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "spirit_ridden",
+    "label": "Spirit-Ridden Weapon",
+    "applies_to": "self",
+    "expires_on": "END_OF_CURRENT_TURN"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "nature"
+      ],
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ],
+      "on_hit_bonus": null,
+      "formula": "key_ability_modifier"
+     }
+    ],
+    "by": "self",
+    "of": [
+     "weapon",
+     "unarmed"
+    ],
+    "limit": "once_per_turn",
+    "while": "spirit_ridden"
+   }
+  ],
+  "target": {
+   "kind": "self"
+  }
+ },
+ "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#sympathetic_vessel": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#warding_name": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.covenant_spirit": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.covenant_that_lets_two_daos_walk_together": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "button": true
+  },
+  "use_limit": "once_per_short_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Your spirit attacks at once",
+    "effects": [
+     {
+      "type": "granted_weapon_attack",
+      "summon": "spirit"
+     },
+     {
+      "type": "immunity",
+      "applies_to": "self",
+      "conditions": [
+       "banished",
+       "possessed",
+       "category:banishment",
+       "category:possession"
+      ],
+      "duration": "until_end_of_your_next_turn"
+     },
+     {
+      "type": "on_summon",
+      "summon": "spirit",
+      "effects": [
+       {
+        "type": "immunity",
+        "applies_to": "target",
+        "conditions": [
+         "banished",
+         "possessed",
+         "category:banishment",
+         "category:possession"
+        ],
+        "duration": "until_end_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Your spirit's Nature Expression at once",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ],
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "nature"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "immunity",
+      "applies_to": "self",
+      "conditions": [
+       "banished",
+       "possessed",
+       "category:banishment",
+       "category:possession"
+      ],
+      "duration": "until_end_of_your_next_turn"
+     },
+     {
+      "type": "on_summon",
+      "summon": "spirit",
+      "effects": [
+       {
+        "type": "immunity",
+        "applies_to": "target",
+        "conditions": [
+         "banished",
+         "possessed",
+         "category:banishment",
+         "category:possession"
+        ],
+        "duration": "until_end_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "You attack beside your spirit",
+    "effects": [
+     {
+      "type": "granted_weapon_attack"
+     },
+     {
+      "type": "immunity",
+      "applies_to": "self",
+      "conditions": [
+       "banished",
+       "possessed",
+       "category:banishment",
+       "category:possession"
+      ],
+      "duration": "until_end_of_your_next_turn"
+     },
+     {
+      "type": "on_summon",
+      "summon": "spirit",
+      "effects": [
+       {
+        "type": "immunity",
+        "applies_to": "target",
+        "conditions": [
+         "banished",
+         "possessed",
+         "category:banishment",
+         "category:possession"
+        ],
+        "duration": "until_end_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Dual Covenant: a shared death",
+    "activation": {
+     "economy": "no_action",
+     "trigger": "When you or your spirit would be killed",
+     "requirement": null,
+     "modifies": null,
+     "trigger_reading": {
+      "kind": "drop_to_zero"
+     }
+    },
+    "free": true,
+    "use_limit": "once_per_week",
+    "cost": [],
+    "options": null,
+    "range": null,
+    "effects": [
+     {
+      "type": "hold_at_1hp",
+      "applies_to": "self",
+      "keep": 50
+     },
+     {
+      "type": "extra_targets",
+      "count": "any",
+      "who": "hostile",
+      "range_ft": 30,
+      "sight": false,
+      "choose": false,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 12,
+           "sides": 10
+          },
+          "damage_types": [
+           "nature"
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Dual Covenant: a shared death",
+    "activation": {
+     "economy": "no_action",
+     "trigger": "When you or your spirit would be killed",
+     "requirement": null,
+     "modifies": null,
+     "trigger_reading": {
+      "kind": "ally_drop_to_zero",
+      "range_ft": 5280
+     }
+    },
+    "free": true,
+    "use_limit": "once_per_week",
+    "cost": [],
+    "options": null,
+    "range": null,
+    "effects": [
+     {
+      "type": "hold_at_1hp",
+      "applies_to": "ally",
+      "keep": 50
+     },
+     {
+      "type": "extra_targets",
+      "count": "any",
+      "who": "hostile",
+      "within_ft_of_first": 30,
+      "exclude_first": true,
+      "range_from_user": false,
+      "sight": false,
+      "choose": false,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 12,
+           "sides": 10
+          },
+          "damage_types": [
+           "nature"
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "subject_relation": "own_summon"
+   }
+  ]
+ },
+ "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "amount": 2,
+    "evidence": "+2 AC"
+   },
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   },
+   {
+    "type": "ac_bonus",
+    "amount": 1,
+    "evidence": "+1 AC"
+   },
+   {
+    "type": "advantage",
+    "on": "1 theme save and forcing enemies entering/starting inside to make a Constitution or Dexterity save (matching the spirit's Nature when cast) or take `3d8` Nature damage and `-10 ft` Speed (half damage and no Speed reduction on success)",
+    "evidence": "Advantage on 1 theme save and forcing enemies entering/starting inside to make a Constitution or Dexterity save (matching the spirit's Nature when cast) or take `3d8` Nature damage and `-10 ft` Speed (half damage and no Speed reduction on success)",
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [],
+     "abilities": [
+      "DEX",
+      "CON"
+     ],
+     "preview": {
+      "kind": "save",
+      "group": "1 theme save and forcing enemies entering/starting inside to make a constitution or dexterity save (matching the spirit's nature when cast) or take `3d8` nature damage and `-10 ft` speed (half damage and no speed reduction on success)"
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#court_of_small_spirits_spirit_court_command": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#deep_hosting": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "button": true
+  },
+  "cost": [],
+  "use_limit": "once_per_scene",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "nature"
+      ],
+      "dice": {
+       "count": 2,
+       "sides": 6
+      },
+      "on_hit_bonus": null
+     }
+    ],
+    "by": "self",
+    "limit": "once_per_turn",
+    "while": "Deep Hosting"
+   }
+  ],
+  "options": [
+   {
+    "label": "House the Spirit: +2 AC",
+    "effects": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "self",
+      "flat": 2,
+      "expires_on": "END_OF_SCENE"
+     }
+    ]
+   },
+   {
+    "label": "House the Spirit: +2d6",
+    "effects": [
+     {
+      "type": "state",
+      "name": "Deep Hosting",
+      "label": "Deep Hosting",
+      "applies_to": "self",
+      "expires_on": "END_OF_SCENE"
+     }
+    ]
+   },
+   {
+    "label": "House the Spirit: Resistance to one damage type",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Deep Hosting: Resistance",
+      "count": 1,
+      "options": [
+       {
+        "label": "nature",
+        "effects": [
+         {
+          "type": "resistance",
+          "applies_to": "self",
+          "damage_types": [
+           "nature"
+          ],
+          "duration": "until_removed",
+          "expires_on": "END_OF_SCENE"
+         }
+        ],
+        "each_nature": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#exorcist_s_mercy": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "needs_target": "possessed"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "end_effect",
+    "applies_to": "target",
+    "conditions": [
+     "possessed"
+    ],
+    "select": "any",
+    "count": 1,
+    "choose_instance": true,
+    "check": {
+     "name": "Cultivation Check"
+    },
+    "on_success": "suppress",
+    "success_rounds": 10,
+    "on_failure": "none"
+   }
+  ],
+  "target": {
+   "kind": "any_creature"
+  }
+ },
+ "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#exorcist_s_mercy_possession_contest_unjust_chain_reversal_name_binding": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#break_the_cruel_seal"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "end_effect",
+       "applies_to": "target",
+       "conditions": [
+        "bound_spirit"
+       ],
+       "select": "any",
+       "count": 1,
+       "choose_instance": true,
+       "check": {
+        "name": "Cultivation Check"
+       },
+       "on_success": "suppress",
+       "success_rounds": 10,
+       "on_failure": "none",
+       "to_maker": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "psychic"
+         ],
+         "formula": "pb+key"
+        },
+        {
+         "type": "state",
+         "name": "chain_reversed",
+         "label": "Unjust Chain Reversal: it cannot command",
+         "applies_to": "target",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         },
+         "rule": {
+          "no_commands": true
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#great_nature_expression": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "pick_of": "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE",
+  "expression": {
+   "realm": "Foundation"
+  }
+ },
+ "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#manifest_spirit_domain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "e5e6f9d59600bc49db98ac31644d6ebadceca13ab38d72b2f4dbedad5f9d02b5": "allies",
+     "60ac8e398ab374f59210278afdecd36a44381c5f3a4e35495d49c3c0744628df": "allies"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Constitution save; allies gain +1 AC",
+    "effects": [
+     {
+      "type": "zone",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 3,
+             "sides": 8
+            },
+            "damage_types": [
+             "nature"
+            ]
+           },
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "flat": -10,
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ac_bonus",
+      "applies_to": "allies_in_area",
+      "flat": 1,
+      "duration": "concentration"
+     }
+    ]
+   },
+   {
+    "label": "Constitution save; allies gain Advantage on Wisdom saves",
+    "effects": [
+     {
+      "type": "zone",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 3,
+             "sides": 8
+            },
+            "damage_types": [
+             "nature"
+            ]
+           },
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "flat": -10,
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "advantage",
+      "applies_to": "allies_in_area",
+      "roll_target": {
+       "kind": "save",
+       "abilities": [
+        "WIS"
+       ]
+      },
+      "on": "WIS saving throws",
+      "duration": "concentration"
+     }
+    ]
+   },
+   {
+    "label": "Constitution save; allies gain Advantage on Constitution saves",
+    "effects": [
+     {
+      "type": "zone",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 3,
+             "sides": 8
+            },
+            "damage_types": [
+             "nature"
+            ]
+           },
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "flat": -10,
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "advantage",
+      "applies_to": "allies_in_area",
+      "roll_target": {
+       "kind": "save",
+       "abilities": [
+        "CON"
+       ]
+      },
+      "on": "CON saving throws",
+      "duration": "concentration"
+     }
+    ]
+   },
+   {
+    "label": "Constitution save; allies gain Advantage on Dexterity saves",
+    "effects": [
+     {
+      "type": "zone",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 3,
+             "sides": 8
+            },
+            "damage_types": [
+             "nature"
+            ]
+           },
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "flat": -10,
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "advantage",
+      "applies_to": "allies_in_area",
+      "roll_target": {
+       "kind": "save",
+       "abilities": [
+        "DEX"
+       ]
+      },
+      "on": "DEX saving throws",
+      "duration": "concentration"
+     }
+    ]
+   },
+   {
+    "label": "Dexterity save; allies gain +1 AC",
+    "effects": [
+     {
+      "type": "zone",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 3,
+             "sides": 8
+            },
+            "damage_types": [
+             "nature"
+            ]
+           },
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "flat": -10,
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "ac_bonus",
+      "applies_to": "allies_in_area",
+      "flat": 1,
+      "duration": "concentration"
+     }
+    ]
+   },
+   {
+    "label": "Dexterity save; allies gain Advantage on Wisdom saves",
+    "effects": [
+     {
+      "type": "zone",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 3,
+             "sides": 8
+            },
+            "damage_types": [
+             "nature"
+            ]
+           },
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "flat": -10,
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "advantage",
+      "applies_to": "allies_in_area",
+      "roll_target": {
+       "kind": "save",
+       "abilities": [
+        "WIS"
+       ]
+      },
+      "on": "WIS saving throws",
+      "duration": "concentration"
+     }
+    ]
+   },
+   {
+    "label": "Dexterity save; allies gain Advantage on Constitution saves",
+    "effects": [
+     {
+      "type": "zone",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 3,
+             "sides": 8
+            },
+            "damage_types": [
+             "nature"
+            ]
+           },
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "flat": -10,
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "advantage",
+      "applies_to": "allies_in_area",
+      "roll_target": {
+       "kind": "save",
+       "abilities": [
+        "CON"
+       ]
+      },
+      "on": "CON saving throws",
+      "duration": "concentration"
+     }
+    ]
+   },
+   {
+    "label": "Dexterity save; allies gain Advantage on Dexterity saves",
+    "effects": [
+     {
+      "type": "zone",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 3,
+             "sides": 8
+            },
+            "damage_types": [
+             "nature"
+            ]
+           },
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "flat": -10,
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "advantage",
+      "applies_to": "allies_in_area",
+      "roll_target": {
+       "kind": "save",
+       "abilities": [
+        "DEX"
+       ]
+      },
+      "on": "DEX saving throws",
+      "duration": "concentration"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#name_binding": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_kind": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#pact_brother_battle_rhythm": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Pact-Brother Battle Rhythm",
+      "count": 1,
+      "options": [
+       {
+        "label": "Lower Bond Strain by 1",
+        "effects": [
+         {
+          "type": "spend_resource",
+          "applies_to": "self",
+          "resource_id": "resource:named.bond_strain",
+          "flat": 1
+         }
+        ]
+       },
+       {
+        "label": "Advantage on the next attack against this foe",
+        "effects": [
+         {
+          "type": "advantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "incoming_attack",
+           "next": true
+          },
+          "on": "attack rolls against it",
+          "duration": "next_attack"
+         }
+        ]
+       },
+       {
+        "label": "Shift up to 10 feet",
+        "effects": [
+         {
+          "type": "move_without_provoking",
+          "applies_to": "self",
+          "distance_ft": 10,
+          "exempt_from": "all"
+         }
+        ]
+       },
+       {
+        "label": "Your spirit shifts up to 10 feet",
+        "effects": [
+         {
+          "type": "on_summon",
+          "summon": "spirit",
+          "effects": [
+           {
+            "type": "teleport",
+            "applies_to": "target",
+            "distance_ft": 10,
+            "no_opportunity_attacks": true
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "state",
+      "name": "pact_rhythm",
+      "label": "Pact-Brother Battle Rhythm (used)",
+      "applies_to": "self",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ],
+    "by": "self",
+    "on": "enemy",
+    "subject": "marked Spirit's Blow",
+    "unless": "pact_rhythm"
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Pact-Brother Battle Rhythm",
+      "count": 1,
+      "options": [
+       {
+        "label": "Lower Bond Strain by 1",
+        "effects": [
+         {
+          "type": "spend_resource",
+          "applies_to": "self",
+          "resource_id": "resource:named.bond_strain",
+          "flat": 1
+         }
+        ]
+       },
+       {
+        "label": "Advantage on the next attack against this foe",
+        "effects": [
+         {
+          "type": "advantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "incoming_attack",
+           "next": true
+          },
+          "on": "attack rolls against it",
+          "duration": "next_attack"
+         }
+        ]
+       },
+       {
+        "label": "Shift up to 10 feet",
+        "effects": [
+         {
+          "type": "move_without_provoking",
+          "applies_to": "self",
+          "distance_ft": 10,
+          "exempt_from": "all"
+         }
+        ]
+       },
+       {
+        "label": "Your spirit shifts up to 10 feet",
+        "effects": [
+         {
+          "type": "on_summon",
+          "summon": "spirit",
+          "effects": [
+           {
+            "type": "teleport",
+            "applies_to": "target",
+            "distance_ft": 10,
+            "no_opportunity_attacks": true
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "state",
+      "name": "pact_rhythm",
+      "label": "Pact-Brother Battle Rhythm (used)",
+      "applies_to": "self",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ],
+    "by": "spirit",
+    "on": "enemy",
+    "subject": "marked Your Blow",
+    "unless": "pact_rhythm"
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Your Blow",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ],
+    "on": "enemy",
+    "by": "self"
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Spirit's Blow",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ],
+    "on": "enemy",
+    "by": "spirit"
+   }
+  ]
+ },
+ "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#second_major_bond": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#spirit_body": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "effects": [
+     {
+      "type": "on_summon",
+      "summon": "spirit",
+      "effects": [
+       {
+        "type": "choose_effects",
+        "name": "Spirit Body: Resistance",
+        "count": 1,
+        "options": [
+         {
+          "label": "nature",
+          "effects": [
+           {
+            "type": "resistance",
+            "applies_to": "target",
+            "damage_types": [
+             "nature"
+            ],
+            "duration": "until_removed"
+           }
+          ],
+          "each_nature": true
+         }
+        ]
+       },
+       {
+        "type": "choose_effects",
+        "name": "Spirit Body: movement",
+        "count": 1,
+        "options": [
+         {
+          "label": "Fly 35 feet",
+          "effects": [
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "spirit_body_fly",
+            "duration": "until_removed",
+            "condition_data": {
+             "fly_speed_ft": 35,
+             "label": "Spirit Body: fly"
+            }
+           }
+          ]
+         },
+         {
+          "label": "Swim 35 feet",
+          "effects": [
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "spirit_body_swim",
+            "duration": "until_removed",
+            "condition_data": {
+             "passive_traits": [
+              {
+               "kind": "movement_speed_grant",
+               "mode": "swim",
+               "basis": "walk",
+               "numerator": 1,
+               "denominator": 1
+              }
+             ],
+             "label": "Spirit Body: swim"
+            }
+           }
+          ]
+         },
+         {
+          "label": "Burrow 35 feet",
+          "effects": [
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "spirit_body_burrow",
+            "duration": "until_removed",
+            "condition_data": {
+             "passive_traits": [
+              {
+               "kind": "movement_speed_grant",
+               "mode": "burrow",
+               "basis": "walk",
+               "numerator": 1,
+               "denominator": 1
+              }
+             ],
+             "label": "Spirit Body: burrow"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "by": "self"
+   }
+  ]
+ },
+ "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#spirit_pact_technique": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.first_nature_expression_repeatable": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "pick_of": "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE",
+  "expression": {
+   "realm": "Mortal"
+  }
+ },
+ "tianxia.talent.spirit_companions.gentle_offering_method": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.host_the_small_god": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.iron_courtesy": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.minor_spirit_agreements": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.painful_binding_seal_restricted": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_acted",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.bond_strain",
+      "flat": 1
+     }
+    ],
+    "by": "any",
+    "subject": "marked Binding Seal",
+    "limit": "once_per_round"
+   }
+  ]
+ },
+ "tianxia.talent.spirit_companions.shared_senses_action_1_mile_conc_1_min_at_foundation_no_self_blinding_at_core": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 5280
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "kind": "self",
+   "requires_state": [
+    "with 5280 spirit"
+   ]
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "shared_senses",
+    "label": "Shared Senses",
+    "applies_to": "self",
+    "duration": "concentration",
+    "rule": {
+     "sees_from": "spirit",
+     "eyes_away": true
+    },
+    "max_cl": 9
+   },
+   {
+    "type": "state",
+    "name": "shared_senses",
+    "label": "Shared Senses",
+    "applies_to": "self",
+    "duration": "concentration",
+    "rule": {
+     "sees_from": "spirit"
+    },
+    "min_cl": 10
+   }
+  ]
+ },
+ "tianxia.talent.spirit_companions.spirit_intercession_reaction_within_30_ft": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "Reaction within 30 ft, an attack targeting your spirit, vessel, or shrine",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "ally_attacked",
+    "range_ft": 30
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "disadvantage",
+    "applies_to": "attacker",
+    "roll_target": {
+     "kind": "attack"
+    },
+    "roll": "triggering_attack",
+    "on": "the triggering attack roll",
+    "duration": "instant"
+   },
+   {
+    "type": "mark",
+    "mark": "Interceded",
+    "applies_to": "self",
+    "duration": {
+     "kind": "until_end_of_turn"
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Interceded",
+      "applies_to": "self"
+     },
+     {
+      "type": "choose_effects",
+      "name": "Spirit Intercession: the attack still hit",
+      "count": 1,
+      "options": [
+       {
+        "label": "Spend 1 CP",
+        "effects": [
+         {
+          "type": "spend_resource",
+          "applies_to": "self",
+          "resource_id": "cp",
+          "flat": 1
+         }
+        ]
+       },
+       {
+        "label": "Gain 1 Bond Strain",
+        "effects": [
+         {
+          "type": "gain_resource",
+          "applies_to": "self",
+          "resource_id": "resource:named.bond_strain",
+          "flat": 1
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "by": "enemy",
+    "on": "spirit",
+    "self": "marked Interceded"
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Interceded",
+      "applies_to": "self"
+     }
+    ],
+    "by": "enemy",
+    "on": "spirit",
+    "self": "marked Interceded"
+   }
+  ],
+  "subject_relation": "own_summon"
+ },
+ "tianxia.talent.spirit_companions.spirit_recall_bonus_action_60_ft_120_ft_foundation_300_ft_core": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60,
+   "feet_by_cl": [
+    [
+     1,
+     4,
+     60
+    ],
+    [
+     5,
+     9,
+     120
+    ],
+    [
+     10,
+     40,
+     300
+    ]
+   ]
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_summon",
+    "summon": "bonded_spirit",
+    "within_ft": 300,
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "target",
+      "distance_ft": 300,
+      "distance_ft_by_cl": [
+       [
+        1,
+        4,
+        60
+       ],
+       [
+        5,
+        9,
+        120
+       ],
+       [
+        10,
+        99,
+        300
+       ]
+      ],
+      "beside_user": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.spirit_companions.spirit_speech_vessel_mark": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.spirit_companions.the_spirit_chooses_a_champion": {
+  "activation": {
+   "economy": "action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "kind": "ally"
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "applies_to": "target",
+    "mark": "Spirit Champion",
+    "duration": {
+     "kind": "concentration"
+    }
+   }
+  ],
+  "options": [],
+  "while_active": [
+   {
+    "name": "Champion’s Expression",
+    "economy": "bonus_action",
+    "lent_to": {
+     "bearer": "marked Spirit Champion"
+    },
+    "target": {
+     "kind": "enemy"
+    },
+    "range": {
+     "part_of": "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE",
+     "part": [
+      "range"
+     ]
+    },
+    "effects": [
+     {
+      "type": "same_effects",
+      "of": "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE",
+      "add_on_hit": [
+       {
+        "type": "choose_effects",
+        "name": "Champion’s Expression",
+        "count": 1,
+        "options": [
+         {
+          "label": "Nature damage",
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 6,
+             "sides": 10
+            },
+            "damage_types": [
+             "nature"
+            ]
+           }
+          ]
+         },
+         {
+          "label": "Second target",
+          "effects": [
+           {
+            "type": "extra_targets",
+            "who": "hostile",
+            "count": 1,
+            "exclude_first": true,
+            "range_ft": {
+             "part_of": "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE",
+             "part": [
+              "range",
+              "feet"
+             ]
+            },
+            "effects": [
+             {
+              "type": "same_effects",
+              "of": "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "allow_decline": true,
+        "limit": "activation"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "version.spirit_companions.binder_s_iron_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "never": [
+    "tianxia.talent.spirit_companions.covenant_spirit"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.spirit_companions.painful_binding_seal_restricted"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.spirit_companions.covenant_only_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "never": [
+    "tianxia.talent.spirit_companions.painful_binding_seal_restricted"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.spirit_companions.covenant_spirit",
+      "tianxia.talent.spirit_companions.gentle_offering_method"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.spirit_companions.hosted_vessel_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.spirit_companions.host_the_small_god",
+      "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#spirit_ridden_weapon"
+     ],
+     "from_cl": 1
+    }
+   ],
+   "without": [
+    "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE"
+   ]
+  }
+ },
+ "version.spirit_companions.nameless_courtesy_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.spirit_companions.spirit_speech_vessel_mark",
+      "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#true_name_mercy"
+     ],
+     "from_cl": 1
+    }
+   ],
+   "never": [
+    "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#name_binding"
+   ]
+  }
+ },
+ "version.spirit_companions.parasite_host_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "enemy",
+    "on": "self",
+    "critical": true,
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.bond_strain",
+      "flat": 1
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "death_save_failed",
+    "by": "self",
+    "on": "self",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.bond_strain",
+      "flat": 1
+     }
+    ]
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.spirit_companions.host_the_small_god"
+     ],
+     "from_cl": 1
+    }
+   ]
+  },
+  "expression_needs": [
+   "not full of bond_strain"
+  ]
+ },
+ "version.spirit_companions.shrine_bound_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "brings": {
+    "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#shrine_anchor": 1
+   }
+  }
+ }
+}

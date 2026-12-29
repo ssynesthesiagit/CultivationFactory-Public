@@ -1,0 +1,3102 @@
+{
+ "SMOKE_BASE_SMOKE_RESPONSES": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature with your Smoke Trace makes an attack roll and the attack’s line of sight passes through your Smoke Veil",
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "smoke",
+    "name": "Smoke Response",
+    "second_while": {
+     "incense_body_of_the_vanishing_witness_subterfuge_mist": 8,
+     "smoke_domain": 1
+    }
+   },
+   {
+    "roll_target": {
+     "kind": "attack",
+     "preview": {
+      "kind": "attack",
+      "group": "attack"
+     }
+    },
+    "type": "disadvantage",
+    "applies_to": "attacker",
+    "roll": "triggering_attack",
+    "on": "the triggering attack roll",
+    "duration": "instant"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Smoke Trace",
+    "applies_to": "target"
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Slip the Chimney Path",
+    "state": "smoke_veil",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "text": "One creature bearing your Smoke Trace",
+     "requires_mark": "Smoke Trace"
+    },
+    "effects": [
+     {
+      "type": "response_use",
+      "group": "smoke",
+      "name": "Smoke Response"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Smoke Trace",
+      "applies_to": "target"
+     },
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "distance_ft": 10,
+      "no_opportunity_attacks": true,
+      "duration": "instant"
+     }
+    ]
+   }
+  ]
+ },
+ "SMOKE_BASE_SMOKE_RESPONSES#blind_the_line": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When a creature with your Smoke Trace attacks through your Smoke Veil",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "attacked",
+     "requires_mark": "Smoke Trace",
+     "requires_zone_los": "Smoke Veil"
+    },
+    {
+     "kind": "ally_attacked",
+     "any_subject": true,
+     "requires_mark": "Smoke Trace",
+     "requires_zone_los": "Smoke Veil"
+    }
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 1000
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "smoke",
+    "name": "Smoke Response",
+    "second_while": {
+     "incense_body_of_the_vanishing_witness_subterfuge_mist": 8,
+     "smoke_domain": 1
+    }
+   },
+   {
+    "type": "disadvantage",
+    "applies_to": "attacker",
+    "roll": "triggering_attack",
+    "on": "the triggering attack roll",
+    "duration": "instant",
+    "roll_target": {
+     "kind": "attack",
+     "preview": {
+      "kind": "attack",
+      "group": "attack"
+     }
+    }
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Smoke Trace",
+    "applies_to": "target"
+   }
+  ],
+  "tags": [
+   "Smoke Response"
+  ]
+ },
+ "SMOKE_BASE_SMOKE_RESPONSES#follow_the_soot": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "button": true,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "until_start_of_your_next_turn"
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "smoke",
+    "name": "Smoke Response",
+    "second_while": {
+     "incense_body_of_the_vanishing_witness_subterfuge_mist": 8,
+     "smoke_domain": 1
+    }
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Smoke Trace",
+    "applies_to": "target"
+   },
+   {
+    "type": "condition",
+    "condition": "tracked_by_soot",
+    "applies_to": "target",
+    "condition_data": {
+     "label": "Followed by its soot: Hidden and Invisible do not work against whoever follows it",
+     "rule": {
+      "suppress_hide_invisibility_against_source": true
+     }
+    },
+    "duration": "until_start_of_your_next_turn"
+   }
+  ],
+  "target": {
+   "text": "A creature bearing your Smoke Trace within 60 feet",
+   "requires_mark": "Smoke Trace"
+  },
+  "tags": [
+   "Smoke Response"
+  ]
+ },
+ "SMOKE_BASE_SMOKE_RESPONSES#slip_the_chimney_path": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null,
+   "needs": "near smoke veil"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "smoke",
+    "name": "Smoke Response",
+    "second_while": {
+     "incense_body_of_the_vanishing_witness_subterfuge_mist": 8,
+     "smoke_domain": 1
+    }
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Smoke Trace",
+    "applies_to": "target",
+    "within_ft": 1000
+   },
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": 10,
+    "no_opportunity_attacks": true
+   }
+  ],
+  "tags": [
+   "Smoke Response"
+  ]
+ },
+ "SMOKE_BASE_SMOKE_TRACE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "SMOKE_BASE_SMOKE_VEIL": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 10,
+   "centered_on_self": false,
+   "blocks_by_cl": null,
+   "size_ft_by_cl": [
+    [
+     1,
+     4,
+     10
+    ],
+    [
+     5,
+     10,
+     20
+    ],
+    [
+     11,
+     40,
+     30
+    ]
+   ]
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 10,
+    "duration": "concentration",
+    "obscured": "light",
+    "owner_sees": true
+   },
+   {
+    "type": "state",
+    "name": "smoke_veil",
+    "label": "Smoke Veil",
+    "applies_to": "self",
+    "duration": "concentration"
+   }
+  ],
+  "answers": [
+   {
+    "name": "Smoke Trace",
+    "activation": {
+     "economy": "no_action",
+     "trigger": null,
+     "trigger_events": null,
+     "trigger_qualifiers": null,
+     "modifies": null,
+     "trigger_reading": [
+      {
+       "kind": "moved",
+       "at_step": true,
+       "crosses": "smoke veil",
+       "range_ft": 1000,
+       "where": {
+        "by": "enemy"
+       }
+      },
+      {
+       "kind": "attacked",
+       "requires_zone_los": "Smoke Veil"
+      },
+      {
+       "kind": "ally_attacked",
+       "requires_zone_los": "Smoke Veil"
+      },
+      {
+       "kind": "creature_acted",
+       "where": {
+        "actor": "inside smoke veil",
+        "by": "enemy"
+       }
+      }
+     ]
+    },
+    "free": true,
+    "use_limit": "once_per_round",
+    "range": {
+     "kind": "feet",
+     "feet": 1000
+    },
+    "duration": {
+     "kind": "instant"
+    },
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Smoke Trace",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Move your Smoke Veil",
+    "state": "smoke_veil",
+    "economy": "bonus_action",
+    "range": {},
+    "effects": [
+     {
+      "type": "move_typed_area",
+      "applies_to": "self",
+      "area_source": "SMOKE_BASE_SMOKE_VEIL",
+      "distance_ft": 20,
+      "choice": "smoke_veil",
+      "label": "Smoke Veil: move it up to 20 feet"
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_SMOKE_ASH_ON_THE_FOOTPRINTS": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "SMOKE_BASE_SMOKE_VEIL"
+    ],
+    "zone": {
+     "triggers": [
+      {
+       "on": [
+        "leave"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Smoke Trace",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "TAL_SMOKE_CINDER_WISP": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature or object you can see"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "fire",
+       "poison"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Smoke Trace",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     },
+     {
+      "type": "object_mark",
+      "mark": "Smoke Trace",
+      "applies_to": "object",
+      "count": 0,
+      "expires_on": "END_OF_SOURCE_NEXT_TURN"
+     }
+    ],
+    "on_miss": [],
+    "object_target": "any",
+    "object_on_hit_effects": [
+     "object_mark"
+    ]
+   }
+  ]
+ },
+ "TAL_SMOKE_DENSE_VEIL": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you create or move your Smoke Veil",
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "SMOKE_BASE_SMOKE_VEIL"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "distance_ft": 10,
+       "duration": "concentration",
+       "obscured": "heavy",
+       "owner_sees": true,
+       "team_sees": true
+      },
+      {
+       "type": "state",
+       "name": "smoke_veil",
+       "label": "Smoke Veil",
+       "applies_to": "self",
+       "duration": "concentration"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "TAL_SMOKE_SECOND_VEIL": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you create a Smoke Veil",
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Smoke Veil"
+   ],
+   "scope": "named",
+   "when": "use",
+   "effects": [
+    {
+     "type": "zone",
+     "second_area": {
+      "size_ft_by_cl": [
+       [
+        1,
+        4,
+        5
+       ],
+       [
+        5,
+        10,
+        10
+       ],
+       [
+        11,
+        40,
+        15
+       ]
+      ],
+      "within_ft": 30
+     }
+    }
+   ]
+  }
+ },
+ "TAL_SMOKE_SMOKE_STEP": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "SMOKE_BASE_SMOKE_RESPONSES#slip_the_chimney_path"
+    ],
+    "plus_ft": 5
+   },
+   {
+    "of": [
+     "SMOKE_BASE_SMOKE_RESPONSES#slip_the_chimney_path"
+    ],
+    "plus_ft": 5,
+    "from_cl": 5
+   },
+   {
+    "of": [
+     "SMOKE_BASE_SMOKE_RESPONSES#slip_the_chimney_path"
+    ],
+    "plus_ft": 10,
+    "from_cl": 11
+   }
+  ]
+ },
+ "TAL_SMOKE_SOOT_SCENT_TRAIL": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "SMOKE_BASE_SMOKE_RESPONSES#follow_the_soot"
+    ],
+    "set": {
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    "rows": {
+     "condition": {
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "DEX",
+       "skill": "Stealth",
+       "when": "end"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.smoke.a_veil_on_every_shoulder": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "mark": "Smoke Trace",
+    "by": "self",
+    "on": "any",
+    "optional": true,
+    "effects": [
+     {
+      "type": "zone",
+      "duration": "until_end_of_your_next_turn",
+      "zone_spec": {
+       "name": "Smoke Veil",
+       "center": "impact",
+       "shape": "cube",
+       "size_ft": 15,
+       "anchor_id": "target",
+       "obscured": "heavy",
+       "owner_sees": true,
+       "team_sees": true
+      }
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.smoke.blacken_the_flame_smoke_response_reaction_when_fire_damage_occurs_in_through_your_veil": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "ally_damaged",
+     "includes_self": true,
+     "range_ft": 1000,
+     "damage_types": [
+      "fire"
+     ],
+     "where": {
+      "subject": "inside smoke veil"
+     }
+    },
+    {
+     "kind": "ally_damaged",
+     "includes_self": true,
+     "range_ft": 1000,
+     "damage_types": [
+      "fire"
+     ],
+     "requires_zone_los": "Smoke Veil"
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 1000
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "smoke",
+    "name": "Smoke Response",
+    "second_while": {
+     "incense_body_of_the_vanishing_witness_subterfuge_mist": 8,
+     "smoke_domain": 1
+    }
+   },
+   {
+    "type": "damage_modifier",
+    "applies_to": "ally",
+    "damage_types": [
+     "fire"
+    ],
+    "formula": "key_ability_modifier",
+    "dice": {
+     "count": 1,
+     "sides": 8
+    },
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      8
+     ],
+     [
+      5,
+      10,
+      2,
+      8
+     ],
+     [
+      11,
+      16,
+      3,
+      8
+     ],
+     [
+      17,
+      40,
+      4,
+      8
+     ]
+    ]
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Smoke Trace",
+    "applies_to": "target",
+    "within_ft": 1000
+   }
+  ]
+ },
+ "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#ashen_blindfold": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Blind the Line",
+   "requirement": null,
+   "trigger": "When you use Blind the Line"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Blind the Line"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": false,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "wis",
+     "on_fail": [
+      {
+       "type": "zone_view_restriction",
+       "name": "Ashen Blindfold",
+       "zone_name": "Smoke Veil",
+       "zone_source": "SMOKE_BASE_SMOKE_VEIL",
+       "preserve_senses": [
+        "blindsight",
+        "truesight"
+       ],
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ],
+     "on_success": [],
+     "duration": "instant"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#black_lung_cloud": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you create or move your Smoke Veil",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Smoke Veil",
+    "Move your Smoke Veil"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "extra_cp": 1,
+   "effects": [
+    {
+     "type": "state",
+     "name": "black_lung_cloud",
+     "applies_to": "self",
+     "duration": "until_start_of_your_next_turn"
+    }
+   ]
+  },
+  "upgrades": [
+   {
+    "of": [
+     "SMOKE_BASE_SMOKE_VEIL"
+    ],
+    "effects": [
+     {
+      "type": "zone",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "if_state",
+          "names": [
+           "black_lung_cloud"
+          ],
+          "applies_to": "self",
+          "effects": [
+           {
+            "type": "save",
+            "ability": "con",
+            "dc": "technique_save_dc",
+            "applies_to": "target",
+            "on_fail": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "poison"
+              ],
+              "dice": {
+               "count": 3,
+               "sides": 6
+              },
+              "dice_by_cl": [
+               [
+                1,
+                9,
+                3,
+                6
+               ],
+               [
+                10,
+                40,
+                5,
+                6
+               ]
+              ]
+             },
+             {
+              "type": "condition",
+              "applies_to": "target",
+              "condition": "poisoned",
+              "expires_on": "START_OF_SOURCE_NEXT_TURN"
+             }
+            ],
+            "on_success": [
+             {
+              "type": "speed",
+              "applies_to": "target",
+              "flat": -10,
+              "expires_on": "START_OF_SOURCE_NEXT_TURN",
+              "duration": "until_start_of_your_next_turn"
+             }
+            ],
+            "save_categories": [
+             "inhaled"
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#breath_thread_listening": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#chimney_escape_method": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null,
+   "needs": "inside smoke veil"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "smoke",
+    "name": "Smoke Response",
+    "second_while": {
+     "incense_body_of_the_vanishing_witness_subterfuge_mist": 8,
+     "smoke_domain": 1
+    }
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Smoke Trace",
+    "applies_to": "target",
+    "within_ft": 1000
+   },
+   {
+    "type": "teleport",
+    "applies_to": "self",
+    "distance_ft": 30,
+    "where": "smoke veil"
+   }
+  ],
+  "tags": [
+   "Smoke Response"
+  ]
+ },
+ "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#emberbank_storage": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "any",
+    "types": [
+     "fire"
+    ],
+    "subject": "inside smoke veil",
+    "about": "subject",
+    "effects": [
+     {
+      "type": "state",
+      "name": "emberbank",
+      "applies_to": "self",
+      "duration": "until_removed"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "of": [
+     "TAL_SMOKE_CINDER_WISP"
+    ],
+    "while": "emberbank",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Emberbank",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "2d6 more Fire damage",
+        "effects": [
+         {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 6
+          },
+          "damage_types": [
+           "fire"
+          ],
+          "on_hit_bonus": null
+         },
+         {
+          "type": "remove_condition",
+          "applies_to": "self",
+          "condition": "state.emberbank"
+         }
+        ]
+       },
+       {
+        "label": "Trace a second foe",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "count": 1,
+          "who": "hostile",
+          "exclude_first": true,
+          "range_ft": 60,
+          "effects": [
+           {
+            "type": "mark",
+            "mark": "Smoke Trace",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_end_of_your_next_turn"
+            }
+           }
+          ]
+         },
+         {
+          "type": "remove_condition",
+          "applies_to": "self",
+          "condition": "state.emberbank"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.smoke.blacken_the_flame_smoke_response_reaction_when_fire_damage_occurs_in_through_your_veil"
+    ],
+    "effects": [
+     {
+      "type": "if_state",
+      "names": [
+       "emberbank"
+      ],
+      "effects": [
+       {
+        "type": "damage_modifier",
+        "applies_to": "ally",
+        "damage_types": [
+         "fire"
+        ],
+        "dice": {
+         "count": 2,
+         "sides": 6
+        }
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.emberbank"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#funeral_incense_boundary": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "when creature dies/drops to 0 HP in your veil",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#smoke_mirror_trail": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "became_hidden",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Smoke Trace",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ],
+    "by": "enemy",
+    "subject": "inside smoke veil"
+   },
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Smoke Trace",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ],
+    "by": "enemy",
+    "on": "enemy",
+    "condition": "invisible",
+    "subject": "inside smoke veil"
+   },
+   {
+    "type": "on_event",
+    "event": "teleported",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Smoke Trace",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ],
+    "by": "enemy",
+    "subject": "left smoke veil|inside smoke veil"
+   }
+  ]
+ },
+ "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#wall_of_smoke": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When you create Smoke Veil",
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "SMOKE_BASE_SMOKE_VEIL"
+    ],
+    "options": [
+     {
+      "label": "Curtain wall",
+      "effects": [
+       {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "duration": "concentration",
+        "name": "Smoke Veil",
+        "obscured": "heavy",
+        "owner_sees": true,
+        "wall": {
+         "see_through": false,
+         "obscures": true,
+         "hinders_attacks": true,
+         "height_ft": 20,
+         "length_ft": 40,
+         "length_by_cl": [
+          [
+           11,
+           90
+          ]
+         ],
+         "thick_ft": 10,
+         "material": "smoke"
+        }
+       },
+       {
+        "type": "state",
+        "name": "smoke_veil",
+        "label": "Smoke Veil",
+        "applies_to": "self",
+        "duration": "concentration"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.smoke.core_incense_smothering_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.smoke.core_incense_smothering_arts#ashen_court_record": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "creature_acted",
+     "where": {
+      "actor": "inside smoke veil",
+      "by": "enemy",
+      "while": "smoke_domain"
+     }
+    }
+   ],
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "range": {
+   "kind": "feet",
+   "feet": 1000
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Smoke Trace",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_end_of_your_next_turn"
+    }
+   }
+  ],
+  "free": true,
+  "upgrades": []
+ },
+ "tianxia.talent.smoke.core_incense_smothering_arts#black_chimney_route": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#chimney_escape_method"
+    ],
+    "while": "smoke_domain",
+    "rows": {
+     "teleport": {
+      "distance_ft": 45,
+      "sight": false
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.smoke.core_incense_smothering_arts#censer_court_method": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Incense Calm"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.smoke.smoke_domain_court_of_hidden_witnesses_domain"
+    ],
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "duration": "concentration",
+      "inside": [
+       {
+        "id": "censer_allies",
+        "who": "ally",
+        "name": "Censer Court Method",
+        "rule": {
+         "save_against": {
+          "mode": "ADVANTAGE",
+          "against": [
+           "frightened",
+           "poisoned"
+          ]
+         }
+        },
+        "reading": "Allies inside have Advantage on saves against Frightened and Poisoned."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "of": [
+     "tianxia.talent.smoke.incense_calm_bonus_action_1_cp"
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "ally",
+      "exclude_first": true,
+      "in_my_zone": true,
+      "range_ft": 60,
+      "effects": [
+       {
+        "type": "temp_hp",
+        "formula": "pb+key_ability_modifier",
+        "applies_to": "target"
+       },
+       {
+        "type": "advantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "save",
+         "next": true,
+         "against": [
+          "frightened",
+          "poisoned"
+         ],
+         "abilities": []
+        },
+        "duration": "one_minute"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.smoke.core_incense_smothering_arts#cinder_without_flame": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_SMOKE_CINDER_WISP"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "count_formula": null,
+          "sides": 8,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "fire",
+          "poison",
+          "necrotic"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           40,
+           4,
+           8
+          ]
+         ]
+        },
+        {
+         "type": "mark",
+         "mark": "Smoke Trace",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_your_next_turn"
+         }
+        },
+        {
+         "type": "if_target_state",
+         "in_my_zone": true,
+         "effects": [
+          {
+           "type": "extra_damage",
+           "dice": {
+            "count": 2,
+            "sides": 6
+           },
+           "inherit_damage_type": true,
+           "on_hit_bonus": null
+          },
+          {
+           "type": "save",
+           "ability": "CON",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "healing_reduction",
+             "applies_to": "target",
+             "amount": "none",
+             "duration": "until_start_of_your_next_turn"
+            }
+           ],
+           "on_success": []
+          }
+         ]
+        }
+       ],
+       "on_miss": [],
+       "object_target": "any"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.smoke.core_incense_smothering_arts#evidence_in_the_ash": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.smoke.core_incense_smothering_arts#smothering_mandate": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When a creature fails its saving throw against Smother the Breath",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Smother the Breath"
+   ],
+   "scope": "named",
+   "when": "failed_save",
+   "optional": true,
+   "limit": "none",
+   "group": "Breath",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "choose_effects",
+     "name": "Smothering Mandate",
+     "count": 1,
+     "result": "failed its saving throw",
+     "options": [
+      {
+       "label": "Disadvantage on its next Constitution saving throw before the end of its next turn",
+       "effects": [
+        {
+         "roll_target": {
+          "kind": "save",
+          "next": true,
+          "against": [],
+          "abilities": [
+           "CON"
+          ],
+          "preview": {
+           "kind": "save",
+           "group": "the next constitution saving throw"
+          },
+          "inside": {
+           "saves": [
+            "CON"
+           ]
+          }
+         },
+         "type": "disadvantage",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "con",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "the next Constitution saving throw",
+         "duration": "until_end_of_next_turn"
+        }
+       ]
+      },
+      {
+       "label": "It cannot speak above a whisper until the end of its next turn",
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "silenced",
+         "applies_to": "target",
+         "duration": "until_end_of_next_turn"
+        }
+       ]
+      },
+      {
+       "label": "It cannot use this breath or voice technique again until the end of its next turn",
+       "effects": [
+        {
+         "type": "ability_lockout",
+         "applies_to": "target",
+         "pick": "triggering",
+         "mode": "barred",
+         "duration": "until_end_of_next_turn"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.smoke.core_incense_smothering_arts#soot_eats_the_path": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "moved",
+    "requires_mark": "Smoke Trace"
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "if_target_state",
+    "in_my_zone": true,
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Smoke Trace",
+      "applies_to": "target"
+     },
+     {
+      "type": "change_ground",
+      "from": "smoke veil",
+      "set": {
+       "difficult": "hostile"
+      }
+     },
+     {
+      "type": "save",
+      "ability": "DEX",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "prone"
+       },
+       {
+        "type": "damage",
+        "dice": {
+         "count": 3,
+         "sides": 6
+        },
+        "damage_types": [
+         "poison",
+         "fire"
+        ]
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.smoke.draw_the_cinders_in": {
+  "activation": {
+   "economy": "action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 11
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "enemy",
+   "requires_mark": "Smoke Trace"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": 5,
+    "prefer": "all_hostile",
+    "sight": false,
+    "range_ft": 120,
+    "bearing_mark": "Smoke Trace",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "applies_to": "target",
+      "mark": "Smoke Trace",
+      "count": 1
+     },
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 30,
+         "sides": 10
+        },
+        "damage_types": [
+         "fire"
+        ]
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "direction": "toward_area",
+        "area": "Smoke Veil",
+        "distance_ft": 60
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": 1,
+    "sight": false,
+    "range_ft": 120,
+    "requires_state": "inside smoke veil",
+    "allow_decline": true,
+    "effects": [
+     {
+      "type": "use_now",
+      "of": "TAL_SMOKE_CINDER_WISP",
+      "free": true
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.smoke.incense_body_of_the_vanishing_witness_subterfuge_mist_apex": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 7,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "damage_types": [],
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "fire",
+     "poison",
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "damage_types": [],
+    "conditions": [
+     "grappled",
+     "restrained",
+     "poisoned"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "incense_body_of_the_vanishing_witness_subterfuge_mist",
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": 40,
+    "hover": true,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "while": "incense_body_of_the_vanishing_witness_subterfuge_mist",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "hostile",
+      "within_ft": 60,
+      "prefer": "all_hostile",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Smoke Trace",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "condition",
+    "condition": "incense_trail",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "condition_data": {
+     "label": "Incense Body: dense smoke behind you",
+     "trail": {
+      "name": "Smoke Veil",
+      "terrain": "dense smoke veil",
+      "size_ft": 10,
+      "after_ft": 5
+     }
+    }
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_SMOKE_CINDER_WISP"
+    ],
+    "while": "incense_body_of_the_vanishing_witness_subterfuge_mist",
+    "strike": {
+     "dice": [
+      5,
+      10
+     ],
+     "targets": 2,
+     "damage_types": [
+      "fire",
+      "poison",
+      "necrotic"
+     ],
+     "effects": [
+      {
+       "type": "terrain_patch",
+       "applies_to": "target",
+       "name": "Smoke Veil",
+       "terrain": "dense smoke veil",
+       "obscured": "light",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.smoke.incense_calm_bonus_action_1_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "Yourself or one ally inside your Smoke Veil"
+  },
+  "effects": [
+   {
+    "type": "if_target_state",
+    "in_my_zone": true,
+    "effects": [
+     {
+      "type": "temp_hp",
+      "formula": "pb+key_ability_modifier",
+      "applies_to": "target"
+     },
+     {
+      "type": "advantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "save",
+       "next": true,
+       "against": [
+        "frightened",
+        "poisoned"
+       ],
+       "abilities": []
+      },
+      "duration": "one_minute"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.smoke.scent_eating_smoke": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.smoke.smoke_domain_court_of_hidden_witnesses_domain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 20,
+   "blocks": 3,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "46d4123325466e1b744406d9c33607ff23f2dbbc74b54de2427192de59e1c257": "hostile",
+     "43ea14c3f33bb30dfc8de4d1196c972963a03bb38bcb79ff926b1e7fbdad9f10": "hostile",
+     "f302876e4b8ed742f0ee05a7d7bbc6b62fa667d968577e10e855a9b4fbf2d87a": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "obscured": "heavy",
+    "owner_sees": true,
+    "team_sees": true,
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "enemies_in_area",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 8
+          },
+          "damage_types": [
+           "fire",
+           "poison"
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "inside": [
+     {
+      "id": "soot",
+      "who": "hostile",
+      "name": "Court of Hidden Witnesses",
+      "rule": {
+       "check_mode": {
+        "Perception": "DISADVANTAGE"
+       }
+      },
+      "reading": "Disadvantage on Perception checks inside the smoke."
+     }
+    ],
+    "profile": {
+     "counts_as": "smoke veil"
+    }
+   },
+   {
+    "type": "state",
+    "name": "smoke_domain",
+    "label": "Court of Hidden Witnesses",
+    "applies_to": "self",
+    "duration": "concentration"
+   },
+   {
+    "type": "extra_targets",
+    "count": 1,
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Smoke Trace",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ],
+    "who": "hostile",
+    "requires_state": "inside smoke veil",
+    "range_from_user": true,
+    "range_ft": 1000,
+    "sight": false,
+    "choice_name": "One more Smoke Trace"
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Smoke Trace",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ],
+      "who": "hostile",
+      "requires_state": "inside smoke veil",
+      "range_from_user": true,
+      "range_ft": 1000,
+      "sight": false,
+      "choice_name": "One more Smoke Trace"
+     }
+    ],
+    "by": "self",
+    "while": "smoke_domain"
+   }
+  ]
+ },
+ "tianxia.talent.smoke.smother_the_breath_smoke_response_reaction_when_traced_foe_speaks_casts_verbal_spell_or_uses_breath_weapon": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "A foe with your Smoke Trace speaks a technique or breathes one out",
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "technique_used",
+    "range_ft": 1000,
+    "requires_mark": "Smoke Trace",
+    "where": {
+     "by": "enemy",
+     "voice": true
+    }
+   }
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "smoke",
+    "name": "Smoke Response",
+    "second_while": {
+     "incense_body_of_the_vanishing_witness_subterfuge_mist": 8,
+     "smoke_domain": 1
+    }
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Smoke Trace",
+    "applies_to": "target"
+   },
+   {
+    "type": "save",
+    "ability": "con",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "choose_effects",
+      "name": "Smother the Breath",
+      "count": 1,
+      "options": [
+       {
+        "label": "Disadvantage on its attack rolls with it",
+        "effects": [
+         {
+          "roll_target": {
+           "kind": "attack",
+           "preview": {
+            "kind": "attack",
+            "group": "attack"
+           }
+          },
+          "type": "disadvantage",
+          "applies_to": "target",
+          "roll": "triggering_attack",
+          "on": "the triggering attack/check",
+          "duration": "instant"
+         }
+        ]
+       },
+       {
+        "label": "You and your allies have Advantage on the saves against it",
+        "effects": [
+         {
+          "type": "pending_technique_result",
+          "applies_to": "self",
+          "shelters": true,
+          "save_mode": "ADVANTAGE"
+         },
+         {
+          "type": "extra_targets",
+          "count": "any",
+          "effects": [
+           {
+            "type": "pending_technique_result",
+            "applies_to": "target",
+            "shelters": true,
+            "save_mode": "ADVANTAGE"
+           }
+          ],
+          "who": "ally",
+          "range_ft": 1000,
+          "sight": false,
+          "automatic_recipients": "allies"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "expires_on": "START_OF_TARGET_NEXT_TURN"
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.smoke.soot_marked_witness_smoke_response_bonus_action_120_ft": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": null,
+  "duration": {
+   "kind": "until_start_of_your_next_turn"
+  },
+  "target": {
+   "text": "A creature bearing your Smoke Trace",
+   "requires_mark": "Smoke Trace"
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "smoke",
+    "name": "Smoke Response",
+    "second_while": {
+     "incense_body_of_the_vanishing_witness_subterfuge_mist": 8,
+     "smoke_domain": 1
+    }
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Smoke Trace",
+    "applies_to": "target"
+   },
+   {
+    "type": "condition",
+    "condition": "soot_marked_witness",
+    "applies_to": "target",
+    "condition_data": {
+     "label": "No hiding from whoever placed the soot on it",
+     "rule": {
+      "suppress_hide_invisibility_against_source": true
+     }
+    },
+    "duration": "until_start_of_your_next_turn"
+   },
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "on": "your next attack roll against it",
+    "duration": "until_start_of_your_next_turn",
+    "roll_target": {
+     "kind": "attack",
+     "next": true,
+     "vs": true,
+     "preview": {
+      "kind": "attack",
+      "group": "attack"
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.smoke.sovereign_smoke_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.smoke.sovereign_smoke_arts#ashen_lung_seals_the_dragon_cry": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When a creature with your Smoke Trace uses a breath weapon, roar, song, command, or Verbal spell",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "technique_used",
+     "requires_mark": "Smoke Trace",
+     "range_ft": 1000,
+     "where": {
+      "voice": true
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 1000
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "pending_technique_result",
+      "cancel": true,
+      "requires_voice": true
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 8
+      },
+      "damage_types": [
+       "poison",
+       "fire"
+      ]
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.smoke.sovereign_smoke_arts#the_smoke_knows_who_lied": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 5,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [],
+    "on_success": []
+   }
+  ],
+  "target": {
+   "text": "the target"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.smoke.sovereign_smoke_arts#thousand_chimney_escape": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When you or an ally in smoke would be hit",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "ally_hit",
+     "includes_self": true,
+     "range_ft": 1000,
+     "where": {
+      "subject": "inside smoke veil"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 1000
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "teleport",
+    "applies_to": "ally",
+    "distance_ft": 60,
+    "where": "smoke veil"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "answers": [
+   {
+    "name": "Thousand-Chimney Escape: failed Dexterity save",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 5
+      }
+     ]
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 1000
+    },
+    "duration": {
+     "kind": "instant"
+    },
+    "activation": {
+     "economy": "reaction",
+     "trigger": "When you or an ally in smoke fails a Dexterity save",
+     "trigger_events": null,
+     "trigger_qualifiers": null,
+     "modifies": null,
+     "trigger_reading": [
+      {
+       "kind": "creature_save_failed",
+       "allies": true,
+       "includes_self": true,
+       "range_ft": 1000,
+       "where": {
+        "subject": "inside smoke veil",
+        "abilities": [
+         "DEX"
+        ]
+       }
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "ally",
+      "distance_ft": 60,
+      "where": "smoke veil"
+     },
+     {
+      "type": "set_outcome",
+      "outcome": "success",
+      "applies_to": "ally"
+     },
+     {
+      "type": "save_damage_scale",
+      "applies_to": "ally",
+      "on_success": "none",
+      "on_failure": "none"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.smoke.the_last_breath_hides_the_empire": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An enemy within 120 feet declares an attack, a Domain, an Inheritance or an escape",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "attacked",
+     "range_ft": 120
+    },
+    {
+     "kind": "ally_attacked",
+     "range_ft": 120
+    },
+    {
+     "kind": "technique_used",
+     "range_ft": 120,
+     "where": {
+      "by": "enemy",
+      "tagged": [
+       "Domain",
+       "Inheritance"
+      ]
+     }
+    },
+    {
+     "kind": "technique_used",
+     "range_ft": 120,
+     "where": {
+      "by": "enemy",
+      "carries": [
+       "teleport",
+       "swap_places"
+      ]
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "text:1/Week",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "zone_spec": {
+     "name": "Silent Ash-Smoke",
+     "shape": "sphere",
+     "size_ft": 60,
+     "centered_on_self": true,
+     "obscured": "heavy",
+     "owner_sees": true,
+     "team_sees": true,
+     "profile": {
+      "counts_as": "smoke veil"
+     },
+     "visual": {
+      "material": "smoke",
+      "obscured": "heavy"
+     }
+    }
+   },
+   {
+    "type": "disadvantage",
+    "applies_to": "attacker",
+    "roll": "triggering_attack",
+    "on": "the triggering attack roll",
+    "duration": "instant",
+    "roll_target": {
+     "kind": "attack",
+     "preview": {
+      "kind": "attack",
+      "group": "attack"
+     }
+    }
+   },
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 12,
+       "sides": 10
+      },
+      "damage_types": [
+       "fire",
+       "poison"
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   },
+   {
+    "type": "condition",
+    "condition": "silenced",
+    "applies_to": "target",
+    "expires_on": "END_OF_TARGET_NEXT_TURN"
+   },
+   {
+    "type": "condition",
+    "condition": "tracked_by_soot",
+    "applies_to": "target",
+    "condition_data": {
+     "label": "Followed by its soot: Hidden and Invisible do not work against whoever follows it",
+     "rule": {
+      "suppress_hide_invisibility_against_source": true,
+      "traced": 1000,
+      "no_benefit_from": [
+       "invisible",
+       "hidden"
+      ]
+     }
+    },
+    "duration": "one_minute"
+   },
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": 5,
+    "range_ft": 60,
+    "sight": false,
+    "automatic_recipients": "allies",
+    "choice_name": "Hide the Witness",
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "invisible",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "condition_data": {
+       "label": "Hidden Witness: invisible until it attacks or leaves the smoke",
+       "lasts_while": "inside silent ash-smoke"
+      }
+     }
+    ]
+   },
+   {
+    "type": "pending_technique_result",
+    "applies_to": "self",
+    "shelters": true,
+    "save_mode": "ADVANTAGE"
+   },
+   {
+    "type": "extra_targets",
+    "count": "any",
+    "effects": [
+     {
+      "type": "pending_technique_result",
+      "applies_to": "target",
+      "shelters": true,
+      "save_mode": "ADVANTAGE"
+     }
+    ],
+    "who": "ally",
+    "range_ft": 1000,
+    "sight": false,
+    "automatic_recipients": "allies"
+   },
+   {
+    "type": "displace_object",
+    "name": "Carry the Evidence",
+    "size": [
+     "tiny",
+     "small",
+     "medium"
+    ],
+    "distance_ft": 120,
+    "within_ft": 60
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.smoke.vanishing_exhalation_reaction_when_you_hide_turn_invisible_or_duck_behind_cover": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "You Hide, turn Invisible or duck behind Cover",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "became_hidden",
+     "includes_self": true,
+     "where": {
+      "by": "self"
+     }
+    },
+    {
+     "kind": "condition_gained",
+     "conditions": [
+      "invisible"
+     ],
+     "includes_self": true,
+     "where": {
+      "on": "self"
+     }
+    },
+    {
+     "kind": "moved",
+     "includes_self": true,
+     "where": {
+      "by": "self",
+      "self": "sheltered"
+     }
+    }
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "until_start_of_your_next_turn"
+  },
+  "effects": [
+   {
+    "type": "terrain_patch",
+    "applies_to": "self",
+    "name": "Smoke Veil",
+    "terrain": "dense smoke veil",
+    "obscured": "light",
+    "duration": {
+     "kind": "until_start_of_your_next_turn"
+    }
+   }
+  ]
+ },
+ "version.smoke.ghost_smoke_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "brings": {
+    "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#funeral_incense_boundary": 1
+   }
+  }
+ },
+ "version.smoke.incense_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.smoke.incense_calm_bonus_action_1_cp"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.smoke.witness_erasing_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.smoke.vanishing_exhalation_reaction_when_you_hide_turn_invisible_or_duck_behind_cover"
+    ],
+    "effects": [
+     {
+      "type": "hide",
+      "applies_to": "self",
+      "inside": "anywhere"
+     }
+    ]
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.smoke.soot_marked_witness_smoke_response_bonus_action_120_ft",
+    "tianxia.talent.smoke.core_incense_smothering_arts#evidence_in_the_ash",
+    "tianxia.talent.smoke.sovereign_smoke_arts#the_smoke_knows_who_lied"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.smoke.vanishing_exhalation_reaction_when_you_hide_turn_invisible_or_duck_behind_cover"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

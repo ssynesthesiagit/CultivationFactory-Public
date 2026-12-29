@@ -1,0 +1,4392 @@
+{
+ "CHAINS_BASE_ANCHOR_THE_LINK": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "You, an ally, or a linked target would be pushed, pulled, dropped, or knocked Prone",
+   "requirement": null,
+   "classification": {
+    "kinds": [
+     "forced_moved",
+     "ally_forced_moved"
+    ],
+    "includes_self": true,
+    "range_ft": 30
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Reduce forced movement by 15 feet",
+    "effects": [
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "flat": -15,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 15,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   },
+   {
+    "label": "Make the target Anchored",
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "anchored",
+      "expires_on": "START_OF_TARGET_NEXT_TURN"
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Anchor the Link",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "You or an ally starts to fall",
+     "trigger_reading": {
+      "kind": "starts_falling",
+      "includes_self": true,
+      "allies": true,
+      "range_ft": 30
+     }
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 30
+    },
+    "effects": [
+     {
+      "type": "soft_fall",
+      "range_ft": 0,
+      "duration": {
+       "kind": "until_end_of_turn"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "CHAINS_BASE_SET_THE_TETHER": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "any_creature",
+   "text": "One creature, object, surface, or point you can see"
+  },
+  "effects": [
+   {
+    "type": "tie",
+    "name": "tether",
+    "tether_ft": 30,
+    "save": "str",
+    "condition": "bound",
+    "ground": true,
+    "range_ft": 30,
+    "within_ft_of_first": 30,
+    "duration": "until_start_of_your_next_turn"
+   }
+  ]
+ },
+ "TAL_CHAINS_CHAIN_LASH_BASE": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature or object"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Pull 5 feet",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "count_formula": null,
+         "sides": 8,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "bludgeoning",
+         "slashing"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 5,
+        "on": "",
+        "duration": "instant",
+        "direction": "toward",
+        "modifier_once": "TAL_CHAINS_CHAIN_LASH_BASE:minor_link",
+        "modifier_once_period": "turn"
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   },
+   {
+    "label": "Push 5 feet",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "count_formula": null,
+         "sides": 8,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "bludgeoning",
+         "slashing"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 5,
+        "on": "",
+        "duration": "instant",
+        "direction": "away",
+        "modifier_once": "TAL_CHAINS_CHAIN_LASH_BASE:minor_link",
+        "modifier_once_period": "turn"
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   },
+   {
+    "label": "Strike only",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "count_formula": null,
+         "sides": 8,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "bludgeoning",
+         "slashing"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ]
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.chains.binding_chain_tether": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 30,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "until_start_of_next_turn"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "duration": "instant",
+      "formula": "key_ability_modifier"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "restrained",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "bound",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "amount": 2,
+    "evidence": "+2 AC"
+   },
+   {
+    "type": "disadvantage",
+    "on": "its first attempt to turn Invisible, phase, or teleport",
+    "evidence": "Disadvantage on its first attempt to turn Invisible, phase, or teleport",
+    "roll_target": null
+   }
+  ]
+ },
+ "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#chain_armor": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 2,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "concentration"
+   },
+   {
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [
+      "forced_movement",
+      "prone"
+     ],
+     "abilities": [],
+     "preview": {
+      "kind": "save",
+      "group": "saving throws against forced movement and prone"
+     }
+    },
+    "type": "advantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "saving throws against forced movement and Prone",
+    "duration": "concentration"
+   },
+   {
+    "type": "state",
+    "name": "chain_armor"
+   },
+   {
+    "type": "condition",
+    "condition": "timed_trait",
+    "applies_to": "self",
+    "duration": "concentration",
+    "condition_data": {
+     "passive_traits": [
+      {
+       "kind": "forced_movement_reduction",
+       "distance_ft": 10
+      }
+     ],
+     "label": "Chain Armor: forced movement affecting you is reduced by 10 feet"
+    }
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "profile": {
+     "grappling_owner": 1
+    },
+    "area": {
+     "shape": "emanation",
+     "size_ft": 10,
+     "centered_on_self": true
+    },
+    "follows_owner": true,
+    "duration": "concentration",
+    "triggers": [
+     {
+      "on": [
+       "grappler_start"
+      ],
+      "who": "any",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "attacker",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "formula": "pb",
+        "damage_types": [
+         "bludgeoning",
+         "slashing"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#chain_script_seal": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 30,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "state",
+      "name": "chain_script_seal",
+      "label": "Chain-Script Seal",
+      "applies_to": "target",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#chain_the_door": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 10,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "seal_object",
+    "force": [
+     "strength"
+    ],
+    "teleport_save": "CHA"
+   }
+  ],
+  "target": {}
+ },
+ "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#rescue_line": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "When an ally falls, is shoved, or enters a hazard.",
+   "classification": null,
+   "trigger_reading": {
+    "kind": "ally_forced_moved",
+    "allies": true,
+    "range_ft": 60
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Reduce forced movement by 25 feet",
+    "effects": [
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 25,
+      "flat": -25
+     }
+    ]
+   },
+   {
+    "label": "Pull it 20 feet toward you",
+    "effects": [
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 20,
+      "direction": "toward"
+     }
+    ]
+   },
+   {
+    "label": "Shift it 10 feet to safety",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "ally",
+      "distance_ft": 10
+     }
+    ]
+   },
+   {
+    "label": "Stand it up from Prone",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "ally",
+      "condition": "prone"
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Rescue Line",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An ally starts to fall",
+     "trigger_reading": {
+      "kind": "starts_falling",
+      "allies": true,
+      "range_ft": 60
+     }
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 2
+      }
+     ]
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "options": [
+     {
+      "label": "Halt its fall",
+      "effects": [
+       {
+        "type": "soft_fall",
+        "range_ft": 0,
+        "duration": {
+         "kind": "until_end_of_turn"
+        }
+       }
+      ]
+     },
+     {
+      "label": "Halt its fall and pull it 20 feet toward you",
+      "effects": [
+       {
+        "type": "soft_fall",
+        "range_ft": 0,
+        "duration": {
+         "kind": "until_end_of_turn"
+        }
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 20,
+        "direction": "toward"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Rescue Line",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An ally enters a hazard",
+     "trigger_reading": {
+      "kind": "enters_hazard",
+      "allies": true,
+      "range_ft": 60
+     }
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 2
+      }
+     ]
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "options": [
+     {
+      "label": "Pull it 20 feet toward you",
+      "effects": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 20,
+        "direction": "toward"
+       }
+      ]
+     },
+     {
+      "label": "Shift it 10 feet to safety",
+      "effects": [
+       {
+        "type": "movement",
+        "applies_to": "ally",
+        "distance_ft": 10
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.chains.chain_clone": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": []
+ },
+ "tianxia.talent.chains.chain_prison_chain_web_prison": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   },
+   {
+    "type": "condition",
+    "condition": "reaction_denied",
+    "evidence": "cannot take Reactions"
+   }
+  ]
+ },
+ "tianxia.talent.chains.chain_prison_chain_web_prison#chain_prison": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "bludgeoning",
+       "slashing"
+      ],
+      "dice": {
+       "count": 6,
+       "sides": 8
+      },
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "restrained",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "concentration",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      }
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "concentration"
+     },
+     {
+      "type": "condition",
+      "condition": "anchored",
+      "duration": "concentration"
+     },
+     {
+      "type": "bound_object",
+      "name": "Chain Prison",
+      "kind": "chain",
+      "material": "chains",
+      "ac": "15+half_pb",
+      "hp": "5*cl",
+      "native_lifecycle": true,
+      "guards": [
+       "restrained",
+       "reaction_denied",
+       "anchored"
+      ],
+      "resist": [
+       "BLUDGEONING",
+       "PIERCING",
+       "SLASHING"
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     },
+     {
+      "type": "condition",
+      "condition": "bound",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.chains.chain_prison_chain_web_prison#chain_web": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "844e853a42cb52cfea78effd35bd9012d60f3a7435cded27d1bc7271f509eaff": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "difficult": "all",
+    "triggers": [
+     {
+      "who": "hostile",
+      "on": [
+       "enter",
+       "start"
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "recipient_text": "Enemies entering or starting their turn inside make a Dexterity save",
+        "applies_to": "enemies_in_area",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 4,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "bludgeoning",
+           "slashing"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "restrained",
+          "distance_ft": 0,
+          "on": "",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates#chain_the_falling_star": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "Up to 5 willing allies or 1 Huge vehicle or object is falling or being displaced.",
+   "classification": null,
+   "trigger_reading": {
+    "kind": "ally_forced_moved",
+    "includes_self": true,
+    "range_ft": 120
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "forced_movement",
+    "flat": -120,
+    "distance_ft": 120
+   },
+   {
+    "type": "forced_movement",
+    "applies_to": "target",
+    "distance_ft": 30,
+    "direction": "toward"
+   },
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": 4,
+    "range_ft": 120,
+    "effects": [
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 30,
+      "direction": "toward"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "answers": [
+   {
+    "name": "Chain the Falling Star",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "Up to 5 willing allies fall",
+     "trigger_reading": {
+      "kind": "starts_falling",
+      "allies": true,
+      "includes_self": true,
+      "range_ft": 120
+     }
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 6
+      }
+     ]
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 120
+    },
+    "effects": [
+     {
+      "type": "soft_fall",
+      "range_ft": 120,
+      "duration": {
+       "kind": "until_end_of_turn"
+      },
+      "count": 5
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 30,
+      "direction": "toward"
+     },
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": 4,
+      "range_ft": 120,
+      "effects": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 30,
+        "direction": "toward"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates#prison_of_nine_gates": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "30 days",
+  "effects": []
+ },
+ "tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates#seal_the_crossing_gate": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "2d45031d78939af9b8326d6d7a0ba2337011a7db0c397e9995e38d6f96391e0c": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "duration": "concentration",
+    "inside": [
+     {
+      "id": "crossing_gate",
+      "who": "hostile",
+      "name": "Crossing Gate sealed",
+      "rule": {
+       "teleport_save": {
+        "ability": "CHA",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "force"
+          ],
+          "dice": {
+           "count": 5,
+           "sides": 8
+          },
+          "duration": "instant"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates#thousand_mile_prisoner_line": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "days",
+   "amount": 7,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.chains.chain_utility_mastery": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.chains.chain_utility_mastery#chain_breaker_s_lesson": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "on": "checks to escape",
+      "duration": "until_start_of_next_turn",
+      "hazards": [
+       "grappled",
+       "restrained",
+       "bound"
+      ],
+      "roll_target": {
+       "kind": "check",
+       "checks": [
+        "ALL"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "on": "checks to escape",
+      "duration": "until_start_of_next_turn",
+      "hazards": [
+       "grappled",
+       "restrained",
+       "bound"
+      ],
+      "roll_target": {
+       "kind": "check",
+       "checks": [
+        "ALL"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.chains.chain_utility_mastery#chain_bridge": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.chains.chain_utility_mastery#link_sense": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.chains.chain_utility_mastery#manacle_method": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "needs_target": "prone|grappled|restrained|incapacitated|my team"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "if_target_state",
+    "applies_to": "target",
+    "conditions": [
+     "prone",
+     "grappled",
+     "restrained",
+     "incapacitated"
+    ],
+    "effects": [
+     {
+      "type": "choose_willing",
+      "harmful": true,
+      "applies_to": "target",
+      "target_only": true,
+      "range_ft": 5,
+      "consent_text": "You are shackled: Bound for 1 minute.",
+      "unwilling_save": {
+       "ability": "str",
+       "dc": "technique_save_dc"
+      },
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "bound",
+        "applies_to": "target",
+        "duration": "one_minute"
+       }
+      ]
+     }
+    ],
+    "otherwise": [
+     {
+      "type": "choose_willing",
+      "harmful": true,
+      "applies_to": "target",
+      "target_only": true,
+      "range_ft": 5,
+      "consent_text": "You are shackled: Bound for 1 minute.",
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "bound",
+        "applies_to": "target",
+        "duration": "one_minute"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "escape_option",
+    "guards": [
+     "bound"
+    ],
+    "kind": "check",
+    "abilities": [
+     "STR",
+     "DEX"
+    ],
+    "skills": {
+     "STR": "Athletics",
+     "DEX": "Acrobatics"
+    },
+    "skill_proficiency": true,
+    "name": "Manacle Method"
+   },
+   {
+    "roll_target": {
+     "kind": null,
+     "inside": {
+      "exclude": true
+     }
+    },
+    "type": "disadvantage",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "the first escape check it makes against Manacle Method",
+    "duration": "special"
+   }
+  ],
+  "target": {
+   "kind": "any_creature"
+  }
+ },
+ "tianxia.talent.chains.chain_utility_mastery#weighted_links": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "TAL_CHAINS_CHAIN_LASH_BASE"
+    ],
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 4
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        4
+       ],
+       [
+        5,
+        9,
+        1,
+        6
+       ],
+       [
+        10,
+        40,
+        1,
+        8
+       ]
+      ],
+      "damage_types": [
+       "bludgeoning",
+       "slashing"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.chains.chain_warden_incarnation_chain_sovereign_incarnation": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 20,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "7164fd027606226c6356b8703d99a8e9fe89a090bca82e9c11f45a7c8218c6af": "hostile",
+     "aa60f97fbb9b32fae8aa49cd0a0ea939dd777fd08a40c82c0731ebeaa59e2f7b": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": {
+   "text": "Self"
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing",
+     "force"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "who": "hostile",
+      "on": [
+       "start"
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "recipient_text": "When an enemy starts its turn within 20 feet of you, it makes a Strength saving throw.",
+        "applies_to": "enemies_in_area",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "force"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "bound",
+          "applies_to": "target",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ],
+    "follows_owner": true,
+    "recipient_text": "Imprisoning Presence"
+   },
+   {
+    "type": "state",
+    "name": "chain_sovereign_incarnation",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "immunity",
+    "conditions": [
+     "prone",
+     "forced_movement"
+    ],
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "while": "chain_sovereign_incarnation",
+    "of": [
+     "TAL_CHAINS_CHAIN_LASH_BASE"
+    ],
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "choose_effects",
+        "name": "Chain Lash",
+        "applies_to": "target",
+        "count": 1,
+        "options": [
+         {
+          "label": "Pull it 20 feet",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 20,
+            "direction": "toward"
+           }
+          ]
+         },
+         {
+          "label": "Knock it Prone",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "prone",
+            "applies_to": "target"
+           }
+          ]
+         },
+         {
+          "label": "Its Speed becomes 0",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "chain_lash_hold",
+            "applies_to": "target",
+            "expires_on": "START_OF_SOURCE_NEXT_TURN",
+            "condition_data": {
+             "rule": {
+              "speed_zero": true
+             }
+            }
+           }
+          ]
+         },
+         {
+          "label": "It cannot take Reactions",
+          "effects": [
+           {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_CHAINS_CHAIN_LASH_BASE"
+    ],
+    "while": "chain_sovereign_incarnation",
+    "strike": {
+     "dice": [
+      6,
+      10
+     ],
+     "damage_types": [
+      "bludgeoning",
+      "slashing",
+      "force"
+     ],
+     "targets": 2
+    },
+    "set": {
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     }
+    }
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Chain-Reel Stride",
+    "state": "chain_sovereign_incarnation",
+    "economy": "bonus_action",
+    "effects": [
+     {
+      "type": "movement",
+      "distance_ft": 60,
+      "no_opportunity_attacks": true,
+      "ignore_difficult_terrain": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.chains.chains_domain_court_of_the_ten_thousand_links_chains_domain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 7,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "follows_owner": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "ae6e6b2d499298e7eb433e9717638da6d04e8b683ad1557c6661769db66c113d": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "triggers": [
+     {
+      "effects": [
+       {
+        "ability": "str",
+        "applies_to": "enemies_in_area",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "bludgeoning",
+           "slashing"
+          ],
+          "duration": "instant"
+         },
+         {
+          "type": "choose_effects",
+          "name": "Court of the Ten Thousand Links",
+          "count": 1,
+          "result": "failed",
+          "options": [
+           {
+            "label": "Bound",
+            "effects": [
+             {
+              "ability": "none",
+              "applies_to": "target",
+              "condition": "bound",
+              "damage_types": [],
+              "distance_ft": 0,
+              "duration": "until_start_of_next_turn",
+              "flat": 0,
+              "formula": "none",
+              "on": "",
+              "type": "condition"
+             }
+            ]
+           },
+           {
+            "label": "Pull 10 feet",
+            "effects": [
+             {
+              "ability": "none",
+              "applies_to": "target",
+              "condition": "none",
+              "damage_types": [],
+              "distance_ft": 10,
+              "duration": "instant",
+              "flat": 0,
+              "formula": "none",
+              "on": "",
+              "type": "forced_movement",
+              "direction": "toward"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ],
+        "type": "save"
+       }
+      ],
+      "on": [
+       "start"
+      ],
+      "per_round": false,
+      "who": "hostile"
+     },
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "id": "dash_check",
+      "name": "Dash among the links",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "recipient_text": "cannot Dash without passing a Strength save",
+        "on_fail": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "no_dash",
+          "duration": "until_end_of_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "type": "zone",
+    "follows_owner": true,
+    "difficult": "hostile",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "inside": [
+     {
+      "id": "links_allies",
+      "who": "ally",
+      "name": "Court of the Ten Thousand Links",
+      "rule": {
+       "save_against": {
+        "mode": "ADVANTAGE",
+        "against": [
+         "forced_movement",
+         "prone"
+        ]
+       },
+       "forced_movement_ft": -15
+      }
+     },
+     {
+      "id": "links_foes",
+      "who": "hostile",
+      "name": "Court of the Ten Thousand Links",
+      "rule": {
+       "escape_checks": "DISADVANTAGE"
+      }
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "Ten Thousand Links",
+    "label": "Court of the Ten Thousand Links",
+    "applies_to": "self",
+    "duration": "concentration"
+   },
+   {
+    "type": "on_event",
+    "event": "creature_save_succeeded",
+    "while": "Ten Thousand Links",
+    "on": "ally",
+    "within_ft": 30,
+    "against": [
+     "forced_movement"
+    ],
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "target",
+      "distance_ft": 5,
+      "no_opportunity_attacks": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.chains.chains_that_bind_heaven_and_earth_absolute_spatial_lockdown": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 13,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60,
+   "text": "Up to `PB` enemies within 60 ft of a point",
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "f8c549b14bc2b4ec13199ad31da76f91d53262b5a2f29e07c3829f46b721fc37": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "count": "pb",
+    "who": "hostile",
+    "area_only": true,
+    "range_ft": 0,
+    "prefer": "all_hostile",
+    "sight": false,
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "force"
+        ],
+        "dice": {
+         "count": 14,
+         "sides": 10
+        },
+        "duration": "instant"
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 600,
+        "duration": "instant",
+        "direction": "down"
+       },
+       {
+        "type": "condition",
+        "condition": "restrained",
+        "duration": "concentration"
+       },
+       {
+        "type": "condition",
+        "condition": "silenced",
+        "duration": "concentration"
+       },
+       {
+        "type": "condition",
+        "condition": "anchored",
+        "duration": "concentration"
+       },
+       {
+        "type": "ongoing",
+        "condition": "heaven_bound",
+        "condition_label": "Bound to the ground: it cannot fly or teleport",
+        "duration": "concentration",
+        "rule": {
+         "flight_disabled": true,
+         "no_teleport": true
+        }
+       },
+       {
+        "type": "escape_option",
+        "guards": [
+         "restrained",
+         "silenced",
+         "anchored",
+         "heaven_bound"
+        ],
+        "kind": "check",
+        "cultivation": true,
+        "abilities": [
+         "STR"
+        ],
+        "name": "Heaven-Binding Chains",
+        "on_fail": [
+         {
+          "type": "damage",
+          "dice": {
+           "count": 4,
+           "sides": 10
+          },
+          "damage_types": [
+           "force"
+          ],
+          "applies_to": "target"
+         }
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "force"
+        ],
+        "dice": {
+         "count": 4,
+         "sides": 10
+        },
+        "duration": "instant"
+       },
+       {
+        "type": "condition",
+        "condition": "bound",
+        "expires_on": "END_OF_SOURCE_NEXT_TURN"
+       },
+       {
+        "type": "condition",
+        "condition": "anchored",
+        "expires_on": "END_OF_SOURCE_NEXT_TURN"
+       },
+       {
+        "type": "ongoing",
+        "condition": "heaven_bound",
+        "condition_label": "Bound to the ground: it cannot fly or teleport",
+        "duration": "until_end_of_your_next_turn",
+        "rule": {
+         "flight_disabled": true,
+         "no_teleport": true
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.chains.drag_down_the_flying_crane_lock_the_weapon_hand": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   },
+   {
+    "type": "condition",
+    "condition": "prone",
+    "evidence": "knocked Prone"
+   }
+  ]
+ },
+ "tianxia.talent.chains.drag_down_the_flying_crane_lock_the_weapon_hand#drag_down_the_flying_crane": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "dice": {
+       "count": 4,
+       "sides": 8
+      },
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "bound",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 30,
+      "duration": "instant",
+      "direction": "down",
+      "on_collision": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "prone"
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 10,
+      "duration": "instant",
+      "direction": "down"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.chains.drag_down_the_flying_crane_lock_the_weapon_hand#lock_the_weapon_hand": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "Chain Lash hit",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "own_hit",
+    "where": {
+     "of": [
+      "TAL_CHAINS_CHAIN_LASH_BASE"
+     ]
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "chosen_weapon",
+      "effects": [
+       {
+        "type": "roll_modifier",
+        "roll": "attack",
+        "consume": "until_expiry",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN",
+        "mode": "DISADVANTAGE"
+       },
+       {
+        "type": "condition",
+        "condition": "weapon_locked",
+        "condition_data": {
+         "label": "Weapon chained to the hand: it cannot drop or stow it"
+        },
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.chains.drag_the_mountain_gate": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 6,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 90,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 8,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "bludgeoning",
+       "slashing"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 30,
+      "on": "",
+      "duration": "instant",
+      "direction": "toward"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "prone",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 10,
+      "on": "",
+      "duration": "instant",
+      "direction": "toward"
+     },
+     {
+      "type": "half_damage"
+     }
+    ]
+   },
+   {
+    "type": "object_damage",
+    "dice": {
+     "count": 8,
+     "sides": 10
+    },
+    "damage_types": [
+     "bludgeoning",
+     "slashing"
+    ],
+    "multiplier": 2,
+    "needs": [
+     "unattended"
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.chains.grappling_chain_chain_counter_lash": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "prone",
+    "evidence": "knocked Prone"
+   }
+  ]
+ },
+ "tianxia.talent.chains.grappling_chain_chain_counter_lash#chain_counter": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "An enemy attacks, enters reach, or strikes a linked target",
+   "trigger_events": [
+    {
+     "kind": "creature_d20",
+     "range_ft": 30,
+     "rolls": [
+      "attack"
+     ]
+    },
+    {
+     "kind": "enters_range",
+     "range_ft": 10,
+     "self_only": true,
+     "at_step": true
+    }
+   ],
+   "trigger_qualifiers": {
+    "includes_self": false,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": null,
+    "reactor_hears": false,
+    "requires_resource": null,
+    "requires_zone_los": null
+   }
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 30,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [
+   {
+    "effects": [
+     {
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "ability": "none",
+        "applies_to": "attacker",
+        "condition": "none",
+        "damage_types": [],
+        "distance_ft": 0,
+        "duration": "instant",
+        "flat": 0,
+        "formula": "pb",
+        "on": "the triggering attack roll",
+        "roll_target": null,
+        "type": "attack_modifier"
+       }
+      ],
+      "on_success": [],
+      "type": "save"
+     }
+    ],
+    "label": "Reduce the Attack Roll"
+   },
+   {
+    "effects": [
+     {
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "ability": "none",
+        "applies_to": "target",
+        "condition": "none",
+        "damage_types": [],
+        "direction": "toward",
+        "distance_ft": 10,
+        "duration": "instant",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "type": "forced_movement"
+       }
+      ],
+      "on_success": [],
+      "type": "save"
+     }
+    ],
+    "label": "Pull 10 Feet"
+   },
+   {
+    "effects": [
+     {
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "ability": "none",
+        "applies_to": "target",
+        "condition": "prone",
+        "damage_types": [],
+        "distance_ft": 0,
+        "duration": "instant",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "type": "condition"
+       }
+      ],
+      "on_success": [],
+      "type": "save"
+     }
+    ],
+    "label": "Knock Prone"
+   },
+   {
+    "effects": [
+     {
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "ability": "none",
+        "applies_to": "target",
+        "condition": "none",
+        "damage_types": [],
+        "distance_ft": 0,
+        "duration": "until_end_of_turn",
+        "expires_on": "END_OF_CURRENT_TURN",
+        "flat": -15,
+        "formula": "none",
+        "on": "",
+        "type": "speed"
+       }
+      ],
+      "on_success": [],
+      "type": "save"
+     }
+    ],
+    "label": "Reduce Speed by 15 Feet"
+   }
+  ]
+ },
+ "tianxia.talent.chains.grappling_chain_chain_counter_lash#grappling_chain": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "You hit a creature with Chain Lash or a melee attack",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [
+      "bludgeoning",
+      "slashing"
+     ],
+     "dice": {
+      "bonus": null,
+      "bonus_formula": null,
+      "count": 2,
+      "count_formula": null,
+      "sides": 8
+     },
+     "dice_by_cl": [
+      [
+       1,
+       9,
+       2,
+       8
+      ],
+      [
+       10,
+       14,
+       3,
+       8
+      ],
+      [
+       15,
+       40,
+       4,
+       8
+      ]
+     ],
+     "distance_ft": 0,
+     "duration": "instant",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "on_hit_bonus": null,
+     "type": "extra_damage"
+    },
+    {
+     "ability": "str",
+     "applies_to": "target",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "flat": 0,
+     "formula": "none",
+     "on": "",
+     "on_fail": [
+      {
+       "count": 1,
+       "name": "Grappling Chain",
+       "options": [
+        {
+         "effects": [
+          {
+           "applies_to": "target",
+           "direction": "toward",
+           "distance_ft": 15,
+           "duration": "instant",
+           "type": "forced_movement"
+          }
+         ],
+         "label": "Pull 15 Feet"
+        },
+        {
+         "effects": [
+          {
+           "applies_to": "target",
+           "condition": "prone",
+           "type": "condition"
+          }
+         ],
+         "label": "Knock Prone"
+        },
+        {
+         "effects": [
+          {
+           "applies_to": "target",
+           "condition": "bound",
+           "duration": "until_start_of_next_turn",
+           "type": "condition"
+          }
+         ],
+         "label": "Bound"
+        }
+       ],
+       "result": "failed",
+       "type": "choose_effects"
+      }
+     ],
+     "on_success": [],
+     "type": "save"
+    }
+   ],
+   "extra_cp": 2,
+   "group": "",
+   "limit": "none",
+   "optional": true,
+   "precondition": "",
+   "scope": "named",
+   "targets": [
+    "Chain Lash"
+   ],
+   "when": "hit",
+   "scope_filter": {
+    "weapon_groups": [
+     "melee"
+    ],
+    "attack_flags": [
+     "melee weapon",
+     "unarmed",
+     "cultivation_melee"
+    ]
+   }
+  }
+ },
+ "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "disadvantage",
+    "on": "Concentration saves",
+    "evidence": "Disadvantage on Concentration saves",
+    "roll_target": {
+     "kind": "concentration",
+     "next": false,
+     "preview": {
+      "kind": "save",
+      "group": "concentration saves"
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#heavenly_anchor": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "One creature",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "ongoing",
+        "condition": "anchored",
+        "condition_label": "Anchored",
+        "applies_to": "target",
+        "duration": "concentration",
+        "rule": {
+         "no_teleport": true,
+         "condition_immunities": [
+          "forced_movement"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "10-foot area",
+    "area": {
+     "shape": "cube",
+     "size_ft": 10,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "43853d504c45126ea3af0458fb8ea65d164fdee68e0564691fba80fcf9ab4b43": "hostile"
+      },
+      "cues": {
+       "enemy": false,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "applies_to": "creatures_in_area",
+      "on_fail": [
+       {
+        "type": "ongoing",
+        "condition": "anchored",
+        "condition_label": "Anchored",
+        "applies_to": "target",
+        "duration": "concentration",
+        "rule": {
+         "no_teleport": true,
+         "condition_immunities": [
+          "forced_movement"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#meridian_chain_lock": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "needs_target": "bound|grappled|restrained"
+  },
+  "cost": [
+   [
+    {
+     "amount": 4,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 30,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "if_target_state",
+    "conditions": [
+     "bound",
+     "grappled",
+     "restrained"
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "roll_target": {
+         "kind": "concentration",
+         "next": false,
+         "preview": {
+          "kind": "save",
+          "group": "concentration saving throws"
+         }
+        },
+        "type": "disadvantage",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "Concentration saving throws",
+        "duration": "until_start_of_next_turn"
+       },
+       {
+        "type": "condition",
+        "condition": "meridian_chain_lock",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn",
+        "condition_data": {
+         "label": "Meridian Chain Lock: the next CP it spends costs 2 more",
+         "rule": {
+          "cost_plus": {
+           "amount": 2,
+           "only": "next"
+          }
+         }
+        }
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#oath_lock_chain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#prisoner_s_bell": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "whenever any foe breaks a Chains talent, Chain Object, or bound doorway",
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.chains.iron_link_guard_hooked_step": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.chains.iron_link_guard_hooked_step#hooked_step": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": 15,
+    "duration": "instant",
+    "no_opportunity_attacks": true
+   },
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "choose_effects",
+      "name": "Hooked Step",
+      "count": 1,
+      "result": "failed",
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "Pull it 5 feet",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "direction": "toward"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.chains.iron_link_guard_hooked_step#iron_link_guard": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "A visible creature is hit by an attack.",
+   "classification": {
+    "kinds": [
+     "ally_hit"
+    ],
+    "includes_self": true,
+    "requires_sight": true
+   }
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 30,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "ally",
+    "dice": {
+     "count": 1,
+     "count_formula": null,
+     "sides": 10,
+     "bonus": null,
+     "bonus_formula": null
+    },
+    "flat": 0,
+    "formula": "key_ability_modifier",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      10
+     ],
+     [
+      5,
+      9,
+      2,
+      10
+     ],
+     [
+      10,
+      14,
+      3,
+      10
+     ],
+     [
+      15,
+      40,
+      4,
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.chains.pulling_chain_restraining_hook_tether_lash": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "forced_movement",
+    "distance_ft": 15,
+    "direction": "toward",
+    "evidence": "pull 15 feet toward you"
+   }
+  ]
+ },
+ "tianxia.talent.chains.pulling_chain_restraining_hook_tether_lash#pulling_chain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 15,
+      "direction": "toward"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "bludgeoning",
+       "slashing"
+      ],
+      "formula": "key_ability_modifier",
+      "flat": 0,
+      "dice": {
+       "count": 1,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 5,
+      "direction": "toward"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.chains.pulling_chain_restraining_hook_tether_lash#restraining_hook": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An enemy moves 10+ feet or leaves your reach/Tether.",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "leaves_reach"
+    },
+    {
+     "kind": "moved",
+     "min_move_ft": 10
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "remaining_movement",
+      "applies_to": "target",
+      "becomes": 0
+     }
+    ],
+    "on_success": [
+     {
+      "type": "remaining_movement",
+      "applies_to": "target",
+      "flat": -10
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.chains.shackling_chain_tether_prison": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "bludgeoning",
+       "slashing"
+      ],
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "restrained",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "concentration",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      }
+     },
+     {
+      "type": "escape_option",
+      "guards": [
+       "restrained"
+      ],
+      "kind": "check",
+      "abilities": [
+       "STR",
+       "DEX"
+      ],
+      "skills": {
+       "STR": "Athletics",
+       "DEX": "Acrobatics"
+      },
+      "name": "Shackling Chain"
+     },
+     {
+      "type": "bound_object",
+      "name": "Shackle",
+      "kind": "chain",
+      "material": "chains",
+      "ac": "15+half_pb",
+      "hp": "5*cl",
+      "guards": [
+       "restrained"
+      ],
+      "resist": [
+       "BLUDGEONING",
+       "PIERCING",
+       "SLASHING"
+      ],
+      "native_lifecycle": true
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     },
+     {
+      "type": "condition",
+      "condition": "bound",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     },
+     {
+      "type": "bound_object",
+      "name": "Shackle",
+      "kind": "chain",
+      "material": "chains",
+      "ac": "15+half_pb",
+      "hp": "5*cl",
+      "guards": [
+       "bound"
+      ],
+      "resist": [
+       "BLUDGEONING",
+       "PIERCING",
+       "SLASHING"
+      ],
+      "native_lifecycle": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.chains.take_up_the_slack": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "any_creature",
+   "requires_state": "tied tether"
+  },
+  "effects": [
+   {
+    "type": "if_target_state",
+    "states": [
+     "friend"
+    ],
+    "effects": [
+     {
+      "type": "tied",
+      "name": "tether",
+      "reel_ft": 5
+     }
+    ],
+    "otherwise": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "tied",
+        "name": "tether",
+        "reel_ft": 5
+       }
+      ],
+      "on_success": [
+       {
+        "type": "tied",
+        "name": "tether",
+        "reel_ft": 5,
+        "instead": true
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.chains.the_last_link_holds": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An attack hits a creature linked by your Tether within 120 feet",
+   "trigger_reading": [
+    {
+     "kind": "ally_hit",
+     "range_ft": 120,
+     "any_subject": true,
+     "where": {
+      "subject": "tied tether"
+     },
+     "includes_self": true
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 9
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "tied",
+    "name": "tether",
+    "applies_to": "protected",
+    "ends": true,
+    "effects": [
+     {
+      "type": "state",
+      "name": "linked_shield",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn",
+      "rule": {
+       "shares_reserve": "last_link"
+      },
+      "other_end": "protected"
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "last_link",
+    "applies_to": "protected",
+    "absorbs": "6*cl",
+    "most": "6*cl",
+    "duration": "until_start_of_your_next_turn",
+    "on_expire": [
+     {
+      "type": "cast_technique",
+      "name": "Set the Tether",
+      "of": [
+       "CHAINS_BASE_SET_THE_TETHER"
+      ],
+      "paid": true,
+      "again": true
+     },
+     {
+      "type": "cast_technique",
+      "name": "Set the Tether",
+      "of": [
+       "CHAINS_BASE_SET_THE_TETHER"
+      ],
+      "paid": true,
+      "again": true
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.chains.twin_tether_chain_gang_method_tether_prison": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": []
+ },
+ "tianxia.talent.chains.twin_tether_chain_gang_method_tether_prison#chain_gang_method": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "any",
+    "count_by_cl": [
+     [
+      5,
+      9,
+      3
+     ],
+     [
+      10,
+      40,
+      4
+     ]
+    ],
+    "count": 3,
+    "range_ft": 60,
+    "effects": [
+     {
+      "type": "choose_willing",
+      "harmful": true,
+      "target_only": true,
+      "range_ft": 60,
+      "consent_text": "Chain Gang Method chains you to the others.",
+      "unwilling_save": {
+       "ability": "str",
+       "dc": "technique_save_dc"
+      },
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "bound",
+        "duration": "concentration"
+       },
+       {
+        "type": "condition",
+        "condition": "tied_together",
+        "duration": "concentration",
+        "condition_data": {
+         "tied_together_ft": 15,
+         "label": "Chained: it cannot willingly move more than 15 feet from another creature on the same chain"
+        }
+       },
+       {
+        "type": "escape_option",
+        "guards": [
+         "tied_together",
+         "bound"
+        ],
+        "kind": "check",
+        "abilities": [
+         "STR"
+        ],
+        "name": "Chain Gang Method"
+       }
+      ]
+     }
+    ],
+    "prefer": "hostile_or_decline"
+   }
+  ],
+  "target": {
+   "kind": "any_creature"
+  }
+ },
+ "tianxia.talent.chains.twin_tether_chain_gang_method_tether_prison#twin_tether": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "any",
+    "count": 2,
+    "range_ft": 60,
+    "effects": [
+     {
+      "type": "choose_willing",
+      "harmful": true,
+      "target_only": true,
+      "range_ft": 60,
+      "consent_text": "Twin Tether chains you to the others.",
+      "unwilling_save": {
+       "ability": "str",
+       "dc": "technique_save_dc"
+      },
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "tied_together",
+        "duration": "concentration",
+        "condition_data": {
+         "tied_together_ft": 15,
+         "label": "Chained: it cannot willingly move more than 15 feet from another creature on the same chain"
+        }
+       },
+       {
+        "type": "escape_option",
+        "guards": [
+         "tied_together"
+        ],
+        "kind": "check",
+        "abilities": [
+         "STR"
+        ],
+        "name": "Twin Tether"
+       }
+      ]
+     }
+    ],
+    "prefer": "hostile_or_decline"
+   }
+  ],
+  "target": {
+   "kind": "any_creature"
+  }
+ },
+ "tianxia.talent.chains.world_bound_in_chains_heaven_dragging_chain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.chains.world_bound_in_chains_heaven_dragging_chain#heaven_dragging_chain": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 12,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "feet": 180,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 13,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "bludgeoning",
+       "slashing"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 60,
+      "on": "",
+      "duration": "instant",
+      "direction": "toward"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "restrained",
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "cannot_teleport",
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "movement_mode": "fly",
+      "flat": -999,
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 20,
+      "on": "",
+      "duration": "instant",
+      "direction": "toward"
+     },
+     {
+      "type": "half_damage"
+     }
+    ]
+   },
+   {
+    "type": "object_damage",
+    "dice": {
+     "count": 13,
+     "sides": 10
+    },
+    "damage_types": [
+     "bludgeoning",
+     "slashing"
+    ],
+    "multiplier": 2,
+    "needs": [
+     "unattended"
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.chains.world_bound_in_chains_heaven_dragging_chain#world_bound_in_chains": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "a35eaec928fc02a3a7fc565ff86cf17daf7cf8bbdc1650eee88262d63213f30a": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "triggers": [
+     {
+      "effects": [
+       {
+        "ability": "str",
+        "applies_to": "enemies_in_area",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "ability": "none",
+          "applies_to": "target",
+          "condition": "none",
+          "damage_types": [
+           "bludgeoning",
+           "slashing"
+          ],
+          "dice": {
+           "bonus": null,
+           "bonus_formula": null,
+           "count": 7,
+           "count_formula": null,
+           "sides": 8
+          },
+          "distance_ft": 0,
+          "duration": "instant",
+          "flat": 0,
+          "formula": "none",
+          "on": "",
+          "type": "damage"
+         },
+         {
+          "ability": "none",
+          "applies_to": "target",
+          "condition": "restrained",
+          "damage_types": [],
+          "distance_ft": 0,
+          "duration": "until_start_of_next_turn",
+          "flat": 0,
+          "formula": "none",
+          "on": "",
+          "type": "condition"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ],
+        "recipient_text": "on entry/turn start save (Strength)",
+        "type": "save"
+       }
+      ],
+      "on": [
+       "enter",
+       "start"
+      ],
+      "per_round": false,
+      "who": "hostile"
+     }
+    ],
+    "type": "zone",
+    "inside": [
+     {
+      "id": "bound_world_allies",
+      "who": "ally",
+      "name": "World Bound in Chains",
+      "reading": "Half Cover, moved 20 feet less, Advantage against forced movement and Prone.",
+      "rule": {
+       "save_against": {
+        "mode": "ADVANTAGE",
+        "against": [
+         "forced_movement",
+         "prone"
+        ]
+       },
+       "forced_movement_ft": -20,
+       "save_bonus": {
+        "bonus": 2,
+        "abilities": [
+         "DEX"
+        ]
+       }
+      },
+      "modifiers": [
+       {
+        "field": "armor_class",
+        "operation": "ADD",
+        "value": 2
+       }
+      ]
+     },
+     {
+      "id": "bound_world_foes",
+      "who": "hostile",
+      "name": "World Bound in Chains",
+      "rule": {
+       "no_dash": true,
+       "teleport_save": {
+        "ability": "CHA"
+       }
+      }
+     }
+    ],
+    "difficult": "hostile",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "version.chains.severed_prison_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.chains.iron_link_guard_hooked_step#hooked_step"
+    ],
+    "plus_range_ft": 10
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.chains.shackling_chain_tether_prison",
+    "tianxia.talent.chains.twin_tether_chain_gang_method_tether_prison",
+    "tianxia.talent.chains.chain_prison_chain_web_prison",
+    "tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates#prison_of_nine_gates"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.chains.iron_link_guard_hooked_step",
+      "tianxia.talent.chains.pulling_chain_restraining_hook_tether_lash"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.chains.visible_bond_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "CHAINS_BASE_ANCHOR_THE_LINK",
+     "CHAINS_BASE_SET_THE_TETHER",
+     "TAL_CHAINS_CHAIN_LASH_BASE",
+     "tianxia.talent.chains.binding_chain_tether",
+     "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal",
+     "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#chain_armor",
+     "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#chain_script_seal",
+     "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#chain_the_door",
+     "tianxia.talent.chains.chain_clone",
+     "tianxia.talent.chains.chain_prison_chain_web_prison",
+     "tianxia.talent.chains.chain_prison_chain_web_prison#chain_prison",
+     "tianxia.talent.chains.chain_prison_chain_web_prison#chain_web",
+     "tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates",
+     "tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates#chain_the_falling_star",
+     "tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates#prison_of_nine_gates",
+     "tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates#seal_the_crossing_gate",
+     "tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates#thousand_mile_prisoner_line",
+     "tianxia.talent.chains.chain_utility_mastery",
+     "tianxia.talent.chains.chain_utility_mastery#chain_breaker_s_lesson",
+     "tianxia.talent.chains.chain_utility_mastery#chain_bridge",
+     "tianxia.talent.chains.chain_utility_mastery#link_sense",
+     "tianxia.talent.chains.chain_utility_mastery#manacle_method",
+     "tianxia.talent.chains.chain_utility_mastery#weighted_links",
+     "tianxia.talent.chains.chain_warden_incarnation_chain_sovereign_incarnation",
+     "tianxia.talent.chains.chains_domain_court_of_the_ten_thousand_links_chains_domain",
+     "tianxia.talent.chains.chains_that_bind_heaven_and_earth_absolute_spatial_lockdown",
+     "tianxia.talent.chains.drag_down_the_flying_crane_lock_the_weapon_hand",
+     "tianxia.talent.chains.drag_down_the_flying_crane_lock_the_weapon_hand#drag_down_the_flying_crane",
+     "tianxia.talent.chains.drag_down_the_flying_crane_lock_the_weapon_hand#lock_the_weapon_hand",
+     "tianxia.talent.chains.drag_the_mountain_gate",
+     "tianxia.talent.chains.grappling_chain_chain_counter_lash",
+     "tianxia.talent.chains.grappling_chain_chain_counter_lash#chain_counter",
+     "tianxia.talent.chains.grappling_chain_chain_counter_lash#grappling_chain",
+     "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell",
+     "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#heavenly_anchor",
+     "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#meridian_chain_lock",
+     "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#oath_lock_chain",
+     "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#prisoner_s_bell",
+     "tianxia.talent.chains.iron_link_guard_hooked_step",
+     "tianxia.talent.chains.iron_link_guard_hooked_step#hooked_step",
+     "tianxia.talent.chains.iron_link_guard_hooked_step#iron_link_guard",
+     "tianxia.talent.chains.pulling_chain_restraining_hook_tether_lash",
+     "tianxia.talent.chains.pulling_chain_restraining_hook_tether_lash#pulling_chain",
+     "tianxia.talent.chains.pulling_chain_restraining_hook_tether_lash#restraining_hook",
+     "tianxia.talent.chains.shackling_chain_tether_prison",
+     "tianxia.talent.chains.twin_tether_chain_gang_method_tether_prison",
+     "tianxia.talent.chains.twin_tether_chain_gang_method_tether_prison#chain_gang_method",
+     "tianxia.talent.chains.twin_tether_chain_gang_method_tether_prison#twin_tether",
+     "tianxia.talent.chains.world_bound_in_chains_heaven_dragging_chain",
+     "tianxia.talent.chains.world_bound_in_chains_heaven_dragging_chain#heaven_dragging_chain",
+     "tianxia.talent.chains.world_bound_in_chains_heaven_dragging_chain#world_bound_in_chains",
+     "version.chains.severed_prison_scripture",
+     "version.chains.visible_bond_scripture"
+    ],
+    "numbers": {
+     "save_dc": 1
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.chains.chain_utility_mastery",
+      "tianxia.talent.chains.pulling_chain_restraining_hook_tether_lash"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

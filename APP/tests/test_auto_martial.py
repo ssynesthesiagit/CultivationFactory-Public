@@ -1,5 +1,5 @@
 """Axes' Bite mark and Spear's weapon delivery (worker martial, 2026-09-28, "automate every aspect before
-another playtest"), driven through authority/typed_mechanics/reviewed_final.d/martial.json. The Deep Bite,
+another playtest"), driven through typed_mechanics/abilities. The Deep Bite,
 Headsman's Calm and Dual Wielding Pair tests that lived here were cut with their STRIPALL-stripped add-ons
 (combat/ext/martial_axes.py, combat/ext/martial_dual_wielding.py, now in reference/addons/): no live code
 on main delivers their effects, so they are recorded as STRIPALL accepted debt, not kept red."""

@@ -1,7 +1,6 @@
 """Embedding fit for combat menu options, with an optional tactical-tier seam.
 
-Who uses it: combat/menu_rank.py's presentation layer and the opt-in host
-timing tool in APP/tools/embedding_rank_timing.py.
+Who uses it: combat/menu_rank.py's presentation layer.
 
 Inputs are only the texts the caller built from the acting seat's perceived
 state and public menu descriptions. This module never reads engine state, so

@@ -1,0 +1,3705 @@
+{
+ "PRESSURE_POINTS_BASE_NUMBING_POINT": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "duration": {
+   "kind": "until_start_of_your_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "choose_effects",
+    "name": "Numbing Point",
+    "result": "was touched",
+    "count": 1,
+    "options": [
+     {
+      "label": "Numb Arm",
+      "effects": [
+       {
+        "roll_target": {
+         "kind": "attack",
+         "preview": {
+          "kind": "attack",
+          "group": "attack"
+         }
+        },
+        "type": "disadvantage",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "next weapon/unarmed attack",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     },
+     {
+      "label": "Numb Leg",
+      "effects": [
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -10,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "until_start_of_your_next_turn"
+       },
+       {
+        "type": "condition",
+        "condition": "no_opportunity_attacks",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     },
+     {
+      "label": "Numb Breath",
+      "effects": [
+       {
+        "type": "roll_modifier",
+        "applies_to": "target",
+        "rolls": [
+         "save",
+         "check"
+        ],
+        "amount": "-1d4",
+        "consume": "next",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     },
+     {
+      "label": "Numb Grip",
+      "effects": [
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "save",
+         "next": true,
+         "against": [],
+         "abilities": [
+          "STR"
+         ],
+         "preview": {
+          "kind": "save",
+          "group": "the next strength save, strength [athletics] check, or d20 test to resist disarm, maintain a grapple, or keep hold of an object"
+         },
+         "checks": [
+          "Athletics"
+         ]
+        },
+        "on": "the next Strength save, Strength [Athletics] check, or D20 Test to resist Disarm, maintain a Grapple, or keep hold of an object",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     },
+     {
+      "label": "Numb Reflex",
+      "effects": [
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "save",
+         "next": true,
+         "against": [],
+         "abilities": [
+          "DEX"
+         ],
+         "preview": {
+          "kind": "save",
+          "group": "the next dexterity save or dexterity [acrobatics] check"
+         },
+         "checks": [
+          "Acrobatics"
+         ]
+        },
+        "on": "the next Dexterity save or Dexterity [Acrobatics] check",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "offered_as": [
+   "Point"
+  ]
+ },
+ "PRESSURE_POINTS_BASE_PRECISION_CONTACT": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "special",
+   "feet": null,
+   "text": "Melee Reach *(15 ft with Meridian Flick)*"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Precision Contact",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 6
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          6
+         ],
+         [
+          5,
+          10,
+          1,
+          8
+         ],
+         [
+          11,
+          16,
+          1,
+          10
+         ],
+         [
+          17,
+          40,
+          1,
+          12
+         ]
+        ],
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "piercing",
+         "bludgeoning"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Weapon",
+    "range": {
+     "kind": "special",
+     "text": "Melee Reach",
+     "weapon_delivery": {
+      "kind": "melee",
+      "properties": [
+       "Light",
+       "Finesse"
+      ]
+     }
+    },
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "weapon",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "weapon_damage": true
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "replaces_attack": true
+ },
+ "PRESSURE_POINTS_BASE_PRESSURE_POINTS_TRAINING": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "PRESSURE_POINTS_BASE_TOUCH_THE_POINT": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "PRESSURE_POINTS_BASE_PRECISION_CONTACT",
+     "tianxia.talent.pressure_points.counterpoints_diagnostics#intercepting_tap",
+     "tianxia.talent.pressure_points.counterpoints_diagnostics#retaliatory_nerve"
+    ],
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Touch the Point",
+      "result": "was touched",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "Close a Seal",
+        "effects": [
+         {
+          "type": "if_marked",
+          "mark": "Point",
+          "effects": [
+           {
+            "type": "choose_effects",
+            "riders": "Seal",
+            "name": "Seal",
+            "result": "bears your Point",
+            "count": 1
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Apply a Point",
+        "effects": [
+         {
+          "type": "choose_effects",
+          "riders": "Point",
+          "name": "Point talent",
+          "result": "was touched",
+          "count": 1,
+          "keep_rider": true
+         },
+         {
+          "type": "mark",
+          "mark": "Point",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_removed"
+          },
+          "stacking": {
+           "cap": 1,
+           "most": 3
+          },
+          "rider": "$picked"
+         }
+        ]
+       },
+       {
+        "label": "Read the Body",
+        "effects": [
+         {
+          "type": "read_creature",
+          "applies_to": "target",
+          "facts": [
+           "half",
+           "conditions"
+          ]
+         },
+         {
+          "type": "roll_modifier",
+          "applies_to": "self",
+          "amount": "1d4",
+          "consume": "next",
+          "duration": "until_start_of_your_next_turn",
+          "rolls": [
+           "attack",
+           "save_dc"
+          ],
+          "vs": "target",
+          "scope": {
+           "aspect": "tianxia.aspect.pressure_points"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.pressure_points.breath_catching_point": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "roll_target": {
+     "kind": "save",
+     "next": true,
+     "abilities": [
+      "CON"
+     ],
+     "preview": {
+      "kind": "save",
+      "group": "its next Constitution save"
+     },
+     "inside": {
+      "saves": [
+       "CON"
+      ]
+     }
+    },
+    "type": "disadvantage",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "con",
+    "condition": "none",
+    "distance_ft": 0,
+    "duration": "until_start_of_your_next_turn",
+    "on": "its next Constitution save"
+   }
+  ],
+  "offered_as": [
+   "Point"
+  ]
+ },
+ "tianxia.talent.pressure_points.breath_catching_point#precise_dagger": {
+  "activation": {
+   "economy": "passive"
+  },
+  "effects": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "upgrades": [
+   {
+    "of": [
+     "PRESSURE_POINTS_BASE_TOUCH_THE_POINT"
+    ],
+    "rows": {
+     "on_event": {
+      "of": [
+       "melee:bi_shou"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.pressure_points.breath_catching_point#precise_jian": {
+  "activation": {
+   "economy": "passive"
+  },
+  "effects": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "upgrades": [
+   {
+    "of": [
+     "PRESSURE_POINTS_BASE_TOUCH_THE_POINT"
+    ],
+    "rows": {
+     "on_event": {
+      "of": [
+       "melee:jian"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.pressure_points.breath_catching_point#precise_needle_ring": {
+  "activation": {
+   "economy": "passive"
+  },
+  "effects": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "upgrades": [
+   {
+    "of": [
+     "PRESSURE_POINTS_BASE_TOUCH_THE_POINT"
+    ],
+    "rows": {
+     "on_event": {
+      "of": [
+       "melee:emei_ci"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.pressure_points.breath_catching_point#precise_shortsword": {
+  "activation": {
+   "economy": "passive"
+  },
+  "effects": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "upgrades": [
+   {
+    "of": [
+     "PRESSURE_POINTS_BASE_TOUCH_THE_POINT"
+    ],
+    "rows": {
+     "on_event": {
+      "of": [
+       "melee:duan_jian"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.pressure_points.breath_catching_point#precise_spear": {
+  "activation": {
+   "economy": "passive"
+  },
+  "effects": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "upgrades": [
+   {
+    "of": [
+     "PRESSURE_POINTS_BASE_TOUCH_THE_POINT"
+    ],
+    "rows": {
+     "on_event": {
+      "of": [
+       "melee:spear"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.pressure_points.breath_catching_point#precise_whip": {
+  "activation": {
+   "economy": "passive"
+  },
+  "effects": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "upgrades": [
+   {
+    "of": [
+     "PRESSURE_POINTS_BASE_TOUCH_THE_POINT"
+    ],
+    "rows": {
+     "on_event": {
+      "of": [
+       "melee:ruan_bian",
+       "melee:jie_bian"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.pressure_points.chamber_of_nine_gates_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "area": {
+   "shape": "emanation",
+   "size_ft": 20,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "cfce63338f7c3ec16437500fba0d95e1633408d1f0af477fe0c8f579e4be83be": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "nine_gates",
+    "duration": "one_minute",
+    "applies_to": "self",
+    "range_for": {
+     "PRESSURE_POINTS_BASE_PRECISION_CONTACT": 30,
+     "PRESSURE_POINTS_BASE_TOUCH_THE_POINT": 30
+    }
+   },
+   {
+    "type": "zone",
+    "follows_owner": true,
+    "distance_ft": 20,
+    "applies_to": "creatures_in_area",
+    "duration": "one_minute",
+    "inside": [
+     {
+      "id": "nine_gates",
+      "who": "hostile",
+      "name": "Chamber of Nine Gates",
+      "rule": {
+       "save_bonus": {
+        "bonus": -1,
+        "against": [
+         "concentration"
+        ],
+        "per_mark": "Point"
+       }
+      },
+      "reading": "-1 to Concentration saves for each of your Points it bears."
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "enemy",
+    "on": "self",
+    "by_within_ft": 20,
+    "mark": "Point",
+    "to": "actor",
+    "while": "nine_gates",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Point",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      },
+      "stacking": {
+       "cap": 1,
+       "most": 3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.pressure_points.core_meridian_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "advantage",
+    "on": "your first *Precision Contact* each encounter, Disadvantage on its first save vs your Seal, and instant recognition of its disguises or possession",
+    "evidence": "Advantage on your first *Precision Contact* each encounter, Disadvantage on its first save vs your Seal, and instant recognition of its disguises or possession",
+    "roll_target": null
+   }
+  ]
+ },
+ "tianxia.talent.pressure_points.core_meridian_arts#life_gate_touch": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ],
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "touch"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Spend 1 Hit Die",
+    "effects": [
+     {
+      "type": "choose_willing",
+      "applies_to": "target",
+      "range_ft": 5,
+      "target_only": true,
+      "allow_hostile_target": true,
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "hit_dice": 1,
+        "formula": "key_ability_modifier"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "End Poisoned, Frightened or Paralyzed",
+    "effects": [
+     {
+      "type": "choose_willing",
+      "applies_to": "target",
+      "range_ft": 5,
+      "target_only": true,
+      "allow_hostile_target": true,
+      "effects": [
+       {
+        "type": "remove_condition",
+        "condition": "poisoned",
+        "applies_to": "target"
+       },
+       {
+        "type": "remove_condition",
+        "condition": "frightened",
+        "applies_to": "target"
+       },
+       {
+        "type": "remove_condition",
+        "condition": "paralyzed",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Drop 1 Exhaustion Level",
+    "effects": [
+     {
+      "type": "choose_willing",
+      "applies_to": "target",
+      "range_ft": 5,
+      "target_only": true,
+      "allow_hostile_target": true,
+      "effects": [
+       {
+        "type": "exhaustion",
+        "amount": -1,
+        "applies_to": "target"
+       }
+      ]
+     }
+    ],
+    "use_limit": "once_per_long_rest"
+   }
+  ],
+  "target": {
+   "text": "One willing creature"
+  }
+ },
+ "tianxia.talent.pressure_points.core_meridian_arts#meridian_diagram_memory": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "harmful": true,
+    "actor_check": {
+     "kind": "check",
+     "ability": "WIS",
+     "skill": "Medicine",
+     "label": "Medicine"
+    },
+    "target_check": {
+     "kind": "dc",
+     "dc": 10,
+     "label": "DC 10"
+    },
+    "on_fail": [],
+    "on_success": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "roll_target": {
+       "kind": "attack",
+       "next": true,
+       "vs": true,
+       "of": [
+        "PRESSURE_POINTS_BASE_PRECISION_CONTACT"
+       ]
+      },
+      "on": "your first Precision Contact against it",
+      "duration": "until_removed"
+     },
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "save",
+       "next": true,
+       "against": [
+        "category:seal"
+       ]
+      },
+      "on": "its first save against your Seal",
+      "duration": "until_removed"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One creature"
+  }
+ },
+ "tianxia.talent.pressure_points.core_meridian_arts#nine_needle_cascade": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "mark": "Point",
+    "by": "self",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "hostile",
+      "within_ft_of_first": 10,
+      "exclude_first": true,
+      "range_from_user": false,
+      "requires_perception": true,
+      "prefer": "hostile_or_decline",
+      "choice_name": "Nine-Needle Cascade",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 8
+          },
+          "damage_types": [
+           "force"
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Point",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_removed"
+          },
+          "stacking": {
+           "cap": 1,
+           "most": 3
+          },
+          "rider": "PRESSURE_POINTS_BASE_NUMBING_POINT"
+         },
+         {
+          "type": "choose_effects",
+          "name": "Numbing Point",
+          "result": "was touched",
+          "count": 1,
+          "options": [
+           {
+            "label": "Numb Arm",
+            "effects": [
+             {
+              "roll_target": {
+               "kind": "attack",
+               "preview": {
+                "kind": "attack",
+                "group": "attack"
+               }
+              },
+              "type": "disadvantage",
+              "applies_to": "target",
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 0,
+              "on": "next weapon/unarmed attack",
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           },
+           {
+            "label": "Numb Leg",
+            "effects": [
+             {
+              "type": "speed",
+              "applies_to": "target",
+              "flat": -10,
+              "formula": "none",
+              "damage_types": [],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 0,
+              "on": "",
+              "duration": "until_start_of_your_next_turn"
+             },
+             {
+              "type": "condition",
+              "condition": "no_opportunity_attacks",
+              "applies_to": "target",
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           },
+           {
+            "label": "Numb Breath",
+            "effects": [
+             {
+              "type": "roll_modifier",
+              "applies_to": "target",
+              "rolls": [
+               "save",
+               "check"
+              ],
+              "amount": "-1d4",
+              "consume": "next",
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           },
+           {
+            "label": "Numb Grip",
+            "effects": [
+             {
+              "type": "disadvantage",
+              "applies_to": "target",
+              "roll_target": {
+               "kind": "save",
+               "next": true,
+               "against": [],
+               "abilities": [
+                "STR"
+               ],
+               "preview": {
+                "kind": "save",
+                "group": "the next strength save, strength [athletics] check, or d20 test to resist disarm, maintain a grapple, or keep hold of an object"
+               }
+              },
+              "on": "the next Strength save, Strength [Athletics] check, or D20 Test to resist Disarm, maintain a Grapple, or keep hold of an object",
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           },
+           {
+            "label": "Numb Reflex",
+            "effects": [
+             {
+              "type": "disadvantage",
+              "applies_to": "target",
+              "roll_target": {
+               "kind": "save",
+               "next": true,
+               "against": [],
+               "abilities": [
+                "DEX"
+               ],
+               "preview": {
+                "kind": "save",
+                "group": "the next dexterity save or dexterity [acrobatics] check"
+               }
+              },
+              "on": "the next Dexterity save or Dexterity [Acrobatics] check",
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "offered_as": [],
+  "upgrades": [
+   {
+    "of": [
+     "PRESSURE_POINTS_BASE_TOUCH_THE_POINT"
+    ],
+    "rows": {
+     "choose_effects": {
+      "repeat_rider": {
+       "Seal": {
+        "count": 1,
+        "who": "hostile",
+        "within_ft_of_first": 10,
+        "exclude_first": true,
+        "range_from_user": false,
+        "requires_mark": "Point",
+        "prefer": "hostile_or_decline",
+        "choice_name": "Nine-Needle Cascade: the same Seal",
+        "ways": [
+         [
+          {
+           "resource_id": "resource:core.martial_focus",
+           "amount": 1
+          }
+         ]
+        ]
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.pressure_points.core_meridian_arts#reversing_pulse": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "effects": [
+     {
+      "type": "with_reaction",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "condition",
+          "condition": "the ended one",
+          "applies_to": "target",
+          "duration": "until_end_of_next_turn"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ],
+    "on": "enemy",
+    "mark": "Point",
+    "within_ft": 30,
+    "optional": true,
+    "name": "Reversing Pulse: the condition holds on"
+   }
+  ],
+  "answers": [
+   {
+    "name": "Reversing Pulse",
+    "range": {
+     "kind": "feet",
+     "feet": 30
+    },
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A marked foe within 30 feet would heal or gain Temporary Hit Points",
+     "trigger_reading": [
+      {
+       "kind": "healed",
+       "range_ft": 30,
+       "requires_mark": "Point"
+      },
+      {
+       "kind": "temp_hp_gained",
+       "range_ft": 30,
+       "requires_mark": "Point"
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "healing_reduction",
+        "applies_to": "target",
+        "amount": "half",
+        "includes_temp_hp": true,
+        "pending_gain": true,
+        "duration": "instant"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.pressure_points.core_meridian_arts#technique_closing_point": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "duration": {
+   "kind": "special",
+   "amount": null,
+   "concentration": false,
+   "text": "Until the end of the target's next turn"
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Point",
+    "applies_to": "target"
+   },
+   {
+    "type": "ability_lockout",
+    "applies_to": "target",
+    "pick": "seen",
+    "mode": "choose",
+    "excludes": [
+     "domain",
+     "path"
+    ]
+   },
+   {
+    "type": "save",
+    "ability": "con_or_wis",
+    "target_choice": true,
+    "name": "Technique-Closing Point",
+    "choice_text": "On a failed save, {subject} cannot use the chosen ability until the end of its next turn.",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "ability_lockout",
+      "applies_to": "target",
+      "pick": "chosen",
+      "mode": "barred",
+      "duration": "until_end_of_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "ability_lockout",
+      "applies_to": "target",
+      "pick": "chosen",
+      "mode": "watch",
+      "when": "after",
+      "duration": "until_end_of_next_turn",
+      "reuse_text": "it takes 3d8 Force damage",
+      "on_reuse": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "damage_types": [
+         "force"
+        ],
+        "duration": "instant"
+       }
+      ]
+     }
+    ],
+    "save_categories": [
+     "seal"
+    ]
+   }
+  ],
+  "offered_as": [
+   "Seal"
+  ]
+ },
+ "tianxia.talent.pressure_points.counterpoints_diagnostics": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "advantage",
+    "on": "your next Pressure Points check/attack against that enemy",
+    "evidence": "Advantage on your next Pressure Points check/attack against that enemy",
+    "roll_target": null
+   },
+   {
+    "type": "mark",
+    "mark": "Point",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_removed"
+    },
+    "evidence": "apply 1 Point"
+   }
+  ]
+ },
+ "tianxia.talent.pressure_points.counterpoints_diagnostics#intercepting_tap": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature within your reach hits you with a melee attack",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "damaged",
+    "melee_only": true
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        10,
+        1,
+        8
+       ],
+       [
+        11,
+        16,
+        1,
+        10
+       ],
+       [
+        17,
+        40,
+        1,
+        12
+       ]
+      ],
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "piercing",
+       "bludgeoning"
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Point",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      },
+      "stacking": {
+       "cap": 1,
+       "most": 3
+      }
+     },
+     {
+      "type": "damage_modifier",
+      "applies_to": "self",
+      "formula": "pb+key"
+     }
+    ],
+    "on_miss": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "self",
+      "flat": 2
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.pressure_points.counterpoints_diagnostics#patient_hand": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_action",
+    "action": "dodge",
+    "by": "self",
+    "foe_within_ft": 30,
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:core.martial_focus",
+      "flat": 1
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "range_ft": 30,
+      "count": 1,
+      "effects": [
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "roll_target": {
+         "kind": "attack",
+         "next": true,
+         "vs": true
+        },
+        "on": "your next attack against it",
+        "duration": "until_end_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_action",
+    "action": "search",
+    "by": "self",
+    "foe_within_ft": 30,
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:core.martial_focus",
+      "flat": 1
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "range_ft": 30,
+      "count": 1,
+      "effects": [
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "roll_target": {
+         "kind": "attack",
+         "next": true,
+         "vs": true
+        },
+        "on": "your next attack against it",
+        "duration": "until_end_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.pressure_points.counterpoints_diagnostics#pulse_diagnosis_gentle_release": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "repeat_save",
+    "applies_to": "ally",
+    "conditions": [
+     "poisoned",
+     "frightened"
+    ],
+    "count": "1"
+   },
+   {
+    "type": "stabilize",
+    "applies_to": "ally"
+   }
+  ]
+ },
+ "tianxia.talent.pressure_points.counterpoints_diagnostics#retaliatory_nerve": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature within your reach misses you with a melee attack",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        10,
+        1,
+        8
+       ],
+       [
+        11,
+        16,
+        1,
+        10
+       ],
+       [
+        17,
+        40,
+        1,
+        12
+       ]
+      ],
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "piercing",
+       "bludgeoning"
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Point",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      },
+      "stacking": {
+       "cap": 1,
+       "most": 3
+      }
+     }
+    ],
+    "on_miss": []
+   }
+  ]
+ },
+ "tianxia.talent.pressure_points.eye_watering_point": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "disadvantage",
+    "applies_to": "target",
+    "roll_target": {
+     "kind": "check",
+     "checks": [
+      "Perception"
+     ]
+    },
+    "on": "Wisdom (Perception) checks",
+    "duration": "until_start_of_your_next_turn"
+   },
+   {
+    "type": "condition",
+    "condition": "watering_eyes",
+    "condition_label": "Watering eyes: Disadvantage on ranged attacks",
+    "applies_to": "target",
+    "expires_on": "START_OF_SOURCE_NEXT_TURN",
+    "condition_data": {
+     "rule": {
+      "ranged_attacks_have": "DISADVANTAGE"
+     }
+    }
+   }
+  ],
+  "offered_as": [
+   "Point"
+  ]
+ },
+ "tianxia.talent.pressure_points.foundation_points_seals_counterpoints": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "advantage",
+    "on": "its next save vs Frightened or pain",
+    "evidence": "Advantage on its next save vs Frightened or pain",
+    "roll_target": {
+     "kind": "save",
+     "next": true,
+     "against": [
+      "frightened"
+     ],
+     "abilities": [],
+     "preview": {
+      "kind": "save",
+      "group": "its next save vs frightened or pain"
+     }
+    }
+   },
+   {
+    "type": "mark",
+    "mark": "Point",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_removed"
+    },
+    "evidence": "apply 1 Point"
+   }
+  ]
+ },
+ "tianxia.talent.pressure_points.foundation_points_seals_counterpoints#empty_hand_anesthetic": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "temp_hp",
+    "applies_to": "ally",
+    "formula": "pb+key"
+   },
+   {
+    "type": "advantage",
+    "applies_to": "ally",
+    "duration": "until_removed",
+    "roll_target": {
+     "kind": "save",
+     "next": true,
+     "abilities": [],
+     "against": [
+      "frightened"
+     ]
+    }
+   }
+  ],
+  "offered_as": []
+ },
+ "tianxia.talent.pressure_points.foundation_points_seals_counterpoints#interrupting_point": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature bearing your Point within 30 feet of you uses a technique",
+   "requirement": null,
+   "trigger_events": [
+    {
+     "kind": "technique_used",
+     "requires_mark": "Point"
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "psychic"
+      ],
+      "dice": {
+       "count": 2,
+       "sides": 6
+      }
+     },
+     {
+      "type": "lessen_technique",
+      "delay": "turn"
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.pressure_points.foundation_points_seals_counterpoints#locked_breath_method": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "special",
+   "text": "Until the end of the target's next turn"
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Point",
+    "applies_to": "target"
+   },
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "silenced",
+      "applies_to": "target",
+      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+     },
+     {
+      "type": "concentration_save",
+      "applies_to": "target"
+     }
+    ],
+    "on_success": [],
+    "save_categories": [
+     "seal"
+    ],
+    "applies_to": "target"
+   }
+  ],
+  "offered_as": [
+   "Seal"
+  ]
+ },
+ "tianxia.talent.pressure_points.foundation_points_seals_counterpoints#needle_meets_blade": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "A creature bearing your Point hits you with a melee attack",
+   "trigger_reading": {
+    "kind": "hit",
+    "melee_only": true,
+    "requires_mark": "Point"
+   }
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "self",
+    "dice": {
+     "count": 1,
+     "count_formula": null,
+     "sides": 8,
+     "bonus": null,
+     "bonus_formula": null
+    },
+    "flat": 0,
+    "formula": "key_ability_modifier",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "dice_by_cl": [
+     [
+      1,
+      10,
+      1,
+      8
+     ],
+     [
+      11,
+      16,
+      2,
+      8
+     ],
+     [
+      17,
+      40,
+      3,
+      8
+     ]
+    ]
+   },
+   {
+    "type": "mark",
+    "mark": "Point",
+    "applies_to": "attacker",
+    "duration": {
+     "kind": "until_removed"
+    },
+    "stacking": {
+     "cap": 1,
+     "most": 3
+    },
+    "only_if_zero": true
+   }
+  ]
+ },
+ "tianxia.talent.pressure_points.foundation_points_seals_counterpoints#qi_needle_tap": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "con",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "special",
+    "on_fail": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "beneficial",
+      "bodily_only": true,
+      "choose_instance": true,
+      "on_success": "suppress",
+      "success_rounds": 1,
+      "until": "actor_start"
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "offered_as": [
+   "Point"
+  ]
+ },
+ "tianxia.talent.pressure_points.foundation_points_seals_counterpoints#sealed_grip_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Point",
+    "applies_to": "target"
+   },
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "disarmed",
+      "applies_to": "target",
+      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+     }
+    ],
+    "on_success": [],
+    "save_categories": [
+     "seal"
+    ]
+   }
+  ],
+  "offered_as": [
+   "Seal"
+  ]
+ },
+ "tianxia.talent.pressure_points.foundation_points_seals_counterpoints#soft_paralysis_tap": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "until_start_of_next_turn"
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Point",
+    "applies_to": "target"
+   },
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "restrained",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "becomes": 0,
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ],
+    "save_categories": [
+     "seal"
+    ]
+   }
+  ],
+  "offered_as": [
+   "Seal"
+  ]
+ },
+ "tianxia.talent.pressure_points.foundation_points_seals_counterpoints#stolen_pulse_step": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "no_opportunity_attacks",
+    "applies_to": "target",
+    "on": "opportunity attacks against you",
+    "duration": "until_end_of_turn",
+    "expires_on": "END_OF_CURRENT_TURN"
+   },
+   {
+    "type": "if_marked",
+    "mark": "Point",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "distance_ft": "half_speed"
+     }
+    ]
+   },
+   {
+    "type": "if_not_marked",
+    "mark": "Point",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "distance_ft": 10
+     }
+    ]
+   }
+  ],
+  "offered_as": [
+   "Point"
+  ]
+ },
+ "tianxia.talent.pressure_points.grip_severing_point": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "disarmed",
+      "applies_to": "target"
+     },
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "attack",
+       "next": true
+      },
+      "on": "the next attack roll with that object",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "attack",
+       "next": true
+      },
+      "on": "the next attack roll with that object",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "advantage_if_two_handed": true
+   }
+  ],
+  "offered_as": [
+   "Point"
+  ]
+ },
+ "tianxia.talent.pressure_points.meridian_flick": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "button": true
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "meridian_flick",
+    "duration": "until_end_of_turn",
+    "applies_to": "self",
+    "range_for": {
+     "PRESSURE_POINTS_BASE_PRECISION_CONTACT": 15,
+     "PRESSURE_POINTS_BASE_TOUCH_THE_POINT": 15
+    },
+    "range_holding": "resource:core.martial_focus"
+   }
+  ]
+ },
+ "tianxia.talent.pressure_points.meridian_sight_touch": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.pressure_points.open_the_returning_gate": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "enemy",
+    "actor": "marked Point",
+    "on": "ally",
+    "range_ft": 90,
+    "optional": true,
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 10
+     }
+    ],
+    "effects": [
+     {
+      "type": "with_reaction",
+      "effects": [
+       {
+        "type": "on_doer",
+        "effects": [
+         {
+          "type": "spend_mark",
+          "mark": "Point",
+          "applies_to": "target",
+          "remember": true
+         }
+        ]
+       },
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "formula": "trigger_damage_to_cl_x10"
+       },
+       {
+        "type": "choose_effects",
+        "name": "Open the Returning Gate",
+        "count": 1,
+        "options": [
+         {
+          "label": "End Stunned",
+          "while_target": "stunned",
+          "effects": [
+           {
+            "type": "remove_condition",
+            "applies_to": "target",
+            "condition": "stunned"
+           }
+          ]
+         },
+         {
+          "label": "End Dazed",
+          "while_target": "dazed",
+          "effects": [
+           {
+            "type": "remove_condition",
+            "applies_to": "target",
+            "condition": "dazed"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "if_state",
+        "spent_rider": "PRESSURE_POINTS_BASE_NUMBING_POINT",
+        "effects": [
+         {
+          "type": "movement",
+          "applies_to": "target",
+          "optional": true,
+          "distance_ft": "speed",
+          "no_opportunity_attacks": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.pressure_points.read_with_the_other_hand": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "PRESSURE_POINTS_BASE_TOUCH_THE_POINT"
+    ],
+    "by_label": {
+     "Touch the Point": {
+      "options": [
+       {
+        "label": "Read and Apply a Point",
+        "effects": [
+         {
+          "type": "state",
+          "name": "other_hand",
+          "applies_to": "self",
+          "duration": "until_end_of_turn"
+         },
+         {
+          "type": "read_creature",
+          "applies_to": "target",
+          "facts": [
+           "half",
+           "conditions"
+          ]
+         },
+         {
+          "type": "roll_modifier",
+          "applies_to": "self",
+          "amount": "1d4",
+          "consume": "next",
+          "duration": "until_start_of_your_next_turn",
+          "rolls": [
+           "attack",
+           "save_dc"
+          ],
+          "vs": "target",
+          "scope": {
+           "aspect": "tianxia.aspect.pressure_points"
+          }
+         },
+         {
+          "type": "choose_effects",
+          "riders": "Point",
+          "name": "Point talent",
+          "count": 1,
+          "keep_rider": true
+         },
+         {
+          "type": "mark",
+          "mark": "Point",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_removed"
+          },
+          "stacking": {
+           "cap": 1,
+           "most": 3
+          },
+          "rider": "$picked"
+         }
+        ],
+        "while": "not other_hand"
+       },
+       {
+        "label": "Read and Close a Seal",
+        "while_target": "marked Point",
+        "effects": [
+         {
+          "type": "state",
+          "name": "other_hand",
+          "applies_to": "self",
+          "duration": "until_end_of_turn"
+         },
+         {
+          "part_of": "PRESSURE_POINTS_BASE_TOUCH_THE_POINT",
+          "part": [
+           "effects",
+           0,
+           "effects",
+           0,
+           "options",
+           2,
+           "effects",
+           0
+          ]
+         },
+         {
+          "type": "roll_modifier",
+          "applies_to": "self",
+          "roll": "save_dc",
+          "amount": "1d4",
+          "consume": "next",
+          "duration": "until_end_of_turn",
+          "vs": "target",
+          "scope": {
+           "source": "PRESSURE_POINTS_BASE_TOUCH_THE_POINT"
+          }
+         },
+         {
+          "type": "choose_effects",
+          "riders": "Seal",
+          "name": "Seal",
+          "count": 1
+         }
+        ],
+        "while": "not other_hand"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.pressure_points.seal_talents_consume_1_point_on_target": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "prone",
+    "evidence": "falls Prone"
+   }
+  ]
+ },
+ "tianxia.talent.pressure_points.seal_talents_consume_1_point_on_target#breath_seal": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "special",
+   "text": "Until the end of the target's next turn"
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Point",
+    "applies_to": "target"
+   },
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "silenced",
+      "applies_to": "target",
+      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+     },
+     {
+      "roll_target": {
+       "kind": "concentration",
+       "next": false,
+       "preview": {
+        "kind": "save",
+        "group": "concentration saving throws"
+       }
+      },
+      "type": "disadvantage",
+      "applies_to": "target",
+      "on": "Concentration saving throws",
+      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "condition",
+      "condition": "no_opportunity_attacks",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ],
+    "save_categories": [
+     "seal"
+    ],
+    "applies_to": "target"
+   }
+  ],
+  "offered_as": [
+   "Seal"
+  ]
+ },
+ "tianxia.talent.pressure_points.seal_talents_consume_1_point_on_target#falling_gate_seal": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Point",
+    "applies_to": "target"
+   },
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "prone",
+      "applies_to": "target"
+     },
+     {
+      "type": "cannot_stand",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN",
+      "label": "Falling Gate Seal: cannot stand until the attacker’s next turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "condition",
+      "condition": "prone",
+      "applies_to": "target"
+     }
+    ],
+    "save_categories": [
+     "seal"
+    ]
+   }
+  ],
+  "offered_as": [
+   "Seal"
+  ]
+ },
+ "tianxia.talent.pressure_points.seal_talents_consume_1_point_on_target#grip_seal": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "special",
+   "text": "Until the end of the target's next turn"
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Point",
+    "applies_to": "target"
+   },
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "disarmed",
+      "applies_to": "target",
+      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "attack",
+       "next": true
+      },
+      "on": "the next attack roll with that object",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "save_categories": [
+     "seal"
+    ]
+   }
+  ],
+  "offered_as": [
+   "Seal"
+  ]
+ },
+ "tianxia.talent.pressure_points.seal_talents_consume_1_point_on_target#joint_seal": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "duration": {
+   "kind": "special",
+   "amount": null,
+   "concentration": false,
+   "text": "Until the end of the target's next turn"
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Point",
+    "applies_to": "target"
+   },
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "rider_menu",
+      "id": "pp_joint_seal",
+      "count": 1,
+      "label": "Joint Seal: which part cannot be used effectively?",
+      "options": [
+       {
+        "id": "leg",
+        "label": "A leg: its Speed is halved until the end of its next turn",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "halved": true,
+          "duration": "until_end_of_next_turn"
+         }
+        ]
+       },
+       {
+        "id": "arm",
+        "label": "An arm: it cannot hold a weapon effectively until the end of its next turn",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "disarmed",
+          "applies_to": "target",
+          "duration": "until_end_of_next_turn"
+         }
+        ]
+       },
+       {
+        "id": "wing",
+        "label": "A wing: it cannot fly",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "bound_wing",
+          "condition_label": "Bound wing: cannot fly",
+          "applies_to": "target",
+          "expires_on": "END_OF_HOLDER_NEXT_TURN",
+          "condition_data": {
+           "rule": {
+            "flight_disabled": true
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": [],
+    "save_categories": [
+     "seal"
+    ]
+   }
+  ],
+  "offered_as": [
+   "Seal"
+  ]
+ },
+ "tianxia.talent.pressure_points.sovereign_meridian_techniques": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "stunned",
+    "evidence": "is Stunned"
+   },
+   {
+    "type": "condition",
+    "condition": "reaction_denied",
+    "evidence": "cannot take Reactions"
+   }
+  ]
+ },
+ "tianxia.talent.pressure_points.sovereign_meridian_techniques#meridian_stillness_field": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    },
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 4
+    }
+   ],
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    },
+    {
+     "resource": "stamina",
+     "amount": 2
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 30,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "6c209c576f39f278c55945516ff3a76bcbf03fa33fe54b3ddef719d619e38506": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "inside": [
+     {
+      "id": "stillness",
+      "who": "hostile",
+      "name": "Meridian Stillness Field",
+      "rule": {
+       "no_reactions": true,
+       "healing_to_half": true,
+       "save_against": {
+        "mode": "DISADVANTAGE",
+        "against": [
+         "category:seal"
+        ]
+       }
+      },
+      "modifiers": [
+       {
+        "field": "speed_ft",
+        "operation": "ADD",
+        "value": -15
+       }
+      ],
+      "reading": "-15 ft Speed, no Reactions, no healing above half its Hit Points, Disadvantage on saves against your Seals.",
+      "is": "marked point"
+     }
+    ],
+    "triggers": [
+     {
+      "on": [
+       "technique"
+      ],
+      "who": "hostile",
+      "requires_mark": "Point",
+      "per_round": true,
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 8
+          },
+          "formula": "key_ability_modifier",
+          "damage_types": [
+           "psychic",
+           "force"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "reaction_denied",
+          "applies_to": "target",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     },
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "requires_mark": "Point",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "damage_types": [
+         "force"
+        ],
+        "duration": "instant"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.pressure_points.sovereign_meridian_techniques#return_the_broken_pulse": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 6,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "soul_return",
+    "applies_to": "target",
+    "exhaustion": 0,
+    "within_rounds": 1,
+    "hp_formula": "5*pb"
+   }
+  ],
+  "target": {
+   "text": "One creature that died within the last round"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.pressure_points.sovereign_meridian_techniques#shut_the_heaven_gate": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Point",
+    "applies_to": "target"
+   },
+   {
+    "type": "save",
+    "ability": "con",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "stunned",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ],
+      "on_hit_bonus": null
+     }
+    ],
+    "on_success": [
+     {
+      "type": "condition",
+      "condition": "pp_dazed",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "save_categories": [
+     "seal"
+    ],
+    "dc": "technique_save_dc"
+   }
+  ],
+  "offered_as": [
+   "Seal"
+  ]
+ },
+ "tianxia.talent.pressure_points.sovereign_meridian_techniques#steal_the_breath_between_actions": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature bearing your Point takes a Bonus Action or Reaction",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "creature_acts",
+    "economies": [
+     "BONUS_ACTION",
+     "REACTION"
+    ],
+    "requires_mark": "Point",
+    "mark_on": "source",
+    "range_ft": 60
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "fail_act"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "condition",
+      "condition": "reaction_denied",
+      "applies_to": "target",
+      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+     },
+     {
+      "type": "condition",
+      "condition": "no_bonus_actions",
+      "condition_label": "No Bonus Actions",
+      "applies_to": "target",
+      "expires_on": "END_OF_HOLDER_NEXT_TURN",
+      "condition_data": {
+       "rule": {
+        "no_bonus_actions": true
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.pressure_points.sovereign_nine_gate_hand_sovereign_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    },
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    },
+    {
+     "resource": "stamina",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "duration": "one_minute"
+   },
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 20,
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "sovereign_nine_gate_hand",
+    "label": "Sovereign Nine-Gate Hand",
+    "range_for": {
+     "PRESSURE_POINTS_BASE_PRECISION_CONTACT": 60,
+     "PRESSURE_POINTS_BASE_TOUCH_THE_POINT": 60
+    },
+    "duration": "one_minute",
+    "rule": {
+     "used_twice": [
+      "PRESSURE_POINTS_BASE_TOUCH_THE_POINT"
+     ]
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "while": "sovereign_nine_gate_hand",
+    "of": [
+     "PRESSURE_POINTS_BASE_PRECISION_CONTACT",
+     "tianxia.talent.pressure_points.counterpoints_diagnostics#intercepting_tap",
+     "tianxia.talent.pressure_points.counterpoints_diagnostics#retaliatory_nerve"
+    ],
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "while": "sovereign_nine_gate_hand",
+    "mark": "Point",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:core.martial_focus",
+      "flat": 1
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.pressure_points.speech_knot_point": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "until_start_of_next_turn"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Speech-Knot",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_start_of_your_next_turn"
+    }
+   }
+  ],
+  "offered_as": [
+   "Point"
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "PRESSURE_POINTS_BASE_TOUCH_THE_POINT"
+    ],
+    "answers": [
+     {
+      "name": "Speech-Knot Point",
+      "activation": {
+       "economy": "no_action",
+       "trigger": "A creature you gave a Speech-Knot starts an ability that needs its voice",
+       "trigger_reading": {
+        "kind": "creature_acts",
+        "economies": [
+         "ACTION",
+         "BONUS_ACTION",
+         "REACTION"
+        ],
+        "mark_on": "source",
+        "requires_mark": "Speech-Knot",
+        "where": {
+         "voice": true
+        }
+       }
+      },
+      "free": true,
+      "cost": null,
+      "effects": [
+       {
+        "type": "spend_mark",
+        "mark": "Speech-Knot",
+        "applies_to": "target"
+       },
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "fail_act",
+          "kept": true
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.pressure_points.stance_breaking_point": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str_or_dex",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "rider_menu",
+      "id": "pp_stance_breaking",
+      "count": 1,
+      "label": "Stance-Breaking Point: choose one",
+      "options": [
+       {
+        "id": "prone",
+        "label": "It falls Prone",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ]
+       },
+       {
+        "id": "push",
+        "label": "Push it 5 feet",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "direction": "away"
+         }
+        ]
+       },
+       {
+        "id": "reactions",
+        "label": "It cannot take Reactions until the start of your next turn",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "reaction_denied",
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "id": "stop",
+        "label": "Its Speed becomes 0 until the start of your next turn",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "becomes": 0,
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -10,
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ]
+   }
+  ],
+  "offered_as": [
+   "Point"
+  ]
+ },
+ "tianxia.talent.pressure_points.the_point_between_heartbeats": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    },
+    {
+     "amount": 6,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ],
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    },
+    {
+     "resource": "stamina",
+     "amount": 6
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "feet": 90,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 14,
+       "sides": 10
+      },
+      "damage_types": [
+       "force",
+       "psychic"
+      ]
+     },
+     {
+      "type": "lose_concentration",
+      "applies_to": "target"
+     },
+     {
+      "type": "condition",
+      "condition": "paralyzed",
+      "applies_to": "target",
+      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+     },
+     {
+      "type": "condition",
+      "condition": "silenced",
+      "applies_to": "target",
+      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+     },
+     {
+      "type": "condition",
+      "condition": "no_cp_regain",
+      "applies_to": "target",
+      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+     },
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "beneficial",
+      "count": "all",
+      "on_success": "suppress",
+      "until": "holder",
+      "spares_secret": true
+     },
+     {
+      "type": "mark",
+      "mark": "Heart-Stilled",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_next_turn"
+      },
+      "rule": {
+       "critical_hit_within_ft": 500,
+       "no_bonus_actions": true
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 7,
+       "sides": 10
+      },
+      "damage_types": [
+       "force",
+       "psychic"
+      ]
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "halved": true,
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "concentration"
+      },
+      "on": "Concentration saving throws",
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "advantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "incoming_attack"
+      },
+      "shared_next_attack": true,
+      "on": "the next attack against it",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "any",
+    "on": "enemy",
+    "mark": "Heart-Stilled",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Heart-Stilled",
+      "applies_to": "target"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 10
+      },
+      "damage_types": [
+       "force",
+       "psychic"
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.pressure_points.twin_gate_method": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.pressure_points.weak_pulse_point": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "healing_reduction",
+    "next": true,
+    "includes_temp_hp": true,
+    "applies_to": "target",
+    "duration": "until_start_of_your_next_turn",
+    "formula": "pb+key"
+   }
+  ],
+  "offered_as": [
+   "Point"
+  ]
+ },
+ "version.pressure_points.killer_s_hand": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "by": "self",
+    "mark": "Point",
+    "subject": "bloodied",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "psychic",
+       "necrotic"
+      ],
+      "owner_chooses_type": true,
+      "formula_by_cl": [
+       [
+        1,
+        9,
+        "pb"
+       ]
+      ],
+      "dice_by_cl": [
+       [
+        10,
+        40,
+        2,
+        6
+       ]
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.pressure_points.counterpoints_diagnostics#pulse_diagnosis_gentle_release",
+    "tianxia.talent.pressure_points.core_meridian_arts#life_gate_touch",
+    "tianxia.talent.pressure_points.sovereign_meridian_techniques#return_the_broken_pulse"
+   ]
+  }
+ },
+ "version.pressure_points.weapon_point_stylist": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.pressure_points.breath_catching_point#precise_dagger",
+      "tianxia.talent.pressure_points.breath_catching_point#precise_shortsword",
+      "tianxia.talent.pressure_points.breath_catching_point#precise_spear",
+      "tianxia.talent.pressure_points.breath_catching_point#precise_whip",
+      "tianxia.talent.pressure_points.breath_catching_point#precise_jian",
+      "tianxia.talent.pressure_points.breath_catching_point#precise_needle_ring"
+     ],
+     "from_cl": 1
+    }
+   ],
+   "choices": {
+    "tianxia.talent.pressure_points.breath_catching_point#precise_dagger": "Precise weapon: Dagger",
+    "tianxia.talent.pressure_points.breath_catching_point#precise_shortsword": "Precise: Shortsword",
+    "tianxia.talent.pressure_points.breath_catching_point#precise_spear": "Precise weapon: Spear",
+    "tianxia.talent.pressure_points.breath_catching_point#precise_whip": "Precise weapon: Whip",
+    "tianxia.talent.pressure_points.breath_catching_point#precise_jian": "Precise weapon: Jian",
+    "tianxia.talent.pressure_points.breath_catching_point#precise_needle_ring": "Precise: Needle-Ring"
+   }
+  }
+ }
+}

@@ -1,0 +1,4345 @@
+{
+ "BLACKSMITH_BASE_CLOSE_THE_CRACK": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "A Construct",
+    "target": {
+     "text": "A damaged Construct"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Forge Mark",
+      "applies_to": "target",
+      "within_ft": 30,
+      "count": 1
+     },
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        40,
+        4,
+        8
+       ]
+      ],
+      "formula": "key_ability_modifier+pb",
+      "only_kind": [
+       "construct"
+      ]
+     }
+    ]
+   },
+   {
+    "label": "A damaged object, wall or Barrier",
+    "target": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Forge Mark",
+      "applies_to": "self",
+      "within_ft": 30,
+      "count": 1
+     },
+     {
+      "type": "repair",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        40,
+        4,
+        8
+       ]
+      ],
+      "formula": "key_ability_modifier+pb",
+      "within_ft": 5
+     }
+    ]
+   },
+   {
+    "label": "A cracked or jammed weapon",
+    "target": {
+     "kind": "any_creature"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Forge Mark",
+      "applies_to": "target",
+      "within_ft": 30,
+      "count": 1
+     },
+     {
+      "type": "mend_crack",
+      "applies_to": "target"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "jammed"
+     }
+    ]
+   }
+  ]
+ },
+ "BLACKSMITH_BASE_CORE_FORGE_RESPONSES": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "BLACKSMITH_BASE_EXPOSE_THE_FLAW": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "enemy"
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Forge Mark",
+    "applies_to": "target"
+   },
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "advantage",
+      "applies_to": "target",
+      "on": "the next attack roll made against it",
+      "roll_target": {
+       "kind": "incoming_attack",
+       "next": true
+      },
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "next_damage_taken_bonus",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        1,
+        8
+       ],
+       [
+        10,
+        40,
+        2,
+        8
+       ]
+      ],
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "BLACKSMITH_BASE_FIT_ARMOR": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "until_start_of_your_next_turn"
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Forge Mark",
+    "applies_to": "target",
+    "within_ft": 30,
+    "count": 1
+   },
+   {
+    "type": "choose_effects",
+    "name": "Fit Armor",
+    "count": 1,
+    "options": [
+     {
+      "label": "+1 AC",
+      "effects": [
+       {
+        "type": "ac_bonus",
+        "applies_to": "target",
+        "flat": 1,
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     },
+     {
+      "label": "Next physical hit reduced",
+      "effects": [
+       {
+        "type": "damage_reduction",
+        "applies_to": "target",
+        "formula": "pb",
+        "next": true,
+        "damage_types": [
+         "bludgeoning",
+         "piercing",
+         "slashing"
+        ],
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     },
+     {
+      "label": "Ignore 5 feet of forced movement",
+      "effects": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "fitted_armor",
+        "duration": "until_start_of_your_next_turn",
+        "condition_data": {
+         "rule": {
+          "forced_movement_ft": -5
+         },
+         "label": "Fitted armor: moved 5 feet less"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "BLACKSMITH_BASE_FORGE_STRIKE": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "reach",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "fire",
+       "bludgeoning"
+      ],
+      "dice": {
+       "count": 1,
+       "sides": 10
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        10
+       ],
+       [
+        5,
+        9,
+        2,
+        10
+       ],
+       [
+        10,
+        14,
+        3,
+        10
+       ],
+       [
+        15,
+        40,
+        4,
+        10
+       ]
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Forge Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      },
+      "stacking": "PB"
+     }
+    ],
+    "on_miss": []
+   },
+   {
+    "type": "object_damage",
+    "attack_roll": true,
+    "dice": {
+     "count": 1,
+     "sides": 10
+    },
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      10
+     ],
+     [
+      5,
+      9,
+      2,
+      10
+     ],
+     [
+      10,
+      14,
+      3,
+      10
+     ],
+     [
+      15,
+      40,
+      4,
+      10
+     ]
+    ],
+    "formula": "key_ability_modifier",
+    "damage_types": [
+     "fire",
+     "bludgeoning"
+    ],
+    "multiplier": 2
+   }
+  ]
+ },
+ "BLACKSMITH_BASE_HAMMER_THE_MARK": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null,
+   "modifies": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "any_creature"
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Forge Mark",
+    "applies_to": "target",
+    "stacking": "PB",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Forge Mark",
+      "applies_to": "self",
+      "stacking": "PB",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ],
+    "by": "self",
+    "of": [
+     "weapon",
+     "unarmed",
+     "BLACKSMITH_BASE_FORGE_STRIKE"
+    ],
+    "limit": "once_per_turn"
+   }
+  ]
+ },
+ "BLACKSMITH_BASE_NAME_THE_PURPOSE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "compiled_by_plugin": true
+ },
+ "BLACKSMITH_BASE_QUENCH_THE_MARK": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "BLACKSMITH_BASE_READ_THE_FLAW": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "touch"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "any_creature",
+   "text": "One legal workpiece"
+  },
+  "effects": [
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "harmful": true,
+    "actor_check": {
+     "kind": "check",
+     "ability": "INT",
+     "skill": "Smith's Tools",
+     "label": "Intelligence (Smith's Tools)"
+    },
+    "target_check": {
+     "kind": "dc",
+     "basis": "ac",
+     "label": "the target's AC"
+    },
+    "on_success": [
+     {
+      "type": "mark",
+      "mark": "Forge Mark",
+      "applies_to": "target",
+      "stacking": "PB",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "BLACKSMITH_BASE_SET_EDGE": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "until_start_of_your_next_turn"
+  },
+  "target": {
+   "kind": "ally_or_self"
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Forge Mark",
+    "applies_to": "target",
+    "within_ft": 30,
+    "count": 1
+   },
+   {
+    "type": "chosen_weapon",
+    "effects": [
+     {
+      "type": "roll_modifier",
+      "applies_to": "target",
+      "roll": "damage",
+      "amount": "pb",
+      "consume": "next",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "BLACKSMITH_BASE_SET_THE_WORKPIECE": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null,
+   "modifies": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": {
+   "kind": "any_creature"
+  },
+  "effects": [
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "on": "checks to repair, fit, or inspect it",
+    "roll_target": {
+     "kind": "check",
+     "checks": [
+      "Smith's Tools"
+     ]
+    },
+    "duration": "one_minute"
+   },
+   {
+    "type": "mark",
+    "mark": "Forge Mark",
+    "applies_to": "target",
+    "stacking": "PB",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   }
+  ]
+ },
+ "BLACKSMITH_BASE_TEMPER_THE_TOOL": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Forge Mark",
+    "applies_to": "target",
+    "within_ft": 30,
+    "count": 1
+   },
+   {
+    "type": "advantage",
+    "applies_to": "target",
+    "on": "the next tool check",
+    "roll_target": {
+     "kind": "check",
+     "next": true,
+     "checks": [
+      "Smith's Tools",
+      "Thieves' Tools",
+      "Tinker's Tools"
+     ]
+    },
+    "duration": "one_minute"
+   }
+  ]
+ },
+ "tianxia.talent.blacksmith.anvil_quench_detonation_quench": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Forge Mark",
+    "applies_to": "target",
+    "all": true,
+    "per_unit": {
+     "count_by_cl": [
+      [
+       15,
+       40,
+       2
+      ]
+     ],
+     "sides": 8
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "fire",
+         "force"
+        ],
+        "dice": {
+         "count": 4,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          4,
+          8
+         ],
+         [
+          10,
+          14,
+          6,
+          8
+         ],
+         [
+          15,
+          40,
+          8,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "ac_bonus",
+        "applies_to": "target",
+        "amount": -2,
+        "duration": "until_end_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "count": "any",
+      "who": "hostile",
+      "prefer": "all_hostile",
+      "within_ft_of_first": 10,
+      "range_from_user": false,
+      "sight": false,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "fire",
+           "force"
+          ],
+          "dice": {
+           "count": 4,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            4,
+            8
+           ],
+           [
+            10,
+            14,
+            6,
+            8
+           ],
+           [
+            15,
+            40,
+            8,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "ac_bonus",
+          "applies_to": "target",
+          "amount": -2,
+          "duration": "until_end_of_your_next_turn"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "harmful": true
+   }
+  ]
+ },
+ "tianxia.talent.blacksmith.borrowed_furnace_method_projected": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "BLACKSMITH_BASE_FORGE_STRIKE",
+     "BLACKSMITH_BASE_SET_THE_WORKPIECE",
+     "BLACKSMITH_BASE_HAMMER_THE_MARK",
+     "BLACKSMITH_BASE_READ_THE_FLAW",
+     "BLACKSMITH_BASE_SET_EDGE",
+     "BLACKSMITH_BASE_FIT_ARMOR",
+     "BLACKSMITH_BASE_CLOSE_THE_CRACK",
+     "BLACKSMITH_BASE_EXPOSE_THE_FLAW",
+     "BLACKSMITH_BASE_TEMPER_THE_TOOL",
+     "tianxia.talent.blacksmith.anvil_quench_detonation_quench",
+     "tianxia.talent.blacksmith.tempering_sequence_forge"
+    ],
+    "set": {
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.blacksmith.break_the_bad_nail_quench_against_the_grain": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.blacksmith.break_the_bad_nail_quench_against_the_grain#break_the_bad_nail": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Forge Mark",
+    "applies_to": "self",
+    "within_ft": 30,
+    "count": 1
+   },
+   {
+    "type": "suppress_area",
+    "pick_within_ft": 5,
+    "of": "trap",
+    "end": true
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "BLACKSMITH_BASE_EXPOSE_THE_FLAW"
+    ],
+    "options": [
+     {
+      "label": "Expose the Flaw",
+      "effects": []
+     },
+     {
+      "label": "Break the Bad Nail: its weapon loses Reach",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "if_failed_by",
+        "min": 1,
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "jammed",
+          "applies_to": "target",
+          "duration": "until_removed",
+          "condition_data": {
+           "label": "Broken shaft: no Reach until repaired",
+           "rule": {
+            "weapon_loses": [
+             "reach"
+            ]
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Break the Bad Nail: its weapon cannot shoot or be thrown",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "if_failed_by",
+        "min": 1,
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "jammed",
+          "applies_to": "target",
+          "duration": "until_removed",
+          "condition_data": {
+           "label": "Jammed: cannot shoot or throw until repaired",
+           "rule": {
+            "weapon_loses": [
+             "ammunition",
+             "thrown"
+            ]
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.blacksmith.break_the_bad_nail_quench_against_the_grain#quench_against_the_grain": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.blacksmith.craft_workshop_mastery": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.blacksmith.craft_workshop_mastery#apprentice_s_anvil": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.blacksmith.craft_workshop_mastery#honest_material": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.blacksmith.craft_workshop_mastery#spark_without_furnace": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.blacksmith.craft_workshop_mastery#steady_hammer_breathing": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "effects": [
+     {
+      "type": "move_without_provoking",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "optional": true
+     }
+    ],
+    "by": "self",
+    "mark": "Forge Mark",
+    "of": [
+     "BLACKSMITH_BASE_HAMMER_THE_MARK"
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.blacksmith.craft_workshop_mastery#workman_s_eye": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.blacksmith.edge_before_blood_armor_knows_its_owner_temper": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.blacksmith.edge_before_blood_armor_knows_its_owner_temper#armor_knows_its_owner": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you Fit Armor for a willing creature wearing armor or carrying a shield",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "roll_target": {
+     "kind": "save",
+     "next": true,
+     "against": [],
+     "abilities": [
+      "STR",
+      "DEX"
+     ],
+     "preview": {
+      "kind": "save",
+      "group": "their next Strength/Dexterity save"
+     },
+     "inside": {
+      "saves": [
+       "STR",
+       "DEX"
+      ]
+     }
+    },
+    "type": "advantage",
+    "on": "their next Strength/Dexterity save"
+   }
+  ],
+  "options": [],
+  "modifier": {
+   "targets": [
+    "Fit Armor"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "effects": [],
+   "options": [
+    {
+     "label": "Stand from Prone",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "condition": "prone",
+       "applies_to": "target"
+      }
+     ]
+    },
+    {
+     "label": "End Grappled",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "condition": "grappled",
+       "applies_to": "target"
+      }
+     ]
+    },
+    {
+     "label": "Save Advantage",
+     "effects": [
+      {
+       "roll_target": {
+        "kind": "save",
+        "next": true,
+        "against": [],
+        "abilities": [
+         "STR",
+         "DEX"
+        ],
+        "preview": {
+         "kind": "save",
+         "group": "the next strength or dexterity saving throw"
+        },
+        "inside": {
+         "saves": [
+          "STR",
+          "DEX"
+         ]
+        }
+       },
+       "type": "advantage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "the next Strength or Dexterity saving throw",
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.blacksmith.edge_before_blood_armor_knows_its_owner_temper#edge_before_blood": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Set Edge",
+   "requirement": null,
+   "trigger": "When you use Set Edge on a weapon"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "BLACKSMITH_BASE_SET_EDGE"
+    ],
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "keen_edge",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn",
+      "condition_data": {
+       "label": "Edge Before Blood: the first hit ignores Resistance",
+       "rule": {
+        "ignores_resistance": true,
+        "until_hit": true
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.blacksmith.field_repair_portable_forge_kit": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.blacksmith.field_repair_portable_forge_kit#field_repair": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When an ally's weapon within reach cracks",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "cracked",
+     "range_ft": 5
+    }
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "on": "checks to repair, fit, or inspect it",
+    "roll_target": {
+     "kind": "check",
+     "checks": [
+      "Smith's Tools"
+     ]
+    },
+    "duration": "one_minute"
+   },
+   {
+    "type": "mark",
+    "mark": "Forge Mark",
+    "applies_to": "target",
+    "stacking": "PB",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "choose_effects",
+    "name": "Close the Crack too",
+    "count": 1,
+    "options": [
+     {
+      "label": "Only set the workpiece",
+      "effects": []
+     },
+     {
+      "label": "Close the Crack (1 CP)",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "mark": "Forge Mark",
+        "applies_to": "target",
+        "within_ft": 30,
+        "count": 1
+       },
+       {
+        "type": "mend_crack",
+        "applies_to": "target"
+       }
+      ],
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 1
+        }
+       ]
+      ],
+      "min_cl": 5
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Field Repair: a wall or object",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "When an ally's wall or Barrier within reach is damaged",
+     "trigger_reading": [
+      {
+       "kind": "structure_damaged",
+       "range_ft": 1000,
+       "where": {
+        "on": "team"
+       }
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "on": "checks to repair, fit, or inspect it",
+      "roll_target": {
+       "kind": "check",
+       "checks": [
+        "Smith's Tools"
+       ]
+      },
+      "duration": "one_minute"
+     },
+     {
+      "type": "mark",
+      "mark": "Forge Mark",
+      "applies_to": "self",
+      "stacking": "PB",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     },
+     {
+      "type": "choose_effects",
+      "name": "Close the Crack too",
+      "count": 1,
+      "options": [
+       {
+        "label": "Only set the workpiece",
+        "effects": []
+       },
+       {
+        "label": "Close the Crack (1 CP)",
+        "effects": [
+         {
+          "type": "spend_mark",
+          "mark": "Forge Mark",
+          "applies_to": "self",
+          "within_ft": 30,
+          "count": 1
+         },
+         {
+          "type": "repair",
+          "dice": {
+           "count": 2,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            40,
+            4,
+            8
+           ]
+          ],
+          "formula": "key_ability_modifier+pb",
+          "within_ft": 5
+         }
+        ],
+        "cost": [
+         [
+          {
+           "resource": "cp",
+           "amount": 1
+          }
+         ]
+        ],
+        "min_cl": 5
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.blacksmith.field_repair_portable_forge_kit#portable_forge_kit": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Forge Mark",
+      "applies_to": "self",
+      "stacking": "PB",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     },
+     {
+      "type": "extra_targets",
+      "count": "pb",
+      "who": "ally",
+      "choose": false,
+      "sight": false,
+      "range_from_user": false,
+      "exclude_self": true,
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Forge Mark",
+        "applies_to": "target",
+        "stacking": "PB",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        }
+       }
+      ]
+     }
+    ],
+    "by": "self"
+   }
+  ]
+ },
+ "tianxia.talent.blacksmith.forge_fitted_weapon_forge_fitted_armor_temper": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "text",
+     "text": "+1 CP on *Set Edge* or *Fit Armor*"
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.blacksmith.forge_fitted_weapon_forge_fitted_armor_temper#forge_fitted_armor": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "BLACKSMITH_BASE_FIT_ARMOR"
+    ],
+    "options": [
+     {
+      "label": "Until your next turn",
+      "effects": []
+     },
+     {
+      "label": "Forge-Fitted Armor (1 minute)",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "ac_bonus",
+        "applies_to": "target",
+        "flat": 1,
+        "duration": "one_minute",
+        "max_cl": 10
+       },
+       {
+        "type": "ac_bonus",
+        "applies_to": "target",
+        "flat": 2,
+        "duration": "one_minute",
+        "min_cl": 11
+       },
+       {
+        "type": "damage_reduction",
+        "applies_to": "target",
+        "formula": "pb",
+        "once_per_round": true,
+        "damage_types": [
+         "bludgeoning",
+         "piercing",
+         "slashing"
+        ],
+        "duration": "one_minute"
+       },
+       {
+        "type": "advantage",
+        "applies_to": "target",
+        "on": "saves against Prone",
+        "roll_target": {
+         "kind": "save",
+         "next": false,
+         "against": [
+          "prone"
+         ],
+         "abilities": []
+        },
+        "duration": "one_minute"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.blacksmith.forge_fitted_weapon_forge_fitted_armor_temper#forge_fitted_weapon": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "BLACKSMITH_BASE_SET_EDGE"
+    ],
+    "options": [
+     {
+      "label": "Until your next turn",
+      "effects": []
+     },
+     {
+      "label": "Forge-Fitted Weapon (1 minute)",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "chosen_weapon",
+        "effects": [
+         {
+          "type": "roll_modifier",
+          "applies_to": "target",
+          "roll": "attack",
+          "amount": 1,
+          "consume": "until_expiry",
+          "duration": "one_minute",
+          "max_cl": 10
+         },
+         {
+          "type": "roll_modifier",
+          "applies_to": "target",
+          "roll": "attack",
+          "amount": 2,
+          "consume": "until_expiry",
+          "duration": "one_minute",
+          "min_cl": 11
+         },
+         {
+          "type": "roll_modifier",
+          "applies_to": "target",
+          "roll": "damage",
+          "amount": 1,
+          "consume": "until_expiry",
+          "duration": "one_minute",
+          "max_cl": 10
+         },
+         {
+          "type": "roll_modifier",
+          "applies_to": "target",
+          "roll": "damage",
+          "amount": 2,
+          "consume": "until_expiry",
+          "duration": "one_minute",
+          "min_cl": 11
+         }
+        ]
+       },
+       {
+        "type": "condition",
+        "condition": "forge_fitted",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "condition_data": {
+         "label": "Forge-Fitted Weapon: counts as magical",
+         "rule": {
+          "magical_attacks": true
+         }
+        }
+       },
+       {
+        "type": "condition",
+        "condition": "forge_fitted_reroll",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "condition_data": {
+         "label": "Forge-Fitted Weapon: one damage die rolled again",
+         "rule": {
+          "damage_reroll": {
+           "dice": 1
+          }
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.blacksmith.furnace_court_of_the_thousandfold_temper_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 4,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "range": null,
+  "area": {
+   "centered_on_self": true,
+   "shape": "emanation",
+   "size_ft": 30,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "008d5ff6c070a1bf67d577ecb79a7e9d38e550822cee3aa7448688c90edd388d": "allies",
+     "fd97895320a4e8c355015820f3e91983ffd3a16cc0f006d8415d1489d17c496c": "allies"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "state",
+    "name": "furnace_court",
+    "label": "Furnace Court",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 30,
+    "duration": "one_minute",
+    "follows_owner": true,
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "if_marked",
+        "mark": "Forge Mark",
+        "applies_to": "target",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 3,
+             "sides": 8
+            },
+            "damage_types": [
+             "fire",
+             "force"
+            ]
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "inside": [
+     {
+      "id": "furnace_court",
+      "who": "ally",
+      "is": "marked",
+      "name": "Furnace Court: marked arms",
+      "rule": {
+       "rolls": [
+        {
+         "roll": "damage",
+         "amount": "1d8",
+         "scope": {
+          "weapon": true
+         },
+         "once_per_turn": "furnace_court"
+        }
+       ],
+       "damage_resistance_rules": [
+        {
+         "kind": "reduction",
+         "amount": "pb",
+         "damage_types": [
+          "BLUDGEONING",
+          "PIERCING",
+          "SLASHING",
+          "FIRE"
+         ],
+         "once_per_round": true
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 2,
+      "who": "any",
+      "in_my_zone": true,
+      "sight": false,
+      "prefer": "all",
+      "range_ft": 30,
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Forge Mark",
+        "applies_to": "target",
+        "stacking": "PB",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        }
+       }
+      ]
+     }
+    ],
+    "by": "self",
+    "while": "furnace_court"
+   }
+  ]
+ },
+ "tianxia.talent.blacksmith.furnace_discipline_two_beat_temper": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.blacksmith.furnace_discipline_two_beat_temper#furnace_discipline": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.blacksmith.furnace_discipline_two_beat_temper#two_beat_temper": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "use_limit": "once_per_scene",
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Forge Mark",
+    "applies_to": "target",
+    "stacking": "PB",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "mark",
+    "mark": "Forge Mark",
+    "applies_to": "target",
+    "stacking": "PB",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   }
+  ],
+  "target": {
+   "kind": "any_creature"
+  },
+  "upgrades": [
+   {
+    "of": [
+     "BLACKSMITH_BASE_HAMMER_THE_MARK"
+    ],
+    "options": [
+     {
+      "label": "1 Forge Mark",
+      "effects": []
+     },
+     {
+      "label": "2 Forge Marks",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Forge Mark",
+        "applies_to": "target",
+        "stacking": "PB",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.blacksmith.hammer_rebuke_flaw_quench": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "A creature within reach misses you with a melee attack"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Forge Mark",
+    "applies_to": "target",
+    "within_ft": 30,
+    "count": 1
+   },
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "bludgeoning",
+       "fire"
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "no_opportunity_attacks",
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "amount": -10,
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.blacksmith.incarnation_of_the_living_forge_craft_engine_apex": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 6,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "damage_types": [
+     "fire"
+    ],
+    "conditions": [
+     "forced_movement",
+     "prone"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "incarnation_of_the_living_forge",
+    "label": "Incarnation of the Living Forge",
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "free_use": [
+     {
+      "of": [
+       "Set Edge",
+       "Temper the Tool",
+       "Fit Armor",
+       "Close the Crack",
+       "Expose the Flaw"
+      ],
+      "once": "turn"
+     }
+    ]
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "extra_targets",
+    "count": 5,
+    "who": "ally",
+    "range_ft": 60,
+    "sight": false,
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Workpiece",
+      "count": 1,
+      "options": [
+       {
+        "label": "Weapon: +2 and 2d6",
+        "effects": [
+         {
+          "type": "chosen_weapon",
+          "effects": [
+           {
+            "type": "roll_modifier",
+            "applies_to": "target",
+            "roll": "attack",
+            "amount": 2,
+            "consume": "until_expiry",
+            "duration": "one_minute"
+           },
+           {
+            "type": "roll_modifier",
+            "applies_to": "target",
+            "roll": "damage",
+            "amount": 2,
+            "consume": "until_expiry",
+            "duration": "one_minute"
+           },
+           {
+            "type": "roll_modifier",
+            "applies_to": "target",
+            "roll": "damage",
+            "amount": "2d6",
+            "consume": "until_expiry",
+            "duration": "one_minute"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Armor: +2 AC",
+        "effects": [
+         {
+          "type": "ac_bonus",
+          "applies_to": "target",
+          "flat": 2,
+          "duration": "one_minute"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "BLACKSMITH_BASE_FORGE_STRIKE"
+    ],
+    "while": "incarnation_of_the_living_forge",
+    "strike": {
+     "dice": [
+      5,
+      10
+     ],
+     "damage_types": [
+      "fire",
+      "force"
+     ],
+     "on_hit": [
+      {
+       "type": "mark",
+       "mark": "Forge Mark",
+       "applies_to": "target",
+       "stacking": "PB",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.blacksmith.quench_in_breath_quench": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "effects": [
+     {
+      "type": "damage_reduction",
+      "applies_to": "self",
+      "damage_types": [
+       "fire",
+       "cold",
+       "lightning",
+       "acid"
+      ],
+      "next": true,
+      "duration": "until_start_of_your_next_turn",
+      "formula": "pb",
+      "max_cl": 9
+     },
+     {
+      "type": "damage_reduction",
+      "applies_to": "self",
+      "damage_types": [
+       "fire",
+       "cold",
+       "lightning",
+       "acid"
+      ],
+      "next": true,
+      "duration": "until_start_of_your_next_turn",
+      "formula": "pb*2",
+      "min_cl": 10
+     }
+    ],
+    "by": "self",
+    "mark": "Forge Mark",
+    "on": "self"
+   },
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "effects": [
+     {
+      "type": "damage_reduction",
+      "applies_to": "self",
+      "damage_types": [
+       "fire",
+       "cold",
+       "lightning",
+       "acid"
+      ],
+      "next": true,
+      "duration": "until_start_of_your_next_turn",
+      "formula": "pb",
+      "max_cl": 9
+     },
+     {
+      "type": "damage_reduction",
+      "applies_to": "self",
+      "damage_types": [
+       "fire",
+       "cold",
+       "lightning",
+       "acid"
+      ],
+      "next": true,
+      "duration": "until_start_of_your_next_turn",
+      "formula": "pb*2",
+      "min_cl": 10
+     }
+    ],
+    "by": "self",
+    "mark": "Forge Mark",
+    "on": "enemy"
+   },
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "effects": [
+     {
+      "type": "damage_reduction",
+      "applies_to": "self",
+      "damage_types": [
+       "fire",
+       "cold",
+       "lightning",
+       "acid"
+      ],
+      "next": true,
+      "duration": "until_start_of_your_next_turn",
+      "formula": "pb",
+      "max_cl": 4
+     },
+     {
+      "type": "choose_effects",
+      "name": "Quench in Breath",
+      "count": 1,
+      "options": [
+       {
+        "label": "The item's wearer",
+        "effects": [
+         {
+          "type": "damage_reduction",
+          "applies_to": "target",
+          "damage_types": [
+           "fire",
+           "cold",
+           "lightning",
+           "acid"
+          ],
+          "next": true,
+          "duration": "until_start_of_your_next_turn",
+          "formula": "pb",
+          "max_cl": 9
+         },
+         {
+          "type": "damage_reduction",
+          "applies_to": "target",
+          "damage_types": [
+           "fire",
+           "cold",
+           "lightning",
+           "acid"
+          ],
+          "next": true,
+          "duration": "until_start_of_your_next_turn",
+          "formula": "pb*2",
+          "min_cl": 10
+         }
+        ]
+       },
+       {
+        "label": "You",
+        "effects": [
+         {
+          "type": "damage_reduction",
+          "applies_to": "self",
+          "damage_types": [
+           "fire",
+           "cold",
+           "lightning",
+           "acid"
+          ],
+          "next": true,
+          "duration": "until_start_of_your_next_turn",
+          "formula": "pb",
+          "max_cl": 9
+         },
+         {
+          "type": "damage_reduction",
+          "applies_to": "self",
+          "damage_types": [
+           "fire",
+           "cold",
+           "lightning",
+           "acid"
+          ],
+          "next": true,
+          "duration": "until_start_of_your_next_turn",
+          "formula": "pb*2",
+          "min_cl": 10
+         }
+        ]
+       }
+      ],
+      "min_cl": 5
+     }
+    ],
+    "by": "self",
+    "mark": "Forge Mark",
+    "on": "ally"
+   }
+  ]
+ },
+ "tianxia.talent.blacksmith.quench_the_army_s_edge_birth_of_the_item_spirit_ten_thousand_temper_armory": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.blacksmith.quench_the_army_s_edge_birth_of_the_item_spirit_ten_thousand_temper_armory#birth_of_the_item_spirit": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "preparation_time": "7 days",
+  "effects": []
+ },
+ "tianxia.talent.blacksmith.quench_the_army_s_edge_birth_of_the_item_spirit_ten_thousand_temper_armory#quench_the_army_s_edge": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Forge Mark",
+      "applies_to": "target",
+      "stacking": "PB",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ],
+    "by": "team",
+    "to": "actor",
+    "while": "bell_hammer"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Forge Mark",
+      "applies_to": "target",
+      "stacking": "PB",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ],
+    "by": "team",
+    "critical": true,
+    "to": "actor",
+    "while": "bell_hammer"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.blacksmith.furnace_court_of_the_thousandfold_temper_domain"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "own_turn_start",
+       "effects": [
+        {
+         "type": "extra_targets",
+         "count": 2,
+         "who": "any",
+         "in_my_zone": true,
+         "sight": false,
+         "prefer": "all",
+         "range_ft": 30,
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Forge Mark",
+           "applies_to": "target",
+           "stacking": "PB",
+           "duration": {
+            "kind": "minutes",
+            "amount": 1
+           }
+          }
+         ]
+        }
+       ],
+       "by": "self",
+       "while": "furnace_court"
+      }
+     ],
+     "options": [
+      {
+       "label": "Thousand Spear",
+       "effects": [
+        {
+         "type": "state",
+         "name": "furnace_court",
+         "label": "Furnace Court",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        },
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "distance_ft": 30,
+         "duration": "one_minute",
+         "follows_owner": true,
+         "triggers": [
+          {
+           "on": [
+            "start"
+           ],
+           "who": "hostile",
+           "effects": [
+            {
+             "type": "if_marked",
+             "mark": "Forge Mark",
+             "applies_to": "target",
+             "effects": [
+              {
+               "type": "save",
+               "ability": "con",
+               "dc": "technique_save_dc",
+               "applies_to": "target",
+               "on_fail": [
+                {
+                 "type": "damage",
+                 "applies_to": "target",
+                 "dice": {
+                  "count": 3,
+                  "sides": 8
+                 },
+                 "damage_types": [
+                  "fire",
+                  "force"
+                 ]
+                }
+               ],
+               "on_success": [
+                {
+                 "type": "half_damage"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "inside": [
+          {
+           "id": "furnace_court",
+           "who": "ally",
+           "is": "marked",
+           "name": "Furnace Court: marked arms",
+           "rule": {
+            "rolls": [
+             {
+              "roll": "damage",
+              "amount": "1d8",
+              "scope": {
+               "weapon": true
+              },
+              "once_per_turn": "furnace_court"
+             }
+            ],
+            "damage_resistance_rules": [
+             {
+              "kind": "reduction",
+              "amount": "pb",
+              "damage_types": [
+               "BLUDGEONING",
+               "PIERCING",
+               "SLASHING",
+               "FIRE"
+              ],
+              "once_per_round": true
+             }
+            ]
+           }
+          },
+          {
+           "id": "thousand_spear",
+           "who": "ally",
+           "name": "Thousand Spear",
+           "rule": {
+            "rolls": [
+             {
+              "roll": "damage",
+              "amount": "2d6",
+              "scope": {
+               "weapon": true
+              },
+              "once_per_turn": "thousand_spear"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Iron Shirt",
+       "effects": [
+        {
+         "type": "state",
+         "name": "furnace_court",
+         "label": "Furnace Court",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        },
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "distance_ft": 30,
+         "duration": "one_minute",
+         "follows_owner": true,
+         "triggers": [
+          {
+           "on": [
+            "start"
+           ],
+           "who": "hostile",
+           "effects": [
+            {
+             "type": "if_marked",
+             "mark": "Forge Mark",
+             "applies_to": "target",
+             "effects": [
+              {
+               "type": "save",
+               "ability": "con",
+               "dc": "technique_save_dc",
+               "applies_to": "target",
+               "on_fail": [
+                {
+                 "type": "damage",
+                 "applies_to": "target",
+                 "dice": {
+                  "count": 3,
+                  "sides": 8
+                 },
+                 "damage_types": [
+                  "fire",
+                  "force"
+                 ]
+                }
+               ],
+               "on_success": [
+                {
+                 "type": "half_damage"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "on": [
+            "start"
+           ],
+           "who": "ally",
+           "effects": [
+            {
+             "type": "damage_reduction",
+             "applies_to": "target",
+             "amount": "1d10",
+             "formula": "key_ability_modifier",
+             "next": true,
+             "duration": "until_start_of_next_turn"
+            }
+           ]
+          }
+         ],
+         "inside": [
+          {
+           "id": "furnace_court",
+           "who": "ally",
+           "is": "marked",
+           "name": "Furnace Court: marked arms",
+           "rule": {
+            "rolls": [
+             {
+              "roll": "damage",
+              "amount": "1d8",
+              "scope": {
+               "weapon": true
+              },
+              "once_per_turn": "furnace_court"
+             }
+            ],
+            "damage_resistance_rules": [
+             {
+              "kind": "reduction",
+              "amount": "pb",
+              "damage_types": [
+               "BLUDGEONING",
+               "PIERCING",
+               "SLASHING",
+               "FIRE"
+              ],
+              "once_per_round": true
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Bell-Hammer",
+       "effects": [
+        {
+         "type": "state",
+         "name": "bell_hammer",
+         "label": "Bell-Hammer",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        },
+        {
+         "type": "state",
+         "name": "furnace_court",
+         "label": "Furnace Court",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        },
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "distance_ft": 30,
+         "duration": "one_minute",
+         "follows_owner": true,
+         "triggers": [
+          {
+           "on": [
+            "start"
+           ],
+           "who": "hostile",
+           "effects": [
+            {
+             "type": "if_marked",
+             "mark": "Forge Mark",
+             "applies_to": "target",
+             "effects": [
+              {
+               "type": "save",
+               "ability": "con",
+               "dc": "technique_save_dc",
+               "applies_to": "target",
+               "on_fail": [
+                {
+                 "type": "damage",
+                 "applies_to": "target",
+                 "dice": {
+                  "count": 3,
+                  "sides": 8
+                 },
+                 "damage_types": [
+                  "fire",
+                  "force"
+                 ]
+                }
+               ],
+               "on_success": [
+                {
+                 "type": "half_damage"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "inside": [
+          {
+           "id": "furnace_court",
+           "who": "ally",
+           "is": "marked",
+           "name": "Furnace Court: marked arms",
+           "rule": {
+            "rolls": [
+             {
+              "roll": "damage",
+              "amount": "1d8",
+              "scope": {
+               "weapon": true
+              },
+              "once_per_turn": "furnace_court"
+             }
+            ],
+            "damage_resistance_rules": [
+             {
+              "kind": "reduction",
+              "amount": "pb",
+              "damage_types": [
+               "BLUDGEONING",
+               "PIERCING",
+               "SLASHING",
+               "FIRE"
+              ],
+              "once_per_round": true
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Clean Tool",
+       "effects": [
+        {
+         "type": "state",
+         "name": "furnace_court",
+         "label": "Furnace Court",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        },
+        {
+         "type": "zone",
+         "applies_to": "creatures_in_area",
+         "distance_ft": 30,
+         "duration": "one_minute",
+         "follows_owner": true,
+         "triggers": [
+          {
+           "on": [
+            "start"
+           ],
+           "who": "hostile",
+           "effects": [
+            {
+             "type": "if_marked",
+             "mark": "Forge Mark",
+             "applies_to": "target",
+             "effects": [
+              {
+               "type": "save",
+               "ability": "con",
+               "dc": "technique_save_dc",
+               "applies_to": "target",
+               "on_fail": [
+                {
+                 "type": "damage",
+                 "applies_to": "target",
+                 "dice": {
+                  "count": 3,
+                  "sides": 8
+                 },
+                 "damage_types": [
+                  "fire",
+                  "force"
+                 ]
+                }
+               ],
+               "on_success": [
+                {
+                 "type": "half_damage"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "inside": [
+          {
+           "id": "furnace_court",
+           "who": "ally",
+           "is": "marked",
+           "name": "Furnace Court: marked arms",
+           "rule": {
+            "rolls": [
+             {
+              "roll": "damage",
+              "amount": "1d8",
+              "scope": {
+               "weapon": true
+              },
+              "once_per_turn": "furnace_court"
+             }
+            ],
+            "damage_resistance_rules": [
+             {
+              "kind": "reduction",
+              "amount": "pb",
+              "damage_types": [
+               "BLUDGEONING",
+               "PIERCING",
+               "SLASHING",
+               "FIRE"
+              ],
+              "once_per_round": true
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.blacksmith.quench_the_army_s_edge_birth_of_the_item_spirit_ten_thousand_temper_armory#ten_thousand_temper_armory": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.blacksmith.seven_hammer_revision_quench": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "BLACKSMITH_BASE_SET_EDGE"
+    ],
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "tempered_today",
+      "applies_to": "target",
+      "duration": "until_removed",
+      "condition_data": {
+       "label": "Weapon tempered today"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.blacksmith.spirit_listening_tap_weapon_birth_preparation_sect_armorer_s_ledger": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.blacksmith.spirit_listening_tap_weapon_birth_preparation_sect_armorer_s_ledger#sect_armorer_s_ledger": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Forge Mark",
+      "applies_to": "self",
+      "stacking": "PB",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     },
+     {
+      "type": "extra_targets",
+      "count": "any",
+      "who": "ally",
+      "choose": false,
+      "sight": false,
+      "range_from_user": false,
+      "exclude_self": true,
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Forge Mark",
+        "applies_to": "target",
+        "stacking": "PB",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        }
+       }
+      ]
+     }
+    ],
+    "by": "self"
+   }
+  ]
+ },
+ "tianxia.talent.blacksmith.spirit_listening_tap_weapon_birth_preparation_sect_armorer_s_ledger#spirit_listening_tap": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.blacksmith.spirit_listening_tap_weapon_birth_preparation_sect_armorer_s_ledger#weapon_birth_preparation": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "preparation_time": "1 hour",
+  "effects": []
+ },
+ "tianxia.talent.blacksmith.strike_the_hidden_flaw_in_heaven_s_tool": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "It makes a Constitution save",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "if_creature_kind",
+        "applies_to": "target",
+        "kinds": [
+         "construct"
+        ],
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "force",
+           "fire"
+          ],
+          "dice": {
+           "count": 14,
+           "sides": 10
+          },
+          "ignore_resistance": true
+         }
+        ],
+        "else": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "force",
+           "fire"
+          ],
+          "dice": {
+           "count": 12,
+           "sides": 10
+          },
+          "ignore_resistance": true
+         }
+        ]
+       },
+       {
+        "type": "choose_effects",
+        "name": "Suppress for 1 minute",
+        "count": 1,
+        "options": [
+         {
+          "label": "One magic item's property",
+          "effects": [
+           {
+            "type": "suppress_item",
+            "applies_to": "target",
+            "duration": "one_minute"
+           }
+          ]
+         },
+         {
+          "label": "A summoned weapon or other power it bears",
+          "effects": [
+           {
+            "type": "end_effect",
+            "applies_to": "target",
+            "select": "beneficial",
+            "choose_instance": true,
+            "on_success": "suppress",
+            "success_rounds": 10
+           }
+          ]
+         },
+         {
+          "label": "One Formation within 60 ft",
+          "effects": [
+           {
+            "type": "suppress_area",
+            "pick_within_ft": 60,
+            "of": "any",
+            "until": {
+             "rounds": 10
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     },
+     {
+      "type": "object_damage",
+      "dice": {
+       "count": 14,
+       "sides": 10
+      },
+      "damage_types": [
+       "force",
+       "fire"
+      ],
+      "ignore_resistance": true,
+      "needs": [
+       "barrier",
+       "temporary_barrier"
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Your Smith's Tools against its Save DC",
+    "effects": [
+     {
+      "type": "contest_against",
+      "applies_to": "target",
+      "harmful": true,
+      "actor_check": {
+       "kind": "check",
+       "ability": "INT",
+       "skill": "Smith's Tools",
+       "label": "Intelligence (Smith's Tools)"
+      },
+      "target_check": {
+       "kind": "dc",
+       "basis": "save_dc",
+       "label": "its Save DC"
+      },
+      "on_success": [
+       {
+        "type": "if_creature_kind",
+        "applies_to": "target",
+        "kinds": [
+         "construct"
+        ],
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "force",
+           "fire"
+          ],
+          "dice": {
+           "count": 14,
+           "sides": 10
+          },
+          "ignore_resistance": true
+         }
+        ],
+        "else": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "force",
+           "fire"
+          ],
+          "dice": {
+           "count": 12,
+           "sides": 10
+          },
+          "ignore_resistance": true
+         }
+        ]
+       },
+       {
+        "type": "choose_effects",
+        "name": "Suppress for 1 minute",
+        "count": 1,
+        "options": [
+         {
+          "label": "One magic item's property",
+          "effects": [
+           {
+            "type": "suppress_item",
+            "applies_to": "target",
+            "duration": "one_minute"
+           }
+          ]
+         },
+         {
+          "label": "A summoned weapon or other power it bears",
+          "effects": [
+           {
+            "type": "end_effect",
+            "applies_to": "target",
+            "select": "beneficial",
+            "choose_instance": true,
+            "on_success": "suppress",
+            "success_rounds": 10
+           }
+          ]
+         },
+         {
+          "label": "One Formation within 60 ft",
+          "effects": [
+           {
+            "type": "suppress_area",
+            "pick_within_ft": 60,
+            "of": "any",
+            "until": {
+             "rounds": 10
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_fail": [
+       {
+        "type": "half_damage",
+        "effects": [
+         {
+          "type": "if_creature_kind",
+          "applies_to": "target",
+          "kinds": [
+           "construct"
+          ],
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "force",
+             "fire"
+            ],
+            "dice": {
+             "count": 14,
+             "sides": 10
+            },
+            "ignore_resistance": true
+           }
+          ],
+          "else": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "force",
+             "fire"
+            ],
+            "dice": {
+             "count": 12,
+             "sides": 10
+            },
+            "ignore_resistance": true
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.blacksmith.strike_while_the_plate_rings": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An attack hits an ally wearing armor or carrying a shield within 60 feet",
+   "trigger_reading": [
+    {
+     "kind": "ally_hit",
+     "range_ft": 60,
+     "where": {
+      "subject": "armored|shielded"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "choose_effects",
+    "applies_to": "protected",
+    "name": "Workpiece",
+    "count": 1,
+    "options": [
+     {
+      "label": "Armor",
+      "while_target": "armored",
+      "effects": [
+       {
+        "type": "state",
+        "name": "workpiece",
+        "applies_to": "protected",
+        "label": "Workpiece: Armor",
+        "duration": "one_minute"
+       }
+      ]
+     },
+     {
+      "label": "Shield",
+      "while_target": "shielded",
+      "effects": [
+       {
+        "type": "state",
+        "name": "workpiece",
+        "applies_to": "protected",
+        "label": "Workpiece: Shield",
+        "duration": "one_minute"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "mark",
+    "applies_to": "protected",
+    "mark": "Forge Mark",
+    "stacking": "PB",
+    "count": 3,
+    "duration": {
+     "kind": "one_minute"
+    }
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Forge Mark",
+    "applies_to": "protected",
+    "budget": 3,
+    "per_unit": {
+     "count": 5,
+     "sides": 10
+    },
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "protected",
+      "dice": {
+       "count": 0,
+       "sides": 10
+      }
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.blacksmith.tempering_sequence_forge": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Harden armor or a shield",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Forge Mark",
+      "applies_to": "self",
+      "within_ft": 5,
+      "count": 3
+     },
+     {
+      "type": "ac_bonus",
+      "applies_to": "ally",
+      "amount": 2,
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      }
+     }
+    ]
+   },
+   {
+    "label": "Soften the workpiece",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Forge Mark",
+      "applies_to": "self",
+      "within_ft": 5,
+      "count": 3
+     },
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "on": "the next repair, disarm or modification check",
+      "roll_target": {
+       "kind": "check",
+       "next": true,
+       "checks": [
+        "Smith's Tools",
+        "Thieves' Tools",
+        "Tinker's Tools"
+       ]
+      },
+      "duration": "one_minute"
+     }
+    ]
+   },
+   {
+    "label": "Harden a weapon",
+    "target": {
+     "kind": "ally_or_self"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Forge Mark",
+      "applies_to": "self",
+      "within_ft": 5,
+      "count": 3
+     },
+     {
+      "type": "chosen_weapon",
+      "effects": [
+       {
+        "type": "roll_modifier",
+        "applies_to": "target",
+        "roll": "attack",
+        "amount": 2,
+        "consume": "until_expiry",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Harden a tool",
+    "target": {
+     "kind": "ally_or_self"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Forge Mark",
+      "applies_to": "self",
+      "within_ft": 5,
+      "count": 3
+     },
+     {
+      "type": "roll_modifier",
+      "applies_to": "target",
+      "roll": "check",
+      "amount": 2,
+      "consume": "until_expiry",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      },
+      "scope": {
+       "skills": [
+        "Smith's Tools",
+        "Thieves' Tools",
+        "Tinker's Tools"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Purify the workpiece",
+    "target": {
+     "kind": "ally_or_self"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Forge Mark",
+      "applies_to": "self",
+      "within_ft": 5,
+      "count": 3
+     },
+     {
+      "type": "choose_effects",
+      "name": "Purify",
+      "count": 1,
+      "options": [
+       {
+        "label": "Strip corrosion, poison, rust and flaws",
+        "effects": [
+         {
+          "type": "mend_crack",
+          "applies_to": "target"
+         },
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "jammed"
+         }
+        ]
+       },
+       {
+        "label": "Suppress a minor curse",
+        "effects": [
+         {
+          "type": "end_effect",
+          "applies_to": "target",
+          "conditions": [
+           "cursed"
+          ],
+          "select": "hostile",
+          "on_success": "suppress",
+          "success_rounds": 100
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Awaken an Item Spirit Seed",
+    "target": {
+     "kind": "ally_or_self"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Forge Mark",
+      "applies_to": "self",
+      "within_ft": 5,
+      "count": 3
+     },
+     {
+      "type": "choose_effects",
+      "name": "Its named purpose",
+      "count": 1,
+      "options": [
+       {
+        "label": "Attack: Advantage once",
+        "effects": [
+         {
+          "type": "advantage",
+          "applies_to": "target",
+          "on": "its next attack roll",
+          "roll_target": {
+           "kind": "attack",
+           "next": true
+          },
+          "duration": "until_removed"
+         }
+        ]
+       },
+       {
+        "label": "Guard: Advantage on one save",
+        "effects": [
+         {
+          "type": "advantage",
+          "applies_to": "target",
+          "on": "its next saving throw",
+          "roll_target": {
+           "kind": "save",
+           "next": true
+          },
+          "duration": "until_removed"
+         }
+        ]
+       },
+       {
+        "label": "Craft: Advantage on one check",
+        "effects": [
+         {
+          "type": "advantage",
+          "applies_to": "target",
+          "on": "its next tool check",
+          "roll_target": {
+           "kind": "check",
+           "next": true,
+           "checks": [
+            "Smith's Tools",
+            "Thieves' Tools",
+            "Tinker's Tools"
+           ]
+          },
+          "duration": "until_removed"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.blacksmith.the_first_hammer_that_named_iron_immortal_craft_sundering_miracle": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "4456d5b072e3e214ebf0ea0dd800632a3818dc25074ce2d33250f0186f197c38": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "enemies_in_area",
+    "on_fail": [
+     {
+      "type": "if_creature_kind",
+      "applies_to": "target",
+      "kinds": [
+       "construct"
+      ],
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "iron_named",
+        "applies_to": "target",
+        "duration": "until_end_of_turn",
+        "condition_data": {
+         "label": "Its iron is named: no Immunity",
+         "rule": {
+          "immunity_as_resistance": true
+         }
+        }
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "force",
+         "fire"
+        ],
+        "dice": {
+         "count": 18,
+         "sides": 10
+        },
+        "ignore_resistance": true
+       }
+      ],
+      "else": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "force",
+         "fire"
+        ],
+        "dice": {
+         "count": 16,
+         "sides": 10
+        }
+       }
+      ]
+     },
+     {
+      "type": "ac_bonus",
+      "applies_to": "target",
+      "flat": -3,
+      "duration": "until_removed"
+     },
+     {
+      "type": "roll_modifier",
+      "applies_to": "target",
+      "roll": "attack",
+      "amount": -3,
+      "consume": "held",
+      "duration": "until_removed"
+     }
+    ],
+    "on_success": []
+   },
+   {
+    "type": "roll_modifier",
+    "applies_to": "allies_in_area",
+    "roll": "attack",
+    "amount": 3,
+    "consume": "held",
+    "duration": "one_minute"
+   },
+   {
+    "type": "roll_modifier",
+    "applies_to": "allies_in_area",
+    "roll": "damage",
+    "amount": 3,
+    "consume": "held",
+    "duration": "one_minute"
+   },
+   {
+    "type": "shatter_barriers"
+   },
+   {
+    "type": "state",
+    "name": "named_iron",
+    "label": "The First Hammer: weapons ignore Resistance",
+    "applies_to": "allies_in_area",
+    "duration": "one_minute",
+    "rule": {
+     "ignores_resistance": true
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.blacksmith.the_sword_draws_its_master": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": 4,
+    "range_ft": 120,
+    "bearing_mark": "Forge Mark",
+    "prefer": "all",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Forge Mark",
+      "applies_to": "target"
+     },
+     {
+      "type": "movement",
+      "applies_to": "target",
+      "distance_ft": 60,
+      "heading": "toward",
+      "anchor": "chosen",
+      "no_opportunity_attacks": true,
+      "unwilling": false
+     },
+     {
+      "type": "granted_weapon_attack",
+      "by": "target",
+      "on_hit": [
+       {
+        "type": "mark",
+        "mark": "Forge Mark",
+        "applies_to": "target",
+        "stacking": "PB",
+        "duration": {
+         "kind": "one_minute"
+        }
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 5,
+         "sides": 10
+        },
+        "damage_types": [
+         "fire"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.blacksmith.unmake_by_knowing_ring_test_the_artifact": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.blacksmith.unmake_by_knowing_ring_test_the_artifact#anvil_remembers_the_disciple": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "answers": [
+   {
+    "name": "Anvil Remembers the Disciple",
+    "activation": {
+     "economy": "no_action",
+     "trigger": "An ally you trained with is damaged",
+     "trigger_reading": [
+      {
+       "kind": "ally_damaged",
+       "range_ft": 1000
+      }
+     ]
+    },
+    "range": {
+     "kind": "feet",
+     "feet": 1000
+    },
+    "free": true,
+    "once": "fight",
+    "once_group": "anvil_remembers",
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "ally",
+      "formula": "pb"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.blacksmith.unmake_by_knowing_ring_test_the_artifact#dragon_bellows_method": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "damage_types": [
+       "fire"
+      ],
+      "min_cl": 12,
+      "on_hit_bonus": null
+     }
+    ],
+    "by": "self",
+    "of": [
+     "BLACKSMITH_BASE_FORGE_STRIKE"
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "BLACKSMITH_BASE_SET_EDGE"
+    ],
+    "from_cl": 12,
+    "effects": [
+     {
+      "type": "chosen_weapon",
+      "effects": [
+       {
+        "type": "roll_modifier",
+        "applies_to": "target",
+        "roll": "damage",
+        "amount": "2d8",
+        "consume": "next",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.blacksmith.unmake_by_knowing_ring_test_the_artifact#ring_test_the_artifact": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.blacksmith.unmake_by_knowing_ring_test_the_artifact#unmake_by_knowing": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "A creature's gear or a Construct",
+    "target": {
+     "kind": "enemy"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Forge Mark",
+      "applies_to": "target",
+      "within_ft": 5,
+      "count": 1
+     },
+     {
+      "type": "contest_against",
+      "applies_to": "target",
+      "harmful": true,
+      "actor_check": {
+       "kind": "check",
+       "ability": "INT",
+       "skill": "Smith's Tools",
+       "label": "Intelligence (Smith's Tools)"
+      },
+      "target_check": {
+       "kind": "dc",
+       "basis": "save_dc",
+       "label": "its Save DC"
+      },
+      "on_success": [
+       {
+        "type": "if_creature_kind",
+        "applies_to": "target",
+        "kinds": [
+         "construct"
+        ],
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "force"
+          ],
+          "dice": {
+           "count": 7,
+           "sides": 8
+          }
+         }
+        ]
+       },
+       {
+        "type": "suppress_item",
+        "applies_to": "target",
+        "duration": "until_end_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "A Barrier or object",
+    "target": {
+     "kind": "point"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Forge Mark",
+      "applies_to": "self",
+      "within_ft": 30,
+      "count": 1
+     },
+     {
+      "type": "object_damage",
+      "dice": {
+       "count": 7,
+       "sides": 8
+      },
+      "damage_types": [
+       "force"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "version.blacksmith.cold_forge_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "BLACKSMITH_BASE_FORGE_STRIKE"
+    ],
+    "damage": {
+     "step": 0,
+     "dice": 0,
+     "types": [
+      "cold",
+      "force"
+     ]
+    }
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.blacksmith.unmake_by_knowing_ring_test_the_artifact#dragon_bellows_method"
+   ],
+   "brings": {
+    "tianxia.talent.blacksmith.craft_workshop_mastery#workman_s_eye": 1
+   }
+  }
+ },
+ "version.blacksmith.imperial_armorer_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.blacksmith.spirit_listening_tap_weapon_birth_preparation_sect_armorer_s_ledger"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.blacksmith.spirit_smith_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.blacksmith.spirit_listening_tap_weapon_birth_preparation_sect_armorer_s_ledger"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.blacksmith.wandering_anvil_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.blacksmith.field_repair_portable_forge_kit"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

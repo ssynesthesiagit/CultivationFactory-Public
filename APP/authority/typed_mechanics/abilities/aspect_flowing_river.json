@@ -1,0 +1,2586 @@
+{
+ "TAL_FLOWING_RIVER_CURRENT_BETWEEN_STEPS": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_action",
+    "action": "disengage",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "range_ft": 10,
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Current Between Steps",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "on": "self",
+    "to": "actor",
+    "melee": true,
+    "mark": "Current Between Steps",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "attack",
+       "next": true
+      },
+      "expires_on": "END_OF_CURRENT_TURN"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "on": "self",
+    "to": "actor",
+    "melee": true,
+    "mark": "Current Between Steps",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Current Between Steps",
+      "applies_to": "target"
+     },
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "no_oa": true,
+      "label": "Current Between Steps"
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "TAL_FLOWING_RIVER_FLOWING_RESPONSE": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "requires_sight": true,
+   "trigger": "A visible foe makes a melee attack against you, tries to Grapple/Shove you, or forces a STR/DEX save against movement/Prone/Grapple/Restrained",
+   "trigger_events": [
+    {
+     "kind": "attacked",
+     "melee_only": true
+    }
+   ],
+   "trigger_qualifiers": {
+    "includes_self": false,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": "round",
+    "reactor_hears": false,
+    "requires_resource": null,
+    "requires_zone_los": null
+   }
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "formula": "pb",
+    "flat": 0,
+    "on": "the triggering attack",
+    "duration": "triggering_attack"
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "on": "self",
+    "to": "actor",
+    "answered_with": [
+     "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+    ],
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "no_oa": true,
+      "label": "Flowing Response"
+     },
+     {
+      "type": "choose_effects",
+      "name": "Response",
+      "group": "Response",
+      "count": 1,
+      "result": "was turned aside",
+      "options": [],
+      "allow_decline": true,
+      "without": [
+       "tianxia.talent.flowing_river.circular_throw_return_the_grip_response#return_the_grip"
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+    ],
+    "rewrite": {
+     "then": {
+      "success": [
+       {
+        "type": "rider_step",
+        "applies_to": "self",
+        "distance_ft": 5,
+        "no_oa": true,
+        "label": "Flowing Response"
+       },
+       {
+        "type": "choose_effects",
+        "name": "Response",
+        "group": "Response",
+        "count": 1,
+        "result": "was turned aside",
+        "options": [],
+        "allow_decline": true
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "TAL_FLOWING_RIVER_FLOWING_RIVER_TRAINING": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "TAL_FLOWING_RIVER_GATHER_THE_CURRENT": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "Whenever you take the Dodge or Disengage Action as your Action",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_FLOWING_RIVER_HAND_ON_THE_WRIST": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Flowing Response"
+   ],
+   "scope": "named",
+   "when": "success",
+   "limit": "none",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "reaction_denied",
+     "applies_to": "target",
+     "expires_on": "START_OF_TARGET_NEXT_TURN"
+    }
+   ],
+   "group": "Response"
+  },
+  "tags": [
+   "Response"
+  ]
+ },
+ "TAL_FLOWING_RIVER_LOW_RIVER_STANCE": {
+  "activation": {
+   "economy": "no_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "button": true
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "prone",
+    "applies_to": "self",
+    "duration": "until_removed"
+   }
+  ]
+ },
+ "TAL_FLOWING_RIVER_SOFT_CAPTURE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When your Flowing Response succeeds against a creature within reach",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Flowing Response"
+   ],
+   "scope": "named",
+   "when": "success",
+   "optional": false,
+   "limit": "none",
+   "group": "Response",
+   "precondition": "You must have a free hand or another eligible grappling body part.",
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "STR_OR_DEX",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "target_choice": true,
+     "name": "Soft Capture",
+     "choice_text": "Choose Strength or Dexterity against {actor}'s Cultivation Save DC. A failed save leaves {subject} Grappled until the start of {actor}'s next turn.",
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "grappled",
+       "duration": "until_start_of_next_turn"
+      }
+     ],
+     "on_success": []
+    }
+   ]
+  },
+  "tags": [
+   "Response"
+  ]
+ },
+ "TAL_FLOWING_RIVER_THE_RIVER_THAT_RETURNS_THE_BLADE_BEFORE_IT_IS_DRAWN": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A visible creature hits you in melee or attempts to Grapple, Shove, Prone, Restrain, or forcibly move you",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "hit",
+     "melee": true
+    }
+   ],
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "redirect_hit",
+    "range_ft": 30,
+    "sure": true,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "half_dealt",
+      "types_from": "last"
+     }
+    ],
+    "then": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 14,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ]
+     },
+     {
+      "type": "forced_movement",
+      "distance_ft": 30,
+      "direction": "away",
+      "applies_to": "target"
+     },
+     {
+      "type": "condition",
+      "condition": "prone",
+      "applies_to": "target",
+      "duration": "instant"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "once_group": "river_returns_the_blade"
+ },
+ "TAL_FLOWING_RIVER_TURNING_GUARD": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_action",
+    "action": "dodge",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "range_ft": 120,
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Turning Guard",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ],
+      "sight": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "on": "self",
+    "to": "actor",
+    "melee": true,
+    "mark": "Turning Guard",
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "no_oa": true,
+      "label": "Turning Guard"
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "TAL_FLOWING_RIVER_TURN_THE_FOOT": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When your Flowing Response succeeds"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Flowing Response"
+   ],
+   "scope": "named",
+   "when": "success",
+   "optional": false,
+   "limit": "none",
+   "group": "Response",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "dex",
+     "on_fail": [
+      {
+       "type": "rider_menu",
+       "id": "turn_the_foot",
+       "count": 1,
+       "label": "Turn the Foot after a failed save",
+       "options": [
+        {
+         "id": "slow",
+         "label": "Speed -10 feet",
+         "effects": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "flat": -10,
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "id": "oa",
+         "label": "Disadvantage on its next Opportunity Attack",
+         "effects": [
+          {
+           "roll_target": {
+            "kind": "opportunity_attack",
+            "next": true
+           },
+           "type": "disadvantage",
+           "on": "the next Opportunity Attack it makes",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "id": "prone",
+         "label": "Prone (if it moved 10+ feet)",
+         "effects": [
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "prone",
+           "if_moved_ft": 10
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "on_success": []
+    }
+   ]
+  }
+ },
+ "TAL_FLOWING_RIVER_WATER_WEARS_STONE": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "Your Flowing Response succeeds"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Flowing Response"
+   ],
+   "scope": "named",
+   "when": "success",
+   "optional": false,
+   "limit": "none",
+   "group": "Response",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "pb",
+     "damage_types": [
+      "bludgeoning"
+     ],
+     "dice": {
+      "count": 1,
+      "sides": 6
+     },
+     "dice_by_cl": [
+      [
+       1,
+       4,
+       1,
+       6
+      ],
+      [
+       5,
+       9,
+       2,
+       6
+      ],
+      [
+       10,
+       14,
+       3,
+       6
+      ],
+      [
+       15,
+       40,
+       4,
+       6
+      ]
+     ]
+    },
+    {
+     "type": "if_state",
+     "applies_to": "self",
+     "names": [
+      "no_center_under_heaven"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 10
+       },
+       "damage_types": [
+        "force",
+        "bludgeoning"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "tags": [
+   "Response"
+  ]
+ },
+ "tianxia.talent.flowing_river.a_river_has_two_banks": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "missed",
+    "on": "ally",
+    "subject": "marked Other Bank",
+    "melee": true,
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "distance_ft": 20,
+      "no_opportunity_attacks": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "on": "self",
+    "melee": true,
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "bearing_mark": "Other Bank",
+      "count": 1,
+      "range_ft": null,
+      "effects": [
+       {
+        "type": "movement",
+        "applies_to": "target",
+        "distance_ft": 20,
+        "no_opportunity_attacks": true
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "answers": [
+   {
+    "name": "A River Has Two Banks",
+    "free": true,
+    "activation": {
+     "economy": "no_action",
+     "trigger": "A melee attack hits you despite Flowing Response.",
+     "trigger_reading": [
+      {
+       "kind": "hit",
+       "melee_only": true,
+       "where": {
+        "answered_with": [
+         "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+        ]
+       }
+      }
+     ]
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 9
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "self",
+      "dice": {
+       "count": 16,
+       "sides": 10
+      }
+     },
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "exclude_self": true,
+      "count": 1,
+      "range_ft": 60,
+      "effects": [
+       {
+        "type": "swap_places",
+        "applies_to": "target"
+       },
+       {
+        "type": "condition",
+        "applies_to": "self",
+        "condition": "dodge",
+        "duration": "until_start_of_your_next_turn"
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "dodge",
+        "duration": "until_start_of_your_next_turn"
+       },
+       {
+        "type": "mark",
+        "mark": "Other Bank",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.flowing_river.bend_the_blade_response_redirection": {
+  "activation": {
+   "economy": "no_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When a melee attack misses you due to Flowing Response",
+   "trigger_reading": {
+    "kind": "missed",
+    "where": {
+     "answered_with": [
+      "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+     ],
+     "melee": true
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "redirect_miss",
+    "on_hit": [
+     {
+      "type": "if_state",
+      "applies_to": "self",
+      "names": [
+       "no_center_under_heaven"
+      ],
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 10
+        },
+        "on_hit_bonus": null,
+        "damage_types": [
+         "force",
+         "bludgeoning"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.flowing_river.circular_throw_return_the_grip_response": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.flowing_river.circular_throw_return_the_grip_response#circular_throw": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When your Flowing Response succeeds against a creature within reach"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Flowing Response"
+   ],
+   "scope": "named",
+   "when": "success",
+   "limit": "none",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "directed_forced_movement",
+       "applies_to": "target",
+       "distance_ft": 15,
+       "on_collision": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "damage_types": [
+          "bludgeoning"
+         ]
+        },
+        {
+         "type": "condition",
+         "condition": "prone",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ],
+     "on_success": [
+      {
+       "type": "directed_forced_movement",
+       "applies_to": "target",
+       "distance_ft": 5
+      }
+     ]
+    }
+   ],
+   "group": "Response"
+  }
+ },
+ "tianxia.talent.flowing_river.circular_throw_return_the_grip_response#return_the_grip": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Our Flow Response",
+   "requirement": null,
+   "trigger": "When your Flowing Response succeeds against a Grapple or Shove attempt"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "effects": [
+    {
+     "ability": "STR_OR_DEX",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "count": 1,
+       "id": "return_the_grip",
+       "label": "Return the Grip after a failed save",
+       "options": [
+        {
+         "effects": [
+          {
+           "applies_to": "target",
+           "direction": "away",
+           "distance_ft": 10,
+           "type": "forced_movement"
+          }
+         ],
+         "id": "push",
+         "label": "Push 10 feet"
+        },
+        {
+         "effects": [
+          {
+           "applies_to": "target",
+           "condition": "prone",
+           "type": "condition"
+          }
+         ],
+         "id": "prone",
+         "label": "Knock Prone"
+        },
+        {
+         "effects": [
+          {
+           "applies_to": "target",
+           "condition": "grappled",
+           "grappling_part": true,
+           "type": "condition",
+           "until_escape": true
+          }
+         ],
+         "id": "grapple",
+         "label": "Grapple"
+        }
+       ],
+       "type": "rider_menu"
+      }
+     ],
+     "type": "save"
+    }
+   ],
+   "group": "Response",
+   "limit": "none",
+   "optional": false,
+   "precondition": "against a Grapple or Shove attempt",
+   "scope": "named",
+   "targets": [
+    "Flowing Response"
+   ],
+   "when": "success"
+  }
+ },
+ "tianxia.talent.flowing_river.court_of_returning_water_martial_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "range": null,
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "f374b3be2b1349d5028dc74d4a82e12bff002873b4e990236ad493c09f35f25e": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "state",
+    "name": "court_of_returning_water",
+    "label": "Court of Returning Water",
+    "applies_to": "self",
+    "ends_if_incapacitated": true,
+    "duration": "one_minute"
+   },
+   {
+    "type": "condition",
+    "condition": "returning_water_twice",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "condition_data": {
+     "label": "Court of Returning Water: Flowing Response twice each round",
+     "rule": {
+      "twice_a_round": [
+       "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+      ]
+     }
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "on": "self",
+    "by": "enemy",
+    "limit": "once_per_round",
+    "while": "court_of_returning_water",
+    "effects": [
+     {
+      "type": "martial_focus_regain",
+      "applies_to": "self"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "on": "ally",
+    "by": "enemy",
+    "within_ft": 30,
+    "melee": true,
+    "while": "court_of_returning_water",
+    "effects": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "target",
+      "flat": 1,
+      "duration": "triggering_attack"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "on": "ally",
+    "by": "enemy",
+    "within_ft": 30,
+    "while": "court_of_returning_water",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "target",
+      "distance_ft": 5,
+      "no_opportunity_attacks": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "on": "self",
+    "to": "actor",
+    "answered_with": [
+     "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+    ],
+    "while": "court_of_returning_water",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "damage_types": [
+       "bludgeoning",
+       "force"
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+    ],
+    "rewrite": {
+     "then": {
+      "success": [
+       {
+        "type": "if_state",
+        "applies_to": "self",
+        "names": [
+         "court_of_returning_water"
+        ],
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 8
+          },
+          "damage_types": [
+           "bludgeoning",
+           "force"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.flowing_river.draw_past_redirection": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When your Flowing Response succeeds"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Flowing Response"
+   ],
+   "scope": "named",
+   "when": "success",
+   "optional": false,
+   "limit": "none",
+   "group": "Response",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "str",
+     "on_fail": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "distance_ft": 5,
+       "direction": "toward",
+       "distance_by_cl": [
+        [
+         1,
+         9,
+         5
+        ],
+        [
+         10,
+         40,
+         10
+        ]
+       ]
+      }
+     ],
+     "on_success": []
+    }
+   ]
+  }
+ },
+ "tianxia.talent.flowing_river.empty_step_footwork": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "response_step": {
+   "distance_ft": 10,
+   "ignore_oa_from": [
+    {
+     "selector": "missed_attackers",
+     "since": "own_dodge"
+    }
+   ]
+  },
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "applies_to": "self",
+       "formula": "pb",
+       "flat": 0,
+       "on": "the triggering attack",
+       "duration": "triggering_attack"
+      },
+      {
+       "type": "on_event",
+       "event": "missed",
+       "on": "self",
+       "to": "actor",
+       "answered_with": [
+        "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+       ],
+       "effects": [
+        {
+         "type": "rider_step",
+         "applies_to": "self",
+         "distance_ft": 10,
+         "no_oa": true,
+         "label": "Flowing Response"
+        },
+        {
+         "type": "choose_effects",
+         "name": "Response",
+         "group": "Response",
+         "count": 1,
+         "result": "was turned aside",
+         "options": [],
+         "allow_decline": true,
+         "without": [
+          "tianxia.talent.flowing_river.circular_throw_return_the_grip_response#return_the_grip"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "of": [
+     "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+    ],
+    "rewrite": {
+     "then": {
+      "success": [
+       {
+        "type": "rider_step",
+        "applies_to": "self",
+        "distance_ft": 5,
+        "no_oa": true,
+        "label": "Empty Step"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.flowing_river.no_center_under_heaven_absolute_deflection_apex": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "no_center_under_heaven",
+    "duration": "one_minute"
+   },
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 30,
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "condition",
+    "applies_to": "self",
+    "condition": "no_center_under_heaven_body",
+    "condition_data": {
+     "rule": {
+      "unprovoking": true
+     },
+     "passive_traits": [
+      {
+       "kind": "movement_speed_grant",
+       "mode": "climb",
+       "basis": "walk",
+       "numerator": 1,
+       "denominator": 1
+      }
+     ],
+     "climb_ceiling": true,
+     "label": "No Center Under Heaven: walls, ceilings, water; no Opportunity Attacks"
+    }
+   },
+   {
+    "type": "condition",
+    "applies_to": "self",
+    "condition": "ignore_difficult"
+   },
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "on": "self",
+    "to": "actor",
+    "melee": true,
+    "while": "no_center_under_heaven",
+    "effects": [
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "attack",
+       "next": true
+      },
+      "expires_on": "END_OF_CURRENT_TURN"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger": "On a successful Flowing Response",
+     "trigger_reading": {
+      "kind": "missed",
+      "where": {
+       "while": "no_center_under_heaven",
+       "answered_with": [
+        "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+       ]
+      }
+     }
+    },
+    "free": true,
+    "use_limit": null,
+    "effects": [
+     {
+      "type": "speed_based_step",
+      "applies_to": "self",
+      "distance_ft": "half_speed",
+      "no_oa": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.flowing_river.reed_in_storm_patient_water_focus": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.flowing_river.reed_in_storm_patient_water_focus#patient_water": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_action",
+    "action": "dodge",
+    "effects": [
+     {
+      "type": "state",
+      "name": "patient_water",
+      "label": "Patient Water",
+      "applies_to": "self",
+      "duration": "until_end_of_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "on": "self",
+    "by": "enemy",
+    "while": "patient_water",
+    "effects": [
+     {
+      "type": "state",
+      "name": "water_disturbed",
+      "label": "Patient Water: attacked",
+      "applies_to": "self",
+      "duration": "until_end_of_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "while": "patient_water",
+    "unless": "water_disturbed",
+    "effects": [
+     {
+      "type": "martial_focus_regain",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.flowing_river.reed_in_storm_patient_water_focus#reed_in_storm": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When you take the Dodge action",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "own_action",
+    "action": "dodge"
+   }
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "reed_in_storm",
+    "label": "Reed in Storm",
+    "applies_to": "self",
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:core.martial_focus",
+      "flat": 1
+     }
+    ],
+    "on": "self",
+    "watcher": "self",
+    "melee": true,
+    "while": "reed_in_storm"
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.flowing_river.reed_in_storm_patient_water_focus#reed_in_storm_patient_water": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.flowing_river.return_the_mountain_to_the_mountain_river_that_carries_armies": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "tianxia.talent.flowing_river.return_the_mountain_to_the_mountain_river_that_carries_armies#drown_the_killing_intent": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "missed",
+    "on": "self",
+    "by": "enemy",
+    "to": "actor",
+    "melee": true,
+    "self": "dodging",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "creature_bar",
+        "applies_to": "target",
+        "bar": {
+         "attack": "source"
+        },
+        "label": "Drown the Killing Intent: cannot attack its marker",
+        "expires_on": "START_OF_TARGET_NEXT_TURN"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "attack_bar",
+        "applies_to": "target",
+        "avoid": "source",
+        "expires_on": "END_OF_HOLDER_NEXT_TURN"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "min_cl": 17
+ },
+ "tianxia.talent.flowing_river.return_the_mountain_to_the_mountain_river_that_carries_armies#return_the_mountain_to_the_mountain": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.flowing_river.bend_the_blade_response_redirection"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "redirect_miss",
+       "range_ft": 30,
+       "on_hit": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 10
+         },
+         "damage_types": [
+          "force",
+          "bludgeoning"
+         ],
+         "on_hit_bonus": null
+        },
+        {
+         "type": "if_state",
+         "applies_to": "self",
+         "names": [
+          "no_center_under_heaven"
+         ],
+         "effects": [
+          {
+           "type": "extra_damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 2,
+            "sides": 10
+           },
+           "on_hit_bonus": null,
+           "damage_types": [
+            "force",
+            "bludgeoning"
+           ]
+          }
+         ]
+        }
+       ],
+       "on_miss": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.flowing_river.return_the_mountain_to_the_mountain_river_that_carries_armies#river_that_carries_armies": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "shifted",
+    "by": "self",
+    "aspects": [
+     "tianxia.aspect.flowing_river"
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": "pb",
+      "range_ft": 30,
+      "allow_decline": true,
+      "effects": [
+       {
+        "type": "with_reaction",
+        "effects": [
+         {
+          "type": "movement",
+          "applies_to": "target",
+          "distance_ft": 15,
+          "no_opportunity_attacks": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.flowing_river.river_breaks_the_charge_borrowed_momentum": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature charges at least 20 feet straight into your reach",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "moved",
+    "at_step": true,
+    "min_move_ft": 20,
+    "melee_reach": true
+   },
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "choose_effects",
+      "name": "River Breaks the Charge",
+      "count": 1,
+      "options": [
+       {
+        "label": "Knock it Prone",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ]
+       },
+       {
+        "label": "Its Speed becomes 0",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "becomes": 0,
+          "expires_on": "END_OF_CURRENT_TURN"
+         }
+        ]
+       },
+       {
+        "label": "Hurl it 15 feet past you",
+        "effects": [
+         {
+          "type": "directed_forced_movement",
+          "applies_to": "target",
+          "distance_ft": 15
+         }
+        ]
+       },
+       {
+        "label": "Shift 10 feet",
+        "effects": [
+         {
+          "type": "rider_step",
+          "applies_to": "self",
+          "distance_ft": 10,
+          "no_oa": true,
+          "label": "River Breaks the Charge"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": []
+   },
+   {
+    "type": "on_event",
+    "event": "forced_moved",
+    "by": "self",
+    "on": "enemy",
+    "aspects": [
+     "tianxia.aspect.flowing_river"
+    ],
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Borrowed Momentum",
+      "count": 1,
+      "options": [
+       {
+        "label": "Shift 5 feet",
+        "effects": [
+         {
+          "type": "rider_step",
+          "applies_to": "self",
+          "distance_ft": 5,
+          "no_oa": true,
+          "label": "Borrowed Momentum"
+         }
+        ]
+       },
+       {
+        "label": "An ally shifts 5 feet",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "ally",
+          "count": 1,
+          "range_ft": 30,
+          "allow_decline": true,
+          "effects": [
+           {
+            "type": "movement",
+            "applies_to": "target",
+            "distance_ft": 5,
+            "no_opportunity_attacks": true
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Your next hit against it deals more",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Borrowed Momentum",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Its Speed is 15 feet less",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": -15,
+          "expires_on": "END_OF_HOLDER_NEXT_TURN"
+         }
+        ]
+       }
+      ],
+      "allow_decline": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "mark": "Borrowed Momentum",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Borrowed Momentum",
+      "applies_to": "target"
+     },
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "double_pb",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.flowing_river.soft_body_hard_floor_current_carries_the_ally_river_crossing_two_currents": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.flowing_river.soft_body_hard_floor_current_carries_the_ally_river_crossing_two_currents#current_carries_the_ally": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "shifted",
+    "by": "self",
+    "of": [
+     "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": 1,
+      "range_ft": 10,
+      "allow_decline": true,
+      "effects": [
+       {
+        "type": "with_reaction",
+        "effects": [
+         {
+          "type": "movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "no_opportunity_attacks": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.flowing_river.soft_body_hard_floor_current_carries_the_ally_river_crossing_two_currents#river_crossing_step": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Flowing Response",
+   "requirement": null,
+   "trigger": "When Flowing Response lets you move"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+    ],
+    "from_cl": 7,
+    "first": [
+     {
+      "type": "creature_passage",
+      "applies_to": "self",
+      "duration": "until_end_of_turn"
+     }
+    ],
+    "rewrite": {
+     "then": {
+      "success": [
+       {
+        "type": "creature_passage",
+        "applies_to": "self",
+        "duration": "until_end_of_turn"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.flowing_river.soft_body_hard_floor_current_carries_the_ally_river_crossing_two_currents#soft_body_hard_floor": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "applies_to": "self",
+    "event": "creature_save_failed",
+    "by": "self",
+    "of": [
+     "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+    ],
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Soft Body, Hard Floor",
+      "count": 1,
+      "options": [
+       {
+        "label": "Speed becomes 0",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "becomes": 0,
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "label": "Cannot take Dash",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "no_dash",
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "label": "Cannot stand from Prone",
+        "effects": [
+         {
+          "type": "cannot_stand",
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "label": "Soft Body, Hard Floor: cannot stand until your next turn starts"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.flowing_river.soft_body_hard_floor_current_carries_the_ally_river_crossing_two_currents#two_currents_meet": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Flowing Response"
+   ],
+   "scope": "named",
+   "when": "success",
+   "limit": "none",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "choose_effects",
+     "name": "Response",
+     "group": "Response",
+     "count": 2,
+     "result": "was turned aside",
+     "options": [],
+     "allow_decline": true,
+     "free": true
+    }
+   ],
+   "group": "Response",
+   "martial_focus": true
+  }
+ },
+ "tianxia.talent.flowing_river.ten_thousand_edges_find_no_center_empty_bank_evasion": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.flowing_river.ten_thousand_edges_find_no_center_empty_bank_evasion#empty_bank_evasion": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you make a Dexterity saving throw",
+   "requirement": null,
+   "classification": {
+    "kinds": [
+     "save"
+    ],
+    "save_abilities": [
+     "DEX"
+    ]
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save_damage_scale",
+    "ability": "dex",
+    "on_success": "none",
+    "on_failure": "half",
+    "then": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 10,
+      "no_oa": true,
+      "label": "Empty Bank Evasion"
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.flowing_river.ten_thousand_edges_find_no_center_empty_bank_evasion#ten_thousand_edges_find_no_center": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "hit",
+    "melee_only": true,
+    "where": {
+     "self": "dodge"
+    }
+   }
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "negate_attack",
+    "applies_to": "self"
+   },
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": 5,
+    "no_opportunity_attacks": true
+   }
+  ],
+  "options": [],
+  "free": true
+ },
+ "tianxia.talent.flowing_river.wave_breaker_river_takes_the_spear_response": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.flowing_river.wave_breaker_river_takes_the_spear_response#river_takes_the_spear": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Flowing Response"
+   ],
+   "scope": "named",
+   "when": "success",
+   "limit": "none",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "no_opportunity_attacks",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      },
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "attack",
+        "next": true
+       },
+       "expires_on": "START_OF_TARGET_NEXT_TURN"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "condition",
+       "condition": "no_opportunity_attacks",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    }
+   ],
+   "group": "Response"
+  }
+ },
+ "tianxia.talent.flowing_river.wave_breaker_river_takes_the_spear_response#wave_breaker": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Flowing Response",
+   "requirement": null,
+   "trigger": "a creature you can see makes a ranged weapon attack against you"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+    ],
+    "set": {
+     "activation": {
+      "economy": "reaction",
+      "requirement": null,
+      "requires_sight": true,
+      "trigger": "A visible foe makes a melee or ranged weapon attack against you",
+      "trigger_events": [
+       {
+        "kind": "attacked",
+        "melee_only": true
+       },
+       {
+        "kind": "attacked",
+        "ranged_only": true,
+        "where": {
+         "weapon": true
+        }
+       }
+      ],
+      "trigger_qualifiers": {
+       "includes_self": false,
+       "min_move_ft": 0,
+       "movement_measure": null,
+       "once": "round",
+       "reactor_hears": false,
+       "requires_resource": null,
+       "requires_zone_los": null
+      }
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.flowing_river.yield_before_contact": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_acted",
+    "by": "self",
+    "of": [
+     "system:combat.dodge",
+     "system:combat.disengage"
+    ],
+    "self": "not focused",
+    "optional": true,
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 4
+     }
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "range_ft": 20,
+      "effects": [
+       {
+        "type": "reaction_move",
+        "applies_to": "self",
+        "direction": "toward",
+        "distance_ft": 20,
+        "no_opportunity_attacks": true
+       },
+       {
+        "type": "choose_effects",
+        "name": "Response",
+        "group": "Response",
+        "count": 1,
+        "allow_decline": true
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "version.flowing_river.open_palm_current": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "missed",
+    "on": "self",
+    "to": "actor",
+    "answered_with": [
+     "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+    ],
+    "self": "empty_handed|wielding light",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "formula": "key_ability_modifier"
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+    ],
+    "needs": [
+     "free_hand",
+     "shieldless"
+    ]
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.flowing_river.draw_past_redirection",
+      "tianxia.talent.flowing_river.empty_step_footwork",
+      "TAL_FLOWING_RIVER_HAND_ON_THE_WRIST",
+      "TAL_FLOWING_RIVER_SOFT_CAPTURE",
+      "TAL_FLOWING_RIVER_TURN_THE_FOOT",
+      "TAL_FLOWING_RIVER_WATER_WEARS_STONE"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}
