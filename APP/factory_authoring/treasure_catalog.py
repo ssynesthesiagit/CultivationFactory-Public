@@ -4,8 +4,8 @@ One budget per character (draft §4): CL treasure budget x Background wealth
 tier.  The signature weapon is bought first, then the Path's armour; the rest is
 one purse for Wondrous Treasures and consumables, of which Wondrous Treasures
 leave a tenth of the budget, or what the chosen consumables cost if that is more.  Only
-one treasure may sit at the Realm's signature grade, and the weapon, the armour
-and the Wondrous Treasures together fit the character's four Attunement slots.
+one treasure beside weapon and armour may sit at the Realm's signature grade, and none if one of these does.
+All of them together fit the character's four Attunement slots.
 """
 
 from __future__ import annotations
@@ -44,14 +44,12 @@ def _by_id(kind: str, key: str) -> dict[str, dict[str, Any]]:
     return {row[key]: row for row in authority()[kind]}
 
 
-def treasure_plan(target_cl: int, background_id: str, path_id: str) -> dict[str, Any] | None:
-    """How the budget splits for this character, or None below the first treasure CL."""
+def treasure_plan(target_cl: int, background_id: str, path_id: str) -> dict[str, Any]:
+    """How the budget splits for this character. Those from a poor home won or were given their weapon and armour, so these count for them at the rate of their wealth."""
     from factory_authoring.treasure_armor import armor_grade, chassis_options
     from factory_authoring.treasure_weapons import weapon_grade
 
     weapon = weapon_grade(target_cl, background_id)
-    if weapon is None:
-        return None
     armor = armor_grade(target_cl, background_id) if chassis_options(path_id) else None
     budget = weapon["budget_gt"]
     spent = weapon["appraisal_gt"] + (armor["appraisal_gt"] if armor else 0)
@@ -63,7 +61,7 @@ def treasure_plan(target_cl: int, background_id: str, path_id: str) -> dict[str,
         "armor_grade": armor["grade"] if armor else None,
         "signature_used": weapon["grade"] == cap or bool(armor and armor["grade"] == cap),
         "attunement_used": 1 + (1 if armor else 0),
-        "purse_gt": round(max(0.0, budget - spent), 2),
+        "purse_gt": round(budget - spent * min(1, weapon["wealth"]["multiplier"]), 2),
         "consumable_share_gt": round(budget * CONSUMABLE_SHARE, 2),
     }
 
@@ -120,8 +118,6 @@ def resolve_treasure_catalog(
 ) -> dict[str, Any]:
     """Validate the purchases in order and compile the Wondrous Treasures and consumable batches."""
     plan = treasure_plan(target_cl, background_id, path_id)
-    if plan is None:
-        raise _invalid("This character has no treasure budget at its CL.", target_cl=target_cl)
     for kind, ids, options, key, others in (
         ("wondrous", wondrous_ids, wondrous_options, "treasure_id", consumable_ids),
         ("consumable", consumable_ids, consumable_options, "consumable_id", wondrous_ids),

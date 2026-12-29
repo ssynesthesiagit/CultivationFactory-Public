@@ -12,7 +12,7 @@ import json
 import random
 import re
 
-from . import arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, courses, crossing, danger, dao, days, doors, families, fight, forbidden, forming, great, groves, halls, heaven, heights, herbs, insight, journal, manuals, meets, mind, mortal, mysteries, peoples, powers, roads, roots, scars, sect, signs, souls, spirits, springs, standing, stones, tales, treasures, walls
+from . import arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, courses, crossing, danger, dao, days, doors, families, fight, forbidden, forming, great, groves, halls, heaven, heights, herbs, insight, journal, lanes, manuals, meets, mind, mortal, mysteries, pace, peoples, powers, roads, roots, scars, sect, signs, souls, spirits, springs, standing, stones, tales, treasures, walls
 from .world import COUNT, DAY, DEEP, GONE, HOUR, World, clock_label, named, plain, recaps, tale, without
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -81,7 +81,7 @@ OPENS = """Open the story, for a player who has never heard of this world and wh
 Begin some time ago, in {name}'s old life, and tell that part in the past tense. First one ordinary day of it: where they slept, what there was to eat, the trick that got them through it, and whom they had to keep out of the way of. Life is hard for whoever has no power, and one sees how this world is made by what {name} had to do to live in it. It begins with {first}.
 Then the day they lost what they had, and it is something that keeps a person alive: the roof, the food, the work, or whoever stood between them and the street. Show it close up, with somebody in it who says something to {name}'s face and whom one would know again. All of this grows out of what the RECORDS tell about {name}. Take from there the one thread that a stranger can follow and care about, and leave the rest for later; whoever is alive there is alive here. Whoever grew up with more had more to lose.
 """
-ARRIVE = OPENS % "260 to 330" + """Then now, in the present: {place}, on the evening before the trial, where {name} waits for morning with everything they own. What is there for them now is a place in the {sect}. Say what kind of {order} that is and what it makes of a person who gets in, in one thing that {name} has seen with their own eyes. Then the way in: the trial at the {gate}, {trial}. It begins when the bell is struck at dawn. Most who take it fail. Say what {name} goes back to if they do."""
+ARRIVE = OPENS % "260 to 330" + """Then now, in the present: {place}, where {name} waits for the trial with everything they own. What is there for them now is a place in the {sect}. Say what kind of {order} that is and what it makes of a person who gets in, in one thing that {name} has seen with their own eyes. Then the way in: the trial at the {gate}, {trial}. It begins when the bell is struck at the next {bell}, some time after this passage. Most who take it fail. Say what {name} goes back to if they do."""
 SCHOOL = OPENS % "360 to 450" + """Then how a place at a school came to them, just then: {text} There is no trial. Say what it would mean to go home with nothing.
 Then now, in the present. It is evening, and {name} stands among the new pupils in {place}. An older pupil of the {sect} does one thing there in front of them all with the power that is taught here, something no ordinary person could do, and one sees what it does to the new ones. Say it outright: tonight the {sect} wakes that power in every one of the new pupils, and in {name} too.
 Another new pupil beside {name} speaks to them, somebody one would like to see again: a half-spirit, an animal in human shape, a spirit that has taken a body, or the child of a rich family sent west from Yamato, an island country far off in the east. One sees at once what they are. They have a cheeky tongue or a bad fright and are easy to like, and say something funny in two or three short lines that wants an answer. Before {name} can give one, a pupil who thinks they do not belong here lets both of them hear it.
@@ -111,7 +111,7 @@ GO | place name | what a visitor sees there | the town or place it lies in (only
 PERSON | name, or what the passage calls them, such as the lame ferryman | who they are (their trade, or their rank if the passage shows that they cultivate), age, look, manner | what they want or hide | here, or where they are (everyone new who has a name or matters, also those only spoken of)
 NAME | what they were called in the RECORDS | their real name (when someone's name comes out)
 LEAVES | name | where they went
-ITEM | name | what it is | who has it now: a name, or here (a thing that fits in the hands, never a wound; what is only offered still belongs to whoever offers it)
+ITEM | name | what it is | who has it now: a name, or here (a thing they can take with them, including a boat, never a wound; what is only offered still belongs to whoever offers it)
 GONE | person, beast or item | what became of it: dead, destroyed, used up (what only changed hands is an ITEM line)
 FACT | name of a person, place or item | something learned that will still be true next month; what somebody only claims stays theirs: Li says that the well is dry (no gestures, no moods, nothing that is known to you alone)
 SECRET | name | something only you know
@@ -134,7 +134,7 @@ FACT | name | what is true
 DONE | words of the promise | kept or broken"""
 RECAP = """Write down what a game master must remember from these lines, in at most 90 words of plain past-tense sentences: who did what, what was said or agreed, what is still open. What somebody only claimed stays their claim. Use the names. No commentary."""
 
-COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if re.match(r"[A-Z]+ \|", line)} | {"COIN": 3, "LEFT": 1, "FIGHT": 2, "LIGHT": 1, "BREACH": 2, "MARKET": 1, "HELPED": 2, "PEER": 1}
+COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if re.match(r"[A-Z]+ \|", line)} | {"LANE": 3, "COIN": 3, "LEFT": 1, "FIGHT": 2, "LIGHT": 1, "BREACH": 2, "MARKET": 1, "HELPED": 2, "PEER": 1}
 OFFERS = (*dao.WAYS, "AWAY", *calling.KINDS)
 RECORD = re.compile(rf"^[\s*`>-]*({'|'.join([*COLUMNS, *OFFERS])})\s*\|(.*)$")
 HOURS = {"first light": 4, "dawn": 5, "sunrise": 5, "morning": 7, "noon": 12, "midday": 12, "afternoon": 14, "dusk": 18, "evening": 18, "nightfall": 20, "dark": 20, "bedtime": 21, "midnight": 24}
@@ -237,7 +237,7 @@ def records(scene: Scene, told: str) -> tuple[str, str]:
     law = sect.record(scene)
     left_out = ["FIGHT", "LIGHT", "COIN", *(key for key, names in known.items() if not names), *["BREACH"] * (not law)]
     question = "\n".join([line for line in RECORDS.splitlines() if line.split()[0] not in left_out] + [law] * bool(law))
-    for key, rule, applies in (("MARKET", meets.RECORD, "market" in scene.party["data"]), ("HELPED", families.RECORD, not scene.leads and families.here(scene)), ("PEER", heights.PEER, "seems" in scene.actor["data"])):
+    for key, rule, applies in (("LANE", lanes.RECORD, lanes.every(scene.land["key"])), ("MARKET", meets.RECORD, "market" in scene.party["data"]), ("HELPED", families.RECORD, not scene.leads and families.here(scene)), ("PEER", heights.PEER, "seems" in scene.actor["data"])):
         if applies:
             question += "\n" + rule
         else:
@@ -253,6 +253,7 @@ def records(scene: Scene, told: str) -> tuple[str, str]:
     if scene.away:
         question += f"\nThe {scene.away} days that went by before this passage are counted already. TIME counts only from there on"
     kinds = {key: f'"{key}"' + ' " | " cell' * count for key, count in COLUMNS.items() if key not in ("TIME", *left_out)}
+    kinds["LANE"] = '"LANE | " cell " | " cell " | " ("pilot" | "other" | "escort")'
     kinds["FIGHT"] = fight.SHAPE
     kinds["LIGHT"] = '"LIGHT | " (' + " | ".join(f'"{light}"' for light in fight.LIGHTS) + ")"
     kinds["FEELS"] = '"FEELS | " cell " | " [+-] [1-3] " | " cell'
@@ -603,7 +604,7 @@ class Scene:
         if self.away:
             here.append(f"{self.away} days have passed since this character was last seen. Say in a sentence how they got by, then go on.")
         if self.rank == "waiting":
-            here.append(f"The trial bell at the {self.land['gate']} rings at dawn, in about {minutes('until the next dawn', world.now) // HOUR} hours. "
+            here.append(f"The trial bell at the {self.land['gate'].removeprefix('The ')} rings at {pace.hour(self)}, in about {minutes('until the next ' + pace.hour(self), world.now) // HOUR} hours. "
                         f"The trial itself is no part of this scene: {self.actor['name']} has not begun it yet, and does not before the player says so.")
         out.append("WHERE AND WHEN\n" + "\n".join(here))
         lying = world.things("kind='item' AND holder=? AND state='' ORDER BY id DESC LIMIT 12", place["id"])
@@ -627,6 +628,8 @@ class Scene:
         """What the player's words bring up that the page does not have: older records, and more of the world book."""
         shown, pages = self.shown
         out = [self.person(one, True, meaning) for one in self.apart if named(one["name"], action)] + self._ways(action, meaning, shown) + [f"- {text}" for text in self._older(action, meaning, shown)] + list(self.pages([ref for ref in self.asked(action, meaning) if ref not in pages], MORE).values())
+        if roads_here := lanes.page(self, action):
+            out.append(roads_here)
         out += families.asked(self, action)
         out += courses.here(self, action)
         out.append(forbidden.page(self, self.last + " " + action))
@@ -705,6 +708,8 @@ class Scene:
     @property
     def stays(self) -> str:
         """Why nobody takes those who are here along on a journey of days: a friend is in the middle of something."""
+        if "passage" in self.party["data"]:
+            return "First steer through the danger ahead."
         if "market" in self.party["data"]:
             return "First leave the night market."
         friend = next((one for one in self.living if one is not self.actor and ({"sale", "ring"} & self.party["data"].keys() or {"errand", *great.STEPS} & one["data"].keys())), None)
@@ -838,6 +843,9 @@ class Scene:
         world = self.world
         name, inside = (one[:1].upper() + one[1:] for one in (name.partition(",")[0], inside))  # the town it lies in has a cell of its own
         found = self._known(name, "place")
+        for destination in (name, inside):
+            if "Hidden" in lanes.every(self.land["key"]).get(destination, {}) and not lanes.guide(self, destination) and lanes.here(self) != destination:
+                return
         if found and found["data"].get("spring") and (name not in springs.known(self) or not springs.open_to(self, springs.known(self)[name])):
             return
         heard = found and found["kind"] == "rumour"  # nobody has said yet where it lies
@@ -952,6 +960,9 @@ class Scene:
         near = [one for one in self.world.things("kind='item' AND state='' ORDER BY id") if one["holder"] in reach]
         close = [one for one in near if set(plain(name).split()) <= set(plain(one["name"]).split())]
         return next((one for one in near if plain(one["name"]) == plain(name)), close[0] if len(close) == 1 else None)
+
+    def on_lane(self, marks, title, pupil="", source="", *_) -> None:
+        lanes.taught(self, marks, title, pupil, source)
 
     def on_item(self, marks, name, about="", who="", *_) -> None:
         if MERE.fullmatch(name):

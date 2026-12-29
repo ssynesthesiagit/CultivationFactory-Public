@@ -493,15 +493,18 @@ class Walk:
     def treasures(self, path_id: str, background_id: str) -> None:
         """What the starting budget of a higher level buys: a weapon, armour, wonders and supplies."""
         plan = treasure_catalog.treasure_plan(self.level, background_id, path_id)
-        if plan is None:
-            return
-        fits = {row["item_id"] for row in treasure_weapons.aspect_fit_chassis(self.have["aspects"], path_id, self.scores)
-                if not treasure_weapons.heavy_unfit(row, self.scores) and Dice.hand(self, row["properties"] or "") >= 12}
+
+        def handled(aspects: Iterable[str]) -> set[str]:
+            return {row["item_id"] for row in treasure_weapons.aspect_fit_chassis(aspects, path_id, self.scores)
+                    if not treasure_weapons.heavy_unfit(row, self.scores) and Dice.hand(self, row["properties"] or "") >= 12}
+
+        # Whoever is too weak for the weapons of their Aspects carries one that their Path trains.
+        fits = handled(self.have["aspects"]) or handled(())
         grade = plan["weapon_grade"]
         weapons = [{"id": row["item_id"], "name": row["name"], "line": weapon_line(row), "group": "Suits the character" if row["item_id"] in fits else "Other weapons"}
                    for row in treasure_weapons.chassis_options()]
         trained = treasure_armor.chassis_options(path_id)
-        later = {} if plan["armor_grade"] or not trained else {"line": "The silver of your first levels buys no treasure armour beside it. That begins at level 5."}
+        later = {} if plan["armor_grade"] or not trained else {"line": "The silver of your first levels buys no treasure armour beside it. That begins at level 3."}
         weapon = self.slot("gear", "treasure_weapon", f"{grade} treasure weapon", weapons, optional=True, level=self.level, **later)
         if weapon:
             material = self.slot("gear", "treasure_weapon_material", "Material of the weapon", treasure_rows(treasure_weapons.material_options(grade), "material_id", "property_text"), level=self.level)

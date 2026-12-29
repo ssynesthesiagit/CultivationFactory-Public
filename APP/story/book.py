@@ -43,7 +43,7 @@ def matters(key: str) -> list[tuple[str, str, list[str]]]:
     for land in mortal.lands(key):
         own = cases(REGIONS / f"{land}_matters.md")
         out = [row for row in out if row[0] not in {part for part, *_ in own}] + own
-    return out + cases(REGIONS / "everywhere_matters.md")
+    return out + [row for row in cases(REGIONS / "everywhere_matters.md") if key != "ocean" or row[0] != "The road"]  # no cart goes by at sea
 
 
 @lru_cache(maxsize=None)

@@ -40,15 +40,16 @@ def falls(chance: float) -> bool:
     return mortal.chance.random() < chance
 
 
-def new(scene) -> dict:
-    """One of this land that nobody has ever found, and who sits before it."""
-    land = scene.land["key"]
+def new(scene, at: list | None = None) -> dict:
+    """One of this land that nobody has ever found, and who sits before it. If its way in names a town, that town is near."""
+    land, near = scene.land["key"], atlas.near(scene, at)
+    fits = lambda one: atlas.fits(land, one["by"], near)
     one = falls(folds.OFTEN) and folds.new(scene)
     if not one and falls(DEEP):
         places = atlas.read(land, "deep") | atlas.read(land, "springs")
-        if free := sorted(places.keys() - scene.world.setting("found", {}).keys()):
+        if free := sorted(title for title in places.keys() - scene.world.setting("found", {}).keys() if fits(places[title])):
             one = places[scene.world.fresh.unheard(free) or mortal.chance.choice(free)]
-    one = one or scene.world.fresh.take(land, "hidden")
+    one = one or scene.world.fresh.take(land, "hidden", fits)
     return {**one, "who": mortal.chance.choice(scene.strangers()).rpartition(", ")[0]}  # what they want is to go in
 
 

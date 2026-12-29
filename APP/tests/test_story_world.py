@@ -18,7 +18,7 @@ import pytest
 from combat import aspect_versions, immortal
 from creation.forging import PIECES
 from creation.ways import Ways
-from story import afar, arts, atlas, bands, beasts, bets, body, book, calling, cargo, caves, cities, cores, courses, crossing, danger, dao, days, doors, families, fight, folds, forbidden, forming, fresh, gm, great, ground, groves, halls, heaven, heights, herbs, hidden, houses, insight, journal, manuals, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, routes, scars, sect, signs, slip, souls, standing, stones, table, tales, treasures, trial, voice, walls, war, wilds
+from story import afar, arts, atlas, bands, beasts, bets, body, book, calling, cargo, caves, cities, cores, courses, crossing, danger, dao, days, doors, families, fight, folds, forbidden, forming, fresh, gm, great, ground, groves, halls, heaven, heights, herbs, hidden, houses, insight, journal, lanes, manuals, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, routes, scars, sect, signs, slip, souls, standing, stones, table, tales, treasures, trial, voice, walls, war, wilds
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 QI = "Qi Cultivation"  # the path that everybody walks here who wakes
@@ -271,7 +271,7 @@ def test_every_background_draws_a_complete_mortal():
         assert life["abilities"] == {key: score + 2 * (key == life["rise"]) for key, score in life["bought"].items()} and mortal.raised_by(life) == {life["rise"]: 2}
         two = {key: score + (key in life["rises"][:2]) for key, score in life["bought"].items()}
         assert sorted(mortal.raised_by({**life, "abilities": two}).values()) in ([1, 1], [2])  # the same scores can sometimes be had both ways
-        assert set(past["skills"]) <= set(life["trained"]) and life["equipment"] and life["coin"] > 0
+        assert set(past["skills"]) <= set(life["trained"]) and life["equipment"] and (life["coin"] == 0 if land == "ocean" else life["coin"] > 0)
         assert not [one for one in (*life["trained"], *life["equipment"]) if one.startswith(("1 ", "one ")) or " or " in one]
         fits = mortal.births(land, past["name"])
         assert life["kin"] and "{" not in life["kin"] and len({life["name"].split()[-1], *life["kin_names"]}) == 1 + len(life["kin_names"]) and life["home"] in [one[0] for one in fits["home"]] and life["reason"] in [one[0] for one in fits["reason"]]
@@ -1044,7 +1044,8 @@ def test_a_matter_is_settled_in_three_moves_and_the_next_comes_hours_or_days_lat
     seen = play.act(who, "The bunk is hers.", "Somebody sits down.", "AWAY | I stand up.", last)
     place, told = seen["place"]["name"], next(line["text"] for line in reversed(seen["lines"]) if line["kind"] == "gm")
     assert "This is the end of the matter" in play.asked[-4] and play.asked[-2].endswith("Somebody sits down.") and seen["clock"] == "Day 1, evening" and place not in ("Three Lanterns House", "The Moon")
-    assert any(day["cast"]["shape"] in asked for asked in play.asked[-3:]) and (day["becomes"]["shape"] in play.asked[-4]) == any(day["moves"])
+    change = signs.BECOMES.format(shape=day["becomes"]["shape"], name=one["name"])
+    assert any(day["cast"]["shape"] in asked for asked in play.asked[-3:]) and (change in play.asked[-4]) == any(day["moves"])
     assert told == f"The bunk is hers.\n\n◇ That evening, {place}\n\nSomebody sits down."  # the page makes a heading of the line in the middle
     scene_is(play, who, 1)
     with play.game.world.saving():
@@ -1556,9 +1557,14 @@ def test_a_beast_is_heard_of_read_from_its_trail_and_hunted_for_what_the_town_pa
         for one_of in (who["party"], who["player"]):
             world.change(one_of, place=world.add("place", "The den", region="empire", place=yard))
         beasts.goes_on(world, mortal.region("empire"), one["until"], list)
+        bend = world.add("place", "The bend", region="empire")
+        for one_of in (who["party"], who["player"], one["beast"]):  # and one that has come upon them on the road does not go home while they stand there
+            world.change(one_of, place=bend)
+        beasts.goes_on(world, mortal.region("empire"), world.now // 1440, list)
+        met = world.thing(one["beast"])["place"]
         for one_of in (who["party"], who["player"]):
             world.change(one_of, place=yard)
-    assert title in world.setting("beasts")
+    assert title in world.setting("beasts") and met == bend
 
     purse = seen["you"]["coin"]
     play.act(who, "You go in.", "TIME | 1 hour", kind="errand", text=title)
@@ -2374,7 +2380,8 @@ def test_books_and_people_teach_what_nobody_would_find_out_alone(play, monkeypat
     [mark] = does("train", false, False, by=alone)["scars"]["marks"]
     assert [len(does("treat", mark["name"], True, by=alone)["scars"]["marks"]) for _ in range(2)] == [1, 0]  # and it leaves a mortal as it leaves anybody
     waking, now, _ = gets("method", "METHOD-003", "whole", by=alone, copy="Lock Keeper's Book")
-    assert now()["wakes"] and "the body opens" not in str(play.asked) and does("train", waking, True, by=alone)["you"]["trial"] == "weighing" and "the body opens" in play.asked[-2]
+    woke = manuals.WOKE[True].format(name=world.thing(alone["player"])["name"])
+    assert now()["wakes"] and woke not in str(play.asked) and does("train", waking, True, by=alone)["you"]["trial"] == "weighing" and woke in play.asked[-2]
     seen = play.ways(alone)
     assert all((row["paths"], [one["id"] for one in row["scriptures"]["Qi Cultivation"]]) == (["Qi Cultivation"], ["METHOD-003"]) for row in seen["offer"]["ways"])
     seen = play.act(alone, "Heat.", "TIME | 1 hour", kind="vow", text=vow(seen, seen["offer"]["ways"][0]["name"], "Qi Cultivation", "option_a"))
@@ -3726,6 +3733,8 @@ def test_the_wilds_crews_and_waysides_belong_to_towns_of_their_own_land():
         assert all(run["town"] in towns and (run["there"] not in mortal.LANDS or run["end"] in atlas.towns(run["there"])) and len(run["wrong"]) == 3 for run in runs.values())
         assert all(one["town"] in towns and one["country"] in beasts.WAYS and 0 <= min(one["levels"]) <= max(one["levels"]) <= 30 and len(one["wrong"]) == 2 for one in prey.values())
         titles.extend([*runs, *prey])
+        if lanes.every(land):
+            assert lanes.every(land).keys() == towns.keys() and all(one["town"] in towns and one["town"] != title for title, one in lanes.every(land).items())
         assert crews and {one["town"] for one in (*woods.values(), *crews.values())} <= towns.keys()
         assert all(len(one["spots"]) == 8 and one["country"] in beasts.WAYS for one in woods.values())
         assert all(len(one["jobs"]) == 5 and one["path"] in dao.PATHS for one in crews.values())
@@ -3740,7 +3749,7 @@ def test_the_wilds_crews_and_waysides_belong_to_towns_of_their_own_land():
         assert all(len(one["goods"]) == 6 and one["nights"] in (5, 7, 10, 15, 30) for one in markets.values())
         assert all(one["path"] in dao.PATHS and one["levels"] == sorted(one["levels"]) for one in small.values())
         plants, deep, stopped = atlas.plants(land), atlas.read(land, "deep"), wilds._stopped(land)
-        assert len(plants) == 70 and {one["town"] for one in plants.values()} <= towns.keys()
+        assert len(plants) == (60 if lanes.every(land) else 70) and {one["town"] for one in plants.values()} <= towns.keys()
         assert len(deep) == 40 and not deep.keys() & {one["title"] for one in fresh.kinds(land)["hidden"].books}
         assert all(5 <= len(one["rooms"]) <= 7 and one["whose"] and one["rule"] for one in deep.values())
         springs, places = atlas.read(land, "springs"), groves.every(land)
@@ -4223,3 +4232,66 @@ def test_a_visit_leaves_a_ruin_and_news_over_the_border(play, monkeypatch, tmp_p
     assert roads.there(again.world, "empire", road)["state"] == "ruin" and not scene.people()
     other = scene.actor | {"region": "yamato", "place": again.world.named(mortal.region("yamato")["start"], "place")["id"]}
     assert any(town in row["text"] for row in again.world.news(other, 60))
+
+
+def test_the_night_road_and_a_hidden_haven(play, monkeypatch):
+    monkeypatch.setattr(gm, "ENOUGH", 99)
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
+    who, world = play.born(land="ocean"), play.game.world
+    view = lambda: play.game.view(who["party"], who["player"])
+    start = view()
+    assert start["you"]["coin"] == 0 and len(start["you"]["items"]) == 2
+    assert not any(town["title"] == "Fan Bay" for town in start["cities"])
+    seen = play.act(who, "The boat goes out.", "TIME | 1 minute", kind="climb")
+    assert seen["hour"] == 18
+    for n in range(trial.EVENTS):
+        seen = play.act(who, "The turn.", "The next mark.", "TIME | 1 minute", text="I pull on the oar.")
+    assert seen["hour"] == 5 and seen["you"]["trial"] == "weighing"
+    seen = play.ways(who, "Way of Air | You did it.\nWay of Water | You did it.")
+    seen = play.act(who, "You wake.", "TIME | 1 hour", kind="vow", text=vow(seen, "Way of Air", seen["offer"]["ways"][0]["paths"][0], "option_a"))
+    assert "Net Haven" in {row["name"] for row in seen["lanes"]}
+    with world.saving():
+        world.change(who["player"], data=world.thing(who["player"])["data"] | {"coin": 10000})
+    sail = lambda title: play.act(who, "A sail.", "TIME | 1 minute", kind="travel", text=title)
+    seen = sail("Kindly Bay")
+    coin = seen["you"]["coin"]
+    seen = play.act(who, "Lei Su shows you Fan Bay and hands over the boat.", "TIME | 5 minutes\nITEM | skiff | a prize | you", text="I collect the boat I won.")
+    bay = lambda: next(town for town in view()["cities"] if town["title"] == "Fan Bay")
+    assert all(way["blocked"] for way in bay()["ways"])
+    seen = play.act(who, "She sings it twice.", "TIME | 5 minutes\nLANE | Fan Bay | you | pilot", text="I give Lei Su ninety gold taels and a place on the return boat.")
+    assert seen["you"]["coin"] == coin - 9000 and [way["how"] for way in bay()["ways"] if not way["blocked"]] == [atlas.BOAT]
+    assert {row["name"]: row["about"] for row in seen["lanes"]}["Fan Bay"] == lanes.every("ocean")["Fan Bay"]["Road"]
+    for title, deed in (("Fan Bay", "I enter the fifth gap."), ("Net Haven", "I turn at the green sand.")):
+        assert sail(title + atlas.BOAT)["stays"]
+        seen = play.act(who, "SAFE", "A beach.", "TIME | 1 minute", text=deed)
+        assert next(town["title"] for town in seen["cities"] if town["here"]) == title
+    assert seen["you"]["coin"] == coin - 9000
+
+
+def test_what_is_told_of_a_town_happens_there(play):
+    who, world = play.born(land="ocean"), play.game.world
+    scene, home = gm.Scene(world, who["party"], who["player"]), "Net Haven"
+    found = [hidden.new(scene)["by"] for _ in range(30)]
+    assert all(atlas.fits("ocean", by, {home}) for by in found) and any(home in by for by in found)
+    met = [pace.drawn(world, "ocean", "Ro", "Lin", "The road", near={"Sternfield"})["text"] for _ in range(60)]
+    assert all(atlas.fits("ocean", text, {"Sternfield"}) for text in met) and any("Sternfield" in text for text in met)
+    assert not any("ditch" in text or "crossroads" in text for text in met)
+
+
+def test_the_southern_ocean_opens_in_an_older_world(play, monkeypatch, tmp_path):
+    folder = tmp_path / "before"
+    folder.mkdir()
+    with monkeypatch.context() as old:
+        old.setattr(mortal, "LANDS", tuple(key for key in mortal.LANDS if key != "ocean"))
+        play.game = table.Table(folder, Sheets(folder))
+        begun()
+        who, world = disciple(play)
+        assert not world.named("Net Haven", "place") and world.setting("lived ocean") is None
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    play.game = table.Table(folder, world.bodies)
+    begun()
+    assert play.game.world.setting("lived ocean") == world.now // gm.DAY
+    for land, to in (("empire", "ocean"), ("ocean", "empire")):
+        seen = play.act(who, "Land ahead.", "TIME | 1 minute", "The voyage.", kind="cross", text=mortal.region(land)["crossings"][to]["title"])
+        assert seen["region"]["key"] == to and seen["place"]["name"] == mortal.region(to)["start"]
+    assert seen["you"]["trial"] == "disciple"

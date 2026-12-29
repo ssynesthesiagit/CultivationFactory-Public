@@ -2,9 +2,7 @@
 
 Order: armour or shield profile -> Primary Material -> finished
 grade (Refinement Bonus to AC, enhancement capacity) -> enhancements -> final
-entry.  The server sets the finished grade from what the treasure budget leaves
-after the signature weapon; only one treasure may sit at the Realm's signature
-grade (draft §4), so armour stays below it when the weapon already holds it.
+entry.  The finished grade is what the treasure budget of the level leaves after the weapon.
 The profile must be one the character's Path equips: armour no heavier than
 the Path kit's printed armour, and a shield only where the Path kit prints one.
 """
@@ -23,8 +21,6 @@ from app.core import FoundryError
 
 APP_ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "authority/Tianxia_Treasure_Armor_Authority_R1.json"
-# Share of what the weapon leaves that the armour may take.
-ARMOR_BUDGET_SHARE = 0.6
 CATEGORY_ORDER = ("light", "medium", "heavy")
 
 
@@ -62,24 +58,13 @@ def _matches(chassis: Mapping[str, Any], predicates: Sequence[str]) -> bool:
 
 
 def armor_grade(target_cl: int, background_id: str) -> dict[str, Any] | None:
-    """The finished grade for this character's armour, or None when nothing is affordable."""
-    from factory_authoring.treasure_weapons import weapon_grade
+    """The finished grade of this character's armour: what the budget of their level still buys beside the weapon, or None."""
+    from factory_authoring.treasure_weapons import affordable_grade, weapon_grade
 
     weapon = weapon_grade(target_cl, background_id)
-    if weapon is None:
-        return None
     data = authority()
-    order = data["grade_order"]
-    allowed = order[: order.index(weapon["realm_cap"]) + 1]
-    if weapon["grade"] == weapon["realm_cap"]:
-        allowed = allowed[:-1]
-    remaining = weapon["budget_gt"] - weapon["appraisal_gt"]
-    affordable = [grade for grade in allowed if data["grades"][grade]["appraisal_gt"] <= remaining * ARMOR_BUDGET_SHARE]
-    if not affordable:
-        return None
-    grade = affordable[-1]
-    return {"grade": grade, "realm_cap": weapon["realm_cap"], "budget_gt": weapon["budget_gt"],
-            "weapon_value_gt": weapon["appraisal_gt"], **data["grades"][grade]}
+    grade = affordable_grade(data, weapon["realm_cap"], weapon["baseline_gt"] - weapon["appraisal_gt"])
+    return {"grade": grade, **data["grades"][grade]} if grade else None
 
 
 def chassis_options(path_id: str) -> list[dict[str, Any]]:

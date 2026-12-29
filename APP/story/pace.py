@@ -122,7 +122,7 @@ BETWEEN = "{deal} Now one of the two turns to {name}, who can take a side, or a 
 OWED = "the time is up for a promise. {promise}. {who} has come about it, and they {how}."
 LATER = {2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}  # days
 
-BELL = """That matter is over. The night goes by in a sentence. Then the {gate}, a little before dawn, where {name} stands among the others who have come for the trial, {trial}. {about} Show them in two or three sentences, and one of them close up, who says something to {name} that shows what they would do to get through: {other}. Then the bell is struck, and the first ones start. 90 to 130 words, in short paragraphs. {name} is "you" and has not moved yet; stop there."""
+BELL = """That matter is over. The time passes in a sentence. Then the {gate}, a little before {bell}, where {name} stands among the others who have come for the trial, {trial}. {about} Show them in two or three sentences, and one of them close up, who says something to {name} that shows what they would do to get through: {other}. Then the bell is struck, and the first ones start. 90 to 130 words, in short paragraphs. {name} is "you" and has not moved yet; stop there."""
 LAST = """That is over as well. The others have gone ahead, and it is quiet. Whoever keeps the {gate} has a hand on it and asks {name}, before everybody who is still there: now, or tomorrow with the next ones? 60 to 80 words, in one paragraph. Stop before {name}, who is "you", answers."""
 ANSWERS = """It is {name}'s turn now, whose player reads this too: "I" is {name} in all four lines. {asker} has just turned to {name}: "{words}" Every line is what {name} says or does back to {asker} about just that, and says it outright: the truth, a lie, a refusal, a price for it, or a hand on their arm."""
 OFFER = "The bell has been struck. The first line, whatever it is called, is that they begin the trial, {is_}, and it says so."
@@ -235,13 +235,16 @@ def _turn(scene, words: str) -> str:
 
 # From one matter to the next
 
-def drawn(world, key: str, name: str, who: str, *parts: str, way: str = "", town: str = "") -> dict:
-    """A matter from one of these parts that has not happened in any world yet, and what is behind it."""
+def drawn(world, key: str, name: str, who: str, *parts: str, way: str = "", town: str = "", near: set | None = None) -> dict:
+    """A matter from one of these parts that has not happened in any world yet, and what is behind it. One that is told of a town happens ``near`` it."""
     local = cities.get(key.partition("/")[0], town).get("matters")
     if local and hidden.falls(1 / 2) and (text := world.fresh.unheard(list(local))):
         part, ways = "A town", local[text]
     else:
-        part, text, ways = world.fresh.take(key, mortal.chance.choice([row[0] for row in book.matters(key) if row[0] in parts]))
+        if key.partition("/")[0] == "ocean" and "The road" in parts:
+            parts += ("The wild",)  # between two harbours there is nothing but the sea
+        fits = lambda row: near is None or row[0] not in ("A town", "The road", "The wild") or atlas.fits(key.partition("/")[0], row[1], near)
+        part, text, ways = world.fresh.take(key, mortal.chance.choice([row[0] for row in book.matters(key) if row[0] in parts and fits(row)]), fits)
     told, behind = (words.format(who=who, name=name, way=way) for words in (text, mortal.chance.choice(ways)))
     return {"text": told[0].upper() + told[1:], "own": part == PAST, "behind": behind}
 
@@ -310,13 +313,18 @@ def sets_out(scene) -> dict:
     return {"order": REMEMBERS.format(name=scene.actor["name"]), "onward": True}
 
 
+def hour(scene):
+    return "dusk" if scene.land["trial"]["stages"][0]["hour"] == "dusk" else "dawn"
+
+
 def bell(scene) -> dict:
-    """The way to the dawn of the trial: the others who take it, and then the last chance to join them."""
+    """The way to the bell of the trial: the others who take it, and then the last chance to join them."""
     now, name, gate = scene.world.now, scene.actor["name"], scene.world.named(scene.land["gate"], "place")
-    if scene.place["id"] == gate["id"] and now % DAY // HOUR == 5:
-        return {"at": now + HOUR, "night": False, "place": gate, "head": "", "ask": LAST.format(name=name, gate=gate["name"])}
-    at = now - now % DAY + 5 * HOUR
-    return {"at": at + DAY * (at <= now), "night": True, "place": gate, "head": f"◇ At dawn, {gate['name']}", "ask": BELL.format(name=name, gate=gate["name"], about=gate["about"], trial=scene.land["trial"]["is"], other=mortal.chance.choice(scene.strangers()))}
+    start = 18 if hour(scene) == "dusk" else 5
+    if scene.place["id"] == gate["id"] and now % DAY // HOUR == start:
+        return {"at": now + HOUR, "night": False, "place": gate, "head": "", "ask": LAST.format(name=name, gate=gate["name"].removeprefix("The "))}
+    at = now - now % DAY + start * HOUR
+    return {"at": at + DAY * (at <= now), "night": at <= now or start == 5, "place": gate, "head": f"◇ At {hour(scene)}, {gate['name']}", "ask": BELL.format(bell=hour(scene), name=name, gate=gate["name"].removeprefix("The "), about=gate["about"], trial=scene.land["trial"]["is"], other=mortal.chance.choice(scene.strangers()))}
 
 
 def _when(scene) -> tuple[int, str]:
@@ -380,16 +388,17 @@ def _matter(scene, told: str, at: int) -> tuple[str, dict, dict]:
     called = who["name"] if who else new.partition(",")[0]
     here = "The wild" if atlas.where(scene).get("wild") else "The road" if scene.out else "The sect" if world.thing(world.town(scene.place["id"]))["name"] == scene.land["sect"] else "A town"
     place = city.get("name", "")
-    parts = (here,) if scene.out else ("Anywhere", PAST, here)
+    past = () if scene.land["key"] == "ocean" != one["data"]["region"] else (PAST,)  # what comes back at sea goes back to the wreck, and whoever came on a ship has none behind them
+    parts = (here,) if scene.out else ("Anywhere", *past, here)
     if not promise and not first and hidden.falls(UNASKED):  # the same matter, with somebody else in the character's place
         other = next(row for row in scene.strangers() if row.partition(",")[0] != called).rpartition(", ")[0]
         whom = other.partition(",")[0]
-        more = hidden.falls(ECHOES) and _echo(scene, called, whom) or drawn(world, scene.land["house"], whom, called, *([here] if scene.out else ["Anywhere", here]), town=place)
+        more = hidden.falls(ECHOES) and _echo(scene, called, whom) or drawn(world, scene.land["house"], whom, called, *([here] if scene.out else ["Anywhere", here]), town=place, near=atlas.near(scene))
         people = [scene.person(who, True) if who else f"- {new}", f"- {other}"]
         return SEEN.format(name=name, matter=more["text"], who=called, other=whom, behind=more["behind"], record="\n".join(people)), who and world.thing(who["place"]) or spot, {**more, "unasked": True, **({"who": who["id"]} if who else {})}
     others = [each for each in there if who and each["id"] != who["id"]]
     deal = not promise and not first and others and dice.random() < 1 / 3
-    more = first[1] if first else {} if promise or deal else drawn(world, scene.land["house"], name, called, *parts, town=place)
+    more = first[1] if first else {} if promise or deal else drawn(world, scene.land["house"], name, called, *parts, town=place, near=atlas.near(scene))
     wants = lambda how: WANTS.format(matter=more["text"], who=called, how=how, whose=(OWN if more["own"] else NEW).format(name=name))
     did = mind.toward(scene, who)
     how, level = mind.HOW[did], fight.level(who) if who else dice.choices(*danger.FORCED)[0]
@@ -460,4 +469,4 @@ def left(scene, kind: str, told: dict, leapt: bool, comes: str) -> int:
 
 def rung(scene) -> bool:
     """Whether the bell of the trial has been struck, and the character stands before the gate."""
-    return scene.rank == "waiting" and scene.place["name"] == scene.land["gate"] and scene.world.now % DAY // HOUR in (5, 6)
+    return scene.rank == "waiting" and scene.place["name"] == scene.land["gate"] and scene.world.now % DAY // HOUR in ((18, 19) if hour(scene) == "dusk" else (5, 6))

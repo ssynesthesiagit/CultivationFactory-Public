@@ -40,7 +40,7 @@ It goes wherever there is something to eat, through a fence, a door or somebody.
 It sees badly, and gets up on its hind legs to find out what stands before it. That is the moment for a spear, and also the one to talk quietly and walk backwards.
 - brown_bear | a brown bear | wood height water | empire yamato steppe ladder
 - black_bear | a black bear with a white collar | wood height | empire yamato ladder jambudvipa
-- polar_bear | a white bear | snow sea | steppe ladder
+- polar_bear | a white bear | snow sea | steppe ladder ocean
 - sun_bear | a small bear with a yellow bib | wood | jambudvipa
 - giant_panda | a bear in black and white | wood height | empire ladder
 
@@ -51,7 +51,7 @@ It is never where the hole is that one has found. There is always a second one, 
 - giant_weasel | a weasel as long as a grown person | wood open | empire yamato steppe ladder
 - badger | a badger | wood open | empire yamato steppe
 - weasel | a weasel | wood open stone | empire yamato steppe ladder
-- otter | an otter | water sea | empire yamato jambudvipa
+- otter | an otter | water sea | empire yamato jambudvipa ocean
 - mongoose | a mongoose | open stone | jambudvipa
 
 ## tusk p
@@ -115,7 +115,7 @@ It is slow on a cold morning and for days after it has eaten, and it strikes no 
 It lies there like a log for as long as it takes, and then for twenty steps it is faster than a horse.
 It goes for what moves and does not see what stands still. All its strength is in shutting its mouth: a belt keeps it shut.
 - crocodile | a crocodile | water | jambudvipa empire
-- giant_crocodile | a crocodile as long as a ferry | water sea | jambudvipa
+- giant_crocodile | a crocodile as long as a ferry | water sea | jambudvipa ocean
 - giant_lizard | a lizard as long as a cart | stone sand wood | jambudvipa ladder
 - allosaurus | a lizard that runs on its hind legs | open stone wood | jambudvipa
 - tyrannosaurus_rex | a lizard on two legs, with a head as big as a cart | wood stone | jambudvipa
@@ -132,28 +132,28 @@ It swallows whatever is smaller than its mouth, and nothing with a pole across i
 ## shell p
 It bites what comes before its beak and pulls the rest in after it. It has time.
 Below it is soft, and once it lies on its back it needs somebody else to get up.
-- archelon | a turtle with a back like a raft | sea | jambudvipa empire yamato
-- giant_crab | a crab as big as a table | sea water | empire yamato jambudvipa ladder
+- archelon | a turtle with a back like a raft | sea | jambudvipa empire yamato ocean
+- giant_crab | a crab as big as a table | sea water | empire yamato jambudvipa ladder ocean
 - softshell_turtle | a turtle | water | empire yamato jambudvipa
 - tortoise | a tortoise | open stone sand | jambudvipa empire steppe
-- crab | a crab | sea water | empire yamato jambudvipa ladder
+- crab | a crab | sea water | empire yamato jambudvipa ladder ocean
 - pangolin | a pangolin | wood | empire jambudvipa
 
 ## fish m
 It comes from below, and it comes back for whoever is bleeding.
 In water that reaches to the knee it is a big fish and nothing more, and it has to come that far for what it wants.
-- hunter_shark | a grey shark | sea | empire yamato jambudvipa ladder
-- reef_shark | a shark | sea | empire yamato jambudvipa ladder
-- giant_shark | a shark that ferries go round | sea | empire yamato jambudvipa
-- killer_whale | a whale in black and white | sea | yamato empire
+- hunter_shark | a grey shark | sea | empire yamato jambudvipa ladder ocean
+- reef_shark | a shark | sea | empire yamato jambudvipa ladder ocean
+- giant_shark | a shark that ferries go round | sea | empire yamato jambudvipa ocean
+- killer_whale | a whale in black and white | sea | yamato empire ocean
 - river_dolphin | a white dolphin | water | empire jambudvipa
 - sturgeon | a sturgeon as long as a punt | water | empire steppe yamato
-- giant_octopus | an octopus that takes oars | sea | empire yamato jambudvipa ladder
-- giant_seahorse | a sea horse that one could ride | sea | yamato jambudvipa
-- plesiosaurus | a thing with a long neck and four oars | sea water | jambudvipa ladder
+- giant_octopus | an octopus that takes oars | sea | empire yamato jambudvipa ladder ocean
+- giant_seahorse | a sea horse that one could ride | sea | yamato jambudvipa ocean
+- plesiosaurus | a thing with a long neck and four oars | sea water | jambudvipa ladder ocean
 - carp | a carp | water | empire yamato
-- octopus | an octopus | sea | empire yamato jambudvipa ladder
-- river_eel | an eel | water sea | empire yamato jambudvipa
+- octopus | an octopus | sea | empire yamato jambudvipa ladder ocean
+- river_eel | an eel | water sea | empire yamato jambudvipa ocean
 
 ## wing m
 It comes out of the sun, takes what it can lift, and drops from high up what it cannot eat whole.
@@ -162,14 +162,14 @@ It has to come down for what it wants. Between branches or under a net it does n
 - giant_owl | an owl as tall as a woman | wood | empire yamato ladder steppe
 - giant_vulture | a vulture with a neck like a rope | stone sand height | jambudvipa steppe
 - giant_bat | a bat with the wings of a kite | stone wood | all
-- pteranodon | a thing with wings of leather and no feathers | sea stone height | jambudvipa
+- pteranodon | a thing with wings of leather and no feathers | sea stone height | jambudvipa ocean
 - eagle | an eagle | height open | all
 - owl | an owl | wood | all
 - raven | a raven | stone height wood | all
 - hawk | a hawk | open height | all
 - crane | a crane | water open | empire yamato steppe
 - heron | a heron | water | all
-- cormorant | a cormorant with a fisher's ring round its neck | water sea | empire yamato
+- cormorant | a cormorant with a fisher's ring round its neck | water sea | empire yamato ocean
 - goose | a goose | water open | all
 - rooster | a rooster | open | all
 - magpie | a magpie | open wood | empire yamato steppe
@@ -228,7 +228,7 @@ There is nothing in it that one could hit. Smoke parts it, fire turns it, and a 
 - lion_guardian | a stone lion that breathes | stone | empire jambudvipa
 - phoenix | a five-coloured bird, too hot to look at for long | height wood | empire jambudvipa
 - vermilion_bird | a red bird with a train of fire | open water | empire jambudvipa
-- great_peng | a great bird, under whose wing a village would find room | sea height | empire yamato steppe
+- great_peng | a great bird, under whose wing a village would find room | sea height | empire yamato steppe ocean
 - golden_crow | a crow with three legs that gives light | height open sand | empire yamato jambudvipa
 - thunder_roc | an eagle with a storm between its feathers | height open | steppe ladder jambudvipa
 - stone_monkey | a small stone monkey that weighs as much as a house | stone height | empire jambudvipa
@@ -242,10 +242,10 @@ There is nothing in it that one could hit. Smoke parts it, fire turns it, and a 
 - great_scorpion | a scorpion with a wall on its back | sand stone | jambudvipa steppe
 - hundred_legged_centipede | a centipede as long as a bridge | stone wood | empire yamato ladder
 - spirit_silkworm | a silkworm as big as a sheep, spinning | wood | empire
-- kun | a fish that sailors have taken for an island | sea | empire yamato
+- kun | a fish that sailors have taken for an island | sea | empire yamato ocean
 - leviathan | a thing in the sea of which nobody has seen both ends | sea | jambudvipa yamato
 - dragon_carp | a golden carp with the beginnings of horns | water | empire yamato
-- great_spirit_crab | a crab with a reef on its back | sea | empire jambudvipa yamato
+- great_spirit_crab | a crab with a reef on its back | sea | empire jambudvipa yamato ocean
 
 # Odd
 - with one eye gone white

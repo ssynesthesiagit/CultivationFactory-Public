@@ -220,3 +220,24 @@ whoever else lives in that land.
 - once the habit of sweeping one particular step, who sweeps whichever step there is
 - once the drum of a fire watch, who sleeps badly in dry weather
 - once a puppet that took three people to move, who is not used yet to turning the head without asking
+
+# ocean
+## 16 | Naga | naga {who}
+- keeps the scales that carry the family names under a linen wrap
+- coils a wet tail under the bench while both hands mend a net
+- comes up beside the boat and takes human shape to climb in
+## 18 | Half-Spirit | half-spirit {who}
+- a single folded wing keeps the spray off the baby
+- sees a second sun where a spring wells up through salt water
+- leaves the first fish under a rock for a grandmother who lives there
+## 4 | Yao | yao {who}
+- the mouth of a ray opens and closes under the chin
+- a row of little claws buttons the shirt from inside
+
+# underbank
+## 58 | Naga | naga {who}
+- has taken human shape for the visit and must come up for air
+- holds fast to a piling with the tail while working overhead
+## 30 | Half-Spirit | half-spirit {who}
+- has a second pair of eyes that open only under water
+- waits for a mussel on the wrist to taste each cup first

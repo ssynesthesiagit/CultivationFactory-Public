@@ -15,7 +15,7 @@ from math import ceil, cos, dist, pi, sin
 from random import Random
 import re
 
-from . import houses, mortal
+from . import houses, lanes, mortal
 from .world import DAY, listed, tale
 
 KM, ROAD = 8.05, 1.3  # so many kilometres is a pixel of the painting of all Tianxia, by the bar of miles on it, and so much longer than the line is the road
@@ -34,7 +34,14 @@ WAYS = {
     CARAVAN: ("With a caravan", r"caravan", lambda far: ceil(days(far) * 5 / 4), 1.5, .25, 1),
     WALKS: ("On foot", r"walk\w*|hik\w*|trek\w*|trudg\w*|(on|by) foot", lambda far: days(far, FOOT), 0, 1, 1),
     "": ("Riding", r"ride|riding", lambda far: days(far), 1, 1, 1)}
+BOAT, CONVOY, OPEN = ", in our own boat", ", in convoy", ", over open water"
+SEA = {
+    OPEN: ("Over open water", r"open (water|sea)|off (the )?sea road|straight across", lambda far: days(far / ROAD, 48), 0, 4, 7),
+    CONVOY: ("In convoy", r"convoy|escort", lambda far: days(far, 72), 2, .2, 1),
+    BOAT: ("In your own boat", r"(my|our|own|small|the) (little )?boat|row|at the oar|by (the )?verse", lambda far: days(far, 48), 0, 1, 1),
+    "": ("Aboard a ship", r"ship|sail|passage", lambda far: days(far), 1, 1, 1)}
 CAMP = "{town} is a camp, with everything that is in it. Every fifteen days it strikes its tents at dawn, and within a few days it stands on fresh ground with everybody beside the same neighbour as before; {last}. It has come to its {quarter} grounds now. {text}"
+DRIFT = "{town} floats. It follows the same circuit each year. It shifts moorings every fifteen days and {last}. {text}"
 RULES = "It is ruled by the {house}, {kind}, and at their head stands {head}, {rung}. {how}"
 
 
@@ -123,21 +130,31 @@ def plants(region: str) -> dict[str, dict]:
 
 def beside(region: str, at: list, dice, span: tuple[int, int], out: bool = False, away: bool = False) -> list:
     """A spot so many kilometres outside a town, on the way to one of the next towns, where there is sure to be land, or ``out`` along the coast."""
-    size, scale = (mortal.region(region)["map"][key] for key in ("size", "scale"))
+    size = mortal.region(region)["map"]["size"]
     far = lambda other: way(region, other, at)
     other = dice.choice(sorted((one["at"] for one in read(region, "cities").values() if far(one["at"])), key=far)[:3])
     part = dice.uniform(*span) / far(other)
     part = -part if away else min(1 / 2, part) * (-1 / 2 if out else 1)
     turn = dice.uniform(-pi / 8, pi / 8)
     across, down = ((other[side] - at[side]) * size[side] * part for side in (0, 1))
-    spot = (at[0] + (across * cos(turn) - down * sin(turn)) / size[0], at[1] + (across * sin(turn) + down * cos(turn)) / size[1])
+    # On a small chart, turn along the edge rather than shorten the way into forbidden country.
+    for step in range(16):
+        angle = turn + step * pi / 8
+        spot = (at[0] + (across * cos(angle) - down * sin(angle)) / size[0], at[1] + (across * sin(angle) + down * cos(angle)) / size[1])
+        if not away or not lanes.every(region) or all(2 <= value <= 98 for value in spot):
+            break
     return [round(min(98, max(2, one)), 1) for one in spot]
 
 
 def way(region: str, at: list, start: list | None = None) -> float:
     """How many kilometres of road it is, from the land's home town if nothing else is said."""
     sheet = mortal.region(region)["map"]
-    return _road(at, start or sheet["home"], sheet["size"]) / sheet["scale"]
+    return _road(at, start or sheet["home"], sheet["size"]) / scale(region)
+
+
+def scale(region: str) -> float:
+    """How much larger the land's own map is than the land on the painting of all Tianxia."""
+    return mortal.region(region)["map"]["scale"]
 
 
 def over(one: str, other: str) -> float:
@@ -157,8 +174,10 @@ def label(many: int) -> str:
     return "a day" if many == 1 else f"{many} days"
 
 
-def long(far: float) -> str:
-    """The days for whoever rides, and for whoever walks."""
+def long(far: float, region: str = "") -> str:
+    """The days by the ordinary ways in this land."""
+    if region == "ocean" and far:
+        return f"{label(days(far))} by ship, {label(days(far, 48))} in a small boat"
     return "right here" if not far else f"{label(days(far))} for whoever pays for horses and boats, {days(far, FOOT)} on foot"
 
 
@@ -205,30 +224,53 @@ def spot(scene) -> list:
     return stands(where(scene).get("at") or scene.land["map"]["home"], scene.world.now)
 
 
+@lru_cache(maxsize=None)
+def _titles(region: str):
+    return re.compile(rf"\b(?:{'|'.join(map(re.escape, towns(region)))})\b")
+
+
+def fits(region: str, text: str, near: set[str]) -> bool:
+    """Whether something told of a spot can be there: it names no town, or one that is ``near``."""
+    named = set(_titles(region).findall(text))
+    return not named or bool(named & near)
+
+
+def near(scene, at: list | None = None) -> set[str]:
+    """The town they are in, or on the road every town less than a day's walk or half a day's sail from there."""
+    if not at and not scene.out:
+        return {where(scene).get("title") or scene.land["map"]["town"]}
+    key, at = scene.land["key"], at or spot(scene)
+    return {title for title, town in towns(key).items() if way(key, at, stands(town["at"], scene.world.now)) <= RIDE / 2}
+
+
 def camp(scene) -> str:
     """What the game master is told in a town that goes from place to place: since when it stands here, and what these grounds are."""
     town, day = where(scene) or seats(scene.land["key"]).get(scene.land["map"]["town"], {}), scene.world.now // DAY
     if not town.get("grounds"):
         return ""
     quarter = day // SEASON % YEAR // (YEAR // 4)
-    return CAMP.format(town=town["title"], last=f"the last time was {label(day % SEASON)} ago" if day % SEASON else "today is such a day",
+    return (DRIFT if scene.land["key"] == "ocean" else CAMP).format(town=town["title"], last=f"the last time was {label(day % SEASON)} ago" if day % SEASON else "today is such a day",
                        quarter=("spring", "summer", "autumn", "winter")[quarter], text=dict(zip((3, 0, 1, 2), town["grounds"].split(" | ")))[quarter])
 
 def away(scene, one: dict) -> float:
     return way(scene.land["key"], stands(one["at"], scene.world.now), spot(scene))
 
 
-def walks(words: str) -> str:
-    return next((how for how, (_, said, *_) in WAYS.items() if re.search(rf"\b({said})\b", words.lower())), "")
+def ways(region: str) -> dict:
+    return SEA if region == "ocean" else WAYS
+
+
+def walks(words: str, region: str = "") -> str:
+    return next((how for how, (_, said, *_) in ways(region).items() if re.search(rf"\b({said})\b", words.lower())), "")
 
 
 def how(title: str) -> tuple[str, str]:
-    way = next(word for word in WAYS if title.endswith(word))
+    way = next((word for word in (*WAYS, *SEA) if word and title.endswith(word)), "")
     return title.removesuffix(way), way
 
 
 def passage(far: float, how: str, ways: int = 1) -> tuple[int, int]:
-    _, _, takes, price, *_ = WAYS[how]
+    _, _, takes, price, *_ = (SEA if how in SEA else WAYS)[how]
     return takes(far), int(FARE * ways * days(far) * price)
 
 
@@ -236,7 +278,7 @@ def told(scene, one: dict, ways: int = 1) -> dict:
     """For the map: how long it takes to one of the places, and what it costs to ride there, or there and back."""
     far = away(scene, one)
     fare = FARE * ways * days(far)
-    return {"days": days(far), "walk": days(far, FOOT), "fare": mortal.coins(fare), "poor": any(each["data"]["coin"] < fare for each in scene.living)}
+    return {"days": days(far), "walk": days(far, 48 if scene.land["key"] == "ocean" else FOOT), "fare": mortal.coins(fare), "poor": any(each["data"]["coin"] < fare for each in scene.living)}
 
 
 def sets_out(scene, marks: list[dict], one: dict, how: str, ways: int = 1) -> tuple[int, str, str]:
@@ -244,6 +286,13 @@ def sets_out(scene, marks: list[dict], one: dict, how: str, ways: int = 1) -> tu
     far, land = away(scene, one), scene.land["map"]
     many, fare = passage(far, how, ways)
     poor = [each for each in scene.living if each["data"]["coin"] < fare]
+    if scene.land["key"] == "ocean":
+        if how in (OPEN, BOAT):
+            return many, SEA[how][0].lower().replace("your", "their"), "They took the oars themselves."
+        for each in scene.living:
+            if each not in poor:
+                scene.on_coin(marks, each["name"], f"-{fare} CC", "for the passage")
+        return many, SEA[how][0].lower(), f"{listed(poor)} worked for the fare: {land['works']}." if poor else "The fare is paid."
     if how == ACROSS:
         return many, "straight through the wild", "They went on foot and kept off the road."
     if not fare or poor:
@@ -260,6 +309,8 @@ def sets_out(scene, marks: list[dict], one: dict, how: str, ways: int = 1) -> tu
 def nearest(scene, every: dict[str, dict], many: int) -> str:
     """The names of so many of them, with the days of whoever rides and of whoever walks, for the game master."""
     rows = sorted((away(scene, one), title) for title, one in every.items() if one is not here(scene))
+    if scene.land["key"] == "ocean":
+        return ", ".join(f"{title} ({long(far, 'ocean')})" for far, title in rows[:many])
     return ", ".join(f"{title} ({f'{days(far)} or {days(far, FOOT)}' if far else 'right here'})" for far, title in rows[:many])
 
 
@@ -277,17 +328,22 @@ def lost(scene, title: str) -> str:
 def known(scene, every: dict[str, dict], ways: int = 1) -> list[dict]:
     """Those of the places that the character knows of, with the days it takes to get there. Of the largest houses everybody has heard."""
     charted, been, world = scene.land["key"] in maps(scene), scene.actor["data"].get("been", []), scene.world
-    heard = "" if charted else " ".join(row["text"] for row in world.rows(f"SELECT text FROM line WHERE {tale(scene.actor)} AND kind='gm'")).lower()
+    routes = lanes.every(scene.land["key"])
+    heard = "" if charted and not routes else " ".join(row["text"] for row in world.rows(f"SELECT text FROM line WHERE {tale(scene.actor)} AND kind='gm'")).lower()
     rows = [one | told(scene, one, ways) for one in every.values()]
     told_of = lambda one: any(re.search(rf"\b{re.escape(name.lower())}\b", heard) for name in (one["title"], one.get("sect", one["title"])))
-    return [one for one in rows if charted or one["title"] in been or one["days"] <= NEAR or "teaches" in one or one.get("size") in ("great", "vast") or told_of(one)]
+    def known_here(one):
+        if routes.get(one["title"], {}).get("Hidden"):
+            return one["title"] in been or lanes.guide(scene, one["title"]) or re.search(rf"\b{re.escape(one['title'].lower())}\b", heard)
+        return charted or one["title"] in been or one["days"] <= NEAR or "teaches" in one or one.get("size") in ("great", "vast") or told_of(one)
+    return [one for one in rows if known_here(one)]
 
 
 def pages(region: str) -> list[tuple[str, str]]:
     """The places as pages of the world book, for whoever asks about one."""
     sheet = mortal.region(region)["map"]
     home = "the winter grounds of " * (len(sheet["home"]) > 2) + sheet["town"]
-    far = lambda one: f"From {home} {'to its own ' * (len(one['at']) > 2)}it is {long(way(region, one['at']))}, {one['by']}."
+    far = lambda one: f"From {home} {'to its own ' * (len(one['at']) > 2)}it is {long(way(region, one['at']), region)}, {one['by']}."
 
     def seat(town: dict) -> str:
         """What everybody knows of the house that a town lives by."""
