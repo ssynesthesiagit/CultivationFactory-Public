@@ -198,7 +198,7 @@ def _today(world, land):
     if world.country.get("stamp") != (land, world.db.total_changes):
         now, crews = world.now, world.setting("crews", {})
         ruins = set(world.setting("ruins", []))
-        towns = [(name, atlas.stands(one["at"], now)) for name, one in atlas.towns(land).items() if name not in ruins]
+        towns = [(name, atlas.position(world, one, now)) for name, one in atlas.towns(land).items() if name not in ruins]
         threats = [one for one in bands.every(land).values() if one["force"] and (one["title"] not in crews or crews[one["title"]]["boss"])]
         threats += [one for one in beasts.every(world, land).values() if "friend" not in one and not beasts.dead(world, one)]
         kept = {tuple(p["data"]["site"]): p for p in world.things("kind='place' AND region=? AND json_type(data,'$.site')='array'", land)}

@@ -259,3 +259,24 @@ whoever else lives in that land.
 - pale scales under the chin and a little bag of wet clay at the belt
 - a black forked tongue that tastes the wind before a storm
 - copper scales showing between the fingers of a pair of wool mittens
+
+# jungle
+## 14 | Half-Spirit | half-spirit {who}
+- the shadow of a hornbill crosses the plate whenever they stoop to eat
+- their footprints fill with clear water even on a dry board
+
+## 6 | Yao | yao {who}
+- whiskers on either side of a broad nose stir before the river rises
+- new leaves unfold behind their ears in the first rain
+
+## 4 | Naga | naga {who}
+- blue scales show above a collar kept wet with a ladle
+- a coil of tail holds the boat against the landing
+
+## 5 | Vanara | vanara {who}
+- a long tail has a loop of climbing rope round the tip
+- holds a bowl in one foot while shelling peas with both hands
+
+## 2 | Walking Spirit | walking spirit in the body of a {who}
+- frogs fall silent in a moving patch about their feet
+- their elbows show through a mist that smells of split cane

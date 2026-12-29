@@ -13,7 +13,7 @@ import re
 import time
 
 from character_creation import feature_choices
-from combat import aspect_versions, creatures, immortal, portraits, table_advance, table_foundation, table_method
+from combat import aspect_versions, creatures, immortal, manuals, portraits, table_advance, table_foundation, table_method
 from combat.tabletop import TabletopError
 from creation.climb import Climb
 from creation.dice import Dice
@@ -155,6 +155,7 @@ class Bodies:
                 "skills": {row["skill"]: row["bonus"] for row in stats["skills"]}, "method": sheet["method"]["display_name"], "learned": {aspect: proper.count(aspect) for aspect in sorted(have["aspects"])}, "walks": (walks := (tuple(have["paths"]), tuple(held["cultivation_insight_record_ids"]))),
                 "versions": [row for key, version in versions.items() for row in self.state.creation.rules().menus.versions[version["aspect_id"]] if row["id"] == key],
                 "arts": [*_path(sheet), *held["automatic_aspect_component_record_ids"], *learned],
+                "books": {row["id"]: row.get("missing") for row in sheet.get("manuals", ())}, "techniques": arts.techniques(sheet, pools),
                 "own": [own.read(smith, design, walks) for smith, made in [self.smith(one)] for design in made] if have["forged"] else [],
                 "raised": [own.raised(shop, design, walks) for shop in [Workshop(sheet)] for design in high if shop.art(design)] if (high := immortal.designs(sheet)) else [],
                 "insights": [(row["name"], row["text"]) for row in table_advance.normalized(self.table.buttons.get(one["data"]["project"]).get("advancement"))["insights"]],
@@ -281,6 +282,22 @@ class Bodies:
         project = one["data"]["project"]
         self.table.delete_note(project, text) if any(note["id"] == text for note in self.notes(one)) else self.table.add_note(project, text)
 
+    def studies(self, one, book, key="", torn=False):
+        project = one["data"]["project"]
+        saved = table_advance.normalized(self.table.buttons.get(project).get("advancement"))
+        row = next((row for row in saved["manuals"] if row["id"] == book), None)
+        if not row:
+            row = {"id": book, "learned": []}
+            saved["manuals"].append(row)
+            if torn:
+                row["missing"] = manuals.books()[book]["techniques"][-1]["id"]
+        if not torn:
+            row.pop("missing", None)
+        if key:
+            row["learned"].append(key)
+        self.table.buttons.save_advancement(project, saved)
+        one["body"] = self.of(one)
+
     def records(self, one: dict, art: str, book: str) -> None:
         """An art of a Way that is not theirs. They have it exactly as the book gives it."""
         project = one["data"]["project"]
@@ -337,6 +354,7 @@ class Bodies:
         grows, insight = [row["id"] for row in rows.get("rise", ())], walk.menus.insight_rise
         told = lambda key, asked, card="": [{**option, "text": arts.choice(key, option["id"]) or arts.printed(card)} for option in _asks(asked)]
         return {"arts": [arts.art(row["id"], *one["body"]["walks"]) | {"asks": told(row["id"], feature_choices.acquisition_menu(sheet, row["id"]))} for row in rows.get("talent", ())],
+                "study": [row for row in rows.get("study", ()) if row["id"] not in one["body"]["books"].values()],
                 "many": steps["talent"]["needs"] if "talent" in steps else 0,
                 "versions": _versions(rows.get("versions", [])),
                 "schools": self._schools(one, walk, path, rows["subpath"]) if "subpath" in rows else [],
@@ -372,18 +390,20 @@ class Bodies:
                  "text": "\n\n".join(f"{each['display_name']}\n{arts.art(each['canonical_id'])['text']}" for each in level_features(walk.rules, [], [row["id"]], level))}
                 for row in sorted(options, key=suits, reverse=True) if kept[row["id"]]["access"]["tier"] == tier]
 
-    def rise(self, one: dict, path: str, learned: str, school: str = "", insight: str = "", score: str = "", foundation: str = "", versions: str = "", forms: str = "", raised: str = "") -> None:
+    def rise(self, one: dict, path: str, learned: str, school: str = "", insight: str = "", score: str = "", foundation: str = "", versions: str = "", forms: str = "", raised: str = "", study: str = "") -> None:
         """The next level of a path, with what was chosen for it. What the Story has no question for is taken as it suits them."""
         high = [each["design"] for each in self.ahead(one, path)["raised"] if each["name"] == raised] if raised else []
         project, (level, stands), picked = one["data"]["project"], self._next(one, path), [art.partition("=") for art in learned.split()]
         plus = self.state.creation.rules().menus.insight_rise(insight)["amount"] if insight else 2
-        choices = {**stands, "versions": versions.split(), f"talent:{level}": [art for art, _, _ in picked], **{f"pick:{row['feature_id']}": [which] for art, _, which in picked for row in feature_choices.acquisition_menu(self._sheet(project), art)},
+        choices = {**stands, f"study:{level}": study.split(), "versions": versions.split(), f"talent:{level}": [art for art, _, _ in picked], **{f"pick:{row['feature_id']}": [which] for art, _, which in picked for row in feature_choices.acquisition_menu(self._sheet(project), art)},
                    **({f"subpath:{_id(path)}": [school]} if school else {}), **({"foundation": [foundation]} if foundation else {}), **{f"pick:{key}": [which] for key, _, which in (form.partition("=") for form in forms.split())},
                    **({f"rise:{level}": [insight], f"rise_ability:{level}": [f"{score}:{plus}"]} if insight else {f"rise:{level}": [f"{score}:{plus}"]} if score else {})}
         if versions or one["body"]["versions"]:
             rolled = self._climb(project, level, choices, Dice()).new()
             choices.update({slot: picks for slot, picks in rolled.items() if slot.startswith("gift:")})
         self._raise(one, level, choices, high)
+        for _ in study.split():  # each in the place of an art that practice could add
+            arts.counts(one)
 
     def _raise(self, one: dict, level: int, choices: dict[str, list[str]], high: list[dict] | None = None) -> None:
         project = one["data"]["project"]

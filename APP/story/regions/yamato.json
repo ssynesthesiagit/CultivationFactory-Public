@@ -28,7 +28,7 @@
   "known": "They'll harden your skin in the fire until a sword slides off it. Then you owe them for the coal.",
   "creed": "We'll make you strong enough to take a sword stroke on your bare arm. First you'll have to put that arm in the fire. Tomorrow you'll do it again, and the whole family will be there to see how long you last. We'll mark what you owe on your wrist. We paid for the coal. Whatever comes out of that fire belongs to us.",
   "law": "If you break something, own up before we sweep up the day's ash.",
-  "walks": {"Body Refining": 96, "Qi Cultivation": 1, "Spirit Awakening": 3},
+  "walks": {"Body Refining": 96, "Qi Cultivation": 1, "Spirit Awakening": 3, "Chakra": 0},
   "beasts": 6,
   "untaught": ["Qi Cultivation", "Spirit Awakening"],
   "paths": {

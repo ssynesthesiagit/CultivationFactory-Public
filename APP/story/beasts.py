@@ -37,7 +37,7 @@ WAYS = {"water": "along the water, on paths that cattle have made", "sea": "alon
         "open": "over open country, where there is no road", "stone": "by the old quarry road", "sand": "from well to well"}
 FINDS = {"sea": r"sea|harbour|port|ships?|tide|coast|bay", "snow": r"snow|ice|frozen|glacier", "sand": r"sand|desert|dunes?", "water": r"river|lake|canal|marsh|ferry|reeds?", "height": r"mountains?|pass|peaks?|cliffs?|gorge",
          "wood": r"woods?|forest|bamboo|jungle|timber|pines?|cedars?", "stone": r"quarry|ruins?|caves?|mines?|rocks?", "open": r"plains?|fields?|grass|barley|rice|millet|herds?"}  # what a town's page says of the country around it
-LANDS = {"empire": ("wood", "water", "open", "height", "stone"), "yamato": ("wood", "water", "height", "open", "snow"), "jambudvipa": ("wood", "water", "open", "stone", "sand"), "steppe": ("open", "stone", "snow", "height", "water"), "ladder": ("height", "snow", "wood", "stone", "water"), "ocean": ("sea", "sea", "sea", "stone", "sand"), "desert": ("sand", "sand", "stone", "height", "open")}
+LANDS = {"empire": ("wood", "water", "open", "height", "stone"), "yamato": ("wood", "water", "height", "open", "snow"), "jambudvipa": ("wood", "water", "open", "stone", "sand"), "steppe": ("open", "stone", "snow", "height", "water"), "ladder": ("height", "snow", "wood", "stone", "water"), "ocean": ("sea", "sea", "sea", "stone", "sand"), "desert": ("sand", "sand", "stone", "height", "open"), "jungle": ("wood", "water", "wood", "height", "open")}
 LOTS = ((0, 12, "Common", 2.5), (1, 15, "Uncommon", 10), (5, 18, "Rare", 50), (10, 22, "Very Rare", 250), (15, 28, "Legendary", 1000))  # from which level on a Core is of which grade: what it takes to get it out whole, and what it brings. The first is what an ordinary animal leaves
 CLEAN = 5  # by so much more, and it is worth a quarter more
 
@@ -145,6 +145,12 @@ def _size(key: str) -> int:
 def _living(land: str, country: str, among: dict) -> list[str]:
     """Whatever of these is at home in such country there."""
     return [key for key, kind in kinds().items() if key in among and country in kind["needs"].split() and (kind["lands"] == "all" or land in kind["lands"].split())]
+
+
+@lru_cache(maxsize=None)
+def _grounds(land: str) -> list[str]:
+    """The country in this land where animals live that a town would speak of: there is no sea in the desert."""
+    return [country for country in FINDS if any(Fraction(beast.ANIMALS[key]["cr"]) >= Fraction(1, 4) for key in _living(land, country, beast.ANIMALS))]
 
 
 def _own(animal: str) -> dict:
@@ -272,7 +278,7 @@ def _comes(world, land: dict, day: int, old: bool = False, wild: dict | None = N
         else:
             town = dice.choice(list(cities))
             at, page = cities[town]["at"], f"{cities[town]['by']} {cities[town]['about']}"
-        near = [each for each, words in FINDS.items() if re.search(rf"\b({words})\b", page.lower())]
+        near = [each for each in _grounds(key) if re.search(rf"\b({FINDS[each]})\b", page.lower())]
         country = dice.choice(near if near and dice.random() < .6 else LANDS[key])
         build, level = _woken(key, country) if old else _thrown(key, country)
     kind, dragon = kinds()[build["animal"]], build["animal"] in beast.DRAGONS

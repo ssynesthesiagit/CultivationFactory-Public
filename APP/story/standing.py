@@ -14,7 +14,7 @@ import re
 
 from combat import realm_bands
 
-from . import arts, atlas, bands, beasts, book, cargo, caves, cores, dao, days, families, forbidden, forming, groves, heaven, heights, herbs, hidden, inns, insight, manuals, meets, mind, mortal, purse, realm, roads, scars, sect, signs, springs, treasures, trial, veins
+from . import arts, atlas, bands, beasts, book, cargo, caves, cores, dao, days, families, forbidden, forming, groves, heaven, heights, herbs, hidden, inns, insight, jungle, manuals, meets, mind, mortal, purse, realm, roads, scars, sect, signs, springs, treasures, trial, veins
 from .world import DAY, HOUR, clock_label, listed
 
 PASSAGES, SPOILT = 4, 2  # how long an errand is, and the failed rolls that spoil it
@@ -450,6 +450,8 @@ def take(scene, marks: list[dict], title: str) -> str:
     errand, back = open_[title], base(scene)
     kind = _terms(scene, errand, hired)
     town = world.town(world.named(back, "place")["id"])
+    if "at" in errand and jungle.barred(scene, title):
+        return jungle.BACK
     if road := "at" in errand:
         far, by, how = atlas.sets_out(scene, marks, errand, foot, 1 if "breath" in errand else 2) if atlas.away(scene, errand) else (0, "", "")
         place = roads.there(world, scene.land["key"], errand)
@@ -1116,7 +1118,7 @@ def climb(scene, marks: list[dict], chosen: str, ask) -> tuple[dict, str]:
 SITS = 10  # hours of cultivation that a body bears between two nights
 WATCH = 12  # what it is against to sit undisturbed where nobody keeps the door
 CULTIVATES = "({name} {where} and cultivated for {hours}.{back} It is {when}. Write in two or three sentences how the qi gathers in them, in the image of {nature}.{over} Then tell in a few words what has changed around them while they sat.)"
-BROKEN = "({name} sat down to cultivate at {place}, where nobody keeps watch. After {hours} something or somebody came too near, the breath broke off, and nothing has come of it. It is {when}. Show who or what it is, out of what lives or goes about there, close and concrete, and stop before {name} decides anything.)"
+BROKEN = "({name} {started} at {place}, where nobody keeps watch. After {hours} something or somebody came too near, the breath broke off, and nothing has come of it. It is {when}. Show who or what it is, out of what lives or goes about there, close and concrete, and stop before {name} decides anything.)"
 
 
 def left(one: dict) -> int:
@@ -1149,8 +1151,10 @@ def breath(scene, one, chamber=False, grove=False, path="", hours=0, marks=None)
         if not veins.admitted(scene, one, site):
             return level * (hours or 1), 0, False
     else:
-        quiet = bool(chamber or scene.place["data"].get("quiet") or home(scene) and caves.held(world, scene.actor))
-        return level * (hours or 1) * (2 if quiet or grove else 1), 0, quiet
+        room = chamber or home(scene) and caves.held(world, scene.actor)
+        quiet = scene.place["data"].get("quiet")
+        twice = grove or quiet or room and not jungle.practices(scene, one)
+        return level * (hours or 1) * (2 if twice else 1), 0, bool(quiet or room)
     title = site["title"]
     paths = [path] if path else one["body"]["paths"]
     if not suits(paths, air):
@@ -1187,6 +1191,10 @@ def cultivate(scene, marks: list[dict], chosen: str, answer: str = "") -> tuple[
     Whoever goes with them sits as long. ``chosen``: the name of the insight that may come of it, the hours, what they turn over meanwhile, and "chamber" for whoever pays for one."""
     one, kind, world = scene.actor, of(scene), scene.world
     name, hours, key, where = [part.strip() for part in f"{chosen} |  | ".split("|")][:4]
+    work = jungle.practices(scene, one)
+    wheel = chosen.split("|")[4].strip() if work and chosen.count("|") >= 4 else ""
+    if work and wheel not in work:
+        return None, "(The Wheel is still. Ask what work they take up. No time has passed.)"
     hours = min(int(hours), left(one))
     many = lambda number: f"{number} hour{'s' * (number != 1)}"
     if not _quiet(scene):
@@ -1195,9 +1203,9 @@ def cultivate(scene, marks: list[dict], chosen: str, answer: str = "") -> tuple[
             gone = mortal.chance.randint(1, hours)
             scene.on_time(marks, many(gone))
             one["data"]["sat"] = one["data"].get("sat", 0) + gone
-            return mortal.staked(watch, f"{many(hours)} without anybody coming near"), BROKEN.format(name=one["name"], place=scene.place["name"], hours=many(gone), when=clock_label(world.now))
+            return mortal.staked(watch, f"{many(hours)} without anybody coming near"), BROKEN.format(started="began to practise" if work else "sat down to cultivate", name=one["name"], place=scene.place["name"], hours=many(gone), when=clock_label(world.now))
         marks.append({"type": "done", "text": f"Nobody has come near: {watch['skill']} {watch['total']} against {watch['dc']}"})
-    cave = home(scene) and caves.held(world, one)
+    cave = not work and home(scene) and caves.held(world, one)
     sits = f"found a quiet place at {scene.place['name']}"
     if where == "chamber":
         pay(scene, marks, -kind["costs"]["chamber"], f"{many(hours)} in {kind['chamber']}")
@@ -1209,6 +1217,8 @@ def cultivate(scene, marks: list[dict], chosen: str, answer: str = "") -> tuple[
     gift = groves.use(scene, marks, answer) if answer else ""
     back = ""
     for each in scene.living:
+        if each is not one and jungle.practices(scene, each):
+            continue
         if long := min(hours, left(each)):
             if mortal.sits(each, long) and each is one:
                 back = f" All of their {' and '.join(one['body']['pools'])} is back."
@@ -1220,6 +1230,8 @@ def cultivate(scene, marks: list[dict], chosen: str, answer: str = "") -> tuple[
     if this := insight.turned(one, key):
         roll, got, over = insight.dawns(one, this, hours, name)
         marks += got
+    if work:
+        return roll, f"({jungle.practice(one, wheel)} They kept at it for {many(hours)}.{back} It is {clock_label(world.now)}.{over} {gift})"
     return roll, CULTIVATES.format(name=one["name"], where=sits, hours=many(hours), back=back, when=clock_label(world.now), nature=dao.every()[dao.leads(one)]["nature"], over=over) + (f" ({gift})" if gift else "")
 
 
@@ -1228,11 +1240,12 @@ def sits(scene) -> dict | None:
     one = scene.actor
     if not one["body"]["pools"]:
         return None
-    kind, here = of(scene), home(scene)
+    practices = jungle.practices(scene, one)
+    kind, here = of(scene), home(scene) and not practices
     rate, bonus, calm = breath(scene, one)
     if len(one["body"]["paths"]) > 1 and (path := ripe(one)):
         bonus = breath(scene, one, path=path)[1]
-    return {"left": left(one), "hour": rate, "site": bonus, "calm": calm, "grove": groves.sits(scene), "cave": here and caves.held(scene.world, one), "chamber": here and kind.get("chamber"), "watch": 0 if _quiet(scene) else _watch(scene),
+    return {"left": left(one), "hour": rate, "practices": practices, "site": bonus, "calm": calm, "grove": groves.sits(scene), "cave": here and caves.held(scene.world, one), "chamber": here and kind.get("chamber"), "watch": 0 if _quiet(scene) else _watch(scene),
             "back": not one["data"].get("filled"), "bonus": mortal.able(one, "Cultivation")[2], "mulls": insight.view(one)}
 
 

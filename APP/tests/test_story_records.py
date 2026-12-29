@@ -24,7 +24,7 @@ def test_every_background_draws_a_complete_mortal():
         assert life["abilities"] == {key: score + 2 * (key == life["rise"]) for key, score in life["bought"].items()} and mortal.raised_by(life) == {life["rise"]: 2}
         two = {key: score + (key in life["rises"][:2]) for key, score in life["bought"].items()}
         assert sorted(mortal.raised_by({**life, "abilities": two}).values()) in ([1, 1], [2])  # the same scores can sometimes be had both ways
-        assert set(past["skills"]) <= set(life["trained"]) and life["equipment"] and (life["coin"] == 0 if land in ("ocean", "desert") else life["coin"] > 0)
+        assert set(past["skills"]) <= set(life["trained"]) and life["equipment"] and (life["coin"] == 0 if land in ("ocean", "desert", "jungle") else life["coin"] > 0)
         assert not [one for one in (*life["trained"], *life["equipment"]) if one.startswith(("1 ", "one ")) or " or " in one]
         fits = mortal.births(land, past["name"])
         assert life["kin"] and "{" not in life["kin"] and len({life["name"].split()[-1], *life["kin_names"]}) == 1 + len(life["kin_names"]) and life["home"] in [one[0] for one in fits["home"]] and life["reason"] in [one[0] for one in fits["reason"]]

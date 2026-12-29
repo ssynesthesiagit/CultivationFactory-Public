@@ -13,7 +13,7 @@ import traceback
 from combat.busy import busy
 from PIL import Image
 
-from . import afar, arena, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cores, courses, crossing, danger, dao, days, doors, families, fight, folds, forbidden, forming, fresh, gm, great, ground, groves, halls, heaven, heights, herbs, hidden, houses, inns, journal, lanes, libraries, manuals, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, purse, realm, roads, roots, scars, sect, slip, souls, springs, standing, stones, tales, tongues, treasures, trial, vast, veins, voice, walking, walls, war, wilds
+from . import afar, arena, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cores, courses, crossing, danger, dao, days, doors, families, fight, folds, forbidden, forming, fresh, gm, great, ground, groves, halls, heaven, heights, herbs, hidden, houses, inns, journal, jungle, lanes, libraries, manuals, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, purse, realm, roads, roots, scars, sect, slip, souls, springs, standing, stones, tales, tongues, treasures, trial, vast, veins, voice, walking, walls, war, wilds
 from .world import DAY, GONE, HOUR, SPAN, World, clock_label, counted, listed, named, tale
 
 # What the game itself has settled before a passage of this kind is told, so that no record may count it again. USES: what pills and charms are left
@@ -466,7 +466,11 @@ class Table:
                 words = said
                 if kind == "cultivate" and not meant:  # what the form on the page says, as a sentence
                     hours, _, _, words = (text + "|||").split("|", 3)
-                    words = f"I cultivate for {hours.strip()} hours. {words.strip('| ')}"
+                    if work := jungle.practices(scene, scene.actor):
+                        wheel, _, gift = words.partition("|")
+                        words = f"I practise for {hours.strip()} hours. {work.get(wheel.strip(), '')}. {gift.strip('| ')}"
+                    else:
+                        words = f"I cultivate for {hours.strip()} hours. {words.strip('| ')}"
                 if (free or kind == "cultivate") and (spring := springs.deed(scene, words, self._judge)):
                     kind, text, meant = "peace", spring, True
                 elif free and kind == "you" and not deep and not threat and (answer := groves.judge(scene, said, self._judge)):
@@ -486,7 +490,9 @@ class Table:
                     with world.saving():
                         if meant:
                             self._line(party_id, "you", player_id, said)
-                        if kind in ("peace", "grove") and meant:
+                        if kind in ("walk", "vast", "roam", "gather", "track", "fathom") and jungle.barred(scene, ""):
+                            text = jungle.BACK
+                        elif kind in ("peace", "grove") and meant:
                             text = self._told_and_marked(party_id, scene, springs.peace if kind == "peace" else groves.use, text)
                         else:
                             text = getattr(self, "_" + kind)(party_id, scene, text)
@@ -818,7 +824,7 @@ class Table:
             if kind == "look":
                 return gm.LOOK.format(name=one["name"])
             if kind == "open":
-                return (opening + ("" if reborn and scene.land["key"] == "desert" else lanes.LOSS.get(scene.land["key"], ""))).format(**first)
+                return (opening + ("" if reborn and scene.land["key"] in ("desert", "jungle") else lanes.LOSS.get(scene.land["key"], ""))).format(**first)
             if kind == "fight":
                 return scene.tells
             if "fight" in scene.party["data"] and kind != "join" and (blows or not great.waits(scene)):

@@ -135,7 +135,7 @@ def _stock(reign, land, title, floor):
     books = []
     taken = {spec["id"] for spec in _stock(reign, land, title, floor - 1)} if floor == 5 else set()
     for _ in range(round(8 - 6 * (floor - 1) / (len(lib["floors"]) - 1))):
-        kind = dice.choice(("art", "art", "art", "way", "method", "version")) if books else "art"
+        kind = dice.choices(list(manuals.KINDS), manuals.KINDS.values())[0]
         pool = [key for key in manuals._every(kind, grade) if key not in taken]
         if not pool:
             continue
@@ -154,7 +154,7 @@ def _rest(reign):
     dice, rest = random.Random(f"{reign} the rest"), {}
     for grade in range(5):
         homes = [place for place in floors if min(4, place[2]) == max(1, grade)]
-        for kind in ("art", "way", "method", "version"):
+        for kind in manuals.KINDS:
             for key in manuals._every(kind, grade):
                 if key not in drawn:
                     land, title, _ = place = dice.choice(homes)
@@ -173,8 +173,11 @@ def shelf(world, lib, floor):
 
 def stands(scene, key, lib, floor=0):
     """What the journal says of where a text is kept."""
+    title = manuals.subject(manuals.kind_of(key), key)["name"]
+    if key in manuals.library.techniques():
+        title += " in " + manuals.library.books()[manuals.library.techniques()[key]["book"]]["name"]
     return dict(land=lib["land"], town=lib["town"], title=lib["title"], floor=floor,
-                note=f"{manuals.subject(manuals.kind_of(key), key)['name']} — {lib['title']}, {f'floor {floor}, ' * bool(floor)}in {lib['town']} ({mortal.region(lib['land'])['name']}). {lib['owner'][0].upper()}{lib['owner'][1:]}. {_terms(lib)}")
+                note=f"{title} — {lib['title']}, {f'floor {floor}, ' * bool(floor)}in {lib['town']} ({mortal.region(lib['land'])['name']}). {lib['owner'][0].upper()}{lib['owner'][1:]}. {_terms(lib)}")
 
 
 def find(scene, key):
@@ -187,7 +190,7 @@ def find(scene, key):
             for floor in range(1, len(lib["floors"]) + 1):
                 if min(floor, 4) != max(1, grade) and floor != len(lib["floors"]):
                     continue
-                if any(spec["id"] == key for spec in shelf(world, lib, floor)):
+                if any(spec["id"] == manuals.library.techniques().get(key, {}).get("book", key) for spec in shelf(world, lib, floor)):
                     return stands(scene, key, lib, floor)
     return {}
 
@@ -197,7 +200,7 @@ def page(scene):
         return ""
     lines = []
     for i, words in enumerate(lib["floors"], 1):
-        names = ", ".join(map(manuals.name, shelf(scene.world, lib, i))) or "empty"
+        names = "; ".join(manuals.name(spec) + (f", techniques of the {manuals.subject('techniques', spec['id'])['of']}" if spec["teaches"] == "techniques" else "") for spec in shelf(scene.world, lib, i)) or "empty"
         lines.append(f"Floor {i}, {'open' if _up(scene.actor, lib, scene.world.now) >= i else 'closed'}: {words} Titles: {names}.")
     return ROOM.format(**(lib | {"keeper": lib["keeper"].replace(" | ", ", "), "terms": _terms(lib), "floors": "\n".join(lines)}))
 
@@ -222,7 +225,7 @@ def _book(scene, lib, spec):
     if own and "loan" not in data:
         actions["borrow"] = "Borrow for a season"
     actions["take"] = f"Steal · {manuals.best(one, ('Sleight of Hand', 'Stealth'))} against {roads.hard(lib['level'], one)}"
-    return dict(name=name, about=manuals.of(item)["says"], why=why, poor=(data.get("merit", 0) if own else data["coin"] / 100) < cost, actions=actions, firsts=manuals._view(scene, item)["firsts"] if "train" in actions else [])
+    return dict(name=name, about=manuals.of(item)["says"], why=why, poor=(data.get("merit", 0) if own else data["coin"] / 100) < cost, actions=actions, moves=manuals.moves(one, spec), firsts=manuals._view(scene, item)["firsts"] if "train" in actions else [])
 
 
 def view(scene):
@@ -234,7 +237,7 @@ def view(scene):
     for i, words in enumerate(lib["floors"], 1):
         books = shelf(world, lib, i)
         floors.append({"number": i, "words": words, "books": [_book(scene, lib, spec) for spec in books]} if i <= up else
-                      {"number": i, "words": f"{_keeper(lib)} keeps the stair." + (f" People speak of the {manuals.name(books[0])}." if books else "")})
+                      {"number": i, "words": f"{_keeper(lib)} keeps the stair." + (f" People speak of {treasures.the(manuals.name(books[0]))}." if books else "")})
     loan = one["data"].get("loan")
     return dict(places=places, title=lib["title"], keeper=_keeper(lib), terms=_terms(lib) if not up else "", entry=_entry(scene, lib), floors=floors,
                 give=world.thing(loan["item"])["name"] if loan and loan["title"] == lib["title"] and world.thing(loan["item"])["holder"] == one["id"] else "")
@@ -242,7 +245,7 @@ def view(scene):
 
 def _offers(scene) -> dict[str, tuple[str, str, str]]:
     """What can be done here, as the player may say it: the act, the words that name it, and what it asks for."""
-    now, said = view(scene), {"read": "Read {} here", "borrow": "Borrow {}", "copy": "Pay for a copy of {}", "reserve": "Lay aside a copy of {}"}
+    now, said = view(scene), {"read": "Read {} for two hours", "borrow": "Borrow {}", "copy": "Pay for a copy of {}", "reserve": "Lay aside a copy of {}"}
     out = {f"Go into {title}": (f"visit | {title}", title, "") for title in now["places"]}
     if "title" not in now:
         return out
@@ -253,6 +256,9 @@ def _offers(scene) -> dict[str, tuple[str, str, str]]:
     out |= {f"Give back {now['give']}": (f"return | {now['give']}", f"{now['give']} return give back", "")} if now["give"] else {}
     for floor in now["floors"]:
         out |= {said[key].format(book["name"]): (f"{key} | {book['name']}", book["name"], "") for book in floor.get("books", []) for key in book["actions"] if key in said and not (key == "copy" and book["poor"])}
+        for book in floor.get("books", []):
+            if "train" in book["actions"]:
+                out |= {f"Study {move['name']} out of {book['name']}": (f"train | {book['name']}={move['key']}", f"{move['name']} {book['name']}", "days, and a roll") for move in book["moves"] if not move["learned"]} or {f"Learn from {book['name']}": (f"train | {book['name']}", book["name"], "days")}
     return out
 
 
@@ -318,7 +324,7 @@ def act(scene, marks, chosen):
     if action in ("read", "train", "copy", "reserve") and (why := manuals.locked(one, spec)):
         return None, f"({why})"
     if action == "train":
-        return manuals.train(scene, marks, chosen, item)
+        return manuals.train(scene, marks, f"{name}={first}", item)
     if action == "read":
         return manuals.read(scene, marks, item)
     if action == "take":

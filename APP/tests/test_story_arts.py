@@ -193,6 +193,63 @@ def test_books_and_people_teach_what_nobody_would_find_out_alone(play, monkeypat
     assert (seen["you"]["trial"], seen["you"]["level"]) == ("sectless", 1) and f"has done it alone, by a book, the {waking}" in play.asked[-2] and "book" not in world.thing(alone["player"])["data"]
 
 
+def test_a_manual_reaches_the_sheet_the_fight_and_the_next_level(play, monkeypatch, tmp_path):
+    from app.api import create_app
+    from tests.conftest import ROOT, Settings
+    from combat.gate5_service import FACTORY_ACTOR_PREFIX
+    from tests.test_anchor_range_reference import _advance, _accept
+    from creation import core
+    from creation.dice import Dice
+    from catalog.service import CatalogService
+
+    who, world = disciple(play)
+    state = create_app(Settings.from_env(ROOT, tmp_path / "factory")).state
+    CatalogService(state.db).rebuild_core(ROOT)
+    world.bodies = bodies = body.Bodies(state, state.agent_seats.table)
+    monkeypatch.setattr(core, "Dice", lambda _: Dice(1))  # the same two in every run: some of those the dice make are asked something before a fight
+    project = bodies._make("Lin", "Way of Air", 1, {"path": [body._id(QI)], "aspect": ["tianxia.aspect.air"], "second_path": [], "versions": []})
+    book, key = "manual.ash.what_the_house_left_behind", "manual.ash.soot_in_the_teeth"
+    with world.saving():
+        world.change(who["player"], data=world.thing(who["player"])["data"] | {"project": project})
+        item = treasures.made(manuals.written("techniques", book, "whole", copy="Fair Copy"), known=True)
+        world.learns([who["player"]], treasures.lay(world, item, who["player"], "empire"))
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
+    play.act(who, "Leaves.", "TIME | 1 minute", kind="train", text=item["name"])
+    assert bodies._sheet(project)["manuals"] == [{"id": book, "learned": []}]
+    view = play.act(who, "Ash.", "TIME | 1 minute", kind="train", text=item["name"] + "=" + key)
+    one, sheet = gm.Scene(world, who["party"], who["player"]).actor, bodies._sheet(project)
+    assert sheet["manuals"] == [{"id": book, "learned": [key]}] and view["arts"]["practice"] == 2
+    assert not {"tianxia.aspect.ash", "ASH_BASE_ASHFALL", *manuals.library.techniques()[key]["with"]} & (arts.held(one) | arts.met(one))
+    me = FACTORY_ACTOR_PREFIX + project
+    foe = FACTORY_ACTOR_PREFIX + bodies._make("Wu", "Way of Ash", 1, {})
+    match = state.combat.create_factory_match(project_ids=[project], opponent_actor_ids=[foe], control_modes={me: "MANUAL", foe: "MANUAL"}, match_seed="ASH")["match_id"]
+    _advance(bodies.table, match, me)
+    _accept(state.combat, bodies.table, match, lambda action: "Soot in the Teeth" in action.display_name)
+    after = play.act(who, "Smoke.", "TIME | 1 minute", text="I use Soot in the Teeth.")
+    assert after["arts"]["pools"][0]["left"] == view["arts"]["pools"][0]["left"] - 1
+    assert {row["id"] for row in bodies.ahead(one, QI)["study"]} == {"manual.ash.grey_snow", "manual.ash.the_warm_fingerprint"}
+
+
+def test_reading_a_manual_helps_only_its_parts(play, monkeypatch):
+    who, world = disciple(play, "Way of Ash")
+    scene = gm.Scene(world, who["party"], who["player"])
+    one = scene.actor
+    move = manuals.library.techniques()["manual.ash.soot_in_the_teeth"]
+    one["body"].update(books={move["book"]: None}, open=[move["base"], *move["with"], Sheets.ARTS[1]])
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: low)
+    with world.saving():
+        assert [arts.practise(scene, [], row["name"])[0]["edge"] for row in arts.open_to(one)] == ["advantage", "advantage", ""]
+
+
+def test_an_overheard_technique_leads_to_its_manual(play):
+    who, world = disciple(play)
+    seen = play.act(who, "The porter speaks of Soot in the Teeth.", "TIME | 1 minute")
+    lead = next(row for row in seen["journal"]["closed"] if row["name"] == "Soot in the Teeth")
+    assert "What the House Left Behind" in lead["about"]
+    found = play.act(who, "The keeper points.", "TIME | 1 minute", kind="seek", text=lead["said"])
+    assert "What the House Left Behind" in next(row["note"] for row in found["journal"]["closed"] if row["name"] == lead["name"])
+
+
 def test_a_teacher_takes_up_the_work_at_the_next_class(play, monkeypatch):
     key = "jambudvipa/coats"
     who, world = disciple(play, land=key)
@@ -225,7 +282,7 @@ def test_a_lesson_in_the_morning_and_an_art_heard_of_over_tea(play, monkeypatch)
         for day in range(40):
             world.set("clock", day * gm.DAY + 8 * gm.HOUR)
             lessons.add(tales.page(scene))
-            if (key := journal._talk(scene)) and manuals.teachable()[key]["of"] != "Way of Ash":
+            if (key := journal._talk(scene)) in manuals.teachable() and manuals.teachable()[key]["of"] != "Way of Ash":
                 mornings.append((world.now, key))
         morning, key = mornings[0]
         world.set("clock", morning)
@@ -303,6 +360,10 @@ def test_four_pieces_of_a_jade_tablet_teach_an_inheritance(play, monkeypatch):
                 parts=[(kind, "A corner of jade.") for kind in ("library", "person", "clan", "auction")])
     monkeypatch.setattr(masterworks, "every", lambda: {title: work})
     monkeypatch.setattr(masterworks, "drawn", masterworks.drawn.__wrapped__)
+    def studies(one, book, key, torn):
+        move = manuals.library.techniques()[key]
+        one["body"]["techniques"] = [arts.art(move["base"]) | {"key": key, "name": move["name"]}]
+    monkeypatch.setattr(world.bodies, "studies", studies, raising=False)
     pieces = masterworks.drawn(world.reign)
     assert len({row["land"] for row in pieces.values()}) == 4
     with world.saving():
@@ -314,7 +375,8 @@ def test_four_pieces_of_a_jade_tablet_teach_an_inheritance(play, monkeypatch):
         body = world.bodies.kept[world.thing(who["player"])["name"]]
         body["level"] = 5 if index < 4 else 6
         spec = pieces[title, part]["spec"]
-        seen = play.act(who, "The founder speaks.", "TIME | 1 minute", kind="train", text=manuals.name(spec))
+        choice = "=" + manuals.library.books()[spec["id"]]["techniques"][0]["id"] if spec["teaches"] == "techniques" else ""
+        seen = play.act(who, "The founder speaks.", "TIME | 1 minute", kind="train", text=manuals.name(spec) + choice)
         assert len(seen["journal"]["tablets"][0]["learned"]) == index
         assert world.thing(who["player"])["data"].get("attained", {}).get(QI, 0) == (0, 10, 10, 30)[index - 1]
     assert any(key in dao.versions() for key in arts.met(gm.Scene(world, who["party"], who["player"]).actor))

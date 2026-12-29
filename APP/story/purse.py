@@ -177,7 +177,7 @@ def sleep(scene, marks, bed, inn=""):
         scene.on_go(marks, inn)
     if home := inns.home(scene):
         if "quiet" in home["done"] and one["body"]["level"]:
-            marks += standing.gain(one, 2 * standing.breath(scene, one, chamber=True)[0])
+            marks += standing.gain(one, standing.breath(scene, one, chamber=True, hours=2, marks=marks)[0])
         if "bath" in home["done"]:
             one["data"]["pills"] = max(0, one["data"].get("pills", 0) - 1)
         visit = inns.here(scene).get("trouble", "") if mortal.chance.randrange(8) == 0 else ""
@@ -196,7 +196,7 @@ def sleep(scene, marks, bed, inn=""):
         return "They slept where they could, without a coin to spare."
     scene.on_coin(marks, one["name"], f"-{price} CC", bed)
     if bed == "Quiet chamber":
-        marks += standing.gain(one, 2 * standing.breath(scene, one, chamber=True)[0])
+        marks += standing.gain(one, standing.breath(scene, one, chamber=True, hours=2, marks=marks)[0])
     words = f"They took a {bed.lower()} for {mortal.coins(price)}."
     if inn := inns.here(scene, "inns"):
         words += " " + inn[{"Common floor": "common", "Private room": "room", "Quiet chamber": "quiet"}[bed]]

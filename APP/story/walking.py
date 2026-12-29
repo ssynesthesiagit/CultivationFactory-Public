@@ -2,7 +2,7 @@
 from math import atan2, ceil, hypot, pi
 import re
 
-from . import ages, atlas, country, courses, great, hidden, lanes, mortal, pace, standing, tangles, treasures, wilds
+from . import ages, atlas, country, courses, great, hidden, jungle, lanes, mortal, pace, standing, tangles, treasures, wilds
 from .world import COUNT, DAY, clock_label, listed
 
 POINTS = dict(zip("north northeast east southeast south southwest west northwest".split(),
@@ -34,7 +34,7 @@ def direction(land, start, at):
 
 
 def free(scene):
-    return (scene.rank == "waiting" or standing.of(scene)) and not (scene.leads or scene.stays or great.busy(scene))
+    return (scene.rank == "waiting" or standing.of(scene)) and not (scene.leads or scene.stays or great.busy(scene)) and country.kinds(scene.land["key"])
 
 
 def trail(scene, at):
@@ -62,7 +62,7 @@ def nights(scene, marks, town, many):
     land, start = scene.land["key"], atlas.spot(scene)
     if many < 2 or not country.kinds(land):
         return ""
-    end = atlas.stands(town["at"], scene.world.now + many * DAY)
+    end = atlas.position(scene.world, town, scene.world.now + many * DAY)
     seen, stops = {tuple(scene.place["data"].get("site", ()))}, []
     for day in range(1, many):
         at = [a + (b-a)*day/many for a,b in zip(start,end)]
@@ -77,7 +77,7 @@ def nights(scene, marks, town, many):
 
 def around(scene, sights=False):
     land, at = scene.land["key"], atlas.spot(scene)
-    if not free(scene):
+    if not free(scene) or jungle.barred(scene, ""):
         return []
     places = country.sights(scene.world, land, at) if sights else country.near(scene.world, land, at, atlas.FOOT)
     nearby = {tuple(one["site"]): one for one in places}
@@ -140,7 +140,7 @@ def view(scene, heard):
     land, at = scene.land["key"], atlas.spot(scene)
     known = {row["id"] for row in heard}
     pointed = [key for entry in tangles.journal(scene.actor) if entry["land"] == land for key in entry["ways"]]
-    rows = country.ground(land)
+    rows = country.ground(land) if country.kinds(land) else []
     seen = [dict(name=p["name"], kind=data["kind"], empty=not data["souls"], at=data["at"]) for p in heard
             if p["region"] == land and (data := p["data"].get("country")) and "site" in p["data"]]
     places = []
@@ -151,7 +151,7 @@ def view(scene, heard):
     site = country.here(scene)
     signs = [layer["see"] + (" " + ages.every(land)[layer["key"]]["signs"][layer["sign"]][1] if ages.known(scene.actor, land, layer["key"]) else "") for layer in site.get("ages", [])]
     return dict(around=places, sites=seen, signs=signs, actions=offers(scene, site), sleep=bool(site.get("souls")), stones=ages.journal(scene.actor), findings=tangles.journal(scene.actor),
-                grid=[len(rows[0]), len(rows)], trail=scene.actor["data"].get("trail", {}).get(land, {}))
+                grid=[len(rows[0]) if rows else 0, len(rows)], trail=scene.actor["data"].get("trail", {}).get(land, {}))
 
 
 def meant(scene, words, ask):
@@ -275,6 +275,8 @@ def walk(scene, marks, text):
         scene.on_go(marks, title)
         pace.begins(scene, {})
         arrival = "They make camp here."
+    if land == "jungle" and (not site or not site["souls"]):
+        arrival += " The empty sleeping nets hang high in the forks. The earth under them has swallowed half a pole."
     if met == "danger":
         met = wilds._beast(scene, marks, foe, False) if "beast" in foe else wilds._people(scene, foe, False)
     return WALK.format(who=listed(scene.living), start=start, how=f"{point} for {atlas.label(len(ground))}" if (not goal or days > 1) and not water else f"{point} for {hours} hours on foot",

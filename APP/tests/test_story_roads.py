@@ -11,7 +11,7 @@ def test_the_wilds_crews_and_waysides_belong_to_towns_of_their_own_land():
     assert len(heaven.parts()) == 10 and all(len(set(rows)) >= 30 for rows in heaven.parts().values())
     assert len(book.mysteries()[heaven.PAGE][0]) == 3 and all(len(book.signs("empire")[answer]) == 3 for answer in book.mysteries()[heaven.PAGE][0])
     titles = []
-    for land in mortal.LANDS:
+    for land in beasts.LANDS:
         woods, crews, towns = wilds.every(land), bands.every(land), atlas.towns(land)
         runs, prey = cargo.every(land, "runs"), cargo.every(land, "prey")
         assert all(run["town"] in towns and (run["there"] not in mortal.LANDS or run["end"] in atlas.towns(run["there"])) and len(run["wrong"]) == 3 for run in runs.values())
@@ -229,7 +229,7 @@ def test_the_caravan_crosses_aras_in_an_older_world(play, monkeypatch, tmp_path)
     folder = tmp_path / "before"
     folder.mkdir()
     with monkeypatch.context() as old:
-        old.setattr(mortal, "LANDS", mortal.LANDS[:-1])
+        old.setattr(mortal, "LANDS", tuple(key for key in mortal.LANDS if key != "desert"))
         play.game = table.Table(folder, Sheets(folder))
         begun()
         who, world = disciple(play, land="steppe")

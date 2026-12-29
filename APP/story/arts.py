@@ -8,6 +8,8 @@ from __future__ import annotations
 from functools import lru_cache
 import re
 
+from combat import manuals
+from combat.factory_compiler import compile_character
 from path_keys import POOLS, POOL_NAMES, CORE_IDS
 from combat.body_variants import inward_line
 from creation.ways import CLOSED
@@ -169,17 +171,33 @@ def gist(about: str) -> str:
 
 # What this character has
 
+def techniques(sheet, pools):
+    """Use the fight buttons, including their built-in talents and their price."""
+    if not (keys := manuals.learned(sheet)):
+        return []
+    actions = compile_character(sheet, actor_id="actor:me")["action_catalog"]
+    prices = {source: row["costs"] for row in actions if (source := row["parameters"].get("typed", {}).get("source")) in keys}
+    out = []
+    for key in keys:
+        move = manuals.techniques()[key]
+        pool, cost = next(((POOL_NAMES[resource], amount) for resource, amount in prices.get(key, ()) if POOL_NAMES.get(resource) in pools), ("", 0))
+        base = art(move["base"])
+        out.append(dict(key=key, name=move["name"], aspect=move["aspect"], cost=cost, of=pool, harms=base["harms"],
+                        text=manuals.text(key), about=f"{move['says']} {gist(base['about'])}"))
+    return out
+
+
 def known(one: dict) -> list[dict]:
     """What the path and the Aspects brought by themselves, and what was learned since."""
     path = lambda key: key.startswith("tianxia.path.")
     own = [art(key, *one["body"]["walks"]) for key in one["body"]["arts"] if (key.rpartition(".feature.")[2] in TOLD if path(key) else key.startswith("tianxia.") or not NO_ART.search(rule_json(RECORD)["mechanics"][key]["name"]))]
-    return list({each["name"]: each for each in own + one["body"]["own"] + one["body"]["raised"]}.values())
+    return list({each["name"]: each for each in own + one["body"]["own"] + one["body"]["raised"] + one["body"].get("techniques", [])}.values())
 
 
 def held(one: dict) -> set[str]:
     """The Ways, the versions of Ways and the arts that are theirs."""
     has = one["body"]
-    return {*has["learned"], *(row["id"] for row in has["versions"]), *has["arts"]}
+    return {*(move["key"] for move in has.get("techniques", ())), *has["learned"], *(row["id"] for row in has["versions"]), *has["arts"]}
 
 
 def met(one: dict) -> set[str]:
@@ -295,7 +313,9 @@ def practise(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
     """An art of a Way of their own, by themselves. What stands in their journal about it helps, and so does a book on that Way, if they know that it is whole (manuals.py)."""
     one, data, (name, _, which) = scene.actor, scene.actor["data"], chosen.partition("=")
     new, shown = next(each for each in open_to(one) if each["name"] == name), data.get("lesson")  # by the master of a school who has their signboard back
-    aid = f"what stands in their journal about it, from {one['body']['met'][new['key']]['from']}" if new["key"] in met(one) else next((f"a book that lay open beside them all that time: {item['name']}" for item in scene.items(one["id"]) if (book := item["data"].get("treasure", {})).get("aspect") == new["aspect"] and book["state"] == "whole" and item["data"].get("known")), "")
+    helps = next((manuals.books()[key]["name"] for key, missing in one["body"].get("books", {}).items() for move in manuals.books()[key]["techniques"] if move["id"] != missing
+                  and any(new["key"] in (part, part.split("#")[0]) for part in (move["base"], *move.get("with", ())))), "")
+    aid = f"what stands in their journal about it, from {one['body']['met'][new['key']]['from']}" if new["key"] in met(one) else helps or next((f"a book that lay open beside them all that time: {item['name']}" for item in scene.items(one["id"]) if (book := item["data"].get("treasure", {})).get("aspect") == new["aspect"] and book["teaches"] != "techniques" and book["state"] == "whole" and item["data"].get("known")), "")
     roll, counted = trains(scene, marks, new["key"], 10 + one["body"]["learned"][new["aspect"]], "advantage" if shown or aid else "", int(bool(shown)))
     if roll["passed"]:
         data.pop("lesson", None)

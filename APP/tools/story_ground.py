@@ -78,6 +78,26 @@ def paint(land):
             ground[(y < 13) & (x > 12) & (x < 81) & (ground == "f")] = "m"
         if land == "yamato":
             ground[(x < 64 - .62*y) & (ground != "~")] = "x"
+    if land == "jungle":
+        # Dark crowns and mist in the middle, pale rock along the Spine and red mud in the delta.
+        ground[:] = "j"
+        ground[(r > 89) & (r-g < 8)] = "f"
+        ground[(r-g >= 7) & (r > 99)] = "h"
+        ground[(r > 106) & (g-b > 34) & (y > 44) & (x > 44) & (x < 86)] = "g"
+        ground[(y < 22 - .14*x) | ((r-g > 7) & ((y < 22) | (x > 85)))] = "m"
+        ground[(y < 17) & (r > 134) & (rough > 22)] = "^"
+        ground[(y < 10) | (x > 90) | (x < 17 + .41*(y-29)) | ((x < 60) & (y < 28 - .18*x))] = "x"
+        ground[(y > 54) & (g-b < 25) & (r-g < 2) & (b > 76)] = "~"
+        ground[(y > 86) & (r > 150) & (x < 54)] = "."
+        redwater = ((red-green > 25) & (red > 108)).mean((1, 3))
+        clear = ((blue > 70) & (green-blue < 19) & (green >= red)).mean((1, 3))
+        ground[((redwater > .07) & (x > 41) & (x < 86) & (y > 22) & (y < 86) |
+                (clear > .025) & (y < 54) & (x < 68)) & np.isin(ground, list("jfhg"))] = "="
+        # The cold river follows the western boundary before it reaches the sea.
+        ground[(x >= 17 + .41*(y-29)) & (x < 19 + .41*(y-29)) & (y > 29) & (y < 53)] = "="
+        water = np.pad(ground == "~", 1, mode="edge")
+        coast = water[1:-1, :-2] | water[1:-1, 2:] | water[2:, 1:-1] | water[:-2, 1:-1]
+        ground[coast & ~np.isin(ground, ["~", "x"])] = "="
     towns = atlas.read(land, "cities") | atlas.seats(land)
     for title, town in atlas.towns(land).items():
         for left, top in zip(town["at"][::2], town["at"][1::2]):

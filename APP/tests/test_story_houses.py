@@ -178,8 +178,8 @@ def test_a_house_keeps_count_of_what_its_people_do(play, monkeypatch):
         for _ in range(2):
             scene_is(play, who, 1)
             seen = play.act(who, "That is settled.", "Somebody waits.", told[1])
-            calls.append((seen["place"]["name"] == head["at"], head["matter"].format(name=world.thing(who["player"])["name"]) in play.asked[-2]))
-    assert calls[0] == (True, True) and not calls[1][1] and world.thing(who["party"])["data"]["behind"]
+            calls.append((seen["place"]["name"] == head["at"], head["matter"].format(name=world.thing(who["player"])["name"]) in play.asked[-2], bool(world.thing(who["party"])["data"]["behind"])))
+    assert calls[0] == (True, True, True) and not calls[1][1]
     with world.saving():  # and it can come with the morning
         world.change(who["player"], data=data() | {"house": {key: kept for key, kept in data()["house"].items() if key != "seen"}})
         world.change(who["party"], place=world.named("Disciples' Terrace", "place")["id"])
@@ -255,7 +255,7 @@ def test_a_disciple_follows_a_title_to_another_house(play, monkeypatch):
     seen = play.act(who, "A copy.", "TIME | 1 minute", kind="instalment", text=str(order["id"]))
     assert world.thing(order["id"])["holder"] == who["player"] and not seen["money"]["orders"]
     start = world.now
-    seen = act("train | " + name)
+    seen = play.act(who, "The book.", "TIME | 1 minute", text=f"Learn from {name}: I sit down with it until I can do it.")
     assert world.now >= start + 2 * gm.DAY and arts.art(key)["name"] in [row["name"] for row in seen["arts"]["known"]]
 
 

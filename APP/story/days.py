@@ -15,7 +15,7 @@ from pathlib import Path
 import random
 import re
 
-from . import afar, beasts, book, cities, cores, courses, families, heaven, houses, mind, mortal, mysteries, peoples, powers, roads, spirits, tangles, treasures, vast, veins, war
+from . import afar, beasts, book, cities, cores, courses, dao, families, heaven, houses, mind, mortal, mysteries, peoples, powers, roads, spirits, tangles, treasures, vast, veins, war
 from .world import DAY, HOUR, World, named, own, plain
 
 SEASON = 15  # days
@@ -321,6 +321,8 @@ def stranger(world: World, land: dict, what: str, level: int, age: int, place: i
         wear = court["standing"]["disciple"]["wears"]
         words = f"{what[0].upper()}{what[1:].removesuffix(', cultivator').rstrip('.')}. One of the dead of the {court['sect']}, in {wear}. Dry skin drawn tight across the teeth. Silent, following the living keeper, defending itself if left without orders."
         return world.thing(world.add("person", name, words, hidden=hidden, place=place, region=land["key"], data={"is": "salted_dead", "file": court["sect"], "level": level, "dao": "Way of Death", **more}))
+    if land["key"] == "jambudvipa" and "jungle" in mortal.LANDS and town in ("Saptakunda", "Vanara-Kosha", "Kadalivana", "Mahanadi Watch") and level:
+        more.setdefault("path", dao.walks({"region": "jungle"}))
     name, words = mortal.stranger(mortal.chance, land, taken, age, town)
     if (kin := words.partition(" ")[0]) in peoples.beast.PEOPLES:
         more["is"] = kin
