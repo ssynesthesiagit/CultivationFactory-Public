@@ -155,6 +155,7 @@ class Bodies:
                 "skills": {row["skill"]: row["bonus"] for row in stats["skills"]}, "method": sheet["method"]["display_name"], "learned": {aspect: proper.count(aspect) for aspect in sorted(have["aspects"])}, "walks": (walks := (tuple(have["paths"]), tuple(held["cultivation_insight_record_ids"]))),
                 "versions": [row for key, version in versions.items() for row in self.state.creation.rules().menus.versions[version["aspect_id"]] if row["id"] == key],
                 "arts": [*_path(sheet), *held["automatic_aspect_component_record_ids"], *learned],
+                "written": {row["id"]: row["book"] for row in sheet.get("manuals", ()) if "book" in row},
                 "books": {row["id"]: row.get("missing") for row in sheet.get("manuals", ())}, "techniques": arts.techniques(sheet, pools),
                 "own": [own.read(smith, design, walks) for smith, made in [self.smith(one)] for design in made] if have["forged"] else [],
                 "raised": [own.raised(shop, design, walks) for shop in [Workshop(sheet)] for design in high if shop.art(design)] if (high := immortal.designs(sheet)) else [],
@@ -240,7 +241,7 @@ class Bodies:
         if one["kind"] == "player" and "aspect" in one["data"] and one["data"].get("fights") != (by := dao.fights(one)):
             self.table.live_by(project, **by)
             one["data"]["fights"] = by
-        has = {f"{item['id']} {item['data'].get('uses', '')}".strip(): item["data"] for item in treasures if "dose" not in item["data"]["treasure"] and item["data"]["treasure"]["kind"] not in ("strange", "map", "manual", "lot", "flags", "tongue")}
+        has = {f"{item['id']} {item['data'].get('uses', '')}".strip(): item["data"] for item in treasures if "dose" not in item["data"]["treasure"] and item["data"]["treasure"]["kind"] not in ("strange", "map", "manual", "lot", "flags", "tongue", "slip")}
         for item in on.keys() - has.keys():
             self.owned.remove(project, on.pop(item))
         for item in has.keys() - on.keys():
@@ -283,6 +284,9 @@ class Bodies:
         self.table.delete_note(project, text) if any(note["id"] == text for note in self.notes(one)) else self.table.add_note(project, text)
 
     def studies(self, one, book, key="", torn=False):
+        written = book if isinstance(book, dict) else None
+        if written:
+            book = written["id"]
         project = one["data"]["project"]
         saved = table_advance.normalized(self.table.buttons.get(project).get("advancement"))
         row = next((row for row in saved["manuals"] if row["id"] == book), None)
@@ -291,9 +295,11 @@ class Bodies:
             saved["manuals"].append(row)
             if torn:
                 row["missing"] = manuals.books()[book]["techniques"][-1]["id"]
+        if written and len(written["techniques"]) > len(row.get("book", {}).get("techniques", [])):
+            row["book"] = written
         if not torn:
             row.pop("missing", None)
-        if key:
+        if key and key not in row["learned"]:
             row["learned"].append(key)
         self.table.buttons.save_advancement(project, saved)
         one["body"] = self.of(one)
@@ -351,10 +357,14 @@ class Bodies:
         walk, sheet = self._climb(project, level, stands), self._sheet(project)
         steps = {row["slot"].partition(":")[0]: row for row in walk.rows}
         rows = {kind: row["options"] for kind, row in steps.items()}
+        study = [row for row in rows.get("study", ()) if row["id"] not in one["body"]["books"].values()]
+        for book in one["body"]["written"].values():
+            study.extend(dict(id=move["id"], name=move["name"], line=f"{manuals.made_of(move['id'], sheet)}. {move['says']}")
+                         for move in book["techniques"] if move["cl"] <= level and move["id"] not in arts.held(one))
         grows, insight = [row["id"] for row in rows.get("rise", ())], walk.menus.insight_rise
         told = lambda key, asked, card="": [{**option, "text": arts.choice(key, option["id"]) or arts.printed(card)} for option in _asks(asked)]
         return {"arts": [arts.art(row["id"], *one["body"]["walks"]) | {"asks": told(row["id"], feature_choices.acquisition_menu(sheet, row["id"]))} for row in rows.get("talent", ())],
-                "study": [row for row in rows.get("study", ()) if row["id"] not in one["body"]["books"].values()],
+                "study": study,
                 "many": steps["talent"]["needs"] if "talent" in steps else 0,
                 "versions": _versions(rows.get("versions", [])),
                 "schools": self._schools(one, walk, path, rows["subpath"]) if "subpath" in rows else [],
@@ -395,14 +405,17 @@ class Bodies:
         high = [each["design"] for each in self.ahead(one, path)["raised"] if each["name"] == raised] if raised else []
         project, (level, stands), picked = one["data"]["project"], self._next(one, path), [art.partition("=") for art in learned.split()]
         plus = self.state.creation.rules().menus.insight_rise(insight)["amount"] if insight else 2
-        choices = {**stands, f"study:{level}": study.split(), "versions": versions.split(), f"talent:{level}": [art for art, _, _ in picked], **{f"pick:{row['feature_id']}": [which] for art, _, which in picked for row in feature_choices.acquisition_menu(self._sheet(project), art)},
+        written = {move["id"]: book["id"] for book in one["body"]["written"].values() for move in book["techniques"] if move["cl"] <= level}
+        choices = {**stands, f"study:{level}": [key for key in study.split() if key in manuals.techniques()], "versions": versions.split(), f"talent:{level}": [art for art, _, _ in picked], **{f"pick:{row['feature_id']}": [which] for art, _, which in picked for row in feature_choices.acquisition_menu(self._sheet(project), art)},
                    **({f"subpath:{_id(path)}": [school]} if school else {}), **({"foundation": [foundation]} if foundation else {}), **{f"pick:{key}": [which] for key, _, which in (form.partition("=") for form in forms.split())},
                    **({f"rise:{level}": [insight], f"rise_ability:{level}": [f"{score}:{plus}"]} if insight else {f"rise:{level}": [f"{score}:{plus}"]} if score else {})}
         if versions or one["body"]["versions"]:
             rolled = self._climb(project, level, choices, Dice()).new()
             choices.update({slot: picks for slot, picks in rolled.items() if slot.startswith("gift:")})
         self._raise(one, level, choices, high)
-        for _ in study.split():  # each in the place of an art that practice could add
+        for key in study.split():  # each in the place of an art that practice could add
+            if key in written:
+                self.studies(one, written[key], key)
             arts.counts(one)
 
     def _raise(self, one: dict, level: int, choices: dict[str, list[str]], high: list[dict] | None = None) -> None:

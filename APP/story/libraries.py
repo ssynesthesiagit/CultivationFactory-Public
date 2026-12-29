@@ -5,7 +5,7 @@ from functools import lru_cache
 import random
 import re
 
-from . import atlas, days, families, fight, houses, manuals, masterworks, mortal, roads, sect, treasures
+from . import atlas, days, families, fight, houses, manuals, masterworks, mortal, roads, sect, slips, treasures
 from .world import DAY, DEEP, clock_label
 
 ROOM = """{title}, {owner}, in {town}. Keeper: {keeper}. For a stranger: {terms}
@@ -18,7 +18,7 @@ LEVELS = (1, *[level for level, _ in sect.RAISED], 10, 15)
 
 
 @lru_cache(maxsize=None)
-def every(land: str) -> dict[str, dict]:
+def _houses(land: str) -> dict[str, dict]:
     """The books place on a house's page is there even in a land without a book of libraries yet."""
     out = {}
     for town, seat in atlas.seats(land).items():
@@ -48,13 +48,33 @@ def every(land: str) -> dict[str, dict]:
     return out
 
 
+@lru_cache(None)
+def _public(land):
+    return [(title, dict(row.split(": ", 1) for row in lines)) for title, lines, _ in houses.blocks((mortal.REGIONS / f"{land}_shelves.md").read_text())]
+
+
+@lru_cache(32)
+def every(land, seed=0):
+    out = _houses(land).copy()
+    cities = {lib["town"] for lib in out.values() if lib["kind"] == "city"}
+    for town in atlas.towns(land):
+        if town in cities:
+            continue
+        name, words = random.Random(f"{seed} {land} {town}").choice(_public(land))
+        title = name.format(town=town)
+        out[title] = dict(title=title, land=land, town=town, kind="shelf", house="", owner="a public shelf", ways=[],
+                          keeper=words["Keeper"].replace(" | ", ", "), level=1, price=0, skill="Persuasion",
+                          terms="Anyone may read here for free.", rule=words["Rule"], talk="", secret="", floors=[words["Here"]])
+    return out
+
+
 def nearby(scene) -> list[dict]:
     town = families.town(scene)
-    return [row for row in every(scene.land["key"]).values() if row["town"] == town] if town else []
+    return [row for row in every(scene.land["key"], scene.world.seed).values() if row["town"] == town] if town else []
 
 
 def here(scene) -> dict | None:
-    return every(scene.land["key"]).get(scene.place["name"])
+    return every(scene.land["key"], scene.world.seed).get(scene.place["name"])
 
 
 def _own(one, lib):
@@ -62,6 +82,10 @@ def _own(one, lib):
 
 
 def _up(one, lib, now):
+    return max(one["data"].get("gifts", {}).get(lib["title"], 0), _leave_to_read(one, lib, now))
+
+
+def _leave_to_read(one, lib, now):
     if one["data"].get("passes", {}).get(lib["title"], 0) > now:
         return len(lib["floors"])
     if _own(one, lib):
@@ -126,21 +150,44 @@ def _entry(scene, lib):
     return out
 
 
+@lru_cache(None)
+def _simple(reign, land, town):
+    dice = random.Random(f"{reign} {land} {town} books")
+    home, common = [], []
+    for key in manuals._every("techniques", 1):
+        book = manuals.library.books()[key]
+        if book.get("form", "book") not in ("paper", "half", "book") or book["cl"] > 3:
+            continue
+        if key.startswith(f"manual.common.{land}."):
+            home.append(key)
+        elif not book.get("land"):
+            common.append(key)
+    dice.shuffle(home)
+    dice.shuffle(common)
+    return [manuals.copy_of(dice, "techniques", key) for key in (home + common)[:dice.randint(4, 7)]]
+
+
 @lru_cache(maxsize=None)
 def _stock(reign, land, title, floor):
-    lib = every(land)[title]
+    lib = _houses(land).get(title) or every(land, reign)[title]
     dice = random.Random(f"{reign} {land} {title} {floor}")
+    if lib["kind"] == "shelf":
+        return _simple(reign, land, lib["town"])
     grade = min(4, floor)
     ways = {masterworks.way(name) for name in lib["ways"]}
     books = []
     taken = {spec["id"] for spec in _stock(reign, land, title, floor - 1)} if floor == 5 else set()
-    for _ in range(round(8 - 6 * (floor - 1) / (len(lib["floors"]) - 1))):
+    for _ in range(round(8 - 6 * (floor - 1) / max(1, len(lib["floors"]) - 1))):
         kind = dice.choices(list(manuals.KINDS), manuals.KINDS.values())[0]
         pool = [key for key in manuals._every(kind, grade) if key not in taken]
         if not pool:
             continue
-        own = [key for key in pool if manuals.subject(kind, key).get("of") in ways]
-        key = dice.choice(own if own and dice.random() < .75 else pool)
+        if kind == "techniques":
+            place = "upper" if lib["kind"] in ("house", "clan") and floor >= 3 else "shelf"
+            key = manuals.choose(dice, pool, land, place, ways)
+        else:
+            own = [key for key in pool if manuals.subject(kind, key).get("of") in ways]
+            key = dice.choice(own if own and dice.random() < .75 else pool)
         taken.add(key)
         books.append(manuals.copy_of(dice, kind, key, lib.get("family")))
     return books
@@ -149,7 +196,7 @@ def _stock(reign, land, title, floor):
 @lru_cache(maxsize=1)
 def _rest(reign):
     """Every text stands somewhere: what no shelf drew is spread over the floors of its grade."""
-    floors = [(land, title, floor) for land in mortal.LANDS for title, lib in every(land).items() for floor in range(1, len(lib["floors"]) + 1)]
+    floors = [(land, title, floor) for land in mortal.LANDS for title, lib in _houses(land).items() for floor in range(1, len(lib["floors"]) + 1)]
     drawn = {spec["id"] for place in floors for spec in _stock(reign, *place)}
     dice, rest = random.Random(f"{reign} the rest"), {}
     for grade in range(5):
@@ -157,18 +204,24 @@ def _rest(reign):
         for kind in manuals.KINDS:
             for key in manuals._every(kind, grade):
                 if key not in drawn:
-                    land, title, _ = place = dice.choice(homes)
-                    rest.setdefault(place, []).append(manuals.copy_of(dice, kind, key, every(land)[title].get("family")))
+                    home = manuals.subject(kind, key).get("land")
+                    local = [place for place in homes if place[0] == home]
+                    land, title, _ = place = dice.choice(local or homes)
+                    rest.setdefault(place, []).append(manuals.copy_of(dice, kind, key, _houses(land)[title].get("family")))
     return rest
 
 
 def shelf(world, lib, floor):
     land, title = lib["land"], lib["title"]
-    books = _stock(world.reign, land, title, floor) + _rest(world.reign).get((land, title, floor), [])
-    if floor == len(lib["floors"]):
-        books = books + masterworks.at(world, land, title)
+    if lib["kind"] == "shelf":
+        books = _simple(world.seed, land, lib["town"])
+    else:
+        books = _stock(world.reign, land, title, floor) + _rest(world.reign).get((land, title, floor), [])
+        if floor == len(lib["floors"]):
+            books = books + masterworks.at(world, land, title)
     gaps = world.setting("gaps", {}).get(title, [])
-    return [spec for spec in books if manuals.name(spec) not in gaps]
+    gifts = world.setting(f"shelf {land} {title} {floor}", {})
+    return [spec for spec in books if manuals.name(spec) not in gaps] + list(gifts.values())
 
 
 def stands(scene, key, lib, floor=0):
@@ -184,7 +237,7 @@ def find(scene, key):
     world = scene.world
     ruins, grade = world.setting("ruins", []), manuals.subject(manuals.kind_of(key), key)["grade"]
     for land in dict.fromkeys((scene.land["key"], *mortal.LANDS)):
-        for lib in every(land).values():
+        for lib in every(land, world.seed).values():
             if lib["town"] in ruins:
                 continue
             for floor in range(1, len(lib["floors"]) + 1):
@@ -195,18 +248,65 @@ def find(scene, key):
     return {}
 
 
+def odd(scene, lib):
+    world, land, title = scene.world, lib["land"], lib["title"]
+    season = world.now // DAY // atlas.SEASON
+    dice = random.Random(f"{world.seed} {season} {title}")
+    if dice.randrange(8) or world.setting("found at " + title) == season:
+        return
+    line = dice.choice(_public(land))[1]["Odd"]
+    if dice.randrange(2):
+        place = dice.choice(("shrine", "library"))
+        if item := slips.draw(world, dice, land, place, slips.counts(world)):
+            return line, item
+    if not dice.randrange(20):
+        return line, dice.choice(list(_houses(land)))
+    kind = dice.choice(list(manuals.KINDS))
+    key = dice.choice(manuals._every(kind, dice.choices(range(1, 5), (8, 4, 2, 1))[0]))
+    return line, treasures.made(manuals.copy_of(dice, kind, key), known=True)
+
+
+def _search(scene, marks, lib):
+    world, one, title = scene.world, scene.actor, lib["title"]
+    line, found = odd(scene, lib)
+    one["data"].setdefault("searched_shelves", {})[title] = world.now // DAY
+    roll = mortal.staked(scene.check(manuals.best(one, ("Investigation", "Perception")), 13), "to search the shelves")
+    scene.on_time(marks, "1 hour")
+    if not roll["passed"]:
+        return roll, "(An hour goes by among the books. They find nothing.)"
+    world.set("found at " + title, world.now // DAY // atlas.SEASON)
+    if isinstance(found, str):
+        one["data"].setdefault("passes", {})[found] = world.now + atlas.SEASON * DAY
+        what = "a key to the private rooms of " + found
+    else:
+        world.learns([one["id"]], treasures.lay(world, found, one["id"], lib["land"]))
+        what = found["name"]
+    marks.append({"type": "got", "text": "Found " + what})
+    detail = treasures.told([found]) if isinstance(found, dict) else what
+    return roll, f"({line} They have found and kept {detail}. The keeper knew nothing of it.)"
+
+
 def page(scene):
     if not (lib := here(scene)):
         return ""
     lines = []
     for i, words in enumerate(lib["floors"], 1):
-        names = "; ".join(manuals.name(spec) + (f", techniques of the {manuals.subject('techniques', spec['id'])['of']}" if spec["teaches"] == "techniques" else "") for spec in shelf(scene.world, lib, i)) or "empty"
+        names = "; ".join(manuals.name(spec) + (f", techniques of the {manuals.teaching(spec)['of']}. {manuals.teaching(spec).get('fights', '')}" if spec["teaches"] == "techniques" else "") for spec in shelf(scene.world, lib, i)) or "empty"
         lines.append(f"Floor {i}, {'open' if _up(scene.actor, lib, scene.world.now) >= i else 'closed'}: {words} Titles: {names}.")
+    if find := odd(scene, lib):
+        lines.append(find[0] + " Something is odd. Show only this detail. Do not guess what it hides.")
     return ROOM.format(**(lib | {"keeper": lib["keeper"].replace(" | ", ", "), "terms": _terms(lib), "floors": "\n".join(lines)}))
 
 
-def _book(scene, lib, spec):
+def _copy(lib, spec):
     item = treasures.made(spec, known=True)
+    if lib["kind"] == "shelf":
+        item["worth"] //= 5
+    return item
+
+
+def _book(scene, lib, spec):
+    item = _copy(lib, spec)
     one, name = scene.actor, item["name"]
     cost = item["worth"] // 100
     own, data = _own(one, lib), one["data"]
@@ -215,17 +315,18 @@ def _book(scene, lib, spec):
         if one["body"]["level"]:
             actions["unseal"] = manuals.attempt(one, spec)
     else:
-        if one["body"]["level"]:
+        if one["body"]["level"] and spec.get("book", {}).get("author") != one["id"]:
             actions["read"] = "Read here"
         if not (why := manuals._shut(scene, item)):
             actions["train"] = "Learn here"
         if "work" not in spec:
             actions["reserve"] = "Lay aside a copy for ⅕"
-            actions["copy"] = f"Copy · {cost} {'merit' if own else 'GT'}"
+            price = f"{cost} merit" if own else mortal.coins(item["worth"])
+            actions["copy"] = f"Get a sheet · {price}" if spec.get("copy") == "Loose Sheet" else f"Copy · {price}"
     if own and "loan" not in data:
         actions["borrow"] = "Borrow for a season"
     actions["take"] = f"Steal · {manuals.best(one, ('Sleight of Hand', 'Stealth'))} against {roads.hard(lib['level'], one)}"
-    return dict(name=name, about=manuals.of(item)["says"], why=why, poor=(data.get("merit", 0) if own else data["coin"] / 100) < cost, actions=actions, moves=manuals.moves(one, spec), firsts=manuals._view(scene, item)["firsts"] if "train" in actions else [])
+    return dict(name=name, about=manuals.of(item)["says"], why=why, poor=data.get("merit", 0) < cost if own else data["coin"] < item["worth"], actions=actions, moves=manuals.moves(one, spec), firsts=manuals._view(scene, item)["firsts"] if "train" in actions else [])
 
 
 def view(scene):
@@ -238,6 +339,10 @@ def view(scene):
         books = shelf(world, lib, i)
         floors.append({"number": i, "words": words, "books": [_book(scene, lib, spec) for spec in books]} if i <= up else
                       {"number": i, "words": f"{_keeper(lib)} keeps the stair." + (f" People speak of {treasures.the(manuals.name(books[0]))}." if books else "")})
+    if lib["kind"] == "shelf":
+        floors[0]["words"] += " " + lib["rule"]
+    if find := odd(scene, lib):
+        floors[0]["words"] += " " + find[0]
     loan = one["data"].get("loan")
     return dict(places=places, title=lib["title"], keeper=_keeper(lib), terms=_terms(lib) if not up else "", entry=_entry(scene, lib), floors=floors,
                 give=world.thing(loan["item"])["name"] if loan and loan["title"] == lib["title"] and world.thing(loan["item"])["holder"] == one["id"] else "")
@@ -249,6 +354,11 @@ def _offers(scene) -> dict[str, tuple[str, str, str]]:
     out = {f"Go into {title}": (f"visit | {title}", title, "") for title in now["places"]}
     if "title" not in now:
         return out
+    lib = here(scene)
+    if (find := odd(scene, lib)) and scene.actor["data"].get("searched_shelves", {}).get(lib["title"]) != scene.world.now // DAY:
+        out["Search the shelves around this detail: " + find[0]] = ("search | ", "search shelves look investigate " + find[0], "one hour")
+    if len(lib["floors"]) >= 4:
+        out.update(masterworks.research(scene, lib))
     keeper = now["keeper"]
     entry = {"ask": (f"Win {keeper}'s leave to read", ""), "pay": (f"Pay {keeper} to be let in", "pay buy fee admission enter coin gold"), "merit": (f"Spend merit to be let in by {keeper}", "merit"),
              "service": (f"Call in a favour with {keeper}", "favour helped owe service remember"), "with": ("Go up with a friend of the house", "friend together vouch")}
@@ -258,7 +368,9 @@ def _offers(scene) -> dict[str, tuple[str, str, str]]:
         out |= {said[key].format(book["name"]): (f"{key} | {book['name']}", book["name"], "") for book in floor.get("books", []) for key in book["actions"] if key in said and not (key == "copy" and book["poor"])}
         for book in floor.get("books", []):
             if "train" in book["actions"]:
-                out |= {f"Study {move['name']} out of {book['name']}": (f"train | {book['name']}={move['key']}", f"{move['name']} {book['name']}", "days, and a roll") for move in book["moves"] if not move["learned"]} or {f"Learn from {book['name']}": (f"train | {book['name']}", book["name"], "days")}
+                out |= {f"Study {move['name']} out of {book['name']}": (f"train | {book['name']}={move['key']}", f"{move['name']} {book['name']}", "days, and a roll") for move in book["moves"] if not move["learned"] and not move["wait"]}
+                if not book["moves"]:
+                    out[f"Learn from {book['name']}"] = (f"train | {book['name']}", book["name"], "days")
     return out
 
 
@@ -275,7 +387,11 @@ def _visit(scene, marks, lib):
 
 def arrived(scene):
     world, lib = scene.world, here(scene)
-    if lib and " | " in lib["keeper"] and not roads._same(world, "person", lib["land"], _keeper(lib)):
+    if lib and lib["kind"] == "shelf":
+        name, _, trait = lib["keeper"].partition(", ")
+        if not scene.world.one("SELECT id FROM thing WHERE kind='person' AND place=? AND name=?", scene.place["id"], name):
+            scene.world.add("person", name, trait, region=lib["land"], place=scene.place["id"], data={"level": 0})
+    elif lib and " | " in lib["keeper"] and not roads._same(world, "person", lib["land"], _keeper(lib)):
         name, age, looks, wants, voice = lib["keeper"].split(" | ")
         world.add("person", name, f"{age}, {looks}. {voice}", hidden=wants, region=lib["land"], place=scene.place["id"], data={"level": lib["level"]})
 
@@ -296,6 +412,10 @@ def act(scene, marks, chosen):
     if action == "visit":
         return _visit(scene, marks, next(row for row in nearby(scene) if row["title"] == name))
     data, title, keeper, roll = one["data"], lib["title"], _keeper(lib), None
+    if action == "search":
+        return _search(scene, marks, lib)
+    if action == "picture":
+        return masterworks.trace(scene, marks, lib, name)
     if action in (choices := _entry(scene, lib)):
         if action == "ask":
             roll = mortal.staked(scene.check(lib["skill"], _leave(lib)), f"for leave to read at {title}")
@@ -311,14 +431,15 @@ def act(scene, marks, chosen):
     if action == "return":
         loan = data.pop("loan")
         world.change(loan["item"], holder=None, state="returned")
-        gaps[title].remove(name)
-        world.set("gaps", gaps)
+        if name in gaps.get(title, []):
+            gaps[title].remove(name)
+            world.set("gaps", gaps)
         if not loan.get("late"):
             days.settled(world, world.thing(loan["promise"]), "kept")
         return None, f"({one['name']} has returned {name} to {keeper}.)"
     name, _, first = name.partition("=")
     spec = next(book for i in range(1, min(len(lib["floors"]), _up(one, lib, scene.world.now)) + 1) for book in shelf(world, lib, i) if manuals.name(book) == name)
-    item = treasures.made(spec, known=True)
+    item = _copy(lib, spec)
     if action == "unseal":
         return manuals.unseal(scene, marks, item)
     if action in ("read", "train", "copy", "reserve") and (why := manuals.locked(one, spec)):
@@ -345,11 +466,12 @@ def act(scene, marks, chosen):
         return None, purse.reserve(scene, marks, item, item["worth"] // 100 if own else item["worth"], "merit" if own else "CC")
     if action == "copy":
         own = _own(one, lib)
-        if (data.get("merit", 0) if own else data["coin"] / 100) < item["worth"] // 100:
-            return None, f"({one['name']} cannot pay for a copy.)"
-        (scene.on_merit if own else scene.on_coin)(marks, one["name"], f"-{item['worth'] // 100} {'merit' if own else 'GT'}", name)
+        cost, unit = (item["worth"] // 100, "merit") if own else (item["worth"], "CC")
+        if (data.get("merit", 0) if own else data["coin"]) < cost:
+            return None, f"({one['name']} cannot pay for it.)"
+        (scene.on_merit if own else scene.on_coin)(marks, one["name"], f"-{cost} {unit}", name)
         scene.on_time(marks, "2 hours")
-    else:
+    elif "book" not in spec:
         gaps.setdefault(title, []).append(name)
         world.set("gaps", gaps)
     got = treasures.lay(world, item, one["id"], lib["land"])

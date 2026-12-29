@@ -251,6 +251,8 @@ def after(scene, on, look):
         scene.passes(world.now + DAY)
         _depth(scene, marks, on)
     else:
+        from . import masterworks
+        masterworks.claim(scene, on["title"], marks)
         on["heart"] = True
         world.happened(f"{listed(scene.living)} came through the heart of {on['title']}.", place=place["id"], region=scene.land["key"], reach="world", about=scene.ids)
     return marks + charge(scene)

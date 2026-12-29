@@ -306,6 +306,7 @@ def _comes(world, land: dict, day: int, old: bool = False, wild: dict | None = N
         "beast": place["data"]["keeper"], "build": build, "name": name, "kind": kind["kind"], "look": look, "eats": eats, "does": does, "shows": shows, "breaks": breaks, "speaks": wants, "town": town, "at_town": _place(world, town, key) if town in cities else world.named(land["start"], "place")["place"],
         "until": day + _days(STAYS, old), "stirs": day, "deeds": 0, "told": _talk(build), "read": {}}})
     if wild:
+        _marked(world, title, ground=wild["title"])
         return every(world, key)[title]
 
 

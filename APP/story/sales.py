@@ -60,10 +60,13 @@ def lots(world, land, where, level, dice, known=()):
         if kind == "piece":
             item = piece
         elif kind == "book":
-            item = treasures.draw(dice, max(1, treasures.carried(level)), "manual", luck=0)
+            item = treasures.draw(dice, max(1, treasures.carried(level)), "manual", luck=0, land=land, place="heir")
         else:
             item = {"name": row["name"], "data": {"lot": kind}, "worth": price * 100}
-        out.append(item | {"opening": price, "type": kind, "about": row["about"], "hidden": row["True"] + " " + row["Use"]})
+        out.append(item | {"opening": price, "type": kind, "about": item["about"] if kind == "book" else row["about"], "hidden": row["True"] + " " + row["Use"]})
+    from . import slips
+    if jade := slips.draw(world, dice, land, "auction"):
+        out.append(jade | {"opening": jade["worth"] // 100, "type": "book", "hidden": "The auctioneer has not tested the jade."})
     return sorted(out, key=lambda item: item["opening"])
 
 

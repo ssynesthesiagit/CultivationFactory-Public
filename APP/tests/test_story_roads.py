@@ -1,6 +1,6 @@
 import json
 import pytest
-from story import atlas, bands, beasts, body, book, cargo, dao, days, families, fight, forbidden, fresh, gm, groves, heaven, hidden, lanes, meets, mortal, powers, roads, signs, standing, table, treasures, trial, walking, walls, wilds
+from story import atlas, bands, beasts, body, book, cargo, dao, days, families, fight, forbidden, fresh, gm, groves, heaven, hidden, lanes, meets, mind, mortal, powers, roads, signs, standing, table, treasures, trial, walking, walls, wilds
 
 from tests.story_play import Sheets, begun, charts, disciple, play, seed_country, vow
 
@@ -49,6 +49,7 @@ def test_a_forbidden_land_keeps_its_price_and_the_way_back(play, monkeypatch):
     who, world = disciple(play)
     monkeypatch.setattr(gm, "ENOUGH", 200)
     monkeypatch.setattr(wilds, "meets", lambda *_: "")
+    monkeypatch.setattr(mind, "toward", lambda *_: 1)  # nobody in the camp picks a fight
     title = "The Walking Coppice"
     one = forbidden.every("empire")[title]
     told = "The branches stir.", "TIME | 1 minute"

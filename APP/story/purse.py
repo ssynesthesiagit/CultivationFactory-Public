@@ -51,6 +51,15 @@ def counter(scene, item, worth=None, sold=False):
     if data.get("uncared"):
         worth = worth * 9 // 10
     offer = max(1, round(worth * .75 ** count))
+    if book := data.get("treasure", {}).get("book"):
+        copies = f"copies sold {book['id']}"
+        previous = world.setting(copies, 0)
+        offer >>= previous
+        if sold:
+            world.set(copies, previous + 1)
+            where = f"books sold {scene.land['key']} {place(scene)}"
+            style = book.get("fights") or ", ".join(row["name"] for row in book["techniques"])
+            world.set(where, world.setting(where, {}) | {book["id"]: [book["name"], book["by"], style]})
     paid = min(left, offer)
     if sold:
         world.set(key, till | {"week": week, "left": left - paid, sort: [week, count + 1]})
@@ -210,7 +219,7 @@ def wish(scene, words, ask):
     dice = random.Random(f"{scene.world.reign} {words}")
     there, choices = treasures.there(scene.world), {}
     for kind in ("weapon", "armour", "wondrous", "manual") * 4:
-        item = treasures.draw(dice, grade, kind, there | choices.keys(), luck=0)
+        item = treasures.draw(dice, grade, kind, there | choices.keys(), luck=0, land=scene.land["key"], place="shop")
         if item["name"] not in there:
             choices[item["name"]] = item
     lines = "\n".join(f"{name}: {item['about']}" for name, item in choices.items())

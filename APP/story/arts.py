@@ -8,9 +8,9 @@ from __future__ import annotations
 from functools import lru_cache
 import re
 
+from path_keys import POOLS, POOL_NAMES, CORE_IDS
 from combat import manuals
 from combat.factory_compiler import compile_character
-from path_keys import POOLS, POOL_NAMES, CORE_IDS
 from combat.body_variants import inward_line
 from creation.ways import CLOSED
 from factory_authoring.record_display import record_display
@@ -179,11 +179,11 @@ def techniques(sheet, pools):
     prices = {source: row["costs"] for row in actions if (source := row["parameters"].get("typed", {}).get("source")) in keys}
     out = []
     for key in keys:
-        move = manuals.techniques()[key]
+        move = manuals.techniques(sheet)[key]
         pool, cost = next(((POOL_NAMES[resource], amount) for resource, amount in prices.get(key, ()) if POOL_NAMES.get(resource) in pools), ("", 0))
         base = art(move["base"])
         out.append(dict(key=key, name=move["name"], aspect=move["aspect"], cost=cost, of=pool, harms=base["harms"],
-                        text=manuals.text(key), about=f"{move['says']} {gist(base['about'])}"))
+                        text=manuals.text(key, sheet), about=f"{move['says']} {gist(base['about'])}"))
     return out
 
 
@@ -313,7 +313,7 @@ def practise(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
     """An art of a Way of their own, by themselves. What stands in their journal about it helps, and so does a book on that Way, if they know that it is whole (manuals.py)."""
     one, data, (name, _, which) = scene.actor, scene.actor["data"], chosen.partition("=")
     new, shown = next(each for each in open_to(one) if each["name"] == name), data.get("lesson")  # by the master of a school who has their signboard back
-    helps = next((manuals.books()[key]["name"] for key, missing in one["body"].get("books", {}).items() for move in manuals.books()[key]["techniques"] if move["id"] != missing
+    helps = next((book["name"] for key, missing in one["body"].get("books", {}).items() for book in [one["body"].get("written", {}).get(key) or manuals.books()[key]] for move in book["techniques"] if move["id"] != missing
                   and any(new["key"] in (part, part.split("#")[0]) for part in (move["base"], *move.get("with", ())))), "")
     aid = f"what stands in their journal about it, from {one['body']['met'][new['key']]['from']}" if new["key"] in met(one) else helps or next((f"a book that lay open beside them all that time: {item['name']}" for item in scene.items(one["id"]) if (book := item["data"].get("treasure", {})).get("aspect") == new["aspect"] and book["teaches"] != "techniques" and book["state"] == "whole" and item["data"].get("known")), "")
     roll, counted = trains(scene, marks, new["key"], 10 + one["body"]["learned"][new["aspect"]], "advantage" if shown or aid else "", int(bool(shown)))
@@ -323,7 +323,7 @@ def practise(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
         counts(one)
         marks.append({"type": "got", "text": f"{one['name']} knows how: {name}"})
     mortal.staked(roll, f"{name}, after {counted} of practice")
-    helped = f" What helped them most is what they were shown in a school whose signboard they had handed back: {shown}." if shown else f" What helped them most is {aid}." if aid else ""
+    helped = f" What helped them most is what they were taught: {shown}." if shown else f" What helped them most is {aid}." if aid else ""
     return roll, f"({one['name']} practised {name} for {counted}, in the hours nobody else wanted, {CAME[roll['passed']]}. What it does: {does(new)}{helped} It is {clock_label(scene.world.now)}.)"
 
 

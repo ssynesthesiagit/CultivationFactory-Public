@@ -183,7 +183,7 @@ def accuses(scene, marks: list[dict], name: str) -> str:
     if right:  # only now does anybody see how strong they are and what they have, the game master too
         who["data"]["level"] = level = this["data"]["pays"] // PAYS - 1
         world.change(who["id"], data=who["data"])
-        treasures.lay(world, treasures.draw(mortal.chance, treasures.carried(level), taken=treasures.there(world)), who["id"], scene.land["key"])
+        treasures.lay(world, treasures.draw(mortal.chance, treasures.carried(level), taken=treasures.there(world), land=scene.land['key']), who["id"], scene.land["key"])
     did = 0 if who["state"] else mind.toward(scene, who)
     strikes = did == 0 and not who["state"]
     keeps(scene, this, -1)

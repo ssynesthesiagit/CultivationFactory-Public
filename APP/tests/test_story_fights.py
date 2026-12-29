@@ -1,7 +1,8 @@
 import random
+import re
 from types import SimpleNamespace
 import pytest
-from story import book, danger, days, fight, gm, great, ground, mind, mortal, pace, sales, standing, table, treasures, war
+from story import book, danger, days, fight, gm, great, ground, mind, mortal, pace, sales, slips, standing, table, treasures, war
 
 from tests.story_play import LEFT, comes, disciple, gathered, play, scene_is, unthreatened
 
@@ -255,6 +256,7 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     who, world = disciple(play, merit=240)
     sheets, has = world.bodies, lambda seen: [one["name"] for one in seen["you"]["items"] if "treasure" in one][1:]
     carries = lambda seen: [one["name"] for one in seen["you"]["items"]]  # a sale has more than treasures
+    called = lambda lot: re.sub(r" \(\d+ left\)$", "", lot["name"])  # pills are sold by the number
 
     held = comes(play, who, "bouts")
     assert held["open"] and held["name"] in play.asked[-2] and held["prize"]["name"] in play.asked[-2]
@@ -289,6 +291,8 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     friend, _ = disciple(play, party=who["party"], merit=900)
     held = comes(play, who, "sale")
     monkeypatch.setattr(great, "WANTED", (.5, .5))
+    monkeypatch.setattr(sales, "LIMIT", (2,) * 5)  # even a single sheet of paper finds its buyer
+    monkeypatch.setattr(slips, "draw", lambda *_, **__: None)
     seen = play.act(who, "A counter.", "TIME | 1 hour", kind="sale", text="")
     first, merit = seen["great"], seen["standing"]["merit"]
     beside = play.act(friend, "He nods.", "TIME | 1 minute", text="I lean over and look.")["great"]
@@ -298,13 +302,13 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     seen = play.act(who, kind="bid", text=str(merit))
     assert (seen["great"]["waits"], seen["great"]["most"], play.game.view(friend["party"], friend["player"])["great"]["named"]) == ([world.thing(friend["player"])["name"]], merit, [my])  # two who want it name their most, and the hammer waits for both
     seen = play.act(who, "Sold for nine merit.", "TIME | 1 minute", kind="bid", text=str(merit))  # or they do not wait
-    assert first["lot"]["name"].partition(" (")[0] in carries(seen) and first["asked"] < merit - seen["standing"]["merit"] < merit and seen["great"]["number"] == 2
-    second = seen["great"]["lot"]["name"].partition(" (")[0]
+    assert called(first["lot"]) in carries(seen) and first["asked"] < merit - seen["standing"]["merit"] < merit and seen["great"]["number"] == 2
+    second = called(seen["great"]["lot"])
     play.act(who, kind="bid", text="0")
     seen = play.act(friend, "Gone.", "TIME | 1 minute", kind="bid", text="0")  # whoever wanted it more has it
     seen = play.game.view(who["party"], who["player"])
     assert second not in carries(seen) and world.thing(world.named(second, "item")["holder"])["kind"] == "person"
-    third = seen["great"]["lot"]["name"].partition(" (")[0]
+    third = called(seen["great"]["lot"])
     play.act(who, kind="bid", text=str(most := seen["standing"]["merit"]))
     had = play.game.view(friend["party"], friend["player"])["standing"]["merit"]
     beside = play.act(friend, "Sold to the friend.", "TIME | 1 minute", kind="bid", text=str(had))

@@ -13,7 +13,7 @@ import json
 import random
 import re
 
-from . import ages, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, country, courses, crossing, danger, dao, days, doors, families, fight, forbidden, forming, great, groves, halls, heaven, heights, herbs, inns, insight, journal, jungle, lanes, libraries, manuals, meets, mind, mortal, mysteries, pace, peoples, powers, purse, roads, roots, scars, sect, signs, souls, spirits, springs, standing, stones, tales, tangles, tongues, treasures, vast, veins, walking, walls
+from . import ages, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, country, courses, crossing, danger, dao, days, doors, families, fight, forbidden, forming, great, groves, halls, heaven, heights, herbs, inns, insight, journal, jungle, lanes, libraries, manuals, meets, mind, mortal, mysteries, pace, peoples, powers, purse, roads, roots, scars, sect, signs, souls, spirits, springs, standing, stones, tales, tangles, tongues, treasures, vast, veins, walking, walls, writing
 from .world import COUNT, DAY, DEEP, GONE, HOUR, World, clock_label, named, plain, recaps, tale, without
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -542,6 +542,9 @@ class Scene:
         wears = f" In plain sight: {', '.join(visible)}." if visible else ""
         if not fully:
             return wears
+        items = [item for item in items if treasures.tradable(item)]
+        if any(item["data"].get("treasure", {}).get("kind") == "slip" for item in items):
+            wears += " The claims about jade may be wrong. Do not hint at what is inside."
         has = [item["name"] + (f" ({'' if sells else 'a treasure, worth '}{mortal.coins(treasures.price(item))}{dear(item)}: {item['about']})" if "treasure" in item["data"] else "") for item in items if item not in worn]
         return wears + (f" {'For sale at their counter, each to be called by its name, and nothing besides:' if sells else 'Has'} {', '.join(has)}." if has else "")
 
@@ -623,7 +626,7 @@ class Scene:
         if reborn:
             out.append(souls.page(self))
         if not vast.here(self):
-            out += filter(None, (tales.page(self), bands.page(self), standing.offers(self), sect.page(self), great.page(self), mysteries.page(self), powers.page(self), bets.page(self), caves.page(self), manuals.page(self), libraries.page(self), inns.page(self), journal.page(self), stones.page(self), roads.page(self), springs.page(self), groves.page(self), veins.page(self), beasts.page(self), herbs.page(self), halls.page(self), doors.page(self), walls.page(self), jungle.page(self), crossing.page(self)))
+            out += filter(None, (tales.page(self), bands.page(self), standing.offers(self), sect.page(self), great.page(self), mysteries.page(self), powers.page(self), bets.page(self), caves.page(self), manuals.page(self), writing.page(self), libraries.page(self), inns.page(self), journal.page(self), stones.page(self), roads.page(self), springs.page(self), groves.page(self), veins.page(self), beasts.page(self), herbs.page(self), halls.page(self), doors.page(self), walls.page(self), jungle.page(self), crossing.page(self)))
         out += filter(None, (families.page(self), meets.page(self), cargo.page(self), heaven.page(self)))
         if note := self.actor["data"].get("last_bill"):
             out.append(f"{note}. Mention it only in passing, already settled.")
@@ -960,6 +963,8 @@ class Scene:
         if "site" in found["data"]:
             ages.observe(self, marks, country.here(self))
             tangles.visit(self, found)
+        if not self.stopped and re.search(r"\bmagistrate\b", found["name"], re.I):
+            self.stopped = cargo.search_jade(self, "before the magistrate")
         libraries.arrived(self)
 
     def _lies(self, heard: dict | None, name: str, about: str, where: int | None) -> int:
@@ -1224,6 +1229,7 @@ class Scene:
         self.world.change(one["id"], f"Died: {what}", state="dead", place=self.place["id"])
         self.world.happened(f"{one['name']} died at {self.place['name']}: {what}.", place=self.place["id"], region=self.party["region"],
                             reach="town", about=[*self.ids, *(person["id"] for person in self.people())])
+        writing.inherit(self, one)
         forbidden.lost(self, one)
         standing.alone(self, one)
 

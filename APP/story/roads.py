@@ -101,7 +101,7 @@ def settle(world, key: str) -> None:
     _settle(world, land["key"], [("person", row, row["at"]) for row in (*land["people"], head)] + [("faction", row, row.get("at")) for row in (*land["factions"], *land.get("circles", ()))], own)
     from . import masterworks
     for row in masterworks.drawn(world.reign).values():
-        if row["kind"] == "person" and row["land"] == land["key"] and row["town"] == land["map"]["town"]:
+        if row["kind"] in ("person", "ruler") and row["land"] == land["key"] and row["town"] == land["map"]["town"]:
             masterworks.carried(world, land["key"], _same(world, "person", land["key"], row["spot"]))
 
 
@@ -170,17 +170,25 @@ def grade(road: dict) -> int:
 def prize(scene, road: dict, place: dict) -> int:
     """What can be found there: what somebody has left who never came back, a map that they have none of yet, or something of the place's own grade.
     In a place on no map it is a grade better, and mostly what a master has left there, and nobody gets at it before the end of the way."""
-    new = lambda: treasures.draw(mortal.chance, grade(road), taken=treasures.there(scene.world))
+    from . import slips
+    land = scene.land["key"]
+    new = lambda: treasures.draw(mortal.chance, grade(road), taken=treasures.there(scene.world), land=scene.land["key"], place="ruin")
     if "teaches" in road:
         from . import masterworks
         if "left" not in road and (pieces := masterworks.at(scene.world, scene.land["key"], road["title"])):
             return treasures.lay(scene.world, treasures.made(pieces[0], known=True), None, scene.land["key"])
+        if "left" not in road and mortal.chance.randrange(10) == 0:
+            kind = "deep" if road["title"] in atlas.read(land, "deep") else "hidden"
+            if jade := slips.draw(scene.world, mortal.chance, land, kind):
+                return treasures.lay(scene.world, jade, None, land)
         dead = None if "left" in road else manuals.legacy(scene, grade(road), road.get("way", ""))
         return road.get("left") or treasures.lay(scene.world, treasures.made(dead[0], **dead[1]) if dead else new(), None, scene.land["key"])
     if left := treasures.unknown(scene, treasures.among(scene.items(place["id"]))):
         return left[0]["id"]
     if "beast" in road:  # what somebody has left there who came for it
         return treasures.perhaps(scene.world, treasures.FOUND[3][0], grade(road), place["id"], scene.land["key"])
+    if mortal.chance.randrange(10) == 0 and (jade := slips.draw(scene.world, mortal.chance, land, "ruin")):
+        return treasures.lay(scene.world, jade, place["id"], land)
     land = atlas.lost(scene, road["title"])
     return treasures.lay(scene.world, treasures.made({"kind": "map", "land": land}) if land else new(), place["id"], scene.land["key"])
 
