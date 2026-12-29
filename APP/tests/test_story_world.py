@@ -194,7 +194,7 @@ def play(tmp_path, monkeypatch):
             return ""
         if system == calling.PICK and coming != "Way":
             return "\n".join(f"{name} | It is yours." for name in re.findall(r"^(Way of .+?) \(", talk[-1], re.M)[:calling.MANY])
-        for judge, said, otherwise in ((heights.MANNER, "MORTAL WEAKER SHOW", "NO"), (pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (fight.ABLE, "YES", "NO"), (realm.JUDGE, "OWNED PAID MET", "TURNED"), (souls.JUDGE, "YES", "NO"), (folds.FITS, "YES", "NO"), (beasts.EASED, "BREAKS SUITS", "NO"), (trial.ANSWERS, "WORD OUT", "BODY"), (trial.GOES, "OUT", "IN"), (danger.JUDGE, "Athletics Stealth Constitution Persuasion Insight", "NO"), (danger.GETS, "NO YES", "YES"), (gm.PRESENT, "YES", "NO"), (fight.KILLED, "YES", "NO"), (dao.JUDGE, " ".join(dao.WAYS), "NONE"), (dao.HOLDS, "CARRIED", "HOLLOW"), (sect.FITS, "FITS AGAINST", "NEITHER"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
+        for judge, said, otherwise in ((heights.MANNER, "MORTAL WEAKER SHOW", "NO"), (pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (fight.ABLE, "YES", "NO"), (realm.JUDGE, "OWNED PAID MET", "TURNED"), (souls.JUDGE, "YES", "NO"), (folds.FITS, "YES", "NO"), (beasts.EASED, "BREAKS SUITS", "NO"), (calling.ANSWERED, "ASK", "ANSWER"), (trial.ANSWERS, "WORD OUT", "BODY"), (trial.GOES, "OUT", "IN"), (danger.JUDGE, "Athletics Stealth Constitution Persuasion Insight", "NO"), (danger.GETS, "NO YES", "YES"), (gm.PRESENT, "YES", "NO"), (fight.KILLED, "YES", "NO"), (dao.JUDGE, " ".join(dao.WAYS), "NONE"), (dao.HOLDS, "CARRIED", "HOLLOW"), (sect.FITS, "FITS AGAINST", "NEITHER"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
                                        (treasures.SEARCHES, "THE Old", "NO"), (tales.REACHES, "YES", "NO"), (tales.ATTENDS, "NO", "YES"), (treasures.USED, "Nine-Breath Minor", "NOTHING"), (treasures.WHOSE, "now", "now used up | NOBODY" if "burns away" in talk[-1] else "still there | NO"), (great.BIDS, "BID", "NOTHING"),
                                        (pace.LEAVES, "YES", "NO"), (pace.STARTS, "BEGINS", "ELSE"), (pace.SLEEPS, "YES", "NO"), (pace.SEEKS, "YES", "NO"), (pace.MEDITATES, "YES", "NO"), (insight.NAMES, "Cold", "Two Stones in the Sleeve"), (cores.GAVE, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay, or what was used
             if system == judge and coming not in said.split():
@@ -239,6 +239,12 @@ def play(tmp_path, monkeypatch):
         def act(self, who, *answers, kind="you", text="I act."):
             self._run(answers, lambda: self.game.play(who["party"], who["player"], text, kind))
             return self.game.view(who["party"], who["player"])
+
+        def ways(self, who, *picks):
+            """The last answer in the lesson, after which the Ways come."""
+            with self.game.world.saving():
+                self.game.world.change(who["player"], data={**self.game.world.thing(who["player"])["data"], "answered": len(calling.QUESTIONS) - 1})
+            return self.act(who, *picks, "They come to you.", "TIME | 1 minute", text="I want to mend things.")
 
         def _run(self, answers, start):
             script.extend(answers)
@@ -319,7 +325,7 @@ def test_the_face_on_the_slip_goes_onto_the_sheet_when_they_wake(play, monkeypat
     face = {"picture": made["image"], "token": "data:image/png;base64," + base64.b64encode(token.getvalue()).decode(), "look": look, "circle": circle}
     life = {**slip.drawn(world, "jambudvipa/arch"), "start": "school", "name": "greenleaf"}
     who = play._run(("They call your name.", "TIME | 5 minutes"), lambda: play.game.begin(life, face=face))
-    seen = play.act(who, kind="weigh")
+    seen = play.ways(who)
     folder = world.folder / "pictures"
     assert seen["you"]["face"] and seen["you"]["looks"] == look and Image.open(folder / f"{who['player']}.jpg").size == (64, 96)
     seen = play.act(who, "You wake.", "TIME | 1 hour", kind="vow", text=vow(seen, seen["offer"]["ways"][0]["name"], QI, "option_a"))
@@ -630,8 +636,8 @@ def test_six_answers_end_the_trial_and_the_way_that_is_taken_makes_a_disciple(pl
             assert all(each.removeprefix("On the way here they did this: ") in f"{life['reason']} {life['kin']} I look for a bunk." for each in held)
     assert seen["you"]["trial"] == "weighing" and seen["place"]["name"] == "The Night Field"
     names = ("Way of Air", "Way of Traps")
-    seen = play.act(who, "".join(f"{name} | You did it.\n" for name in names), kind="weigh")  # what they did opens the Ways
-    assert f"- Deed {trial.EVENTS - 1}." in play.asked[-1] and tuple(way["name"] for way in seen["offer"]["ways"]) == names
+    seen = play.ways(who, "".join(f"{name} | You did it.\n" for name in names))  # what they did opens the Ways
+    assert f"- Deed {trial.EVENTS - 1}." in play.asked[-3] and tuple(way["name"] for way in seen["offer"]["ways"]) == names
     skill = lambda: mortal.check(gm.Scene(play.game.world, who["party"], who["player"]).actor, seen["you"]["trained"][0], 10)["bonus"]
     before = skill()
     path, purse = seen["offer"]["ways"][1]["paths"][0], seen["you"]["coin"]
@@ -702,7 +708,7 @@ def test_a_place_at_school_for_two_without_a_trial(play):
     assert life["place"] == seen["you"]["reason"] and life["place"] in play.asked[0] and land["host"] in play.asked[0] and "There is no trial." in play.asked[0]
 
     def wake(pupil):
-        seen = play.act(pupil, kind="weigh")
+        seen = play.ways(pupil)
         seen = play.act(pupil, "You wake.", "TIME | 1 hour", kind="vow", text=vow(seen, seen["offer"]["ways"][0]["name"], QI, "option_a"))
         assert (seen["you"]["trial"], seen["you"]["sect"], seen["place"]["name"]) == ("disciple", land["house"], land["standing"]["disciple"]["mat"])
         assert "entered in the register" in play.asked[-2] and not any(said in play.asked[-2] for said in ("passed its trial", "passed the trial"))
@@ -725,19 +731,24 @@ def test_who_is_to_be_woken_hears_what_the_ways_are_and_takes_one_that_is_theirs
     assert calling.told().keys() == dao.aspects().keys() and {one["kind"] for one in calling.told().values()} == {"plain", "power"} and all(one.keys() == {"kind", "does", "suits", "wrong"} for one in calling.told().values())
     land = mortal.region("jambudvipa/arch")
     who = play._run(("What has never let you go?", "TIME | 5 minutes"), lambda: play.game.begin({**slip.drawn(play.game.world, land["house"]), "start": "school"}))
-    began = play.game.view(who["party"], who["player"])["clock"]
-    assert any(play.asked[0].count(one["does"]) for one in calling.told().values() if one["kind"] == "plain") and any(play.asked[0].count(one["does"]) for one in calling.told().values() if one["kind"] == "power")
-    seen = play.act(who, "She shows you a snare.", "TELL | I once caught a hare.\nASK | I ask what it costs.\n", "TIME | 2 hours\nGO | Reed Lane", text="What can the Way of Traps do?")
-    assert f"Way of Traps (a plain skill): {calling.told()['Way of Traps']['does']}" in play.asked[-3] and land["host"] in play.asked[-3] and "never offer what was just done" in play.asked[-2]
-    assert (seen["you"]["trial"], seen["clock"], seen["place"]["name"], seen["lines"][-1]["data"]["choices"]) == ("weighing", began, land["start"], ["I once caught a hare.", "I ask what it costs."])
-    seen = play.act(who, "Way of Traps | You asked for it.\nWay of Nowhere | No.\nWay of Music | You hum.", kind="weigh")
-    assert "- What can the Way of Traps do?" in play.asked[-1] and [way["name"] for way in seen["offer"]["ways"]] == ["Way of Traps", "Way of Music"]
-    seen = play.act(who, "She nods.", "TIME | 1 minute", text="Neither. I speak for the dead.")  # they are back in the lesson
-    assert "none of them was it: Way of Traps, Way of Music" in play.asked[-2] and (seen["you"]["trial"], seen["offer"]) == ("weighing", None)
-    seen = play.act(who, "Way of Death | You speak for them.", kind="weigh")
-    assert "NOT THEIRS\nWay of Traps, Way of Music" in play.asked[-1] and "- Neither. I speak for the dead." in play.asked[-1]
+    seen = play.game.view(who["party"], who["player"])
+    began, stands = seen["clock"], lambda seen: seen["you"]["question"] and seen["you"]["question"]["number"]
+    assert all(any(play.asked[0].count(one["does"]) for one in calling.told().values() if one["kind"] == kind) for kind in ("plain", "power")) and seen["you"]["question"] == {"number": 1, "of": 4, "text": calling.QUESTIONS[0][0]}
+    offers = "TELL | I once caught a hare.\nASK | I ask what it costs.\n"
+    seen = play.act(who, "ASK", "She shows you a snare.", offers, "TIME | 2 hours\nGO | Reed Lane", text="What can the Way of Traps do?")  # asking uses up no question
+    assert f"Way of Traps (a plain skill): {calling.told()['Way of Traps']['does']}" in play.asked[-3] and "it still stands" in play.asked[-3] and land["host"] in play.asked[-3] and f"has been asked: {calling.QUESTIONS[0][0]}" in play.asked[-2]
+    assert (stands(seen), seen["you"]["trial"], seen["clock"], seen["place"]["name"], seen["lines"][-1]["data"]["choices"]) == (1, "weighing", began, land["start"], ["I once caught a hare.", "I ask what it costs."])
+    for number in (2, 3, 4):
+        seen = play.act(who, f"Question {number}.", "TIME | 1 minute", text=f"Answer {number - 1}.")
+        assert stands(seen) == number and "That was an answer." in play.asked[-2] and calling.QUESTIONS[number - 1][1].partition("{name}")[2][:30] in play.asked[-2]
+    seen = play.act(who, "Way of Traps | You asked for it.\nWay of Nowhere | No.\nWay of Music | You hum.", "These two.", "TIME | 1 minute", text="I hum.")  # the last answer brings the Ways, and nobody has to ask for them
+    assert "- What can the Way of Traps do?" in play.asked[-3] and f"- {calling.QUESTIONS[1][0]} Answer 2." in play.asked[-3] and "called them because: You hum." in play.asked[-2] and ([way["name"] for way in seen["offer"]["ways"]], stands(seen)) == (["Way of Traps", "Way of Music"], None)
+    seen = play.act(who, "ASK", "She hums it.", "TIME | 1 minute", text="What does the Way of Music cost?")
+    assert "none of them: Way of Traps, Way of Music." in play.asked[-2] and [way["name"] for way in seen["offer"]["ways"]] == ["Way of Traps", "Way of Music"]
+    seen = play.act(who, "Way of Death | You speak for them.", "She nods.", "TIME | 1 minute", text="Neither. I speak for the dead.")
+    assert "NOT THEIRS\nWay of Traps, Way of Music" in play.asked[-3] and "Neither. I speak for the dead." in play.asked[-3] and "none of them was it: Way of Traps, Way of Music" in play.asked[-2]
     seen = play.act(who, "You wake.", "TIME | 1 hour", kind="vow", text=vow(seen, "Way of Death", QI, "option_a"))
-    assert (seen["you"]["aspect"], seen["you"]["trial"]) == ("Way of Death", "disciple") and not {"calls", "passed", "offer"} & seen["you"].keys()
+    assert (seen["you"]["aspect"], seen["you"]["trial"]) == ("Way of Death", "disciple") and not {"calls", "passed", "offer", "answered"} & seen["you"].keys()
 
 
 def test_a_prepared_beginning_brings_friends_a_dream_and_things_that_lie_hidden(play, monkeypatch):
@@ -1077,7 +1088,7 @@ def test_a_wanderer_begins_on_the_road_with_qi_of_their_own(play):
     seen = game.view(who["party"], who["player"])
     assert all(dao.WAYS[way][1] in play.asked[0] for way in game.world.thing(who["player"])["data"]["lived"])  # what they did on the way decides what answers them
     assert (seen["you"]["trial"], seen["place"]["name"] in [*mortal.outside(land), *atlas.read("empire", "cities")]) == ("weighing", True) and seen["you"]["way"] in book.errands("empire", "ways")
-    purse, seen = seen["you"]["coin"], play.act(who, kind="weigh")
+    purse, seen = seen["you"]["coin"], play.ways(who)
     aspect = seen["offer"]["ways"][0]["name"]
     kit = seen["offer"]["kits"]["Qi Cultivation"]["option_b"].split("; ")[-1].split()
     seen = play.act(who, "You remember.", "Somebody waits there.", "TIME | 1 hour\nGO | Baizha\nCOIN | you | +50 SP | found", kind="vow", text=vow(seen, aspect, "Qi Cultivation", "option_b"))
@@ -1674,7 +1685,7 @@ def test_whoever_wants_no_sect_wakes_in_a_far_town_and_lives_off_work(play, monk
             seen = play.act(who, "Constitution | hard | scratch | nobody | plain | to stay awake", "You go down.", "TIME | 1 hour\nHEAL | you | a thumb on the wound")
         assert "dying" not in world.thing(one["id"])["data"] and seen["standing"]["errand"]  # saved at once, but how it ends is still to be told
         assert play.act(who, "It is over.", "Heat.", "TIME | 1 hour")["you"]["trial"] == "weighing"
-    seen = play.act(who, kind="weigh")
+    seen = play.ways(who)
     aspect = seen["offer"]["ways"][0]["name"]
     purse, kit = seen["you"]["coin"], seen["offer"]["kits"]["Qi Cultivation"]["option_b"].split("; ")[-1]
     assert play.act(who, OSError(), kind="vow", text=vow(seen, aspect, "Qi Cultivation", "option_b"))["offer"] is None  # it is done, and nobody has told it
@@ -2359,7 +2370,7 @@ def test_books_and_people_teach_what_nobody_would_find_out_alone(play, monkeypat
     assert [len(does("treat", mark["name"], True, by=alone)["scars"]["marks"]) for _ in range(2)] == [1, 0]  # and it leaves a mortal as it leaves anybody
     waking, now, _ = gets("method", "METHOD-003", "whole", by=alone, copy="Lock Keeper's Book")
     assert now()["wakes"] and "the body opens" not in str(play.asked) and does("train", waking, True, by=alone)["you"]["trial"] == "weighing" and "the body opens" in play.asked[-2]
-    seen = play.act(alone, kind="weigh")
+    seen = play.ways(alone)
     assert all((row["paths"], [one["id"] for one in row["scriptures"]["Qi Cultivation"]]) == (["Qi Cultivation"], ["METHOD-003"]) for row in seen["offer"]["ways"])
     seen = play.act(alone, "Heat.", "TIME | 1 hour", kind="vow", text=vow(seen, seen["offer"]["ways"][0]["name"], "Qi Cultivation", "option_a"))
     assert (seen["you"]["trial"], seen["you"]["level"]) == ("sectless", 1) and f"has done it alone, by a book, the {waking}" in play.asked[-2] and "book" not in world.thing(alone["player"])["data"]
