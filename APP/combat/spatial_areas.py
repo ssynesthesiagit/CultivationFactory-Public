@@ -124,9 +124,8 @@ def actor_positions(engine, actor):
     origins stay separate; outside a read frame every call computes afresh.
     No Position or footprint is retained in saved state.
     """
-    memo(engine, ('volume_actor', id(actor)), lambda: actor)
     key = ('volume_positions', id(actor), point(actor.position))
-    return memo(engine, key, lambda: positions(engine._actor_volume(actor), position))
+    return memo(engine, key, lambda: (actor, positions(engine._actor_volume(actor), position)))[1]
 
 
 def zone_contains(engine, actor, zone, *, at=None):

@@ -56,6 +56,7 @@ body[data-drawer="log"] #ttThinkingOpen, .tt-hint.is-waiting:not([hidden]) ~ #tt
 .tt-plate .number-hp > span:first-child { position: absolute; clip-path: inset(50%); }
 .tt-plate .tt-plate-tools { grid-area: 2 / 1 / 2 / -1; }
 .tt-table .tt-side > .tt-plate .number:not(.number-hp) { grid-area: 3 / span 2; }
+.tt-information { max-height: 18dvh; overflow-y: auto; }
 .tt-side-body { position: relative; z-index: 6; flex: none; padding: 0 var(--pad) var(--space-2); overflow: visible; border-width: 2px 0 0; }
 #ttFighterState { max-height: 34dvh; overflow-y: auto; }
 .tt-ab-who { display: flex; min-height: 44px; padding: 0; gap: var(--space-2); align-items: center; }

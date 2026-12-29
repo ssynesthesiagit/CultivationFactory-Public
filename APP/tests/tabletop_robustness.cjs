@@ -85,7 +85,7 @@ async function page(name, state = snapshot()) {
       else if (url.pathname === '/api/combat/creatures') result = {kinds: [], bodies: {}, divinities: {}, made: []};
       else if (url.pathname === '/api/tabletop/saved-teams') result = {teams: []};
       else if (url.pathname === '/api/tabletop/team-presets') result = {presets: []};
-      else if (url.pathname === '/api/tabletop/maps') result = {maps: [], builtin: []};
+      else if (url.pathname === '/api/tabletop/maps') result = {maps: [], builtin: [], fight_rules: {}, bout_finishes: []};
       else if (url.pathname.endsWith('/state')) result = clone(h.state);
       else if (url.pathname.endsWith('/events')) result = {events: [], last_sequence: h.state.last_sequence};
       else if (url.pathname.endsWith('/seat-status')) result = {seats: {}};

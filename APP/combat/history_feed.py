@@ -581,7 +581,9 @@ def format_history_feed(
             duration = expiry_text(payload.get("expires_on", record.get("expires_on")), actor_names, actor, targets or actor)
             condition_id = payload.get("condition_id") or record.get("condition_id")
             mark = _mark_name_from_condition(condition_id)
-            if condition_id == DESTROYED and data.get("label"):
+            if title := definition_names.get(payload.get("instance_id")):
+                condition_line = summary = f"{targets or actor} is subject to {title}."
+            elif condition_id == DESTROYED and data.get("label"):
                 # Retirement labels are complete outcomes, not names of conditions on the owner.
                 condition_line = summary = str(data["label"])
             elif condition_id == NO_REACTIONS_AGAINST and data.get("against"):

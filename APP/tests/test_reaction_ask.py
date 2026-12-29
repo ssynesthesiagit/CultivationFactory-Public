@@ -85,6 +85,7 @@ def test_the_fight_asks_before_an_ask_me_opportunity_attack_and_uses_the_answer(
         result = send(leave)
         assert result["status"] == "REACTION_REQUIRED"  # the guard's Ask me opportunity attack stops the move
         prompt = result["reaction"]
+        assert result["state"]["pending_action"]["reaction"] == prompt
         engine = service._load_session(match_id).engine
         assert (engine.state.actors[mover_id].position.x, engine.state.actors[mover_id].position.y) == where[mover_id]  # nothing committed
         assert prompt["reaction"] == "Opportunity Attack" and prompt["context"]["reactor_id"] == guard_id

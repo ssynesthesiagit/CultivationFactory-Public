@@ -96,6 +96,10 @@ def decided(engine: Any) -> bool:
 def decide(engine: Any) -> tuple[TerminalKind, str | None, str] | None:
     """The match result now, or None while at least two sides can still continue."""
     state = engine.state
+    if getattr(engine, "finish", None) in ("blood", "edge"):
+        from .fight_rules import result
+        if decision := result(engine):
+            return decision
     if not any(actor.primary_combatant for actor in state.actors.values()):
         return None
     # A companion may remain on its original side after its owner changes sides.

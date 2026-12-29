@@ -11,6 +11,7 @@ import re
 HERE = Path(__file__).resolve().parent
 FAUNA = json.loads((HERE / 'animals.json').read_text(encoding='utf-8'))
 ANIMALS = FAUNA['bodies']
+GREAT = json.loads((HERE / 'great.json').read_text(encoding='utf-8'))
 DRAGON_PACK = json.loads((HERE / 'dragons.json').read_text(encoding='utf-8'))
 DRAGONS = DRAGON_PACK['templates']
 SERPENT_PACK = json.loads((HERE / 'serpents.json').read_text(encoding='utf-8'))
@@ -26,8 +27,9 @@ def _templates(packs):
 
 SPIRITS = _templates(SPIRIT_PACKS)
 PEOPLES = _templates(PEOPLE_PACKS)
+DESERT = _templates(json.loads((HERE / 'desert_dead.json').read_text(encoding='utf-8')))
 PACKS = {**SPIRIT_PACKS, **PEOPLE_PACKS}
-BODIES = {**SPIRITS, **PEOPLES}
+BODIES = {**SPIRITS, **PEOPLES, **DESERT}
 FAMILIES = {name: pack['templates'] for name, pack in PACKS.items()}
 FAMILIES.update(dragon=DRAGONS, serpent=SERPENTS, spirit_beasts=SPIRITS, peoples=PEOPLES,
                 jambudvipa={k: t for k, t in PEOPLES.items() if t['origin'] == 'Jambudvipa'})
@@ -184,6 +186,8 @@ def spirit_body(key):
     t = BODIES[key]
     body = _resolve_body(t['frame'], t, t['name'])
     body['anatomy'] = t['template']
+    if 'level' in t:
+        body['level'] = t['level']
     if 'sign' in t:
         body.update(sign=t['sign'], approach=t['approach'])
     return body
@@ -550,8 +554,13 @@ def _template_card(t):
             f"**{t['trait']}.** {t['rule']}", '**Counter:** ' + t['answer']]
 
 
+def great_build(key):
+    """A named keeper of a land or a giant of the western forts, on its bestiary frame."""
+    return {'animal': GREAT[key]['animal'], 'great': key, 'core': 'base'}
+
+
 def build(animal='random', row=None, column=None, *, core=None, seed=None, name=None, deed=None,
-          cl=0, dao=None, template=None, plane=None, divine=None, adult=False):
+          cl=0, dao=None, template=None, plane=None, divine=None, adult=False, great=None):
     """Generate an independent NPC. Wild cultivation is opt-in, never a side effect of a Core."""
     rng = random.Random(seed)
     animal = _body_key(animal)
@@ -583,6 +592,17 @@ def build(animal='random', row=None, column=None, *, core=None, seed=None, name=
     tags = ['Beast', 'Swarm'] if kind.startswith('Swarm') else [kind]
     sheet = {'animal': animal, 'body': body, 'creature_types': tags, 'name': name or body['name'],
              'attribution': FAUNA['attribution'], 'adaptation': FAUNA['adaptation']}
+    tags.extend(DESERT.get(animal, {}).get('tags', ()))
+    if great:
+        rule = GREAT[great]
+        sheet['great'] = rule
+        sheet['name'] = name or rule['name']
+        _extra_hp(body, rule['extra_hp'])
+        for section in ('bonus_actions', 'reactions', 'sign', 'approach'):
+            body.pop(section, None)
+        body.update(name=rule['name'], traits=rule.get('traits', ''), actions=rule['attack'])
+        if rule['land'] == 'west':
+            body.update(size='Gargantuan', speed='45 ft.')
     if animal in PEOPLES:
         t = PEOPLES[animal]
         tags.extend(t.get('tags', ()))
@@ -713,6 +733,8 @@ def card(sheet):
                 out.append(f"### {key.replace('_', ' ').title()}\n\n{text}")
             else:
                 out.append(f"**{key.replace('_', ' ').title()}:** {text}")
+    if 'great' in sheet:
+        out.append(sheet['great']['warning'] + '. ' + sheet['great']['rule'])
     if 'sign' in b:
         out.extend(['**Sign.** ' + b['sign'], '**Approach.** ' + b['approach']])
     if 'swarm' in sheet:

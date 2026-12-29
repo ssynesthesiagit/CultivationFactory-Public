@@ -174,7 +174,7 @@ def _pounds(text: Any) -> float | None:
 
 def _carrying(identity: dict[str, Any], kit: dict[str, Any], owner_items: list[dict[str, Any]], strength: int,
               base_ac: int | None = None, mods: dict[str, int] | None = None,
-              armor_note: str | None = None, *, worn_treasures: tuple[str, ...] = ()) -> dict[str, Any]:
+              armor_note: str | None = None, *, worn_treasures: tuple[str, ...] = (), metal_weight=1) -> dict[str, Any]:
     """2024 Carrying Capacity (Tianxia's books use the term without defining it): 15 x Strength pounds for a Small or
     Medium creature, doubled per size above. The kit's items (the mundane catalog's printed weights), the treasure weapon
     and armour (their base item's weight; a kit item of the same base counts once) and the items the owner gave.
@@ -186,7 +186,7 @@ def _carrying(identity: dict[str, Any], kit: dict[str, Any], owner_items: list[d
     ``armor_note`` explains when the armour is carried rather than worn.
     """
     from factory_authoring.starting_kits import _authorities
-    from .carry import item_constraints
+    from .carry import item_constraints, is_metal, _not_metal
 
     catalog = _authorities()[1]
     carried: list[dict[str, Any]] = []
@@ -238,6 +238,8 @@ def _carrying(identity: dict[str, Any], kit: dict[str, Any], owner_items: list[d
         if pounds is None:
             unweighed.append(row["name"])
         else:
+            if metal_weight != 1 and is_metal(row["item_id"]) and row.get("material_id") not in _not_metal():
+                pounds *= metal_weight
             weight += pounds * row["quantity"]
         items.append({"key": row["key"], "item_id": row["item_id"], "name": row["name"], "quantity": row["quantity"],
                       "weight_lb": f"{(pounds or 0) * row['quantity']:g}", "kind": "armor" if row["category"] else "item",
@@ -2461,6 +2463,7 @@ class FightEquipment:
     owner_items: list[dict[str, Any]]
     attunement: dict[str, Any]
     weapons: list[dict[str, Any]]
+    metal_weight: int = 1
 
 
 def prepare_fight_equipment(owner_sheet: dict[str, Any], *, actor_id: str,
@@ -2472,6 +2475,12 @@ def prepare_fight_equipment(owner_sheet: dict[str, Any], *, actor_id: str,
     kit = _combat_equipment(kit)
     # What the owner leaves behind for this fight (owner 2026-09-27, the sheet's Items tab).
     kit, owner_items = _leave_behind(kit, list(owner_items or []), left_behind)
+    from .fight_rules import ROWS, selection
+    rules = [ROWS[key] for key in selection.get()]
+    if any(row.get("rule", {}).get("no_attacks") == "weapon" for row in rules):
+        kit = {**kit, "items": [item for item in kit.get("items", ()) if not item.get("item_id", "").startswith("tianxia.mortal.weapon.")]}
+        kit.pop("resolved_treasure_weapon", None)
+        owner_items = [item for item in owner_items if item.get("kind") != "weapon"]
     # Attunement (owner 2026-09-28): an unattuned treasure fights as its base item.
     attuning = attunement(kit, owner_items, attuned, sheet=owner_sheet)
     if not attuning["live"]:
@@ -2491,7 +2500,7 @@ def prepare_fight_equipment(owner_sheet: dict[str, Any], *, actor_id: str,
     for row in _weapon_rows(kit, given):
         suffix = row["item_id"].split(".")[-1] + ("." + row["key"] if row["key"] else "")
         weapons.append({"owner_action": f"action:typed.{actor_key}.weapon.{suffix}", "row": row})
-    return FightEquipment(actor_key, kit, owner_items, attuning, weapons)
+    return FightEquipment(actor_key, kit, owner_items, attuning, weapons, next((row["metal_weight"] for row in rules if "metal_weight" in row), 1))
 
 
 _COMPILED: OrderedDict[bytes, bytes] = OrderedDict()
@@ -3932,7 +3941,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         actions.append(command if command.parameters["expected_damage"] else
                        command.model_copy(update={"parameters": {**command.parameters, "inert": True}}))
     carrying = _carrying(identity, kit, owner_items or [], scores.get("STR", 10), armor_choice_ac, mods,
-                         armour.carried_note(armor_choice_ac, kit, mods), worn_treasures=tuple(attuning["worn"]))
+                         armour.carried_note(armor_choice_ac, kit, mods), worn_treasures=tuple(attuning["worn"]), metal_weight=equipment.metal_weight)
     carrying["attunement"] = {"used": attuning["used"], "max": attuning["max"], "attuned": attuning["attuned"]}
     for item in carrying["items"]:
         if item.get("attunement_slots"):

@@ -17,7 +17,10 @@ def surcharge(engine, actor, mode="walk"):
     value = mounted_crawling_cost(engine, actor, mode) or 0
     if type(value) is not int or value < 0:
         raise ValueError("Movement step surcharges require nonnegative integer feet")
-    return value + max((rule.get("step_extra_ft", 0) for rule in condition_rules(actor)), default=0)
+    rules = condition_rules(actor)
+    if mode == "walk":
+        value += sum(rule.get("walk_extra_ft", 0) for rule in rules)
+    return value + max((rule.get("step_extra_ft", 0) for rule in rules), default=0)
 
 
 def approach_surcharge(engine, actor, previous, destination):
@@ -28,6 +31,8 @@ def approach_surcharge(engine, actor, previous, destination):
 
     extra = 0
     for held, rule in condition_rule_instances(actor):
+        if rule.get("west_extra_ft") and destination.x < previous.x:
+            extra = max(extra, rule["west_extra_ft"])
         if rule.get("exit_ft"):
             center = type(previous)(**rule["center"])
             if engine.grid.distance_ft(previous, center) <= rule["radius_ft"] < engine.grid.distance_ft(destination, center):
@@ -48,7 +53,7 @@ def approach_surcharge(engine, actor, previous, destination):
 def nearness_priced(actor):
     """Whether any condition on this creature prices a step by whom it brings it nearer to or farther from."""
     from .typed_executor import condition_rules
-    return any(rule.get("exit_ft") or rule.get("approach_extra_ft") or rule.get("away_extra_ft") for rule in condition_rules(actor))
+    return any(rule.get("west_extra_ft") or rule.get("exit_ft") or rule.get("approach_extra_ft") or rule.get("away_extra_ft") for rule in condition_rules(actor))
 
 
 def elevation_surcharge(actor):

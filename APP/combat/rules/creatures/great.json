@@ -1,0 +1,28 @@
+{
+ "any": {
+  "Low Ground": {"effects": [{"type": "on_event", "event": "own_turn_start", "by": "self", "effects": [
+   {"type": "bearer_action", "name": "Drop prone", "needs": ["enemy", "inside any", "not prone"], "economy": "no_action",
+    "effects": [{"type": "condition", "condition": "prone", "applies_to": "self", "duration": "until_removed"}]}
+  ]}]}
+ },
+ "great": {
+  "turn": {"name": "Double strike", "text": "Two attacks with {}."},
+  "defense": {"name": "Refusal", "text": "Once per fight, turn a failed save into a success or prevent up to 50 damage."},
+  "warning": {
+   "range": {"kind": "self"}, "target": null,
+   "effects": [
+    {"type": "on_event", "applies_to": "area", "event": "own_turn_start", "by": "self", "self": "sounded", "limit": "fight", "effects": [
+     {"type": "extra_targets", "who": "any", "exclude_self": true, "count": "any", "choose": false, "sight": false,
+      "in_my_zone": "$ended", "requires_state": "$exposed", "effects": [
+       {"type": "save", "ability": "$save", "dc": "technique_save_dc", "applies_to": "target",
+        "on_fail": ["$hurt", "$consequence"], "on_success": [{"type": "half_damage"}]}
+      ]}
+    ]},
+    {"type": "on_event", "event": "own_turn_start", "by": "self", "self": "not sounded", "foe_within_ft": 60, "effects": [
+     {"type": "state", "name": "sounded", "label": "Warning given", "applies_to": "self", "duration": "until_end_of_scene"},
+     {"type": "zone", "applies_to": "self", "zone_spec": {"name": "$warning", "visual": {"material": "generic", "warning": true}, "shape": "sphere", "size_ft": 60, "duration": {"kind": "until_start_of_your_next_turn"}}}
+    ]}
+   ]
+  }
+ }
+}

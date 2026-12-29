@@ -42,6 +42,7 @@ class CombatCreatureRequest(StrictModel):
     """A creature of the bestiary for a fight (creatures/beast.py build)."""
 
     animal: str
+    great: str | None = None
     adult: bool = False
     template: str | None = None
     core: str = "base"
@@ -63,6 +64,7 @@ class CombatFactoryMatchRequest(StrictModel):
     # Buffs each fighter cast before the fight, by actor or project id; a fighter left out gets the
     # AI's best two (combat/prefight.py).
     prefight: dict[str, list[str]] | None = None
+    fight_rules: list[str] = Field(default_factory=list)
     surprised: list[str] | None = None  # the actor ids of the fighters taken by Surprise (combat/fight_setup.py)
     computer_skill: dict[str, int] | None = None  # how well the computer plays a fighter, 1 to 5, by actor id
     computer_players: dict[str, str] | None = None  # and which computer player: daoheart, tactics or mixed (combat/computer_players.py)

@@ -10,10 +10,9 @@ What identifies a kept answer (:meth:`TabletopService._state_inputs` builds it f
 before the build and again after it, and an answer whose inputs moved while it was being built is returned but not
 kept:
 
-* the fight's saved files: the journal by size, inode and full content digest (``CombatService._fingerprint``, not metadata-only
-  modification time), every other file in the fight's folder by size, modification time and inode, small files
-  also by their bytes (seat and pause choices, the saved Ask-me prompt, the controller journal), and
-  its saved snapshots; resolving the fight's folder (which refuses colliding folders) runs again for every read;
+* the fight's journal fingerprint, snapshots and other saved files except the separately read reaction prompt.
+  Small files use their content in place of modification time. A paused reaction appends and takes back a
+  controller record, leaving the same bytes and a new timestamp. Resolving the fight's folder runs again for every read;
 * what the table reads from user data besides the fight: round tokens and summon pictures, each character's saved
   buttons, table name and advancement (``tabletop_buttons``) and the installed character packages;
 * ``CF_*`` switches in the environment;
@@ -67,14 +66,14 @@ def decline(reason: str) -> None:
 
 
 def _identity(path: str, stat: os.stat_result, *, content: bool) -> tuple:
-    row: tuple = (path, stat.st_size, stat.st_mtime_ns, stat.st_ino)
+    stamp: int | bytes = stat.st_mtime_ns
     if content and stat.st_size <= SMALL_FILE_BYTES:
         try:
             with open(path, "rb") as stream:
-                row += (hashlib.blake2b(stream.read(), digest_size=16).digest(),)
+                stamp = hashlib.blake2b(stream.read(), digest_size=16).digest()
         except OSError:
-            row += (None,)
-    return row
+            pass
+    return path, stat.st_size, stat.st_ino, stamp
 
 
 def folder_files(folder: Path, *, skip: tuple[str, ...] = (), content: bool = True) -> tuple | None:

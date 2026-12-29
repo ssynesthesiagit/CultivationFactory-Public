@@ -4,6 +4,7 @@
 import {createSceneView} from "./scene-view.js";
 import {pictureOf} from "./gallery.js";
 import {areaRow, aimRow} from "../scene/areas.js";
+import {sound} from "./strike-sound.js";
 import {strikes as strikePictures, traces} from "./strikes.js";
 import {BAKED, thing} from "../scene/map.js";
 import {doorMarkerAboveRoof} from "./object-presentation.js?v=rel6-2";
@@ -892,7 +893,12 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       svg("path", {d: hatch, class: `tt-zone-hatch-shadow is-${look.difficult}`}, group);
       svg("path", {d: hatch, class: `tt-zone-hatch is-${look.difficult}`, style: look.difficult === "hostile" ? `stroke: ${edgeColor}` : null}, group);
     }
-    if (rulesOverlay) svg("path", {d: outlinePath(cellOutline(cells)), class: "tt-zone-outline", stroke: edgeColor}, group);
+    const warning = zone.trigger_profile?.visual?.warning;
+    if (rulesOverlay || warning) {
+      const d = outlinePath(cellOutline(cells));
+      if (warning) svg("path", {d, class: "tt-zone-halo"}, group);
+      svg("path", {d, class: "tt-zone-outline", stroke: edgeColor}, group);
+    }
     // An area divided into parts shows its inner borders: the same thirds the fight counts (combat/joined_areas.py _band).
     const parts = zone.trigger_profile?.parts;
     if (parts) {
@@ -1121,7 +1127,10 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     const shown = at => !zoneSeen || zoneSeen[Math.floor(at.y) * map.width + Math.floor(at.x)];
     return row => {
       for (const {from, to, ...look} of pictures(row))
-        if (to && shown(to) && (!from || shown(from))) scene.burst({...look, to: middle(to), from: middle(from || to)});
+        if (to && shown(to) && (!from || shown(from))) {
+          scene.burst({...look, to: middle(to), from: middle(from || to)});
+          sound(look);
+        }
     };
   }
 
