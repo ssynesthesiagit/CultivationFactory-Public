@@ -8,7 +8,7 @@ and the others are in ``regions/*_hidden.md``.
 """
 from __future__ import annotations
 
-from . import atlas, folds, mortal, roads, standing
+from . import atlas, folds, groves, mortal, roads, standing, veins, wilds
 
 CORNER, DEEP = 1 / 40, 1 / 4
 MOUTH = """{name} has come upon something that is on no map and that nobody has ever spoken of: {title}. Whoever wants to go in has to go {by}, and {name} has not done so: they stand outside, before the first step of it, and see through the opening what there is to see. {about} Before it sits {who}. They found it two days ago, have not dared to go in alone, and tell what they have seen go in and come out since then. \
@@ -96,3 +96,45 @@ def beyond(on: dict, held: bool, find: str) -> str:
     """What becomes of an attempt to get on: they are held where they are, or come into the next room."""
     rooms, part = on["is"]["rooms"], on["part"]
     return (HELD if held else THROUGH + find + (SEE.format(**rooms[part]) if part < len(rooms) else END)).format(**rooms[part - 1])
+
+
+SIGN = "Near {town}, {by}. Show only this and say nothing yet of what it means or where it leads. {sign}"
+
+
+def trail(scene):
+    """The nearest trail, picking up where this character left it. No name or point on the map until the last sign."""
+    land, near, at = scene.land["key"], atlas.near(scene), atlas.spot(scene)
+    taken = scene.world.setting("veins", {})
+    choices = [site for site in veins.every(land).values() if site["kind"] == "hidden" and
+               (site["town"] in near or wilds._near(land, at, site)) and not taken.get(site["title"], {}).get("owner")]
+    seen = scene.actor["data"].get("signs_of_qi", {})
+    return min(choices, key=lambda site: (-seen.get(site["title"], 0), atlas.away(scene, site)), default=None)
+
+
+def leads(scene, words):
+    if not scene.actor["data"].get("signs_of_qi") and not any(word in words.lower() for word in ("follow", "track", "look", "search", "trace", "qi", "rumour", "investigate", "inspect", "ask around", "buy a lead", "signs")):
+        return {}
+    if not (site := trail(scene)):
+        return {}
+    step = scene.actor["data"].get("signs_of_qi", {}).get(site["title"], 0)
+    if step:
+        return {"Follow the sign": ("trail", "", "act on what they saw: " + site["signs"][step - 1])}
+    return {"Follow a beast or plant to the source of its qi": ("trail", "track follow plant beast trace", ""),
+            "Ask about signs of qi": ("trail", "ask rumour signs", "")} | ({"Buy a lead": ("trail", "buy pay", "1 GT")} if scene.actor["data"]["coin"] >= 100 else {})
+
+
+def sign(scene, marks, how):
+    site = trail(scene)
+    if not site:
+        return ""
+    if how == "Buy a lead":
+        standing.pay(scene, marks, -1, "a lead", "GT")
+    seen = scene.actor["data"].setdefault("signs_of_qi", {})
+    step = seen.get(site["title"], 0)
+    sign = site["signs"][step]
+    scene.on_time(marks, "1 hour")
+    if step == 2:
+        del seen[site["title"]]
+        return sign + " " + veins.arrive(scene, marks, site, groves.walk(scene, site))
+    seen[site["title"]] = step + 1
+    return f"{how}. " + SIGN.format(**site, sign=sign)

@@ -4,7 +4,7 @@ from __future__ import annotations
 from . import atlas, hidden, pace, roads, wilds
 from .world import clock_label, listed
 
-HERE = "The last room of {title}, {room[title]}: {room[see]} The host lives here: {keeper}. The breath here gives twice as much to {path}: {air} The peace: {peace} What grows: {grows}"
+HERE = "The last room of {title}, {room[title]}: {room[see]} The host lives here: {keeper}. The breath here suits {path}: {air} The peace: {peace} What grows: {grows}"
 FIRST = "Now the host receives {all} here, teaches {name} {teaches} and gives them {what}. Tell it close up. Let the host put the peace to them in their own words. All are welcome to stay or come back while they keep it. End here. "
 BACK = "({who} came back to {title}, {way}. {how} It is {when}. The way in is open all the way to the last room. Tell how the host receives them. Whoever has come with them is welcome under the same peace. {met})"
 FOUND = "It has already begun: {found} Show what is happening and stop before anybody answers it."

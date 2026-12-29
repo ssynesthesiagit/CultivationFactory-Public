@@ -449,6 +449,8 @@ def _find(scene, marks, wild, aim, passed):
     dice, world, land, at = mortal.chance, scene.world, scene.land["key"], wild["at"]
     if aim == "lie in wait":
         return cargo.wait(scene, wild, passed) or QUIET.format(spot=dice.choice(wild["spots"]))
+    if hidden.falls(1 / 6) and (sign := hidden.sign(scene, marks, "They find a sign on the way")):
+        return sign
     if hidden.falls(1 / 10):
         nearby = [one for one in groves.every(land).values() if one["country"] == wild["country"] and _near(land, at, one)]
         if nearby:

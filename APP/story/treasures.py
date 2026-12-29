@@ -84,7 +84,7 @@ def _record(spec: str) -> dict:
     asked = json.loads(spec)
     if asked["kind"] == "map":
         return WORLD if asked["land"] == "world" else mortal.region(asked["land"])["map"]["sheet"]
-    if asked["kind"] == "lot":  # what somebody has taken from a beast or a plant (beasts.py, herbs.py)
+    if asked["kind"] in ("lot", "flags"):  # what somebody has taken from a beast or a plant (beasts.py, herbs.py)
         return asked
     return strange()[asked["item_name"]] if asked["kind"] == "strange" else owner_items.make_item(asked)["record"]
 
@@ -130,7 +130,7 @@ def spoken(item: dict, words: str) -> bool:
 def _about(spec: dict) -> str:
     """What it is and does, in a sentence or two, for the game master."""
     has = _record(json.dumps(spec))
-    if spec["kind"] in ("strange", "map", "lot"):
+    if spec["kind"] in ("strange", "map", "lot", "flags"):
         return has["text"]
     rare = RARE.format(**has) if GRADES.index(has["grade"]) > 1 else ""
     if "chassis" not in has:

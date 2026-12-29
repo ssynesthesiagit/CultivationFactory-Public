@@ -7,7 +7,7 @@ What the way is like stands in ``regions/*.json`` under "crossings", and what pe
 """
 from __future__ import annotations
 
-from . import atlas, cargo, forbidden, great, groves, lanes, meets, mortal, pace, powers, roads, springs, standing, walking, walls, wilds
+from . import atlas, cargo, forbidden, great, groves, lanes, meets, mortal, pace, powers, roads, springs, standing, veins, walking, walls, wilds
 from .world import DAY, HOUR, clock_label, listed
 
 ELSEWHERE = "THE OTHER LANDS: {ways}. Whoever wants to go says so, and then the game takes them there."
@@ -66,7 +66,7 @@ def _visits(scene):
     if not standing.of(scene) or scene.leads:
         return {}
     return {name: one for name, one in forbidden.every(scene.land["key"]).items() if atlas.away(scene, one)} | {name: one for name, one in springs.known(scene).items() if name != scene.place["name"] and springs.open_to(scene, one)} | {
-        name: one for name, one in groves.known(scene).items() if name != scene.place["name"] and groves.walk(scene, one)}
+        name: one for name, one in (groves.known(scene) | veins.known(scene)).items() if name != scene.place["name"]}
 
 
 def meant(scene, words: str) -> dict:
@@ -117,8 +117,11 @@ def travels(scene, marks: list[dict], title: str) -> str:
     world, one, land, leaves = scene.world, scene.actor, scene.land, atlas.where(scene)
     if scene.leads or not (town := (_towns(scene) | wilds.camps(scene) | _visits(scene)).get(title)):
         return ""
-    if "gift" in town:
-        return groves.arrive(scene, marks, town, groves.walk(scene, town))
+    if "strength" in town or "gift" in town:  # from far off, the way there goes through the town where people know it
+        told = "" if groves.walk(scene, town) else travels(scene, marks, town["town"] + way) + "\n"
+        if told and groves._town(scene) != town["town"]:
+            return told + f"(They are not at {title} yet, and nothing is paid or agreed there.)"
+        return told + (veins if "strength" in town else groves).arrive(scene, marks, town, groves.walk(scene, town))
     back = title == land["map"]["town"]
     if "price" not in town:
         town = town | {"by": (leaves if back else land["map"] if leaves else town)["by"]}
