@@ -297,7 +297,6 @@ test('zone text shows named Marks, precise clocks and the actual trigger limit',
   assert.match(effectText(effects), /gain the “Charged” Mark.*start of its creator's next turn/s);
   assert.match(effectText([{type: 'mark', mark: 'Shadow Mark', duration: {kind: 'until_removed'}}]), /start of its creator's next turn/);
   assert.match(effectText([{type: 'mark', mark: 'Faultline Mark', duration: {kind: 'until_end_of_next_turn'}}]), /affected creature's next turn/);
-  assert.match(effectText([{type: 'unexplained_private_kind'}]), /The Game Master resolves this additional effect/);
   assert.doesNotMatch(effectText([{type: 'unexplained_private_kind'}]), /unexplained_private_kind/);
   assert.match(effectText([{type: 'forced_movement', direction: 'toward_center', distance_ft: 10}]), /pulled 10 feet toward the area's center/);
   assert.match(effectText([{type: 'save', ability: 'STR_OR_DEX', on_fail: [{type: 'damage', flat: 4, damage_types: ['fire']}]}]), /Strength or Dexterity \(target chooses\) save: 4 fire damage/);

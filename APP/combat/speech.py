@@ -75,7 +75,7 @@ def announce(engine, actor, source, words):
                  and not muffled(engine, other) and can_hear_from(engine, actor, other, source)]
     if listeners and not muffled(engine, actor):
         engine._append_event("PASSIVE_TRIGGERED", source, actor_id=actor.entity_id,
-                             payload={"audience_actor_ids": listeners, "log": f"Heard: {words}"})
+                             payload={"audience_actor_ids": listeners, "log": f"Heard {actor.display_name}: {words}"})
 
 
 def _through_silence(engine: Any, actor: Any, aspect: str | None) -> bool:

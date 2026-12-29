@@ -1993,23 +1993,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "538c77dd7626b8e9def81c0440f07a960d8e150bfc086cb6ad1e227bb5e33e31": "hostile",
-     "58f558780619e13be02b9824fa878b5a33629b6c848ebf0b5f1f6eb413746006": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -2056,7 +2040,8 @@
        "kind": "until_end_of_your_next_turn"
       }
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -2074,7 +2059,8 @@
        "kind": "until_end_of_your_next_turn"
       }
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ],
   "while_active": [
@@ -3065,7 +3051,8 @@
           "kind": "until_end_of_your_next_turn"
          }
         }
-       ]
+       ],
+       "applies_to": "enemies_in_area"
       },
       {
        "type": "on_event",
@@ -3083,7 +3070,8 @@
           "kind": "until_end_of_your_next_turn"
          }
         }
-       ]
+       ],
+       "applies_to": "enemies_in_area"
       }
      ]
     }

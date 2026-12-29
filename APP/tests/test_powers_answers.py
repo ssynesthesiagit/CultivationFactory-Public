@@ -553,11 +553,11 @@ def test_a_gift_laid_on_by_touch_answers_a_blow_from_afar():
     assert lost == [60 - f.me.proficiency_bonus, 60]
 
 
-def treasure_fight(*numbers, **kit):
+def treasure_fight(*numbers, allies=(), **kit):
     from factory_authoring.treasure_catalog import authority
     purchases = {group: [r for r in authority()[group] if r[field].split('.')[3] in numbers]
                  for group, field in [('wondrous', 'treasure_id'), ('consumables', 'consumable_id')]}
-    f = Fight([], cl=18, kit={'starting_kit': {'items': [], 'resolved_treasure_purchases': purchases, **kit}})
+    f = Fight([], cl=18, allies=allies, kit={"starting_kit": {"items": [], "resolved_treasure_purchases": purchases, **kit}})
     f.e.state.current_actor_id = ME
     ready(f.e)
     return f
@@ -596,6 +596,7 @@ def test_treasure_board():
         take(f, lambda c: c.display_name.startswith(name))
         f.next_round(); f.e.state.current_actor_id = ME; ready(f.e)
     a, b = zones.owned(f.e, f.me, 'trigram gate')
+    assert not any('Array Control' in c.display_name for c in f.e.legal_candidates())
     mend(f.e, a, -30)
     before = hit_points_left(b, b.center)
     f.me_uses('Rotating Trigram Command Board: Array Control')
@@ -615,3 +616,32 @@ def test_treasure_ring():
     f.next_round()
     f.me_uses('Three-Star Command Ring: Sword-Orbit Command: Call')
     assert not zones.owned(f.e, f.me, 'Linked sword')
+
+
+def test_incense_contests_imperial_magic_and_cannot_remove_immortal_magic(monkeypatch):
+    from combat.area_safety import resists_cleansing
+    from factory_authoring.treasure_catalog import authority
+    f = treasure_fight('040')
+    f.me_uses('Imperial Heaven-Cleansing Incense')
+    zone, = zones.owned(f.e, f.me, 'Heaven-Cleansing Incense')
+    action = f.e.action_catalog[zone.source_definition_id]
+    typed = action.parameters['typed']
+    ctx = typed_executor.Context(f.e, f.me, action, None, typed, [f.me], f.me, {})
+    cleanse = next(r for r in typed['effects'] if r['type'] == 'end_areas')
+    incense = next(r for r in authority()["consumables"] if r["consumable_id"] == typed["source"])
+    for grade, roll, remains in [('Imperial', 1, False), ('Imperial', 20, True), ('Immortal', 1, True)]:
+        monkeypatch.setitem(incense, "grade", grade)
+        script(f.e, [roll])
+        assert resists_cleansing(ctx, cleanse, zone, f.me) == remains
+
+
+def test_doll_spares_the_wearer_from_a_tagged_curse():
+    from tests.h1_support import give, use
+    f = treasure_fight('124', allies=['tianxia.talent.fate.words#jinxed_name'])
+    f.ally.team_id = f.foe.team_id
+    f.e.state.current_actor_id = ALLY
+    f.ally.action_available = True
+    give(f.e, ALLY, qi=6)
+    use(f.e, 'Jinxed Name', ME, actor_id=ALLY)
+    assert not f.me.resources['resource:item.doll_that_answers_for_you']
+    assert not any(c.condition_id.endswith('.jinxed_name') for c in f.me.conditions.values())

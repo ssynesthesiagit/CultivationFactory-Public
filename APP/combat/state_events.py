@@ -48,6 +48,11 @@ def _observe(engine, event):
     reset_on_intent(engine, event)
     fresh_zero(engine, event)
     spent_in_field(engine, event)
+    if event.event_type in ("SAVE_ROLLED", "CONCENTRATION_ENDED") and event.actor_id in engine.state.actors:
+        from .typed_reactions import on_event
+        subject = engine.state.actors[event.actor_id]
+        on_event(engine, {"kind": event.event_type, "actor": subject, "subject": subject, "sequence": event.sequence,
+                          "source_id": event.source_definition_id, "ability": event.payload.get("reason", "").rsplit(":", 1)[-1]})
 
 
 def remember_recorded_event(engine: Any, event: Any) -> None:

@@ -576,22 +576,7 @@
   "area": {
    "shape": "cone",
    "size_ft": 20,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "0023fe80f5723d0cf3de26e834114ec14d0f4a5e0e9a203a0ff04bcf9973db03": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -603,7 +588,7 @@
     "type": "save",
     "ability": "dex",
     "dc": "technique_save_dc",
-    "applies_to": "creatures_in_area",
+    "applies_to": "enemies_in_area",
     "on_fail": [
      {
       "type": "damage",
@@ -858,22 +843,7 @@
   "area": {
    "shape": "line",
    "size_ft": 30,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "2c534bf2fbca0f1e558aa20ea40379d81ce09c19279807175c8223828d3f041f": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -883,8 +853,7 @@
   "effects": [
    {
     "type": "save",
-    "recipient_text": "Creatures in the line make a Dexterity saving throw.",
-    "applies_to": "creatures_in_area",
+    "applies_to": "enemies_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
     "disadvantage_if_marked": "Saber Wound",
@@ -1644,23 +1613,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "9b7837c0408c60393055612ff642d09b80165d7f5cf6956c65cac211bb5cf77f": "hostile",
-     "9afbfffb75fc1c7c7c33e51da0c1dcc98f65c2df3a798fef2ce399e15c73b87a": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -1705,7 +1658,8 @@
       "resource_id": "resource:named.edge_momentum",
       "flat": 1
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -1736,7 +1690,8 @@
       ],
       "on_hit_bonus": null
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "zone",
@@ -1748,7 +1703,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "if_target_state",
@@ -1795,11 +1749,13 @@
            }
           ]
          }
-        ]
+        ],
+        "applies_to": "enemies_in_area"
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ],
   "tags": [
@@ -2408,7 +2364,8 @@
      {
       "type": "move_to_aim",
       "straight": true,
-      "distance_ft": "speed"
+      "distance_ft": "speed",
+      "applies_to": "area"
      },
      {
       "type": "extra_targets",
@@ -2477,7 +2434,8 @@
       "beside_the_way": true,
       "range_from_user": false,
       "sight": false,
-      "prefer": "all_hostile"
+      "prefer": "all_hostile",
+      "applies_to": "enemies_in_area"
      }
     ]
    },
@@ -3053,22 +3011,7 @@
    "shape": "line",
    "size_ft": 60,
    "centered_on_self": false,
-   "width_ft": 10,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "0fdeab5b5991442c7363b9bc30d11eb5097138b810ec37c399dcaa03ec88b8ae": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "width_ft": 10
   },
   "duration": {
    "kind": "instant",
@@ -3078,7 +3021,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "creatures_in_area",
+    "applies_to": "enemies_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -3172,22 +3115,7 @@
   "area": {
    "shape": "cone",
    "size_ft": 60,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "25f99ed3fe8b460885fb80fe02c4ed439818b0d64b979c6ad327cf9ac5bc9e2d": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "instant"
@@ -3232,7 +3160,8 @@
       "applies_to": "target",
       "mark": "Saber Wound"
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -3250,7 +3179,8 @@
       "resource_id": "resource:named.edge_momentum",
       "flat": 1
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "extra_targets",
@@ -3293,7 +3223,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "options": []

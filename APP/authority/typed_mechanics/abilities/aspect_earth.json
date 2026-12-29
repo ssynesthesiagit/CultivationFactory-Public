@@ -394,7 +394,8 @@
       },
       "reading": "Allies in your Foundation Spaces ignore ordinary difficult terrain."
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ]
  },
@@ -597,23 +598,7 @@
     "area": {
      "shape": "emanation",
      "size_ft": 120,
-     "centered_on_self": true,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "cbbd56a2b7ee5f0dbaef843bfaa789942888965aadbd01c0668d65b47d4c18fc": "hostile",
-       "261e1474847e7ccd81a39ccd8b0821e658ee4671dd24f84f863ca528713d706d": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": true,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "centered_on_self": true
     },
     "effects": [
      {
@@ -696,22 +681,7 @@
     "area": {
      "shape": "emanation",
      "size_ft": 120,
-     "centered_on_self": true,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "cbbd56a2b7ee5f0dbaef843bfaa789942888965aadbd01c0668d65b47d4c18fc": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": true,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "centered_on_self": true
     },
     "effects": [
      {
@@ -790,22 +760,7 @@
     "area": {
      "shape": "emanation",
      "size_ft": 120,
-     "centered_on_self": true,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "cbbd56a2b7ee5f0dbaef843bfaa789942888965aadbd01c0668d65b47d4c18fc": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": true,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "centered_on_self": true
     },
     "effects": [
      {
@@ -939,22 +894,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 60,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "26d4d3d52d1135ec076f61c26766863858454e3a66c88af6c184ad8da6619f24": "allies"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -973,7 +913,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -1317,22 +1256,7 @@
   "area": {
    "shape": "cube",
    "size_ft": 20,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "62e37daae902b55c2020fd14a559b50151dfbb41c647cd4830d11f0a7b009e90": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "hours",
@@ -1342,7 +1266,7 @@
   "effects": [
    {
     "type": "zone",
-    "applies_to": "area",
+    "applies_to": "creatures_in_area",
     "duration": {
      "kind": "hours",
      "amount": 24,
@@ -1826,22 +1750,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "23783d24695fcd7562b34fc34fafdb81dfe6d6551a80a61b8dbd4b3dba776d39": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -1899,7 +1808,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -1940,8 +1848,7 @@
          {
           "type": "half_damage"
          }
-        ],
-        "recipient_text": "Enemies starting their turn grounded inside the Court make a Strength saving throw."
+        ]
        }
       ],
       "is": "not flying"
@@ -1995,22 +1902,7 @@
   "area": {
    "shape": "line",
    "size_ft": 20,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "13433c6ea9d3faf30034cd9ea19cc6b6da8bd73fa959dc5bbce88f228b5185c8": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -2023,13 +1915,11 @@
     "profile": {
      "counts_as": "set foundation"
     },
-    "recipient_text": "enemies crossing gain a **Burden Mark** (already marked = Strength save or take **`4d8` Bludgeoning** and **Restrained** until your next turn)",
     "triggers": [
      {
       "on": [
        "cross"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "if_marked",
@@ -2061,7 +1951,8 @@
           ],
           "on_success": []
          }
-        ]
+        ],
+        "applies_to": "enemies_in_area"
        },
        {
         "type": "if_not_marked",
@@ -2075,12 +1966,14 @@
            "kind": "until_end_of_your_next_turn"
           }
          }
-        ]
+        ],
+        "applies_to": "enemies_in_area"
        }
       ]
      }
     ],
-    "difficult": "hostile"
+    "difficult": "hostile",
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -2106,22 +1999,7 @@
   "area": {
    "shape": "square",
    "size_ft": 15,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "7f83132bd547ff64d40736705f804c442a55140264f333d92214542990910442": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -2141,7 +2019,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -2180,12 +2057,12 @@
          {
           "type": "half_damage"
          }
-        ],
-        "recipient_text": "enemies entering or starting turn inside save (Strength)"
+        ]
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -2592,19 +2469,24 @@
       "type": "forced_movement",
       "applies_to": "target",
       "distance_ft": 40,
-      "direction": "down"
+      "direction": "down",
+      "on_collision": [
+       {
+        "type": "condition",
+        "condition": "prone",
+        "applies_to": "target"
+       }
+      ]
      },
      {
       "type": "condition",
-      "condition": "prone",
-      "applies_to": "target"
-     },
-     {
-      "type": "speed",
+      "condition": "burdened_flight",
       "applies_to": "target",
-      "movement_mode": "fly",
-      "flat": -999,
-      "duration": "until_start_of_your_next_turn"
+      "condition_data": {
+       "cannot_gain_altitude": 1,
+       "label": "Burden: cannot fly higher"
+      },
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
      }
     ],
     "on_success": [
@@ -2802,20 +2684,19 @@
     "of": [
      "EARTH_BASE_SET_FOUNDATION",
      "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation#earthbind_line",
-     "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation#sink_the_wheel_rut",
-     "tianxia.talent.earth.earth_domain_court_of_bearing_ground_earth_domain"
+     "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation#sink_the_wheel_rut"
     ],
     "from_cl": 12,
     "effects": [
      {
       "type": "zone",
+      "applies_to": "enemies_in_area",
       "keep_inferred_triggers": true,
       "triggers": [
        {
         "on": [
          "enter"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "if_condition",
@@ -2829,7 +2710,8 @@
              "kind": "until_end_of_your_next_turn"
             }
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          }
         ]
        },
@@ -2838,12 +2720,65 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "condition",
           "condition": "known_to_the_ground",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
+          "expires_on": "END_OF_SCENE",
+          "condition_data": {
+           "label": "Has stood on this Foundation: coming back to it brings a Burden Mark"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "of": [
+     "tianxia.talent.earth.earth_domain_court_of_bearing_ground_earth_domain"
+    ],
+    "from_cl": 12,
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "keep_inferred_triggers": true,
+      "triggers": [
+       {
+        "on": [
+         "enter"
+        ],
+        "effects": [
+         {
+          "type": "if_condition",
+          "condition": "known_to_the_ground",
+          "effects": [
+           {
+            "type": "mark",
+            "mark": "Burden Mark",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_end_of_your_next_turn"
+            }
+           }
+          ],
+          "applies_to": "enemies_in_area"
+         }
+        ]
+       },
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "known_to_the_ground",
+          "applies_to": "enemies_in_area",
           "expires_on": "END_OF_SCENE",
           "condition_data": {
            "label": "Has stood on this Foundation: coming back to it brings a Burden Mark"
@@ -2933,7 +2868,8 @@
       },
       "reading": "Allies on the road have +10 feet Speed and ignore difficult terrain."
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ]
  },
@@ -3574,7 +3510,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "options": []
@@ -3629,23 +3566,7 @@
   "area": {
    "shape": "line",
    "size_ft": 30,
-   "width_ft": 20,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "ec544d8e1b673a6a7fe886049be8bb22bc0c383bb31ec1523a96c9cd19d3d871": "hostile",
-     "56884cf34c83bd164a4f8908c27b38d378b2a9d49bd83c7c6dfe42f4f5421214": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "width_ft": 20
   },
   "duration": {
    "kind": "minutes",
@@ -3656,13 +3577,15 @@
     "type": "origin_choice",
     "area": "Stone Ridge",
     "only": true,
-    "within_ft": 120
+    "within_ft": 120,
+    "applies_to": "area"
    },
    {
     "type": "each_area",
     "area": "here",
     "uses_up": true,
-    "effects": []
+    "effects": [],
+    "applies_to": "area"
    },
    {
     "type": "zone",
@@ -3673,7 +3596,8 @@
     "duration": {
      "kind": "minutes",
      "amount": 1
-    }
+    },
+    "applies_to": "area"
    },
    {
     "type": "if_marked",
@@ -3924,5 +3848,77 @@
     }
    ]
   }
+ },
+ "version.earth.quaking_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "brings": {
+    "tianxia.talent.earth.tremor_listening_palm_bonus_action": 1
+   }
+  },
+  "upgrades": [
+   {
+    "of": [
+     "EARTH_BASE_CORE_EARTH_RESPONSES#anchor_step",
+     "EARTH_BASE_CORE_EARTH_RESPONSES#drag_down",
+     "EARTH_BASE_WEIGHT_SEEKING_CLOD",
+     "TAL_EARTH_THE_WORLD_RESTS_ON_MY_PALM",
+     "TAL_EARTH_VALLEY_THAT_RECEIVES_THE_ARMY",
+     "tianxia.talent.earth.burden_of_ten_thousand_steps_earth_carries_the_fallen_seal_the_fault_below#the_burden_of_ten_thousand_steps",
+     "tianxia.talent.earth.earth_domain_court_of_bearing_ground_earth_domain",
+     "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation#earthbind_line",
+     "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation#sink_the_wheel_rut",
+     "tianxia.talent.earth.landslide_argument_burden_the_flying_thing_burden#burden_the_flying_thing",
+     "tianxia.talent.earth.landslide_argument_burden_the_flying_thing_burden#landslide_argument",
+     "tianxia.talent.earth.raise_the_load_bearing_wall_the_grave_refuses_the_step#the_grave_refuses_the_step",
+     "tianxia.talent.earth.turn_the_mountain_over"
+    ],
+    "change": {
+     "match": {
+      "type": "damage"
+     },
+     "set": {
+      "for_kind": {
+       "subject": "not grounded 5",
+       "half": true
+      }
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.earth.tremor_listening_palm_bonus_action"
+    ],
+    "effects": [
+     {
+      "type": "on_event",
+      "event": "moved",
+      "effects": [
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "tremor",
+        "name": "Tremor",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "by": "enemy",
+      "limit": "once_per_round",
+      "while": "tremorsense"
+     }
+    ]
+   }
+  ]
  }
 }

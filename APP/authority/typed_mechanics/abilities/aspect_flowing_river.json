@@ -1043,22 +1043,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "f374b3be2b1349d5028dc74d4a82e12bff002873b4e990236ad493c09f35f25e": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "amount": 1,
@@ -1101,7 +1086,8 @@
       "type": "martial_focus_regain",
       "applies_to": "self"
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -1118,7 +1104,8 @@
       "flat": 1,
       "duration": "triggering_attack"
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -1134,7 +1121,8 @@
       "distance_ft": 5,
       "no_opportunity_attacks": true
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -1158,7 +1146,8 @@
        "force"
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ],
   "upgrades": [
@@ -2581,6 +2570,68 @@
      "from_cl": 1
     }
    ]
+  }
+ },
+ "version.flowing_river.still_water_sentinel": {
+  "activation": {
+   "economy": "no_action",
+   "needs": [
+    "dodge",
+    "not still_water"
+   ],
+   "button": true
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "still_water",
+    "duration": "until_start_of_your_next_turn",
+    "rule": {
+     "speed_zero": true,
+     "save_advantage": [
+      "forced_movement",
+      "prone",
+      "grappled",
+      "restrained"
+     ]
+    }
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FLOWING_RIVER_FLOWING_RESPONSE"
+    ],
+    "change": {
+     "match": {
+      "economy": "reaction"
+     },
+     "set": {
+      "trigger_events": [
+       {
+        "kind": "attacked",
+        "melee_only": true
+       },
+       {
+        "kind": "ally_attacked",
+        "range_ft": 5,
+        "melee_only": true
+       }
+      ]
+     }
+    },
+    "while": "still_water"
+   }
+  ],
+  "version": {
+   "without": []
   }
  }
 }

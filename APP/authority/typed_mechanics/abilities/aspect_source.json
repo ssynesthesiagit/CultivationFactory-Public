@@ -122,22 +122,7 @@
   "area": {
    "shape": "square",
    "size_ft": 5,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "f079a203e1eaca194614eb2d59797b7e2082b6f6cddb9f12ed089ce1260ca3b2": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -160,13 +145,12 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "name": "Fetter Seal",
       "first_entrant": true,
       "effects": [
        {
         "type": "speed",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "flat": -10,
         "formula": "none",
         "duration": "this_turn"
@@ -420,22 +404,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 10,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "9862a7179da08f28302e0bd049cdea8b3766aee9ea0a60829729d58ebc11e8f0": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -1697,22 +1666,7 @@
   },
   "area": {
    "shape": "sphere",
-   "size_ft": 10,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "2c094f8091748cc8a420c37fce1e2ab28f79d72af7b4ac4a2ff708e1bdf50edb": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 10
   },
   "duration": {
    "kind": "minutes",
@@ -1737,13 +1691,12 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
         "ability": "dex",
         "dc": "technique_save_dc",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "flat": 0,
         "formula": "none",
         "damage_types": [],
@@ -2082,22 +2035,7 @@
   "area": {
    "shape": "line",
    "size_ft": 90,
-   "width_ft": 15,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "668de001df732b1f1f1e094f562d2602446407399f52cce0670f2a67732f6389": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "width_ft": 15
   },
   "duration": {
    "kind": "instant"
@@ -2107,18 +2045,21 @@
     "type": "origin_choice",
     "area_source": "SOURCE_BASE_SOURCE_SEAL",
     "only": true,
-    "within_ft": 150
+    "within_ft": 150,
+    "applies_to": "area"
    },
    {
     "type": "through_ground",
     "area": "Mineral Surface",
-    "ground": "mineral"
+    "ground": "mineral",
+    "applies_to": "area"
    },
    {
     "type": "each_area",
     "area": "here",
     "uses_up": true,
-    "effects": []
+    "effects": [],
+    "applies_to": "area"
    },
    {
     "type": "save",
@@ -2168,7 +2109,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "options": []

@@ -163,7 +163,7 @@ def test_immediate_opening_uses_owner_setup_prefight_and_sheet_preset(tmp_path):
 
     Public-record fixture: Karmic Sight is a compiled Concentration prefight buff
     (1 Qi, up to 10 minutes) and the Body-Conducted Impact rider's damage setting
-    is the live sheet-preset action recorded_sheet_presets applies at genesis.
+    is the live sheet preset recorded_sheet_presets applies at genesis.
     The lineage-gift and root-opening add-ons this case used before STRIPALL no
     longer compile a preset or a turn-start effect, so the ordering is now read
     from the genesis placement and pool, the prefight Concentration stamp, the
@@ -183,12 +183,10 @@ def test_immediate_opening_uses_owner_setup_prefight_and_sheet_preset(tmp_path):
     bundle = compile_character(character, actor_id=owner)
     karmic, = (o["action_id"] for o in bundle["prefight"]["options"]
                if o["name"] == "Karmic Sight" and o["concentration"])
-    preset_row, = (a for a in bundle["action_catalog"]
-                   if (spec := (a.get("parameters") or {}).get("attack_modifier_setting"))
-                   and spec.get("modifier") == "tianxia.talent.force.body_conducted_impact_1_turn_on_melee_hit_1_cp"
-                   and spec["family"].endswith("weapon.bi_shou") and spec.get("field") == "damage" and spec.get("value") == "force")
-    preset = preset_row["source_definition_id"]
-    preset_family = preset_row["parameters"]["attack_modifier_setting"]["family"]
+    from combat.critical_attacks import stem
+    preset_family, = (a["source_definition_id"] for a in bundle["action_catalog"]
+                      if a["source_definition_id"].endswith("weapon.bi_shou"))
+    preset = stem(preset_family, "tianxia.talent.force.body_conducted_impact_1_turn_on_melee_hit_1_cp") + ".damage.force"
     service = CombatService(ROOT, tmp_path)
     session = service.persistence.create_match(
         match_seed="OPENING-AFTER-SETUP", typed_bundles=(service._with_prefight(bundle, {owner: [karmic]}), foe_bundle()),

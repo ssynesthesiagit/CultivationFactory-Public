@@ -220,6 +220,9 @@ def rename_zone(ctx: Any, eff: dict[str, Any]) -> None:
     from .zones import _kinds, sync_inside
 
     for zone in renamable_zones(ctx.engine, ctx.actor, eff):
+        if split := eff.get("divide"):
+            from .zones import divide_wall
+            divide_wall(ctx, zone, split)
         named = {"talents": [*(zone.trigger_profile.get("talents") or []), eff["also"]]} if eff.get("also") else {"name": eff["name"]}
         zone.trigger_profile.update(**named, **(eff.get("set") or {}))
         if eff.get("replaces"):

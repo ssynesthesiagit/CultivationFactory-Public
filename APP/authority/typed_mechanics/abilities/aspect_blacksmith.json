@@ -1612,6 +1612,26 @@
       ]
      }
     ]
+   },
+   {
+    "of": [
+     "BLACKSMITH_BASE_FIT_ARMOR"
+    ],
+    "beside": [
+     "version.blacksmith.blood_quench_scripture"
+    ],
+    "by_label": {
+     "Forge-Fitted": {
+      "before": [
+       {
+        "type": "hp_cost",
+        "formula": "pb",
+        "once_per_fight": "extended_temper",
+        "unreducible": true
+       }
+      ]
+     }
+    }
    }
   ]
  },
@@ -1723,6 +1743,26 @@
       ]
      }
     ]
+   },
+   {
+    "of": [
+     "BLACKSMITH_BASE_SET_EDGE"
+    ],
+    "beside": [
+     "version.blacksmith.blood_quench_scripture"
+    ],
+    "by_label": {
+     "Forge-Fitted": {
+      "before": [
+       {
+        "type": "hp_cost",
+        "formula": "pb",
+        "once_per_fight": "extended_temper",
+        "unreducible": true
+       }
+      ]
+     }
+    }
    }
   ]
  },
@@ -1746,23 +1786,7 @@
   "area": {
    "centered_on_self": true,
    "shape": "emanation",
-   "size_ft": 30,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "008d5ff6c070a1bf67d577ecb79a7e9d38e550822cee3aa7448688c90edd388d": "allies",
-     "fd97895320a4e8c355015820f3e91983ffd3a16cc0f006d8415d1489d17c496c": "allies"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 30
   },
   "duration": {
    "amount": 1,
@@ -1778,7 +1802,8 @@
     "duration": {
      "kind": "minutes",
      "amount": 1
-    }
+    },
+    "applies_to": "area"
    },
    {
     "type": "zone",
@@ -1791,12 +1816,11 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "if_marked",
         "mark": "Forge Mark",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "effects": [
          {
           "type": "save",
@@ -1889,7 +1913,8 @@
      }
     ],
     "by": "self",
-    "while": "furnace_court"
+    "while": "furnace_court",
+    "applies_to": "creatures_in_area"
    }
   ]
  },
@@ -2570,12 +2595,11 @@
            "on": [
             "start"
            ],
-           "who": "hostile",
            "effects": [
             {
              "type": "if_marked",
              "mark": "Forge Mark",
-             "applies_to": "target",
+             "applies_to": "enemies_in_area",
              "effects": [
               {
                "type": "save",
@@ -2683,12 +2707,11 @@
            "on": [
             "start"
            ],
-           "who": "hostile",
            "effects": [
             {
              "type": "if_marked",
              "mark": "Forge Mark",
-             "applies_to": "target",
+             "applies_to": "enemies_in_area",
              "effects": [
               {
                "type": "save",
@@ -2723,11 +2746,10 @@
            "on": [
             "start"
            ],
-           "who": "ally",
            "effects": [
             {
              "type": "damage_reduction",
-             "applies_to": "target",
+             "applies_to": "allies_in_area",
              "amount": "1d10",
              "formula": "key_ability_modifier",
              "next": true,
@@ -2804,12 +2826,11 @@
            "on": [
             "start"
            ],
-           "who": "hostile",
            "effects": [
             {
              "type": "if_marked",
              "mark": "Forge Mark",
-             "applies_to": "target",
+             "applies_to": "enemies_in_area",
              "effects": [
               {
                "type": "save",
@@ -2900,12 +2921,11 @@
            "on": [
             "start"
            ],
-           "who": "hostile",
            "effects": [
             {
              "type": "if_marked",
              "mark": "Forge Mark",
-             "applies_to": "target",
+             "applies_to": "enemies_in_area",
              "effects": [
               {
                "type": "save",
@@ -3781,22 +3801,7 @@
   },
   "area": {
    "shape": "emanation",
-   "size_ft": 60,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "4456d5b072e3e214ebf0ea0dd800632a3818dc25074ce2d33250f0186f197c38": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 60
   },
   "duration": {
    "kind": "instant",
@@ -3893,7 +3898,8 @@
     "duration": "one_minute"
    },
    {
-    "type": "shatter_barriers"
+    "type": "shatter_barriers",
+    "applies_to": "area"
    },
    {
     "type": "state",
@@ -4341,5 +4347,71 @@
     }
    ]
   }
+ },
+ "version.blacksmith.blood_quench_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "brings": {
+    "tianxia.talent.blacksmith.quench_in_breath_quench": 1
+   }
+  },
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.blacksmith.quench_in_breath_quench"
+    ],
+    "change": {
+     "match": {
+      "type": "damage_reduction",
+      "formula": "pb*2"
+     },
+     "set": {
+      "formula": "pb*4"
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.blacksmith.quench_in_breath_quench"
+    ],
+    "change": {
+     "match": {
+      "type": "damage_reduction",
+      "formula": "pb"
+     },
+     "set": {
+      "formula": "pb*2"
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.blacksmith.tempering_sequence_forge"
+    ],
+    "by_label": {
+     "": {
+      "before": [
+       {
+        "type": "hp_cost",
+        "formula": "pb",
+        "once_per_fight": "extended_temper",
+        "unreducible": true
+       }
+      ]
+     }
+    }
+   }
+  ]
  }
 }

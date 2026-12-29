@@ -24,22 +24,7 @@
    ],
    "shape": "sphere",
    "size_ft": 15,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "9c17ded1a5a0284aa569dc3a732c7a26c54dc463a81bf78f2f824d6897a3ea60": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -49,8 +34,7 @@
   "effects": [
    {
     "type": "save",
-    "recipient_text": "When the area appears, creatures inside make Dexterity saving throws.",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -159,7 +143,8 @@
     "effects": [
      {
       "type": "linger_area",
-      "record": "FIRE_BASE_CONFLAGRATION"
+      "record": "FIRE_BASE_CONFLAGRATION",
+      "applies_to": "area"
      }
     ]
    }
@@ -243,7 +228,8 @@
      {
       "type": "condition",
       "condition": "burning",
-      "applies_to": "target"
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
      }
     ],
     "on_miss": []
@@ -327,7 +313,8 @@
        {
         "type": "condition",
         "condition": "burning",
-        "applies_to": "target"
+        "applies_to": "target",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
        }
       ],
       "on_miss": []
@@ -409,7 +396,8 @@
        {
         "type": "condition",
         "condition": "burning",
-        "applies_to": "target"
+        "applies_to": "target",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
        }
       ],
       "on_miss": []
@@ -488,7 +476,8 @@
        {
         "type": "condition",
         "condition": "burning",
-        "applies_to": "target"
+        "applies_to": "target",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
        }
       ],
       "on_miss": []
@@ -576,7 +565,8 @@
        {
         "type": "condition",
         "condition": "burning",
-        "applies_to": "target"
+        "applies_to": "target",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
        }
       ],
       "on_miss": []
@@ -911,22 +901,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 20,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "5b3bbfa2b46b88009787b635e12834d05aebb50f8ec14ae6a92d54094db3890f": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -939,7 +914,6 @@
     "type": "zone",
     "triggers": [
      {
-      "who": "any",
       "on": [
        "enter",
        "start"
@@ -947,7 +921,7 @@
       "effects": [
        {
         "type": "save",
-        "applies_to": "creatures_in_area",
+        "applies_to": "enemies_in_area",
         "ability": "dex",
         "dc": "technique_save_dc",
         "on_fail": [
@@ -993,7 +967,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "other_creatures_in_area"
    },
    {
     "type": "rider_damage_state",
@@ -1009,7 +984,6 @@
       "effects": [
        {
         "type": "save",
-        "recipient_text": "It makes a Constitution saving throw.",
         "applies_to": "creatures_in_area",
         "ability": "con",
         "on_fail": [
@@ -1051,22 +1025,7 @@
   "area": {
    "centered_on_self": false,
    "shape": "sphere",
-   "size_ft": 20,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "59372a2841edc3cc61b366d5b9a5494a0dde934c28cf721cb082c92bf813b493": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "size_ft": 20
   },
   "duration": {
    "amount": null,
@@ -1122,7 +1081,8 @@
      {
       "type": "half_damage"
      }
-    ]
+    ],
+    "applies_to": "other_creatures_in_area"
    }
   ],
   "modifier": {
@@ -1304,23 +1264,7 @@
   "area": {
    "shape": "line",
    "size_ft": 120,
-   "width_ft": 5,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "13f0bddf7b940ded1967b57f30a40558318c8342211fa374fb47ebd013b35bf8": "hostile",
-     "ddd2bbc89f65fcc4131058079f31f9668ef1e54d0e73a1b897a0a175a4d68606": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "width_ft": 5
   },
   "duration": {
    "amount": null,
@@ -1336,7 +1280,7 @@
     "minimum": 0,
     "hostile_only": true,
     "harmful": true,
-    "applies_to": "target",
+    "applies_to": "other_creatures_in_area",
     "prompt": "Incinerating Lance: whose Fire Resistance does it ignore?",
     "effects": [
      {
@@ -1416,7 +1360,8 @@
       "on": "",
       "duration": "instant"
      }
-    ]
+    ],
+    "applies_to": "other_creatures_in_area"
    }
   ],
   "modifier": {
@@ -1736,7 +1681,8 @@
       "duration": {
        "kind": "minutes",
        "amount": 1
-      }
+      },
+      "applies_to": "area"
      }
     ]
    },
@@ -1959,22 +1905,7 @@
   "area": {
    "centered_on_self": true,
    "shape": "emanation",
-   "size_ft": 30,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "30a5eb552ee7c62c195fb9b9740f1871f1be869c318d43e23b4d5cd44f74d4d3": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 30
   },
   "duration": {
    "amount": 1,
@@ -2055,11 +1986,9 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
-        "recipient_text": "When an enemy starts its turn inside, it makes a Dexterity saving throw.",
         "ability": "dex",
         "dc": "technique_save_dc",
         "on_fail": [
@@ -2172,11 +2101,10 @@
       "on": [
        "fire_damage"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "damage",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "formula": "pb",
         "damage_types": [
          "fire"
@@ -2185,10 +2113,10 @@
       ]
      }
     ],
-    "recipient_text": "- **Enemies:** Treat Fire Terrain as difficult terrain, cannot benefit from Invisibility while Burning, and take **+PB extra Fire damage** the first time each turn they take Fire damage",
     "profile": {
      "fire_damage_tick": 1
-    }
+    },
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -2251,7 +2179,7 @@
        {
         "type": "save",
         "ability": "dex",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "dc": "technique_save_dc",
         "on_fail": [
          {
@@ -2979,11 +2907,12 @@
      {
       "type": "origin_choice",
       "area_source": "tianxia.talent.fire.first_spark_that_burned_the_sky",
-      "only": true
+      "only": true,
+      "applies_to": "area"
      },
      {
       "type": "save",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -3152,22 +3081,7 @@
   "area": {
    "shape": "line",
    "size_ft": 300,
-   "width_ft": 10,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "c3080a1d29f14057a22a011a25b1de5a265fab60a16b90b8d1419fe57bacc933": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "width_ft": 10
   },
   "duration": {
    "kind": "instant",
@@ -3180,7 +3094,6 @@
     "effects": [
      {
       "type": "save",
-      "recipient_text": "Creatures inside make Dexterity saving throws.",
       "applies_to": "creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
@@ -3252,7 +3165,8 @@
       "amount": "none",
       "duration": "until_start_of_your_next_turn"
      }
-    ]
+    ],
+    "applies_to": "other_creatures_in_area"
    }
   ],
   "tags": [
@@ -3625,22 +3539,7 @@
    "size_ft": 60,
    "terrain": [
     "fire terrain"
-   ],
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "cde8dfe473c559db94b838c33df4aeb52ddd57c7a5eaaa94fe509efb3b3273ad": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   ]
   },
   "duration": {
    "kind": "minutes",
@@ -3650,7 +3549,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -3703,7 +3602,8 @@
       "applies_to": "self",
       "duration": "turn"
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "tags": [
@@ -3726,11 +3626,12 @@
      {
       "type": "origin_choice",
       "area_source": "tianxia.talent.fire.sun_devouring_firestorm",
-      "only": true
+      "only": true,
+      "applies_to": "area"
      },
      {
       "type": "save",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -3781,11 +3682,12 @@
      {
       "type": "origin_choice",
       "area_source": "tianxia.talent.fire.sun_devouring_firestorm",
-      "only": true
+      "only": true,
+      "applies_to": "area"
      },
      {
       "type": "save",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -3836,11 +3738,12 @@
      {
       "type": "origin_choice",
       "area_source": "tianxia.talent.fire.sun_devouring_firestorm",
-      "only": true
+      "only": true,
+      "applies_to": "area"
      },
      {
       "type": "save",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [

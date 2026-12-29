@@ -1057,6 +1057,14 @@
    "Foundation: heavy_gold_body_v0_2C"
   ]
  },
+ "pill impurity": {
+  "name": "Pill Impurity",
+  "kind": "pool",
+  "max": "none",
+  "start": 0,
+  "duration": "persistent",
+  "owners": ["Aspect: Way of Alchemy"]
+ },
  "impurity": {
   "name": "Impurity",
   "kind": "pool",
@@ -1488,6 +1496,28 @@
   "duration": "other",
   "owners": [
    "Subpath: tianxia.subpath.qi.calamity_devouring_tribulation_vessel"
+  ]
+ },
+ "perfect lot": {
+  "name": "Perfect Lot",
+  "kind": "pool",
+  "max": 99,
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_end_of_combat",
+  "owners": [
+   "Aspect: Way of the Harvest"
+  ]
+ },
+ "pure lot": {
+  "name": "Pure Lot",
+  "kind": "pool",
+  "max": 99,
+  "start": 0,
+  "per_creature": null,
+  "duration": "until_end_of_combat",
+  "owners": [
+   "Aspect: Way of the Harvest"
   ]
  },
  "prepared talisman": {

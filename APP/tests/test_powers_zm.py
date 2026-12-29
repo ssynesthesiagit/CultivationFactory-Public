@@ -262,3 +262,12 @@ def test_a_foe_still_cut_by_precision_strike_makes_the_answer_free(cut):
     with picking(cut):
         f.me_hits()
     assert event_filters._in_state(f.e, f.me, f.foe, "affected by precision_strike")
+
+
+def test_ready_and_plain_equipment_buttons_share_one_change():
+    kit = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.gun", "name": "gun", "quantity": 1}]}}
+    f = fight("WEAPONS_BASE", kit=kit)
+    f.me_uses(button(f, "Stow Gun"))
+    assert not button(f, "Draw Gun") and not button(f, "Draw or stow")
+    f.me_uses("Ready the Implement: Swap kit")
+    assert not f.me.bonus_action_available

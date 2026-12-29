@@ -29,7 +29,13 @@ def given_up(talents: Iterable[str]) -> set[str]:
 
 def closed(talent_id: str, talents: Iterable[str]) -> str | None:
     """The name of the version among these talents that closes this one."""
-    return next((row["name"] for row in held(talents).values() if talent_id in row["version"].get("never", ())), None)
+    for row in held(talents).values():
+        if talent_id in row["version"].get("never", ()):
+            return row["name"]
+        for gift in row["version"].get("gives", ()):
+            if gift.get("exclusive") and talent_id in gift["of"] and set(gift["of"]).intersection(talents):
+                return row["name"]
+    return None
 
 
 def refused(version_id: str, talents: Iterable[str]) -> str | None:
@@ -39,5 +45,8 @@ def refused(version_id: str, talents: Iterable[str]) -> str | None:
     other = next((row["name"] for row in held(talents).values() if row["aspect_id"] == version["aspect_id"]), None)
     if other:
         return f"You follow {other}. Each Aspect has one version at most."
+    for gift in version["version"].get("gives", ()):
+        if gift.get("exclusive") and set(gift["of"]).intersection(talents):
+            return "Choose this version before learning its signature talent."
     lost = [mechanics[key]["name"] for key in version["version"].get("never", ()) if key in talents]
     return f"You know {' and '.join(lost)}, which it closes." if lost else None

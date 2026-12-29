@@ -2505,22 +2505,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "82f70577d82b789f8367904c6a7ff2162969f3a08a42235caf15f0ac538a2b07": "allies"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -2579,7 +2564,8 @@
        "psychic"
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -3390,22 +3376,7 @@
      25
     ]
    ],
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "cdc51c5ffa8720748bb7efaf78497fbc281e7508a143aabe5cee79bff71e36e6": "allies"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": true,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -3433,7 +3404,8 @@
        "psychic"
       ]
      }
-    ]
+    ],
+    "applies_to": "other_creatures_in_area"
    }
   ]
  },
@@ -3477,22 +3449,7 @@
      40,
      25
     ]
-   ],
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "a8b7926ce7d30df4955beff7aa19b22dee042c77c68673670b2472bd99b106e1": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   ]
   },
   "duration": {
    "kind": "minutes",
@@ -3508,7 +3465,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -3535,7 +3491,7 @@
      }
     ],
     "follows_owner": true,
-    "recipient_text": "- **Misfortune Edict *(Curse)*:** Hostiles entering or starting turn inside save (Charisma) or subtract **`1d4`** from their first attack or save before next turn"
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -3625,11 +3581,10 @@
       "on": [
        "start"
       ],
-      "who": "ally",
       "effects": [
        {
         "type": "healing",
-        "applies_to": "target",
+        "applies_to": "allies_in_area",
         "formula": "pb",
         "min_cl": 10
        }
@@ -3679,22 +3634,7 @@
      40,
      25
     ]
-   ],
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "7f5844e55deee438d74818b8eed297486b5c6fd341697b1e61d34c91211fd875": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   ]
   },
   "duration": {
    "kind": "minutes",
@@ -3704,7 +3644,7 @@
   "effects": [
    {
     "type": "zone",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "flat": 0,
     "formula": "none",
     "damage_types": [],
@@ -3922,12 +3862,11 @@
       "on": [
        "hurt"
       ],
-      "who": "any",
       "per_round": true,
       "effects": [
        {
         "type": "temp_hp",
-        "applies_to": "target",
+        "applies_to": "creatures_in_area",
         "formula": "pb"
        }
       ]
@@ -3982,12 +3921,11 @@
          "on": [
           "hurt"
          ],
-         "who": "any",
          "per_round": true,
          "effects": [
           {
            "type": "temp_hp",
-           "applies_to": "target",
+           "applies_to": "creatures_in_area",
            "formula": "pb+key"
           }
          ]
@@ -5500,6 +5438,43 @@
     "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#undo_harm_edict",
     "tianxia.talent.fate.words_action_30_ft_unique#soothe_word"
    ]
+  }
+ },
+ "version.fate.mandate_bound_astrologer": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.fate.words_action_30_ft_unique#curse_word",
+     "tianxia.talent.fate.words_action_30_ft_unique#harm_word",
+     "tianxia.talent.fate.words_action_30_ft_unique#binding_word",
+     "tianxia.talent.fate.words_action_30_ft_unique#open_close_word"
+    ],
+    "change": {
+     "match": {
+      "economy": "action"
+     },
+     "set": {
+      "needs_target": [
+       "lawful"
+      ]
+     }
+    }
+   }
+  ],
+  "version": {
+   "without": []
   }
  }
 }

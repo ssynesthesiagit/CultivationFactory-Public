@@ -41,7 +41,6 @@
           "on": [
            "enter"
           ],
-          "who": "hostile",
           "effects": [
            {
             "type": "attack",
@@ -83,7 +82,8 @@
               ]
              }
             ],
-            "on_miss": []
+            "on_miss": [],
+            "applies_to": "enemies_in_area"
            }
           ]
          }
@@ -137,7 +137,6 @@
           "on": [
            "enter"
           ],
-          "who": "hostile",
           "effects": [
            {
             "type": "attack",
@@ -179,7 +178,8 @@
               ]
              }
             ],
-            "on_miss": []
+            "on_miss": [],
+            "applies_to": "enemies_in_area"
            }
           ]
          }
@@ -233,7 +233,6 @@
           "on": [
            "enter"
           ],
-          "who": "hostile",
           "effects": [
            {
             "type": "attack",
@@ -276,7 +275,8 @@
               ]
              }
             ],
-            "on_miss": []
+            "on_miss": [],
+            "applies_to": "enemies_in_area"
            }
           ]
          }
@@ -319,23 +319,7 @@
   "use_limit": "once_per_long_rest",
   "area": {
    "shape": "emanation",
-   "size_ft": 60,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "80ed82a73d05c9d98e8a3c0bbcd29aa157fa476f02872260937372ecdca6ac08": "hostile",
-     "d848cbe789d08d55a97407e485ef943a54b7b14bbac8bea168a8b7b39bc91c20": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 60
   },
   "duration": {
    "kind": "instant",
@@ -369,7 +353,8 @@
        "force"
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -389,7 +374,8 @@
       "on_hit": [],
       "on_miss": []
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ],
   "tags": [
@@ -462,7 +448,6 @@
         "on": [
          "enter"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "terrain_patch",
@@ -472,11 +457,13 @@
           "duration": {
            "kind": "minutes",
            "amount": 1
-          }
+          },
+          "applies_to": "enemies_in_area"
          }
         ]
        }
-      ]
+      ],
+      "applies_to": "area"
      }
     ]
    },
@@ -508,15 +495,15 @@
         "on": [
          "enter"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "release_technique",
-          "applies_to": "target"
+          "applies_to": "enemies_in_area"
          }
         ]
        }
-      ]
+      ],
+      "applies_to": "area"
      }
     ]
    }
@@ -567,22 +554,7 @@
      40,
      4
     ]
-   ],
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "5bfbb359559c859301c821eabbbdf01476110e79359e8b7ae4bcef71717ab444": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   ]
   },
   "duration": {
    "kind": "minutes",
@@ -609,7 +581,6 @@
         "on": [
          "enter"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "attack",
@@ -651,11 +622,13 @@
             ]
            }
           ],
-          "on_miss": []
+          "on_miss": [],
+          "applies_to": "enemies_in_area"
          }
         ]
        }
-      ]
+      ],
+      "applies_to": "enemies_in_area"
      }
     ]
    }
@@ -774,22 +747,7 @@
      40,
      4
     ]
-   ],
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "f01b6a43481bd2bc5d14459e68f579bb370a1dca3f2692c6397ca720d5727167": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   ]
   },
   "duration": {
    "kind": "minutes",
@@ -814,13 +772,12 @@
       "on": [
        "enter"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
         "ability": "DEX",
         "dc": "technique_save_dc",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "on_fail": [
          {
           "type": "condition",
@@ -832,7 +789,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -903,16 +861,16 @@
       "on": [
        "enter"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "remove_condition",
         "condition": "hidden",
-        "applies_to": "target"
+        "applies_to": "enemies_in_area"
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ]
  },
@@ -1403,22 +1361,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "7cb6d6b0ec8a3df7937c87b0997c8c5c6645cfd3d57be764b458438008b37740": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -1476,7 +1419,8 @@
        "slashing"
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -1642,22 +1586,7 @@
      40,
      4
     ]
-   ],
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "50700e9c758d53fd07d06a34567785157ba1f339e692740d1fad3e127a3a67ab": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   ]
   },
   "duration": {
    "kind": "minutes",
@@ -1680,13 +1609,12 @@
       "on": [
        "enter"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
         "ability": "DEX",
         "dc": "technique_save_dc",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "on_fail": [
          {
           "type": "condition",
@@ -1720,11 +1648,13 @@
           ],
           "on_success": []
          }
-        ]
+        ],
+        "applies_to": "enemies_in_area"
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -1779,11 +1709,10 @@
           "on": [
            "enter"
           ],
-          "who": "hostile",
           "effects": [
            {
             "type": "release_technique",
-            "applies_to": "target"
+            "applies_to": "enemies_in_area"
            }
           ]
          }
@@ -1841,22 +1770,7 @@
      40,
      4
     ]
-   ],
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "02dc98b111afda35dfce1afe162026a170527485ce113da34be13b4a49e50c6f": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   ]
   },
   "duration": {
    "kind": "minutes",
@@ -1879,13 +1793,12 @@
       "on": [
        "enter"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
         "ability": "DEX",
         "dc": "technique_save_dc",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "on_fail": [
          {
           "type": "condition",
@@ -1912,7 +1825,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -1962,22 +1876,7 @@
      40,
      4
     ]
-   ],
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "5aba4d1988772d88068c57a06a6a7e249785073aa25fafc22c46c9c6d4f11c21": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   ]
   },
   "duration": {
    "kind": "minutes",
@@ -2000,13 +1899,12 @@
       "on": [
        "enter"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
         "ability": "DEX",
         "dc": "technique_save_dc",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "on_fail": [
          {
           "type": "condition",
@@ -2029,7 +1927,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -2133,13 +2032,12 @@
          "on": [
           "enter"
          ],
-         "who": "hostile",
          "effects": [
           {
            "type": "save",
            "ability": "DEX",
            "dc": "technique_save_dc",
-           "applies_to": "target",
+           "applies_to": "enemies_in_area",
            "on_fail": [
             {
              "type": "condition",
@@ -2296,11 +2194,10 @@
           "on": [
            "enter"
           ],
-          "who": "hostile",
           "effects": [
            {
             "type": "release_technique",
-            "applies_to": "target"
+            "applies_to": "enemies_in_area"
            }
           ]
          }
@@ -2407,13 +2304,12 @@
          "on": [
           "enter"
          ],
-         "who": "hostile",
          "effects": [
           {
            "type": "save",
            "ability": "DEX",
            "dc": "technique_save_dc",
-           "applies_to": "target",
+           "applies_to": "enemies_in_area",
            "on_fail": [
             {
              "type": "condition",
@@ -2659,7 +2555,6 @@
         "on": [
          "enter"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "terrain_patch",
@@ -2669,11 +2564,13 @@
           "duration": {
            "kind": "minutes",
            "amount": 1
-          }
+          },
+          "applies_to": "enemies_in_area"
          }
         ]
        }
-      ]
+      ],
+      "applies_to": "area"
      }
     ]
    },
@@ -2688,7 +2585,8 @@
       "blocks": 1,
       "duration": "one_minute",
       "difficult": "all",
-      "obscured": false
+      "obscured": false,
+      "applies_to": "area"
      }
     ]
    }
@@ -2739,22 +2637,7 @@
      40,
      4
     ]
-   ],
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "3d9a70ec843415f75c63e62069160c98d8b25d2951cd9a73954668508b649e72": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   ]
   },
   "duration": {
    "kind": "minutes",
@@ -2777,7 +2660,6 @@
         "on": [
          "enter"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "attack",
@@ -2800,11 +2682,13 @@
             "kind": "certain",
             "name": "Pull out the Antimagic Dart"
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          }
         ]
        }
-      ]
+      ],
+      "applies_to": "enemies_in_area"
      }
     ]
    },
@@ -2823,7 +2707,6 @@
         "on": [
          "enter"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "zone",
@@ -2853,11 +2736,13 @@
              }
             }
            ]
-          }
+          },
+          "applies_to": "enemies_in_area"
          }
         ]
        }
-      ]
+      ],
+      "applies_to": "area"
      }
     ]
    }

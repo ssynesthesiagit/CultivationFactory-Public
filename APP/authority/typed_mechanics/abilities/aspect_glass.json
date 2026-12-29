@@ -1154,7 +1154,43 @@
       "hp": "5*cl",
       "scope": "wall"
      }
+    },
+    "applies_to": "creatures_in_area",
+    "lift": {
+     "terrain": "Shattered Glass Terrain",
+     "count": 8,
+     "range_ft": 120
     }
+   },
+   {
+    "type": "on_event",
+    "event": "structure_would_break",
+    "on": "self",
+    "of": [
+     "tianxia.talent.glass.a_thousand_pieces_still_fit"
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "range_ft": 120,
+      "sight": false,
+      "requires_mark": "Faultline Mark",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "mark": "Faultline Mark",
+        "applies_to": "target"
+       },
+       {
+        "type": "repair",
+        "blow": "none",
+        "restore": true
+       }
+      ]
+     }
+    ]
    }
   ],
   "options": []
@@ -1181,23 +1217,7 @@
   "area": {
    "shape": "cube",
    "size_ft": 5,
-   "placed": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "7f95051fd1cb38e6115b15cf5e2e25c53a33d6eea92bb0ae36ff6c7ef1533206": "hostile",
-     "f9014105692265ed785d6e262411358ed0b379cb5d6f0d96445eb0c9e9bb00d0": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "placed": true
   },
   "duration": {
    "kind": "minutes",
@@ -1224,12 +1244,11 @@
       "on": [
        "enter"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "mark",
         "mark": "Faultline Mark",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "duration": {
          "kind": "until_end_of_your_next_turn"
         }
@@ -1258,7 +1277,8 @@
        "kind": "until_end_of_your_next_turn"
       }
      }
-    ]
+    ],
+    "applies_to": "creatures_in_area"
    }
   ],
   "answers": []
@@ -1368,22 +1388,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "22ede0f5dce0707693275a22ef6b3e96a500ccd3bf786c8e8932a99f48b30350": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -1407,7 +1412,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -2847,22 +2851,7 @@
   "area": {
    "shape": "line",
    "size_ft": 30,
-   "width_ft": 5,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "54cffe3379a6b335bde72c5ec88db433615ee0bf62d26633710798a9522ccb3b": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "width_ft": 5
   },
   "duration": {
    "kind": "minutes",
@@ -2887,7 +2876,6 @@
        "enter",
        "cross"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -3161,22 +3149,7 @@
      "size_ft": 20,
      "terrain": [
       "shattered glass terrain"
-     ],
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "294763a9a5749ac406eb3fad163466f6f41572566485c7e31d561d20d1471cfa": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     ]
     },
     "effects": [
      {
@@ -3255,22 +3228,7 @@
      "size_ft": 15,
      "terrain": [
       "shattered glass terrain"
-     ],
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "294763a9a5749ac406eb3fad163466f6f41572566485c7e31d561d20d1471cfa": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     ]
     },
     "effects": [
      {
@@ -3573,22 +3531,7 @@
      10
     ]
    ],
-   "placed": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "db074682b0e8b81cff6b798cc2e68dfde16f1e6cae2d21bb9eca0124d302d754": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "placed": true
   },
   "duration": {
    "kind": "minutes",
@@ -3598,7 +3541,7 @@
   "effects": [
    {
     "type": "zone",
-    "applies_to": "area",
+    "applies_to": "enemies_in_area",
     "duration": "concentration",
     "profile": {
      "counts_as": "glass surface"
@@ -3612,12 +3555,11 @@
        "enter",
        "cross"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "mark",
         "mark": "Faultline Mark",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "duration": {
          "kind": "until_end_of_your_next_turn"
         }

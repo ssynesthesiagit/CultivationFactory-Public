@@ -4098,7 +4098,7 @@ def _probe_retype124_court_start_save(tmp_path):
     zone, = [row for row in record["effects"] if row.get("type") == "zone"]
     assert zone.get("difficult") == "hostile", zone
     trigger, = zone["triggers"]
-    assert trigger["on"] == ["start"] and trigger["who"] == "hostile", trigger
+    assert trigger["on"] == ["start"] and trigger["effects"][0]["applies_to"] == "enemies_in_area", trigger
     save, = trigger["effects"]
     assert save["type"] == "save" and save["ability"] == "str", save
     damage, = [row for row in save["on_fail"] if row.get("type") == "damage"]
@@ -6669,7 +6669,7 @@ def test_duetrt_ice_crystallize_path_makes_cl_sized_lattice_zone_with_move_mark(
     want = next(n for lo, hi, n in ((1, 4, 2), (5, 9, 3), (10, 14, 4), (15, 20, 6)) if lo <= cl <= hi)
     assert spec.get("blocks") == want
     crossed, = spec["triggers"]
-    assert (crossed["on"], crossed["who"], [e["mark"] for e in crossed["effects"]]) == (["enter"], "hostile", ["Fracture Mark"])
+    assert (crossed["on"], crossed["effects"][0]["applies_to"], [e["mark"] for e in crossed["effects"]]) == (["enter"], "enemies_in_area", ["Fracture Mark"])
 
 
 def test_icefall_leaves_lattice_ground_that_marks_a_crossing_enemy():
@@ -6677,7 +6677,7 @@ def test_icefall_leaves_lattice_ground_that_marks_a_crossing_enemy():
     spec, row = _duetrt_ice_zone_spec("tianxia.talent.ice.world_fang_icefall_palace_walls_frozen_trajectory#world_fang_icefall", "World-Fang Icefall")
     assert (spec["shape"], spec["size_ft"]) == ("cylinder", 30)
     crossed, = spec["triggers"]
-    assert (crossed["on"], crossed["who"], [e["mark"] for e in crossed["effects"]]) == (["enter"], "hostile", ["Fracture Mark"])
+    assert (crossed["on"], crossed["effects"][0]["applies_to"], [e["mark"] for e in crossed["effects"]]) == (["enter"], "enemies_in_area", ["Fracture Mark"])
     save = next(e for e in row["parameters"]["typed"]["effects"] if e["type"] == "save")
     assert save["on_fail"][0]["dice"] == {"count": 12, "sides": 10}
 

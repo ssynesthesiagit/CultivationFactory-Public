@@ -706,21 +706,7 @@
    "shape": "sphere",
    "size_ft": 20,
    "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "418af294c7a74c76e562fb625d2d3ddaae269c0df07e2d4955b2af6b40a7c8a7": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": true,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "include_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -1180,28 +1166,12 @@
      "shape": "line",
      "size_ft": 60,
      "centered_on_self": false,
-     "width_ft": 10,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "0745abac80dac440f8c08b2e06a5f05e2240e1d7e48f4cc5a01b4689c14cd7a1": "hostile"
-      },
-      "cues": {
-       "enemy": false,
-       "allies": false,
-       "choice": false,
-       "in_area": true,
-       "self": false
-      }
-     }
+     "width_ft": 10
     },
     "effects": [
      {
       "type": "save",
-      "recipient_text": "Creatures in the area make Constitution saving throws.",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "ability": "con",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -1266,28 +1236,12 @@
     "area": {
      "shape": "sphere",
      "size_ft": 20,
-     "centered_on_self": false,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "0745abac80dac440f8c08b2e06a5f05e2240e1d7e48f4cc5a01b4689c14cd7a1": "hostile"
-      },
-      "cues": {
-       "enemy": false,
-       "allies": false,
-       "choice": false,
-       "in_area": true,
-       "self": false
-      }
-     }
+     "centered_on_self": false
     },
     "effects": [
      {
       "type": "save",
-      "recipient_text": "Creatures in the area make Constitution saving throws.",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "ability": "con",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -1526,23 +1480,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 60,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "6cee7b9c41888c7a1cf0dc9ba32f0157fc430a47c20c64a26a1a2addc8197af9": "hostile",
-     "db63d175eb14062a789e913208c4c35364d1bb8fb7d4b18abe0c3870eaf8a206": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -1580,7 +1518,6 @@
         "on": [
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "save",
@@ -1680,7 +1617,7 @@
     "effects": [
      {
       "type": "pending_technique_result",
-      "applies_to": "target",
+      "applies_to": "creatures_in_area",
       "attack_mode": "DISADVANTAGE",
       "save_mode": "ADVANTAGE"
      },
@@ -1688,7 +1625,7 @@
       "type": "save",
       "ability": "con",
       "dc": "technique_save_dc",
-      "applies_to": "target",
+      "applies_to": "enemies_in_area",
       "on_fail": [
        {
         "type": "damage",
@@ -2166,22 +2103,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 15,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "15c6a6e8617afcc05e7ff6bcd29b6e10335ea6fb627bddc3faedb5b870fc7b16": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -2198,7 +2120,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -2294,27 +2215,11 @@
      "shape": "line",
      "size_ft": 30,
      "centered_on_self": false,
-     "width_ft": 5,
-     "printed_recipient_seal": {
-      "inclusive": true,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "987f5be7013f79e38d1f786cec5f9730ac1e5a20ab4d52f583207cd536f95fc7": "all"
-      },
-      "cues": {
-       "enemy": false,
-       "allies": false,
-       "choice": false,
-       "in_area": true,
-       "self": false
-      }
-     }
+     "width_ft": 5
     },
     "effects": [
      {
       "type": "save",
-      "recipient_text": "Creatures in the area make Constitution saving throws.",
       "applies_to": "creatures_in_area",
       "ability": "con",
       "dc": "technique_save_dc",
@@ -2392,27 +2297,11 @@
     "area": {
      "shape": "sphere",
      "size_ft": 10,
-     "centered_on_self": false,
-     "printed_recipient_seal": {
-      "inclusive": true,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "987f5be7013f79e38d1f786cec5f9730ac1e5a20ab4d52f583207cd536f95fc7": "all"
-      },
-      "cues": {
-       "enemy": false,
-       "allies": false,
-       "choice": false,
-       "in_area": true,
-       "self": false
-      }
-     }
+     "centered_on_self": false
     },
     "effects": [
      {
       "type": "save",
-      "recipient_text": "Creatures in the area make Constitution saving throws.",
       "applies_to": "creatures_in_area",
       "ability": "con",
       "dc": "technique_save_dc",
@@ -2838,22 +2727,7 @@
   "area": {
    "centered_on_self": false,
    "shape": "sphere",
-   "size_ft": 15,
-   "printed_recipient_seal": {
-    "inclusive": true,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "71ca9a812edb63077309bc3d4ca095bc645a70b4119d8e402acb61e66284e593": "all"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "size_ft": 15
   },
   "duration": {
    "amount": 1,
@@ -3178,22 +3052,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 60,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "d9f783daeec09fac006956d85ecf733c7be6c38fe746808bff7237e008ef7675": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -3203,8 +3062,7 @@
   "effects": [
    {
     "type": "save",
-    "recipient_text": "Creatures in the area make Constitution saving throws.",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "ability": "con",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -3278,7 +3136,8 @@
     "multiplier": 3,
     "needs": [
      "unattended"
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "tags": [
@@ -3308,22 +3167,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 30,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "a4f51afb1e362b60ef49125d6100693b984e79edc9cd28b5811a69817ac27a62": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -3339,11 +3183,9 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
-        "recipient_text": "hostile creatures starting their turn inside make a Con save",
         "applies_to": "enemies_in_area",
         "ability": "con",
         "dc": "technique_save_dc",
@@ -3437,22 +3279,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 120,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "8c887d37ee17965965076e1caa8db7636ed34770de92417aa5083436d1afba8c": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -3509,11 +3336,10 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "disadvantage",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "on": "its Opportunity Attacks",
         "roll_target": {
          "kind": "opportunity_attack"
@@ -3570,7 +3396,7 @@
       "type": "save",
       "ability": "wis",
       "dc": "technique_save_dc",
-      "applies_to": "attacker",
+      "applies_to": "enemies_in_area",
       "on_fail": [
        {
         "type": "negate_attack"
@@ -3628,22 +3454,7 @@
    "shape": "line",
    "size_ft": 120,
    "centered_on_self": false,
-   "width_ft": 10,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "aff453e0b651663458a4a13f777f1ef09586622b87f854194d7fa75ca267745d": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "width_ft": 10
   },
   "duration": {
    "kind": "instant",
@@ -3653,8 +3464,7 @@
   "effects": [
    {
     "type": "save",
-    "recipient_text": "Creatures in the line make Constitution saving throws.",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "ability": "con",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -3727,7 +3537,8 @@
     "multiplier": 2,
     "needs": [
      "unattended"
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "tags": [
@@ -3757,22 +3568,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 60,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "23a43653a0b3da5005bc000a49f45284e4df209b14ebc91bdbcbe1cdff6c71bc": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -3785,7 +3581,8 @@
     "label": "Heaven-Ringing Mode: 60-foot radius",
     "effects": [
      {
-      "type": "shatter_barriers"
+      "type": "shatter_barriers",
+      "applies_to": "area"
      },
      {
       "type": "end_areas",
@@ -3793,7 +3590,8 @@
        "any"
       ],
       "hostile": true,
-      "spares_secret": true
+      "spares_secret": true,
+      "applies_to": "area"
      },
      {
       "type": "lose_concentration",
@@ -3928,7 +3726,8 @@
     "label": "Heaven-Ringing Mode: 300-foot line",
     "effects": [
      {
-      "type": "shatter_barriers"
+      "type": "shatter_barriers",
+      "applies_to": "area"
      },
      {
       "type": "end_areas",
@@ -3936,7 +3735,8 @@
        "any"
       ],
       "hostile": true,
-      "spares_secret": true
+      "spares_secret": true,
+      "applies_to": "area"
      },
      {
       "type": "lose_concentration",
@@ -4069,22 +3869,7 @@
     "area": {
      "shape": "line",
      "size_ft": 300,
-     "width_ft": 10,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "23a43653a0b3da5005bc000a49f45284e4df209b14ebc91bdbcbe1cdff6c71bc": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": true,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "width_ft": 10
     }
    },
    {
@@ -4103,7 +3888,8 @@
        "thunder"
       ],
       "ignore_threshold": true,
-      "ignore_resistance": true
+      "ignore_resistance": true,
+      "applies_to": "area"
      }
     ]
    }
@@ -4150,12 +3936,14 @@
      {
       "type": "origin_choice",
       "area": "True Silence",
-      "only": true
+      "only": true,
+      "applies_to": "area"
      },
      {
       "type": "end_areas",
       "own": "True Silence",
-      "one": true
+      "one": true,
+      "applies_to": "area"
      }
     ]
    },
@@ -4178,12 +3966,14 @@
      {
       "type": "origin_choice",
       "area": "Forbidden Silence Field",
-      "only": true
+      "only": true,
+      "applies_to": "area"
      },
      {
       "type": "end_areas",
       "own": "Forbidden Silence Field",
-      "one": true
+      "one": true,
+      "applies_to": "area"
      }
     ]
    },
@@ -4206,12 +3996,14 @@
      {
       "type": "origin_choice",
       "area": "Silence That Swallows Thunder",
-      "only": true
+      "only": true,
+      "applies_to": "area"
      },
      {
       "type": "end_areas",
       "own": "Silence That Swallows Thunder",
-      "one": true
+      "one": true,
+      "applies_to": "area"
      }
     ]
    }
@@ -4283,22 +4075,7 @@
   "area": {
    "shape": "cone",
    "size_ft": 15,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "ec54e589832bef814acb43ded4b5000a68b9d9fde2cda97e6f1510042968ea2e": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -4308,8 +4085,7 @@
   "effects": [
    {
     "type": "save",
-    "recipient_text": "Creatures in the cone make Constitution saving throws.",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "ability": "con",
     "dc": "technique_save_dc",
     "on_fail": [

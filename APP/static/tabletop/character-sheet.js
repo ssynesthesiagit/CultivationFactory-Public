@@ -238,9 +238,8 @@ export function createFight(sheet, {press, presets}) {
       return items.length ? h("p", {class: "by-itself"}, h("span", null, title), items.map(item => h("span", {class: "chip chip-plain", tabindex: 0, tip: () => ({ability: item, note: how})}, item.name))) : null;
     };
     sections.get("reactions").node.querySelector(".automatic")?.remove();
-    const lines = [line("These happen by themselves", (sheet.features?.automated_reactions || []).filter(id => !/\.(mark_caps|opportunity_attack)$/.test(id)), "Fires by itself when its trigger happens."),
-      line("Not automated yet", sheet.features?.gm_reactions || [], "Not automated yet: the fight skips it.")].filter(Boolean);
-    return lines.length ? h("div", {class: "automatic"}, lines) : null;
+    const automatic = line("These happen by themselves", (sheet.features?.automated_reactions || []).filter(id => !/\.(mark_caps|opportunity_attack)$/.test(id)), "Fires by itself when its trigger happens.");
+    return automatic && h("div", {class: "automatic"}, automatic);
   }
 
   function rowTip(row, {now} = {}) {

@@ -188,6 +188,27 @@ def test_insight_accepts_either_path_or_score_and_names_the_missing_aspect(tmp_p
     hero["identity"]["path_ids"] = ["tianxia.path.body_refining"]
     assert growth.insight_status(record, growth.standing(hero))["legal"]
 
+    by_name = {row["display_name"]: row for row in catalog}
+    hero = sheet(path="body_refining")
+    hero["aspects_and_talents"]["aspect_record_ids"] = ["tianxia.aspect.warleader", "tianxia.aspect.lightning"]
+    scribe = by_name["Battlefield Scribe"]
+    assert not growth.insight_status(scribe, growth.standing(hero))["legal"]
+    hero["background_and_origin"] = {"origin_insight": {"selected_tool": "calligrapher's supplies"}}
+    assert growth.insight_status(scribe, growth.standing(hero))["legal"]
+    officer = by_name["Imperial Officer's Circulation"]
+    assert growth.insight_status(officer, growth.standing(hero))["story"]
+    hero["background_and_origin"]["origin_record_id"] = "tianxia.origin_insight.drill_instinct"
+    assert not growth.insight_status(officer, growth.standing(hero))["story"]
+    hero["background_and_origin"]["background_record_id"] = "tianxia.background.imperial_scholar"
+    assert not growth.insight_status(by_name["Imperial Academy Graduate"], growth.standing(hero))["story"]
+    install(tmp_path, source=hero)
+    table = service(tmp_path)
+    partner = next(row for row in table.advancement(PID)["insights"] if row["name"] == "Storm Partner")
+    assert partner["legal"] and "Needs in the story: an allied Weather cultivator." in partner["text"]
+    table.add_insight(PID, partner["id"], note="Allied with the rain caller")
+    hero["aspects_and_talents"]["aspect_record_ids"].append("tianxia.aspect.weather")
+    assert not growth.insight_status(by_name["Storm Partner"], growth.standing(hero))["story"]
+
 
 def test_real_http_growth_and_factory_sheet(tmp_path, monkeypatch):
     from fastapi.testclient import TestClient

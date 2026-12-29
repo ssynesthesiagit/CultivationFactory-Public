@@ -174,13 +174,17 @@ def start_turn(engine, actor):
                 row.get('speed_zero') for row in condition_rules(single)):
             continue
         conditions[key] = condition
-    if len(conditions) == len(actor.conditions):
+    from .motion import _active
+    occupied = any(r.get("speed_zero") for r in _active(engine, actor, "occupied"))
+    if not occupied and len(conditions) == len(actor.conditions):
         return
     unheld = actor.model_copy(update={'conditions': conditions})
     # Snapshot the same owned allowance as a mobile turn, including genesis.
     # This shallow view retains the actor's turn_flags so its movement owner
     # also records the baseline used for later Speed reconciliation.
-    feet = max(0, turn_allowance(engine, unheld, engine._effective_speed(unheld)))
+    from .motion import speed_adjustment
+    speed = unheld.speed_ft + speed_adjustment(engine, unheld) if occupied else engine._effective_speed(unheld)
+    feet = max(0, turn_allowance(engine, unheld, speed))
     if feet:
         actor.turn_flags[WITHHELD] = feet
 
@@ -201,7 +205,8 @@ def condition_removed(engine, event, ended_effect=None):
                 speed_changed(engine, holder, after - before, event.source_definition_id,
                               current_turn_only=False)
     actor = engine.state.actors.get(engine.state.current_actor_id)
-    if actor is None or actor.entity_id not in event.target_ids:
+    if actor is None or (actor.entity_id not in event.target_ids and not (
+            ended_effect and removed.condition_id == 'condition:typed.grappled' and removed.source_actor_id == actor.entity_id)):
         return
     withheld = actor.turn_flags.get(WITHHELD, 0)
     speed = engine._effective_speed(actor)

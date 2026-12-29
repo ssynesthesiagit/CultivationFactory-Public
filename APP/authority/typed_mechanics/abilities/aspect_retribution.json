@@ -1126,22 +1126,7 @@
   "use_limit": "once_per_short_rest",
   "area": {
    "shape": "emanation",
-   "size_ft": 30,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "99a6a1be42cc51ebee1f98ca248bcde561b6d5d4c54d9482b9d5b4ab3d9324e0": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 30
   },
   "duration": {
    "kind": "minutes",
@@ -1159,7 +1144,8 @@
    {
     "type": "state",
     "name": "court_of_the_awaiting_blade",
-    "duration": "one_minute"
+    "duration": "one_minute",
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -1196,7 +1182,8 @@
       ],
       "inherit_damage_type": true
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ],
   "upgrades": [
@@ -1242,7 +1229,8 @@
         "no_opportunity_attacks": true,
         "optional": true
        }
-      ]
+      ],
+      "applies_to": "area"
      }
     ]
    }

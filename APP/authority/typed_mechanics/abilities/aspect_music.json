@@ -56,12 +56,11 @@
         "on": [
          "start"
         ],
-        "who": "ally",
         "name": "March",
         "effects": [
          {
           "type": "roll_modifier",
-          "applies_to": "target",
+          "applies_to": "allies_in_area",
           "roll": "attack",
           "amount": 1,
           "consume": "next",
@@ -850,7 +849,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ]
  },
@@ -871,22 +871,7 @@
   ],
   "area": {
    "shape": "sphere",
-   "size_ft": 15,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "66a1261136207f03a90c07b2299866440005c42eb9030cf56d9628c74d6e0a84": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 15
   },
   "duration": {
    "kind": "instant",
@@ -930,7 +915,8 @@
       "duration": "until_start_of_next_turn"
      }
     ],
-    "on_success": []
+    "on_success": [],
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -1030,28 +1016,12 @@
     "area": {
      "shape": "cone",
      "size_ft": 30,
-     "centered_on_self": false,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "73a31589d761f42d74af8e9e5f3bd451b98075e268c22be8caccdb819bc28782": "hostile"
-      },
-      "cues": {
-       "enemy": false,
-       "allies": false,
-       "choice": false,
-       "in_area": true,
-       "self": false
-      }
-     }
+     "centered_on_self": false
     },
     "effects": [
      {
       "type": "save",
-      "recipient_text": "Creatures in the area make Constitution saving throws.",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "ability": "con",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -1159,28 +1129,12 @@
     "area": {
      "shape": "sphere",
      "size_ft": 20,
-     "centered_on_self": false,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "73a31589d761f42d74af8e9e5f3bd451b98075e268c22be8caccdb819bc28782": "hostile"
-      },
-      "cues": {
-       "enemy": false,
-       "allies": false,
-       "choice": false,
-       "in_area": true,
-       "self": false
-      }
-     }
+     "centered_on_self": false
     },
     "effects": [
      {
       "type": "save",
-      "recipient_text": "Creatures in the area make Constitution saving throws.",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "ability": "con",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -1328,7 +1282,8 @@
     },
     "check": {
      "name": "Music Check"
-    }
+    },
+    "applies_to": "area"
    },
    {
     "type": "extra_targets",
@@ -1355,7 +1310,8 @@
       },
       "on_success": "end"
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "answers": [
@@ -1405,7 +1361,8 @@
       },
       "check": {
        "name": "Music Check"
-      }
+      },
+      "applies_to": "self"
      },
      {
       "type": "extra_targets",
@@ -1432,7 +1389,8 @@
         },
         "on_success": "end"
        }
-      ]
+      ],
+      "applies_to": "self"
      }
     ]
    }
@@ -1556,22 +1514,7 @@
   "area": {
    "centered_on_self": true,
    "shape": "emanation",
-   "size_ft": 60,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "eda69e200a01edd902869b2a28557a2526108f743c7d2e7c8065e212bd00c527": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 60
   },
   "duration": {
    "kind": "minutes",
@@ -1587,7 +1530,8 @@
     "check": {
      "name": "Cultivation Check"
     },
-    "spares_secret": true
+    "spares_secret": true,
+    "applies_to": "area"
    },
    {
     "type": "end_effect",
@@ -1742,22 +1686,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 20,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "5920081c54be7bccbc0c7dd16d81209d332f5708bcfa5a50ae17af0bf1c92866": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -1768,7 +1697,7 @@
    {
     "type": "save",
     "ability": "con",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "on_fail": [
      {
       "type": "damage",
@@ -1922,11 +1851,10 @@
       "on": [
        "start"
       ],
-      "who": "ally",
       "effects": [
        {
         "type": "healing",
-        "applies_to": "target",
+        "applies_to": "allies_in_area",
         "formula": "pb"
        }
       ]
@@ -2107,23 +2035,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 40,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "b3d10eec717943412c7ee5c3c31f9450321cae0ebe0922d1de27365ec9708bd0": "hostile",
-     "efec066c11fd1f66ad2935cb828b4ee0b206df991b308665f04ad627d80c71fd": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -2202,7 +2114,8 @@
        "psychic"
       ]
      }
-    ]
+    ],
+    "applies_to": "creatures_in_area"
    }
   ]
  },
@@ -2437,22 +2350,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 45,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "ade2dbd388128e855a340a42b522bb83e2d91a696f14026c3c4ed021c411927c": "allies"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -2507,7 +2405,8 @@
        "psychic"
       ]
      }
-    ]
+    ],
+    "applies_to": "other_creatures_in_area"
    }
   ]
  },
@@ -3140,23 +3039,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 30,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "5c71ddeb93d5812a1643f7c58cf666dec4f41e72e10b94b7ce8ef3e334b179c4": "hostile",
-     "e321eed3a7679e28b64e4224509057ba9dc0fc3472b1b43b14c515cf29265cec": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -3427,23 +3310,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 90,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "6d926d9d87d2bc24021c8683c3ea3c00432ea2b9fde195f97f88e39e728a8b88": "allies",
-     "b19427d29c6e5877fdb79f4990267312ab7a7079db4b79468a91060f4e35d280": "allies"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -3528,7 +3395,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "name": "Movement of Ruin",
       "effects": [
        {
@@ -3560,7 +3426,8 @@
       ]
      }
     ],
-    "name": "symphony"
+    "name": "symphony",
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "state",
@@ -3603,7 +3470,8 @@
     ],
     "by": "ally",
     "actor": "inside symphony",
-    "limit": "once_per_turn"
+    "limit": "once_per_turn",
+    "applies_to": "enemies_in_area"
    }
   ],
   "tags": [
@@ -3661,7 +3529,8 @@
     "effects": [
      {
       "type": "fail_act",
-      "of": "technique"
+      "of": "technique",
+      "applies_to": "self"
      }
     ]
    }

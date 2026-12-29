@@ -933,7 +933,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "first_each_round": true,
       "effects": [
        {
@@ -1001,22 +1000,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "c775dba87963b5f2f728b2ff65136c80b270ff8211fc7a5f2e55eeec85d2dba9": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -1035,7 +1019,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -2595,22 +2578,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 60,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "4a7fb8512a0a1eff42a9efd97776c0e2eff7a7c101cb68db56db0706a489d108": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -2636,10 +2604,9 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "type": "save",
         "ability": "dex",
         "dc": "technique_save_dc",
@@ -2765,7 +2732,8 @@
       "applies_to": "target",
       "distance_ft": "half_speed"
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "tags": [
@@ -2814,5 +2782,80 @@
    }
   ],
   "version": {}
+ },
+ "version.shadow.cast_by_light": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "without": []
+  },
+  "upgrades": [
+   {
+    "of": [
+     "TAL_SHADOW_SHADOW_STEP",
+     "TAL_SHADOW_SHADOW_THAT_OUTLIVES_THE_BODY",
+     "tianxia.talent.shadow.core_shadow_arts#long_road_between_lanterns",
+     "tianxia.talent.shadow.core_shadow_arts#shadowless_reversal",
+     "tianxia.talent.shadow.hiding_under_one_skin",
+     "tianxia.talent.shadow.long_shadow_step_1_cp",
+     "tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_exchange",
+     "tianxia.talent.shadow.shadow_ambush_binding_lurks#two_shadows_crossing",
+     "tianxia.talent.shadow.shadow_sovereign_incarnation_phantom_subterfuge_apex",
+     "tianxia.talent.shadow.sovereign_silhouette_techniques#world_of_living_shadows"
+    ],
+    "change": {
+     "match": {
+      "where": [
+       "shadowed",
+       "Shadow Anchor",
+       {
+        "beside": "any",
+        "within_ft": 5,
+        "state": [
+         "not hidden"
+        ]
+       }
+      ]
+     },
+     "set": {
+      "where": [
+       "Shadow Anchor",
+       {
+        "beside": "any",
+        "within_ft": 5,
+        "state": [
+         "not hidden"
+        ]
+       },
+       "marked Shadow Mark"
+      ]
+     }
+    }
+   },
+   {
+    "of": [
+     "TAL_SHADOW_SECOND_SILHOUETTE"
+    ],
+    "change": {
+     "match": {
+      "kind": "hours",
+      "amount": 1
+     },
+     "set": {
+      "amount": 8
+     }
+    }
+   }
+  ]
  }
 }

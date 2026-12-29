@@ -356,23 +356,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "6aaee618e65a67e0e60caeb0df09a2ff5a436bf74eb5a32a82b177426c7f30a2": "allies",
-     "343da26d7cfe71681dba8540e8bf1693ecba120bbd6f5501f60c73c76b4eab2f": "allies"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -408,7 +392,8 @@
       },
       "reading": "Allies inside have Advantage on saves against being Charmed or Frightened."
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "state",
@@ -422,7 +407,8 @@
       ],
       "once": "turn"
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -451,7 +437,8 @@
       "resource_id": "resource:core.martial_focus",
       "flat": 1
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -474,7 +461,8 @@
       "on_hit_bonus": null
      }
     ],
-    "by_within_ft": 30
+    "by_within_ft": 30,
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -1445,22 +1433,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 60,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "d54ec8f37cac0b341cf8e2a9e16c4f444426751d5ce3dec5baab7ab5059d70f7": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -1511,7 +1484,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -1568,7 +1540,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -1597,7 +1570,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "tags": [

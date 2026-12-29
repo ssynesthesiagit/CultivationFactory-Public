@@ -1846,7 +1846,7 @@ function setMapPick(pick) {
 function mapPickContext(prompt) {
   const who = cleanRules(prompt.reactor || ""), doing = cleanRules(prompt.reaction || prompt.title || "Choose a space");
   const cost = cleanRules(costNow(prompt)), pick = prompt.choice?.map_pick || {};
-  return [`${who && `${who}: `}${doing}${cost && `. Cost now: ${cost}`}`, cleanRules(pick.prompt || ""),
+  return [`${who && `${who}: `}${doing}${cost && `. Cost now: ${cost}`}`, cleanRules(pick.prompt || prompt.choice?.prompt || ""),
     cleanRules(pick.instruction || "") || "Choose a highlighted square on the map."].filter(Boolean).join("\n");
 }
 
@@ -3488,6 +3488,7 @@ async function runButton(button, actorId, {targetId = null, reread = false} = {}
     return {ok: true, message: `${button.modifier?.name || button.label} chosen`};
   }
   const source = button.combat?.source_definition_id;
+  if (menu.composition?.[source] && chooseLocalOption(source)) return {ok: true, message: `${button.label} chosen`};
   const group = menu.actions.find(row => row.source_definition_id === source) || menu.actions.find(row => row.alias_of === source)
     || (app.optionDraft?.dirty && source ? {source_definition_id: source, label: button.label, options: []} : null);
   if (!group) return {ok: false, message: app.state?.unavailable_reasons?.[button.id] || "This has no legal use right now."};

@@ -1028,6 +1028,15 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
                        m.target_field == "damage_resistance" and str(m.value) == kind for m in who.modifiers.values()) > 1
     if state == "harmed too":  # the technique that is answered ("technique_harmed") damaged it
         return who.entity_id in engine._event_told["reached"]
+    if state == "prepared":  # the last completed turn was spent in place
+        ended = False
+        for event in reversed(engine.events):
+            if event.actor_id != who.entity_id:
+                continue
+            if ended and event.event_type in ("TURN_STARTED", "MOVEMENT_COMMITTED"):
+                return event.event_type == "TURN_STARTED"
+            ended |= event.event_type == "TURN_ENDED"
+        return False
     if state == "still":
         return not any(len(route) > 1 for route in walked_routes(engine, who, "TURN_ENDED"))
     if state == "fewer hp":
@@ -1112,6 +1121,13 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
     if state.startswith("witnessed "):
         from .borrowed_abilities import witnesses
         return bool(witnesses(engine, who, int(state.split()[1])))
+    if state.startswith("saved "):
+        for event in reversed(engine.events):
+            if event.event_type == "TURN_STARTED":
+                break
+            if event.event_type == "SAVE_ROLLED" and event.actor_id == who.entity_id and event.payload.get("success") and event.payload["reason"].endswith(":" + state[6:]):
+                return True
+        return False
     if state == "before attacks":
         for event in reversed(engine.events):
             if event.event_type == "TURN_STARTED":
@@ -1163,10 +1179,14 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .carry import carrying_of, is_metal
 
         return any(item.get("weapon_action") and not is_metal(item.get("item_id")) for item in (carrying_of(engine, who.entity_id) or {}).get("items") or [])
-    if state == "blessed":
+    if state == "blessed" or state.startswith("blessed "):
         from .effect_endings import found
 
-        return bool(found(engine, who, {"select": "beneficial"}))
+        return len(found(engine, who, {"select": "beneficial"})) >= int(state.partition(" ")[2] or 1)
+    if state.startswith("protected by "):
+        from .effect_endings import found
+
+        return bool(found(engine, who, {"select": "any", "kinds": [state[13:]], "spares_secret": True}))
     if state == "temp_hp":
         return who.temporary_hp > 0
     if state.startswith("paid "):  # the technique it is using cost it some of that pool
@@ -1565,6 +1585,11 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
     if state == "repairable_ground":
         from .terrain_patches import terrain_repair_options
         return bool(terrain_repair_options(engine, who, bare=True))
+    if state.startswith("transfer hp "):
+        from . import zones
+        from .effect_cover import WALL_KEY
+        gates = zones.owned(engine, who, state[12:])
+        return len(gates) > 1 and any(z.trigger_profile.get(WALL_KEY) for z in gates)
     if state.startswith("repairable "):
         from .effect_cover import repairable
         return bool(repairable(engine, who, int(state.split()[1])))
@@ -1693,7 +1718,7 @@ def _answered_with(engine: Any, owner: Any, attacker: Any, abilities: list[str],
     rolls, roll_id = int(unrolled), None  # a miss before the roll still settles the declared attack
     for event in reversed(engine.events):
         if (event.event_type == "REACTION_RESOLVED" and event.actor_id == owner.entity_id
-                and (event.source_definition_id in abilities or _typed(engine, event.source_definition_id).get("stands_for") in abilities)
+                and (event.source_definition_id in abilities or event.payload.get("stands_for") in abilities or _typed(engine, event.source_definition_id).get("stands_for") in abilities)
                 and attacker.entity_id in event.target_ids and rolls == (event.payload.get("checkpoint") in ("ATTACK_DECLARED", "D20_PENDING"))):
             return True
         if (event.event_type == "D20_REWRITTEN" and event.source_definition_id in abilities
@@ -1817,6 +1842,12 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
     from .paid_relocation import paid
 
     actor, subject = event.get("actor"), event.get("subject") or event.get("actor")
+    if course := line.get("course"):
+        from .movement_history import off_course
+        if not off_course(engine, owner, actor, course):
+            return False
+    if line.get("other_source") and actor is subject:
+        return False
     if name := line.get("successor"):
         from .object_interaction import successors
         if not successors(engine, owner, name):
@@ -1938,6 +1969,8 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
             return False
         if line.get("paid") and not _cp_cost(engine, event.get("via") or event.get("source_id")):
             return False
+    if line.get("seen_target") and (not event.get("first") or event["first"] is actor or not event["typed"].get("requires_seen_target")):
+        return False
     if act := line.get("action"):
         if event.get("action") not in (act if isinstance(act, (list, tuple, set)) else (act,)):
             return False

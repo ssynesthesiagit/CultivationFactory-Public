@@ -519,7 +519,8 @@
       "spares_secret": true,
       "check": {
        "name": "Cultivation Check"
-      }
+      },
+      "applies_to": "area"
      }
     ]
    },
@@ -598,22 +599,7 @@
    "centered_on_self": false,
    "shape": "line",
    "size_ft": 120,
-   "width_ft": 5,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "5549ce3fdea22054c266cfd3a30c28df8dd4a4fcd494abaf0fe850916f3f778d": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "width_ft": 5
   },
   "duration": {
    "amount": null,
@@ -688,7 +674,8 @@
       "on": "",
       "duration": "instant"
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "choose_failed_save_recipient",
@@ -717,7 +704,8 @@
        "kind": "until_start_of_your_next_turn"
       }
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "min_cl": 10
@@ -1512,22 +1500,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 15,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "cfd8d54ae9a2c6013dc501422d73e230c80b4d3e549642f69b8b074585ce5997": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -1604,7 +1577,8 @@
       "on": "",
       "duration": "instant"
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -1995,22 +1969,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 60,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "835ff5de8d806d9b25f25d324e326e5e0d737681aa97018c3a2997531592b31c": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -2019,7 +1978,7 @@
   },
   "effects": [
    {
-    "applies_to": "creatures_in_area",
+    "applies_to": "enemies_in_area",
     "difficult": false,
     "duration": "concentration",
     "triggers": [
@@ -2075,7 +2034,6 @@
           "type": "half_damage"
          }
         ],
-        "recipient_text": "Enemies: When one enters for the first time on a turn or starts its turn inside, it makes a Dexterity saving throw.",
         "type": "save"
        }
       ],
@@ -2083,8 +2041,7 @@
        "enter",
        "start"
       ],
-      "per_round": false,
-      "who": "hostile"
+      "per_round": false
      }
     ],
     "type": "zone",
@@ -2122,7 +2079,8 @@
       "no_oa": true,
       "label": "Myriad Sword Procession"
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -2139,7 +2097,8 @@
       "no_opportunity_attacks": true,
       "label": "Myriad Sword Procession"
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "rider_damage_state",
@@ -2701,22 +2660,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "84550c54b429b05cf30793b43be2fc17d1405f2c09f7091efcfa7900f46f373e": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -2750,14 +2694,13 @@
    },
    {
     "type": "zone",
-    "applies_to": "creatures_in_area",
+    "applies_to": "enemies_in_area",
     "duration": "concentration",
     "triggers": [
      {
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -2821,8 +2764,7 @@
        }
       ]
      }
-    ],
-    "recipient_text": "enemies starting turn inside make a Wis save or gain **Sword Intent**, take **`2d8` Slashing/Force**, and suffer `-10 ft` Speed or no Reactions"
+    ]
    }
   ]
  },
@@ -2851,22 +2793,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "c5be7fe7a8b2d766a64d87441a0c67b6b8091386251f82ed19d5f0cfe86a5f70": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -2887,7 +2814,8 @@
     ],
     "default": [
      "River of Edges"
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "zone",
@@ -2903,7 +2831,6 @@
          "enter",
          "traverse"
         ],
-        "who": "hostile",
         "id": "river_of_edges",
         "name": "River of Edges",
         "effects": [
@@ -2996,7 +2923,8 @@
     "name": "still_blade_court",
     "duration": "concentration",
     "menu": "sword_manifestation",
-    "option": "Still Blade Court"
+    "option": "Still Blade Court",
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -3018,7 +2946,8 @@
        "force"
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -3053,22 +2982,7 @@
    "shape": "emanation",
    "size_ft": 30,
    "centered_on_self": true,
-   "follows_owner": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "3c349356080d41ce0f089d2c3d161c96bab7321ea0ef35c80632f0e1aa9ee0a4": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "follows_owner": true
   },
   "duration": {
    "kind": "minutes",
@@ -3084,7 +2998,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -3145,7 +3058,8 @@
           ]
          }
         ],
-        "on_success": []
+        "on_success": [],
+        "applies_to": "enemies_in_area"
        }
       ]
      }
@@ -3167,7 +3081,8 @@
       "reading": "You and allies inside have Advantage on saves against Frightened."
      }
     ],
-    "duration": "concentration"
+    "duration": "concentration",
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "state",
@@ -3191,7 +3106,8 @@
       "flat": 1,
       "duration": "triggering_attack"
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ]
  },

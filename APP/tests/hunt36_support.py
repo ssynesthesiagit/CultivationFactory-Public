@@ -153,9 +153,16 @@ def weapon(combat, mid):
 
 
 def setting(combat, table, mid, parent, field, value):
-    engine = combat._load_session(mid).engine
-    source = next(a.source_definition_id for a in engine.action_catalog.values()
-        if (a.parameters.get('attack_modifier_setting') or {}) == {
-            'family': parent, 'modifier': NULL, 'name': 'Nullifying Strike', 'field': field, 'value': value})
-    cid = next(c.candidate_id for c in engine.legal_candidates() if c.source_definition_id == source)
-    send(combat, table, mid, cid)
+    from combat.critical_attacks import stem
+    save_choices(table, mid, LEFT, [f"{stem(parent, NULL)}.{field}.{value}"])
+
+
+def save_choices(table, mid, actor, sources):
+    from uuid import uuid4
+    from combat.settings_service import COMPOSITION_KIND, match_batch
+    match_batch(table, mid, actor, sources, uuid4().hex, kind=COMPOSITION_KIND)
+
+
+def toggle_sources(table, mid):
+    return [row["source"] for row in table.state(mid)["menu"]["composition"].values()
+            if row["key"][0] == "attack_modifier" and row["mode"] == "toggle"]

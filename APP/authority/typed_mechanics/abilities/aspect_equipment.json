@@ -1393,22 +1393,7 @@
   ],
   "area": {
    "shape": "cone",
-   "size_ft": 90,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "e3d9451c3c6f8b0d8bcb73ab84efd4290939c1b238d23c486653fc59b11a99ca": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 90
   },
   "duration": {
    "kind": "instant"

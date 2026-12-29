@@ -177,7 +177,8 @@
        "duration": "until_start_of_your_next_turn"
       }
      ]
-    }
+    },
+    "applies_to": "area"
    },
    {
     "type": "extra_targets",
@@ -208,7 +209,8 @@
     "in_area": true,
     "range_ft": 120,
     "choice_name": "Allies who breathe in",
-    "exclude_self": true
+    "exclude_self": true,
+    "applies_to": "area"
    }
   ],
   "tags": [
@@ -230,22 +232,7 @@
   "area": {
    "shape": "emanation",
    "centered_on_self": true,
-   "size_ft": 5,
-   "printed_recipient_seal": {
-    "inclusive": true,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "6599c77a3282cfbf9bfade024d9f6c9ca9bef5f6ab89630a5a99eebf69ee7838": "all"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": true
-    }
-   }
+   "size_ft": 5
   },
   "duration": {
    "kind": "minutes",
@@ -265,13 +252,12 @@
       "on": [
        "technique"
       ],
-      "who": "any",
       "effects": [
        {
         "type": "save",
         "ability": "con",
         "dc": "technique_save_dc",
-        "applies_to": "target",
+        "applies_to": "creatures_in_area",
         "duration": "special",
         "on_fail": [
          {
@@ -619,7 +605,8 @@
     "check": {
      "name": "Qiweaving Check",
      "pattern": true
-    }
+    },
+    "applies_to": "area"
    }
   ]
  },
@@ -898,7 +885,8 @@
       "flat": 1
      }
     ],
-    "once_group": "court_currents_refund"
+    "once_group": "court_currents_refund",
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -917,7 +905,8 @@
     "once_group": "court_currents_refund",
     "of": [
      "tianxia.talent.qiweaving.foundation_weave_arts#borrowed_modulation"
-    ]
+    ],
+    "applies_to": "area"
    }
   ]
  },

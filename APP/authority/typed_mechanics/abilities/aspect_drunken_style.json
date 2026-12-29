@@ -1019,22 +1019,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "6c7cbca52ada3333829607d50317c5ed9e39f57c6a753ab8723252801fb2b2d7": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -1078,7 +1063,8 @@
       "on_hit_bonus": null,
       "inherit_damage_type": true
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -1094,7 +1080,8 @@
       "type": "martial_focus_regain",
       "applies_to": "self"
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -1111,7 +1098,8 @@
       "distance_ft": 10,
       "optional_distance_ft": true
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "min_cl": 10
@@ -4394,5 +4382,57 @@
     }
    ]
   }
+ },
+ "version.drunken_style.honest_stumble": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "TAL_DRUNKEN_STYLE_SLIPPING_PALM",
+      "TAL_DRUNKEN_STYLE_OPEN_PALM_CLOSED_DOOR"
+     ],
+     "from_cl": 1
+    }
+   ]
+  },
+  "upgrades": [
+   {
+    "of": [
+     "DRUNKEN_STYLE_BASE_DRUNKEN_MASTER_TRAINING",
+     "TAL_DRUNKEN_STYLE_BROKEN_RHYTHM_STRIKE",
+     "tianxia.talent.drunken_style.leave_the_door_wide_open",
+     "tianxia.talent.drunken_style.lucky_looking_miss_counter",
+     "tianxia.talent.drunken_style.the_blow_that_missed_by_a_mile",
+     "tianxia.talent.drunken_style.wrong_target_right_lesson_counter_expend_focus"
+    ],
+    "change": {
+     "match": {
+      "name": "False Opening",
+      "type": "choose_effects"
+     },
+     "replace": [
+      {
+       "type": "rider_step",
+       "distance_ft": 5,
+       "no_oa": true,
+       "applies_to": "self",
+       "label": "Honest Stumble"
+      }
+     ]
+    }
+   }
+  ]
  }
 }

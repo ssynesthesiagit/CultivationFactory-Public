@@ -226,7 +226,8 @@
        "attack_penalty": -1
       }
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "state",
@@ -252,7 +253,8 @@
        "minor"
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ]
  },

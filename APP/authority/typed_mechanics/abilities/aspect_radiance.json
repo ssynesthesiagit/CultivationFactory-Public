@@ -177,22 +177,7 @@
   "area": {
    "shape": "cone",
    "size_ft": 15,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "84db9fdcb0092151bb9d12d2367a5be9b7d2b7c9c321e83b88c19a4367b091ef": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "instant",
@@ -202,7 +187,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "ability": "con",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -240,27 +225,12 @@
     "area": {
      "centered_on_self": true,
      "shape": "cone",
-     "size_ft": 15,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "21aec895a59d9384c7ffb63e7681099aa5fd581b68484a6477b9c133902424d1": "hostile"
-      },
-      "cues": {
-       "enemy": false,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "size_ft": 15
     },
     "effects": [
      {
       "ability": "con",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "dc": "technique_save_dc",
       "on_fail": [
        {
@@ -286,27 +256,12 @@
     "area": {
      "centered_on_self": true,
      "shape": "emanation",
-     "size_ft": 10,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "21aec895a59d9384c7ffb63e7681099aa5fd581b68484a6477b9c133902424d1": "hostile"
-      },
-      "cues": {
-       "enemy": false,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "size_ft": 10
     },
     "effects": [
      {
       "ability": "con",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "dc": "technique_save_dc",
       "on_fail": [
        {
@@ -447,22 +402,7 @@
   "area": {
    "centered_on_self": true,
    "shape": "emanation",
-   "size_ft": 30,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "b4455df377d54ddcace043b5c3a744d852cbb9d1b879d8122a0f210e541b688a": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 30
   },
   "duration": {
    "amount": null,
@@ -497,7 +437,6 @@
    {
     "type": "save",
     "applies_to": "enemies_in_area",
-    "recipient_text": "Hostile creatures in the area make Constitution saving throws.",
     "ability": "con",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -565,16 +504,15 @@
       "on": [
        "enter"
       ],
-      "who": "ally",
       "effects": [
        {
         "type": "temp_hp",
-        "applies_to": "target",
+        "applies_to": "allies_in_area",
         "flat": 15
        },
        {
         "type": "end_effect",
-        "applies_to": "target",
+        "applies_to": "allies_in_area",
         "select": "hostile",
         "choose_instance": true,
         "on_success": "end",
@@ -691,23 +629,7 @@
    "shape": "line",
    "size_ft": 120,
    "centered_on_self": false,
-   "width_ft": 10,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "eaeda2878de96f92438708879589414b925dc29fdeb4b18298268ec9a46d0213": "hostile",
-     "2625e5870e9b94b6fc8f3a513f4ae966e91cad5ddb32b341954c5cb0f296b55f": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "width_ft": 10
   },
   "duration": {
    "kind": "instant",
@@ -720,7 +642,8 @@
     "kinds": [
      "darkness",
      "illusion"
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "end_effect",
@@ -755,7 +678,7 @@
       "applies_to": "target"
      }
     ],
-    "applies_to": "creatures_in_area"
+    "applies_to": "other_creatures_in_area"
    },
    {
     "type": "if_target_state",
@@ -782,7 +705,7 @@
       ]
      }
     ],
-    "applies_to": "creatures_in_area"
+    "applies_to": "other_creatures_in_area"
    }
   ]
  },
@@ -809,22 +732,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 60,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "3c25d8b482a96a49efd986248cacaa810befd9e019589df183a69cbf0f143c3a": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "amount": null,
@@ -894,7 +802,8 @@
       "mark": "Dawnmark",
       "applies_to": "target"
      }
-    ]
+    ],
+    "applies_to": "other_creatures_in_area"
    }
   ],
   "target": {
@@ -1164,23 +1073,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "7346c2947eb90eedb3bf1b3af9fd41e4ff133eb58331b34adc33aa7a6852b935": "allies",
-     "0ff477e01d291fc8feeeec41f0ed67075c15c2d389911a0f321245fecf2373f6": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -1274,13 +1167,12 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "name": "Court of Unshadowed Dawn",
       "effects": [
        {
         "type": "mark",
         "mark": "Dawnmark",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "duration": {
          "kind": "until_start_of_your_next_turn"
         }
@@ -1343,7 +1235,8 @@
           ],
           "applies_to": "target"
          }
-        ]
+        ],
+        "applies_to": "enemies_in_area"
        }
       ]
      }
@@ -1353,7 +1246,8 @@
       "darkness",
       "illusion"
      ]
-    }
+    },
+    "applies_to": "creatures_in_area"
    },
    {
     "type": "end_effect",
@@ -1948,22 +1842,7 @@
   "area": {
    "centered_on_self": true,
    "shape": "emanation",
-   "size_ft": 90,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "debd16b446b999872c9b9ec73e4bda91368f1e4f6260681adcfaf80ede5e8203": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 90
   },
   "duration": {
    "amount": 1,
@@ -1974,7 +1853,8 @@
   "effects": [
    {
     "type": "rider_choose_area_recipients",
-    "automatic_friendly": true
+    "automatic_friendly": true,
+    "applies_to": "area"
    },
    {
     "type": "zone",
@@ -2021,11 +1901,10 @@
       "on": [
        "start"
       ],
-      "who": "ally",
       "effects": [
        {
         "type": "healing",
-        "applies_to": "target",
+        "applies_to": "allies_in_area",
         "formula": "15"
        }
       ]
@@ -2137,22 +2016,7 @@
   "area": {
    "shape": "line",
    "size_ft": 120,
-   "width_ft": 5,
-   "printed_recipient_seal": {
-    "inclusive": true,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "2483dff625fee0c6bb771ea05b9147452a104ff0e9d2ee215dd543ea6cd8a82b": "all"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "width_ft": 5
   },
   "duration": {
    "amount": null,
@@ -2164,7 +2028,6 @@
    {
     "type": "save",
     "applies_to": "creatures_in_area",
-    "recipient_text": "Creatures in the line make Dexterity saving throws.",
     "ability": "dex",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -2244,22 +2107,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 20,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "b09a6b39661c6aef97a7d43b33aded131db368825f944ac15688b69783c09bdd": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -2291,14 +2139,13 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "requires_kind": [
        "Unclean"
       ],
       "effects": [
        {
         "type": "damage",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "damage_types": [
          "radiant"
         ],
@@ -2309,7 +2156,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -2454,23 +2302,7 @@
    "shape": "line",
    "size_ft": 120,
    "centered_on_self": false,
-   "width_ft": 5,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "8832af51711295847fc08cddbd1ff6d6a1834fc0a6b3b0c565b470da8fc44c3f": "hostile",
-     "b9bf21a3192ff4403f21b5f1736a979172d380beaf9d6fc5c7e013c132cab2f6": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "width_ft": 5
   },
   "duration": {
    "kind": "instant",
@@ -2854,22 +2686,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "9fba30d0a4ab77978016715ad6129f549dec14dd14fc85e368f73418c6b6964d": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -2926,13 +2743,12 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "name": "Solar Aura",
       "effects": [
        {
         "type": "mark",
         "mark": "Dawnmark",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "duration": {
          "kind": "until_start_of_your_next_turn"
         }
@@ -2994,7 +2810,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "state",
@@ -3153,7 +2970,7 @@
         },
         {
          "type": "ignore_resistance",
-         "applies_to": "target",
+         "applies_to": "creatures_in_area",
          "damage_types": [
           "radiant"
          ]
@@ -3227,7 +3044,7 @@
         },
         {
          "type": "ignore_resistance",
-         "applies_to": "target",
+         "applies_to": "creatures_in_area",
          "damage_types": [
           "radiant"
          ]
@@ -3424,22 +3241,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "c670cc77d8cec7544a7e7c66d2a8eeae2e4ae3ca2222fbdb26b92b696a3b1f0d": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "rounds",
@@ -3719,22 +3521,7 @@
    "shape": "sphere",
    "size_ft": 10,
    "width_ft": null,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "1e1e267a016a5d478057234c3398770432b503020626251aa164395e15a0085f": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -3749,7 +3536,7 @@
     "type": "save",
     "ability": "dex",
     "dc": "technique_save_dc",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "on_fail": [
      {
       "type": "damage",
@@ -3823,22 +3610,7 @@
   "area": {
    "shape": "line",
    "size_ft": 300,
-   "width_ft": 10,
-   "printed_recipient_seal": {
-    "inclusive": true,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "e78bdbc5a289700ace178b7cfae398802e46f1fae6ffb7f4f056d954c025284c": "all"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "width_ft": 10
   },
   "duration": {
    "kind": "instant",
@@ -3954,22 +3726,7 @@
     },
     "area": {
      "shape": "sphere",
-     "size_ft": 25,
-     "printed_recipient_seal": {
-      "inclusive": true,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "e78bdbc5a289700ace178b7cfae398802e46f1fae6ffb7f4f056d954c025284c": "all"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": true,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "size_ft": 25
     },
     "effects": [
      {
@@ -4080,22 +3837,7 @@
     "area": {
      "shape": "line",
      "size_ft": 300,
-     "width_ft": 10,
-     "printed_recipient_seal": {
-      "inclusive": true,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "e78bdbc5a289700ace178b7cfae398802e46f1fae6ffb7f4f056d954c025284c": "all"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": true,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "width_ft": 10
     },
     "effects": [
      {
@@ -4273,22 +4015,7 @@
     "area": {
      "shape": "sphere",
      "size_ft": 25,
-     "centered_on_self": false,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "f20637b82aebef7bdf98c4e207cb387cff36ed2d47e3e5d197bcdbf24e3ca7f9": "hostile"
-      },
-      "cues": {
-       "enemy": false,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "centered_on_self": false
     },
     "effects": [
      {
@@ -4376,7 +4103,7 @@
         "applies_to": "target"
        }
       ],
-      "applies_to": "creatures_in_area"
+      "applies_to": "other_creatures_in_area"
      },
      {
       "type": "object_damage",
@@ -4390,7 +4117,8 @@
       "multiplier": 2,
       "needs": [
        "unattended"
-      ]
+      ],
+      "applies_to": "area"
      }
     ]
    },
@@ -4404,22 +4132,7 @@
      "shape": "line",
      "size_ft": 300,
      "centered_on_self": false,
-     "width_ft": 10,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "f20637b82aebef7bdf98c4e207cb387cff36ed2d47e3e5d197bcdbf24e3ca7f9": "hostile"
-      },
-      "cues": {
-       "enemy": false,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "width_ft": 10
     },
     "effects": [
      {
@@ -4507,7 +4220,7 @@
         "applies_to": "target"
        }
       ],
-      "applies_to": "creatures_in_area"
+      "applies_to": "other_creatures_in_area"
      },
      {
       "type": "object_damage",
@@ -4521,7 +4234,8 @@
       "multiplier": 2,
       "needs": [
        "unattended"
-      ]
+      ],
+      "applies_to": "area"
      }
     ]
    }
@@ -4552,22 +4266,7 @@
   },
   "area": {
    "shape": "sphere",
-   "size_ft": 15,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "a762af1a2b13005844dddd9ab1e965f50883a0cbd8e53c2e9e90e0e7781d21f8": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 15
   },
   "duration": {
    "kind": "instant",
@@ -4577,14 +4276,14 @@
   "effects": [
    {
     "type": "soul_return",
-    "applies_to": "target",
+    "applies_to": "creatures_in_area",
     "hp": 50,
     "exhaustion": 0,
     "within_rounds": 10
    },
    {
     "type": "end_effect",
-    "applies_to": "target",
+    "applies_to": "creatures_in_area",
     "conditions": [
      "poisoned"
     ],
@@ -4611,7 +4310,8 @@
       },
       "formula": "none"
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "extra_targets",
@@ -4641,7 +4341,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "other_creatures_in_area"
    }
   ],
   "target": {
@@ -4774,22 +4475,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 60,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "109232c12486028b127e43dd44cdc0a41ac1573bcab99460f269de3a22800bf2": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -4807,7 +4493,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",

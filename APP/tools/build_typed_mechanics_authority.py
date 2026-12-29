@@ -137,6 +137,22 @@ def bible_rules_texts(source_rows: list[dict], native_texts: dict[str, str]) -> 
     return texts
 
 
+def check_area_recipients(key, node, inherited=False):
+    """Options can share the parent's geometry; a zone trigger is its own delivery."""
+    if isinstance(node, list):
+        for part in node:
+            check_area_recipients(key, part, inherited)
+    elif isinstance(node, dict):
+        area = node["area"].get("size_ft") if isinstance(node.get("area"), dict) else inherited or node.get("area_size_ft")
+        if area and isinstance(node.get("effects"), list):
+            for row in node["effects"]:
+                if isinstance(row, dict) and not row.get("applies_to"):
+                    raise ValueError(f"{key}: area effect {row.get('type')} needs applies_to")
+        for name, part in node.items():
+            check_area_recipients(key, part, name in ("triggers", "move_through") or
+                                  (area and name in ("options", "answers", "upgrades")))
+
+
 def build(rows: list[dict], texts: dict[str, str]) -> dict:
     catalog = json.loads(CATALOG.read_bytes())
     aspect_names = {row["canonical_aspect_id"]: row["canonical_aspect_name"] for row in catalog["memberships"]}
@@ -194,6 +210,7 @@ def build(rows: list[dict], texts: dict[str, str]) -> dict:
         printed = heading_tags(texts.get(key, ""), texts.get(identity.get("split_of"), ""))
         if printed:
             mechanic["tags"] = list(dict.fromkeys([*printed, *mechanic.get("tags", [])]))
+        check_area_recipients(key, mechanic)
         mechanics[key] = mechanic
     return {
         "release": "R1",

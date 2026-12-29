@@ -205,3 +205,19 @@ def test_a_state_lowers_the_save_dcs_its_bearer_forces():
                             data={"rule": {"save_dc": -2}})
     engine._roll_save(me, "wis", 15, "test:foe", roll_context={"source_actor_id": FOE})
     assert [event.payload["dc"] for event in engine.events[seen:] if event.event_type == "SAVE_ROLLED"] == [13]
+
+
+def test_rotate_a_tethered_creature_a_quarter_turn_each_way(monkeypatch):
+    from combat import needle, save_context
+    from combat.gate2_runtime_models import Position
+    from tests.foundation_fight import picking, script
+
+    for way, y in [('Clockwise', 8), ('Counterclockwise', 4)]:
+        f = Fight(['tianxia.subpath.body.heaven_binding_chain_body.feature.drag_the_heavens'], cl=10, primary='Stamina')
+        f.foe.position, f.ally.position = Position(x=5, y=6), Position(x=1, y=1)
+        f._give(FOE, {'type': 'mark', 'mark': 'Tethered', 'applies_to': 'target', 'duration': {'kind': 'until_removed'}})
+        script(f.e, [1] * 12)
+        with picking('Rotate it', way):
+            monkeypatch.setattr(save_context, 'ask', needle.ask)
+            f.me_uses('Drag the Heavens', FOE)
+        assert f.foe.position == Position(x=3, y=y)

@@ -383,3 +383,91 @@ def test_skewer_applies_two_exploits(monkeypatch):
     f = needle(EXPLOIT + "skewer", EXPLOIT + "hamstring", EXPLOIT + "distracting_blades", focus=1)
     assert [len(options) for options in asked] == [3, 2] and f.pool("focus") == 0
     assert "speed_halved" in str(f.foe.conditions) + str(f.foe.modifiers) and "no_opportunity_attacks" in str(f.foe.conditions)
+
+
+def test_captor_stops_at_one_and_gentle_shove_moves_an_ally_without_harm():
+    f = Fight(['version.chains.merciful_captor_scripture', 'TAL_CHAINS_CHAIN_LASH_BASE'], cl=17, qi=30)
+    f.foe.current_hp = 2
+    f.me_hits('Chain Lash: Strike only')
+    assert f.foe.current_hp == 1
+    assert f.e._has_condition(f.foe, "bound") and f.e._effective_speed(f.foe) == f.foe.speed_ft - 10
+    f.e.state.current_actor_id = FOE
+    f.e._system_start_turn()
+    script(f.e, [20, 20])
+    use(f.e, "Escape source restraint", actor_id=FOE)
+    assert not f.e._has_condition(f.foe, "bound")
+    f = Fight(['version.brute.gentle_giant'], cl=17, qi=30)
+    before, hp = f.ally.position, f.ally.current_hp
+    f.me_uses('Gentle Giant', target=ALLY)
+    assert f.ally.position != before and f.ally.current_hp == hp
+
+
+def test_hidden_carrier_must_wait_and_sentinel_roots_only_after_dodge():
+    from combat.mark_limits import count
+    f = Fight(['version.disease.hidden_carrier_scripture', 'DISEASE_BASE_SOW_THE_FEVER_SEED'], cl=17, qi=30)
+    f.me_hits('Sow the Fever Seed')
+    assert marked(f, 'Contagion Token') and not count(f.e, f.me, f.foe, 'Contagion Token')
+    assert any(c.data.get("hidden") and "Contagion Token" in c.data.get("label", "") for c in f.foe.conditions.values())
+    f.e._system_start_turn()
+    assert count(f.e, f.me, f.foe, 'Contagion Token') == 1
+    f = Fight(['version.flowing_river.still_water_sentinel'], cl=17, qi=30)
+    assert all(c.display_name != 'Still Water Sentinel' for c in f.e.legal_candidates())
+    f.me_uses('Dodge')
+    f.me_uses('Still Water Sentinel')
+    assert f.e._effective_speed(f.me) == 0
+
+
+def test_bonded_animal_keeps_its_bite_and_grows_into_independent_assault():
+    version = ['version.beastmastery.beast_companion_tamer']
+    choice = h1_support.compile_character(h1_support.sheet(version, cl=5), actor_id=ME,
+                                          summon_plan={'beasts': ['cat', 'wolf']})
+    assert choice['summon_options']['picked'] == ['cat']
+    assert [b['actor_template']['display_name'] for b in choice['summons'] if b['summon']['group'].startswith('beast')] == ['Cat']
+    f = Fight(version, cl=15)
+    wolf = next(a for a in f.e.state.actors.values() if a.owner_id == ME)
+    assert wolf.maximum_hp == 125 and wolf.summon['command'] == 'free'
+    f.e.state.current_actor_id = wolf.entity_id
+    f.e._system_start_turn()
+    assert any(c.display_name == 'Companion Strike' for c in f.e.legal_candidates())
+    script(f.e, [18, 18])
+    use(f.e, 'Bite', FOE, actor_id=wolf.entity_id)
+    assert f.foe.current_hp < f.foe.maximum_hp
+
+
+def test_siege_burst_and_soul_lash_use_the_recipient_kind():
+    f = Fight(['version.destruction.siege_bound_scripture', T + 'destruction.blast_shapes#calamity_form'])
+    f.ally.creature_types = ('Construct',)
+    script(f.e, [1] * 30)
+    f.me_uses(next(c.display_name for c in f.e.legal_candidates() if 'burst at 3,6' in c.display_name))
+    assert (f.ally.maximum_hp - f.ally.current_hp, f.foe.maximum_hp - f.foe.current_hp) == (7, 4)
+    for kind, roll in [('Human', '3d6+2'), ('Ghost', '3d8+2')]:
+        f = Fight(['version.chains.soul_shackle_scripture', 'TAL_CHAINS_CHAIN_LASH_BASE'])
+        f.foe.creature_types = (kind,)
+        f.me_hits('Chain Lash: Strike only')
+        assert [x.payload['expression'] for x in f.e.events if x.event_type == 'DAMAGE_ROLLED'] == [roll]
+
+
+def test_thrown_reach_and_free_blast_without_break():
+    blast = 'TAL_DESTRUCTION_DESTRUCTIVE_BLAST'
+    f = Fight(['version.destruction.hand_of_ruin_scripture', blast], kit=DAGGER_PAIR_KIT)
+    f.foe.position = f.foe.position.model_copy(update={'x': f.me.position.x + 4})
+    f.me_hits('Destructive Blast')
+    assert f.foe.current_hp < f.foe.maximum_hp
+    f = Fight(['version.destruction.slow_building_ruin_scripture', blast, T + 'destruction.blast_types#crushing_break'], qi=30)
+    start = f.foe.position
+    press(f, 'Destructive Blast + Crushing Break', FOE, (18, 18, *[1] * 16))
+    assert f.foe.position == start and f.foe.current_hp < f.foe.maximum_hp
+
+
+def test_blood_quench_charges_only_the_first_extended_temper_or_sequence():
+    forge = T + "blacksmith.forge_fitted_weapon_forge_fitted_armor_temper#forge_fitted_armor"
+    armor, sequence = "Fit Armor: Forge-Fitted Armor (1 minute)", "Tempering Sequence: Soften the workpiece"
+    for first, second in ((armor, sequence), (sequence, armor)):
+        f = Fight(["version.blacksmith.blood_quench_scripture", "BLACKSMITH_BASE_FIT_ARMOR",
+                   "BLACKSMITH_BASE_TEMPER_THE_TOOL", T + "blacksmith.tempering_sequence_forge", forge], qi=30, kit=SWORD_KIT)
+        start = f.me.current_hp
+        for name in ("Temper the Tool", first, second):
+            for _ in range(3):
+                f._give(ME, {"type": "mark", "mark": "Forge Mark", "applies_to": "target", "stacking": "PB"})
+            press(f, name, ME)
+            assert f.me.current_hp == start - (0 if name == "Temper the Tool" else f.me.proficiency_bonus)

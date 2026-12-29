@@ -944,22 +944,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 15,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "6aeb6d57b7b41121027ac1812e3f562215ed5418a38923cd892272b27394c795": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "instant",
@@ -1305,22 +1290,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 15,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "0a5bf03b72c258cb617e68f65d41518800baaa6c0c8cf1a4094cc0f0b3be7999": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "instant",
@@ -1330,7 +1300,6 @@
   "effects": [
    {
     "type": "save",
-    "recipient_text": "Hostile creatures in the Shout area make a Constitution saving throw.",
     "ability": "con",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -1578,7 +1547,8 @@
       "resource_id": "resource:core.martial_focus",
       "flat": 1
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ]
  },
@@ -1666,23 +1636,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 15,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "e9514dd17af197a7fe6d9d66f915790d357e29f9f4c0371d1d1d3c21e92e05dc": "hostile",
-     "6ccb2b6a18927210d78c30b1eb162c45fb7c0343d478d5525cadda7f7297142a": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "instant",
@@ -1750,7 +1704,8 @@
       "direction": "away",
       "applies_to": "target"
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -3755,7 +3710,8 @@
     "duration": "one_minute",
     "range_for": {
      "tianxia.talent.warleader.coordinated_aid": 60
-    }
+    },
+    "applies_to": "area"
    },
    {
     "type": "prolong",
@@ -3772,7 +3728,8 @@
      "standard_deadly_herdsman",
      "standard_legion_unending"
     ],
-    "duration": "one_minute"
+    "duration": "one_minute",
+    "applies_to": "area"
    }
   ]
  },

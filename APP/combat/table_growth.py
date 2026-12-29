@@ -10,12 +10,14 @@ import copy
 import json
 from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterable
 
 from app.core import FoundryError
+from character_creation.starting_proficiency_authority import granted_tool_keys
 from stage2.insight_authority import compile_insight_stage2_authority, insight_resources, need_met
 from stage2.formulas import evaluate_formula
 from . import immortal, table_advance as ta
+from .ability_checks import proficiency_rank
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -91,7 +93,7 @@ def requirement_names() -> dict[str, str]:
     names = {key: row["name"] for key, row in authority_mechanics().items()}
     for kind in ("aspect", "talent", "insight"):
         names.update({row[f"canonical_{kind}_id"]: row["display_name"] for row in catalog[kind + "s"]})
-    for records in (published_path_records(), source().subpaths):
+    for records in (published_path_records(), source().subpaths, source().backgrounds):
         names.update({key: row["display_name"] for key, row in records.items()})
     return names
 
@@ -99,7 +101,15 @@ def requirement_names() -> dict[str, str]:
 def need_reason(need: dict[str, Any]) -> str:
     """The requirement in words. An option that stands in the list once for each place it fills is enough by itself."""
     names, count = requirement_names(), need.get("count", 1)
-    options = Counter(names[row] if isinstance(row, str) else "{} {}".format(*next(iter(row.items()))).capitalize() for row in need["any_of"])
+
+    def label(row: Any) -> str:
+        if isinstance(row, str):
+            return names[row]
+        if "proficiency" in row:
+            return row["proficiency"] + " proficiency"
+        return "{} {}".format(*next(iter(row.items()))).capitalize()
+
+    options = Counter(map(label, need["any_of"]))
     some = [name for name, places in options.items() if places < count]
     words = [name for name in options if name not in some]
     if some:
@@ -107,7 +117,23 @@ def need_reason(need: dict[str, Any]) -> str:
     return "Needs " + " or ".join(words) + "."
 
 
-def standing(sheet: dict[str, Any]) -> dict[str, Any]:
+def training(sheet: dict[str, Any]) -> list[str]:
+    """Proficiencies on a finished sheet, including the tool chosen at origin."""
+    birth = sheet.get("background_and_origin") or {}
+    skills = (sheet.get("ability_scores_and_statistics") or {}).get("skills") or []
+    names = [row["skill"] for row in skills if proficiency_rank(row) or row.get("proficient")]
+    names.extend((birth.get("background") or {}).get("tool_proficiencies") or [])
+    if tool := (birth.get("origin_insight") or {}).get("selected_tool"):
+        names.append(tool)
+    proficiencies = sheet.get("proficiencies") or {}
+    for group in ("skills", "tools", "armor", "weapons"):
+        names.extend(proficiencies.get(group) or [])
+    if "shield" in granted_tool_keys(names):
+        names.append("Shields")
+    return names
+
+
+def standing(sheet: dict[str, Any], *, trained: Iterable[str] | None = None) -> dict[str, Any]:
     """What a character brings to the list of Insights: level, scores, resources, and how often it owns each record."""
     from character_creation.feature_choices import picked_components, pool
 
@@ -117,7 +143,10 @@ def standing(sheet: dict[str, Any]) -> dict[str, Any]:
     for field in ("subpath_record_ids", "path_feature_record_ids"):
         owned.update(paths.get(field) or [])
     owned.update(f"{pool(key)}#{pick['choice']}" for key, pick in (paths.get("feature_build_choices") or {}).items())
+    birth = sheet.get("background_and_origin") or {}
+    owned.update(birth[field] for field in ("background_record_id", "origin_record_id") if birth.get(field))
     owned.update(insight_ids(sheet))
+    owned.update(granted_tool_keys(training(sheet) if trained is None else list(trained)))
     return {"cl": have["cl"], "scores": ta.current_scores(sheet), "resources": active_resources(sheet), "owned": owned}
 
 
@@ -128,11 +157,19 @@ def insight_status(record: dict[str, Any], stands: dict[str, Any], *, choice: st
     reasons = picked["reasons"]
     if stands["cl"] < rule["minimum_cl"]:
         reasons.append(f"Needs cultivation level {rule['minimum_cl']}.")
-    reasons += [need_reason(need) for need in record["prerequisites"] if not need_met(need, stands["owned"], stands["scores"])]
+    stories = []
+    for need in record["prerequisites"]:
+        if need_met(need, stands["owned"], stands["scores"]):
+            continue
+        if "story" in need:
+            stories.append(need["story"])
+        else:
+            reasons.append(need_reason(need))
     maximum = rule["repeatability"]["maximum"]
     if maximum is not None and stands["owned"][key] >= maximum:
         reasons.append("Already known; this Insight cannot be taken again." if maximum == 1 else f"This Insight can be taken only {maximum} times.")
-    return {"legal": not reasons, "needs_choice": picked["needs_choice"], "parameters": picked["parameters"], "reasons": reasons}
+    story = "Needs in the story: " + "; ".join(dict.fromkeys(stories)) + "." if stories else ""
+    return {"legal": not reasons, "story": story, "needs_choice": picked["needs_choice"], "parameters": picked["parameters"], "reasons": reasons}
 
 
 def widen_pools(sheet: dict[str, Any], insight_id: str) -> None:

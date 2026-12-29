@@ -141,7 +141,7 @@ def design_issues(mechanic):
 
 # Composer save rows also carry inert metadata (provenance, evidence, and default-valued fields such as
 # flat 0, formula "none", no condition, instant duration). Those change nothing; a real rider does.
-_INERT = {"evidence": None, "origin": None, "recipient_text": None, "flat": 0, "formula": "none", "damage_types": [],
+_INERT = {"evidence": None, "origin": None, "flat": 0, "formula": "none", "damage_types": [],
           "condition": "none", "distance_ft": 0, "on": "", "duration": "instant"}
 
 
@@ -218,8 +218,8 @@ def restructure(mechanic):
         out["effects"] = [saved if r is attacks[0] else r for r in rows]
     else:
         # Preserve unconditional self costs/benefits outside the hostile save.
-        own = [r for r in rows if r.get("applies_to") in {"self", "ally", "allies_in_area"}]
-        saved["on_fail"] = failure([r for r in rows if r.get("applies_to") not in {"self", "ally", "allies_in_area"}])
+        own = [r for r in rows if r.get("type") == "zone" or r.get("applies_to") in {"self", "ally", "allies_in_area"}]
+        saved["on_fail"] = failure([r for r in rows if r not in own])
         out["effects"] = [saved, *own]
     if attacks:
         # Only a converted attack makes the Base Form's wording ("Make a weapon

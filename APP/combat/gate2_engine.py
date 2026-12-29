@@ -588,9 +588,14 @@ def hp_cost(ctx: Any, eff: dict[str, Any]) -> None:
 
     if not ctx.actor.active:
         return  # it has left the fight
+    if once := eff.get("once_per_fight"):
+        key = f"typed_round_once:{once}"
+        if ctx.actor.turn_flags.get(key):
+            return
+        ctx.actor.turn_flags[key] = True
     amount = int(eff.get("amount") or 0) or _roll(ctx, ctx.dice(_effect_dice(ctx, eff), flat=effect_flat(eff, ctx.numbers),
                                                                 formula=eff.get("formula")), "HP_COST")
-    if amount > 1:
+    if amount > 1 and not eff.get("unreducible"):
         amount = max(1, amount - sum(_amount(ctx.engine, ctx.actor, held, rule["hp_cost_less"])
                                      for held, rule in condition_rule_instances(ctx.actor) if rule.get("hp_cost_less")))
     if eff.get("cap_at_missing_hp"):
@@ -640,6 +645,9 @@ def regain_half_dealt(ctx: Any, eff: dict[str, Any]) -> None:
     dealt = dealt_since(ctx.engine, ctx.actor, target, *since)
     if eff.get("cap") == "half_hp":
         dealt = min(dealt, ctx.actor.maximum_hp)
+    if dealt // 2 > 0 and eff.get("as", "healing") == "healing":
+        from .typed_reactions import on_event
+        on_event(ctx.engine, {"kind": "drained", "actor": ctx.actor, "subject": target, "source_id": ctx.source, "amount": dealt // 2})
     if dealt // 2 > 0 and eff.get("who"):
         run_effects(ctx, [{"type": "extra_targets", "count": 1, "who": eff["who"], "range_ft": 60, "effects": [{"type": eff["as"], "applies_to": "target", "flat": dealt // 2}]}])
     elif dealt // 2 > 0:
@@ -1474,6 +1482,15 @@ class Gate2Engine:
             emerge(self, event)
         from .state_events import dispatch
         dispatch(self, event)
+        if event_type in ("CONDITION_APPLIED", "MODIFIER_APPLIED") and any(
+                row.get("event") == "benefit_gained" for rows in getattr(self, "typed_passive_rows", {}).values() for row in rows):
+            from .effect_endings import helpful
+            from .typed_reactions import on_event
+            holder = self.state.actors[event.target_ids[0]]
+            kind = "condition" if event_type == "CONDITION_APPLIED" else "modifier"
+            item = holder.conditions.get(event.payload["instance_id"]) if kind == "condition" else holder.modifiers.get(event.payload["modifier_id"])
+            if item and helpful(item, kind):
+                on_event(self, {"kind": "benefit_gained", "actor": self.state.actors.get(event.actor_id), "subject": holder, "source_id": source_definition_id})
         from .effect_endings import dispatch as dispatch_ending, is_ending_event
         if is_ending_event(self, event):
             dispatch_ending(self, event, _ended_effect)
@@ -1880,6 +1897,7 @@ class Gate2Engine:
         """
         # Only route construction shares reads. Candidate annotations and real
         # movement retain their own scopes; no actor/map is edited in this one.
+        price_only = lazy_menu.active(self) and movement_menu.active()
         with read_frame(self):
             extra_cost = surcharge(self, actor)
             spatial = bool(actor.position.z or flight.profile(self, actor).speed_ft or actor.turn_flags.get("flight_movement_overrun_ft"))
@@ -1900,7 +1918,10 @@ class Gate2Engine:
             limited = None
             if not spatial:
                 limited = receipt_routes(self, actor, query_budget_ft, path_selector=selector)
-            reachable = flight.reachable(self, actor, grant_ft=movement_grant_ft, path_selector=selector) if spatial else limited if limited is not None else phasing.grid(self, actor).reachable(
+            flight_prices = (spatial and price_only and intent is None and movement_grant_ft is None
+                             and movement_menu.flight_prices_only(self, actor))
+            reachable = flight.reachable(self, actor, grant_ft=movement_grant_ft, path_selector=selector,
+                                         prices_only=flight_prices) if spatial else limited if limited is not None else phasing.grid(self, actor).reachable(
                 actor.position,
                 movement_ft=query_budget_ft // self._drag_multiplier(actor),
                 extra_step_cost_ft=extra_cost,
@@ -1929,7 +1950,6 @@ class Gate2Engine:
                                          getattr(self, "typed_control_modes", {}).get(actor.entity_id) == "LOCAL_AUTO"))
                 merge_modes(reachable, jumps, alternatives)
         out = []
-        price_only = lazy_menu.active(self) and movement_menu.active()
         typed = actor.entity_id in getattr(self, "typed_actor_ids", set())
         observed = () if price_only else tuple(actors_for(self, actor))
         hostiles = [a for a in observed if a.active and relation(self, a, actor) == ENEMY] if typed else []
@@ -1956,7 +1976,7 @@ class Gate2Engine:
             if extra_cost and len(route) == 2:
                 cost *= self._drag_multiplier(actor)
             can_jump_down = False
-            if self.grid.roof_surfaces:
+            if self.grid.roof_surfaces and path is not None:
                 can_jump_down = valid_drop(self, actor, path)
                 if can_jump_down and mode == "walk" and not flight.profile(self, actor).speed_ft:
                     mode = "jump_down"
@@ -3585,6 +3605,15 @@ class Gate2Engine:
         temp_absorb = 0 if bypass_temp else min(target.temporary_hp, pending)
         target.temporary_hp -= temp_absorb
         hp_damage = pending - temp_absorb
+        if hp_damage >= target.current_hp > 0:
+            from .creature_types import matches
+            from .typed_reactions import _typed
+            typed = _typed(self, source_definition_id)
+            if (hold := typed.get("hold_at_1hp")) and matches(target, hold["kinds"]):
+                from .typed_executor import Context, block_condition
+                hp_damage = target.current_hp - 1
+                block_condition(Context(self, self.state.actors[source_actor_id], self.action_catalog[source_definition_id],
+                                        intent, typed, [target], target), hold)
         initial_damage_excess = max(0, hp_damage - target.current_hp)
         hp_before = target.current_hp
         before_blow = {

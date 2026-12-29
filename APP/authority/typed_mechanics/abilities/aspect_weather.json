@@ -3592,11 +3592,10 @@
        "on": [
         "start"
        ],
-       "who": "hostile",
        "effects": [
         {
          "type": "concentration_save",
-         "applies_to": "target"
+         "applies_to": "enemies_in_area"
         }
        ],
        "name": "Weather Eats Concentration",
@@ -3933,22 +3932,7 @@
   },
   "area": {
    "shape": "sphere",
-   "size_ft": 5,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "a2735bf471af043996e943aa57007de19173d263aa324093dd4a93911b817f85": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "size_ft": 5
   },
   "duration": {
    "amount": null,
@@ -3970,7 +3954,7 @@
       "type": "save",
       "ability": "dex",
       "dc": "technique_save_dc",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "on_fail": [
        {
         "type": "damage",
@@ -4002,29 +3986,14 @@
     ],
     "area": {
      "shape": "sphere",
-     "size_ft": 10,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "f344c7114e7883ef0ec3e0d1600a52c29c2b8e3142bd79d4d04724a766ddd053": "hostile"
-      },
-      "cues": {
-       "enemy": false,
-       "allies": false,
-       "choice": false,
-       "in_area": true,
-       "self": false
-      }
-     }
+     "size_ft": 10
     },
     "effects": [
      {
       "type": "save",
       "ability": "dex",
       "dc": "technique_save_dc",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "on_fail": [
        {
         "type": "damage",
@@ -13611,23 +13580,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 120,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "2055d074e12282bc3a13b314ee96d28940eaefab03732ab1b88f6cac1a69ccc1": "hostile",
-     "4cf3f98653fffcc532469888afdee66561ebf56857c5ca594af40706d70df2c1": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -13703,14 +13656,13 @@
         "on": [
          "start"
         ],
-        "who": "hostile",
         "name": "Blizzard Mandate",
         "effects": [
          {
           "type": "save",
           "ability": "con",
           "dc": "technique_save_dc",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "on_fail": [
            {
             "type": "damage",
@@ -13825,14 +13777,13 @@
         "on": [
          "start"
         ],
-        "who": "hostile",
         "name": "Sun Furnace Mandate",
         "effects": [
          {
           "type": "save",
           "ability": "con",
           "dc": "technique_save_dc",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "on_fail": [
            {
             "type": "damage",
@@ -13920,7 +13871,8 @@
     "sphere": true,
     "aspect": "weather",
     "end": true,
-    "steps": 3
+    "steps": 3,
+    "applies_to": "area"
    }
   ],
   "tags": [
@@ -14220,22 +14172,7 @@
   },
   "area": {
    "shape": "sphere",
-   "size_ft": 10,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "7483659400d10eebc9b573a8934e3b797c99714bcf1e371735f76b67a18ea0b6": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 10
   },
   "duration": {
    "amount": null,
@@ -14256,7 +14193,7 @@
       "type": "save",
       "ability": "dex",
       "dc": "technique_save_dc",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "on_fail": [
        {
         "type": "damage",
@@ -14971,23 +14908,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 120,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "b65e7142666d4333c9f24b907261d838aed6cbaa06c702b746140c6911237d00": "hostile",
-     "660e78bc70ddde03b71e99e4de980dacf66e6b777e389bac4456c46fe82e4c11": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -15054,14 +14975,13 @@
         "on": [
          "start"
         ],
-        "who": "hostile",
         "name": "Typhoon Gate",
         "effects": [
          {
           "type": "save",
           "ability": "str",
           "dc": "technique_save_dc",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "on_fail": [
            {
             "type": "damage",
@@ -15159,14 +15079,13 @@
         "on": [
          "start"
         ],
-        "who": "hostile",
         "name": "Haboob Gate",
         "effects": [
          {
           "type": "save",
           "ability": "str",
           "dc": "technique_save_dc",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "on_fail": [
            {
             "type": "damage",
@@ -16015,22 +15934,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 120,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "33f711d7b26cfec3f118f6bc116c018fcb9755da1238dce3df2f17ff3697f4aa": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -16039,7 +15943,8 @@
   },
   "effects": [
    {
-    "type": "zone"
+    "type": "zone",
+    "applies_to": "area"
    },
    {
     "type": "save",
@@ -16152,11 +16057,12 @@
       "type": "origin_choice",
       "only": true,
       "area_source": "tianxia.talent.weather.the_sky_answers_one_breath",
-      "within": true
+      "within": true,
+      "applies_to": "area"
      },
      {
       "type": "save",
-      "applies_to": "creatures_in_area",
+      "applies_to": "enemies_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [

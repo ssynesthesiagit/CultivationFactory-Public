@@ -94,22 +94,7 @@
     "label": "Numbing Powder",
     "area": {
      "shape": "sphere",
-     "size_ft": 10,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "c5216eefb778151c0cd812b31d7440bd485e1e69d5c0c5aaf8a7b0f09a990af4": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "size_ft": 10
     },
     "effects": [
      {
@@ -254,22 +239,7 @@
     "label": "Corrosive Dregs (5-foot space)",
     "area": {
      "shape": "cube",
-     "size_ft": 5,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "2608f16f133e5b73f24c44713846536e1d73ed3d1e49191c3e7123ff157312fc": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "size_ft": 5
     },
     "effects": [
      {
@@ -412,22 +382,7 @@
     "label": "Numbing Powder (1 Reagent Stock)",
     "area": {
      "shape": "sphere",
-     "size_ft": 15,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "57f3259ac58c27dbe32db59c8f77f75b832af4a72960a9473b662ec9b65725a3": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "size_ft": 15
     },
     "effects": [
      {
@@ -588,22 +543,7 @@
     "label": "Corrosive Dregs (10-foot space) (1 Reagent Stock)",
     "area": {
      "shape": "cube",
-     "size_ft": 10,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "06518891c84b0f287173d4b0ac88cdcd3e22354d81d3cdc68d0ac8b55d2a521a": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "size_ft": 10
     },
     "effects": [
      {
@@ -714,22 +654,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 10,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "c5216eefb778151c0cd812b31d7440bd485e1e69d5c0c5aaf8a7b0f09a990af4": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -818,22 +743,7 @@
     ],
     "area": {
      "shape": "sphere",
-     "size_ft": 15,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "57f3259ac58c27dbe32db59c8f77f75b832af4a72960a9473b662ec9b65725a3": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "size_ft": 15
     },
     "effects": [
      {
@@ -1301,7 +1211,7 @@
    },
    {
     "type": "rider_step",
-    "no_oa_from_target": true,
+    "no_oa": true,
     "label": "Cauldron Guard",
     "trigger": "an attack hits you",
     "applies_to": "self",
@@ -2115,22 +2025,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 15,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "59245608f2f6e410c3b4f2f0d4c5db12254952806b61231da48ace57808ae0c0": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -2146,7 +2041,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -2188,7 +2082,8 @@
     "obscured": "heavy",
     "visual": {
      "obscured": "heavy"
-    }
+    },
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -2219,22 +2114,7 @@
   "area": {
    "centered_on_self": true,
    "shape": "emanation",
-   "size_ft": 30,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "1a699be09d2b93652a64e858f86788036fb9375a4c55940c13f5d7d145ae0545": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 30
   },
   "duration": {
    "kind": "minutes",
@@ -2251,7 +2131,8 @@
      "check_bonus": {
       "alchemy": 2
      }
-    }
+    },
+    "applies_to": "area"
    },
    {
     "type": "zone",
@@ -2263,11 +2144,10 @@
       "on": [
        "start"
       ],
-      "who": "ally",
       "effects": [
        {
         "type": "healing",
-        "applies_to": "target",
+        "applies_to": "allies_in_area",
         "formula": "pb"
        }
       ]
@@ -2276,7 +2156,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -3126,22 +3005,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 20,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "ba192ded5fc0304ee399b161b7c31b8a461530e2387c2599a1409a3f3b827b11": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -3154,7 +3018,7 @@
     "type": "save",
     "ability": "dex",
     "dc": "technique_save_dc",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "on_fail": [
      {
       "type": "damage",
@@ -3283,22 +3147,7 @@
   "area": {
    "shape": "cone",
    "size_ft": 15,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "2eff56e3d3ae858385286b639a4c490c44e427e4a5cdecb86ba53527c99b2cfc": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -3698,9 +3547,44 @@
      ]
     },
     "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "raw_potency",
+    "label": "Raw potency: gain one Pill Impurity when it ends",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "on_expire": [
+     {
+      "type": "gain_resource",
+      "resource_id": "resource:named.pill_impurity",
+      "flat": 1,
+      "applies_to": "self"
+     }
+    ]
    }
   ],
-  "options": []
+  "options": [],
+  "cost": [
+   [
+    {
+     "resource": "Silver Taels",
+     "amount": 100
+    }
+   ]
+  ],
+  "or_consume": [
+   "tianxia.treasure.consumable.001.nine_breath_recovery_pill",
+   "tianxia.treasure.consumable.002.clear_venom_antidote_pill",
+   "tianxia.treasure.consumable.003.fasting_meridian_pill",
+   "tianxia.treasure.consumable.005.minor_qi_returning_pill",
+   "tianxia.treasure.consumable.008.furnace_body_tempering_pill",
+   "tianxia.treasure.consumable.009.nine_revolution_restoration_pill",
+   "tianxia.treasure.consumable.105.third_act_pill",
+   "tianxia.treasure.consumable.141.locksmith_s_pill",
+   "tianxia.treasure.consumable.142.pill_of_eighty_years",
+   "tianxia.treasure.consumable.174.pill_of_the_stone_heart"
+  ]
  },
  "tianxia.talent.alchemy.pill_spirit_creation_advanced_pill_forging_core_recipes_realm_evolution": {
   "activation": {
@@ -3927,6 +3811,42 @@
       },
       "on": "its next save against a curse, possession, Heart Demon or spiritual injury",
       "duration": "until_removed"
+     }
+    ]
+   },
+   {
+    "label": "Remove 1d4 Pill Impurities",
+    "effects": [
+     {
+      "type": "spend_resource",
+      "resource_id": "resource:named.pill_impurity",
+      "dice": {
+       "count": 1,
+       "sides": 4
+      },
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "label": "End an alchemical side effect",
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "any",
+      "count": 1,
+      "choose_instance": true,
+      "of": [
+       "ALCHEMY_BASE_FIELD_FORMULA",
+       "TAL_ALCHEMY_NUMBING_POWDER",
+       "tianxia.talent.alchemy.explosive_pill_recipe_volatile",
+       "tianxia.talent.alchemy.meridian_sealing_pill_recipe_volatile",
+       "tianxia.talent.alchemy.poison_pill_recipe_volatile",
+       "tianxia.talent.alchemy.restorative_energy_treacherous_pills_uncommon_recipes#false_medicine_pill",
+       "tianxia.talent.alchemy.pill_spirit_creation_advanced_pill_forging_core_recipes_realm_evolution#seven_flavor_furnace",
+       "tianxia.talent.alchemy.ten_thousand_dregs_field_volatile"
+      ]
      }
     ]
    }
@@ -4348,22 +4268,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 60,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "d7e13e233a7a43d4e720c2b9b81a7233c1bd84d1f02d7fa5e14f0ed1a4af516a": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "instant",
@@ -4961,22 +4866,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 20,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "81c720f4e77bc800e093065c0422dd391a9bef4ca60506c1dbb67f0a5521956a": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -4997,7 +4887,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -5164,24 +5053,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 40,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "698f412697396e76aa1226556f15344e4298ab7b540dea2526b5e35d7223b12c": "allies",
-     "9afd1cdacfe6b73210ee8bb5e46fe49e000c7e27022f9b609e1a71038c5a7e8c": "allies",
-     "b035e4f4d3ae44003e06345bc97a16b49b95a76b42d82cacbddbeb7dc8afd3f2": "allies"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -5203,11 +5075,10 @@
         "on": [
          "start"
         ],
-        "who": "ally",
         "effects": [
          {
           "type": "healing",
-          "applies_to": "target",
+          "applies_to": "allies_in_area",
           "dice": {
            "count": 3,
            "sides": 8
@@ -5220,11 +5091,10 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "ignore_resistance",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "damage_types": [
            "fire",
            "acid",
@@ -5307,11 +5177,10 @@
         "on": [
          "start"
         ],
-        "who": "ally",
         "effects": [
          {
           "type": "healing",
-          "applies_to": "target",
+          "applies_to": "allies_in_area",
           "dice": {
            "count": 3,
            "sides": 8
@@ -5324,11 +5193,10 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "ignore_resistance",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "damage_types": [
            "fire",
            "acid",
@@ -5411,11 +5279,10 @@
         "on": [
          "start"
         ],
-        "who": "ally",
         "effects": [
          {
           "type": "healing",
-          "applies_to": "target",
+          "applies_to": "allies_in_area",
           "dice": {
            "count": 3,
            "sides": 8
@@ -5428,11 +5295,10 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "ignore_resistance",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "damage_types": [
            "fire",
            "acid",

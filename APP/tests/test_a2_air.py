@@ -166,3 +166,27 @@ def test_explicit_cylinder_height_is_independent_of_radius_and_cache_key():
     assert not in_area(engine, aim, aim, Position(x=6, y=3, z=2), tall)
     assert not in_area(engine, aim, aim, Position(x=3, y=3, z=7), legacy)
     assert geometry_key(short) != geometry_key(tall) != geometry_key(legacy)
+
+
+def test_flowing_airless_step_grants_movement_not_just_protection():
+    from combat import zones
+    from tests.foundation_fight import Fight
+
+    f = Fight(['AIR_BASE_GATHER_CURRENT', 'tianxia.talent.air.flowing_airless_step_sky_step'], cl=1)
+    current = next(c for c in f.e.legal_candidates() if c.display_name == 'Gather Current: Turn at 6,6')
+    f.me_uses(current.display_name)
+    start = f.me.position
+    remaining = f.me.movement_remaining_ft
+    f.me.position = current.destination
+    zones.on_moved(f.e, f.me, start, current.destination)
+    assert f.me.movement_remaining_ft == remaining + 10
+    assert f.me.turn_flags['oa_free_ft'] == 10
+
+
+@pytest.mark.parametrize('cl,reach', [(1, 20), (5, 50)])
+def test_bellows_body_shortens_gather_current(cl, reach):
+    from tests.foundation_fight import Fight
+
+    f = Fight(['AIR_BASE_GATHER_CURRENT', 'synergy.body.air'], cl=cl)
+    assert max(abs(c.destination.x - f.me.position.x) * 5 for c in f.e.legal_candidates()
+               if c.display_name.startswith('Gather Current: Turn') and c.destination) == reach

@@ -1341,10 +1341,10 @@ class TabletopService:
         from .option_composition import nest_attack_choices
         nest_attack_choices(menu, engine, out)
         from .critical_attacks import presentation as modifier_presentation
-        modifier_presentation(menu, engine, out)
         if menu is not None and menu.get("manual"):
             from .option_composition import manifest
             menu["composition"] = manifest(menu, engine)
+        modifier_presentation(menu, engine, out)
         return out
 
     @staticmethod
@@ -1452,15 +1452,7 @@ class TabletopService:
             parameters = action.parameters or {}
             active = False
             entries = shapes.get(action.owner_id) or []
-            if parameters.get("attack_modifier_setting"):
-                spec = parameters["attack_modifier_setting"]
-                from .critical_attacks import chosen
-                selected = chosen(actor, spec["family"], {"id": spec["modifier"]})
-                active = bool(selected["on"]) if spec["field"] == "on" else selected.get(spec["field"]) == spec["value"]
-                if spec["field"] == "on":
-                    active = any(row["on"] for entry in entries for row in entry.get("modifiers") or []
-                                 if row["button_id"] == f"act:{action.source_definition_id}")
-            elif parameters.get("zone_shape"):
+            if parameters.get("zone_shape"):
                 entry = next((row for row in entries if row["base"] == (parameters.get("shape_of") or parameters["zone_shape"])), {})
                 active = any(row["active"] for row in entry.get("options") or []
                              if row["talents"] == list(parameters.get("shape_talents") or []))
@@ -1478,6 +1470,10 @@ class TabletopService:
             active = bool(active or any(row["active"] and row["talents"] for row in entry.get("options") or [])
                           or any(row["on"] for row in entry.get("augments") or []))
             out.setdefault(action.owner_id, {})[f"act:{action.source_definition_id}"] = {"active": active}
+        for owner, entries in shapes.items():
+            for entry in entries:
+                for modifier in entry.get("modifiers", []):
+                    out.setdefault(owner, {})[modifier["button_id"]] = {"active": modifier["on"]}
         return out
 
     @staticmethod
@@ -2558,6 +2554,8 @@ class TabletopService:
         from .action_text import layout_action
         from .tabletop import engine_button_description, engine_button_layout
 
+        from factory_authoring.record_display import record_display
+
         # Enrich response copies only: compiled and saved button descriptions stay intact.
         rows = {row["source_definition_id"]: row for row in bundle.get("action_catalog") or []}
         presented = []
@@ -2565,6 +2563,8 @@ class TabletopService:
             row = rows.get((button.get("combat") or {}).get("source_definition_id"))
             if row and button.get("description") == engine_button_description(row):
                 hover = engine_button_layout(row)
+            elif button.get("attack_modifier") and (display := record_display(button["modifier"]["id"])):
+                hover = {"text": button["description"], "player_card": display, "context": button["description"]}
             else:
                 hover = layout_action({"label": button.get("label"),
                     "parameters": {"description": button.get("description") or ""}})
@@ -2577,8 +2577,6 @@ class TabletopService:
         library = sheet_library(overlay_constructed_art_display(_sheet), presented, automated,
                                 {row["id"]: row for row in ((bundle.get("diagnostics") or {}).get("insights") or [])}, bundle["actor_numbers"], bundle["texts"],
                                 bundle["realm_gifts"], bundle["core_powers"], skipped)
-        from factory_authoring.record_display import record_display
-
         typed = [(row.get("parameters") or {}).get("typed") or {} for row in rows.values()]
         inward = {row["source"]: row["inward_line"] for row in reversed(typed) if row.get("inward_line")}
 
@@ -2628,9 +2626,6 @@ class TabletopService:
             "features": {
                 "automated_passives": [value for value in passives if value],
                 "automated_reactions": [value for value in reactions if value],
-                "gm_passives": list(skipped.get("passive") or []),
-                "gm_reactions": list(skipped.get("reaction") or []),
-                # Choices made when the character was built, and what happens only outside fights.
                 "build_features": list(skipped.get("build") or []),
                 "outside_fights": list(skipped.get("outside") or []),
                 "definitions": list(skipped.get("definition") or []),
@@ -2758,9 +2753,11 @@ class TabletopService:
         by_id = {row.get("canonical_talent_id"): row for row in talents}
         from . import table_growth
         stands = table_growth.standing(sheet)
-        insights = [{"id": row["canonical_insight_id"], "name": row["display_name"],
-                     "text": row["full_description"], **table_growth.insight_status(row, stands)}
-                    for row in self._catalog_insights()]
+        insights = []
+        for row in self._catalog_insights():
+            status = table_growth.insight_status(row, stands)
+            text = "\n\n".join(filter(None, (status["story"], row["full_description"])))
+            insights.append({"id": row["canonical_insight_id"], "name": row["display_name"], "text": text, **status})
         scores = table_advance.current_scores(sheet)
         key_ability = path_keys.sheet_key(sheet)
         base = self.combat._factory_owner_sheet(project_id, apply_table=False)

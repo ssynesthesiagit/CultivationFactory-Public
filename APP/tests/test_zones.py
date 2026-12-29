@@ -293,7 +293,7 @@ def test_a_domains_printed_start_of_turn_save_becomes_its_trigger():
                                                                  "learned_talent_record_ids": [key]}}, actor_id="actor:factory.domain")
     spec = next((a["parameters"]["typed"].get("zone_spec") for a in bundle["action_catalog"] if key in a["source_definition_id"]), None)
     starts = [row for row in (spec or {}).get("triggers") or [] if "start" in row["on"]]
-    assert starts and starts[0]["who"] == "hostile" and any(e["type"] == "save" for e in starts[0]["effects"])
+    assert starts and any(e["type"] == "save" and e["applies_to"] == "enemies_in_area" for e in starts[0]["effects"])
 
 
 # --- General fields on a zone record (combat/zones.py) -------------------------------------

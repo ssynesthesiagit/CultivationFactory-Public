@@ -72,8 +72,8 @@ def test_a_line_whose_printed_range_exceeds_its_length_is_aimed_at_that_range():
     assert action.target_kind == "CELL" and action.range_ft == 90
     # Bible: Cultivator's Handbook Areas, Targeting & Friendly Fire
     area = _placed_area(action)
-    assert area["harmful_recipients"] == "all"
-    assert set(area["harmful_payload_scopes"].values()) == {"all"}
+    assert area["recipients"] == "all"
+    assert action.parameters["typed"]["effects"][0]["applies_to"] == "creatures_in_area"
     assert area["exclude_self"] is False and area["include_self"] is True
     assert area["shape"] == "line" and area["size_ft"] == 30
     assert area["placed"] is True and area["centered_on_self"] is False

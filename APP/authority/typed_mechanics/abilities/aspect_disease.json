@@ -103,13 +103,12 @@
            "enter",
            "start"
           ],
-          "who": "hostile",
           "effects": [
            {
             "type": "save",
             "ability": "con",
             "dc": "technique_save_dc",
-            "applies_to": "target",
+            "applies_to": "enemies_in_area",
             "on_fail": [
              {
               "type": "damage",
@@ -610,22 +609,7 @@
   "area": {
    "centered_on_self": true,
    "shape": "emanation",
-   "size_ft": 30,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "5cb358b17d6668de56fd6dbf9cb321bae004191ac9553168b662ffc0f8c78a06": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 30
   },
   "duration": {
    "amount": 1,
@@ -641,7 +625,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -711,7 +694,8 @@
       "reading": "Allies of the aura's maker resist Poison and Necrotic damage and have Advantage on saves against Disease while they are inside it.",
       "exclude_owner": true
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ],
   "min_cl": 10
@@ -1121,22 +1105,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 20,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "6336b5acc247c0f09c71718e75864c1234c265669914e49c1bda47f77808ac71": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -1152,13 +1121,12 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
         "ability": "con",
         "dc": "technique_save_dc",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "on_fail": [
          {
           "type": "damage",
@@ -1227,7 +1195,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -2680,11 +2649,10 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "ability": "con",
         "dc": "technique_save_dc",
         "on_fail": [
@@ -3217,22 +3185,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 30,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "2d7027a030b19056e033865da7a370ff3848f17b1f07bda9ef6dfac54ebe0407": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -3257,7 +3210,8 @@
      "Feverish",
      "Trembling",
      "Exhausting"
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "save",
@@ -3371,22 +3325,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 60,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "02cd961d97bb544e1d8ab1b11dda89f90966b8b9bd002992e63d8782c2c68dde": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -3424,11 +3363,10 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "ability": "con",
         "dc": "technique_save_dc",
         "on_fail": [
@@ -3470,7 +3408,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ],
   "min_cl": 15,
@@ -3876,5 +3815,104 @@
     }
    ]
   }
+ },
+ "version.disease.hidden_carrier_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "brings": {
+    "tianxia.talent.disease.hidden_carrier_forbidden": 1
+   }
+  },
+  "upgrades": [
+   {
+    "of": [
+     "DISEASE_BASE_SOW_THE_FEVER_SEED",
+     "tianxia.talent.disease.contaminated_wound_trigger_hit_with_weapon_or_fever_seed_1_turn_1_cp",
+     "tianxia.talent.disease.court_of_the_crawling_fever_disease_domain",
+     "tianxia.talent.disease.disease_that_infects_the_dao_asymmetrical_dao_attrition_curse",
+     "tianxia.talent.disease.living_plague_soul_plague_method#living_plague",
+     "tianxia.talent.disease.plague_bearing_body_bonus_action_1_min_3_cp",
+     "tianxia.talent.disease.plague_cloud_2_cp_on_outbreak_mode",
+     "tianxia.talent.disease.plague_needle_1_cp",
+     "tianxia.talent.disease.plague_sovereign_incarnation_attrition_apex",
+     "tianxia.talent.disease.spreading_infection_1_round_2_cp",
+     "tianxia.talent.disease.the_fever_breaks_at_midnight",
+     "tianxia.talent.disease.thousand_symptom_plague_world_of_pestilence#thousand_symptom_plague",
+     "tianxia.talent.disease.thousand_symptom_plague_world_of_pestilence#world_of_pestilence",
+     "tianxia.talent.disease.weakening_sickness_parasite_seed_symptom#parasite_seed"
+    ],
+    "change": {
+     "match": {
+      "type": "mark",
+      "mark": "Contagion Token"
+     },
+     "set": {
+      "hidden": true,
+      "until_next_turn": true
+     }
+    }
+   }
+  ]
+ },
+ "version.disease.one_symptom_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.disease.fever_symptom_1_cp_on_fever_seed_hit",
+      "tianxia.talent.disease.malaise_symptom_1_cp_on_fever_seed_hit",
+      "tianxia.talent.disease.coughing_breath_1_cp_on_fever_seed_hit",
+      "tianxia.talent.disease.weakening_sickness_parasite_seed_symptom#weakening_sickness",
+      "tianxia.talent.disease.weakening_sickness_parasite_seed_symptom#parasite_seed",
+      "tianxia.talent.disease.infection_of_the_cultivation_breath_quarantine_citadel#infection_of_the_cultivation_breath"
+     ],
+     "from_cl": 1,
+     "exclusive": true
+    }
+   ]
+  },
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.disease.fever_symptom_1_cp_on_fever_seed_hit",
+     "tianxia.talent.disease.malaise_symptom_1_cp_on_fever_seed_hit",
+     "tianxia.talent.disease.coughing_breath_1_cp_on_fever_seed_hit",
+     "tianxia.talent.disease.weakening_sickness_parasite_seed_symptom#weakening_sickness",
+     "tianxia.talent.disease.weakening_sickness_parasite_seed_symptom#parasite_seed",
+     "tianxia.talent.disease.infection_of_the_cultivation_breath_quarantine_citadel#infection_of_the_cultivation_breath"
+    ],
+    "change": {
+     "match": {
+      "type": "save"
+     },
+     "set": {
+      "bonus_mark": "Contagion Token"
+     }
+    }
+   }
+  ]
  }
 }

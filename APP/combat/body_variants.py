@@ -71,12 +71,11 @@ def _helps(node: Any) -> bool:
 def _area(area: dict[str, Any], lasting: bool, effects: list[Any]) -> dict[str, Any]:
     ground = bool(area.get("terrain"))
     out = {"follows_owner": lasting and not ground, **area, "centered_on_self": True}
-    if _helps(effects):
+    if area.get("include_self") or _helps(effects):
         return out
-    seal = area.get("printed_recipient_seal") or {}  # "creatures in the area": the others, now that the user stands in the middle
-    if seal and not seal["cues"]["self"]:
-        out["printed_recipient_seal"] = {**seal, "other_creatures": seal["inclusive"] or seal["other_creatures"], "payload_scopes": {
-            key: "other_creatures" if scope == "all" else scope for key, scope in seal["payload_scopes"].items()}}
+    for effect in effects:
+        if not effect.get("triggers") and effect.get("applies_to") == "creatures_in_area":
+            effect["applies_to"] = "other_creatures_in_area"
     return {**out, "exclude_self": True}
 
 
@@ -147,7 +146,7 @@ def _inward(row: dict[str, Any]) -> dict[str, Any]:
         if not (area and area.get("centered_on_self")):
             out["range"] = _reach(area)
         if area and area.get("shape") in _ROUND:
-            out["area"] = _area(area, (row.get("duration") or {}).get("kind") not in (None, "instant"), effects)
+            out["area"] = _area(area, (row.get("duration") or {}).get("kind") not in (None, "instant"), out["effects"])
         if out["range"] != row["range"]:
             out["inward_line"] = _line(out["area"] if area else None)
     if row.get("options"):  # each with what it does not say itself taken from the whole

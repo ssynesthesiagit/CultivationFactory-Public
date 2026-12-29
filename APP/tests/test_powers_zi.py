@@ -132,6 +132,42 @@ def test_a_lasting_technique_changes_hands_whole(dice, stolen):
     assert (bears(f.me, "desert_skin"), bears(f.ally, "desert_skin")) == (stolen, not stolen)
 
 
+def test_readiness_spends_the_mark_to_keep_only_the_first_die():
+    f = rivals("#diminish_readiness")
+    run(f, ALLY, {"type": "mark", "mark": "Waning Mark", "applies_to": "target", "duration": "one_minute"},
+        {"type": "next_d20_mode", "applies_to": "target", "duration": "one_minute"})
+    press(f, "Unarmed Strike", ME, by=ALLY, dice=[2, 19], pick=["Readiness"])
+    roll = next(e.payload for e in f.e.events if e.event_type == "ATTACK_ROLLED")
+    assert roll["natural_result"] == 2 and not typed_executor.bears_mark(f.ally, ME, "Waning Mark")
+
+
+def test_controller_pays_four_for_the_formation():
+    f = rivals("#thousand_sword_formation", "ten_thousand_sword_controller")
+    press(f, "Thousand Sword Formation")
+    assert f.pool("qi") == 26 and any(a.summon for a in f.e.state.actors.values())
+
+
+def test_the_echo_gets_its_own_deflect():
+    f = rivals("#shield_of_the_second_answer", "SHIELD_BASE_ACTIVE_DEFENSE", "smashing_counter_deflect_counter", kit=SHIELD)
+    for first in (True, False):
+        press(f, "Unarmed Strike", ME, by=ALLY, dice=[10, 10], pick=["Active", "Smashing", "Knock"], answering=first)
+    assert sum(e.event_type == "REACTION_RESOLVED" and e.source_definition_id.endswith("smashing_counter_deflect_counter") for e in f.e.events) == 2
+    assert not bears(f.me, "second_answer") and not f.me.reaction_available
+
+
+def test_purification_removes_impurity_or_a_pill_side_effect():
+    f = rivals("#purification_formula", theirs=["meridian_sealing_pill_recipe_volatile"])
+    press(f, "Meridian-Sealing Pill", ME, by=ALLY)
+    assert bears(f.me, "no_cp_regain")
+    f.e.state.current_actor_id = ME
+    use(f.e, "Purification Formula: End an alchemical side effect", ME)
+    assert not bears(f.me, "no_cp_regain")
+    f.me.resources["resource:named.pill_impurity"] = 4
+    script(f.e, [3])
+    f.me_uses("Purification Formula: Remove 1d4 Pill Impurities", ME)
+    assert f.pool("pill_impurity") == 1
+
+
 # Why: an echo set on an ally answers the next blow at that ally and is then used up.
 def test_an_echo_on_an_ally_is_used_once():
     f = rivals("#shield_of_the_second_answer", "SHIELD_BASE_ACTIVE_DEFENSE", "TAL_SHIELD_COVER_ALLY", kit=SHIELD)

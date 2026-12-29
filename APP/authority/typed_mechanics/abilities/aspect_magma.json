@@ -174,22 +174,7 @@
     "area": {
      "shape": "square",
      "size_ft": 5,
-     "on_own": "molten terrain",
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "03ab847414e635f20dbfd465ee347516f59198900ea4ffaad04c004d5bdb4ef3": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": true,
-       "self": false
-      }
-     }
+     "on_own": "molten terrain"
     },
     "effects": [
      {
@@ -213,7 +198,8 @@
         ],
         "on_success": []
        }
-      ]
+      ],
+      "applies_to": "enemies_in_area"
      }
     ]
    },
@@ -232,7 +218,8 @@
      {
       "type": "change_ground",
       "from": "obsidian terrain",
-      "to": "molten terrain"
+      "to": "molten terrain",
+      "applies_to": "area"
      }
     ]
    },
@@ -245,22 +232,7 @@
     "area": {
      "shape": "square",
      "size_ft": 5,
-     "on_own": "obsidian terrain",
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "d819d9566c1f1a1cf6a102cfa49c394e57404614d7689a8fae5934ed3aff062e": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": true,
-       "self": false
-      }
-     }
+     "on_own": "obsidian terrain"
     },
     "effects": [
      {
@@ -277,7 +249,8 @@
          "slashing"
         ]
        }
-      ]
+      ],
+      "applies_to": "enemies_in_area"
      }
     ]
    }
@@ -407,22 +380,7 @@
    "on_own": "obsidian terrain",
    "terrain": [
     "lava lake"
-   ],
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "2535f8c29e2b87a8536f04882ed89c07a2eb1b0e7699832afabe677e9a7ac3e8": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   ]
   },
   "duration": {
    "kind": "minutes",
@@ -512,22 +470,7 @@
    "shape": "sphere",
    "size_ft": 10,
    "centered_on_self": false,
-   "on_own": "obsidian terrain",
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "41031ab15a0bba96fcba5948d549c4c3c122383f1c2624814e7bcad95342b400": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "on_own": "obsidian terrain"
   },
   "duration": {
    "kind": "instant"
@@ -701,21 +644,6 @@
    "surface_translation": {
     "max_ft": 10,
     "ai_preference": "hostiles"
-   },
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "f64ffc717f4dff63b934658eefbacb79770c5252534174a64cb289ed093f25e5": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
    }
   },
   "duration": {
@@ -732,12 +660,10 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
-        "recipient_text": "enemies entering for the first time on a turn or starting their turn inside make a Dexterity save",
-        "applies_to": "creatures_in_area",
+        "applies_to": "enemies_in_area",
         "ability": "dex",
         "dc": "technique_save_dc",
         "on_fail": [
@@ -820,7 +746,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "creatures_in_area"
    }
   ]
  },
@@ -847,22 +774,7 @@
   "area": {
    "centered_on_self": false,
    "shape": "sphere",
-   "size_ft": 40,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "8aefbd77222052b9a7609d52cd2096504403c2d8cb88ddf7e394d28ce820e09f": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 40
   },
   "duration": {
    "amount": 1,
@@ -877,7 +789,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -932,7 +843,7 @@
       ]
      }
     ],
-    "recipient_text": "hostile creatures starting their turn inside make a Constitution save or take **`4d8` Fire** (`6d8` at CL 17"
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -1100,23 +1011,7 @@
      "placed": true,
      "terrain": [
       "molten terrain"
-     ],
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "42f01aedb67b1fa5b7126263807986409954f31ee3d18ece2160f1684d785998": "hostile",
-       "55ff7d1c0d2aaa863e1652570b61e702bc468efd17e2f09e81c135db28125117": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     ]
     },
     "effects": [
      {
@@ -1200,7 +1095,8 @@
        "kind": "minutes",
        "amount": 1,
        "concentration": false
-      }
+      },
+      "applies_to": "area"
      }
     ]
    },
@@ -1223,7 +1119,8 @@
       ],
       "ignore_threshold": true,
       "ignore_resistance": true,
-      "multiplier": 2
+      "multiplier": 2,
+      "applies_to": "area"
      }
     ]
    },
@@ -1236,27 +1133,12 @@
     "area": {
      "shape": "cube",
      "size_ft": 20,
-     "placed": true,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "42f01aedb67b1fa5b7126263807986409954f31ee3d18ece2160f1684d785998": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "placed": true
     },
     "effects": [
      {
       "type": "damage",
-      "applies_to": "creatures_in_area",
+      "applies_to": "enemies_in_area",
       "dice": {
        "count": 10,
        "sides": 10
@@ -1275,7 +1157,8 @@
       "profile": {
        "opens_walls": true
       },
-      "until_cleared": 1
+      "until_cleared": 1,
+      "applies_to": "area"
      }
     ]
    }
@@ -1306,22 +1189,7 @@
    ],
    "shape": "sphere",
    "size_ft": 20,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "2780dc0fab3e86a8cee577437fcb0adead99cc7b2da597bcfed067207c88cb81": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -1331,8 +1199,7 @@
   "effects": [
    {
     "type": "save",
-    "recipient_text": "Creatures inside make Dexterity saving throws.",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -1376,7 +1243,7 @@
    },
    {
     "type": "zone",
-    "applies_to": "target",
+    "applies_to": "creatures_in_area",
     "flat": 0,
     "formula": "none",
     "damage_types": [],
@@ -1413,22 +1280,7 @@
    ],
    "shape": "sphere",
    "size_ft": 25,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "7f73d0faf908287f22ccf0a8658f989537b3e81620127bc062251069992f7dad": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -1444,7 +1296,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -1573,7 +1424,8 @@
       "kind": "minutes",
       "amount": 10
      }
-    }
+    },
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -1598,22 +1450,7 @@
    "centered_on_self": true,
    "terrain": [
     "molten terrain"
-   ],
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "1a9fa184b9830075dba6032d8d0879361794521b36a0ed16a436025074dc6f9c": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   ]
   },
   "duration": {
    "kind": "minutes",
@@ -1649,7 +1486,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -1723,7 +1559,8 @@
       ]
      }
     ],
-    "difficult": "hostile"
+    "difficult": "hostile",
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "state",
@@ -1876,22 +1713,7 @@
    ],
    "shape": "sphere",
    "size_ft": 15,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": true,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "f85752d228024fcb20b7f46528cc7c754dbe7ce038a1f764b80b4a0507841a0d": "all"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -1901,7 +1723,6 @@
   "effects": [
    {
     "type": "save",
-    "recipient_text": "Creatures inside make Dexterity saving throws.",
     "applies_to": "creatures_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
@@ -2227,22 +2048,7 @@
    ],
    "shape": "cone",
    "size_ft": 15,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "5195b8f0003c91f3b37b7d7a4d3c18290163791de9d0e8e791514867116bd068": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -2342,12 +2148,13 @@
       "duration": "instant"
      }
     ],
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "cast_only": true
    },
    {
     "type": "zone",
-    "duration": "until_end_of_your_next_turn"
+    "duration": "until_end_of_your_next_turn",
+    "applies_to": "area"
    }
   ]
  },
@@ -2378,22 +2185,7 @@
    "shape": "sphere",
    "size_ft": 15,
    "centered_on_self": false,
-   "surface_bound": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "48f0848c1f56ba6de8b3988dbd18659552819658c23a4bf9ad0b60f7a3845a17": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "surface_bound": true
   },
   "duration": {
    "amount": 1,
@@ -2473,7 +2265,6 @@
           "type": "half_damage"
          }
         ],
-        "recipient_text": "enemies entering/starting turn make a Dex save",
         "type": "save"
        }
       ],
@@ -2481,13 +2272,12 @@
        "enter",
        "start"
       ],
-      "per_round": false,
-      "who": "hostile"
+      "per_round": false
      }
     ],
     "type": "zone",
     "difficult": "all",
-    "recipient_text": "- **Molten Ground (Action, 60 ft, 15-ft radius, Conc 1 min, 1 CP):** Turn ground into persistent **Molten Terrain** (enemies entering/starting turn make a Dex save or take **`2d6` Fire** [`4d6` CL 5, `6d6` CL 10, `7d6` CL 15"
+    "applies_to": "creatures_in_area"
    }
   ]
  },
@@ -2593,23 +2383,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 120,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "509e149fbd066da9f535307711fb599ff7043271bbad513e21eee58284ee9f81": "hostile",
-     "0ad19282e3935905a8207b291adc24dfa6eb9cb9280d2b13f24d980d4e47a001": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -2674,12 +2448,10 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
-        "applies_to": "creatures_in_area",
-        "recipient_text": "enemies entering for the first time on a turn or starting their turn inside make a Dexterity save",
+        "applies_to": "enemies_in_area",
         "ability": "dex",
         "dc": "technique_save_dc",
         "on_fail": [
@@ -2813,11 +2585,12 @@
       "amount": 1
      },
      "difficult": "hostile"
-    }
+    },
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "ignore_resistance",
-    "applies_to": "target",
+    "applies_to": "creatures_in_area",
     "damage_types": [
      "fire"
     ]
@@ -3052,22 +2825,7 @@
    "size_ft": 30,
    "terrain": [
     "molten terrain"
-   ],
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "37091d4667547357b3f9c54c4621675d3e1f2e84e0c12bb8fd7e943eedbc83d3": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   ]
   },
   "duration": {
    "amount": null,
@@ -3122,7 +2880,8 @@
       "on": "",
       "duration": "instant"
      }
-    ]
+    ],
+    "applies_to": "other_creatures_in_area"
    },
    {
     "type": "zone",
@@ -3208,23 +2967,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 40,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "b5ead03458e0f69cc05c208b81489bd172cb1c93a4bee7b76c56777ff9b00058": "hostile",
-     "292b943d15883085f8308bafdfbe63389645d9315a24bf17b05611cc8ced2cac": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -3275,7 +3018,7 @@
       "effects": [
        {
         "ability": "dex",
-        "applies_to": "creatures_in_area",
+        "applies_to": "enemies_in_area",
         "dc": "technique_save_dc",
         "on_fail": [
          {
@@ -3373,7 +3116,6 @@
           "expires_on": "START_OF_TARGET_NEXT_TURN"
          }
         ],
-        "recipient_text": "enemies entering for the first time on a turn or starting their turn inside make a Dexterity save",
         "type": "save"
        }
       ],
@@ -3381,8 +3123,7 @@
        "enter",
        "start"
       ],
-      "per_round": false,
-      "who": "hostile"
+      "per_round": false
      }
     ],
     "type": "zone",
@@ -3394,7 +3135,8 @@
       "kind": "minutes",
       "amount": 10
      }
-    }
+    },
+    "applies_to": "enemies_in_area"
    }
   ],
   "tags": [
@@ -3697,22 +3439,6 @@
     "max_ft": 10,
     "min_ft": 0,
     "ai_preference": "hostiles"
-   },
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "8e87c1f9382fba1062f77a9489c5426d3f231553c92ee30149212fa9d5ccc0bf": "hostile",
-     "ee4df481bb36ce104d5d0894afe0207771ff8cf0542c45f9a38f6452971f7be5": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
    }
   },
   "duration": {
@@ -3723,7 +3449,6 @@
   "effects": [
    {
     "type": "save",
-    "recipient_text": "enemies entering for the first time on a turn or starting their turn inside make a Dexterity save",
     "applies_to": "enemies_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
@@ -3799,12 +3524,10 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
-        "recipient_text": "enemies entering for the first time on a turn or starting their turn inside make a Dexterity save",
-        "applies_to": "creatures_in_area",
+        "applies_to": "enemies_in_area",
         "ability": "dex",
         "dc": "technique_save_dc",
         "on_fail": [
@@ -3865,7 +3588,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "creatures_in_area"
    }
   ]
  },
@@ -3904,11 +3628,9 @@
        "start",
        "end near"
       ],
-      "who": "any",
       "effects": [
        {
         "type": "save",
-        "recipient_text": "a creature that enters the wall for the first time on a turn, starts its turn inside, or ends its turn within 5 feet of it makes a Dexterity save",
         "applies_to": "creatures_in_area",
         "ability": "dex",
         "dc": "technique_save_dc",
@@ -4012,7 +3734,8 @@
            "scope": "wall"
           }
          }
-        }
+        },
+        "applies_to": "area"
        }
       ]
      }
@@ -4132,22 +3855,7 @@
   "area": {
    "centered_on_self": false,
    "shape": "sphere",
-   "size_ft": 15,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "2d25808eba7935eaab42bb5befc7cb2e8061fde9321564c0ea4f6d5cc3a6e2bd": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 15
   },
   "duration": {
    "amount": 1,
@@ -4163,7 +3871,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -4175,7 +3882,8 @@
           "expires_on": "START_OF_TARGET_NEXT_TURN"
          }
         ],
-        "on_success": []
+        "on_success": [],
+        "applies_to": "enemies_in_area"
        }
       ]
      }
@@ -4184,7 +3892,8 @@
     "visual": {
      "obscured": "heavy"
     },
-    "owner_sees": true
+    "owner_sees": true,
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -4328,7 +4037,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "name": "Volcano-Sovereign Incarnation",
       "effects": [
        {

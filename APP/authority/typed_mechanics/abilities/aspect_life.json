@@ -1891,22 +1891,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 60,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "a7a9edd1b5a622f65136c9cfcb9039ee77383da51cd07b814a4fed6875a2172c": "allies"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -1972,11 +1957,10 @@
         "on": [
          "start"
         ],
-        "who": "ally",
         "effects": [
          {
           "type": "healing",
-          "applies_to": "target",
+          "applies_to": "allies_in_area",
           "flat": 0,
           "formula": "double_pb",
           "damage_types": [],
@@ -1996,7 +1980,8 @@
       "applies_to": "allies_in_area",
       "duration": {
        "kind": "until_removed"
-      }
+      },
+      "exclude_self": true
      }
     ]
    },
@@ -2067,11 +2052,10 @@
         "on": [
          "start"
         ],
-        "who": "ally",
         "effects": [
          {
           "type": "healing",
-          "applies_to": "target",
+          "applies_to": "allies_in_area",
           "flat": 0,
           "formula": "double_pb",
           "damage_types": [],
@@ -2091,7 +2075,8 @@
       "applies_to": "allies_in_area",
       "duration": {
        "kind": "until_removed"
-      }
+      },
+      "exclude_self": true
      },
      {
       "type": "state",
@@ -3482,22 +3467,7 @@
   },
   "area": {
    "shape": "emanation",
-   "size_ft": 60,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "b2dd4bb333795dc35fee96bb157c6ac54d54598ceb7d25a4dadf7dc11c064522": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 60
   },
   "duration": {
    "kind": "instant"
@@ -3515,7 +3485,8 @@
     "within_rounds": 10,
     "max_hp_divisor": 2,
     "exhaustion": 0,
-    "minute_gate": false
+    "minute_gate": false,
+    "applies_to": "area"
    },
    {
     "type": "end_effect",
@@ -3576,7 +3547,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "other_creatures_in_area"
    }
   ],
   "tags": [
@@ -3602,7 +3574,8 @@
          "sides": 8
         }
        }
-      ]
+      ],
+      "applies_to": "area"
      }
     ]
    },
@@ -3798,23 +3771,7 @@
    "shape": "emanation",
    "size_ft": 30,
    "centered_on_self": true,
-   "size_ft_by_cl": null,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "46bc8ae978b0fc5356e47d90f6ddd41dd6d77b80a512a8b37188a7f150be02f4": "hostile",
-     "9720305f0bde4b47335484a464b33ed56b68309f33e51a93043354bdcf6b3dbc": "allies"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft_by_cl": null
   },
   "duration": {
    "kind": "minutes",
@@ -3839,12 +3796,11 @@
       "on": [
        "enter"
       ],
-      "who": "ally",
       "effects": [
        {
         "type": "mark",
         "mark": "Pulse Seal",
-        "applies_to": "target",
+        "applies_to": "allies_in_area",
         "duration": {
          "kind": "concentration"
         }
@@ -3895,7 +3851,8 @@
       },
       "duration": "until_start_of_your_next_turn"
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "min_cl": 10

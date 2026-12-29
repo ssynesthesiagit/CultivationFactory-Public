@@ -165,3 +165,30 @@ def test_a_group_counts_the_first_target_and_keeps_the_source_roll():
     design = art(IGNITE, "BINDING", ["restrained", "speed_reduction"])
     hit = immortal.mechanic_for(design, mechanics(), {**WHO, "cl": 21, "mod": 20}, "art")["effects"][0]["on_hit"]
     assert [row["ability"] for row in hit if row["type"] == "save"] == ["str_or_dex"]
+
+
+def test_joined_art_uses_the_slower_action_and_counts_distinct_aspects():
+    for first, second, aspects in [('BLACKSMITH_BASE_EXPOSE_THE_FLAW', IGNITE, 2), (IGNITE, 'FIRE_TAL_BURN_THROUGH', 1)]:
+        design = {**art(first, 'DESTRUCTION', ['destructive_damage']), 'second_source': second}
+        f = Fight([first.partition('@')[0], second.partition('@')[0]], cl=30, score=34, qi=30, arts=[design])
+        button = next(a for a in f.e.action_catalog.values() if a.display_name == 'The Art')
+        assert button.economy.value == 'ACTION'
+        source = immortal.source_for(design, mechanics())
+        price = immortal.price(design, source, dict(cl=30, pb=8, mod=12))
+        assert price['complexity'] == immortal.mandate(immortal.pieces(design)[0], source, dict(cl=30)) + 2 + price['bridges'] + aspects - 1
+
+
+def test_concentration_of_a_second_ability_does_not_extend_ignites_burn():
+    second = 'ASH_TAL_ASHEN_BURIAL'
+    art_design = {**art(IGNITE, 'DESTRUCTION', ['destructive_damage']), 'second_source': second}
+    forged = {'technique_id': 'forged:ash', 'name': 'Ash Strike', 'base_form': {'form_id': 'strike'},
+              'primary_aspect_effect': {'talent_id': 'FIRE_BASE_IGNITE', 'talent_name': 'Ignite'},
+              'secondary_aspect_effects': [{'talent_id': second, 'talent_name': 'Ashen Burial'}],
+              'augments': [], 'drawbacks': [], 'action_type': 'action'}
+    for name, options in [('The Art', {'arts': [art_design]}), ('Ash Strike', {'forged': [forged]})]:
+        f = Fight(['FIRE_BASE_IGNITE', second], cl=30, score=34, qi=30, **options)
+        script(f.e, [19, 19, *[1] * 90])
+        f.me_uses(name, FOE)
+        lasts = {c.condition_id: c.expires_on for c in f.foe.conditions.values()}
+        assert lasts['condition:typed.burning'] == 'START_OF_SOURCE_NEXT_TURN'
+        assert lasts['condition:typed.restrained'] == 'CONCENTRATION_END'

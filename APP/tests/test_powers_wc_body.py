@@ -357,3 +357,14 @@ def test_a_swallowed_point_is_spent_as_the_type_it_was():
     f.foe.armor_class = 1
     f.me_uses(aim_at.display_name, FOE)
     assert {e.payload["damage_type"] for e in f.e.events[start:] if str(e.event_type) == "DAMAGE_COMMITTED"} == {"FIRE"}
+
+
+def test_second_hook_only_locks_a_hold_just_won_by_trading_first_strike_dice():
+    for held in (False, True):
+        fight = owns('mantis_style', cl=27)
+        fight.foe.armor_class = 1
+        if held:
+            fight._give(FOE, dict(type='condition', applies_to='target', condition='grappled', until_escape=True))
+        with picking('only your ability modifier'):
+            fight.me_hits()
+        assert any(c.condition_id == 'condition:typed.restrained' for c in fight.foe.conditions.values()) == (not held)

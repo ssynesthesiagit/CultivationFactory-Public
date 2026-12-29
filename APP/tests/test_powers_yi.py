@@ -157,10 +157,14 @@ def test_options_keep_their_own_uses():
 
 # A raised Save DC reaches only the powers it names; a choice on a power aimed at nobody lands on its user.
 def test_a_devoured_pill_strengthens_its_eater():
-    f = fight(T + "alchemy.pill_devouring_volatile")
+    f = Fight([T + "alchemy.pill_devouring_volatile"], kit={"starting_kit": {"coin_cc": 1100}})
     f.me_uses(next(c.display_name for c in f.e.legal_candidates() if c.display_name.startswith("Pill Devouring")))
     raised = [sum(row["amount"] for row in roll_modifiers(f.e, f.me, "save_dc", source)) for source in ("ALCHEMY_BASE_FIELD_FORMULA", "test")]
     assert raised == [2, 0] and f.me.temporary_hp > 0
+    assert f.me.resources["resource:item.silver_taels"] == 10 and not f.pool("pill_impurity")
+    for _ in range(30):
+        f.e.end_turn()
+    assert f.pool("pill_impurity") == 1
 
 
 # Fight start gives the spirit its body; a flying one really flies.
@@ -182,3 +186,14 @@ def test_the_smiths_court_works_on_marked_gear():
     assert lost(f, f.me_hits) > plain
     f.e.state.current_actor_id = FOE
     assert lost(f, f.e._system_start_turn) > 0
+
+
+def test_cauldron_guard_step_does_not_provoke_from_a_second_enemy():
+    from tests.foundation_fight import picking
+
+    f = Fight(['tianxia.talent.alchemy.cauldron_guard_cauldron'], qi=5)
+    f.ally.team_id = f.foe.team_id
+    with picking('Cauldron Guard', 'Walk to 1,6'):
+        f.foe_hits()
+    assert f.me.position.x == 1
+    assert f.ally.reaction_available

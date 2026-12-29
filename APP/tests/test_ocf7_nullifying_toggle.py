@@ -6,7 +6,7 @@ import pytest
 from combat.gate4_engine import Gate4ControllerEngine
 from tests.equipment_readiness import ready_table_weapon
 from tests.h1_support import script
-from tests.hunt36_support import LEFT, RIGHT, act, fight, reload, send, turn
+from tests.hunt36_support import LEFT, RIGHT, act, fight, reload, send, turn, setting
 
 NULL = "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike"
 NEEDLE = "TAL_VOID_VOID_NEEDLE"
@@ -24,16 +24,6 @@ def rolls(monkeypatch):
             return original(engine, *args, **kwargs)
         monkeypatch.setattr(Gate4ControllerEngine, "_resolve_attack_spec", rolled)
     return use
-
-
-def setting(combat, table, mid, parent, field, value):
-    """Press the free settings row that changes one field of one attack's rider."""
-    engine = combat._load_session(mid).engine
-    source = next(a.source_definition_id for a in engine.action_catalog.values()
-                  if (a.parameters.get("attack_modifier_setting") or {}) ==
-                  {"family": parent, "modifier": NULL, "name": "Nullifying Strike", "field": field, "value": value})
-    cid = next(c.candidate_id for c in engine.legal_candidates() if c.source_definition_id == source)
-    send(combat, table, mid, cid)
 
 
 def configure(combat, table, mid, attack, **fields):
@@ -182,14 +172,9 @@ def test_the_choice_is_offered_on_the_attack_it_changes(tmp_path):
         assert all(option["candidate_id"] for option in selector["options"] if option["value"] != "ask"), selector
         assert selector["current"] == "ask"
     assert modifier["cost"] in ("2 Stamina", "2 CP or 2 Stamina"), modifier["cost"]
-    # The fight-level rows that carry those candidates name the attack they belong to, so the action
-    # bar (static/tabletop/tabletop.js: a group carrying `shape` is listed as an option, not an action)
-    # keeps them out of the ability list.
-    families = {group["shape"] for group in state["menu"]["actions"] if group.get("shape")}
-    assert entry["base"] in families, "the rider's settings rows are not tied to their attack"
-    ids = {option["candidate_id"] for group in state["menu"]["actions"] if group.get("shape") == entry["base"]
-           for option in group["options"]}
-    assert modifier["candidate_id"] in ids
+    pick = state["menu"]["composition"][modifier["candidate_id"]]
+    assert pick["family"] == entry["base"] and pick["mode"] == "toggle"
+    assert not any(".rider." in g["source_definition_id"] for g in state["menu"]["actions"])
     assert POOL  # the two prices the printed cost offers, named for the report
 
 
@@ -217,9 +202,7 @@ def test_javelin_copies_share_a_rider_after_the_first_is_thrown(tmp_path, rolls)
     assert [base for base, _ in javelin_rows] == [javelin], javelin_rows
     assert sum(base == dagger for base, _ in rider_rows()) == 1
     toggle = javelin_rows[0][1]
-    assert {spec["family"] for a in engine.action_catalog.values()
-            if (spec := a.parameters.get("attack_modifier_setting"))
-            and spec["modifier"] == NULL and spec["family"] in copies} == {javelin}
+    assert toggle.removeprefix("act:") not in engine.action_catalog
 
     # Legacy paid-hit riders start in Ask-me mode (shown as On). Turn them off
     # first, then switch this item On once to record an explicit preference.

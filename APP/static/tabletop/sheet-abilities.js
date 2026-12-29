@@ -46,7 +46,7 @@ export function initAbilities({h, $, press, sheet, view, ...page}) {
       others.push(item); byName.set(words(item.name), item);
     };
     const drop = /\.(mark_caps|opportunity_attack)$/; // a counter of the engine, and a button of its own
-    for (const [key, mark] of [["automated_passives", "auto"], ["automated_reactions", "auto"], ["gm_passives", "info"], ["gm_reactions", "info"],
+    for (const [key, mark] of [["automated_passives", "auto"], ["automated_reactions", "auto"],
       ["build_features", "build"], ["outside_fights", "outside"], ["definitions", "definition"], ["table_limits", "table"]]) {
       for (const id of (features[key] || []).filter(id => !drop.test(id))) add(id, mark);
     }

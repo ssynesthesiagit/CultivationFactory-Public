@@ -40,6 +40,16 @@ def suspend():
         _routes.reset(token)
 
 
+def flight_prices_only(engine, actor):
+    """Walking supplies jump run-ups. Only a drop, mount or path veto needs the flight route itself."""
+    from .mounts import mount_of
+    from .voluntary_movement import CONDITION, approach_bar
+    return (mount_of(engine, actor) is None
+            and approach_bar(engine, actor) is None
+            and not any(c.condition_id == CONDITION or ((c.data or {}).get('rule') or {}).get('no_crossing')
+                        for c in actor.conditions.values()))
+
+
 def native_routes_required(session):
     """Rare no-op boundaries need full paths for the existing progress guard."""
     from .turn_progress import requires_native_routes
@@ -126,7 +136,9 @@ class RouteQuote:
         self.kind = CandidateKind.MOVE
         self.actor_id = actor.entity_id
         self.source_definition_id = 'system:combat.movement'
-        self.destination, self.canonical_path = destination, path
+        self.destination, self.path = destination, path
+        if path is not None:
+            self.canonical_path = path
         self.movement_cost_ft = cost
         self.target_ids, self.option_ids = (), ()
         self.area = None
@@ -148,7 +160,7 @@ class RouteQuote:
         if self._candidate is None:
             candidates = self.engine._movement_candidates(
                 self.actor, intent=SimpleNamespace(destination=self.destination))
-            self._candidate = next(c for c in candidates if c.canonical_path == self.canonical_path
+            self._candidate = next(c for c in candidates if (self.path is None or c.canonical_path == self.path)
                                    and c.metadata.get('movement_mode', 'walk') == self.mode)
         return self._candidate
 

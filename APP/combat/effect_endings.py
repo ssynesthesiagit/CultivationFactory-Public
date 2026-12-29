@@ -771,7 +771,7 @@ its broader movement locks. Source/team and declared eligibility filters still
 apply, and removing one instance never removes the rest of its penalty group.
 Optional ``provenance`` restricts removal to reviewed source speed rows whose
 ``provenance`` matches one of its tags. Missing or ambiguous source provenance
-stays a GM rider, never automatic removal. ``choose_instance`` asks the acting
+does not qualify for removal. ``choose_instance`` asks the acting
 player to select one eligible instance (AI uses the ordinary automatic choice).
 Candidates require a matching or unknown instance; explicitly nonmatching
 provenance alone does not offer an action that cannot end anything.
@@ -782,8 +782,7 @@ rider's "does not suppress Domains, Secret Inheritances, permanent
 transformations, artifacts, or effects that do not depend on the target's bodily
 or spiritual structure"). It asks the shared reviewed reader in
 ``combat/observer_information.py``: a protected printed category, a benefit with no
-lifetime of its own, and an unattributable source are all never suppressed. A
-source the table cannot read is a GM decision, exactly as ``provenance`` is.
+lifetime of its own, and an unattributable source are all never suppressed.
 These options are inert for existing rows that omit them; Meridian Stitch is the
 first consumer of ``provenance``, and Internal Hammer the first of ``bodily_only``. No eligibility is
 inferred from an ability name or flavour text.
@@ -847,8 +846,6 @@ _BOOKKEEPING = ("mark.", "suppressed.", "concentration_held")
 _TAKES_AWAY = ("speed_zero", "speed_halved", "no_actions", "no_reactions", "no_cp_regain", "save_mode", "cant_hear", "no_dash", "no_teleport", "teleport_save", "flight_disabled",
                "no_invisible", "hiding_denied", "no_cp_spend", "immunity_as_resistance", "no_advantage", "no_advantage_against_source", "special_speeds_lost", "condition_immunity_lost", "resistance_lost", "cp_regain")
 
-# The reviewed eligibility filters an end_effect row can declare. Each answers True (this instance may be
-# ended), False (it may not) or None (the table cannot tell, so the caller keeps it a GM decision).
 _FILTERS = ("provenance", "bodily_only", "source_cl_at_most_mine", "source_cl_below_mine", "of", "fed_by")
 _FILTER_KEYS = frozenset(_FILTERS)
 _ELIGIBILITY_QUESTIONS = {
@@ -1114,10 +1111,8 @@ def source_provenance(engine: Any, item: Any) -> str | None:
     return str(tags[0]) if tags and tags[0] and all(tag == tags[0] for tag in tags) else None
 
 
-# The reviewed eligibility filters an end_effect row can declare. Each answers True (this instance may be
-# ended), False (it may not) or None (the table cannot tell, so the caller keeps it a GM decision).
 def _eligibility_question(eff: dict[str, Any]) -> str:
-    """What the GM is being asked, in the printed words of the filters the row declares."""
+    """The required properties of the effect in plain words."""
     asked = [_ELIGIBILITY_QUESTIONS[key] for key in _FILTERS if eff.get(key)]
     return " and ".join(asked) if asked else "is one of the effects this ability may touch"
 
@@ -1134,25 +1129,16 @@ def path_pool(engine: Any, item: Any) -> str | None:
     return cp_pool(user) if user is not None else None
 
 
-def eligibility(engine: Any, item: Any, eff: dict[str, Any]) -> bool | None:
-    """What the row's own eligibility filters say about one stored instance, or None when undecided.
-
-    Every declared filter must accept the instance; the first that cannot decide leaves the answer None, so
-    an unknown source is never silently treated as eligible (Meridian Stitch's wound/tendon/pressure/
-    meridian tags, and Internal Hammer's ``bodily_only``).
-    """
+def eligibility(engine: Any, item: Any, eff: dict[str, Any]) -> bool:
+    """A restricted removal needs positive evidence for every declared filter."""
     if eff.get("provenance"):
-        provenance = source_provenance(engine, item)
-        if provenance is None:
-            return None
-        if provenance not in eff["provenance"]:
+        if source_provenance(engine, item) not in eff["provenance"]:
             return False
     if eff.get("bodily_only"):
         from .observer_information import bodily_effect
 
-        verdict = bodily_effect(engine, item)
-        if verdict is not True:
-            return verdict
+        if not bodily_effect(engine, item):
+            return False
     if eff.get("of"):  # the abilities that put it there
         typed = (getattr(engine.action_catalog.get(item.source_definition_id), "parameters", None) or {}).get("typed") or {}
         return (typed.get("option_of") or typed.get("source") or item.source_definition_id) in eff["of"]  # a passive ability is no action: its own id
@@ -1161,14 +1147,6 @@ def eligibility(engine: Any, item: Any, eff: dict[str, Any]) -> bool | None:
     if eff.get("max_source_cl") is not None:  # set by end_effect from "source_cl_at_most_mine"
         return ((known_source_cl(engine, item) or 0) <= eff["max_source_cl"]) is eff.get("source_cl_at_most_mine", True)
     return True
-
-
-def _undecided(engine: Any, holder: Any, eff: dict[str, Any]) -> list[tuple[str, str, Any]]:
-    """Instances the row's eligibility filters cannot classify: known-good apart, left to the GM."""
-    if _FILTER_KEYS.isdisjoint(eff):
-        return []
-    loose = {key: value for key, value in eff.items() if key not in _FILTER_KEYS}
-    return [row for row in found(engine, holder, loose) if eligibility(engine, row[2], eff) is None]
 
 
 def source_action(engine: Any, item: Any) -> Any:
@@ -1660,9 +1638,6 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
             eligible = _whole_effects(holder, eligible)
         if (check or {}).get("pattern"):  # one row for each pattern, however many pieces it has
             eligible = list({(row[2].source_definition_id, row[2].source_actor_id): row for row in reversed(eligible)}.values())[::-1]
-        for kind, _, unknown in _undecided(ctx.engine, holder, eff):
-            ctx.rider(f"{ctx.action.display_name}: GM decides whether {holder.display_name}'s {name(unknown, kind)} "
-                      f"{_eligibility_question(eff)}; it remains in place.")
         if not eligible:
             if eff.get("otherwise"):  # what the creature gets when there is nothing to end
                 typed_executor.run_effects(replace(ctx, target=holder, targets=[holder]), eff["otherwise"])
@@ -1671,11 +1646,9 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
                 continue
             # A row that declares an eligibility filter explains itself: the player is told what it needed,
             # so "there is no such effect" is never read as "this creature bears nothing".
-            undecided = _undecided(ctx.engine, holder, eff)
-            ctx.rider("No effect was changed automatically; the GM must identify an eligible effect." if undecided
-                      else "There is no such effect on the target that an opposing creature put there." if not eff.get("select") or eff.get("select") == "hostile"
+            ctx.rider("There is no such effect on the target that an opposing creature put there." if not eff.get("select") or eff.get("select") == "hostile"
                       else f"There is no effect on {holder.display_name} that {ctx.action.display_name} can touch:"
-                      f" it needs one that {_eligibility_question(eff)}." if not undecided and _FILTER_KEYS.intersection(eff)
+                      f" it needs one that {_eligibility_question(eff)}." if _FILTER_KEYS.intersection(eff)
                       else "There is no such effect on the target.")
             continue
         if not all_instances and eff.get("choose_instance"):

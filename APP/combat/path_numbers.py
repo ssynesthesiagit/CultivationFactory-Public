@@ -193,8 +193,13 @@ def paid_hit(ctx, target, kind):
         if not chosen:
             continue
         sub = ctx.on_hit_context(target, action=ctx.action, typed={**ctx.typed, 'numbers': {**ctx.numbers, 'cl': row['cl'], 'pb': row['pb']}}, damage_cache={}, effect_source=f"passive:{row['feature_id']}")
-        typed_executor.run_effects(sub, [*(row.get("effects") or []),
-            *next(option["effects"] for option in row["options"] if option["label"] == chosen)])
+        option = next(option for option in row["options"] if option["label"] == chosen)
+        from .hold_position import grappled_by
+        trade = option.get("strike_damage")
+        newly = trade and target not in grappled_by(ctx.engine, ctx.actor)
+        typed_executor.run_effects(sub, [*(row.get("effects") or []), *option["effects"]])
+        if newly and target in grappled_by(ctx.engine, ctx.actor):
+            ctx.damage_cache["_new_hold"] = trade
 
 
 def die_twice(ctx, spec):

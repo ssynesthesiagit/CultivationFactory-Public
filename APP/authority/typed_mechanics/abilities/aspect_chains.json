@@ -1043,22 +1043,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 20,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "844e853a42cb52cfea78effd35bd9012d60f3a7435cded27d1bc7271f509eaff": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -1071,7 +1056,6 @@
     "difficult": "all",
     "triggers": [
      {
-      "who": "hostile",
       "on": [
        "enter",
        "start"
@@ -1079,7 +1063,6 @@
       "effects": [
        {
         "type": "save",
-        "recipient_text": "Enemies entering or starting their turn inside make a Dexterity save",
         "applies_to": "enemies_in_area",
         "ability": "dex",
         "dc": "technique_save_dc",
@@ -1127,7 +1110,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -1313,22 +1297,7 @@
   },
   "area": {
    "shape": "sphere",
-   "size_ft": 20,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "2d45031d78939af9b8326d6d7a0ba2337011a7db0c397e9995e38d6f96391e0c": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 20
   },
   "duration": {
    "kind": "minutes",
@@ -1364,7 +1333,8 @@
        }
       }
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ],
   "tags": [
@@ -1718,23 +1688,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 20,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "7164fd027606226c6356b8703d99a8e9fe89a090bca82e9c11f45a7c8218c6af": "hostile",
-     "aa60f97fbb9b32fae8aa49cd0a0ea939dd777fd08a40c82c0731ebeaa59e2f7b": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -1778,14 +1732,12 @@
     "type": "zone",
     "triggers": [
      {
-      "who": "hostile",
       "on": [
        "start"
       ],
       "effects": [
        {
         "type": "save",
-        "recipient_text": "When an enemy starts its turn within 20 feet of you, it makes a Strength saving throw.",
         "applies_to": "enemies_in_area",
         "ability": "str",
         "dc": "technique_save_dc",
@@ -1814,7 +1766,7 @@
      }
     ],
     "follows_owner": true,
-    "recipient_text": "Imprisoning Presence"
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "state",
@@ -1822,7 +1774,8 @@
     "duration": {
      "kind": "minutes",
      "amount": 1
-    }
+    },
+    "applies_to": "area"
    },
    {
     "type": "immunity",
@@ -1910,7 +1863,8 @@
       ],
       "on_success": []
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ],
   "tags": [
@@ -1977,22 +1931,7 @@
    "shape": "emanation",
    "size_ft": 30,
    "centered_on_self": true,
-   "follows_owner": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "ae6e6b2d499298e7eb433e9717638da6d04e8b683ad1557c6661769db66c113d": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "follows_owner": true
   },
   "duration": {
    "kind": "minutes",
@@ -2078,14 +2017,12 @@
       "on": [
        "start"
       ],
-      "per_round": false,
-      "who": "hostile"
+      "per_round": false
      },
      {
       "on": [
        "start"
       ],
-      "who": "hostile",
       "id": "dash_check",
       "name": "Dash among the links",
       "effects": [
@@ -2094,7 +2031,6 @@
         "applies_to": "enemies_in_area",
         "ability": "str",
         "dc": "technique_save_dc",
-        "recipient_text": "cannot Dash without passing a Strength save",
         "on_fail": [
          {
           "type": "condition",
@@ -2110,7 +2046,7 @@
     "type": "zone",
     "follows_owner": true,
     "difficult": "hostile",
-    "applies_to": "creatures_in_area",
+    "applies_to": "enemies_in_area",
     "duration": "concentration",
     "inside": [
      {
@@ -2161,7 +2097,8 @@
       "distance_ft": 5,
       "no_opportunity_attacks": true
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ]
  },
@@ -2188,22 +2125,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 60,
-   "text": "Up to `PB` enemies within 60 ft of a point",
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "f8c549b14bc2b4ec13199ad31da76f91d53262b5a2f29e07c3829f46b721fc37": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "text": "Up to `PB` enemies within 60 ft of a point"
   },
   "duration": {
    "kind": "minutes",
@@ -2334,7 +2256,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ],
   "tags": [
@@ -3030,29 +2953,14 @@
     "label": "10-foot area",
     "area": {
      "shape": "cube",
-     "size_ft": 10,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "43853d504c45126ea3af0458fb8ea65d164fdee68e0564691fba80fcf9ab4b43": "hostile"
-      },
-      "cues": {
-       "enemy": false,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "size_ft": 10
     },
     "effects": [
      {
       "type": "save",
       "ability": "cha",
       "dc": "technique_save_dc",
-      "applies_to": "creatures_in_area",
+      "applies_to": "enemies_in_area",
       "on_fail": [
        {
         "type": "ongoing",
@@ -4127,22 +4035,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 60,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "a35eaec928fc02a3a7fc565ff86cf17daf7cf8bbdc1650eee88262d63213f30a": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -4199,7 +4092,6 @@
           "type": "half_damage"
          }
         ],
-        "recipient_text": "on entry/turn start save (Strength)",
         "type": "save"
        }
       ],
@@ -4207,8 +4099,7 @@
        "enter",
        "start"
       ],
-      "per_round": false,
-      "who": "hostile"
+      "per_round": false
      }
     ],
     "type": "zone",
@@ -4255,7 +4146,7 @@
      }
     ],
     "difficult": "hostile",
-    "applies_to": "creatures_in_area",
+    "applies_to": "enemies_in_area",
     "duration": "concentration"
    }
   ],
@@ -4388,5 +4279,300 @@
     }
    ]
   }
+ },
+ "version.chains.iron_only_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.chains.chain_utility_mastery#chain_breaker_s_lesson",
+      "tianxia.talent.chains.chain_utility_mastery#weighted_links"
+     ],
+     "from_cl": 1
+    }
+   ]
+  },
+  "upgrades": [
+   {
+    "of": [
+     "CHAINS_BASE_ANCHOR_THE_LINK",
+     "CHAINS_BASE_SET_THE_TETHER",
+     "TAL_CHAINS_CHAIN_LASH_BASE",
+     "tianxia.talent.chains.binding_chain_tether",
+     "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal",
+     "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#chain_armor",
+     "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#chain_script_seal",
+     "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#chain_the_door",
+     "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#rescue_line",
+     "tianxia.talent.chains.chain_clone",
+     "tianxia.talent.chains.chain_prison_chain_web_prison",
+     "tianxia.talent.chains.chain_prison_chain_web_prison#chain_prison",
+     "tianxia.talent.chains.chain_prison_chain_web_prison#chain_web",
+     "tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates",
+     "tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates#chain_the_falling_star",
+     "tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates#prison_of_nine_gates",
+     "tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates#seal_the_crossing_gate",
+     "tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates#thousand_mile_prisoner_line",
+     "tianxia.talent.chains.chain_utility_mastery",
+     "tianxia.talent.chains.chain_utility_mastery#chain_breaker_s_lesson",
+     "tianxia.talent.chains.chain_utility_mastery#chain_bridge",
+     "tianxia.talent.chains.chain_utility_mastery#link_sense",
+     "tianxia.talent.chains.chain_utility_mastery#manacle_method",
+     "tianxia.talent.chains.chain_utility_mastery#weighted_links",
+     "tianxia.talent.chains.chain_warden_incarnation_chain_sovereign_incarnation",
+     "tianxia.talent.chains.chains_domain_court_of_the_ten_thousand_links_chains_domain",
+     "tianxia.talent.chains.chains_that_bind_heaven_and_earth_absolute_spatial_lockdown",
+     "tianxia.talent.chains.drag_down_the_flying_crane_lock_the_weapon_hand",
+     "tianxia.talent.chains.drag_down_the_flying_crane_lock_the_weapon_hand#drag_down_the_flying_crane",
+     "tianxia.talent.chains.drag_down_the_flying_crane_lock_the_weapon_hand#lock_the_weapon_hand",
+     "tianxia.talent.chains.drag_the_mountain_gate",
+     "tianxia.talent.chains.grappling_chain_chain_counter_lash",
+     "tianxia.talent.chains.grappling_chain_chain_counter_lash#chain_counter",
+     "tianxia.talent.chains.grappling_chain_chain_counter_lash#grappling_chain",
+     "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell",
+     "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#heavenly_anchor",
+     "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#meridian_chain_lock",
+     "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#oath_lock_chain",
+     "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#prisoner_s_bell",
+     "tianxia.talent.chains.iron_link_guard_hooked_step",
+     "tianxia.talent.chains.iron_link_guard_hooked_step#hooked_step",
+     "tianxia.talent.chains.iron_link_guard_hooked_step#iron_link_guard",
+     "tianxia.talent.chains.pulling_chain_restraining_hook_tether_lash",
+     "tianxia.talent.chains.pulling_chain_restraining_hook_tether_lash#pulling_chain",
+     "tianxia.talent.chains.pulling_chain_restraining_hook_tether_lash#restraining_hook",
+     "tianxia.talent.chains.shackling_chain_tether_prison",
+     "tianxia.talent.chains.take_up_the_slack",
+     "tianxia.talent.chains.the_last_link_holds",
+     "tianxia.talent.chains.twin_tether_chain_gang_method_tether_prison",
+     "tianxia.talent.chains.twin_tether_chain_gang_method_tether_prison#chain_gang_method",
+     "tianxia.talent.chains.twin_tether_chain_gang_method_tether_prison#twin_tether",
+     "tianxia.talent.chains.world_bound_in_chains_heaven_dragging_chain",
+     "tianxia.talent.chains.world_bound_in_chains_heaven_dragging_chain#heaven_dragging_chain",
+     "tianxia.talent.chains.world_bound_in_chains_heaven_dragging_chain#world_bound_in_chains"
+    ],
+    "at_most_ft": 30,
+    "change": {
+     "match": {
+      "type": "bound_object",
+      "kind": "chain"
+     },
+     "set": {
+      "ac": "17+half_pb"
+     }
+    }
+   }
+  ]
+ },
+ "version.chains.bound_anchor_scripture": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "You, an ally, or a linked target would be pushed, pulled, dropped, or knocked Prone",
+   "requirement": null,
+   "classification": {
+    "kinds": [
+     "forced_moved",
+     "ally_forced_moved"
+    ],
+    "includes_self": true,
+    "range_ft": 30
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "options": [
+   {
+    "label": "Reduce forced movement by 30 feet",
+    "effects": [
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "flat": -30,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 30,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   },
+   {
+    "label": "Make the target Anchored",
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "anchored",
+      "expires_on": "START_OF_TARGET_NEXT_TURN"
+     }
+    ]
+   }
+  ],
+  "use_limit": "once_per_short_rest",
+  "upgrades": [
+   {
+    "of": [
+     "TAL_CHAINS_CHAIN_LASH_BASE",
+     "CHAINS_BASE_SET_THE_TETHER"
+    ],
+    "needs": [
+     "grounded"
+    ]
+   }
+  ],
+  "version": {
+   "without": []
+  }
+ },
+ "version.chains.merciful_captor_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.chains.chain_utility_mastery#manacle_method",
+      "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#rescue_line"
+     ],
+     "from_cl": 1
+    }
+   ]
+  },
+  "upgrades": [
+   {
+    "of": [
+     "CHAINS_BASE_ANCHOR_THE_LINK",
+     "CHAINS_BASE_SET_THE_TETHER",
+     "TAL_CHAINS_CHAIN_LASH_BASE",
+     "tianxia.talent.chains.binding_chain_tether",
+     "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal",
+     "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#chain_armor",
+     "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#chain_script_seal",
+     "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#chain_the_door",
+     "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#rescue_line",
+     "tianxia.talent.chains.chain_clone",
+     "tianxia.talent.chains.chain_prison_chain_web_prison",
+     "tianxia.talent.chains.chain_prison_chain_web_prison#chain_prison",
+     "tianxia.talent.chains.chain_prison_chain_web_prison#chain_web",
+     "tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates",
+     "tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates#chain_the_falling_star",
+     "tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates#prison_of_nine_gates",
+     "tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates#seal_the_crossing_gate",
+     "tianxia.talent.chains.chain_the_falling_star_seal_the_crossing_gate_prison_of_nine_gates#thousand_mile_prisoner_line",
+     "tianxia.talent.chains.chain_utility_mastery",
+     "tianxia.talent.chains.chain_utility_mastery#chain_breaker_s_lesson",
+     "tianxia.talent.chains.chain_utility_mastery#chain_bridge",
+     "tianxia.talent.chains.chain_utility_mastery#link_sense",
+     "tianxia.talent.chains.chain_utility_mastery#manacle_method",
+     "tianxia.talent.chains.chain_utility_mastery#weighted_links",
+     "tianxia.talent.chains.chain_warden_incarnation_chain_sovereign_incarnation",
+     "tianxia.talent.chains.chains_domain_court_of_the_ten_thousand_links_chains_domain",
+     "tianxia.talent.chains.chains_that_bind_heaven_and_earth_absolute_spatial_lockdown",
+     "tianxia.talent.chains.drag_down_the_flying_crane_lock_the_weapon_hand",
+     "tianxia.talent.chains.drag_down_the_flying_crane_lock_the_weapon_hand#drag_down_the_flying_crane",
+     "tianxia.talent.chains.drag_down_the_flying_crane_lock_the_weapon_hand#lock_the_weapon_hand",
+     "tianxia.talent.chains.drag_the_mountain_gate",
+     "tianxia.talent.chains.grappling_chain_chain_counter_lash",
+     "tianxia.talent.chains.grappling_chain_chain_counter_lash#chain_counter",
+     "tianxia.talent.chains.grappling_chain_chain_counter_lash#grappling_chain",
+     "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell",
+     "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#heavenly_anchor",
+     "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#meridian_chain_lock",
+     "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#oath_lock_chain",
+     "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#prisoner_s_bell",
+     "tianxia.talent.chains.iron_link_guard_hooked_step",
+     "tianxia.talent.chains.iron_link_guard_hooked_step#hooked_step",
+     "tianxia.talent.chains.iron_link_guard_hooked_step#iron_link_guard",
+     "tianxia.talent.chains.pulling_chain_restraining_hook_tether_lash",
+     "tianxia.talent.chains.pulling_chain_restraining_hook_tether_lash#pulling_chain",
+     "tianxia.talent.chains.pulling_chain_restraining_hook_tether_lash#restraining_hook",
+     "tianxia.talent.chains.shackling_chain_tether_prison",
+     "tianxia.talent.chains.take_up_the_slack",
+     "tianxia.talent.chains.the_last_link_holds",
+     "tianxia.talent.chains.twin_tether_chain_gang_method_tether_prison",
+     "tianxia.talent.chains.twin_tether_chain_gang_method_tether_prison#chain_gang_method",
+     "tianxia.talent.chains.twin_tether_chain_gang_method_tether_prison#twin_tether",
+     "tianxia.talent.chains.world_bound_in_chains_heaven_dragging_chain",
+     "tianxia.talent.chains.world_bound_in_chains_heaven_dragging_chain#heaven_dragging_chain",
+     "tianxia.talent.chains.world_bound_in_chains_heaven_dragging_chain#world_bound_in_chains"
+    ],
+    "set": {
+     "hold_at_1hp": {
+      "kinds": ["living"],
+      "type": "condition",
+      "condition": "bound",
+      "duration": "one_minute",
+      "applies_to": "target",
+      "action_escape": {"name": "Chains", "skills": ["Athletics", "Acrobatics"]}
+     }
+    }
+   }
+  ]
+ },
+ "version.chains.soul_shackle_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "brings": {
+    "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#chain_script_seal": 1
+   }
+  },
+  "upgrades": [
+   {
+    "of": [
+     "TAL_CHAINS_CHAIN_LASH_BASE"
+    ],
+    "set": {"key_ability": "WIS"},
+    "change": {
+     "match": {
+      "type": "damage"
+     },
+     "set": {
+      "dice_for_kind": {"kinds": ["living"], "except": ["spirit", "ghost", "incorporeal"], "sides": 6}
+     }
+    }
+   }
+  ]
  }
 }

@@ -410,11 +410,10 @@
                    "on": [
                     "enter"
                    ],
-                   "who": "hostile",
                    "effects": [
                     {
                      "type": "exposed",
-                     "applies_to": "target",
+                     "applies_to": "enemies_in_area",
                      "benefits": "hidden",
                      "against": "self",
                      "duration": "until_start_of_next_turn"
@@ -923,25 +922,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 15,
-   "centered_on_self": false,
-   "recipients": "all",
-   "harmful_recipients": "all",
-   "exclude_self": true,
-   "printed_recipient_seal": {
-    "inclusive": true,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "48a568d1cdbac49494844391d86f3b01237cc3d4ad1f5f92ffe45f31b26a1897": "all"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -951,7 +932,6 @@
   "effects": [
    {
     "type": "save",
-    "recipient_text": "Call down a concentrated shower of falling stars. Creatures in the area make Dexterity saving throws.",
     "applies_to": "creatures_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
@@ -1100,12 +1080,11 @@
        "on": [
         "center_approach"
        ],
-       "who": "hostile",
        "effects": [
         {
          "type": "if_marked",
          "mark": "Stellar Mark",
-         "applies_to": "target",
+         "applies_to": "enemies_in_area",
          "effects": [
           {
            "type": "damage",
@@ -1397,11 +1376,10 @@
                "on": [
                 "enter"
                ],
-               "who": "hostile",
                "effects": [
                 {
                  "type": "exposed",
-                 "applies_to": "target",
+                 "applies_to": "enemies_in_area",
                  "benefits": "hidden",
                  "against": "self",
                  "duration": "until_start_of_next_turn"
@@ -1844,25 +1822,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 20,
-   "centered_on_self": false,
-   "recipients": "all",
-   "harmful_recipients": "all",
-   "exclude_self": true,
-   "printed_recipient_seal": {
-    "inclusive": true,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "d96f8f72d0385071b847d77c19d91f71b6a2edebee1dc5858dee33b3988b0ce5": "all"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -1872,7 +1832,6 @@
   "effects": [
    {
     "type": "save",
-    "recipient_text": "Call down one concentrated stellar impact. Creatures in the area make Dexterity saving throws.",
     "applies_to": "creatures_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
@@ -1992,7 +1951,8 @@
        }
       }
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "min_cl": 10
@@ -2122,25 +2082,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 10,
-   "centered_on_self": false,
-   "recipients": "all",
-   "harmful_recipients": "all",
-   "exclude_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "a0241135bad772cd434929798d40cca639ec5359ee57fd6d2cf7d47295bfbf2c": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "amount": null,
@@ -2151,7 +2093,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -2380,22 +2322,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 20,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "d7a2f940b4f545b4bf768386ea88bcf6110d792612b4935378591d67fd339190": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -2452,11 +2379,9 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
-        "recipient_text": "Sovereign Constellation. When an enemy starts its turn within 20 feet of you, it makes a Charisma saving throw.",
         "applies_to": "enemies_in_area",
         "ability": "cha",
         "dc": "technique_save_dc",
@@ -2498,7 +2423,8 @@
     ],
     "range_for": {
      "tianxia.talent.stars.starpath_step_bonus_action_20_ft_10_ft_aligned_1_cp": 60
-    }
+    },
+    "applies_to": "area"
    }
   ],
   "upgrades": [
@@ -2754,25 +2680,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 30,
-   "centered_on_self": false,
-   "recipients": "all",
-   "harmful_recipients": "all",
-   "exclude_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "685a590f5ffe276e9d5c7b88ecbe8dbfb12bca504b3f30b372ada924d107b4aa": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -2782,8 +2690,7 @@
   "effects": [
    {
     "type": "save",
-    "recipient_text": "Call down a colossal falling star. Creatures in the area make Dexterity saving throws.",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -2842,7 +2749,8 @@
     "type": "zone",
     "center": "impact",
     "until_cleared": true,
-    "difficult": "all"
+    "difficult": "all",
+    "applies_to": "area"
    }
   ],
   "tags": [
@@ -2932,23 +2840,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 60,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "3c31cf9ea0d437032db25a07d56b99ace9459cd4ca50893c686c9c383dee6710": "hostile",
-     "4e6b1ab809095b3178180b3b138ff26dd14390b8d9661ae7fd71d8cea81404b0": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -2969,12 +2861,11 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "mark",
         "mark": "Stellar Mark",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "duration": {
          "kind": "until_start_of_your_next_turn"
         }
@@ -3005,8 +2896,7 @@
           "type": "half_damage",
           "applies_to": "target"
          }
-        ],
-        "recipient_text": "When an enemy enters the area for the first time on a turn or starts its turn inside, it makes a Charisma saving throw."
+        ]
        }
       ]
      }
@@ -3060,7 +2950,8 @@
     "type": "state",
     "name": "world_beneath_the_constellations",
     "label": "World Beneath the Constellations",
-    "duration": "concentration"
+    "duration": "concentration",
+    "applies_to": "area"
    }
   ],
   "tags": [
@@ -3197,22 +3088,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "adaf94b28868e9eeded72af713918d69b983c7a5f08bdfd94d99aa279b3cec8a": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -3223,18 +3099,21 @@
    {
     "type": "ac_bonus",
     "amount": 1,
-    "evidence": "+1 AC"
+    "evidence": "+1 AC",
+    "applies_to": "area"
    },
    {
     "type": "advantage",
     "on": "Perception, clear sight in ordinary Darkness, Immunity to getting lost/forced teleportation, and count as Aligned",
     "evidence": "Advantage on Perception, clear sight in ordinary Darkness, Immunity to getting lost/forced teleportation, and count as Aligned",
-    "roll_target": null
+    "roll_target": null,
+    "applies_to": "area"
    },
    {
     "type": "condition",
     "condition": "reaction_denied",
-    "evidence": "cannot take Reactions"
+    "evidence": "cannot take Reactions",
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -3255,22 +3134,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "1cea78b3389eca5f8229df0058fe7b7aefcbbfe9837a405f84cd9628c5b14dc0": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -3287,7 +3151,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -3437,7 +3300,8 @@
     "type": "state",
     "name": "stars_domain",
     "label": "Stars Domain",
-    "duration": "concentration"
+    "duration": "concentration",
+    "applies_to": "area"
    }
   ]
  },

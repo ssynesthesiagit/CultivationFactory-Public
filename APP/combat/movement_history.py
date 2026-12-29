@@ -120,6 +120,40 @@ def _turn_paths(engine, actor):
             yield payload, path
 
 
+HEADINGS = {"North": (0, -1), "Northeast": (1, -1), "East": (1, 0), "Southeast": (1, 1),
+            "South": (0, 1), "Southwest": (-1, 1), "West": (-1, 0), "Northwest": (-1, -1)}
+
+
+def _heading(a, b):
+    return ((b.x > a.x) - (b.x < a.x), (b.y > a.y) - (b.y < a.y))
+
+
+def choose_heading(ctx, row):
+    from .save_context import pick
+    toward = _heading(ctx.target.position, ctx.actor.position)
+    best = next((name for name, delta in HEADINGS.items() if delta == toward), "North")
+    name, = pick(ctx.engine, ctx.actor, "heading", ctx.action.display_name, list(HEADINGS), subject=ctx.target,
+                 preferred=[best], optional=False, prompt=f"Choose the direction for {ctx.target.display_name}.")
+    ctx.target.turn_flags["heading:" + ctx.actor.entity_id] = name
+
+
+def off_course(engine, owner, mover, course):
+    """The first leg sets a course for the turn; only the latest receipt can violate it now."""
+    legs = list(reversed(list(_turn_paths(engine, mover))))
+    if not legs:
+        return False
+    steps = [[_heading(a, b) for a, b in zip(path, path[1:]) if (a.x, a.y) != (b.x, b.y)] for _, path in legs]
+    if course == "depart":
+        first = next((leg[0] for leg in steps if leg), None)
+        return any(step != first for step in steps[-1])
+    chosen = mover.turn_flags.get("heading:" + owner.entity_id)
+    if not chosen:
+        return False
+    dx, dy = HEADINGS[chosen]
+    against = [sum(dx*x + dy*y < 0 for x, y in leg) for leg in steps]
+    return against[-1] > 0 and sum(against) * engine.grid.square_size_ft > 5
+
+
 def latest_start(engine, who):
     """Where its latest movement began."""
     return next((Position.model_validate(event.payload['path'][0]) for event in reversed(engine.events)

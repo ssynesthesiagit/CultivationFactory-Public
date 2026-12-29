@@ -27,7 +27,12 @@ def describer(engine, actor_id):
         reasons.append({'code':code, 'message':message, 'blocks_destination':blocks, **details})
     if actor.life_state is not None:
         add('LIFE_STATE', 'This creature cannot move while dying or dead.', blocks=True)
+    from .motion import _active
     causes = []
+    for row in _active(engine, actor, 'occupied'):
+        if row.get('speed_zero'):
+            causes.append(row['name'])
+            add('SPEED_ZERO_EFFECT', f"{row['name']}: holding captives reduces Speed to 0.", blocks=not other_speed)
     for c in actor.conditions.values():
         own = actor.model_copy(update={'conditions':{c.instance_id:c}})
         rules = condition_rules(own)

@@ -844,23 +844,7 @@
    "size_ft": 60,
    "width_ft": 5,
    "centered_on_self": true,
-   "to_aim": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "2d0899f6d6b966c8db4a7db9f51bc62f0db8c8e80d01a5d0ead5021591fc6f75": "hostile",
-     "e1110bce44bab44bcb83f9b5e700e34c9e07d826670bce51d6d9deca35591dab": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "to_aim": true
   },
   "duration": {
    "kind": "until_end_of_turn",
@@ -871,7 +855,8 @@
    {
     "type": "move_to_aim",
     "straight": true,
-    "distance_ft": 60
+    "distance_ft": 60,
+    "applies_to": "area"
    },
    {
     "type": "extra_targets",
@@ -910,7 +895,8 @@
     "beside_the_way": true,
     "range_from_user": false,
     "sight": false,
-    "prefer": "all_hostile"
+    "prefer": "all_hostile",
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "state",
@@ -952,7 +938,8 @@
     "by": "self",
     "melee": true,
     "own_turn": true,
-    "while": "bridge_swung"
+    "while": "bridge_swung",
+    "applies_to": "enemies_in_area"
    }
   ],
   "while_active": [
@@ -985,23 +972,7 @@
      "size_ft": 60,
      "width_ft": 5,
      "centered_on_self": true,
-     "to_aim": true,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "2d0899f6d6b966c8db4a7db9f51bc62f0db8c8e80d01a5d0ead5021591fc6f75": "hostile",
-       "e1110bce44bab44bcb83f9b5e700e34c9e07d826670bce51d6d9deca35591dab": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "to_aim": true
     },
     "duration": {
      "kind": "until_end_of_turn",
@@ -1012,7 +983,8 @@
      {
       "type": "move_to_aim",
       "straight": true,
-      "distance_ft": 60
+      "distance_ft": 60,
+      "applies_to": "area"
      },
      {
       "type": "extra_targets",
@@ -1051,7 +1023,8 @@
       "beside_the_way": true,
       "range_from_user": false,
       "sight": false,
-      "prefer": "all_hostile"
+      "prefer": "all_hostile",
+      "applies_to": "enemies_in_area"
      },
      {
       "type": "state",
@@ -1093,7 +1066,8 @@
       "by": "self",
       "melee": true,
       "own_turn": true,
-      "while": "bridge_swung"
+      "while": "bridge_swung",
+      "applies_to": "enemies_in_area"
      }
     ]
    }
@@ -1124,23 +1098,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 20,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "65da2069637fa45a3f70d2ef01d2a292bea6a76beb95d3640b8d8fb3bb10ba1b": "hostile",
-     "a853288bdc0ebe7b925f23b558389167f3695d0f76baea80512482c1df70a179": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "instant",
@@ -1182,7 +1140,7 @@
     "count": "pb",
     "hostile_only": true,
     "harmful": true,
-    "applies_to": "target",
+    "applies_to": "enemies_in_area",
     "prompt": "Hundred-Handed Trickster: who is tripped or robbed?",
     "effects": [
      {
@@ -1388,6 +1346,15 @@
   ]
  },
  "tianxia.talent.monkey_style.court_of_the_laughing_sage_domain": {
+  "options": [
+   {
+    "label": "Bonus Action"
+   },
+   {
+    "label": "Action",
+    "economy": "action"
+   }
+  ],
   "activation": {
    "economy": "bonus_action",
    "trigger": null,
@@ -1412,22 +1379,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "a3a750f794fc409df2e798dff6806cac557569efb37f1acaf4d4f08ce7a30e12": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -1467,11 +1419,10 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "disadvantage",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "roll_target": {
          "kind": "opportunity_attack",
          "next": false
@@ -1481,7 +1432,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "state",
@@ -1578,7 +1530,8 @@
         ]
        }
       ],
-      "result": "missed you"
+      "result": "missed you",
+      "applies_to": "self"
      }
     ]
    }
@@ -3192,22 +3145,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 30,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "875362682c62a561370b280891c7e6970877a6611ed81299d87802bfcb72aaf8": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -3449,23 +3387,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "b3230287a962817bd5f644ee6868ff2aec623838c4e09bdcf896da4a4731f685": "hostile",
-     "367d7c6f3d4f3ff0a7e35588290a45fc3f46de2be18ec6f2fdc685c008cfbe36": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -3475,7 +3397,8 @@
   "effects": [
    {
     "type": "summon",
-    "group": "monkey_clone"
+    "group": "monkey_clone",
+    "applies_to": "area"
    },
    {
     "type": "state",
@@ -3495,7 +3418,6 @@
        "enter",
        "traverse"
       ],
-      "who": "hostile",
       "id": "thousand_monkey_uprising",
       "name": "Thousand-Monkey Uprising",
       "effects": [
@@ -3555,7 +3477,8 @@
           "on_success": [],
           "applies_to": "target"
          }
-        ]
+        ],
+        "applies_to": "enemies_in_area"
        }
       ]
      }
@@ -3628,7 +3551,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ],
   "tags": [

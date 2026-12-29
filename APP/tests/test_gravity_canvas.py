@@ -122,8 +122,9 @@ def test_gravity_domains_save_is_a_start_of_turn_trigger_of_its_zone_not_a_cast_
     typed = _row(bundle, "Gravity Domain")["parameters"]["typed"]
     assert [e["type"] for e in typed["effects"]] == ["zone"]  # no top-level save, no top-level Speed
     [trigger] = [t for t in typed["zone_spec"]["triggers"] if any(e["type"] == "save" for e in t["effects"])]
-    assert trigger["on"] == ["start"] and trigger["who"] == "hostile"  # "When a hostile creature starts its turn inside the Domain"
+    assert trigger["on"] == ["start"]
     [save] = trigger["effects"]
+    assert save["applies_to"] == "enemies_in_area"  # "When a hostile creature starts its turn inside the Domain"
     assert save["ability"] == "str" and save["dc"] == "technique_save_dc"
 
     foe = engine.state.actors[FOE]
@@ -155,8 +156,9 @@ def test_the_cutting_ground_covers_the_whole_canvas_and_saves_an_enemy_entering_
     assert not [e for e in typed["effects"] if e["type"] == "save"]  # nothing is saved against at the moment of casting
     assert typed["zone_spec"]["triggers"] == []  # each stroke acts only while it is one of the three picked
     [trigger] = typed["zone_spec"]["menu_parts"][0]["triggers"]
-    assert sorted(trigger["on"]) == ["enter", "start"] and trigger["who"] == "hostile"
+    assert sorted(trigger["on"]) == ["enter", "start"]
     [save] = trigger["effects"]
+    assert save["applies_to"] == "enemies_in_area"
     assert save["type"] == "save" and save["ability"] == "dex" and save["dc"] == "technique_save_dc" and save["on_success"] == []
     [cut] = save["on_fail"]
     assert cut["type"] == "damage" and cut["damage_types"] == ["slashing", "psychic"]

@@ -194,3 +194,23 @@ def test_spiritual_pressure():
     mark_event = len(f.e.events)
     spike(f)
     assert next(e for e in f.e.events[mark_event:] if e.event_type == "SAVE_ROLLED").payload["mode"] == "DISADVANTAGE"
+
+
+def test_chronicle_separates_afflictions_and_rerolls_the_recorded_save():
+    from combat.state_events import notify
+    f = spirit(ids=['tianxia.tradition.spirit.echo_scribe.feature.chronicle_of_the_living_soul'])
+    f.me_uses('Chronicle of the Living Soul')
+    def entries(name):
+        return [c for c in f.ally.conditions.values() if c.condition_id == mark_condition_id('Living Entry' + name, ME)]
+    notify(f.e, f.ally, ALLY, 'system:combat.dodge', None)
+    assert not entries(': the fall')
+    f.ally.saving_throws['WIS'] = -10
+    f.save(ALLY, 'WIS', False, on_fail=[{'type': 'condition', 'condition': k, 'applies_to': 'target'} for k in ('frightened', 'charmed')])
+    f.save(ALLY, 'INT', True)
+    assert len(entries('')) == len(entries(': the save')) == 2
+    f.me_uses('Rewrite the Margin: reroll a save: Keep it within you', ALLY)
+    last = next(e for e in reversed(f.e.events) if e.event_type == 'SAVE_ROLLED')
+    assert last.payload['reason'].endswith(':WIS') and last.payload['mode'] == 'ADVANTAGE'
+    f.e._start_concentration(f.ally, 'system:combat.dodge')
+    f.e._end_concentration(f.ally, 'FAILED_SAVE')
+    assert entries(': lost concentration')

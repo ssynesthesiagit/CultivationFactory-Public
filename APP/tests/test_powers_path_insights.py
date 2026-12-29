@@ -261,3 +261,11 @@ def test_the_pick_on_the_sheet_sets_the_damage_type(pick, dealt, taken):
     before = f.me.current_hp + f.me.temporary_hp
     f.foe_hits(24, "FIRE")
     assert before - f.me.current_hp == taken
+
+
+def test_qi_devourer_cannot_take_more_than_the_fallen_creatures_level():
+    f = fight("qi-devourer")
+    pool(f, QI, 1)
+    f.foe.current_hp = 1
+    f.me_hits()
+    assert f.me.resources[QI] == 2  # the sparring foe is CL 1, below our PB of 4

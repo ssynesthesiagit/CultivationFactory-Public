@@ -1482,6 +1482,30 @@ Object.assign(RESOURCE_RULES, {
       "text": "- No Pattern to Counter: While Focused, Advantage on saves/checks against divination, movement-locking, or pattern-reading counters."
     }
   ],
+  "Perfect Lot": [
+    {
+      "source": "tianxia.talent.harvesting_gathering.heavenly_material_recognition_sovereign_clean_cut_realm_evolutions#sovereign_clean_cut",
+      "name": "Sovereign Clean Cut",
+      "text": "Heavenly Material Recognition & Sovereign Clean Cut (Realm Evolutions)\nRequires: CL 15+\n- Sovereign Clean Cut (Jade Knife, 8 CP): On Very Rare/Legendary harvests, success creates a Pure Lot, beat-by-5 creates a Perfect Lot, fail by ≤ 5 still yields a Normal Lot, and deep failure lets you spare the source unharmed."
+    },
+    {
+      "source": "tianxia.talent.harvesting_gathering.keep_the_root_alive",
+      "name": "Keep the Root Alive",
+      "text": "Keep the Root Alive (Heavenly Emperor Realm, CL 31+)\nBonus Action\nRange: 90 ft\nCost: 10 CP\nDuration: 1 minute\nOpen one sealed Pure or Perfect Lot. Place three sprigs from it on different willing allies in range. Each sprig dissolves when its bearer becomes Bloodied or starts a turn Bloodied, restoring 14d10 HP and ending Bleeding. A Perfect Lot also ends Poisoned and grants 6d10 Temporary HP. The Lot is consumed when opened."
+    }
+  ],
+  "Pill Impurity": [
+    {
+      "source": "tianxia.talent.alchemy.pill_devouring_volatile",
+      "name": "Pill Devouring",
+      "text": "Pill Devouring (Volatile)\nRequires: CL 10+\nBonus Action\nDuration: 1 minute (no Concentration)\nCost: Consume 1 pill or 100 ST reagent\nUse Limit: 1/Short Rest\nSwallow raw unrefined potency: gain 6d8 Temporary HP, +2 to Alchemy Save DCs, +15 feet Speed, and add +2d6 damage to your Field Formulae for 1 minute (gain 1 Pill Impurity when it ends)."
+    },
+    {
+      "source": "tianxia.talent.alchemy.heaven_defying_resurrection_pills_legendary_recipes#heaven_defying_pill",
+      "name": "Heaven-Defying Pill",
+      "text": "Heaven-Defying & Resurrection Pills (Legendary Recipes)\n- Heaven-Defying Pill (Legendary, DC 28, 30 days, 1/year): Craft legendary permanent-boon pills (Body Rebuilding, Meridian Rebirth, Tribulation Shield, or Great Breakthrough Pill granting +5 + Advantage on a Realm breakthrough). Select one legendary formula each time you learn this talent: Ability Formula (permanently raise one ability score by +2, up to the campaign Realm cap, 1/lifetime per consumer), Heavenly Purification Formula (purge one major curse, severe poison, spiritual injury, alchemical corruption, or Pill Impurity crisis, Secret, divine, or artifact afflictions may require an opposed check), or Heavenly Resistance Formula (grant one daily use of Legendary Resistance per Long Rest, 1/lifetime per consumer)."
+    }
+  ],
   "Prepared Talisman": [
     {
       "source": "tianxia.talent.talismans.hidden_sleeve_preparation",
@@ -1523,6 +1547,18 @@ Object.assign(RESOURCE_RULES, {
       "source": "LIFE_BASE_READ_THE_PULSE",
       "name": "Read the Pulse",
       "text": "Read the Pulse & Life Initiation\nBonus Action (or Action for deeper diagnosis)\nRange: Touch\nAutomatically recognize bleeding, poison, disease, shock, 0 HP, Blinded, Deafened, Paralyzed, and Poisoned; place a Pulse Seal on the target. You may use your Life key ability for Medicine checks to stabilize or diagnose."
+    }
+  ],
+  "Pure Lot": [
+    {
+      "source": "tianxia.talent.harvesting_gathering.rare_site_survey_realm_evolution_source_sparing_harvest#cleansing_at_the_source",
+      "name": "Cleansing at the Source",
+      "text": "Rare Site Survey (Realm Evolution) & Source-Sparing Harvest\n- Cleansing at the Source (3 CP): Purge poison, rot, blood-taint, or Bruised damage during extraction (Pure Lot on beat-by-5)."
+    },
+    {
+      "source": "tianxia.talent.harvesting_gathering.spirit_herb_appraisal_realm_evolution_jade_knife_clean_cut#jade_knife_clean_cut",
+      "name": "Jade Knife Clean Cut",
+      "text": "Spirit-Herb Appraisal (Realm Evolution) & Jade Knife Clean Cut\nRequires: CL 5+\n- Jade Knife Clean Cut (1 CP before Clean Harvest): Success creates a Pure Lot; failing by ≤ 5 still yields a Normal Lot."
     }
   ],
   "Qi": [

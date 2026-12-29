@@ -364,9 +364,7 @@ def description(group: dict) -> str:
 
 
 def settings(actions: list[Any]) -> list[Any]:
-    """Add free settings once per parent/talent, never one per payment variant."""
-    from .gate2_runtime_models import ActionDefinition, EconomyKind
-    added = []
+    """Keep hit-time choices on the attack that owns them, shared across physical copies."""
     actions = list(actions)
     parents = {a.source_definition_id: a for a in actions}
     for index, action in enumerate(actions):
@@ -429,63 +427,60 @@ def settings(actions: list[Any]) -> list[Any]:
         item = _item_family(source)
         if item in copy_families:
             typed["attack_modifier_family"] = item
-        if source != item:
-            continue  # Copies deliver hits; only the item owns controls.
-        for group in groups:
-            stem = item + ".rider." + hashlib.sha256(group["id"].encode()).hexdigest()[:8]
-            payments = payment_choices(group)
-            rule = description(group)
-            fields = {"option": [(o["id"], o["label"]) for o in group["options"]],
-                      "payment": [(key, price(p)) for key, p in payments.items()],
-                      "damage": [(kind, kind.title()) for kind in damage_types([row for option in group["options"] for row in option["effects"]])]}
-            for field, values in {"on": [("toggle", group["name"])], **fields}.items():
-                if field != "on":
-                    values = [("ask", "Ask me when it hits"), *values]
-                for value, label in values:
-                    spec = {"family": item, "modifier": group["id"], "name": group["name"], "field": field, "value": value}
-                    setting_text = (f"Turn {group['name']} on or off for {action.display_name}. Choosing is free and stays until changed. "
-                                   "It applies only on a qualifying hit; pay the chosen cost for each use. A miss costs nothing. "
-                                   "CP means Cultivation Points, paid from your Path resource. "
-                                   + rule)
-                    added.append(ActionDefinition(source_definition_id=f"{stem}.{field}.{value}", display_name=f"{group['name']}: {label}",
-                        owner_id=action.owner_id, economy=EconomyKind.NONE, resolution_kind="TYPED", target_kind="SELF",
-                        parameters={"typed": {"effects": [{"type": "attack_modifier_setting", **spec}], "numbers": typed.get("numbers") or {},
-                                              "duration": {"kind": "instant"}},
-                                    "attack_modifier_setting": spec, "setting_only": True, "player_only": True,
-                                    **({"requires_held_weapon": action.parameters["requires_held_weapon"]}
-                                       if action.parameters.get("requires_held_weapon") else {}),
-                                    "setting_description": setting_text, "expected_damage": 0} ))
     # Capture precedes final delivery. Some maneuvers deliberately emit only
     # talent variants, so their captured parent never becomes a usable action.
     # Hide a legacy route only when its owner's replacement toggle exists.
-    index = modifier_index([*actions, *added])
+    index = modifier_index(actions)
     for action in actions:
         typed = action.parameters.get("typed") or {}
         parent_id = typed.get("attack_modifier_variant")
         if parent_id and not variant_replaced(action, index):
             typed.pop("attack_modifier_variant", None)
-    return [*actions, *added]
+    return actions
 
 
 def _value(row: Any, field: str) -> Any:
     return row.get(field) if isinstance(row, dict) else getattr(row, field, None)
 
 
-def modifier_index(actions: Any) -> tuple[dict, set]:
-    """What variant_modifiers looks up: the attacks with attached modifiers by owner and id, and which of their modifiers
-    have a toggle. Accepts compiled model rows or sheet bundle dictionaries."""
-    parents, toggles = {}, set()
-    for row in actions:
-        parameters, owner = _value(row, "parameters") or {}, _value(row, "owner_id")
-        typed, setting = parameters.get("typed") or {}, parameters.get("attack_modifier_setting")
-        if typed.get("attack_modifier_loadout"):
-            parents.setdefault((owner, _value(row, "source_definition_id")), typed)
-        if setting and setting.get("field") == "on":
-            toggles.add((owner, setting.get("family"), setting["modifier"]))
-    return parents, toggles
+def controls(source, typed):
+    if typed.get("attack_modifier_loadout") and source == _item_family(source) and not typed.get("variant_of") and not typed.get("opportunity_of"):
+        return typed.get("attack_modifier_loadout") or []
+    return []
 
 
-def variant_modifiers(action: Any, index: tuple[dict, set]) -> list[dict]:
+def stem(family, modifier):
+    # Preset files and journals use these keys even when the option is no longer an action.
+    return family + ".rider." + hashlib.sha256(modifier.encode()).hexdigest()[:8]
+
+
+def fields(group):
+    return {"on": {"toggle": group["name"]},
+            "payment": {"ask": "Ask me when it hits", **{k: price(p) for k, p in payment_choices(group).items()}},
+            "option": {"ask": "Ask me when it hits", **{o["id"]: o["label"] for o in group["options"]}},
+            "damage": {"ask": "Ask me when it hits", **{kind: kind.title() for kind in damage_types(
+                [row for option in group["options"] for row in option["effects"]])}}}
+
+
+def setting(actions, source):
+    family, sep, tail = source.rpartition(".rider.")
+    parent = actions.get(family) if sep else None
+    if parent:
+        key, _, choice = tail.partition(".")
+        field, _, value = choice.partition(".")
+        for group in controls(family, parent.parameters["typed"]):
+            if stem(family, group["id"]) == family + sep + key and value in fields(group).get(field, {}):
+                return {"family": family, "modifier": group["id"], "name": group["name"], "field": field, "value": value}
+
+
+def modifier_index(actions: Any) -> dict:
+    """Owned attack controls, from compiled model rows or sheet bundle dictionaries."""
+    return {(_value(row, "owner_id"), source): groups for row in actions
+            if (groups := controls(source := _value(row, "source_definition_id"),
+                                   (_value(row, "parameters") or {}).get("typed") or {}))}
+
+
+def variant_modifiers(action: Any, index: dict) -> list[dict]:
     """Owned parent groups controlling modifiers embedded in a captured variant.
 
     Shared by candidate admission and sheet replacement checks; missing parents/toggles are inert.
@@ -494,19 +489,14 @@ def variant_modifiers(action: Any, index: tuple[dict, set]) -> list[dict]:
     parent_id = typed.get("attack_modifier_variant")
     if not parent_id:
         return []
-    parents, toggles = index
-    owner = _value(action, "owner_id")
-    parent = parents.get((owner, parent_id))
-    if parent is None or parent.get("variant_of"):
-        return []
     modifiers = set((typed.get("modifier") or {}).get("id", "").split("+"))
     for modifier in typed.get("selected_modifiers") or []:
         modifiers.update(modifier.get("id", "").split("+"))
     item = _item_family(parent_id)
-    return [group for key, group in {g["id"]: g for g in parent["attack_modifier_loadout"]}.items() if key in modifiers and (owner, item, key) in toggles]
+    return [group for group in index.get((_value(action, "owner_id"), item), ()) if group["id"] in modifiers]
 
 
-def variant_replaced(action: Any, index: tuple[dict, set]) -> bool:
+def variant_replaced(action: Any, index: dict) -> bool:
     """True only when a captured variant has an owned usable parent/toggle."""
     return bool(variant_modifiers(action, index))
 
@@ -579,10 +569,7 @@ def set_choice(ctx: Any, row: dict[str, Any]) -> None:
     group = next((g for g in groups if g["id"] == row["modifier"]), None)
     if group is None:
         return
-    valid = {"on": ["toggle"], "option": ["ask", *(o["id"] for o in group["options"])],
-             "payment": ["ask", *payment_choices(group)],
-             "damage": ["ask", *damage_types([e for o in group["options"] for e in o["effects"]])]}
-    if row["value"] not in valid.get(row["field"], []):
+    if row["value"] not in fields(group).get(row["field"], {}):
         return
     data = chosen(ctx.actor, row["family"], group)
     if not data.get("family") and any(g["id"] == row["modifier"] and g.get("legacy_paid") for g in groups):
@@ -602,27 +589,6 @@ def set_choice(ctx: Any, row: dict[str, Any]) -> None:
         for g in groups:
             if g["id"] not in fits and g.get("one_of") == group["one_of"] and g["id"] != row["modifier"] and chosen(ctx.actor, row["family"], g)["on"]:
                 set_choice(ctx, {**row, "modifier": g["id"], "name": g["name"], "field": "on", "value": "toggle"})
-
-
-def settings_batch_key(action: Any) -> tuple | None:
-    """Approve only absolute rider selections; toggles keep the combat route."""
-    spec = (action.parameters or {}).get("attack_modifier_setting")
-    effects = ((action.parameters or {}).get("typed") or {}).get("effects") or []
-    if (not spec or spec.get("field") not in {"payment", "option", "damage"}
-            or effects != [{"type": "attack_modifier_setting", **spec}]):
-        return None
-    return spec["family"], spec["modifier"], spec["field"]
-
-
-def composition(action):
-    """Draft toggles are parity changes, bound to an immutable fight version."""
-    spec = (action.parameters or {}).get("attack_modifier_setting")
-    effects = ((action.parameters or {}).get("typed") or {}).get("effects") or []
-    if (not spec or effects != [{"type": "attack_modifier_setting", **spec}]
-            or spec.get("field") not in {"on", "payment", "option", "damage"}):
-        return None
-    return {"key": ["attack_modifier", spec["family"], spec["modifier"], spec["field"]],
-            "mode": "toggle" if spec["field"] == "on" else "select", "family": spec["family"]}
 
 
 def select(ctx, target, group, field, values, saved, *, allow_decline=True):
@@ -798,7 +764,7 @@ def project_rows(actions, actor_id, saved, affected_sources):
     from types import SimpleNamespace
     grouped = {}
     for source in saved:
-        spec = actions[source].parameters.get("attack_modifier_setting")
+        spec = setting(actions, source)
         if not spec:
             continue
         data = grouped.setdefault((spec["family"], spec["modifier"]), {
@@ -821,7 +787,7 @@ def project_rows(actions, actor_id, saved, affected_sources):
 def batch_rows(engine: Any, actor_id: str, sources: list[str]) -> list[dict]:
     """Shared settings_service view: rerender only affected families with the existing renderer."""
     families = {spec["family"] for source in sources
-                if (spec := engine.action_catalog[source].parameters.get("attack_modifier_setting"))}
+                if (spec := setting(engine.action_catalog, source))}
     if not families:
         return []
     out = {}
@@ -831,29 +797,16 @@ def batch_rows(engine: Any, actor_id: str, sources: list[str]) -> list[dict]:
 
 def presentation(menu: dict | None, engine: Any, out: dict, *, families: set[str] | None = None) -> None:
     """Add modifier rows/selectors to the existing Darkness Options transport."""
-    # Settings select future on-hit behaviour, not the exact legal variant
-    # candidate (including its targets, destination and options). Keep each
-    # issued action group admitted by the human loadout gate so human and
-    # model-seat pages can select every enabled route.
-    choices = {}
+    # Old fights still issue the original candidates. Keep them out of the action bar.
     for group in (menu or {}).get("actions") or []:
-        action = engine.action_catalog.get(group["source_definition_id"])
-        spec = (getattr(action, "parameters", {}) or {}).get("attack_modifier_setting")
-        if spec and group.get("options"):
-            choices[action.source_definition_id] = group["options"][0]["candidate_id"]
-            group["shape"] = spec["family"]
-    settings_of: dict = {}
-    for action in engine.action_catalog.values():
-        if spec := action.parameters.get("attack_modifier_setting"):
-            settings_of.setdefault((spec["family"], spec["modifier"]), []).append(action)
+        source = group["source_definition_id"]
+        if ".rider." in source:
+            group["shape"] = source.partition(".rider.")[0]
     for action in engine.action_catalog.values():
         typed = action.parameters.get("typed") or {}
-        modifiers = typed.get("attack_modifier_loadout") or []
-        if typed.get("variant_of") or not modifiers:
-            continue
-        source = action.source_definition_id
-        item = _item_family(source)
-        if source != item or (families is not None and item not in families):
+        item = source = action.source_definition_id
+        modifiers = controls(item, typed)
+        if not modifiers or (families is not None and item not in families):
             continue
         actor = engine.state.actors.get(action.owner_id)
         if actor is None or not _shared_setting_available(engine, actor, action):
@@ -861,10 +814,16 @@ def presentation(menu: dict | None, engine: Any, out: dict, *, families: set[str
         if action.parameters.get("requires_held_weapon") and source not in _possessed_families(engine, actor):
             continue  # A borrowed action names one exact physical weapon, as before.
         for modifier in modifiers:
-            settings_ = settings_of.get((item, modifier["id"]), ())
-            toggle = next((a for a in settings_ if a.parameters["attack_modifier_setting"]["field"] == "on"), None)
-            if toggle is None:
-                continue  # an Opportunity Attack uses the existing off-turn Ask-me flow
+            prefix = stem(item, modifier["id"])
+            values = fields(modifier)
+            def button(field, value):
+                source = f"{prefix}.{field}.{value}"
+                live = menu and menu.get("manual") and menu["actor_id"] == action.owner_id
+                if live:
+                    menu["composition"][source] = {"key": ["attack_modifier", item, modifier["id"], field],
+                        "mode": "toggle" if field == "on" else "select", "family": item, "source": source,
+                        "label": f"{modifier['name']}: {values[field][value]}"}
+                return {"button_id": f"act:{source}", "candidate_id": source if live else None}
             rows = out.setdefault(action.owner_id, [])
             entry = next((e for e in rows if e["base"] == item), None)
             if entry is None:
@@ -881,22 +840,21 @@ def presentation(menu: dict | None, engine: Any, out: dict, *, families: set[str
                 "damage": set(damage_types(selected["effects"])) if selected else None,
             }
             for field, label in (("payment", "Pay on hit"), ("option", "Effect on hit / failed save"), ("damage", "Damage type")):
-                all_options = [{"value": a.parameters["attack_modifier_setting"]["value"], "label": a.display_name.split(": ", 1)[-1],
-                         "button_id": f"act:{a.source_definition_id}", "candidate_id": choices.get(a.source_definition_id)}
-                        for a in settings_ if a.parameters["attack_modifier_setting"]["field"] == field]
+                all_options = [{"value": value, "label": text, **button(field, value)}
+                               for value, text in sorted(values[field].items())] if len(values[field]) > 1 else []
                 opts = [o for o in all_options if field not in applicable or applicable[field] is None
                         or o['value'] == 'ask' or o['value'] in applicable[field]]
                 if len(opts) > 1:
                     current = saved[field] if any(o["value"] == saved[field] for o in opts) else "ask"
                     allowed = {}
                     for option in modifier['options']:
-                        values = ({key for key, p in payment_choices(modifier).items() if p in option['payments']}
+                        allowed_values = ({key for key, p in payment_choices(modifier).items() if p in option['payments']}
                                   if field == 'payment' else set(damage_types(option['effects'])) if field == 'damage' else None)
-                        if values is not None:
-                            allowed[option['id']] = sorted({'ask', *values})
+                        if allowed_values is not None:
+                            allowed[option['id']] = sorted({'ask', *allowed_values})
                     selectors.append({"field": field, "label": label, "current": current, "options": opts,
                                       "all_options": all_options, "allowed_by_effect": allowed})
             entry.setdefault("modifiers", []).append({"name": modifier["name"], "on": bool(saved["on"]), "selectors": selectors,
-                "button_id": f"act:{toggle.source_definition_id}", "candidate_id": choices.get(toggle.source_definition_id),
+                **button("on", "toggle"),
                 "description": description(modifier),
                 "cost": " or ".join(price(p) for p in payment_choices(modifier).values())})

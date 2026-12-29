@@ -2386,7 +2386,7 @@ def _button_rank(button: dict[str, Any], ready: list[str]) -> int:
 def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[str, Any]]:
     """Buttons generated from the compiled combat bundle and the sheet (see docs/tabletop/BUTTON_SCHEMA.md)."""
     from .settings_service import is_setting_action
-    from .critical_attacks import modifier_index, variant_replaced
+    from .critical_attacks import modifier_index, variant_replaced, stem, payment_choices, price, description as rider_description
 
     modifiers = modifier_index(bundle.get("action_catalog") or [])
     buttons: list[dict[str, Any]] = []
@@ -2399,21 +2399,22 @@ def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[s
         parameters = row.get("parameters") or {}
         if variant_replaced(row, modifiers):
             continue  # legacy/AI variants are represented by one player toggle
-        setting = parameters.get("attack_modifier_setting")
-        if setting:
-            if setting["field"] == "on":
-                from .critical_attacks import payment_choices, price
-                from .factory_compiler import _rules_text
-                parent = next(a for a in bundle["action_catalog"] if a["source_definition_id"] == setting["family"])
-                group = next(g for g in parent["parameters"]["typed"]["attack_modifier_loadout"] if g["id"] == setting["modifier"])
-                shapes.append({"id": f"act:{row['source_definition_id']}", "label": setting["name"], "group": "actions", "kind": "combat",
-                    "economy": "NONE", "combat": {"source_definition_id": row["source_definition_id"], "target_kind": "SELF"}, "roll": None,
-                    "detail": {"cost": " or ".join(price(p) for p in payment_choices(group).values())},
-                    "description": engine_button_description(row), "source": "auto", "tags": ["modifier"], "attack_modifier": True,
-                    "variant_of": f"act:{setting['family']}", "parent": setting["family"],
-                    "modifier": {"id": setting["modifier"], "name": setting["name"],
-                    "description": str(_rules_text().get(setting["modifier"]) or ""), "precondition": ""}})
+        if parameters.get("attack_modifier_setting"):
             continue
+        family = row["source_definition_id"]
+        for group in modifiers.get((row["owner_id"], family), ()):
+            from .factory_compiler import _rules_text
+            source = stem(family, group["id"]) + ".on.toggle"
+            shapes.append({"id": f"act:{source}", "label": group["name"], "group": "actions", "kind": "combat",
+                "economy": "NONE", "combat": {"source_definition_id": source, "target_kind": "SELF"}, "roll": None,
+                "detail": {"cost": " or ".join(price(p) for p in payment_choices(group).values())},
+                "description": (f"Turn {group['name']} on or off for {row['display_name']}. Choosing is free and stays until changed. "
+                                "It applies only on a qualifying hit; pay the chosen cost for each use. A miss costs nothing. "
+                                "CP means Cultivation Points, paid from your Path resource. " + rider_description(group)),
+                "source": "auto", "tags": ["modifier"], "attack_modifier": True,
+                "variant_of": f"act:{family}", "parent": family,
+                "modifier": {"id": group["id"], "name": group["name"],
+                "description": str(_rules_text().get(group["id"]) or ""), "precondition": ""}})
         if (row.get("parameters") or {}).get("item_action"):
             continue  # Drop / Pick up an item: the table's Items panel
         if (row.get("parameters") or {}).get("zone_shape"):
@@ -2826,7 +2827,7 @@ def _aspect_text_index() -> dict[str, dict[str, Any]]:
 ECONOMY_LABELS = {"action": "Action", "bonus_action": "Bonus action", "reaction": "Reaction", "passive": "Passive", "free": "Free"}
 
 
-INSIGHT_BOUNDARY_STATUS = {"automated": "auto", "manual": "info", "build": "build"}
+INSIGHT_BOUNDARY_STATUS = {"automated": "auto", "unavailable": "info", "build": "build"}
 
 
 def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automated: set[str],

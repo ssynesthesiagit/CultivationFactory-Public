@@ -191,6 +191,9 @@ class Dao:
     def _decree(self, aspect: str, rows: dict[str, Any], key: str) -> dict[str, Any]:
         effects = []
         for on in rows["on"]:  # each act of an enemy breaks it once, whatever the act does (the row's group is the Decree)
+            if on.get("course") == "against":
+                effects.append({"type": "on_event", "event": "turn_start", "by": "enemy", "to": "actor",
+                                "actor": [f"inside {self.territory_of(aspect)[1]}"], "effects": [{"type": "choose_heading"}]})
             punishment = self._punishment(aspect, on)
             limits = {word: value for word, value in on.items() if word not in ("of", "effects")}
             who, side = ("subject", {"on": "enemy"}) if on.get("of") == "subject" else ("actor", {"by": "enemy", "to": "actor"})
@@ -200,7 +203,10 @@ class Dao:
     def _punishment(self, aspect: str, on: dict[str, Any]) -> list[dict[str, Any]]:
         """What a creature suffers that breaks this Aspect's Decree by ``on``."""
         rows, world = self.rows[aspect]["decree"], self.cl >= LEVELS[-1] and aspect == self.leading
-        harm = [_damage("Dao World" if world else "Decree", self.types), *rows.get("effects", []), *on.get("effects", [])]
+        damage = _damage("Dao World" if world else "Decree", self.types)
+        if states := rows.get("damage_when"):
+            damage = {"type": "if_target_state", "states": states, "effects": [damage]}
+        harm = [damage, *rows.get("effects", []), *on.get("effects", [])]
         return [self._save(rows["save"], harm)] if rows.get("save") and not world else harm
 
     def path_gifts(self) -> dict[str, Any]:
@@ -256,7 +262,12 @@ class Dao:
             size = self.reach_of(aspect)
             ability, fail, always, _ = rows.pop("save"), rows.pop("fail", []), rows.pop("always", []), rows.pop("acts", [])
             starts, answers = [], always  # an answer to an event always listens; what it waits for ("while") is the Territory's own state
-            for lasting in [option["effects"] for option in domain.get("options") or []] or [domain.get("effects") or []]:
+            # Economy-only options share one permanent Domain.
+            options = domain.get("options") or []
+            if not any("effects" in option for option in options):
+                options = [domain]
+            for option in options:
+                lasting = option.get("effects", domain.get("effects")) or []
                 kept = [_forever(row) for row in lasting if row["type"] in LASTING and row.get("applies_to") != "target"]
                 own = next((row for row in kept if row["type"] == "zone"), {})
                 answers = [*answers, *(row for row in kept if row["type"] == "on_event")]

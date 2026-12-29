@@ -525,22 +525,7 @@
   "area": {
    "centered_on_self": false,
    "shape": "sphere",
-   "size_ft": 20,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "891182af16945516626cb403013a7a07e3c03c37a0ed45f5e9a7b980dfe438f8": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 20
   },
   "duration": {
    "amount": null,
@@ -629,7 +614,8 @@
       "duration": "until_start_of_next_turn",
       "expires_on": "START_OF_SOURCE_NEXT_TURN"
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "zone",
@@ -908,22 +894,7 @@
     },
     "area": {
      "shape": "sphere",
-     "size_ft": 60,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "32c8c64b999b8fd7878c8130b3a00a1b38d5b55963186d2dddd02f39176809ac": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": true,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "size_ft": 60
     },
     "effects": [
      {
@@ -1030,18 +1001,18 @@
        "on": [
         "start"
        ],
-       "who": "ally",
        "effects": [
         {
          "type": "repeat_save",
          "conditions": [
           "frightened"
          ],
-         "count": "1"
+         "count": "1",
+         "applies_to": "allies_in_area"
         },
         {
          "type": "temp_hp",
-         "applies_to": "target",
+         "applies_to": "allies_in_area",
          "formula": "pb",
          "duration": "instant"
         }
@@ -1087,22 +1058,7 @@
   },
   "area": {
    "shape": "sphere",
-   "size_ft": 15,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "fc736d681d9bf69991a12869e60c750c771b4180d3775308706185c47af2871b": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 15
   },
   "duration": {
    "kind": "instant",
@@ -1127,7 +1083,8 @@
        "seed_swelling"
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "options": [
@@ -1184,7 +1141,7 @@
         "applies_to": "target"
        }
       ],
-      "applies_to": "creatures_in_area"
+      "applies_to": "other_creatures_in_area"
      }
     ]
    },
@@ -1235,7 +1192,8 @@
         "mark": "Blossom",
         "reach_ft": 60,
         "only": true,
-        "uses_up": true
+        "uses_up": true,
+        "applies_to": "area"
        },
        {
         "type": "save",
@@ -1287,7 +1245,7 @@
           "applies_to": "target"
          }
         ],
-        "applies_to": "creatures_in_area"
+        "applies_to": "other_creatures_in_area"
        }
       ],
       "range": {
@@ -1319,7 +1277,8 @@
      {
       "type": "origin_choice",
       "area_source": "tianxia.talent.flowers.exploding_seed_blossom",
-      "only": true
+      "only": true,
+      "applies_to": "area"
      },
      {
       "type": "save",
@@ -1371,7 +1330,7 @@
         "applies_to": "target"
        }
       ],
-      "applies_to": "creatures_in_area"
+      "applies_to": "other_creatures_in_area"
      },
      {
       "type": "state",
@@ -1567,11 +1526,10 @@
          "on": [
           "start"
          ],
-         "who": "ally",
          "effects": [
           {
            "type": "healing",
-           "applies_to": "target",
+           "applies_to": "allies_in_area",
            "dice": {
             "count": 2,
             "sides": 8
@@ -1586,13 +1544,12 @@
          "on": [
           "start"
          ],
-         "who": "hostile",
          "effects": [
           {
            "type": "save",
            "ability": "con",
            "dc": "technique_save_dc",
-           "applies_to": "target",
+           "applies_to": "enemies_in_area",
            "on_fail": [
             {
              "type": "damage",
@@ -1902,22 +1859,7 @@
   "area": {
    "centered_on_self": false,
    "shape": "sphere",
-   "size_ft": 60,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "c3a782994818af0106d8bf1640beb4fd62941f688847b9469ae0465188d8d36f": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 60
   },
   "duration": {
    "amount": 1,
@@ -1944,7 +1886,8 @@
      "Thorned Bloom",
      "Poison Blossom",
      "Temporary Hit Points"
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "zone",
@@ -1966,12 +1909,11 @@
         "on": [
          "start"
         ],
-        "who": "ally",
         "name": "Garden of Infinite Blossoms: Temporary Hit Points",
         "effects": [
          {
           "type": "temp_hp",
-          "applies_to": "target",
+          "applies_to": "allies_in_area",
           "formula": "double_pb"
          }
         ]
@@ -1988,7 +1930,6 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "id": "Thorned Bloom",
         "name": "Garden of Infinite Blossoms: Thorned Bloom",
         "effects": [
@@ -1996,7 +1937,7 @@
           "type": "save",
           "ability": "dex",
           "dc": "technique_save_dc",
-          "applies_to": "creatures_in_area",
+          "applies_to": "enemies_in_area",
           "on_fail": [
            {
             "type": "damage",
@@ -2058,7 +1999,6 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "id": "Poison Blossom",
         "name": "Garden of Infinite Blossoms: Poison Blossom",
         "effects": [
@@ -2135,7 +2075,8 @@
             "on": "",
             "duration": "instant"
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          }
         ]
        }
@@ -2168,13 +2109,12 @@
         "on": [
          "start"
         ],
-        "who": "ally",
         "id": "Clear a condition",
         "name": "Garden of Infinite Blossoms: Clear a condition",
         "effects": [
          {
           "type": "end_effect",
-          "applies_to": "target",
+          "applies_to": "allies_in_area",
           "select": "any",
           "conditions": [
            "blinded",
@@ -2208,13 +2148,12 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "id": "Blossoms",
       "name": "Garden of Infinite Blossoms: Blossoms",
       "effects": [
        {
         "type": "save",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "ability": "con",
         "dc": "technique_save_dc",
         "on_fail": [
@@ -2271,7 +2210,8 @@
       "condition": "state.immortal_lotus_seed",
       "applies_to": "target"
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "tags": [
@@ -2335,22 +2275,7 @@
   "area": {
    "centered_on_self": true,
    "shape": "emanation",
-   "size_ft": 30,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "6cfa20ac70d4c34b3ab97972d444f1855b3e0003242623e0e0c0aac4aa4c5cf5": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 30
   },
   "duration": {
    "amount": 1,
@@ -2367,7 +2292,6 @@
       "on": [
        "start"
       ],
-      "who": "ally",
       "effects": [
        {
         "type": "choose_effects",
@@ -2408,7 +2332,8 @@
           ],
           "display_label": "Increase Speed by 10 feet until the end of this turn"
          }
-        ]
+        ],
+        "applies_to": "allies_in_area"
        }
       ]
      },
@@ -2417,7 +2342,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -2466,12 +2390,14 @@
           "type": "half_damage",
           "applies_to": "target"
          }
-        ]
+        ],
+        "applies_to": "enemies_in_area"
        }
       ]
      }
     ],
-    "follows_owner": true
+    "follows_owner": true,
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -2553,11 +2479,10 @@
       "on": [
        "start"
       ],
-      "who": "ally",
       "effects": [
        {
         "type": "healing",
-        "applies_to": "target",
+        "applies_to": "allies_in_area",
         "formula": "pb"
        }
       ]
@@ -2664,7 +2589,8 @@
         "applies_to": "self",
         "formula": "pb"
        }
-      ]
+      ],
+      "applies_to": "area"
      }
     ]
    }
@@ -2917,7 +2843,8 @@
       "duration": "until_end_of_turn",
       "expires_on": "END_OF_HOLDER_NEXT_TURN"
      }
-    ]
+    ],
+    "applies_to": "creatures_in_area"
    }
   ]
  },
@@ -3021,7 +2948,8 @@
       "on": "",
       "duration": "instant"
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -3083,7 +3011,7 @@
     "type": "save",
     "ability": "con",
     "dc": "technique_save_dc",
-    "applies_to": "target",
+    "applies_to": "creatures_in_area",
     "duration": "instant",
     "on_fail": [
      {
@@ -3250,22 +3178,7 @@
    "shape": "sphere",
    "size_ft": 10,
    "centered_on_self": false,
-   "surface_bound": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "e7c59e474e64adc2c7a7c59d852cc7fefa233b7a8d03f59bb11152650df84269": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "surface_bound": true
   },
   "duration": {
    "amount": 1,
@@ -3283,14 +3196,13 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "per_round": false,
       "effects": [
        {
         "type": "save",
         "ability": "dex",
         "dc": "technique_save_dc",
-        "applies_to": "creatures_in_area",
+        "applies_to": "enemies_in_area",
         "on_fail": [
          {
           "type": "damage",
@@ -3341,7 +3253,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "creatures_in_area"
    }
   ],
   "upgrades": [
@@ -3366,7 +3279,8 @@
         "mark": "Blossom",
         "reach_ft": 60,
         "only": true,
-        "uses_up": true
+        "uses_up": true,
+        "applies_to": "area"
        },
        {
         "type": "zone",
@@ -3377,14 +3291,13 @@
            "enter",
            "start"
           ],
-          "who": "hostile",
           "per_round": false,
           "effects": [
            {
             "type": "save",
             "ability": "dex",
             "dc": "technique_save_dc",
-            "applies_to": "creatures_in_area",
+            "applies_to": "enemies_in_area",
             "on_fail": [
              {
               "type": "damage",
@@ -3436,7 +3349,8 @@
           ]
          }
         ],
-        "name": "Thorned Bloom"
+        "name": "Thorned Bloom",
+        "applies_to": "creatures_in_area"
        }
       ],
       "range": {

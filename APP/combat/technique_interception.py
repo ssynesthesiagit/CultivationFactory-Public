@@ -168,7 +168,8 @@ def lessen(ctx: Any, row: dict) -> None:
         apply(ctx, {'save_mode': row['save_mode']})
     flight = ctx.engine._typed_pending_technique['context']
     if row.get('spares'):
-        flight.targets[:] = [t for t in flight.targets if t is not ctx.target]
+        spared = ctx.actor if ctx.target is flight.actor else ctx.target
+        flight.targets[:] = [t for t in flight.targets if t is not spared]
         return
     if row.get('shorter_ft') or row.get('half_area') or row.get('delay'):
         _reshape(ctx.engine, flight, row)

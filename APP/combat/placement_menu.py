@@ -66,6 +66,28 @@ def _bounds(grid, volume, action):
             range(max(0, min(ys) - reach), min(grid.height, max(ys) + reach + 1)))
 
 
+def _possible_hits(engine, actor, action, sample):
+    """Only for AI probes that discard misses. Test the shape before sight, cover and risk.
+
+    Use the preview's observed volumes. Obstacles and recipient rules can only narrow the shape.
+    """
+    from .action_geometry import point
+    from .area_knowledge import preview_engine
+    from .candidate_knowledge import roster
+    from .relations import relation, ENEMY
+    from .spatial_areas import actor_positions
+    from .typed_executor import _in_shape
+    area = (action.parameters.get('typed') or {}).get('area') or {}
+    if (action.resolution_kind != 'TYPED' or not area.get('size_ft') or area.get('shape') == 'wall'
+            or 'cell_placement' in action.parameters or not action.parameters.get('ai_empty_area_filter', True)):
+        return sample
+    view = preview_engine(engine, actor)
+    vertex = point(view, actor)
+    cells = [cell for other in roster(engine) if other.active and relation(view, actor, other) == ENEMY
+             for cell in actor_positions(view, other)]
+    return [aim for aim in sample if any(map(_in_shape(view, vertex, aim, area), cells))]
+
+
 def squares(grid, intent, levels):
     """The chosen square, a sample, or rows in map order until the menu finds a witness."""
     from .area_knowledge import needs_sight
@@ -73,10 +95,12 @@ def squares(grid, intent, levels):
     from .senses import perceives_cell
     from .targeting import line_of_effect
 
-    asked = _SQUARES.get()
+    asked, bound = _SQUARES.get(), _RANGE.get()
     if intent is None and asked is not None:
-        return [position for position in asked if position.z in levels]
-    bound = _RANGE.get()
+        sample = [position for position in asked if position.z in levels]
+        if bound and foes_only():
+            return _possible_hits(*bound, sample)
+        return sample
     if intent is not None or bound is None:
         xs, ys, zs = axes(grid, intent, levels)
         return (Position(x=x, y=y, z=z) for y in ys for x in xs for z in zs)

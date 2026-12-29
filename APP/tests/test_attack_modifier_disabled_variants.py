@@ -11,7 +11,7 @@ import pytest
 from combat import embedding_rank, menu_rank
 from combat.critical_attacks import CONDITION, enabled_variant, modifier_index, project_rows, variant_replaced
 from combat.placement_menu import query as placement_query
-from tests.hunt36_support import LEFT, RIGHT, fight, reload, send, turn
+from tests.hunt36_support import LEFT, RIGHT, fight, reload, turn
 
 
 def test_off_on_off_preserves_every_other_route_and_restores_exact_variants(tmp_path, monkeypatch):
@@ -31,8 +31,8 @@ def test_off_on_off_preserves_every_other_route_and_restores_exact_variants(tmp_
     variants = {a.source_definition_id for a in engine.action_catalog.values()
                 if a.owner_id == LEFT and variant_replaced(a, modifier_index(engine.action_catalog.values()))}
     assert variants
-    toggles = [a.source_definition_id for a in engine.action_catalog.values()
-               if a.owner_id == LEFT and (a.parameters.get("attack_modifier_setting") or {}).get("field") == "on"]
+    from tests.hunt36_support import save_choices, toggle_sources
+    toggles = toggle_sources(table, mid)
     assert toggles
 
     def routes():
@@ -47,16 +47,13 @@ def test_off_on_off_preserves_every_other_route_and_restores_exact_variants(tmp_
         offered.update(o["candidate_id"] for o in menu["moves"])
         offered.add(menu["end_turn"])
         assert offered == {c.candidate_id for c in candidates}
-        assert set(toggles) <= {c.source_definition_id for c in candidates}
+        assert set(toggles).isdisjoint(native_sources)
         return {json.dumps(c.model_dump(mode="json", exclude={
             "candidate_id", "decision_id", "state_version", "metadata"}), sort_keys=True)
                 for c in candidates}, {c.source_definition_id for c in candidates}
 
     def toggle_all():
-        for source in toggles:
-            engine = combat._load_session(mid).engine
-            send(combat, table, mid, next(c.candidate_id for c in engine.legal_candidates()
-                                        if c.source_definition_id == source))
+        save_choices(table, mid, LEFT, toggles)
 
     off, sources = routes()
     assert not sources & variants, "an off-by-default rider was offered as a paid attack"
@@ -81,7 +78,7 @@ def test_off_on_off_preserves_every_other_route_and_restores_exact_variants(tmp_
     assert {row for row in on if json.loads(row)["source_definition_id"] in variants} <= ai
 
 
-def fixture(*, modifiers=("one", "two"), controls=("one", "two"), saved=(), mode="MANUAL", legacy=False, owner_id=None):
+def fixture(*, modifiers=("one", "two"), saved=(), mode="MANUAL", legacy=False, owner_id=None):
     parent = SimpleNamespace(source_definition_id="parent", owner_id="actor",
         parameters={"typed": {"attack_modifier_loadout": [
             {"id": key, "legacy_paid": legacy} for key in modifiers]}})
@@ -89,9 +86,6 @@ def fixture(*, modifiers=("one", "two"), controls=("one", "two"), saved=(), mode
         parameters={"typed": {"attack_modifier_variant": "parent",
             "selected_modifiers": [{"id": "+".join(modifiers)}]}})
     actions = {row.source_definition_id: row for row in (parent, action)}
-    for key in controls:
-        actions[key] = SimpleNamespace(source_definition_id=key, owner_id="actor",
-            parameters={"attack_modifier_setting": {"family": "parent", "modifier": key, "field": "on"}})
     actor = SimpleNamespace(entity_id="actor", owner_id=owner_id, conditions={
         key: SimpleNamespace(condition_id=CONDITION, data={
             "family": "parent", "modifier": key, "on": on})
@@ -120,10 +114,8 @@ def test_sheet_projection_of_canonical_rider_needs_no_fight_state():
     parent = SimpleNamespace(source_definition_id="parent", owner_id="actor", display_name="Parent attack",
         parameters={"typed": {"weapon": True, "attack_modifier_family": "parent",
             "attack_modifier_loadout": [{"id": "one", "name": "Rider one",
-                "options": [{"id": "opt", "payments": [], "effects": []}]}]}})
-    toggle = SimpleNamespace(source_definition_id="toggle-one", owner_id="actor", display_name="Rider one: on",
-        parameters={"attack_modifier_setting": {"family": "parent", "modifier": "one", "field": "on", "value": 1}})
-    rows = project_rows({"parent": parent, "toggle-one": toggle}, "actor", [], None)
+                "options": [{"id": "opt", "label": "Use", "payments": [], "effects": []}]}]}})
+    rows = project_rows({"parent": parent}, "actor", [], None)
     assert [row["name"] for row in rows] == ["Rider one"]
-    assert rows[0]["button_id"] == "act:toggle-one"
+    assert rows[0]["button_id"].startswith("act:parent.rider.")
     assert rows[0]["on"] is False

@@ -169,12 +169,28 @@ def contributors(engine, owner, subject, state, mark):
             and c.source_actor_id == owner.entity_id and c.source_definition_id in grants for c in other.conditions.values())]
 
 
+def paired(engine, owner, first, rule):
+    """Marked opponents farther along this thrust; enough marks separately or in total."""
+    from .relation_models import opposed
+    from .typed_executor import in_area
+
+    mark, reach = rule["mark"], rule["range_ft"]
+    held = count(engine, owner, first, mark)
+    start, aim = owner.position, first.position
+    line = {"shape": "line", "size_ft": reach, "width_ft": 5}
+    return [other for other in engine.state.actors.values() if held and other.active and opposed(owner, other)
+            and engine._distance_actor_to_actor(owner, first) < engine._distance_actor_to_actor(owner, other) <= reach
+            and in_area(engine, start, aim, other.position, line)
+            and (more := count(engine, owner, other, mark)) and (held + more >= rule["total"] or min(held, more) >= rule["single"])]
+
+
 def count(engine: Any, owner: Any, subject: Any, name: str) -> int:
     """How many of the owner's marks of this name it bears; the name of a shared pool counts every mark in that pool."""
     mark = _mark(owner, subject, name)
     if mark is None:
         return _pool(owner, subject, name) if subject else 0
-    return max(1, int((mark.data or {}).get("count") or owner.turn_flags.get(_key(name, subject)) or 1))
+    held = max(1, int((mark.data or {}).get("count") or owner.turn_flags.get(_key(name, subject)) or 1))
+    return held - owner.turn_flags.get(f"unavailable:{name}:{subject.entity_id}", 0)
 
 
 def _grown(engine: Any, owner: Any, name: str, number: int) -> dict[str, Any] | None:
@@ -226,7 +242,7 @@ def spend(engine: Any, owner: Any, subject: Any, name: str, source: str, number:
             most = max(_pooled(owner, subject, name), key=lambda mark: mark.data["count"])
             _set(engine, owner, subject, most.data["mark"], most.data["count"] - 1, source)
         return True
-    _set(engine, owner, subject, name, held - number, source)
+    _set(engine, owner, subject, name, held - number + owner.turn_flags.get(f"unavailable:{name}:{subject.entity_id}", 0), source)
     return True
 
 
@@ -292,6 +308,13 @@ def placed(ctx: Any, effect: dict[str, Any], subject: Any, expires: str, data: d
     number = cap if placing == "max" else count(ctx.engine, ctx.actor, subject, name) + (_cap(ctx, placing) if placing == "PB" else int(placing))
     if cap:
         number = min(number, cap)
+    if effect.get("hidden"):
+        data = {**(data or {}), "hidden": True}
+    if effect.get("until_next_turn"):
+        key = f"unavailable:{name}:{subject.entity_id}"
+        available = count(ctx.engine, ctx.actor, subject, name)
+        number = min(cap, number + ctx.actor.turn_flags.get(key, 0))
+        ctx.actor.turn_flags[key] = number - available
     if shared is None:
         if rider := effect.get("rider"):
             data = {**(data or {}), "rider": ctx.damage_cache.get("picked_rider") if rider == "$picked" else rider}

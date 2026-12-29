@@ -120,3 +120,11 @@ def test_emerging_starts_a_new_possession_past_the_expiry_checkpoint():
     _turn(f, f.pool('qi'))
     assert f.pool('qi') == 1 and [z.center for z in f.e.state.zones.values() if z.active] == [f.ally.position]
     assert [a for a in (f.foe, f.ally) if any(c.condition_id.endswith('venom_host') for c in a.conditions.values())] == [f.ally]
+
+
+def test_forcing_the_spirit_closes_expressions_for_the_scene():
+    f = Fight(['version.spirit_companions.parasite_host_scripture'])
+    pool = 'resource:named.bond_strain'
+    f.e._gain_resource(f.me, pool, 3, 'test')
+    f.e._spend_resource(f.me, pool, 1, 'test')
+    assert any(c.condition_id == 'condition:typed.state.spirit_refusal' for c in f.me.conditions.values())

@@ -4045,6 +4045,186 @@
     "path": "authority/bible/02_aspects_of_the_dao/85_yin.md",
     "heading": "- **Moonless Auditor"
    }
+  },
+  "version.beastmastery.beast_companion_tamer": {
+   "name": "Beast Companion (Tamer)",
+   "aspect_id": "tianxia.aspect.beastmastery",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/07_beastmastery.md",
+    "heading": "- **Beast Companion"
+   }
+  },
+  "version.beauty.fading_lotus_scripture": {
+   "name": "Fading Lotus Scripture",
+   "aspect_id": "tianxia.aspect.beauty",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/08_beauty.md",
+    "heading": "- **Fading Lotus Scripture"
+   }
+  },
+  "version.blacksmith.blood_quench_scripture": {
+   "name": "Blood-Quench Scripture",
+   "aspect_id": "tianxia.aspect.blacksmith",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/10_blacksmith.md",
+    "heading": "- **Blood-Quench Scripture"
+   }
+  },
+  "version.brute.gentle_giant": {
+   "name": "Gentle Giant",
+   "aspect_id": "tianxia.aspect.brute",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/12_brute.md",
+    "heading": "- **Gentle Giant"
+   }
+  },
+  "version.chains.iron_only_scripture": {
+   "name": "Iron-Only Scripture",
+   "aspect_id": "tianxia.aspect.chains",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/13_chains.md",
+    "heading": "- **Iron-Only Scripture"
+   }
+  },
+  "version.chains.bound_anchor_scripture": {
+   "name": "Bound Anchor Scripture",
+   "aspect_id": "tianxia.aspect.chains",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/13_chains.md",
+    "heading": "- **Bound Anchor Scripture"
+   }
+  },
+  "version.chains.merciful_captor_scripture": {
+   "name": "Merciful Captor Scripture",
+   "aspect_id": "tianxia.aspect.chains",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/13_chains.md",
+    "heading": "- **Merciful Captor Scripture"
+   }
+  },
+  "version.chains.soul_shackle_scripture": {
+   "name": "Soul-Shackle Scripture",
+   "aspect_id": "tianxia.aspect.chains",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/13_chains.md",
+    "heading": "- **Soul-Shackle Scripture"
+   }
+  },
+  "version.daemonic_cultivation.beast_demon_scripture": {
+   "name": "Beast Demon Scripture",
+   "aspect_id": "tianxia.aspect.daemonic_cultivation",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/14_daemonic_cultivation.md",
+    "heading": "- **Beast Demon Scripture"
+   }
+  },
+  "version.destruction.hand_of_ruin_scripture": {
+   "name": "Hand-of-Ruin Scripture",
+   "aspect_id": "tianxia.aspect.destruction",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/17_destruction.md",
+    "heading": "- **Hand-of-Ruin Scripture"
+   }
+  },
+  "version.destruction.slow_building_ruin_scripture": {
+   "name": "Slow-Building Ruin Scripture",
+   "aspect_id": "tianxia.aspect.destruction",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/17_destruction.md",
+    "heading": "- **Slow-Building Ruin Scripture"
+   }
+  },
+  "version.destruction.siege_bound_scripture": {
+   "name": "Siege-Bound Scripture",
+   "aspect_id": "tianxia.aspect.destruction",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/17_destruction.md",
+    "heading": "- **Siege-Bound Scripture"
+   }
+  },
+  "version.disease.hidden_carrier_scripture": {
+   "name": "Hidden Carrier Scripture",
+   "aspect_id": "tianxia.aspect.disease",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/18_disease.md",
+    "heading": "- **Hidden Carrier Scripture"
+   }
+  },
+  "version.disease.one_symptom_scripture": {
+   "name": "One-Symptom Scripture",
+   "aspect_id": "tianxia.aspect.disease",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/18_disease.md",
+    "heading": "- **One-Symptom Scripture"
+   }
+  },
+  "version.drunken_style.honest_stumble": {
+   "name": "Honest Stumble",
+   "aspect_id": "tianxia.aspect.drunken_style",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/20_drunken_style.md",
+    "heading": "- **Honest Stumble"
+   }
+  },
+  "version.earth.quaking_scripture": {
+   "name": "Quaking Scripture",
+   "aspect_id": "tianxia.aspect.earth",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/22_earth.md",
+    "heading": "- **Quaking Scripture"
+   }
+  },
+  "version.fate.mandate_bound_astrologer": {
+   "name": "Mandate-Bound Astrologer",
+   "aspect_id": "tianxia.aspect.fate",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/24_fate.md",
+    "heading": "- **Mandate-Bound Astrologer"
+   }
+  },
+  "version.flowing_river.still_water_sentinel": {
+   "name": "Still Water Sentinel",
+   "aspect_id": "tianxia.aspect.flowing_river",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/27_flowing_river.md",
+    "heading": "- **Still Water Sentinel"
+   }
+  },
+  "version.shadow.cast_by_light": {
+   "name": "Cast by Light",
+   "aspect_id": "tianxia.aspect.shadow",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/61_shadow.md",
+    "heading": "- **Cast by Light"
+   }
+  },
+  "version.shield.fearless": {
+   "name": "Fearless",
+   "aspect_id": "tianxia.aspect.shield",
+   "kind": "aspect_version",
+   "source": {
+    "path": "authority/bible/02_aspects_of_the_dao/62_shield.md",
+    "heading": "- **Fearless"
+   }
   }
  },
  "mundane_gear": [

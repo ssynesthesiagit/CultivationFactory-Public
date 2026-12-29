@@ -424,22 +424,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "b97ee0dc55e5b89891981fc487e8cde1debdc5493d4c30af67b8e44ca6ef9367": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -459,7 +444,8 @@
      "IMBUEMENT_BASE_FRAY_MANDATE"
     ],
     "options": [],
-    "default": []
+    "default": [],
+    "applies_to": "area"
    },
    {
     "type": "state",
@@ -479,7 +465,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "requires_mark": "Frayed",
       "effects": [
        {
@@ -502,7 +487,8 @@
          {
           "type": "half_damage"
          }
-        ]
+        ],
+        "applies_to": "enemies_in_area"
        }
       ]
      }
@@ -834,22 +820,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 20,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "d721e48964f830ddc84ff10c8cb3407b98745ed2e3ccc3288658054651afce33": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -875,7 +846,8 @@
          "fall_lands_upright": true
         }
        }
-      ]
+      ],
+      "applies_to": "area"
      }
     ]
    },
@@ -892,12 +864,11 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "save",
           "ability": "str",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "on_fail": [
            {
             "type": "damage",
@@ -931,7 +902,8 @@
          }
         ]
        }
-      ]
+      ],
+      "applies_to": "enemies_in_area"
      }
     ]
    }
@@ -4061,38 +4033,7 @@
   "area": {
    "centered_on_self": false,
    "shape": "sphere",
-   "size_ft": 120,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "59c05bd14eab4e27368eb46dd95b5d16d8022d6d7f9b4dcb567ecf271658a633": "allies",
-     "3e590fababdb71c49cb22f7798ffe3f778e0b0a5b5198c41caaf2b89bc7a8c78": "allies",
-     "42b6a436d4e9379fe96cd6fac9786b5a8b0dfeb45ee9d9a3dc39436f1db4bd1a": "allies",
-     "4ca3c522ab78d9b72809c01c1af50ddcf517091b57057f1d72dd6860a0d7bdfc": "allies",
-     "170d72aad9ba32f3de724cbae213522e5133366ae39b0054592e586484eb6a6f": "allies",
-     "bf8031305820bd3fb832f51af26fb191b83316341e305610710ad41537811eb6": "allies",
-     "833c15141e845598141085e0bba55161b76ca6bf6de72f8ea2fd45e3041a7581": "allies",
-     "50e6cc5cd0de81e0cd59a62ba5f25d9e33631ccb1702bb96113e0536cb11ce1e": "allies",
-     "94d6a8793a83fc39864fc46631acf059bd6214fe844db801d96c8d22b89d5305": "allies",
-     "10809470583784503e107fd25f036e0d72c880ec4c7cfaf4624dda258454beae": "allies",
-     "9037817fa497b868ee1115bbed0dcfef573d21d54f377b91e1e8188d970e8cb5": "allies",
-     "f2f7db083f8476d6f0153f4db572a353b041b41eaca8953276604ef612c0ae30": "allies",
-     "c1f75d3c07b95582ab9d4d3e6b6850d3f43d5570212dd737f45c9b05b6482fa1": "allies",
-     "6e891a136421c943637c1cf529c6ef9060f4ad733e7de449b52e903ffb73f2e9": "allies",
-     "dfc86f79dba25dacd057f3f21cda40111ef13b7e275a588f6ff568621c9481cc": "allies",
-     "f6449dce6296bee6c8027603717c9af6f3addab0f69f11b7367b3c001a397290": "allies",
-     "de37bbe23421941533d231f8cb7c86682931f8af1578d2cd15946206c7d79651": "allies"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 120
   },
   "duration": {
    "kind": "minutes",
@@ -4157,7 +4098,8 @@
       "default": [
        "All Footsteps Become Lead",
        "All Allied Gear Becomes Sovereign"
-      ]
+      ],
+      "applies_to": "area"
      },
      {
       "type": "ongoing",
@@ -4225,7 +4167,8 @@
         },
         "reading": "Enemies inside cannot fly or Dash."
        }
-      ]
+      ],
+      "applies_to": "area"
      },
      {
       "type": "ongoing",

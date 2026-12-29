@@ -816,22 +816,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 10,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": true,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "af8222ddf59ed145859d6066b6672db0e344d3f69209b9d942f6283ab4dd565e": "all"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "until_start_of_next_turn",
@@ -844,12 +829,14 @@
     "label": "Lightly Obscured",
     "effects": [
      {
-      "type": "rider_choose_area_recipients"
+      "type": "rider_choose_area_recipients",
+      "applies_to": "area"
      },
      {
       "type": "zone",
       "deferred": true,
-      "obscured": "light"
+      "obscured": "light",
+      "applies_to": "area"
      },
      {
       "roll_target": {
@@ -872,7 +859,6 @@
       "distance_ft": 0,
       "on": "Wisdom (Perception) checks relying on sight",
       "duration": "until_start_of_next_turn",
-      "recipient_text": "### Combat Strokes & Mobility",
       "all_creatures": true
      }
     ]
@@ -889,12 +875,14 @@
     ],
     "effects": [
      {
-      "type": "rider_choose_area_recipients"
+      "type": "rider_choose_area_recipients",
+      "applies_to": "area"
      },
      {
       "type": "zone",
       "deferred": true,
-      "obscured": "heavy"
+      "obscured": "heavy",
+      "applies_to": "area"
      },
      {
       "roll_target": {
@@ -917,7 +905,6 @@
       "distance_ft": 0,
       "on": "Wisdom (Perception) checks relying on sight",
       "duration": "until_start_of_next_turn",
-      "recipient_text": "### Combat Strokes & Mobility",
       "all_creatures": true
      }
     ]
@@ -1043,7 +1030,8 @@
   "effects": [
    {
     "type": "half_damage",
-    "evidence": "half damage"
+    "evidence": "half damage",
+    "applies_to": "area"
    }
   ]
  },
@@ -1066,22 +1054,7 @@
    "shape": "emanation",
    "size_ft": 30,
    "centered_on_self": true,
-   "follows_owner": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "2b790dfe0b02b00f7d20ba2455dc83299fdc687b99dda819214396bdb4999a54": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "follows_owner": true
   },
   "duration": {
    "kind": "minutes",
@@ -1101,7 +1074,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -1144,11 +1116,10 @@
       "on": [
        "start"
       ],
-      "who": "ally",
       "effects": [
        {
         "type": "movement",
-        "applies_to": "target",
+        "applies_to": "allies_in_area",
         "distance_ft": 10,
         "no_opportunity_attacks": true,
         "optional": true
@@ -1222,7 +1193,6 @@
           "on": [
            "enter"
           ],
-          "who": "hostile",
           "effects": [
            {
             "type": "damage",
@@ -1230,7 +1200,8 @@
             "damage_types": [
              "psychic",
              "force"
-            ]
+            ],
+            "applies_to": "enemies_in_area"
            }
           ]
          }
@@ -1261,12 +1232,11 @@
           "on": [
            "enter"
           ],
-          "who": "hostile",
           "effects": [
            {
             "type": "mark",
             "mark": "Ink Mark",
-            "applies_to": "target",
+            "applies_to": "enemies_in_area",
             "duration": {
              "kind": "hours",
              "amount": 1
@@ -1301,7 +1271,6 @@
           "on": [
            "technique"
           ],
-          "who": "hostile",
           "effects": [
            {
             "type": "damage",
@@ -1309,7 +1278,8 @@
             "damage_types": [
              "psychic",
              "force"
-            ]
+            ],
+            "applies_to": "enemies_in_area"
            }
           ]
          }
@@ -1340,12 +1310,11 @@
           "on": [
            "technique"
           ],
-          "who": "hostile",
           "effects": [
            {
             "type": "mark",
             "mark": "Ink Mark",
-            "applies_to": "target",
+            "applies_to": "enemies_in_area",
             "duration": {
              "kind": "hours",
              "amount": 1
@@ -1380,12 +1349,11 @@
           "on": [
            "enter"
           ],
-          "who": "hostile",
           "effects": [
            {
             "type": "mark",
             "mark": "Bound by the Scene Law",
-            "applies_to": "target",
+            "applies_to": "enemies_in_area",
             "duration": {
              "kind": "until_end_of_your_next_turn"
             }
@@ -1420,12 +1388,11 @@
           "on": [
            "technique"
           ],
-          "who": "hostile",
           "effects": [
            {
             "type": "mark",
             "mark": "Bound by the Scene Law",
-            "applies_to": "target",
+            "applies_to": "enemies_in_area",
             "duration": {
              "kind": "until_end_of_your_next_turn"
             }
@@ -2141,7 +2108,8 @@
        "effects": [
         {
          "type": "summon",
-         "group": "illustration_tortoise"
+         "group": "illustration_tortoise",
+         "applies_to": "area"
         },
         {
          "type": "zone",
@@ -2563,27 +2531,11 @@
     "area": {
      "shape": "cone",
      "size_ft": 15,
-     "centered_on_self": false,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "ea9f7a444f07733ad56bb94ac6a997551820cb59870f5ff93fffb5e69500e47e": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "centered_on_self": false
     },
     "effects": [
      {
       "type": "save",
-      "recipient_text": "enemies only",
       "applies_to": "enemies_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
@@ -2682,33 +2634,18 @@
     "area": {
      "shape": "cone",
      "size_ft": 20,
-     "centered_on_self": false,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "ea9f7a444f07733ad56bb94ac6a997551820cb59870f5ff93fffb5e69500e47e": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "centered_on_self": false
     },
     "effects": [
      {
       "type": "origin_choice",
       "mark": "Ink Mark",
       "reach_ft": 60,
-      "only": true
+      "only": true,
+      "applies_to": "area"
      },
      {
       "type": "save",
-      "recipient_text": "enemies only",
       "applies_to": "enemies_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
@@ -3213,24 +3150,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 60,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "8dd00a5f5fe413f9174e5fc23246850592fa1d746a62e4ce99570d0e0c3c56a4": "hostile",
-     "29ea99871cb9ed70d06eb89a892e674db5786e19729fdd8f4666db2f3bf4c179": "hostile",
-     "16521012dd1dd11cacec5c46c38923780aeeedeb29ffec8dd34a828f1a3cff7d": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -3256,7 +3176,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -3276,11 +3195,13 @@
           }
          }
         ],
-        "on_success": []
+        "on_success": [],
+        "applies_to": "enemies_in_area"
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "menu",
@@ -3300,7 +3221,8 @@
      "Cover the ground in difficult terrain for enemies that cuts them",
      "Summon two Living Illustrations",
      "Put your Ink Mark on every foe inside"
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "rider_targets",
@@ -3321,7 +3243,8 @@
        "amount": 1
       }
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "summon",
@@ -3341,7 +3264,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "name": "Binding Zone",
       "effects": [
        {
@@ -3364,12 +3286,14 @@
           "flat": -10,
           "expires_on": "START_OF_TARGET_NEXT_TURN"
          }
-        ]
+        ],
+        "applies_to": "enemies_in_area"
        }
       ],
       "within_ft": 20
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "state",

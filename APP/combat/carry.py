@@ -555,6 +555,8 @@ def grip_actions(info: dict[str, Any]) -> list[Any]:
     import hashlib
     from .weapon_delivery import physical_weapon_id
     from .gate2_runtime_models import ActionDefinition, EconomyKind
+    group = next((t["once_group"] for a in info["actions"] if (t := a.parameters.get("typed")) and t.get("once_group")
+                  and any(e["type"] == "handle_item" and "draw" in e["ways"] for e in t["effects"])), None)
     out = []
     for action in info["actions"]:
         typed = action.parameters.get("typed") or {}
@@ -571,6 +573,7 @@ def grip_actions(info: dict[str, Any]) -> list[Any]:
                 display_name=f"{verb} {name} ({'uses' if held else 'frees'} {hands} hand{'s' if hands != 1 else ''}; no Action)",
                 owner_id=info["actor_id"], economy=EconomyKind.NONE, resolution_kind="TYPED", target_kind="SELF",
                 parameters={"equipment_grip": grip, "expected_damage": 0,
+                            **({"once_a_turn": True, "blocked_by_turn_flag": f"typed_once_turn:{group}"} if group else {}),
                             "description": f"{verb} {name}: {'ready it for weapon attacks' if held else 'put it away; you cannot attack with it until you draw it again'}. "
                                            f"{'Uses' if held else 'Frees'} {hands} hand{'s' if hands != 1 else ''} until you {'stow' if held else 'draw'} it. Costs no Action or resource.",
                             "typed": {"numbers": info["numbers"], "effects": [{"type": "equipment_grip", **grip}]}}), action.source_definition_id, name, [choice("grip", verb.lower(), verb)]))

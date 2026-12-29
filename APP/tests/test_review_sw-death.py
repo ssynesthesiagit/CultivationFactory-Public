@@ -339,7 +339,9 @@ def test_harvest_the_fallen_servant_heal_is_twice_cultivation_level():
     # Bible 16_death.md Harvest the Fallen: "heal a Death servant you control 2 x CL HP" (the legacy
     # typed formula healed only CL). Run the shipped option effect through the executor at CL 10.
     _,e,me,_=_fight('tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue#harvest_the_fallen',cl=10)
-    ally=_ally(e,me);ally.current_hp=1000
+    from combat.summons import owned_by
+    ally = next(a for a in owned_by(e, ME, "death") if a.active)
+    ally.maximum_hp, ally.current_hp = 2000, 1000
     option=AUTH['tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue#harvest_the_fallen']['options'][1]
     assert option['label']=='Heal a Servant 2 × CL HP'
     action=next(iter(e.action_catalog.values()))

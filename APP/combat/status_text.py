@@ -384,9 +384,9 @@ def describe(engine: Any, holder: Any, row: dict[str, Any], data: dict[str, Any]
             # read for a player who knows only basic D&D).
             handling = MARK_HANDLING
         elif typed.get("effects"):
-            handling = "The table runs the compiled effects; any GM lines in the source remain GM rulings."
+            handling = "The table applies these effects automatically."
         elif info.get("reading"):
-            handling = "The table records this status. " + ("GM portions are identified in the rule text." if "GM" in info["reading"] else "Its rule text describes when it is used or removed.")
+            handling = "The table records this status. Its rule text describes when it is used or removed."
     until = "" if data.get("object_location") else duration_override or duration_text(str(row.get("expires_on") or ""), data, typed, source_name,
                                                 actors.get(getattr(holder, "entity_id", ""), "the affected creature"), actors, engine)
     # Which printed card the layout shows, and which of ``parts`` that card already

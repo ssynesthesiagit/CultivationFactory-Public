@@ -107,6 +107,8 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
                  "duration": {"kind": "instant"}, "range_ft": None, "source": source_id}
         expected = (count * (sides + 1) // 2 + bonus) * strikes
         for improvement in extra:
+            if origin := improvement.get("origin_choice"):
+                typed["effects"].append({"type": "origin_choice", "by": owner_id, **origin})
             if state := improvement.get("owner_numbers"):
                 typed["owner_numbers"] = {"while": state, "attack_bonus": names["atk"], "save_dc": names["dc"]}
         if source.get("replace_first"):
@@ -312,8 +314,9 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
     options: dict[str, Any] = {"groups": [], "tamer": False, "beast_limit": max(1, pb),
                                "beasts": [{"key": key, "name": row["name"], "cr": row.get("cr")} for key, row in (table.get("beasts") or {}).items()]}
     extra_slots = {key: slot for key in ids if (slot := ((mechanics.get(key) or {}).get("activation") or {}).get("summon"))}
+    bond = next((key for key, row in extra_slots.items() if row.get("bonded_animal")), None)
     for source_id, source in {**table["sources"], **extra_slots}.items():
-        if source_id in ("tamer", "rider") or (source.get("ability") or source_id) not in owned or not all(need in owned for need in source.get("requires") or []):
+        if source_id in ("tamer", "rider", bond) or (source.get("ability") or source_id) not in owned or not all(need in owned for need in source.get("requires") or []):
             continue
         if (mechanics.get(source_id) or {}).get("inward"):  # combat/body_variants.py: it rises within reach
             source = {**source, "range_ft": REACH}
@@ -333,7 +336,34 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
                                     **({"placement_range_ft": int(source["range_ft"])}
                                        if source.get("choose_visible_space") and (count == 1 or source.get("limit")) else {})}
     groups = _within_control_limits(groups, table, names, counts, options, owned)
-    if _tamer(ids, mechanics, table.get("tamer_talents") or []):
+    if bond:
+        from .creatures import beast, sheet
+        source = extra_slots[bond]
+        animals = {key: body for key, body in beast.ANIMALS.items() if body["kind"] == "Beast"
+                   and body["size"] in ("Tiny", "Small", "Medium") and body["cr"] in ("0", "1/8", "1/4")}
+        picks = [key for key in plan.get("beasts", [source["bonded_animal"]]) if key in animals][:1]
+        options.update(tamer=True, picked=picks, beast_limit=1,
+                       beasts=[{"key": key, "name": body["name"], "cr": body["cr"]} for key, body in animals.items()])
+        for pick in picks:
+            animal = sheet({"animal": pick, "core": "base"})
+            body = animals[pick]
+            # Guardian growth: Enlarged Frame, Twin Assault, Independent Will, Mythic Flight.
+            creature = copy.deepcopy(table["creatures"][source["creature"]])
+            scores = body["scores"].copy()
+            for _ in range(min(4, cl // 5)):
+                stat = "STR" if scores["STR"] < 20 else "CON"
+                scores[stat] = min(20, scores[stat] + 2)
+            size = body["size"]
+            if cl >= 5:
+                size = {"Tiny": "Small", "Small": "Medium", "Medium": "Large"}[size]
+                creature.update(size=size, trained=True, mountable=True)
+            creature.update(name=body["name"], scores=scores, size_category=size, creature_types=["Beast"],
+                            hp=[[1, "10+(6+ccon)*cl"], [5, "20+(6+ccon)*cl"]])
+            creature["attacks"][0]["count_by_cl"] = {"10": 2}
+            if cl >= 15:
+                source = {**source, "command": "free"}
+            groups.append((f"beast1.{pick}", bond, source, creature, 1))
+    elif _tamer(ids, mechanics, table.get("tamer_talents") or []):
         chosen = plan["beasts"] if "beasts" in plan else (table.get("tamer_default") or [])
         room = max(1, pb) + sum(_value(row["plus"], names) for row in table["sources"]["tamer"]["room"] if row["ability"] in owned)
         picks = [pick for pick in chosen if pick in table.get("beasts", {})][:room]
@@ -371,6 +401,28 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
                                       source_id=source.get("ability") or source_id, source=source, names=names, cl=cl, pb=pb, extra=extra,
                                       table=table.get("companion_dice_by_cl") or {"1": "1d8"}, owned=owned, owner_saves=owner_saves or mods,
                                       reaction_ask=reaction_ask)
+            if source_id == bond:
+                from .factory_compiler import compile_character
+                native = compile_character(animal, actor_id=entity_id)
+                template = bundle["actor_template"]
+                for field in ("speed_ft", "climb_speed_ft", "swim_speed_ft", "fly_speed_ft", "hover", "resources"):
+                    if field in native["actor_template"]:
+                        template[field] = native["actor_template"][field]
+                if cl >= 20:
+                    template.update(fly_speed_ft=90, hover=True)
+                template["strength_score"] = scores["STR"]
+                for stat in ("STR", "CON"):
+                    template["saving_throws"][stat] += pb
+                bundle["cl"] = cl
+                bundle["senses"]["rows"].extend(native["senses"]["rows"])
+                bundle["skills"] = native["skills"]
+                bundle["typed_passives"].extend(native["typed_passives"])
+                bundle["typed_reactions"].extend(native["typed_reactions"])
+                bundle["action_catalog"][0]["parameters"]["typed"]["mundane"] = cl < 5
+                for action in native["action_catalog"]:
+                    if any(word in action["source_definition_id"] for word in (".natural.", ".beast.")):
+                        bundle["action_catalog"].append(action)
+                        template["action_ids"].append(action["source_definition_id"])
             for row in extra:
                 for word in ("on_command", "uses_body"):
                     if row.get(word):
@@ -862,8 +914,11 @@ def summon(engine: Any, owner: ActorState, group: str, source_id: str, near: Pos
             record['duration_text'] = f"{amount} {kind[:-1] if amount == 1 else kind}"
         engine._append_event("SUMMON_APPEARED", source_id, actor_id=owner.entity_id, target_ids=(creature.entity_id,),
                              payload={"position": spot.model_dump(mode="json"), "group": group})
-        appearance(engine, owner, creature, source_id)
-        arrived.append(creature.entity_id)
+        from .typed_reactions import on_event
+        on_event(engine, {"kind": "summon_arrived", "actor": owner, "subject": creature, "source_id": source_id})
+        if creature.active:
+            appearance(engine, owner, creature, source_id)
+            arrived.append(creature.entity_id)
     return arrived
 
 

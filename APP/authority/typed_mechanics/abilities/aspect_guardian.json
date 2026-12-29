@@ -120,7 +120,8 @@
     "effects": [
      {
       "type": "opportunity_attack",
-      "move_ft": "speed"
+      "move_ft": "speed",
+      "applies_to": "self"
      }
     ]
    }
@@ -751,7 +752,8 @@
     },
     "effects": [
      {
-      "type": "opportunity_attack"
+      "type": "opportunity_attack",
+      "applies_to": "self"
      }
     ]
    }
@@ -1537,12 +1539,11 @@
        "on": [
         "start"
        ],
-       "who": "hostile",
        "name": "Singularity Patrol",
        "effects": [
         {
          "type": "save",
-         "applies_to": "target",
+         "applies_to": "enemies_in_area",
          "ability": "str",
          "dc": "technique_save_dc",
          "on_fail": [
@@ -1950,7 +1951,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "if_target_state",
@@ -1998,7 +1998,8 @@
            }
           ]
          }
-        ]
+        ],
+        "applies_to": "enemies_in_area"
        }
       ]
      }

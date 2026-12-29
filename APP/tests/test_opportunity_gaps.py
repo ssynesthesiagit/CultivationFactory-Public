@@ -90,7 +90,6 @@ DAGGER = {"starting_kit": {"items": [
 ]}}
 
 
-@pytest.fixture
 def fixed_dice(monkeypatch):
     # Noncritical hits. Saves succeed so Reflective Skin cannot mask the OA check
     # by denying the attacker its Reactions on a failed save.
@@ -127,13 +126,10 @@ def activate(combat, table, mid, mechanic, destination):
         engine = combat._load_session(mid).engine
         # Turn the real modifier on; select its free-move variant, not a
         # synthetic attack with the desired effect injected into it.
-        toggle = next(a.source_definition_id for a in engine.action_catalog.values()
-                      if a.owner_id == OWNER
-                      and (a.parameters.get("attack_modifier_setting") or {}).get("modifier") == RIDICULOUS
-                      and a.parameters["attack_modifier_setting"]["field"] == "on"
-                      and a.parameters["attack_modifier_setting"]["family"].endswith(".improvised.attack"))
-        settle(table, mid, next(c.candidate_id for c in engine.legal_candidates()
-                               if c.source_definition_id == toggle))
+        from tests.hunt36_support import save_choices
+        toggle = next(spec["source"] for spec in table.state(mid)["menu"]["composition"].values()
+                      if spec["key"][2:] == [RIDICULOUS, "on"] and spec["family"].endswith(".improvised.attack"))
+        save_choices(table, mid, OWNER, [toggle])
         engine = combat._load_session(mid).engine
         sources = {a.source_definition_id for a in engine.action_catalog.values()
                    if a.owner_id == OWNER and "Shift 5 Feet Freely" in a.display_name
@@ -155,11 +151,11 @@ def activate(combat, table, mid, mechanic, destination):
     return before, prompts
 
 
-@pytest.mark.usefixtures("fixed_dice")
 @pytest.mark.parametrize("mechanic,decline", [
     (CAULDRON, False), (RIDICULOUS, False), (REFLECTIVE, False), (CAULDRON, True),
 ], ids=["cauldron-move", "ridiculous-move", "reflective-move", "cauldron-decline"])
-def test_named_step_exempts_only_named_creature_and_second_enemy_still_attacks(tmp_path, mechanic, decline):
+def test_a_step_exempts_only_whom_its_text_names(tmp_path, mechanic, decline, monkeypatch):
+    fixed_dice(monkeypatch)
     combat, table, mid = fight(tmp_path, mechanic)
     before, prompts = activate(combat, table, mid, mechanic, None if decline else "cell:2,6")
     steps = [p for p in prompts if p["context"]["reaction_source_id"] == STEP]
@@ -169,7 +165,8 @@ def test_named_step_exempts_only_named_creature_and_second_enemy_still_attacks(t
     moment = step["moment"]
     engine = reload(tmp_path, mid)
     assert engine.state.actors[FOE].display_name in moment
-    assert "cannot make an Opportunity Attack against you because of this step" in moment
+    everyone = mechanic == CAULDRON  # its step provokes from nobody, the others' only not from the creature named
+    assert ("cannot make an Opportunity Attack against you because of this step" in moment) is not everyone
     feet = 10 if mechanic == CAULDRON else 5  # each ability's printed step
     assert f"{feet} feet" in moment and "No extra action, resource or ordinary movement is spent" in moment
     options = [o["id"] for o in step["choice"]["options"]]
@@ -183,9 +180,9 @@ def test_named_step_exempts_only_named_creature_and_second_enemy_still_attacks(t
     moves = [e for e in engine.events if e.event_type == "MOVEMENT_COMMITTED" and e.actor_id == OWNER]
     assert len(moves) == (0 if decline else 1)
     assert engine.state.actors[FOE].reaction_available
-    assert engine.state.actors[SECOND].reaction_available == decline
+    assert engine.state.actors[SECOND].reaction_available == (decline or everyone)
     attacks = [e for e in engine.events if e.event_type == "ATTACK_ROLLED" and e.actor_id == SECOND]
-    assert bool(attacks) != decline
+    assert bool(attacks) != (decline or everyone)
     if attacks:
         assert attacks[-1].target_ids == (OWNER,)
     assert not owner.turn_flags.get("oa_free_ft")

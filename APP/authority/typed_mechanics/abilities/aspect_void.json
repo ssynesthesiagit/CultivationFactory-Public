@@ -365,22 +365,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 20,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": true,
-    "other_creatures": false,
-    "chosen": true,
-    "payload_scopes": {
-     "f7ce906d3f030dffda204a350876e5a72bb3cd41041e58776dc1e9cae8ba902f": "all"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": true,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -389,12 +374,12 @@
   },
   "effects": [
    {
-    "type": "rider_choose_area_recipients"
+    "type": "rider_choose_area_recipients",
+    "applies_to": "area"
    },
    {
     "type": "save",
-    "recipient_text": "Each creature of your choice in the area makes a Strength saving throw.",
-    "applies_to": "creatures_in_area",
+    "applies_to": "chosen_enemies_in_area",
     "ability": "str",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -752,7 +737,6 @@
    {
     "type": "save",
     "applies_to": "creatures_in_area",
-    "recipient_text": "The creature makes a Constitution saving throw.",
     "ability": "con",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -1117,22 +1101,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "8f0cde147720edee3281259167b3d1444ea6c446c21992d3dcc9d70bb5fbc110": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -1195,7 +1164,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -1610,7 +1578,6 @@
    {
     "type": "save",
     "applies_to": "creatures_in_area",
-    "recipient_text": "The creature makes a Constitution saving throw.",
     "ability": "con",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -2071,22 +2038,7 @@
   "area": {
    "centered_on_self": false,
    "shape": "sphere",
-   "size_ft": 15,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "4398cbdf52e19f03620b02e9bbacee01627f2c64aceb9fa2fa33f17752f3845a": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 15
   },
   "duration": {
    "amount": 1,
@@ -2111,12 +2063,10 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
         "applies_to": "enemies_in_area",
-        "recipient_text": "The creature makes a Constitution saving throw.",
         "ability": "con",
         "dc": "technique_save_dc",
         "on_fail": [
@@ -2360,22 +2310,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 10,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "dc899f9ec0539d0663c1c562ad650f41ef9de9f9101129baf9cc7d8c22874423": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -2385,7 +2320,7 @@
   "effects": [
    {
     "type": "zone",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "duration": "concentration",
     "obscured": "light",
     "inside": [
@@ -2448,22 +2383,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 30,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "a2f4e4c02d09a82b3e50aab9d2fe1ae5b42f09ec7f05ad80d243d39e5707d7f3": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -2473,7 +2393,7 @@
   "effects": [
    {
     "type": "zone",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "duration": "concentration",
     "obscured": "light",
     "inside": [
@@ -2875,7 +2795,6 @@
            "on": [
             "start"
            ],
-           "who": "hostile",
            "effects": [
             {
              "type": "save",
@@ -3061,7 +2980,6 @@
            "on": [
             "start"
            ],
-           "who": "hostile",
            "effects": [
             {
              "type": "save",
@@ -3136,11 +3054,10 @@
            "on": [
             "start"
            ],
-           "who": "ally",
            "effects": [
             {
              "type": "temp_hp",
-             "applies_to": "target",
+             "applies_to": "allies_in_area",
              "formula": "pb"
             }
            ]

@@ -2409,7 +2409,6 @@
             "enter",
             "start"
            ],
-           "who": "hostile",
            "effects": [
             {
              "type": "if_target_state",
@@ -2483,7 +2482,8 @@
                ],
                "on_success": []
               }
-             ]
+             ],
+             "applies_to": "enemies_in_area"
             }
            ]
           }
@@ -4658,14 +4658,13 @@
             "enter",
             "start"
            ],
-           "roster": "any",
            "per_round": true,
            "effects": [
             {
              "type": "save",
              "ability": "con",
              "dc": "technique_save_dc",
-             "applies_to": "target",
+             "applies_to": "creatures_in_area",
              "on_fail": [
               {
                "type": "damage",
@@ -5126,14 +5125,13 @@
            "on": [
             "start"
            ],
-           "roster": "hostile",
            "per_round": true,
            "effects": [
             {
              "type": "save",
              "ability": "con",
              "dc": "technique_save_dc",
-             "applies_to": "target",
+             "applies_to": "enemies_in_area",
              "on_fail": [
               {
                "type": "damage",
@@ -6899,14 +6897,12 @@
            "on": [
             "enter"
            ],
-           "who": "any",
-           "roster": "any",
            "first_each_round": true,
            "all_areas": true,
            "effects": [
             {
              "type": "teleport",
-             "applies_to": "target",
+             "applies_to": "creatures_in_area",
              "distance_ft": "any",
              "unwilling": false,
              "beside_center": "nearest 60 Open Gate",
@@ -6940,14 +6936,12 @@
            "on": [
             "enter"
            ],
-           "who": "any",
-           "roster": "any",
            "first_each_round": true,
            "all_areas": true,
            "effects": [
             {
              "type": "teleport",
-             "applies_to": "target",
+             "applies_to": "creatures_in_area",
              "distance_ft": "any",
              "unwilling": false,
              "beside_center": "nearest 60 Open Gate",
@@ -8030,12 +8024,11 @@
             "enter",
             "start"
            ],
-           "who": "ally",
            "per_round": true,
            "effects": [
             {
              "type": "roll_modifier",
-             "applies_to": "target",
+             "applies_to": "allies_in_area",
              "roll": "attacked",
              "amount": "pb",
              "label": "Mirror Mark",
@@ -8461,7 +8454,6 @@
          "on": [
           "enter"
          ],
-         "who": "hostile",
          "per_round": true,
          "effects": [
           {
@@ -8474,7 +8466,8 @@
             "ACTION",
             "BONUS_ACTION"
            ],
-           "any": true
+           "any": true,
+           "applies_to": "enemies_in_area"
           }
          ]
         }
@@ -8528,14 +8521,13 @@
           "enter",
           "start"
          ],
-         "roster": "any",
          "per_round": true,
          "effects": [
           {
            "type": "save",
            "ability": "dex",
            "dc": "technique_save_dc",
-           "applies_to": "target",
+           "applies_to": "creatures_in_area",
            "on_fail": [
             {
              "type": "damage",
@@ -8584,14 +8576,13 @@
           "enter",
           "start"
          ],
-         "roster": "any",
          "per_round": true,
          "effects": [
           {
            "type": "save",
            "ability": "wis",
            "dc": "technique_save_dc",
-           "applies_to": "target",
+           "applies_to": "creatures_in_area",
            "on_fail": [
             {
              "type": "roll_modifier",
@@ -8640,14 +8631,13 @@
           "enter",
           "start"
          ],
-         "roster": "any",
          "per_round": true,
          "effects": [
           {
            "type": "save",
            "ability": "wis",
            "dc": "technique_save_dc",
-           "applies_to": "target",
+           "applies_to": "creatures_in_area",
            "on_fail": [
             {
              "type": "roll_modifier",
@@ -8793,12 +8783,11 @@
          "on": [
           "technique"
          ],
-         "roster": "any",
          "per_round": true,
          "effects": [
           {
            "type": "end_effect",
-           "applies_to": "target",
+           "applies_to": "creatures_in_area",
            "select": "beneficial",
            "count": 1,
            "choose_instance": true,
@@ -8839,7 +8828,6 @@
          "on": [
           "hurt"
          ],
-         "roster": "self",
          "per_round": true,
          "effects": [
           {
@@ -8848,7 +8836,8 @@
            "dice": "package",
            "duration": "until_start_of_your_next_turn"
           }
-         ]
+         ],
+         "who": "self"
         }
        ]
       }
@@ -8875,7 +8864,6 @@
          "on": [
           "created"
          ],
-         "roster": "self",
          "per_round": true,
          "effects": [
           {
@@ -8884,9 +8872,11 @@
            "ac": "10+pb+key_mod",
            "hp": "6*pb+5*key_mod",
            "guards_zone": true,
-           "native_lifecycle": true
+           "native_lifecycle": true,
+           "applies_to": "target"
           }
-         ]
+         ],
+         "who": "self"
         }
        ]
       }
@@ -9372,14 +9362,13 @@
             "enter",
             "start"
            ],
-           "roster": "any",
            "per_round": true,
            "effects": [
             {
              "type": "save",
              "ability": "dex",
              "dc": "technique_save_dc",
-             "applies_to": "target",
+             "applies_to": "creatures_in_area",
              "on_fail": [
               {
                "type": "damage",
@@ -9570,7 +9559,6 @@
          "on": [
           "created"
          ],
-         "roster": "self",
          "effects": [
           {
            "type": "bound_object",
@@ -9578,9 +9566,11 @@
            "ac": "10+pb+key_mod",
            "hp": "5*pb+5*key_mod",
            "guards_zone": true,
-           "native_lifecycle": true
+           "native_lifecycle": true,
+           "applies_to": "target"
           }
-         ]
+         ],
+         "who": "self"
         }
        ]
       }

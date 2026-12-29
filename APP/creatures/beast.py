@@ -581,6 +581,7 @@ def build(animal='random', row=None, column=None, *, core=None, seed=None, name=
              'attribution': FAUNA['attribution'], 'adaptation': FAUNA['adaptation']}
     if animal in PEOPLES:
         t = PEOPLES[animal]
+        tags.extend(t.get('tags', ()))
         sheet['sapient'] = True
         sheet['people'] = {k: copy.deepcopy(t[k]) for k in ('family', 'origin', 'source', 'parley', 'nature') if k in t}
     if core == 'base':

@@ -587,22 +587,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 20,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "cfce63338f7c3ec16437500fba0d95e1633408d1f0af477fe0c8f579e4be83be": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -667,7 +652,8 @@
        "most": 3
       }
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -2796,22 +2782,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 30,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "6c209c576f39f278c55945516ff3a76bcbf03fa33fe54b3ddef719d619e38506": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -2821,7 +2792,7 @@
   "effects": [
    {
     "type": "zone",
-    "applies_to": "creatures_in_area",
+    "applies_to": "enemies_in_area",
     "duration": "concentration",
     "inside": [
      {
@@ -2854,7 +2825,6 @@
       "on": [
        "technique"
       ],
-      "who": "hostile",
       "requires_mark": "Point",
       "per_round": true,
       "effects": [
@@ -2892,12 +2862,11 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "requires_mark": "Point",
       "effects": [
        {
         "type": "damage",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "dice": {
          "count": 2,
          "sides": 8
@@ -3679,6 +3648,10 @@
   },
   "effects": [],
   "version": {
+   "trades_skill": [
+    "Medicine",
+    "Sleight of Hand"
+   ],
    "gives": [
     {
      "of": [

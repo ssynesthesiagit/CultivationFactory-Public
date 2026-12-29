@@ -871,22 +871,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 20,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "de3b888a33a223c3339a10dc96d2822e8962b543df53a53d87e3e99b072f4793": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "amount": 1,
@@ -928,11 +913,10 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "if_bloodied",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "effects": [
          {
           "type": "mark",
@@ -997,7 +981,8 @@
    {
     "type": "stance",
     "name": "Blood Emperor Incarnation",
-    "rounds": 10
+    "rounds": 10,
+    "applies_to": "area"
    },
    {
     "type": "gain_sense",
@@ -1032,7 +1017,8 @@
        "sides": 8
       }
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "tags": [
@@ -1715,23 +1701,7 @@
   "area": {
    "centered_on_self": true,
    "shape": "emanation",
-   "size_ft": 30,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "d45bed343b4f6a1098f7af9236c6df310f4a3be728034732be2e39178dc600c4": "hostile",
-     "203fb6be2402022bda3c3005407558112c3d01aed36b6173648dac62efcd758d": "allies"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 30
   },
   "duration": {
    "amount": 1,
@@ -1756,12 +1726,11 @@
       "on": [
        "enter"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "mark",
         "mark": "Blood Thread",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "duration": {
          "kind": "until_start_of_your_next_turn"
         }
@@ -1772,12 +1741,11 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "mark",
         "mark": "Blood Thread",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "duration": {
          "kind": "until_start_of_your_next_turn"
         }
@@ -1861,7 +1829,6 @@
       }
      }
     ],
-    "recipient_text": "enemies starting their turn inside make a Constitution save or take **`3d8` Necrotic damage** (`4d8` if Bloodied) and **cannot regain HP** until their next turn (half damage on success)",
     "follows_owner": true,
     "holds_marks": [
      "Blood Thread"
@@ -1895,7 +1862,8 @@
       "applies_to": "target",
       "formula": "pb"
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ]
  },
@@ -2118,22 +2086,7 @@
   "area": {
    "shape": "cone",
    "size_ft": 20,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "a6191d3720be87f4283e6754d6548e0474d863175dc5c3d64615881678955df8": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "amount": null,
@@ -2144,7 +2097,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "creatures_in_area",
+    "applies_to": "enemies_in_area",
     "ability": "con",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -3079,22 +3032,7 @@
   "area": {
    "centered_on_self": false,
    "shape": "sphere",
-   "size_ft": 30,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "ebdd1d90696f2d78f3f174ac8a13fb72178c3a66aa1c3165da39631ff2b37146": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 30
   },
   "duration": {
    "amount": 1,
@@ -3120,7 +3058,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",

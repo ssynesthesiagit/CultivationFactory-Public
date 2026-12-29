@@ -420,6 +420,15 @@
   ]
  },
  "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#avatar_hosting": {
+  "options": [
+   {
+    "label": "Bonus Action"
+   },
+   {
+    "label": "Action",
+    "economy": "action"
+   }
+  ],
   "activation": {
    "economy": "bonus_action",
    "trigger": null,
@@ -565,22 +574,7 @@
    "shape": "emanation",
    "size_ft": 60,
    "centered_on_self": true,
-   "follows_owner": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "f7ecca45e4067f85a1c608004428678e4f3bf190077531c4cf2030184ed793a0": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "follows_owner": true
   },
   "duration": {
    "kind": "minutes",
@@ -607,11 +601,10 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "damage",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "damage_types": [
          "psychic",
          "radiant",
@@ -629,11 +622,10 @@
        "enter",
        "start"
       ],
-      "who": "any",
       "effects": [
        {
         "type": "if_creature_kind",
-        "applies_to": "target",
+        "applies_to": "creatures_in_area",
         "kinds": [
          "spirit"
         ],
@@ -650,7 +642,8 @@
       ]
      }
     ],
-    "name": "Court Between Breaths"
+    "name": "Court Between Breaths",
+    "applies_to": "enemies_in_area"
    }
   ],
   "tags": [
@@ -2023,23 +2016,7 @@
   },
   "area": {
    "shape": "sphere",
-   "size_ft": 20,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "e5e6f9d59600bc49db98ac31644d6ebadceca13ab38d72b2f4dbedad5f9d02b5": "allies",
-     "60ac8e398ab374f59210278afdecd36a44381c5f3a4e35495d49c3c0744628df": "allies"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 20
   },
   "duration": {
    "kind": "minutes",
@@ -2059,11 +2036,10 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "save",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "ability": "con",
           "dc": "technique_save_dc",
           "on_fail": [
@@ -2095,7 +2071,8 @@
          }
         ]
        }
-      ]
+      ],
+      "applies_to": "enemies_in_area"
      },
      {
       "type": "ac_bonus",
@@ -2116,11 +2093,10 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "save",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "ability": "con",
           "dc": "technique_save_dc",
           "on_fail": [
@@ -2152,7 +2128,8 @@
          }
         ]
        }
-      ]
+      ],
+      "applies_to": "enemies_in_area"
      },
      {
       "type": "advantage",
@@ -2179,11 +2156,10 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "save",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "ability": "con",
           "dc": "technique_save_dc",
           "on_fail": [
@@ -2215,7 +2191,8 @@
          }
         ]
        }
-      ]
+      ],
+      "applies_to": "enemies_in_area"
      },
      {
       "type": "advantage",
@@ -2242,11 +2219,10 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "save",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "ability": "con",
           "dc": "technique_save_dc",
           "on_fail": [
@@ -2278,7 +2254,8 @@
          }
         ]
        }
-      ]
+      ],
+      "applies_to": "enemies_in_area"
      },
      {
       "type": "advantage",
@@ -2305,11 +2282,10 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "save",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "ability": "dex",
           "dc": "technique_save_dc",
           "on_fail": [
@@ -2341,7 +2317,8 @@
          }
         ]
        }
-      ]
+      ],
+      "applies_to": "enemies_in_area"
      },
      {
       "type": "ac_bonus",
@@ -2362,11 +2339,10 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "save",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "ability": "dex",
           "dc": "technique_save_dc",
           "on_fail": [
@@ -2398,7 +2374,8 @@
          }
         ]
        }
-      ]
+      ],
+      "applies_to": "enemies_in_area"
      },
      {
       "type": "advantage",
@@ -2425,11 +2402,10 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "save",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "ability": "dex",
           "dc": "technique_save_dc",
           "on_fail": [
@@ -2461,7 +2437,8 @@
          }
         ]
        }
-      ]
+      ],
+      "applies_to": "enemies_in_area"
      },
      {
       "type": "advantage",
@@ -2488,11 +2465,10 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "save",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "ability": "dex",
           "dc": "technique_save_dc",
           "on_fail": [
@@ -2524,7 +2500,8 @@
          }
         ]
        }
-      ]
+      ],
+      "applies_to": "enemies_in_area"
      },
      {
       "type": "advantage",
@@ -3444,6 +3421,22 @@
   "effects": [
    {
     "type": "on_event",
+    "event": "pool_raised",
+    "by": "self",
+    "pool": "resource:named.bond_strain",
+    "subject": "full of bond_strain",
+    "effects": [
+     {
+      "type": "state",
+      "name": "spirit_refusal",
+      "label": "The hosted spirit refuses Expressions",
+      "applies_to": "self",
+      "duration": "until_removed"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
     "event": "hit",
     "by": "enemy",
     "on": "self",
@@ -3483,7 +3476,7 @@
    ]
   },
   "expression_needs": [
-   "not full of bond_strain"
+   "not spirit_refusal"
   ]
  },
  "version.spirit_companions.shrine_bound_scripture": {

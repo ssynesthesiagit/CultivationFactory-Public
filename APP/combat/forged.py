@@ -119,7 +119,7 @@ def payload(mechanic: dict[str, Any]) -> dict[str, Any]:
         for row in _walk([*carried['effects'], *carried.get('success', [])]):
             if (row.get('expires_on') == 'START_OF_SELF_NEXT_TURN'
                     and row.get('duration') == 'until_start_of_next_turn'
-                    and row.get('applies_to') in ('target', 'creatures_in_area', 'enemies_in_area')):
+                    and row.get('applies_to') in ('target', 'creatures_in_area', 'other_creatures_in_area', 'chosen_enemies_in_area', 'enemies_in_area')):
                 row['expires_on'] = 'START_OF_TARGET_NEXT_TURN'
         if carried['effects']:
             return {**carried, 'own': own}
@@ -240,11 +240,11 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
             damage["dice"] = {**damage["dice"], "count": int(damage["dice"].get("count") or 0) + extra}
         elif not damage.get("dice_by_cl"):
             damage["dice"] = {"count": extra, "sides": int(rule["increased_damage"]["default_sides"])}
-    if "ignore_resistance" in augments and damage is not None:
+    if {"ignore_resistance", "conceptual_effect"} & augments and damage is not None:
         # "The damage ignores Resistance": this technique's damage and no other, the executor reads it from the action's own
         # effects when the damage lands (Targeted Assault's shape). Nothing is put on the target, so nothing has to expire --
         # a suppress_resistance modifier with a made-up expiry name stayed on the target for the rest of the fight.
-        hits.insert(0, {"type": "ignore_resistance", "applies_to": "target", "damage_types": list(damage.get("damage_types") or [])})
+        hits.insert(0, {"type": "ignore_resistance", "applies_to": "target", **({"immunity_as_resistance": True} if "conceptual_effect" in augments else {}), "damage_types": list(damage.get("damage_types") or [])})
     hostile: list[dict[str, Any]] = []  # effects an Augment adds, each behind its own save
     save_for = table.get("save_for") or {}
     if "forced_movement" in augments:
@@ -310,9 +310,6 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
         # A primary with no creature payload (e.g. a campaign-scale project)
         # has nothing for a delivery save to decide. Augments retain their own
         # saves; do not add a second, outcome-free roll before them.
-        # The Forge authority names geometry, not recipients. Harmful forged
-        # areas use the owner's enemies-only default; the primary payload's
-        # old delivery scope must not widen this new enclosing save.
         source_id = technique.get("technique_id") or primary_id
         harmful_hits = [row for row in hits if not _helps(row, source_id)]
         benefits = [row for row in hits if _helps(row, source_id)]
@@ -323,7 +320,8 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
                     if row.get("applies_to") in (None, "target") else row for row in benefits]
         recipient_scope = "enemies_in_area" if harmful_hits else "creatures_in_area"
         effects = [*([{"type": "save", "applies_to": recipient_scope, "ability": save_ability, "dc": "technique_save_dc", "on_fail": harmful_hits,
-                      "on_success": on_success}] if harmful_hits or on_success else []), *hostile]
+                      "on_success": on_success}] if harmful_hits or on_success else []),
+                   *({**row, "applies_to": "enemies_in_area"} for row in hostile)]
         repeated = copy.deepcopy(effects)
         effects += benefits
         if delivery == "zone":
@@ -331,8 +329,9 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
         elif "persistent_zone" in augments:
             duration = copy.deepcopy(rule["persistent_zone"]["duration"])
         if delivery == "zone" or "persistent_zone" in augments:
+            law = rule["domain_effect"] if "domain_effect" in augments else {}
             # The Forge prints the zone's own moments: "hostile entry/turn-start save".
-            effects.append({"type": "zone", "applies_to": recipient_scope,
+            effects.append({"type": "zone", "applies_to": recipient_scope, **{k: law[k] for k in ("difficult", "inside") if k in law},
                             **({"triggers": [{"on": ["enter", "start"], "who": "hostile", "effects": repeated}]} if repeated else {})})
     elif delivery == "ward":
         damage = _damage(hits)
@@ -403,6 +402,10 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
         "joins_aspects": any((mechanics.get(str(row.get("talent_id") or "")) or {}).get("aspect_id") not in (None, primary.get("aspect_id"))
                              for row in technique.get("secondary_aspect_effects") or []),
     }
+    requirements = [row for key, row in table["drawbacks"].items() if key in drawbacks and row.get("needs")]
+    if requirements:
+        mechanic["activation"]["needs"] = [state for row in requirements for state in row["needs"]]
+        mechanic["requirements"] = [row["line"] for row in requirements]
     if weapon_delivery:
         mechanic["weapon_delivery"] = weapon_delivery
     if hostile:
@@ -463,6 +466,8 @@ def as_reaction(technique: dict[str, Any], mechanic: dict[str, Any], mechanics: 
         return None
     out = copy.deepcopy(mechanic)
     out["activation"] = {**activation, "economy": "reaction", "source": "forged"} if borrowed else {"economy": "reaction", "trigger": trigger, "source": "forged", **({"trigger_reading": reading} if reading else {})}
+    if needs := mechanic["activation"].get("needs"):
+        out["activation"]["needs"] = needs
     if borrowed:
         out["mechanic_id"] = primary.get("mechanic_id")  # the reviewed reading of that trigger (combat/reaction_triggers.py)
     if mechanic.get("base_form") == "counter" and reacts and not technique.get("trigger"):
@@ -497,8 +502,8 @@ def known_as(technique: dict[str, Any]) -> str:
 
 # Secondary Aspect Effect fit (Grow Forge menu). Judged with the same payload() and mechanic_for() the compiler uses;
 # only the delivery rules below are added, derived from each effect's applies_to recipient.
-_FOE_SCOPES = {"target", "enemies_in_area", "creatures_in_area", "attacker"}
-_AREA_SCOPES = {"enemies_in_area", "creatures_in_area", "allies_in_area"}
+_FOE_SCOPES = {"target", "enemies_in_area", "creatures_in_area", "other_creatures_in_area", "chosen_enemies_in_area", "attacker"}
+_AREA_SCOPES = {"enemies_in_area", "creatures_in_area", "other_creatures_in_area", "chosen_enemies_in_area", "allies_in_area"}
 
 
 def _printed(mechanic: dict[str, Any]) -> list[dict[str, Any]]:

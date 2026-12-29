@@ -442,7 +442,7 @@
       "type": "damage",
       "applies_to": "target",
       "flat": 0,
-      "formula": "key_ability_modifier",
+      "formula": "self_mod_str",
       "damage_types": [
        "bludgeoning"
       ],
@@ -742,22 +742,7 @@
      20
     ]
    ],
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": true,
-    "other_creatures": true,
-    "chosen": false,
-    "payload_scopes": {
-     "bb8547730ec6a4541fa91aabb800c645735e8958e6d490fcb553bdfa27e09cee": "other_creatures"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "instant",
@@ -768,8 +753,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "creatures_in_area",
-    "recipient_text": "Creatures other than you inside the area make Dexterity saving throws.",
+    "applies_to": "other_creatures_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -911,22 +895,7 @@
    "shape": "line",
    "size_ft": "speed",
    "width_ft": 5,
-   "recipients": "enemies",
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "09371989a858b582c74d7eebc68f153b5166d4be5327c437b9654e675803469f": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "recipients": "enemies"
   },
   "duration": {
    "kind": "instant",
@@ -936,7 +905,7 @@
   "effects": [
    {
     "type": "contest_against",
-    "applies_to": "creatures_in_area",
+    "applies_to": "enemies_in_area",
     "harmful": true,
     "actor_check": {
      "kind": "check",
@@ -1025,7 +994,7 @@
         6
        ]
       ],
-      "formula": "key_ability_modifier"
+      "formula": "self_mod_str"
      },
      {
       "type": "mark",
@@ -1397,7 +1366,7 @@
       "type": "damage",
       "applies_to": "target",
       "flat": 0,
-      "formula": "key_ability_modifier",
+      "formula": "self_mod_str",
       "damage_types": [
        "bludgeoning"
       ],
@@ -1485,22 +1454,7 @@
   "area": {
    "shape": "cone",
    "size_ft": 60,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "f1c4f58dd0503bd53f6110b14c7e74f80011154ffea2a4965e81c18702e2e62e": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -1510,7 +1464,6 @@
   "effects": [
    {
     "type": "save",
-    "recipient_text": "Enemies, unattended objects, and temporary Barriers in the cone make Strength saving throws.",
     "applies_to": "enemies_in_area",
     "ability": "str",
     "dc": "technique_save_dc",
@@ -2096,7 +2049,8 @@
     },
     "effects": [
      {
-      "type": "shatter_barriers"
+      "type": "shatter_barriers",
+      "applies_to": "area"
      },
      {
       "type": "zone",
@@ -2105,7 +2059,8 @@
       "profile": {
        "opens_walls": true
       },
-      "until_cleared": 1
+      "until_cleared": 1,
+      "applies_to": "area"
      }
     ]
    }
@@ -2140,22 +2095,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "c7154b777e21d0f440edf8ed57c112164c9910534e847ceaf440beff907d63d5": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "instant",
@@ -2166,7 +2106,6 @@
   "effects": [
    {
     "type": "save",
-    "recipient_text": "Enemies in the sphere make a Constitution save",
     "applies_to": "enemies_in_area",
     "ability": "con",
     "dc": "technique_save_dc",
@@ -2339,7 +2278,7 @@
           {
            "type": "damage",
            "applies_to": "target",
-           "formula": "key_ability_modifier",
+           "formula": "self_mod_str",
            "damage_types": [
             "bludgeoning"
            ],
@@ -2461,7 +2400,7 @@
           {
            "type": "damage",
            "applies_to": "target",
-           "formula": "key_ability_modifier",
+           "formula": "self_mod_str",
            "damage_types": [
             "bludgeoning"
            ],
@@ -2553,7 +2492,7 @@
          "type": "damage",
          "applies_to": "target",
          "flat": 0,
-         "formula": "key_ability_modifier",
+         "formula": "self_mod_str",
          "damage_types": [
           "bludgeoning"
          ],
@@ -3862,7 +3801,7 @@
             6
            ]
           ],
-          "formula": "key_ability_modifier"
+          "formula": "self_mod_str"
          }
         ]
        }
@@ -4038,7 +3977,7 @@
         6
        ]
       ],
-      "formula": "key_ability_modifier"
+      "formula": "self_mod_str"
      }
     ]
    }
@@ -4341,7 +4280,7 @@
          "type": "damage",
          "applies_to": "target",
          "flat": 0,
-         "formula": "key_ability_modifier",
+         "formula": "self_mod_str",
          "damage_types": [
           "force",
           "bludgeoning"
@@ -4587,6 +4526,47 @@
      "from_cl": 1
     }
    ]
+  }
+ },
+ "version.brute.gentle_giant": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "remove_condition",
+    "applies_to": "ally",
+    "condition": "grappled"
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "ally",
+    "condition": "prone"
+   },
+   {
+    "type": "forced_movement",
+    "applies_to": "ally",
+    "direction": "away",
+    "distance_ft": 5,
+    "duration": "instant"
+   }
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "target": {
+   "text": "One willing ally",
+   "relation": "ally"
+  },
+  "version": {
+   "without": []
   }
  }
 }

@@ -147,7 +147,7 @@
     "type": "rider_step",
     "applies_to": "self",
     "distance_ft": 5,
-    "no_oa": true
+    "no_oa_from_target": true
    },
    {
     "type": "on_event",
@@ -415,22 +415,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 15,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "fcbc024321669634b538eab560f98720b782b96d9cff3a33d06e6bd7960bbd12": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "instant",
@@ -440,7 +425,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "exclude_self": true,
     "ability": "dex",
     "dc": "technique_save_dc",
@@ -976,23 +961,7 @@
   "area": {
    "centered_on_self": true,
    "shape": "emanation",
-   "size_ft": 30,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "5efb8b801699bc0aeb3c0b34c2645ac137a99a039146874d6ae7b3c9d51d7ff1": "hostile",
-     "65db9dd0edf6f5fe8f07e4600cfa8a197d2d86fe74dedc09d73532005a98b0fd": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 30
   },
   "duration": {
    "kind": "minutes",
@@ -1013,7 +982,8 @@
     "feet": 5,
     "attacks": "unarmed",
     "state": "court_one_hundred_forms",
-    "label": "Court of One Hundred Forms"
+    "label": "Court of One Hundred Forms",
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -1036,7 +1006,8 @@
       ],
       "on_hit_bonus": null
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -1052,7 +1023,8 @@
       "resource_id": "resource:core.martial_focus",
       "flat": 1
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -1070,7 +1042,8 @@
        "kind": "until_end_of_your_next_turn"
       }
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -1091,7 +1064,8 @@
       "group": "Form",
       "aspect": "tianxia.aspect.iron_fist"
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ]
  },
@@ -1357,22 +1331,7 @@
   "area": {
    "centered_on_self": false,
    "shape": "cone",
-   "size_ft": 15,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "8c5c666baf484544a4480a0d63d240da66313718af678f501fa5eb7bef475e01": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 15
   },
   "duration": {
    "amount": null,
@@ -1389,7 +1348,7 @@
    },
    {
     "type": "save",
-    "applies_to": "creatures_in_area",
+    "applies_to": "enemies_in_area",
     "ability": "con",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -1592,7 +1551,7 @@
        "type": "rider_step",
        "applies_to": "self",
        "distance_ft": 5,
-       "no_oa": true
+       "no_oa_from_target": true
       },
       {
        "type": "on_event",
@@ -1975,7 +1934,7 @@
        "type": "rider_step",
        "applies_to": "self",
        "distance_ft": 10,
-       "no_oa": true
+       "no_oa_from_target": true
       },
       {
        "type": "advantage",

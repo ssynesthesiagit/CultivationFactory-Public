@@ -94,18 +94,19 @@ def test_chosen_area_can_select_nobody_and_commits_no_saves(tmp_path):
     combat, table, mid = table_fight(tmp_path, ["tianxia.talent.daemonic_cultivation.world_devouring_maw_hell_opens_beneath_the_sect_gate"])
     commit(cast_sender(combat, table, mid, "Demon Seed"))
     result, option = _commit_area_action(table, mid, "World-Devouring Maw", {"x": 4, "y": 2})
-    assert result["status"] == "REACTION_REQUIRED", result
-    first = result["reaction"]
-    answers = [{**first["context"], "selection": "USE", "option_ids": []}]
+    answers = []
     for _ in range(12):
+        assert result["status"] == "REACTION_REQUIRED", result
+        asked = result["reaction"]["context"]
+        aim = asked["reaction_source_id"] == "choice:needle.rider_targets"
+        answers.append({**asked, "selection": "USE", "option_ids": []} if aim else {**asked, "selection": "DECLINE"})
         state = table.state(mid)
         result = table.act(mid, option["candidate_id"], state["menu"]["decision_id"],
                            state["menu"]["state_version"], state["last_sequence"], answers)
         if result["status"] == "COMMITTED":
             break
-        assert result["status"] == "REACTION_REQUIRED", result
-        answers.append({**result["reaction"]["context"], "selection": "DECLINE"})
     assert result["status"] == "COMMITTED", result
+    assert any(answer["selection"] == "USE" for answer in answers)
     loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
     assert not [event for event in loaded.engine.events
                 if event.event_type == "SAVE_ROLLED" and "world_devouring_maw" in (event.source_definition_id or "")]
@@ -193,30 +194,3 @@ def test_an_area_of_creatures_you_choose_harms_enemies_only(tmp_path, automatic)
     loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
     saves = [event.actor_id for event in loaded.engine.events if event.event_type == "SAVE_ROLLED" and ability in event.source_definition_id]
     assert saves == [RIGHT]
-
-
-@pytest.mark.parametrize("phrase,expected", [
-    ("Hostile creatures in the area make Constitution saving throws.", {RIGHT}),
-    # Bible: Cultivator's Handbook Areas, Targeting & Friendly Fire
-    ("Creatures in the area make Constitution saving throws.", {ALLY, RIGHT}),
-    ("Each creature in the area makes a Constitution saving throw.", {LEFT, ALLY, RIGHT}),
-])
-@pytest.mark.parametrize("shape", ["sphere", "cone", "line"])
-def test_legacy_area_save_follows_roster_unless_print_restricts_or_includes(tmp_path, phrase, expected, shape):
-    from combat import typed_executor as te
-
-    combat, _, mid = table_fight(tmp_path, ["tianxia.talent.radiance.core_solar_exorcism_arts"])
-    engine = combat._load_session(mid).engine
-    actor = engine.state.actors[LEFT]
-    action = next(action for action in engine.action_catalog.values()
-                  if action.owner_id == LEFT and "dawn_cleansing_wave" in action.source_definition_id)
-    # Probe the legacy save's own roster, not Dawn Wave's separate reviewed
-    # hostile packet. Supply all possible subjects to test the save's filter.
-    save = {"type": "save", "ability": "con", "recipient_text": phrase,
-            "on_fail": [], "on_success": []}
-    typed = {**action.parameters["typed"], "area": {"shape": shape, "size_ft": 30}, "effects": [save]}
-    ctx = te.Context(engine, actor, action, None, typed,
-                     list(engine.state.actors.values()), None, {})
-    te.block_save(ctx, save)
-    assert {event.actor_id for event in engine.events if event.event_type == "SAVE_ROLLED"} == (
-        expected - {LEFT} if shape in {"cone", "line"} else expected)

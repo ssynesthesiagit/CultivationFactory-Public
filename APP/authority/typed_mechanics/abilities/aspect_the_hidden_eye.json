@@ -1650,22 +1650,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 60,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "e77fe07e92de0120ea0558eea8646b627d1fa6705ecea17076cf35234e3d41e5": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "amount": null,
@@ -1675,7 +1660,7 @@
   "effects": [
    {
     "type": "contest_against",
-    "applies_to": "target",
+    "applies_to": "enemies_in_area",
     "harmful": true,
     "actor_check": {
      "best": true,
@@ -2138,7 +2123,8 @@
   },
   "effects": [
    {
-    "type": "search"
+    "type": "search",
+    "applies_to": "area"
    }
   ]
  },
@@ -2303,22 +2289,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 60,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "a35d8211195bdad859555f7a6ba1c54d54c350c2c53c43580d8e815004d5c8be": "allies"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -2335,7 +2306,8 @@
      ],
      "who": "hostile",
      "against": "ally"
-    }
+    },
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -2356,7 +2328,8 @@
        "sides": 8
       }
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -2372,7 +2345,8 @@
       "resource_id": "resource:core.martial_focus",
       "flat": 1
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "state",

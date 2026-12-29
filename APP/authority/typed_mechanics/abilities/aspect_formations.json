@@ -229,7 +229,6 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "while": [
          "killing_line",
          "not elemental_killing"
@@ -237,7 +236,7 @@
         "effects": [
          {
           "type": "damage",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "formula": "pb",
           "damage_types": [
            "force",
@@ -290,7 +289,8 @@
              "harmonized_killing_line"
             ]
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          }
         ]
        }
@@ -537,7 +537,6 @@
         "on": [
          "start"
         ],
-        "who": "ally",
         "while": "nourishing_cycle",
         "effects": [
          {
@@ -562,7 +561,8 @@
              }
             ]
            }
-          ]
+          ],
+          "applies_to": "allies_in_area"
          }
         ]
        }
@@ -870,7 +870,8 @@
     "immune": [
      "POISON",
      "PSYCHIC"
-    ]
+    ],
+    "applies_to": "area"
    }
   ]
  },
@@ -1333,22 +1334,7 @@
   },
   "area": {
    "shape": "sphere",
-   "size_ft": 40,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "2ff819506512985d168cf0474381606d3c8d362916f21c0b1791d37cb2e36da9": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 40
   },
   "duration": {
    "kind": "minutes",
@@ -1440,7 +1426,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "other_creatures_in_area"
    }
   ],
   "while_active": [
@@ -2226,23 +2213,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 300,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "995d5f202ba2c64efee708fc9e4ced26be62aaa167f4b3cf9ae7264f4f9b8a25": "hostile",
-     "564b89504ea56bfcd3d9fd1b23f725b6fe3a45de4b8bb2d9f7ab934bac404a7a": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -2718,7 +2689,8 @@
       ],
       "on_success": []
      }
-    ]
+    ],
+    "applies_to": "creatures_in_area"
    }
   ],
   "tags": [
@@ -2748,7 +2720,7 @@
       "type": "save",
       "ability": "str",
       "dc": "technique_save_dc",
-      "applies_to": "target",
+      "applies_to": "enemies_in_area",
       "on_fail": [
        {
         "type": "stop_movement"
@@ -2795,13 +2767,13 @@
      },
      {
       "type": "hold_at_1hp",
-      "applies_to": "target",
+      "applies_to": "creatures_in_area",
       "keep": 1
      },
      {
       "type": "mark",
       "mark": "Returned Breath",
-      "applies_to": "target",
+      "applies_to": "enemies_in_area",
       "duration": {
        "kind": "minutes",
        "amount": 1
@@ -2809,7 +2781,7 @@
      },
      {
       "type": "movement",
-      "applies_to": "target",
+      "applies_to": "creatures_in_area",
       "distance_ft": 30,
       "no_opportunity_attacks": true,
       "optional": true,
@@ -2894,7 +2866,7 @@
      {
       "type": "mark",
       "mark": "Suppressed Current",
-      "applies_to": "target",
+      "applies_to": "enemies_in_area",
       "duration": {
        "kind": "until_start_of_its_next_turn"
       }
@@ -2903,7 +2875,7 @@
       "type": "save",
       "ability": "cha",
       "dc": "technique_save_dc",
-      "applies_to": "target",
+      "applies_to": "enemies_in_area",
       "on_fail": [
        {
         "type": "fail_act",
@@ -2933,7 +2905,8 @@
      {
       "type": "origin_choice",
       "area_source": "tianxia.talent.formations.heaven_and_earth_become_the_diagram",
-      "only": true
+      "only": true,
+      "applies_to": "area"
      },
      {
       "type": "save",
@@ -3489,7 +3462,6 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "while": [
          "killing_line",
          "elemental_killing"
@@ -3497,7 +3469,7 @@
         "effects": [
          {
           "type": "damage",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "formula": "pb",
           "damage_types": [
            "fire"
@@ -3538,12 +3510,13 @@
              "harmonized_killing_line"
             ]
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          },
          {
           "type": "healing_reduction",
           "amount": "none",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "duration": "until_start_of_your_next_turn"
          }
         ]
@@ -3689,7 +3662,6 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "while": [
          "killing_line",
          "elemental_killing"
@@ -3697,7 +3669,7 @@
         "effects": [
          {
           "type": "damage",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "formula": "pb",
           "damage_types": [
            "cold"
@@ -3738,11 +3710,12 @@
              "harmonized_killing_line"
             ]
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          },
          {
           "type": "speed",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "flat": -10,
           "duration": "until_start_of_your_next_turn"
          }
@@ -3889,7 +3862,6 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "while": [
          "killing_line",
          "elemental_killing"
@@ -3897,7 +3869,7 @@
         "effects": [
          {
           "type": "damage",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "formula": "pb",
           "damage_types": [
            "bludgeoning"
@@ -3938,12 +3910,14 @@
              "harmonized_killing_line"
             ]
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          },
          {
           "type": "condition",
           "condition": "no_dash",
-          "duration": "until_start_of_your_next_turn"
+          "duration": "until_start_of_your_next_turn",
+          "applies_to": "enemies_in_area"
          }
         ]
        }
@@ -4087,7 +4061,6 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "while": [
          "killing_line",
          "elemental_killing"
@@ -4095,7 +4068,7 @@
         "effects": [
          {
           "type": "damage",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "formula": "pb",
           "damage_types": [
            "lightning"
@@ -4136,12 +4109,14 @@
              "harmonized_killing_line"
             ]
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          },
          {
           "type": "condition",
           "condition": "reaction_denied",
-          "duration": "until_start_of_your_next_turn"
+          "duration": "until_start_of_your_next_turn",
+          "applies_to": "enemies_in_area"
          }
         ]
        }
@@ -4285,7 +4260,6 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "while": [
          "killing_line",
          "elemental_killing"
@@ -4293,7 +4267,7 @@
         "effects": [
          {
           "type": "damage",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "formula": "pb",
           "damage_types": [
            "thunder"
@@ -4334,12 +4308,14 @@
              "harmonized_killing_line"
             ]
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          },
          {
           "type": "condition",
           "condition": "reaction_denied",
-          "duration": "until_start_of_your_next_turn"
+          "duration": "until_start_of_your_next_turn",
+          "applies_to": "enemies_in_area"
          }
         ]
        }
@@ -4483,7 +4459,6 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "while": [
          "killing_line",
          "elemental_killing"
@@ -4491,7 +4466,7 @@
         "effects": [
          {
           "type": "damage",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "formula": "pb",
           "damage_types": [
            "radiant"
@@ -4532,12 +4507,14 @@
              "harmonized_killing_line"
             ]
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          },
          {
           "type": "condition",
           "condition": "no_invisible",
-          "duration": "until_start_of_your_next_turn"
+          "duration": "until_start_of_your_next_turn",
+          "applies_to": "enemies_in_area"
          }
         ]
        }
@@ -4681,7 +4658,6 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "while": [
          "killing_line",
          "elemental_killing"
@@ -4689,7 +4665,7 @@
         "effects": [
          {
           "type": "damage",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "formula": "pb",
           "damage_types": [
            "necrotic"
@@ -4730,11 +4706,12 @@
              "harmonized_killing_line"
             ]
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          },
          {
           "type": "ongoing",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "condition": "killing_dim",
           "rule": {
            "check_mode": {
@@ -4893,7 +4870,6 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "while": [
          "killing_line",
          "elemental_killing"
@@ -4901,7 +4877,7 @@
         "effects": [
          {
           "type": "damage",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "formula": "pb",
           "damage_types": [
            "poison"
@@ -4942,11 +4918,12 @@
              "harmonized_killing_line"
             ]
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          },
          {
           "type": "ongoing",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "condition": "killing_weak",
           "rule": {
            "save_mode": {
@@ -5105,7 +5082,6 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "while": [
          "killing_line",
          "elemental_killing"
@@ -5113,7 +5089,7 @@
         "effects": [
          {
           "type": "damage",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "formula": "pb",
           "damage_types": [
            "force"
@@ -5154,7 +5130,8 @@
              "harmonized_killing_line"
             ]
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          },
          {
           "type": "if_size_at_most",
@@ -5166,7 +5143,8 @@
             "direction": "away",
             "distance_ft": 5
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          }
         ]
        }
@@ -5922,22 +5900,7 @@
   },
   "area": {
    "shape": "sphere",
-   "size_ft": 30,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "75a1df9137a06410e639041b1423d86eca6835389f6ccf33a53d05b847e84f6a": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 30
   },
   "duration": {
    "kind": "minutes",
@@ -6209,13 +6172,12 @@
            "on": [
             "created"
            ],
-           "who": "hostile",
            "effects": [
             {
              "type": "save",
              "ability": "dex",
              "dc": "technique_save_dc",
-             "applies_to": "target",
+             "applies_to": "enemies_in_area",
              "on_fail": [
               {
                "type": "damage",
@@ -6255,11 +6217,10 @@
            "on": [
             "enter"
            ],
-           "who": "hostile",
            "effects": [
             {
              "type": "damage",
-             "applies_to": "target",
+             "applies_to": "enemies_in_area",
              "damage_types": [
               "force"
              ],
@@ -6577,22 +6538,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 60,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "145acb3c79a86e000476f707d0b213d7710649cfba2bb27ced96fe6ada0b8e52": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -6616,7 +6562,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",

@@ -20,7 +20,7 @@ SUMMONS_PATH = RULES_PATH.parent / "summons.json"
 # technique_targets/technique_used from resolve_typed, and critical_hit/natural_1 from the
 # attack-hit/miss hooks. "moved" has no hook and stays non-runnable.
 RUNNABLE_KINDS = frozenset({
-    "attacked", "hit", "missed", "damaged", "save",
+    "attacked", "hit", "missed", "attack_reduced", "damaged", "save",
     "ally_hit", "ally_attacked", "ally_missed", "ally_damaged", "ally_critical_hit",
     "drop_to_zero", "bloodied", "condition_gained", "critical_hit", "natural_1",
     "technique_targets", "technique_used",
@@ -101,7 +101,7 @@ RUNNABLE_KINDS = frozenset({
     # The character unraveled a pattern, or stopped a technique as it was cast ("amount": its Pattern Rank). on_event rows only.
     "pattern_unwoven", "technique_countered",
     # What it did to somebody's d20 roll, or to healing ("amount"); it was immune; its own dice; Hit Points it paid. on_event rows only.
-    "roll_raised", "roll_lowered", "heal_prevented", "immune", "rolled_doubles", "hp_paid",
+    "roll_raised", "roll_lowered", "summon_arrived", "drained", "healing_denied", "healing_offered", "heal_prevented", "immune", "rolled_doubles", "hp_paid",
     # A creature comes into an area that is about to do something to it, of the map or of an enemy (zones.fire_trigger).
     "enters_hazard",
 })

@@ -14,7 +14,7 @@ from .action_geometry import point as origin
 from .space import point
 from . import zones
 from .creature_types import matches
-from .area_recipients import delayed_area_context, harmful_effect_scope
+from .area_recipients import harmful_effect_scope
 from .factory_compiler import _expected_damage
 from .relations import ALLY, ENEMY, NEUTRAL, relation
 from .spatial_areas import zone_contains
@@ -149,15 +149,8 @@ def _preview(engine, actor, action, destination, *, actors=None, foes_only=False
         for subject in roster:
             if not subject.active or not zone_contains(engine, subject, zone):
                 continue
-            groups = []
-            # prospective_effects returns the rule that produced each group, so a
-            # filtered trigger can never lend its roster to another trigger's
-            # packet and a move-through group is never truncated away.
-            for trigger, effects in zones.prospective_effects(engine, zone, subject):
-                who = trigger.get('roster')
-                groups.append(_risk(replace(ctx, typed={**typed, 'area': None,
-                           **delayed_area_context(engine, zone, effects, who=who)}, targets=[subject], target=subject), effects)
-                              )
+            delayed = replace(ctx, typed={**typed, "area": None}, targets=[subject], target=subject)
+            groups = [_risk(delayed, effects) for effects in zones.prospective_effects(engine, zone, subject)]
             # One possible exposure, not a sum of enter/start/future turns.
             for key in {key for group in groups for key in group}:
                 risk[key] = risk.get(key, 0) + max(group.get(key, 0) for group in groups)

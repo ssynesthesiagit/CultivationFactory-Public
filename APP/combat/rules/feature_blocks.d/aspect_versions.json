@@ -1174,7 +1174,8 @@
   "tianxia.talent.guardian.deep_reservoir_up_to_2#third": {
    "block": "held_harm",
    "per_cl": 1
-  }
-
+  },
+  "version.beauty.fading_lotus_scripture": {"block": "d20_rewrite", "rules": [{"name": "Fading Lotus", "rolls": ["save"], "who": "enemy", "op": "reroll", "aspect": "tianxia.aspect.beauty", "limit": "fight"}]},
+  "version.fate.mandate_bound_astrologer": {"block": "passive_traits", "keeps_compiling": true, "passive_traits": [{"kind": "technique_cheaper", "once": "always", "of": ["TAL_FATE_SENSE_THE_LEDGER", "tianxia.talent.fate.edicts#bound_edict", "tianxia.talent.fate.edicts#consecrated_ground", "Golden Road of Fortune"], "amount": 1, "minimum": 1}]}
  }
 }

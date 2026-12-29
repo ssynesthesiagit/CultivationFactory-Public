@@ -17,7 +17,6 @@ from canonical_catalog.service import talent_aspect_ids
 from character_creation import feature_choices
 import combat
 from combat.action_variants import special_ids
-from combat.area_recipient_rules import martial_catalogue
 from combat.condition_text import condition_table
 from combat.history_text import history_name
 from combat.option_text import setting_display
@@ -38,7 +37,7 @@ CanonicalCatalogAuthorityService(ROOT)._load()  # every Aspect and talent
 bible_index(BIBLE_ROOT), talent_aspect_ids(), feature_choices.contracts(), source(), aspect_dao.authority()  # what a computer fighter's Dao is read from
 condition_table()  # the combat rules and their printed words
 special_ids()  # which abilities are Special Attacks
-authority_mechanics(), printed_rules(), martial_catalogue()  # what every fighter is put together from
+authority_mechanics(), printed_rules()  # what every fighter is put together from
 setting_display({})  # the words on its buttons
 history_name("a.name", {})  # and what the log of a fight reads
 gc.collect()

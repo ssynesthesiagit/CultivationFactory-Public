@@ -1283,22 +1283,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 15,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "b83b5a72ff9f5bcf8317fbe0a9f53a1a07dc753770eeff63e1fd46921af33357": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -1310,7 +1295,6 @@
     "type": "zone",
     "triggers": [
      {
-      "who": "hostile",
       "on": [
        "enter",
        "start"
@@ -1394,7 +1378,8 @@
       ]
      }
     ],
-    "difficult": "hostile"
+    "difficult": "hostile",
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -1420,22 +1405,7 @@
   "area": {
    "centered_on_self": false,
    "shape": "sphere",
-   "size_ft": 30,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "0f084d7aee1c8c472570d1b0925f09e3f303dbf7bedb0217f0ff610253f3f21c": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 30
   },
   "duration": {
    "amount": 1,
@@ -1459,7 +1429,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -1514,22 +1483,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 20,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "35694804fed16a143d4bd33a53bf0b756a7c7796cbbd0accbe507960505fa965": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -1750,22 +1704,7 @@
   },
   "area": {
    "shape": "line",
-   "size_ft": 30,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "a225abb6ce5855e6befd88dd83eef6a9f6f2ea73d1c29565c46d8d315a4f1daf": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 30
   },
   "duration": {
    "kind": "instant",
@@ -1775,7 +1714,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -1881,7 +1820,7 @@
     "effects": [
      {
       "type": "save",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -1992,7 +1931,7 @@
     "effects": [
      {
       "type": "save",
-      "applies_to": "target",
+      "applies_to": "other_creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -2430,22 +2369,7 @@
   "area": {
    "centered_on_self": true,
    "shape": "emanation",
-   "size_ft": 30,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "e0b9224af7c99f734b1c49649ae5155e68e5ff622afee331a3303f6de1d9b461": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 30
   },
   "duration": {
    "amount": 1,
@@ -2471,7 +2395,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -3342,30 +3265,7 @@
   "area": {
    "centered_on_self": false,
    "shape": "sphere",
-   "size_ft": 20,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "b2b3af295359bb599f0f24e419aa925c976ae85954e1d015d92323675b29b0c1": "hostile",
-     "f3e31fbb1db9dc556e465cf92fd71cc6d2368b3e3a893fcc630586d45be0241e": "hostile",
-     "cdd3d9d604f7afec98b39281ad89a3f1155c2bb5c8fd0b6a4258615c3bff76ef": "hostile",
-     "fa63e25b5262c9d4168ce12dcadc54419ae7f5195f10cbb8977a9ee55601c042": "hostile",
-     "83a350571e63abaa72b9c475c73f739eac6c8baa678f444bd1c2ac560a44b4c0": "hostile",
-     "db02449e9ceedebad162bd33fcfd1338e6ee987a8fc7cb936e5acf37b6f84495": "hostile",
-     "c2358474fcad71f5b3417680c3d12f41b09a2bb620777b97c71d707f1bf1623e": "hostile",
-     "ab506981b20a2362024f68850393b2a34372a7101d2eafe500caa575fd53649e": "hostile",
-     "12cb4224cdb08a6f8861c7f984f48570cf0b3ec50afaf46f70ce5e51afdb8195": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 20
   },
   "duration": {
    "amount": 1,
@@ -3388,13 +3288,12 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "save",
           "ability": "str",
           "dc": "technique_save_dc",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "on_fail": [
            {
             "type": "forced_movement",
@@ -3442,13 +3341,12 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "save",
           "ability": "str",
           "dc": "technique_save_dc",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "on_fail": [
            {
             "type": "forced_movement",
@@ -3496,13 +3394,12 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "save",
           "ability": "str",
           "dc": "technique_save_dc",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "on_fail": [
            {
             "type": "forced_movement",
@@ -3550,13 +3447,12 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "save",
           "ability": "str",
           "dc": "technique_save_dc",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "on_fail": [
            {
             "type": "forced_movement",
@@ -3604,13 +3500,12 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "save",
           "ability": "str",
           "dc": "technique_save_dc",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "on_fail": [
            {
             "type": "forced_movement",
@@ -3658,13 +3553,12 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "save",
           "ability": "str",
           "dc": "technique_save_dc",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "on_fail": [
            {
             "type": "forced_movement",
@@ -3712,13 +3606,12 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "save",
           "ability": "str",
           "dc": "technique_save_dc",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "on_fail": [
            {
             "type": "forced_movement",
@@ -3766,13 +3659,12 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "save",
           "ability": "str",
           "dc": "technique_save_dc",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "on_fail": [
            {
             "type": "forced_movement",
@@ -3820,13 +3712,12 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "save",
           "ability": "str",
           "dc": "technique_save_dc",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "on_fail": [
            {
             "type": "forced_movement",
@@ -3866,22 +3757,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 15,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "cf47cd182199f6026c7eecb5828397c4db577cb5decddf21811a5fb9924b8fb9": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "until_start_of_next_turn",
@@ -3892,7 +3768,6 @@
    {
     "type": "save",
     "applies_to": "enemies_in_area",
-    "recipient_text": "Enemies only (90 ft, 15-ft sphere): Strength save.",
     "ability": "str",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -5960,22 +5835,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 20,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "79c39f00a3211aa656b1a8dc740bcd8688a270f725bc373beb7dc9661aab0f88": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -5987,14 +5847,13 @@
     "type": "zone",
     "triggers": [
      {
-      "who": "hostile",
       "on": [
        "start"
       ],
       "effects": [
        {
         "type": "save",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "ability": "con",
         "dc": "technique_save_dc",
         "on_fail": [
@@ -6055,7 +5914,8 @@
       },
       "reading": "Leaving takes a Strength save; teleporting out takes a Charisma save."
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ],
   "tags": [
@@ -6085,22 +5945,7 @@
   "area": {
    "centered_on_self": false,
    "shape": "sphere",
-   "size_ft": 60,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "7053f9347803fdd4e1b2a49a55278da2229951d62adece535796fafa0d8ac13c": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 60
   },
   "duration": {
    "amount": null,
@@ -6176,7 +6021,8 @@
       "type": "half_damage"
      }
     ],
-    "type": "save"
+    "type": "save",
+    "applies_to": "other_creatures_in_area"
    },
    {
     "type": "object_damage",
@@ -6187,7 +6033,8 @@
     "damage_types": [
      "bludgeoning"
     ],
-    "multiplier": 2
+    "multiplier": 2,
+    "applies_to": "area"
    }
   ]
  },
@@ -6298,22 +6145,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 30,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "567f61e3ae1de2cb307baaf721e174e6231fdcb1c3f6d784b206386b4a2c5749": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -6325,7 +6157,6 @@
     "type": "zone",
     "triggers": [
      {
-      "who": "hostile",
       "on": [
        "enter",
        "start"
@@ -6333,7 +6164,6 @@
       "effects": [
        {
         "type": "save",
-        "recipient_text": "Enemies entering or starting turn inside save (Strength)",
         "applies_to": "enemies_in_area",
         "ability": "str",
         "dc": "technique_save_dc",
@@ -6401,7 +6231,8 @@
       "object"
      ],
      "double_damage_from": "gravity"
-    }
+    },
+    "applies_to": "enemies_in_area"
    }
   ],
   "tags": [

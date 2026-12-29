@@ -329,22 +329,7 @@
    "shape": "emanation",
    "size_ft": 10,
    "centered_on_self": true,
-   "follows_owner": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "41889f464f96ed2d9eba469fb27634a7106d578c3e17b931c31004d67943cfae": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "follows_owner": true
   },
   "duration": {
    "kind": "minutes",
@@ -354,7 +339,7 @@
   "effects": [
    {
     "type": "zone",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "flat": 0,
     "formula": "none",
     "damage_types": [],
@@ -371,7 +356,6 @@
        "enter",
        "start"
       ],
-      "who": "any",
       "effects": [
        {
         "type": "if_marked",
@@ -405,7 +389,8 @@
           ],
           "on_success": []
          }
-        ]
+        ],
+        "applies_to": "enemies_in_area"
        }
       ]
      }
@@ -696,7 +681,6 @@
       "applies_to": "enemies_in_area",
       "ability": "wis",
       "dc": "technique_save_dc",
-      "recipient_text": "Each chosen enemy makes a Wisdom saving throw, even if it is immune to Charmed.",
       "on_fail": [
        {
         "type": "choose_effects",
@@ -1084,22 +1068,7 @@
   },
   "area": {
    "shape": "cone",
-   "size_ft": 30,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "7d0b20ddd6c5d42840bd54a9dfcb3d5cad4d920e4846b5f7016e61197713933f": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 30
   },
   "duration": {
    "kind": "until_end_of_your_next_turn",
@@ -1117,7 +1086,6 @@
     "effects": [
      {
       "type": "save",
-      "recipient_text": "Enemies in the cone make a Wisdom save",
       "applies_to": "enemies_in_area",
       "ability": "wis",
       "dc": "technique_save_dc",
@@ -1175,7 +1143,8 @@
       ],
       "advantage_if_immune": "charmed"
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ],
   "min_cl": 5
@@ -1655,23 +1624,7 @@
   "area": {
    "centered_on_self": true,
    "shape": "emanation",
-   "size_ft": 60,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "6af362601b9180a3945212a31131479daf997e9fbf59006415402d8bb2411a90": "hostile",
-     "415caa4e8bdc761243571902953c8289123280ce24b2e44ce5a93bf2e0b216d3": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 60
   },
   "duration": {
    "kind": "minutes",
@@ -1726,12 +1679,12 @@
         "type": "half_damage"
        }
       ],
-      "recipient_text": "Each hostile target must make a Wisdom saving throw.",
       "advantage_if_immune": "charmed"
      }
     ],
     "cast_only": true,
-    "who": "hostile"
+    "who": "hostile",
+    "applies_to": "creatures_in_area"
    },
    {
     "type": "zone",
@@ -1761,7 +1714,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -1805,7 +1757,6 @@
           "type": "half_damage"
          }
         ],
-        "recipient_text": "Each hostile target must make a Wisdom saving throw.",
         "advantage_if_immune": "charmed"
        }
       ]
@@ -1814,11 +1765,10 @@
       "on": [
        "start"
       ],
-      "who": "ally",
       "effects": [
        {
         "type": "healing",
-        "applies_to": "target",
+        "applies_to": "allies_in_area",
         "flat": 0,
         "formula": "pb",
         "duration": "instant"
@@ -2249,22 +2199,7 @@
   "area": {
    "centered_on_self": true,
    "shape": "emanation",
-   "size_ft": 30,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "ac6bee3838de6fc8dbee998b986ab892d2d6df49b9954d095bf48a46c3025a69": "allies"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 30
   },
   "duration": {
    "kind": "minutes",
@@ -2281,7 +2216,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -2355,7 +2289,8 @@
        }
       }
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "state",
@@ -2835,7 +2770,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "name": "Sovereign of Unbearable Grace",
       "effects": [
        {
@@ -2855,7 +2789,8 @@
            }
           ]
          }
-        ]
+        ],
+        "applies_to": "enemies_in_area"
        }
       ]
      }
@@ -3480,22 +3415,7 @@
    ],
    "shape": "sphere",
    "size_ft": 20,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "8001dd0954722b9e65e0cedb67e87fc1bf4e40e7a92adb785a322848741d8cf5": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -3541,7 +3461,8 @@
        }
       }
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -3701,6 +3622,23 @@
      "from_cl": 1
     }
    ]
+  }
+ },
+ "version.beauty.fading_lotus_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "without": []
   }
  }
 }

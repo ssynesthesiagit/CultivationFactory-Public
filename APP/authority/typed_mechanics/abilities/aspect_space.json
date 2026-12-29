@@ -341,13 +341,11 @@
       "on": [
        "enter"
       ],
-      "who": "any",
-      "roster": "any",
       "name": "through the opening",
       "effects": [
        {
         "type": "through_portal",
-        "applies_to": "target"
+        "applies_to": "creatures_in_area"
        }
       ]
      }
@@ -355,7 +353,8 @@
    },
    {
     "type": "open_far_end",
-    "range_ft": 120
+    "range_ft": 120,
+    "applies_to": "area"
    }
   ]
  },
@@ -889,7 +888,6 @@
     "type": "save",
     "ability": "cha",
     "dc": "technique_save_dc",
-    "recipient_text": "Choose one creature you can see within 60 feet.",
     "on_fail": [
      {
       "type": "spatial_absence",
@@ -945,13 +943,11 @@
       "on": [
        "enter"
       ],
-      "who": "any",
-      "roster": "any",
       "name": "through the opening",
       "effects": [
        {
         "type": "through_portal",
-        "applies_to": "target"
+        "applies_to": "creatures_in_area"
        }
       ]
      }
@@ -959,7 +955,8 @@
    },
    {
     "type": "open_far_end",
-    "range_ft": 120
+    "range_ft": 120,
+    "applies_to": "area"
    }
   ]
  },
@@ -1269,13 +1266,11 @@
       "on": [
        "enter"
       ],
-      "who": "ally",
-      "roster": "ally",
       "name": "through the opening",
       "effects": [
        {
         "type": "through_portal",
-        "applies_to": "target"
+        "applies_to": "allies_in_area"
        }
       ]
      }
@@ -1284,7 +1279,8 @@
    {
     "type": "open_far_end",
     "range_ft": 10,
-    "behind_wall": true
+    "behind_wall": true,
+    "applies_to": "area"
    }
   ]
  },
@@ -1607,12 +1603,10 @@
            "on": [
             "enter"
            ],
-           "who": "any",
-           "roster": "any",
            "effects": [
             {
              "type": "through_portal",
-             "applies_to": "target"
+             "applies_to": "creatures_in_area"
             },
             {
              "type": "if_target_state",
@@ -1641,7 +1635,8 @@
                 }
                ]
               }
-             ]
+             ],
+             "applies_to": "creatures_in_area"
             }
            ]
           }
@@ -1694,7 +1689,8 @@
     "type": "zone",
     "name": "Safe Return Mark",
     "at_once": 1,
-    "duration": "one_minute"
+    "duration": "one_minute",
+    "applies_to": "area"
    },
    {
     "type": "state",
@@ -1725,7 +1721,8 @@
       "applies_to": "self",
       "condition": "state.safe_return_mark"
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ]
  },
@@ -1903,7 +1900,6 @@
     "type": "save",
     "ability": "cha",
     "dc": "technique_save_dc",
-    "recipient_text": "Choose one creature you can see within 60 feet.",
     "on_fail": [
      {
       "type": "spatial_absence",
@@ -2056,7 +2052,7 @@
        "type": "save",
        "ability": "wis",
        "dc": "technique_save_dc",
-       "applies_to": "target",
+       "applies_to": "enemies_in_area",
        "on_fail": [
         {
          "type": "loop_back",
@@ -2092,22 +2088,7 @@
   "area": {
    "centered_on_self": true,
    "shape": "emanation",
-   "size_ft": 30,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "4ae55b27bbe4b6b31ec4a2389725a3bdfbe6eda7aa16367f5719178b95eee3cf": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 30
   },
   "duration": {
    "amount": 1,
@@ -2130,15 +2111,13 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
-      "roster": "hostile",
       "name": "Distorted Stride",
       "effects": [
        {
         "type": "save",
         "ability": "cha",
         "dc": "technique_save_dc",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "on_fail": [
          {
           "type": "mark",
@@ -2240,22 +2219,7 @@
   "area": {
    "centered_on_self": true,
    "shape": "emanation",
-   "size_ft": 60,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "be6562e293d61ed2bef673d41fba968892806df86ad37f3a61c389d921c8ade0": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 60
   },
   "duration": {
    "amount": 1,
@@ -2278,15 +2242,13 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
-      "roster": "hostile",
       "name": "Distorted Stride",
       "effects": [
        {
         "type": "save",
         "ability": "cha",
         "dc": "technique_save_dc",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "on_fail": [
          {
           "type": "mark",
@@ -2354,7 +2316,7 @@
      },
      {
       "type": "disadvantage",
-      "applies_to": "attacker",
+      "applies_to": "enemies_in_area",
       "roll_target": {
        "kind": "attack",
        "next": true,
@@ -2626,22 +2588,7 @@
   },
   "area": {
    "shape": "sphere",
-   "size_ft": 20,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "a3efa2bb23af8cefdd9bdbc0b74b5096769ce3b768a343bee7ec5a520f60625a": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 20
   },
   "duration": {
    "kind": "instant",

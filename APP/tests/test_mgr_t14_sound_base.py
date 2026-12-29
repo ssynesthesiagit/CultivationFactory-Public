@@ -25,7 +25,7 @@ def checks(metadata, *, ability='WIS', skill='Perception', damage=None, area=Non
             if area:
                 # This synthetic delivery hurts every creature in its volume,
                 # including allies. Geometry alone does not grant friendly fire.
-                typed['area'] = {**area, 'explicit_harmful_recipients': 'every_creature'}
+                typed['area'] = area
             row = {'source_definition_id': source, 'display_name': 'Scene check' if not damage else 'Thunder delivery',
                    'owner_id': bundle['actor_id'], 'economy': 'ACTION', 'resolution_kind': 'TYPED',
                    'target_kind': 'SELF' if not damage else ('CELL' if area else 'ANY_CREATURE'),

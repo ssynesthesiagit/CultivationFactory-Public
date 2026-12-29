@@ -13,7 +13,7 @@ from . import phasing
 from .gate2_runtime_models import Position
 from .space import point
 from .read_queries import memo, pure, shared_query
-from .passage_routes import Reachability, Resources, extend_cost, reachable as receipt_routes
+from .passage_routes import Reachability, Resources, extend_cost, path_cost, reachable as receipt_routes
 from .creature_passage import geometry, own_grid
 from .movement_costs import approach_surcharge, elevation_surcharge, nearness_priced, surcharge
 from .movement_speeds import grant_basis, has_swim_speed
@@ -558,7 +558,7 @@ def step_allowed(engine, actor, previous, destination, *, mode="walk", observed=
 
 
 @pure
-def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, crossing=None, edge_allowed=None, flight_end_z=None):
+def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, crossing=None, edge_allowed=None, flight_end_z=None, prices_only=False):
     """Existing move candidates gain height; no separate altitude action or choice.
 
     One read-only route search shares terrain queries across its edges. The
@@ -650,6 +650,11 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
     if candidate_knowledge.active(engine):
         from .flight_decision import highest_useful
         ceiling = min(ceiling, highest_useful(engine, actor))
+    # A lazy price list reads no flight ties. Walking still needs its chosen path for jump run-ups.
+    prices_only = prices_only and mode == 'fly' and crossing is None and flight_end_z is None
+    # A drop walks level to the edge of a roof. Only those quotes can need a tie broken.
+    drops = bool(actor.position.z and engine.grid.roof_surfaces)
+    need_paths = not prices_only or drops
     legal = {}
     def fits(cell):
         cell = cell[:3]
@@ -715,10 +720,13 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
             if mode == "walk" and not supported(engine, actor, position(cell)):
                 continue
             x, y, z = cell[:3]
-            around = [((x + delta[0], y + delta[1], z + delta[2]), corner) for delta, corner in steps]
-            open_air = all([fits(nxt) for nxt, _ in around])  # then every corner a diagonal crosses is clear too
-            for nxt, corner in around:
-                if not open_air and not fits(nxt):
+            # With no path to select, matching an existing price is no improvement either.
+            minimum = spent + movement_grid.square_size_ft + int(not need_paths)
+            for (dx, dy, dz), corner in steps:
+                nxt = (x + dx, y + dy, z + dz)
+                if crossing is None and costs.get(nxt, budget + 1) < minimum:
+                    continue  # even the cheapest step cannot improve this destination
+                if not fits(nxt):
                     continue
                 if crossing is not None:
                     phase = crossing.phase(nxt, cell[3])
@@ -731,7 +739,7 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
                 if (total > (edge_limit(position(cell), position(nxt)) if edge_limit else budget)
                         or costs.get(nxt, total) < total):
                     continue
-                if not open_air and not all(fits((x + dx, y + dy, z + dz)) for dx, dy, dz in corner):
+                if corner and not all(fits((x + cx, y + cy, z + cz)) for cx, cy, cz in corner):
                     continue
                 if roofs and movement_grid.roof_step_blocked(cell[:3], nxt[:3], footprint):
                     continue
@@ -740,9 +748,12 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
                 if restriction is not None and not restriction(position(cell), position(nxt)):
                     continue
                 if costs.get(nxt) == total:
-                    predecessors[nxt].add(cell)
+                    if need_paths:
+                        predecessors[nxt].add(cell)
                 else:
-                    costs[nxt], parents[nxt], predecessors[nxt] = total, cell, {cell}
+                    costs[nxt] = total
+                    if need_paths:
+                        parents[nxt], predecessors[nxt] = cell, {cell}
                     heapq.heappush(queue, (total, nxt))
     # Search never moves this actor. Its current-square terrain exemption is
     # fixed for the entire read-only search, including elevation providers.
@@ -750,26 +761,31 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
     with repriced(engine, actor):
         climbing = elevation_surcharge(actor) * engine._drag_multiplier(actor) if mode == 'fly' else 0
         search()
-    # Cost strictly increases along every edge. Keep all cost-optimal parents,
-    # then minimize horizontal travel independently of flight's 3D price.
-    from .spatial_routes import horizontal_steps, projected_path
-    horizontal = horizontal_steps(start, predecessors, costs)
-    from types import MappingProxyType
-    selected = path_selector(start, MappingProxyType({cell: frozenset(rows) for cell, rows in predecessors.items()}),
-                             MappingProxyType(costs), MappingProxyType(parents)) if path_selector else {}
+    if need_paths:
+        # Cost strictly increases along every edge. Keep all cost-optimal parents,
+        # then minimize horizontal travel independently of flight's 3D price.
+        from .spatial_routes import horizontal_steps, projected_path
+        horizontal = horizontal_steps(start, predecessors, costs)
+        from types import MappingProxyType
+        selected = path_selector(start, MappingProxyType({cell: frozenset(rows) for cell, rows in predecessors.items()}),
+                                 MappingProxyType(costs), MappingProxyType(parents)) if path_selector else {}
     result = {}
-    for cell in sorted(parents if landings is None else landings.intersection(parents)):
+    ends = costs.keys() - {start} if prices_only else parents
+    for cell in sorted(ends if landings is None else landings.intersection(ends)):
         if crossing is not None and not crossing.accepts(cell[3]):
             continue
         if landings is None and not can_stop(cell):
             continue
-        chain = projected_path(start, cell, predecessors, horizontal)
+        if prices_only and not (drops and cell[2] == start[2]):
+            result[position(cell)] = (None, costs[cell], mode)
+            continue
         if cell in selected:
             chosen = selected[cell]
             if chosen[0] != start or chosen[-1] != cell or any(a not in predecessors.get(b, ()) for a, b in zip(chosen, chosen[1:])):
                 raise ValueError('Route selection must use an equal-cost native path')
-            chain = list(reversed(chosen))
-        path = tuple(position(p) for p in reversed(chain))
+        else:
+            chosen = reversed(projected_path(start, cell, predecessors, horizontal))
+        path = tuple(position(p) for p in chosen)
         if path[-1] not in result or costs[cell] < result[path[-1]][1]:
             result[path[-1]] = (path, costs[cell], mode)
     if requested is None:
@@ -942,6 +958,28 @@ def jump_steps(engine, actor, ground_path):
     return (height + next_bonus) // 5
 
 
+def gap_landings(engine, actor, ground):
+    """Jump straight across unsupported cells to the first level footing."""
+    from .falling import supported
+    start = ground[-1]
+    if not (start.z or engine.grid.drops) or not supported(engine, actor, start):
+        return
+    score, bonus = jump_score(engine, actor)
+    ordinary = jump_distance(engine, actor, score * jump_times(actor), _running_start(engine, actor, ground))
+    feet = max([ordinary, *(c.data.get("leap_ft", 0) for c in actor.conditions.values())]) + bonus
+    for dx, dy in product((-1, 0, 1), repeat=2):
+        if not (dx or dy):
+            continue
+        air = []
+        for step in range(1, feet // 5 + 1):
+            here = start.model_copy(update={"x": start.x + dx * step, "y": start.y + dy * step})
+            air.append(here)
+            if supported(engine, actor, here):
+                if step > 1:
+                    yield air
+                break
+
+
 def valid_jump(engine, actor, path, *, preview=False):
     """A high jump may finish with one level step onto adjacent support.
 
@@ -953,7 +991,8 @@ def valid_jump(engine, actor, path, *, preview=False):
     from .falling import supported
     first = next((i for i in range(1, len(path)) if path[i].z != path[i-1].z), None)
     if first is None:
-        return False
+        takeoff = next((i for i, cell in enumerate(path) if not supported(engine, actor, cell)), None)
+        return bool(takeoff and list(path[takeoff:]) in gap_landings(engine, actor, path[:takeoff]))
     ground, air = path[:first], path[first:]
     if (len(air) >= 2 and air[-1].z == air[-2].z
             and engine.grid.distance_cells(air[-2], air[-1]) == 1
@@ -987,7 +1026,8 @@ def jumps(engine, actor, walking, *, grant_ft=None, destinations=None, supported
     """
     score, bonus = jump_score(engine, actor)
     result = {}
-    if (score < 14 and not bonus and jump_times(actor) == 1 and not leap_ft(engine, actor)) or not profile(engine, actor).can_ascend:
+    gaps = actor.position.z or engine.grid.drops
+    if (not gaps and score < 14 and not bonus and jump_times(actor) == 1 and not leap_ft(engine, actor)) or not profile(engine, actor).can_ascend:
         return result
     from .falling import supported
     from .creature_passage import endpoint_volumes
@@ -995,7 +1035,7 @@ def jumps(engine, actor, walking, *, grant_ft=None, destinations=None, supported
     footprint = engine._footprint(actor)
     routes = [(actor.position,)] + [route[0] for route in getattr(walking,'runups',()) or walking.values()
                                    if len(route) == 2 or route[2] == "walk"]
-    if destinations is not None:
+    if destinations is not None and not gaps:
         # A single-destination query (one previewed square) only needs
         # landings on those squares. A jump rises vertically from a walk
         # route's endpoint and lands on or beside the top cell, so only
@@ -1007,6 +1047,18 @@ def jumps(engine, actor, walking, *, grant_ft=None, destinations=None, supported
                          and route[-1].z <= z for x, y, z in wanted)]
     resources = Resources(engine, actor)
     for ground in routes:
+        for air in gap_landings(engine, actor, ground) if gaps else ():
+            landing = air[-1]
+            if not engine.grid.volume_legal(landing, footprint=footprint, occupied_cells=endpoint_occupied):
+                continue
+            path = (*ground, *air)
+            try:
+                limits = path_limits(engine, actor, path, 'jump', grant_ft=grant_ft)
+                paid = path_cost(engine, actor, path, 'jump', limits=limits)
+            except ValueError:
+                continue
+            if landing not in result or paid < result[landing][1]:
+                result[landing] = (path, paid, 'jump')
         steps = jump_steps(engine, actor, ground)
         if not steps:
             continue
@@ -1240,7 +1292,7 @@ def commit(engine, actor, mode, prepared, traversed):
         return
     from .falling import supported
 
-    success = (mode == "jump" and any(b.z > a.z for a, b in zip(traversed, traversed[1:])))
+    success = (mode == "jump" and any(b.z > a.z or not supported(engine, actor, b) for a, b in zip(traversed, traversed[1:])))
     success = success or (mode == "jump_down" and any(
         supported(engine, actor, a) and not supported(engine, actor, b)
         for a, b in zip(traversed, traversed[1:])))

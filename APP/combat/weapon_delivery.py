@@ -282,7 +282,7 @@ def own_strike(engine, actor, strike):
     return max(own, key=lambda action: int(action.parameters.get("expected_damage") or 0), default=None)
 
 
-def with_own_strike(ctx, strike, reach_ft=None):
+def with_own_strike(ctx, strike, reach_ft=None, *, alternate=None):
     """The context of an attack inside a power, holding the weapon it is made with (``strike``: see own_strike).
     ``reach_ft``: the power carries the blow that far ("any": anywhere), whatever the weapon reaches."""
     from dataclasses import replace
@@ -290,7 +290,13 @@ def with_own_strike(ctx, strike, reach_ft=None):
     from .typed_executor import movement_distance_ft
 
     reach_ft = movement_distance_ft(ctx.engine, ctx.actor, reach_ft)
-    pick = own_strike(ctx.engine, ctx.actor, strike)
+    if alternate:
+        from .event_filters import arms_used, suits
+        last = arms_used(ctx.engine, ctx.actor, misses=True)[:1]
+        pick = next((a for key, a in ready_weapons(ctx.engine, ctx.actor).items()
+                     if key not in last and suits(a.parameters["typed"], {alternate})), None)
+    else:
+        pick = own_strike(ctx.engine, ctx.actor, strike)
     if pick is None:
         return ctx
     own = pick.parameters["typed"]

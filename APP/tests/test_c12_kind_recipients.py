@@ -34,14 +34,10 @@ def prepare_rows(kind, *, allies=False, gated=True):
             typed["effects"] = [heal]
         else:
             # Make wounds through the transaction itself, then heal the area.
-            # The wound lands on every creature in it, the user included, so the area says so with the policy's own
-            # printed scope: since the owner's 2026-10-06 ruling harmful areas exclude their user unless explicitly
-            # included (combat/area_recipients.py scoped_area, 8cff8ab33).
-            typed["area"] = {"shape": "sphere", "size_ft": 30, "centered_on_self": True,
-                             "explicit_harmful_recipients": "every_creature"}
+            typed["area"] = {"shape": "sphere", "size_ft": 30, "centered_on_self": True}
             heal.update(flat=20, dice={"count": 0, "sides": 0}, dice_by_cl=[], formula="none")
             typed["effects"] = [
-                {"type": "damage", "applies_to": "target", "flat": 50,
+                {"type": "damage", "applies_to": "creatures_in_area", "flat": 50,
                  "dice": {"count": 0, "sides": 0}, "damage_types": ["force"]}, heal]
         if not gated:
             heal.pop("unless_kind")

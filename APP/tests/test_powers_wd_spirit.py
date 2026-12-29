@@ -160,3 +160,28 @@ def test_summons_fight_for_me():
         ready(f.e)
         use(f.e, next(c.display_name for c in f.e.legal_candidates() if c.actor_id == ME and c.display_name.startswith(button)), None)
         assert len([a for a in f.e.state.actors.values() if a.owner_id == ME and group in str(a.model_dump())]) == count, group
+
+
+def test_compass_strike_only_evades_the_pole():
+    for bearing, step in [('orbit', '3,5'), ('depart', '2,5')]:
+        f = fight('compass_breaking_hand', 'three_bearing_footwork')
+        f.ally.team_id = f.foe.team_id
+        mark(f, 'Pole')
+        f._give(ME, {'type': 'state', 'name': 'line_' + bearing, 'applies_to': 'self', 'duration': 'until_end_of_turn'})
+        with picking('Walk to ' + step):
+            press(f, 'Unarmed Strike', FOE, (15, 1, 1, 1, 1))
+        assert f.me.position.y == 5
+        assert f.foe.reaction_available and not f.ally.reaction_available
+
+
+def test_motion_measure_only_evades_the_target():
+    for feature, button in (("receive_and_return", "Unarmed Strike"),
+                            ("threefold_recompense", "Threefold Recompense: A weapon or unarmed strike")):
+        f = fight("equal_measure_scripture", feature)
+        f.ally.team_id = f.foe.team_id
+        mark(f, "Resonance")
+        f._give(ME, {"type": "state", "name": "measure_motion", "applies_to": "self", "duration": "until_end_of_turn"})
+        with picking("Spend Motion", "Move 10 feet yourself", "The Measure of Motion", "Walk to 3,5"):
+            press(f, button, FOE, (15,) + (1,) * 7)
+        assert f.me.position.y == 5
+        assert f.foe.reaction_available and not f.ally.reaction_available

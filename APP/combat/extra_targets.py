@@ -220,7 +220,7 @@ def _places(ctx: Any, words: list[str], first: Any) -> list[tuple[str, Any]]:
     return out
 
 
-def _aimed_shape(ctx: Any, row: dict[str, Any], first: Any, *, covering=None, bodies=None) -> tuple[Any, bool]:
+def _aimed_shape(ctx: Any, row: dict[str, Any], first: Any, *, covering=None, bodies=None, preview=None) -> tuple[Any, bool]:
     """Where a shape with several starting places ("from") starts and points, as the user picks it: (the test whether a square is in
     it, whether the struck creature counts). ``to: ["targets"]`` counts paths for ``overlap`` and lays ``along`` terrain on their union; ``midpoint: true`` sets the pull center.
     ``endpoints_ft`` limits both places (e.g. 120). It starts out on the pick that catches the most enemies and the fewest friends."""
@@ -237,7 +237,7 @@ def _aimed_shape(ctx: Any, row: dict[str, Any], first: Any, *, covering=None, bo
         aims = [(cell_id(cell), cell) for cell in engine.grid.cells_in_radius(first.position, area["size_ft"] // engine.grid.square_size_ft)]
     else:
         starts = _places(ctx, row["from"], first)
-        bodies = [other for other in engine.state.actors.values() if other.active]
+        bodies = preview if preview is not None else [other for other in engine.state.actors.values() if other.active]
         aims = _places(ctx, row["to"], first) if row.get("to") else [(foe.display_name, foe.position) for foe in bodies if opposed(foe, me)]
     ways = {}
     for place, (label, at) in enumerate(starts):
@@ -281,6 +281,9 @@ def _aimed_shape(ctx: Any, row: dict[str, Any], first: Any, *, covering=None, bo
     if not ways:
         return (lambda cell: False), False
     best = max(ways, key=lambda key: ways[key][0])
+    if preview is not None:
+        _, _, area, struck, at, aim = ways[best]
+        return lambda cell: in_area(engine, at, aim, cell, area), struck
     name = row.get("choice_name") or ctx.action.display_name
     prompt = f"Aim from {first.display_name} at {at.x},{at.y}" if independent else f"{name}: choose where it starts and where it points"
     picked = ask(engine, ctx.intent, checkpoint_id(engine, "shape", ctx.source, (first if independent else me).entity_id), me, CHOICE + "shape", list(ways),
@@ -448,6 +451,8 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None) -> 
 
     def eligible(other: Any) -> bool:
         from .effect_eligibility import resists, ability_id
+        if row.get("passed") and other.entity_id not in ctx.damage_cache.get("_passed", ()):
+            return False
         if behind is not None and (other is first or not behind(other)):
             return False
         if burst is not None and engine._distance_actor_to_cell(other, burst) > row["burst"]["radius_ft"]:
@@ -606,6 +611,10 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None) -> 
                 single.damage_cache["teleport_departure", ctx.source] = start
             run_effects(single, row["effects"])
     elif chosen:
+        if mark := row.get("pool_marks"):
+            from .mark_limits import count as marks
+            total = sum(marks(engine, actor, engine.state.actors[key], mark) for key in ctx.damage_cache.get("_line_struck", ()))
+            ctx = replace(ctx, damage_cache={**ctx.damage_cache, "_pooled_marks": {mark.lower(): total}})
         ctx.damage_cache["_first_target"] = first.entity_id if first is not None else ""
         if row.get("own_roster"):  # whoever the area of the ability is for
             ctx = replace(ctx, typed={**ctx.typed, "area": None})

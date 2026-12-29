@@ -719,6 +719,3 @@ def test_record_cites_its_bible_passage(mechanic_id, passage_id):
                     assert m and m.group(1) == provenance["path"] and provenance["line"] <= int(m.group(2)) <= provenance["end_line"], (mechanic_id, node["evidence"])
                 else:
                     assert node["evidence"] == locator, (mechanic_id, node["evidence"])
-    if mechanic_id == "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation#earthbind_line":
-        seal = (record.get("area") or {}).get("printed_recipient_seal") or {}
-        assert list(seal.get("payload_scopes", {}).values()) == ["hostile"]

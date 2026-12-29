@@ -333,6 +333,8 @@ def piercing_area(ctx, row, *, turn=None):
             if broken and row.get('breach'):  # the first creature it strikes after breaking something
                 te.run_effects(sub, row.pop('breach'))
             struck.add(key)
+            if row.get('keep_struck'):
+                ctx.damage_cache['_line_struck'] = struck
             if mark:
                 if key == chosen[0]:
                     if row['bends'] > 1:
@@ -980,6 +982,12 @@ def run(ctx: Any, row: dict[str, Any]) -> None:
     run_effects(ctx, row.get("effects") or [])
 
 
+def per_miss(ctx, row):
+    from .typed_executor import run_effects
+    for _ in range(min(ctx.engine._event_told["amount"], row["maximum"])):
+        run_effects(ctx, row["effects"])
+
+
 def rolled_burn(ctx: Any, eff: dict[str, Any]) -> None:
     """A start-of-turn burn condition: rolled dice each turn (gate2_engine.rolled_burn), or a flat
     formula amount dealt once at the start of the holder's next turn and then gone (no burn_dice, so
@@ -1549,7 +1557,9 @@ def sever_calls(ctx: Any, eff: dict[str, Any]) -> None:
     for holder in ctx.targets or [ctx.target]:
         if eff.get("mount") and (mount := mounts.mount_of(ctx.engine, holder)) is not None:
             mounts.dismount(ctx.engine, holder, mount, fall=True)
-        if eff.get("of") == "target":
+        if eff.get("of") == "event":
+            called = [ctx.engine._event_told["subject"]]
+        elif eff.get("of") == "target":
             called = [holder] if holder.summon else []
         else:
             called = [row for row in ctx.engine.state.actors.values() if row.active and (row.summon or {}).get("owner") == holder.entity_id]
@@ -1718,11 +1728,22 @@ def deliverable(engine: Any, actor: Any, row: dict[str, Any]) -> list[Any]:
     """The techniques a "deliver" row can send through this hit: the one delivered earlier this turn ("again"), or any of the user's
     that a weapon of these families ("by") carries and that it can pay for now."""
     if _again(actor, row):
-        earlier = engine.action_catalog[actor.turn_flags["delivered"]] if actor.turn_flags.get("delivered") else None
+        earlier = engine.action_catalog.get(row.get("delivery", actor.turn_flags.get("delivered")))
         return [earlier] if earlier and engine._can_pay(actor, _price(row, earlier), source_id=earlier.source_definition_id) else []
     return [action for key in actor.action_ids if (action := engine.action_catalog[key]).parameters.get("typed", {}).get("carried_by") in row["by"]
             and not actor.turn_flags.get(action.parameters.get("blocked_by_turn_flag"))
             and engine._can_pay(actor, action.costs, source_id=action.source_definition_id)]
+
+
+def held_deliveries(actor):
+    return [c for c in actor.conditions.values() if c.condition_id.startswith("condition:typed.delivery.")]
+
+
+def hold_delivery(ctx, row):
+    weapon = ctx.typed["weapon_source_id"]
+    ctx.engine._apply_condition(ctx.actor, "condition:typed.delivery." + weapon, ctx.source, ctx.actor.entity_id,
+                                expires_on="START_OF_SOURCE_NEXT_TURN", unavoidable=True,
+                                data=dict(label=row["label"], weapon=weapon, delivery=ctx.damage_cache["delivery"]))
 
 
 def deliver(ctx: Any, row: dict[str, Any]) -> None:
@@ -1733,7 +1754,16 @@ def deliver(ctx: Any, row: dict[str, Any]) -> None:
     from .needle import CHOICE, ask, checkpoint_id
     from .typed_executor import run_effects
 
-    engine, actor, ways = ctx.engine, ctx.actor, {action.source_definition_id: action for action in deliverable(ctx.engine, ctx.actor, row)}
+    engine, actor = ctx.engine, ctx.actor
+    if row.get("this_use"):
+        row = {**row, "delivery": ctx.damage_cache.get("delivery")}
+    if row.get("held_by_other"):
+        held = next((c for c in held_deliveries(actor) if c.data["weapon"] != ctx.typed["weapon_source_id"]), None)
+        if not held:
+            return
+        engine._remove_condition_instance(actor, held.instance_id, ctx.source)
+        row = {"again": True, "delivery": held.data["delivery"]}
+    ways = {action.source_definition_id: action for action in deliverable(engine, actor, row)}
     again = _again(actor, row)
     if again:
         for action in ways.values():
@@ -1759,6 +1789,7 @@ def deliver(ctx: Any, row: dict[str, Any]) -> None:
         inner = replace(ctx, action=action, typed=typed)
         run_effects(inner, _halved(rows) if row.get("half_dice") else rows)
         if not again:
+            ctx.damage_cache["delivery"] = action.source_definition_id
             delivered(inner, {"through": ctx.source})
 
 
@@ -2117,6 +2148,8 @@ def pair_marks(ctx, row):
         if action.owner_id == ctx.actor.entity_id and (aspect := typed.get("aspect")):
             families.setdefault(aspect, set()).update(r["mark"] for r in _every_row(typed["effects"]) if r.get("type") == "mark")
     families = {aspect: names for aspect, names in families.items() if names}
+    if len(families) < 2:
+        return
     pair = save_context.pick(ctx.engine, ctx.actor, "aspect_pair", row["name"], list(families), subject=ctx.actor,
                              labels={k: k.split(".")[-1] for k in families}, minimum=2, maximum=2, optional=False)
     if pair:
@@ -2197,6 +2230,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "affliction": condition_text.run_affliction,
     "after_technique": defer,
     "spend_projectiles": ammunition.spend_projectiles,
+    "choose_heading": movement_history.choose_heading,
     "if_approached": movement_history.if_approached,
     "held_at_distance": movement_steps.held_at_distance,
     "suppress_area": area_safety.suppress_area,
@@ -2337,6 +2371,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "if_size_larger": if_size_larger,
     "if_dropped_by_attack": if_dropped_by_attack,
     "paid_option": run,
+    "per_miss": per_miss,
     "move_to_aim": granted_movement.move_to_aim,
     "path_passive": path_numbers.passive_marker,
     "path_next_save": path_numbers.next_save,
@@ -2352,6 +2387,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "shatter_barriers": zones.shatter_barriers,
     "origin_choice": origin_choice,
     "deliver": deliver,
+    "hold_delivery": hold_delivery,
     "delivered": delivered,
     "maximize": maximize,
     "on_doer": on_doer,
@@ -2471,6 +2507,7 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "name_family": borrowed_abilities.name_family,
     "chosen_loan": borrowed_abilities.chosen_loan,
     "share_active": borrowed_abilities.share_active,
+    "choose_preparation": borrowed_abilities.choose_preparation,
     "cast_technique": borrowed_abilities.cast_technique,
     "ordered_casts": borrowed_abilities.ordered_casts,
     "release_technique": borrowed_abilities.release,

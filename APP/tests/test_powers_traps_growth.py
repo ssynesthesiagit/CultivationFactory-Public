@@ -45,16 +45,16 @@ def veil(f):
     f.me.action_available = True
 
 
-def foe_walks(f, to, dice):
-    f.e.state.current_actor_id = FOE
-    f.foe.movement_remaining_ft = 30
+def foe_walks(f, to, dice, who=FOE):
+    f.e.state.current_actor_id = who
+    f.e.state.actors[who].movement_remaining_ft = 30
     f.me.reaction_available = f.ally.reaction_available = False
-    step = next(c for c in f.e.legal_candidates() if c.actor_id == FOE and c.kind == "MOVE" and c.destination
+    step = next(c for c in f.e.legal_candidates() if c.actor_id == who and c.kind == "MOVE" and c.destination
                 and (c.destination.x, c.destination.y) == to)
     script(f.e, list(dice))
     f.e.execute_intent(ActionIntent(intent_id=f"m{len(f.e.events)}", decision_id=step.decision_id,
                                     candidate_id=step.candidate_id, state_version=step.state_version,
-                                    actor_id=FOE, destination=step.destination))
+                                    actor_id=who, destination=step.destination))
 
 
 def test_traps_spring_when_a_foe_walks_in():
@@ -75,6 +75,14 @@ def test_traps_spring_when_a_foe_walks_in():
         foe_walks(f, (4, 5), dice)
         assert lost(f, hp) == damage, (ids, dice)
         assert any(c.condition_id.endswith("prone") for c in f.foe.conditions.values()) is prone, (ids, dice)
+
+
+def test_a_trap_leaves_its_makers_side_alone():
+    f = fight(["TRAP_BASE_SET_TRAP", "TRAP_BASE_TRIPWIRE"], cl=5)
+    f.ally.position = f.ally.position.model_copy(update={"x": 4, "y": 7})
+    f.me_uses("Tripwire at 4,5")
+    foe_walks(f, (4, 5), (1,) * 6, who=f.ally.entity_id)
+    assert not any(c.condition_id.endswith("prone") for c in f.ally.conditions.values())
 
 
 def test_smoke_veil_grows_with_level():
